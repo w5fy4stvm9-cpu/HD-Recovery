@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="assets/logo.png" width="120" alt="HD Recovery" />
   <h1>HD Recovery</h1>
   <p><strong>استرجاع وتشخيص آيفون على ويندوز</strong></p>
   <p>مجاني · ويندوز 10/11 نسخة 64 بت</p>
