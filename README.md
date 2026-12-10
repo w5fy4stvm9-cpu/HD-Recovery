@@ -48,8 +48,8 @@ BUILD_SETUP.cmd
 
 It calls `BUILD_EXE.cmd` first, then builds with Inno Setup 6 from `HDRecovery.iss` and produces `release\HDRecovery_Setup.exe` with `release\SHA256SUMS.txt`. If Inno Setup is not installed, the script downloads it from winget.
 
-## License and origin
+## License
 
-This tool is built on the SRecovery project by SalmanTSP, and the original code is licensed MIT.
+HD Recovery is released under the MIT licence. The full terms are in [LICENSE](LICENSE).
 
-The original project files stay under the [MIT](LICENSE) licence, copyright 2026 SalmanTSP, and the bundled libraries, patches and firmware keep their own terms, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). The original Cryptex method and patch come from [Senne / 3SENN](https://github.com/3SENN/iphone-stuck-in-recovery-full-storage), and the restore engine from [libimobiledevice](https://github.com/libimobiledevice/idevicerestore).
+The bundled libraries, patches and firmware keep their own terms, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). The Cryptex method and patch come from [Senne / 3SENN](https://github.com/3SENN/iphone-stuck-in-recovery-full-storage), and the restore engine from [libimobiledevice](https://github.com/libimobiledevice/idevicerestore).
