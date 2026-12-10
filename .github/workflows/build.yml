@@ -1,0 +1,78 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'site/**'
+      - '**.md'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+
+      - name: Show Python
+        run: python -c "import sys,struct;print(sys.version, struct.calcsize('P')*8, 'bit')"
+
+      - name: Build the exe and run the tests
+        run: cmd /c BUILD_EXE.cmd /batch
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build the installer and the checksum file
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { $iscc = Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe' }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found" }
+          & $iscc HDRecovery.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with $LASTEXITCODE" }
+          .\.build-venv\Scripts\python.exe hash_release.py
+          if ($LASTEXITCODE -ne 0) { throw "hash_release failed" }
+          Copy-Item dist\self-test.json release\self-test.json
+
+      - name: Show build logs when something failed
+        if: failure()
+        shell: pwsh
+        run: |
+          foreach ($f in 'build-exe.log','build-setup.log') {
+            if (Test-Path $f) { Write-Host "===== $f (tail) ====="; Get-Content $f -Tail 60 }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-recovery-windows
+          if-no-files-found: error
+          path: |
+            dist/HDRecovery.exe
+            release/HDRecovery_Setup.exe
+            release/SHA256SUMS.txt
+            release/self-test.json
+
+      - name: Publish the release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = 'v1.2.2'
+          $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/SHA256SUMS.txt')
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @assets --clobber
+          } else {
+            gh release create $tag @assets --title "HD Recovery 1.2.2" --latest --notes "Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run."
+          }
+          if ($LASTEXITCODE -ne 0) { throw "release step failed" }
