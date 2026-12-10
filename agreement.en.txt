@@ -13,7 +13,7 @@ HD Recovery
 
 6. Responsibility. The software is provided without a promise of results. The user evaluates suitability for the specific device and decides whether to proceed. Nothing in this agreement restricts mandatory user rights or liability that cannot be excluded under applicable law.
 
-7. Credits. Interface and automation: SalmanTSP. Original method and Cryptex patch: Senne / 3SENN. Engine: libimobiledevice / idevicerestore. Third-party components retain their respective licenses.
+7. Credits. Interface and automation: HD Recovery. Original method and Cryptex patch: Senne / 3SENN. Engine: libimobiledevice / idevicerestore. Third-party components retain their respective licenses.
 
 By accepting before starting, you confirm that you have read and understood the possible consequences and obtained the owner's consent. Declining does not start recovery. Diagnostics are available without acceptance.
 

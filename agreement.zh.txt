@@ -13,7 +13,7 @@ HD Recovery
 
 6. 责任。本软件不保证结果。用户自行评估该方法是否适用于具体设备，并决定是否启动。协议不限制适用法律规定的强制性用户权利或依法不可免除的责任。
 
-7. 作者。界面与自动化：SalmanTSP。原始方法与 Cryptex 补丁：Senne / 3SENN。引擎：libimobiledevice / idevicerestore。第三方组件适用各自的许可证。
+7. 作者。界面与自动化：HD Recovery。原始方法与 Cryptex 补丁：Senne / 3SENN。引擎：libimobiledevice / idevicerestore。第三方组件适用各自的许可证。
 
 启动前接受本协议，即确认已阅读、理解可能后果并取得设备所有者同意。拒绝协议不会启动恢复。诊断无需接受协议即可使用。
 
