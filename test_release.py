@@ -16,7 +16,7 @@ class ReleaseChecks(unittest.TestCase):
     def test_log_discovery(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);(root/'iPhoneUpdater.log').write_text(SYNTHETIC);(root/'Firmware').mkdir();(root/'Firmware'/'unrelated.log').write_text('x')
-            with patch.object(c,'candidate_roots',return_value=[root]):self.assertEqual(c.discover_logs(),[root/'iPhoneUpdater.log'])
+            with patch.object(c,'candidate_roots',return_value=[root]):self.assertEqual(c.discover_logs(),[(root/'iPhoneUpdater.log').resolve()])
     def test_end_to_end_preflight_with_mock_device(self):
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11')
         with tempfile.TemporaryDirectory() as t:
