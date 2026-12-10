@@ -1,5 +1,5 @@
 ﻿USER AGREEMENT · revision 1.1
-SRecovery
+HD Recovery
 
 1. Purpose. This utility diagnoses and attempts iOS recovery after update errors caused by insufficient space for Cryptex. It uses an unofficial method. It is not an Apple product and does not guarantee a fix for every firmware error.
 

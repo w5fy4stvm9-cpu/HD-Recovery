@@ -99,7 +99,7 @@ def copy_panics(root,dest):
 def encrypted_backup(root,dest):
     u=normal_id(root)
     flag=run(root,'ideviceinfo',['-u',u,'-q','com.apple.mobile.backup','-k','WillEncrypt'])
-    c.require(flag.strip().lower() in ('true','1'),'Enable encrypted local backup in Apple Devices/iTunes first. Encryption state must be confirmed. No password is collected by SRecovery.')
+    c.require(flag.strip().lower() in ('true','1'),'Enable encrypted local backup in Apple Devices/iTunes first. Encryption state must be confirmed. No password is collected by HD Recovery.')
     dest=Path(dest);dest.mkdir(parents=True,exist_ok=False)
     c.require(normal_id(root)==u,'Connected device changed.')
     proc=subprocess.Popen([str(tool(root,'idevicebackup2')),'-u',u,'backup','--full',str(dest)],env=c.env_for(root),creationflags=c.NEW_CONSOLE)

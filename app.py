@@ -23,7 +23,7 @@ class Studio:
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
-        self._write('SRecovery · локальная диагностика. Начните с проверки движка.')
+        self._write('HD Recovery · локальная диагностика. Начните с проверки движка.')
     def _tr(self,text):
         return TRANSLATIONS.get(text,{}).get(self._language,text)
     def set_language(self,language):
@@ -114,7 +114,7 @@ class Studio:
         jobs={'setup':('Подготовка движка',self._setup),'detect':('Проверка USB',self._detect),'logs':('Поиск журналов',self._find_logs),'analyse':('Анализ журнала',self._analyse),'find_ipsw':('Поиск IPSW',self._find_ipsw),'download':('Загрузка IPSW',self._download),'check':('Предварительная проверка',self._check),'auto':('Автоматическая диагностика',self._auto)}
         if name in ('setup','download') and self._window is not None:
             prompt='Проверить или установить движок? При сборке отключите iPhone. Нужен интернет.' if name=='setup' else 'Загрузить оригинальную IPSW? Размер может превышать 10 ГБ.'
-            if not self._window.create_confirmation_dialog('SRecovery',self._tr(prompt)):return {'ok':False}
+            if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt)):return {'ok':False}
         with self._lock:
             if self._busy:return {'ok':False,'error':'Операция уже выполняется.'}
             if name not in jobs:return {'ok':False,'error':'Неизвестная операция.'}
@@ -258,7 +258,7 @@ class Studio:
         path=self._dialog('report')
         if not path:return {'ok':False}
         s=self.state();e=s['evidence'] or {};d=s['device'] or {}
-        Path(path).write_text(f"SRecovery\nРежим: Update\nУстройство: {d.get('name','—')}\nСборка: {e.get('build','—')}\nCryptex: {e.get('proposed','—')}\nРезультат: {s['result']}\nСохранность данных не подтверждается отчётом.\n",encoding='utf-8');return {'ok':True}
+        Path(path).write_text(f"HD Recovery\nРежим: Update\nУстройство: {d.get('name','—')}\nСборка: {e.get('build','—')}\nCryptex: {e.get('proposed','—')}\nРезультат: {s['result']}\nСохранность данных не подтверждается отчётом.\n",encoding='utf-8');return {'ok':True}
     def check_updates(self):
         # Read-only network check, independent of all device/recovery state.
         with self._lock:
@@ -289,7 +289,7 @@ class Studio:
             path=self._dialog('folder')
             if not path:return {'ok':False}
         if name in ('enter_recovery','exit_recovery','restart','backup','copy_panics','resume_ipsw'):
-            if not self._window or not self._window.create_confirmation_dialog('SRecovery',self._tr('Подтвердите согласие владельца устройства. Продолжить операцию?')):return {'ok':False}
+            if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr('Подтвердите согласие владельца устройства. Продолжить операцию?')):return {'ok':False}
         def task():
             root=self._paths['engine']
             if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))
@@ -297,8 +297,8 @@ class Studio:
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()
             elif name in ('enter_recovery','exit_recovery','restart'):result=x.change_mode(root,name)
-            elif name=='copy_panics':result=x.copy_panics(root,Path(path)/('SRecovery-panics-'+time.strftime('%Y%m%d-%H%M%S')))
-            elif name=='backup':result=x.encrypted_backup(root,Path(path)/('SRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
+            elif name=='copy_panics':result=x.copy_panics(root,Path(path)/('HDRecovery-panics-'+time.strftime('%Y%m%d-%H%M%S')))
+            elif name=='backup':result=x.encrypted_backup(root,Path(path)/('HDRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
             elif name=='inventory':result=x.firmware_inventory()
             elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])
             elif name=='resume_ipsw':
@@ -321,12 +321,12 @@ class Studio:
             if self._busy:return {'ok':False}
             self._clear();self._tools.pop(name,None)
             if name in ('enter_recovery','exit_recovery','restart'):self._device=None
-            return self._job('SRecovery · '+name,task)
+            return self._job('HD Recovery · '+name,task)
     def standard_restore(self,consent,version=None):
         with self._lock:
             if consent is not True or version!=AGREEMENT_VERSION or self._busy or not self._standard_plan:return {'ok':False,'error':'Standard Update preflight and owner consent required.'}
             p=self._standard_plan
-        if not self._window or not self._window.create_confirmation_dialog('SRecovery',f'{p.device.name} — iOS {p.fw.version} — Standard Update. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
+        if not self._window or not self._window.create_confirmation_dialog('HD Recovery',f'{p.device.name} — iOS {p.fw.version} — Standard Update. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
         with self._lock:
             if self._busy or self._standard_plan is not p:return {'ok':False}
             self._clear();self._write(f'Standard Update · agreement {AGREEMENT_VERSION} · {p.fw.build}')
@@ -383,11 +383,11 @@ def main():
         if not mutex:raise OSError(ctypes.get_last_error(),'Cannot create application mutex')
         if ctypes.get_last_error()==183:
             kernel.CloseHandle(mutex)
-            ctypes.windll.user32.MessageBoxW(None,'SRecovery is already running.','SRecovery',0x40)
+            ctypes.windll.user32.MessageBoxW(None,'HD Recovery is already running.','HD Recovery',0x40)
             return
     try:
         api=Studio(); html=(c.BASE/'ui.html').read_text(encoding='utf-8')
-        w=webview.create_window('SRecovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#100c24')
+        w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#100c24')
         api._window=w;w.events.closing+=api._closing
         api.check_updates()
         webview.start(gui='edgechromium' if os.name=='nt' else None,debug=False)

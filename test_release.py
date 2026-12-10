@@ -78,7 +78,7 @@ class ReleaseChecks(unittest.TestCase):
             with zipfile.ZipFile(p,'w') as z:z.writestr('BuildManifest.plist',plistlib.dumps({'ProductVersion':'27.2.1','ProductBuildVersion':'24B156','SupportedProductTypes':['iPhone12,1']}))
             with patch.object(c,'discover_ipsw',return_value=[p]):self.assertEqual(x.firmware_inventory()[0]['build'],'24B156')
     def test_backend_ui_versions(self):
-        for name in ('ui.html','BUILD_EXE.cmd','BUILD_SETUP.cmd','SRecovery.iss','version_info.txt'):
+        for name in ('ui.html','BUILD_EXE.cmd','BUILD_SETUP.cmd','HDRecovery.iss','version_info.txt'):
             self.assertIn(c.VERSION,(c.BASE/name).read_text(encoding='utf-8'),name)
     def test_cryptex_launch_environment_and_command_mock(self):
         from types import SimpleNamespace

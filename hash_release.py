@@ -12,8 +12,8 @@ def digest(path):
 
 def main():
     root = Path(__file__).resolve().parent
-    app = root / 'dist' / 'SRecovery.exe'
-    setup = root / 'release' / 'SRecovery_Setup.exe'
+    app = root / 'dist' / 'HDRecovery.exe'
+    setup = root / 'release' / 'HDRecovery_Setup.exe'
     if sys.argv[1:] == ['--app-only']:
         print(f'{digest(app)}  {app.name}')
         return

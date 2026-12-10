@@ -4,8 +4,8 @@ set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 set "SETUPLOG=%CD%\build-setup.log"
-set "SETUP=%CD%\release\SRecovery_Setup.exe"
-echo SRecovery 1.2.2 - Windows x64 setup build
+set "SETUP=%CD%\release\HDRecovery_Setup.exe"
+echo HD Recovery 1.2.2 - Windows x64 setup build
 call "%~dp0BUILD_EXE.cmd" /batch
 if errorlevel 1 goto failed
 call :findcompiler
@@ -19,7 +19,7 @@ if not defined ISCC goto failed
 echo Compiling installer with "%ISCC%"
 if exist "%SETUP%" del /q "%SETUP%"
 if exist "%SETUP%" goto failed
-"%ISCC%" "%~dp0SRecovery.iss" >"%SETUPLOG%" 2>&1
+"%ISCC%" "%~dp0HDRecovery.iss" >"%SETUPLOG%" 2>&1
 if errorlevel 1 goto failed
 if not exist "%SETUP%" goto failed
 "%CD%\.build-venv\Scripts\python.exe" hash_release.py

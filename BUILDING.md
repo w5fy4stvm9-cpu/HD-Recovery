@@ -1,15 +1,15 @@
-# SRecovery 1.2.2 — Windows x64, release candidate
+# HD Recovery 1.2.2 — Windows x64, release candidate
 
 Professional iOS Recovery · Developed by SalmanTSP · 2026
 
-SRecovery is a free local diagnostic and recovery application. Original Cryptex method and patch: Senne / 3SENN. Restore engine: libimobiledevice / idevicerestore. Not affiliated with Apple.
+HD Recovery is a free local diagnostic and recovery application. Original Cryptex method and patch: Senne / 3SENN. Restore engine: libimobiledevice / idevicerestore. Not affiliated with Apple.
 
 ## Сборка установщика / Build installer
 
-1. Распакуйте архив полностью в новую локальную папку Windows 10/11 x64. Закройте другие экземпляры SRecovery. Отключите iPhone — сборка не требует телефона.
+1. Распакуйте архив полностью в новую локальную папку Windows 10/11 x64. Закройте другие экземпляры HD Recovery. Отключите iPhone — сборка не требует телефона.
 2. Запустите `BUILD_SETUP.cmd`. При необходимости разрешите установку Python 3.13 x64 и Inno Setup из winget. Для загрузки зависимостей нужен интернет.
 3. Сборщик запустит модульные тесты, соберёт EXE с PyInstaller, запустит встроенную автономную самопроверку уже собранного EXE и только после успеха перейдёт к ISCC.
-4. При `SETUP BUILD SUCCESS` результат в `release/SRecovery_Setup.exe`; контрольные суммы — `release/SHA256SUMS.txt`; отчёт самопроверки EXE — `release/self-test.json`. Приложение отдельно — `dist/SRecovery.exe`.
+4. При `SETUP BUILD SUCCESS` результат в `release/HDRecovery_Setup.exe`; контрольные суммы — `release/SHA256SUMS.txt`; отчёт самопроверки EXE — `release/self-test.json`. Приложение отдельно — `dist/HDRecovery.exe`.
 5. При сбое отправьте `build-exe.log`, `build-setup.log` (если есть) и `dist/self-test.json` (если создан). Не используйте файл Setup от более ранней сборки как результат этой.
 
 This archive contains source and a one-click Windows installer build script, not a precompiled installer. Run `BUILD_SETUP.cmd` on Windows. The build performs unit tests, freezes the app, runs its packaged self-test and invokes Inno Setup. Review `RELEASE_CHECKS.md` and `WINDOWS_VALIDATION.md` before distribution.
@@ -27,7 +27,7 @@ This archive contains source and a one-click Windows installer build script, not
 - Standard Update: separate conservative scenario for a matching failed Update log without recognized Cryptex or other error hints, no Cryptex override. Not a general-purpose unrestricted flash mode.
 - Service History: local restore sessions; 'Restore Finished' is not proof of data retention. Export summaries and diagnostics. Not a full service center CRM.
 - Updates: GitHub release version checker is present, but disabled until the author configures `release_config.json` with the actual official `owner/repo`. Manual installer SHA256 and Authenticode inspection available; no automatic installation or certificate trust decision.
-- Support: Sberbank phone transfer and https://boosty.to/srecovery/donate. The Boosty button opens the default browser. Donations are voluntary; no financial data is collected inside SRecovery. International card acceptance and payout are not verified by the application.
+- Support: Sberbank phone transfer and https://boosty.to/srecovery/donate. The Boosty button opens the default browser. Donations are voluntary; no financial data is collected inside HD Recovery. International card acceptance and payout are not verified by the application.
 
 ## Основной сценарий Cryptex / Original workflow
 

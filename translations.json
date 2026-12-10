@@ -394,10 +394,10 @@
     "zh": "用户协议",
     "ar": "اتفاقية المستخدم"
   },
-  "SRecovery · условия использования": {
-    "en": "SRecovery · terms of use",
-    "zh": "SRecovery · 使用条款",
-    "ar": "SRecovery · شروط الاستخدام"
+  "HD Recovery · условия использования": {
+    "en": "HD Recovery · terms of use",
+    "zh": "HD Recovery · 使用条款",
+    "ar": "HD Recovery · شروط الاستخدام"
   },
   "Я прочитал соглашение, принимаю его условия и подтверждаю согласие владельца.": {
     "en": "I have read and accept the agreement and confirm the owner's consent.",
@@ -619,10 +619,10 @@
     "zh": "自愿捐赠",
     "ar": "تبرع اختياري"
   },
-  "SRecovery остаётся бесплатной. Если программа помогла вам, вы можете поддержать её развитие.": {
-    "en": "SRecovery remains free. If it helped you, you can support its development.",
-    "zh": "SRecovery 保持免费。如果它帮助了您，欢迎支持项目发展。",
-    "ar": "يبقى SRecovery مجانيًا. إذا أفادك، يمكنك دعم تطويره."
+  "HD Recovery остаётся бесплатной. Если программа помогла вам, вы можете поддержать её развитие.": {
+    "en": "HD Recovery remains free. If it helped you, you can support its development.",
+    "zh": "HD Recovery 保持免费。如果它帮助了您，欢迎支持项目发展。",
+    "ar": "يبقى HD Recovery مجانيًا. إذا أفادك، يمكنك دعم تطويره."
   },
   "Номер для перевода": {
     "en": "Transfer phone number",

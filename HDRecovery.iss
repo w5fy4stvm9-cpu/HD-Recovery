@@ -1,4 +1,4 @@
-#define MyAppName "SRecovery"
+#define MyAppName "HD Recovery"
 #define MyAppVersion "1.2.2"
 [Setup]
 AppId={{CD41029C-21A7-49D8-BA32-D26CA72E88B2}
@@ -6,21 +6,21 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher=SalmanTSP
 AppCopyright=Copyright (C) 2026 SalmanTSP (interface and automation)
-DefaultDirName={localappdata}\Programs\SRecovery
-DefaultGroupName=SRecovery
+DefaultDirName={localappdata}\Programs\HDRecovery
+DefaultGroupName=HD Recovery
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=release
-OutputBaseFilename=SRecovery_Setup
+OutputBaseFilename=HDRecovery_Setup
 SetupIconFile=app.ico
-UninstallDisplayIcon={app}\SRecovery.exe
+UninstallDisplayIcon={app}\HDRecovery.exe
 VersionInfoVersion=1.2.2.0
 VersionInfoCompany=SalmanTSP
-VersionInfoDescription=SRecovery Setup
-VersionInfoProductName=SRecovery
+VersionInfoDescription=HD Recovery Setup
+VersionInfoProductName=HD Recovery
 VersionInfoProductVersion=1.2.2
 Compression=lzma2
 SolidCompression=yes
@@ -36,7 +36,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"; LicenseFile: "agreement.e
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 [Files]
-Source: "dist\SRecovery.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "dist\HDRecovery.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "agreement.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "agreement.*.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
@@ -46,10 +46,10 @@ Source: "RELEASE_CHECKS.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "WINDOWS_VALIDATION.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "dist\third-party-licenses\*"; DestDir: "{app}\third-party-licenses"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{autoprograms}\SRecovery"; Filename: "{app}\SRecovery.exe"; WorkingDir: "{app}"
-Name: "{autodesktop}\SRecovery"; Filename: "{app}\SRecovery.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\HD Recovery"; Filename: "{app}\HDRecovery.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\HD Recovery"; Filename: "{app}\HDRecovery.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 [Run]
-Filename: "{app}\SRecovery.exe"; Description: "{cm:LaunchProgram,SRecovery}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\HDRecovery.exe"; Description: "{cm:LaunchProgram,HD Recovery}"; Flags: nowait postinstall skipifsilent
 [Code]
 const
   RuntimeKey = 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}';
