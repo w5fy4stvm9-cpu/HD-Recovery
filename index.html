@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HD Recovery — iPhone recovery and diagnostics for Windows</title>
+<meta name="description" content="Free Windows tool for an iPhone stuck in Recovery mode after a failed update on full storage. Recomputes the Cryptex size and re-runs the update without erasing the device.">
+<link rel="icon" href="assets/hd-icon.png">
+<link rel="apple-touch-icon" href="assets/hd-icon.png">
+<meta property="og:title" content="HD Recovery — iPhone recovery and diagnostics for Windows">
+<meta property="og:description" content="Stuck in Recovery after a failed update? HD Recovery recomputes the Cryptex size and re-runs the update without wiping the device.">
+<meta property="og:image" content="assets/app-en.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./">
+    <img src="assets/hd-icon.png" alt="" width="36" height="36">
+    <span>HD Recovery</span>
+  </a>
+  <nav class="topnav">
+    <a href="https://github.com/w5fy4stvm9-cpu/HD-Recovery" target="_blank" rel="noopener">GitHub</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <img class="hero-icon" src="assets/hd-icon.png" alt="HD Recovery" width="112" height="112">
+    <h1>HD Recovery</h1>
+    <p class="tagline" data-en="iPhone recovery and diagnostics on Windows" data-ar="استرجاع وتشخيص آيفون على ويندوز">iPhone recovery and diagnostics on Windows</p>
+    <p class="sub" data-en="Free · Windows 10/11, 64-bit" data-ar="مجاني · ويندوز 10/11 نسخة 64 بت">Free · Windows 10/11, 64-bit</p>
+
+    <div class="cta">
+      <a class="btn primary" id="download" href="https://github.com/w5fy4stvm9-cpu/HD-Recovery/releases/latest/download/HDRecovery_Setup.exe">
+        <span data-en="Download for Windows" data-ar="حمّل النسخة للويندوز">Download for Windows</span>
+        <small id="download-note" data-en="Installer · 64-bit" data-ar="ملف تثبيت · 64 بت">Installer · 64-bit</small>
+      </a>
+      <a class="btn ghost" href="https://github.com/w5fy4stvm9-cpu/HD-Recovery/releases" target="_blank" rel="noopener" data-en="All releases" data-ar="كل الإصدارات">All releases</a>
+    </div>
+
+    <p class="hint" data-en="The installer is not code-signed yet, so Windows SmartScreen may show a warning. Choose More info, then Run anyway." data-ar="ملف التثبيت مش موقّع رقميًا لسه، فممكن Windows SmartScreen يحذّر. اختار More info وبعدين Run anyway.">The installer is not code-signed yet, so Windows SmartScreen may show a warning. Choose More info, then Run anyway.</p>
+  </section>
+
+  <section class="warn">
+    <strong data-en="Your data is not guaranteed." data-ar="البيانات مش مضمونة.">Your data is not guaranteed.</strong>
+    <span data-en="An update writes to the device, and iOS can clear caches, photos, emails and apps while it frees space. The tool does not bypass the passcode, Activation Lock or Apple signing. Take a backup first, and if the data has no other copy, talk to a data recovery specialist before you try anything." data-ar="التحديث بيكتب على الجهاز، وiOS ممكن يمسح كاشات وصور وإيميلات وتطبيقات وهو بيفضّي مساحة. الأداة مش بتتخطى الباسكود ولا Activation Lock ولا توقيع آبل. خد باكاب الأول، ولو البيانات ملهاش نسخة تانية راجع متخصص استرجاع بيانات قبل أي خطوة.">An update writes to the device, and iOS can clear caches, photos, emails and apps while it frees space. The tool does not bypass the passcode, Activation Lock or Apple signing. Take a backup first, and if the data has no other copy, talk to a data recovery specialist before you try anything.</span>
+  </section>
+
+  <section>
+    <h2 data-en="What it does" data-ar="بيعمل إيه">What it does</h2>
+    <ul class="cards">
+      <li>
+        <h3 data-en="Fixes the full-storage update loop" data-ar="بيحل مشكلة التحديث مع امتلاء المساحة">Fixes the full-storage update loop</h3>
+        <p data-en="For an iPhone that stays in Recovery mode after an update failed because the storage filled up (error -100 or install_splat). It recomputes the Cryptex1,SystemOS size and restarts the update without erasing the device, so iOS frees the space itself and finishes the update." data-ar="للآيفون اللي بيقف على وضع الريكافري بعد تحديث فشل بسبب امتلاء المساحة (خطأ -100 أو install_splat). بيعيد حساب حجم Cryptex1,SystemOS ويشغّل التحديث تاني من غير ما يمسح الجهاز، عشان iOS يفضّي المساحة لوحده ويكمّل التحديث.">For an iPhone that stays in Recovery mode after an update failed because the storage filled up (error -100 or install_splat). It recomputes the Cryptex1,SystemOS size and restarts the update without erasing the device, so iOS frees the space itself and finishes the update.</p>
+      </li>
+      <li>
+        <h3 data-en="Reads the restore logs" data-ar="بيقرا لوجات الاستعادة">Reads the restore logs</h3>
+        <p data-en="Parses Apple and 3uTools logs, lists every error it recognises and explains what it means, including a panic log analyzer for kernel panics." data-ar="بيقرا لوجات آبل و3uTools، ويطلع كل خطأ عرفه ويفسّره، وفيه كمان محلل لوجات بانيك لانهيارات النظام.">Parses Apple and 3uTools logs, lists every error it recognises and explains what it means, including a panic log analyzer for kernel panics.</p>
+      </li>
+      <li>
+        <h3 data-en="IPSW and backups" data-ar="ملفات IPSW والباكاب">IPSW and backups</h3>
+        <p data-en="Downloads and verifies signed IPSW files from Apple, and makes encrypted local backups of devices it can read." data-ar="بينزّل ويتحقق من ملفات IPSW الموقّعة من آبل، وبيكوّن باكاب مشفّر محلي للأجهزة اللي يقدر يقرا منها.">Downloads and verifies signed IPSW files from Apple, and makes encrypted local backups of devices it can read.</p>
+      </li>
+      <li>
+        <h3 data-en="Stays on your machine" data-ar="شغال على جهازك">Stays on your machine</h3>
+        <p data-en="Log analysis and session history are local. The app contacts GitHub, Apple and ipsw.me only for the update check, signing checks and IPSW downloads." data-ar="تحليل اللوجات وسجل العمليات على جهازك. البرنامج بيتصل بـGitHub وآبل وipsw.me بس عشان فحص التحديث والتوقيع وتنزيل IPSW.">Log analysis and session history are local. The app contacts GitHub, Apple and ipsw.me only for the update check, signing checks and IPSW downloads.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 data-en="Inside the app" data-ar="شكل البرنامج">Inside the app</h2>
+    <div class="shots">
+      <figure>
+        <img src="assets/app-en.png" alt="HD Recovery main screen, English" loading="lazy">
+        <figcaption data-en="English interface" data-ar="الواجهة الإنجليزية">English interface</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/app-ar.png" alt="HD Recovery main screen, Arabic" loading="lazy">
+        <figcaption data-en="Arabic interface, right to left" data-ar="الواجهة العربية من اليمين للشمال">Arabic interface, right to left</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2 data-en="What you need" data-ar="محتاج إيه">What you need</h2>
+      <ul class="plain">
+        <li data-en="Windows 10 or 11, 64-bit." data-ar="ويندوز 10 أو 11، نسخة 64 بت.">Windows 10 or 11, 64-bit.</li>
+        <li data-en="Microsoft Edge WebView2 Runtime (already on most Windows 10/11 machines)." data-ar="Microsoft Edge WebView2 Runtime (موجود أصلًا على أغلب أجهزة ويندوز 10/11).">Microsoft Edge WebView2 Runtime (already on most Windows 10/11 machines).</li>
+        <li data-en="Apple Mobile Device drivers, from iTunes or the Apple Devices app." data-ar="درايفرات Apple Mobile Device، من iTunes أو تطبيق Apple Devices.">Apple Mobile Device drivers, from iTunes or the Apple Devices app.</li>
+        <li data-en="An internet connection the first time, to prepare the restore engine and download the firmware." data-ar="إنترنت أول مرة، عشان يجهّز محرك الاستعادة وينزّل الفرموير.">An internet connection the first time, to prepare the restore engine and download the firmware.</li>
+        <li data-en="A signed IPSW for the same model and the iOS version that failed, or newer." data-ar="ملف IPSW موقّع لنفس الموديل ونسخة iOS اللي فشلت أو أحدث.">A signed IPSW for the same model and the iOS version that failed, or newer.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-en="How to install" data-ar="طريقة التثبيت">How to install</h2>
+      <ol class="steps">
+        <li data-en="Download HDRecovery_Setup.exe and run it. If SmartScreen warns, choose More info, then Run anyway." data-ar="نزّل HDRecovery_Setup.exe وشغّله. لو SmartScreen حذّر، اختار More info وبعدين Run anyway.">Download HDRecovery_Setup.exe and run it. If SmartScreen warns, choose More info, then Run anyway.</li>
+        <li data-en="Finish the wizard and open HD Recovery from the Start menu or the desktop shortcut." data-ar="خلّص التثبيت وافتح HD Recovery من قائمة ابدأ أو من الأيقونة على الديسكتوب.">Finish the wizard and open HD Recovery from the Start menu or the desktop shortcut.</li>
+        <li data-en="Connect one iPhone. For a device stuck in Recovery mode, plug it in directly with a cable and close iTunes, Apple Devices and 3uTools first." data-ar="وصّل آيفون واحد. لو الجهاز واقف على وضع الريكافري، وصّله بكابل مباشرة واقفل iTunes وApple Devices و3uTools الأول.">Connect one iPhone. For a device stuck in Recovery mode, plug it in directly with a cable and close iTunes, Apple Devices and 3uTools first.</li>
+        <li data-en="Read the agreement, then run the diagnostics. Nothing is written to the device until you start the update yourself." data-ar="اقرا الاتفاقية وبعدين شغّل التشخيص. مفيش أي كتابة على الجهاز قبل ما تبدأ التحديث بنفسك.">Read the agreement, then run the diagnostics. Nothing is written to the device until you start the update yourself.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 data-en="Good to know" data-ar="حاجات تعرفها">Good to know</h2>
+    <details>
+      <summary data-en="Is it really free?" data-ar="هو مجاني فعلًا؟">Is it really free?</summary>
+      <p data-en="Yes. No account, no licence key, no payment inside the app." data-ar="أيوه. مفيش حساب ولا مفتاح تفعيل ولا دفع جوه البرنامج.">Yes. No account, no licence key, no payment inside the app.</p>
+    </details>
+    <details>
+      <summary data-en="Will it erase my iPhone?" data-ar="هيمسح الآيفون؟">Will it erase my iPhone?</summary>
+      <p data-en="The update path does not erase the device, and it never bypasses the passcode or Activation Lock. A failed update can still lose data, which is why you should have a backup." data-ar="مسار التحديث مش بيمسح الجهاز، ومش بيتخطى الباسكود ولا Activation Lock. بس التحديث الفاشل نفسه ممكن يضيّع بيانات، وعشان كده لازم يكون عندك باكاب.">The update path does not erase the device, and it never bypasses the passcode or Activation Lock. A failed update can still lose data, which is why you should have a backup.</p>
+    </details>
+    <details>
+      <summary data-en="Which devices does it support?" data-ar="بيدعم أنهي أجهزة؟">Which devices does it support?</summary>
+      <p data-en="iPhones on Windows. The Cryptex repair applies to devices whose update failed on full storage, the error -100 / install_splat case. Other errors are diagnosed and explained, not automatically repaired." data-ar="آيفون على ويندوز. إصلاح Cryptex بيخص الأجهزة اللي التحديث فشل عليها بسبب امتلاء المساحة، حالة خطأ -100 / install_splat. باقي الأخطاء بتتشخّص وتتفسّر، مش بتتصلح أوتوماتيك.">iPhones on Windows. The Cryptex repair applies to devices whose update failed on full storage, the error -100 / install_splat case. Other errors are diagnosed and explained, not automatically repaired.</p>
+    </details>
+    <details>
+      <summary data-en="Is the source available?" data-ar="الكود متاح؟">Is the source available?</summary>
+      <p data-en-html="Yes, on &lt;a href=&quot;https://github.com/w5fy4stvm9-cpu/HD-Recovery&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;, under the MIT licence. You can build it yourself with BUILD_SETUP.cmd." data-ar-html="أيوه، على &lt;a href=&quot;https://github.com/w5fy4stvm9-cpu/HD-Recovery&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;، برخصة MIT. وتقدر تبنيها بنفسك بـBUILD_SETUP.cmd.">Yes, on <a href="https://github.com/w5fy4stvm9-cpu/HD-Recovery" target="_blank" rel="noopener">GitHub</a>, under the MIT licence. You can build it yourself with BUILD_SETUP.cmd.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <img src="assets/hd-icon.png" alt="" width="28" height="28">
+    <span>HD Recovery by Hamedo Dev</span>
+    <span class="ar-name" lang="ar" dir="rtl">حميدو ديف</span>
+  </div>
+  <div class="foot-links">
+    <a href="https://www.facebook.com/share/1E3M8cqDg2/" target="_blank" rel="noopener" data-en="Contact on Facebook" data-ar="تواصل على فيسبوك">Contact on Facebook</a>
+    <a href="https://github.com/w5fy4stvm9-cpu/HD-Recovery" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/w5fy4stvm9-cpu/HD-Recovery/blob/main/LICENSE" target="_blank" rel="noopener" data-en="MIT licence" data-ar="رخصة MIT">MIT licence</a>
+  </div>
+  <p class="fine" data-en="Not affiliated with Apple. iPhone and iOS are trademarks of Apple Inc. Use it only on a device you own or are authorised to service." data-ar="الموقع مش تابع لآبل. iPhone وiOS علامات تجارية لشركة Apple Inc. استخدم الأداة على جهاز تملكه أو مصرّح لك بصيانته فقط.">Not affiliated with Apple. iPhone and iOS are trademarks of Apple Inc. Use it only on a device you own or are authorised to service.</p>
+</footer>
+
+<script>
+(function(){
+  var store='hd-recovery-lang';
+  function apply(lang){
+    var ar = lang === 'ar';
+    document.documentElement.lang = ar ? 'ar' : 'en';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v = el.getAttribute(ar ? 'data-ar' : 'data-en');
+      if (v !== null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-en-html]').forEach(function(el){
+      var v = el.getAttribute(ar ? 'data-ar-html' : 'data-en-html');
+      if (v !== null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.lang === (ar ? 'ar' : 'en')));
+    });
+    try { localStorage.setItem(store, ar ? 'ar' : 'en'); } catch(e) {}
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.dataset.lang); });
+  });
+  var saved = 'en';
+  try { saved = localStorage.getItem(store) || 'en'; } catch(e) {}
+  if (saved === 'ar') apply('ar');
+})();
+</script>
+</body>
+</html>
