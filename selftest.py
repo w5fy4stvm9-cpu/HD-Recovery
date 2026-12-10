@@ -19,7 +19,7 @@ def run_selftest(output: Path):
     try:
         from app import Studio, LANGUAGES, AGREEMENT_VERSION
         s=Studio()
-        for name in ('ui.html','translations.json','donation.json','release_config.json','build_engine.sh','README.md','agreement.txt','agreement.en.txt','agreement.zh.txt','agreement.ar.txt'):
+        for name in ('ui.html','translations.json','release_config.json','build_engine.sh','README.md','agreement.txt','agreement.en.txt','agreement.zh.txt','agreement.ar.txt'):
             c.require((c.BASE/name).stat().st_size>0,'Missing resource: '+name)
         report['checks']['resources']=True
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11')
@@ -38,8 +38,6 @@ def run_selftest(output: Path):
         report['checks']['panic_parser']=True
         c.require(all(s.agreement(l)['text'] for l in LANGUAGES),'Agreement resource missing')
         report['checks']['languages']=list(LANGUAGES)
-        c.require(s.donation()['phone'] and s.international_donation()['available'],'Donation configuration missing')
-        report['checks']['donations']=True
         c.require(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository')=='SalmanTSP/SRecovery','Official update configuration missing')
         report['checks']['update_repository']=True
         if os.name=='nt':

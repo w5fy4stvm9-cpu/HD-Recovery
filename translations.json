@@ -609,46 +609,6 @@
     "zh": "最近一次尝试未发现已确认的 Cryptex 错误。",
     "ar": "لم يُعثر على خطأ Cryptex مؤكد في آخر محاولة."
   },
-  "Поддержать проект": {
-    "en": "Support the project",
-    "zh": "支持项目",
-    "ar": "ادعم المشروع"
-  },
-  "Добровольный донат": {
-    "en": "Voluntary donation",
-    "zh": "自愿捐赠",
-    "ar": "تبرع اختياري"
-  },
-  "HD Recovery остаётся бесплатной. Если программа помогла вам, вы можете поддержать её развитие.": {
-    "en": "HD Recovery remains free. If it helped you, you can support its development.",
-    "zh": "HD Recovery 保持免费。如果它帮助了您，欢迎支持项目发展。",
-    "ar": "يبقى HD Recovery مجانيًا. إذا أفادك، يمكنك دعم تطويره."
-  },
-  "Номер для перевода": {
-    "en": "Transfer phone number",
-    "zh": "转账手机号",
-    "ar": "رقم الهاتف للتحويل"
-  },
-  "Копировать номер": {
-    "en": "Copy number",
-    "zh": "复制号码",
-    "ar": "نسخ الرقم"
-  },
-  "Номер скопирован": {
-    "en": "Number copied",
-    "zh": "号码已复制",
-    "ar": "تم نسخ الرقم"
-  },
-  "Реквизиты пока не добавлены.": {
-    "en": "Donation details are not configured yet.",
-    "zh": "尚未配置捐赠信息。",
-    "ar": "لم تُضف بيانات التبرع بعد."
-  },
-  "Не удалось скопировать. Выделите номер вручную.": {
-    "en": "Could not copy. Select the number manually.",
-    "zh": "无法复制，请手动选择号码。",
-    "ar": "تعذر النسخ. حدد الرقم يدويًا."
-  },
   "Язык интерфейса": {
     "en": "Interface language",
     "zh": "界面语言",
@@ -874,11 +834,6 @@
     "zh": "确认设备所有者同意。继续？",
     "ar": "أكد موافقة مالك الجهاز. هل تريد المتابعة؟"
   },
-  "Международный донат": {
-    "en": "International donation",
-    "zh": "国际捐赠",
-    "ar": "تبرع دولي"
-  },
   "Обычное обновление": {
     "en": "Standard Update",
     "zh": "标准更新",
@@ -913,16 +868,6 @@
     "en": "Inspect installer signature",
     "zh": "检查安装程序签名",
     "ar": "فحص توقيع المثبت"
-  },
-  "Международный донат · Boosty": {
-    "en": "International donation · Boosty",
-    "zh": "国际捐赠 · Boosty",
-    "ar": "تبرع دولي · Boosty"
-  },
-  "Ссылка поддержки не настроена.": {
-    "en": "Support link is not configured.",
-    "zh": "尚未配置支持链接。",
-    "ar": "لم يتم إعداد رابط الدعم."
   },
   "Не удалось открыть браузер.": {
     "en": "Could not open the browser.",

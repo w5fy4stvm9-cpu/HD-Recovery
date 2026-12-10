@@ -13,13 +13,3 @@ class TestLocalization(unittest.TestCase):
     def test_persistence(self):
         with tempfile.TemporaryDirectory() as tmp,patch.object(c,'DATA',Path(tmp)):
             s=Studio();self.assertTrue(s.set_language('ar')['ok']);self.assertEqual(Studio().state()['language'],'ar');self.assertFalse(s.set_language('../bad')['ok'])
-    def test_empty_donation(self):
-        with tempfile.TemporaryDirectory() as tmp,patch.object(c,'BASE',Path(tmp)):
-            (Path(tmp)/'donation.json').write_text('{"phone":"","bank":""}')
-            self.assertEqual(Studio().donation()['phone'],'');self.assertFalse(Studio().copy_donation()['ok'])
-    def test_donation_validation(self):
-        with tempfile.TemporaryDirectory() as tmp,patch.object(c,'BASE',Path(tmp)):
-            p=Path(tmp)/'donation.json';p.write_text(json.dumps({'phone':'+12345678901','bank':'Test'}));self.assertEqual(Studio().donation()['bank'],'Test');p.write_text(json.dumps({'phone':'<script>','bank':'Test'}));self.assertEqual(Studio().donation()['phone'],'')
-
-    def test_configured_donation(self):
-        self.assertEqual(Studio().donation(), {'phone':'+79887869542','bank':'Сбербанк / Sberbank'})

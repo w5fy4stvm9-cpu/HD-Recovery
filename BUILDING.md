@@ -27,7 +27,6 @@ This archive contains source and a one-click Windows installer build script, not
 - Standard Update: separate conservative scenario for a matching failed Update log without recognized Cryptex or other error hints, no Cryptex override. Not a general-purpose unrestricted flash mode.
 - Service History: local restore sessions; 'Restore Finished' is not proof of data retention. Export summaries and diagnostics. Not a full service center CRM.
 - Updates: GitHub release version checker is present, but disabled until the author configures `release_config.json` with the actual official `owner/repo`. Manual installer SHA256 and Authenticode inspection available; no automatic installation or certificate trust decision.
-- Support: Sberbank phone transfer and https://boosty.to/srecovery/donate. The Boosty button opens the default browser. Donations are voluntary; no financial data is collected inside HD Recovery. International card acceptance and payout are not verified by the application.
 
 ## Основной сценарий Cryptex / Original workflow
 

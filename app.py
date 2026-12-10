@@ -35,21 +35,6 @@ class Studio:
                 tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps({'language':language}),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
             except OSError:return {'ok':False}
         return {'ok':True}
-    def donation(self):
-        try:
-            obj=json.loads((c.BASE/'donation.json').read_text(encoding='utf-8'))
-            phone=obj.get('phone','');bank=obj.get('bank','')
-            if not isinstance(phone,str) or not re.fullmatch(r'\+?[0-9][0-9 ()-]{6,23}',phone) or not 7<=len(re.sub(r'[^0-9]','',phone))<=15:return {'phone':'','bank':''}
-            return {'phone':phone,'bank':bank[:120] if isinstance(bank,str) else ''}
-        except (OSError,ValueError,AttributeError):return {'phone':'','bank':''}
-    def copy_donation(self):
-        phone=self.donation()['phone']
-        if not phone or os.name!='nt':return {'ok':False}
-        try:
-            cmd="Set-Clipboard -Value ([Console]::In.ReadToEnd())"
-            r=subprocess.run(['powershell.exe','-NoProfile','-NonInteractive','-Command',cmd],input=phone,text=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=c.NO_WINDOW,timeout=10)
-            return {'ok':r.returncode==0}
-        except (OSError,subprocess.SubprocessError):return {'ok':False}
     def _write(self,text,level='info'):
         with self._lock:
             for line in str(text).splitlines():
@@ -338,22 +323,6 @@ class Studio:
         path=self._dialog('report')
         if not path:return {'ok':False}
         Path(path).write_text(json.dumps({'tool':name,'result':result},ensure_ascii=False,indent=2),encoding='utf-8');return {'ok':True}
-    def _international_url(self):
-        # Only the published, user-provided destination is accepted. No redirect proxy.
-        try:
-            cfg=json.loads((c.BASE/'donation.json').read_text(encoding='utf-8'))
-            url=cfg.get('international_url','')
-            return url if url=='https://boosty.to/srecovery/donate' else ''
-        except (OSError,ValueError,AttributeError):return ''
-    def international_donation(self):
-        return {'available':bool(self._international_url())}
-    def open_international_donation(self):
-        url=self._international_url()
-        if not url:return {'ok':False,'error':self._tr('Ссылка поддержки не настроена.')}
-        try:
-            if webbrowser.open(url):return {'ok':True}
-        except (OSError,webbrowser.Error):pass
-        return {'ok':False,'error':self._tr('Не удалось открыть браузер.')}
     def open_release_page(self):
         with self._lock:
             if self._busy:return {'ok':False}

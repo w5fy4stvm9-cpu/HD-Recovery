@@ -38,7 +38,7 @@ if errorlevel 1 goto failed
 if exist "%EXE%" del /q "%EXE%"
 if exist "%EXE%" goto failed
 echo Compiling one-file Windows EXE. See build-exe.log for details.
-"%VPY%" -m PyInstaller --noconfirm --clean --windowed --onefile --noupx --name HDRecovery --icon app.ico --version-file version_info.txt --collect-all webview --collect-all pythonnet --collect-all clr_loader --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide2 --exclude-module PySide6 --add-data "ui.html;." --add-data "agreement.txt;." --add-data "agreement.en.txt;." --add-data "agreement.zh.txt;." --add-data "agreement.ar.txt;." --add-data "translations.json;." --add-data "donation.json;." --add-data "release_config.json;." --add-data "build_engine.sh;." --add-data "README.md;." app.py >>"%LOG%" 2>&1
+"%VPY%" -m PyInstaller --noconfirm --clean --windowed --onefile --noupx --name HDRecovery --icon app.ico --version-file version_info.txt --collect-all webview --collect-all pythonnet --collect-all clr_loader --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide2 --exclude-module PySide6 --add-data "ui.html;." --add-data "agreement.txt;." --add-data "agreement.en.txt;." --add-data "agreement.zh.txt;." --add-data "agreement.ar.txt;." --add-data "translations.json;." --add-data "release_config.json;." --add-data "build_engine.sh;." --add-data "README.md;." app.py >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
 if not exist "%EXE%" goto failed
 echo Running packaged EXE self-test (no USB or internet).

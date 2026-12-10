@@ -46,12 +46,6 @@ class TestExtensions(unittest.TestCase):
         s=Studio();s._plan=Mock();s._standard_plan=Mock()
         with patch.object(s,'_job',return_value={'ok':True}):self.assertTrue(s.utility('history')['ok'])
         self.assertFalse(s.state()['ready']);self.assertFalse(s.state()['standard_ready'])
-    def test_international_disabled(self):
-        with tempfile.TemporaryDirectory() as t,patch.object(c,'BASE',Path(t)):
-            (Path(t)/'donation.json').write_text('{}');self.assertFalse(Studio().international_donation()['available'])
-    def test_international_reject_bad_domain(self):
-        with tempfile.TemporaryDirectory() as t,patch.object(c,'BASE',Path(t)):
-            (Path(t)/'donation.json').write_text(json.dumps({'international_url':'https://boosty.to.evil.test/'}));self.assertFalse(Studio().international_donation()['available'])
     def test_standard_cryptex_blocked(self):
         d=c.Device(0x123456,'iPhone12,1','n104ap');f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)
         with patch.object(c,'check_engine'),patch.object(c,'get_device',return_value=d),patch.object(c,'firmware',return_value=f),patch.object(c,'sign_info') as sign:

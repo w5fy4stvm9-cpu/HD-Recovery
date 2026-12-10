@@ -8,18 +8,6 @@ from app import Studio, AGREEMENT_VERSION
 from selftest import run_selftest, SYNTHETIC
 
 class ReleaseChecks(unittest.TestCase):
-    def test_exact_boosty_destination(self):
-        s=Studio();self.assertTrue(s.international_donation()['available'])
-        with patch('app.webbrowser.open',return_value=True) as w:
-            self.assertTrue(s.open_international_donation()['ok']);w.assert_called_once_with('https://boosty.to/srecovery/donate')
-    def test_boosty_browser_failure(self):
-        with patch('app.webbrowser.open',return_value=False):self.assertFalse(Studio().open_international_donation()['ok'])
-    def test_invalid_donation_configs(self):
-        with tempfile.TemporaryDirectory() as t,patch.object(c,'BASE',Path(t)),patch('app.webbrowser.open') as w:
-            p=Path(t)/'donation.json'
-            for content in ('null','{','{"international_url":5}','{"international_url":"https://boosty.to/other/donate"}','{"international_url":"http://boosty.to/srecovery/donate"}','{"international_url":"https://boosty.to@evil.test/srecovery/donate"}'):
-                p.write_text(content);self.assertFalse(Studio().international_donation()['available']);self.assertFalse(Studio().open_international_donation()['ok'])
-            w.assert_not_called()
     def test_missing_window_blocks_restore(self):
         s=Studio();s._plan=Mock();self.assertFalse(s.restore(True,AGREEMENT_VERSION)['ok'])
     def test_packaged_resource_check(self):

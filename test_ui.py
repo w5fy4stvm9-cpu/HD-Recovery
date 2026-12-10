@@ -11,10 +11,10 @@ s=Studio()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'donation':s.donation,'copy_donation':s.copy_donation,'international_donation':s.international_donation,'open_international_donation':s.open_international_donation,'utility':s.utility,'standard_restore':s.standard_restore}
+    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content((Path(__file__).parent/'ui.html').read_text(encoding='utf-8'))
-    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','donation','copy_donation','international_donation','open_international_donation','utility','standard_restore'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Не подключено'")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
@@ -26,13 +26,6 @@ with sync_playwright() as pw:
         p.wait_for_function("document.documentElement.dir === "+repr(dir))
         assert label in p.locator('[data-page=settings]').inner_text()
         p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert token in p.locator('#agreement-copy').inner_text();p.locator('#agreement-close').click()
-        p.locator('#support-open').click();p.wait_for_selector('#support[open]');assert not p.locator('#donation-empty').is_visible();assert p.locator('#donation-copy').is_visible();assert p.locator('#donation-phone').input_value()=='+79887869542';assert 'Sberbank' in p.locator('#donation-bank').inner_text();assert p.locator('#donation-international').is_visible();assert 'Boosty' in p.locator('#donation-international').inner_text();p.locator('#support-close').click()
-    # Test the browser-launch action without opening an external browser.
-    p.evaluate("()=>{window.donationOpened=false;window.pywebview.api.open_international_donation=async()=>{window.donationOpened=true;return {ok:true}}}")
-    p.locator('#support-open').click();p.wait_for_selector('#support[open]');p.locator('#donation-international').click();p.wait_for_function('window.donationOpened===true');p.locator('#support-close').click()
-    # Verify a configured donation number and copy button via mocked clipboard bridge.
-    p.evaluate("window.pywebview.api.donation=async()=>({phone:'+12345678901',bank:'Test bank'}); window.pywebview.api.copy_donation=async()=>({ok:true})")
-    p.locator('#support-open').click();p.wait_for_selector('#support[open]');assert p.locator('#donation-phone').input_value()=='+12345678901';p.locator('#donation-copy').click();p.wait_for_function("document.getElementById('donation-status').textContent==='Номер скопирован'");p.locator('#support-close').click()
     p.locator('[data-page=history]').click();p.locator('[data-utility=history]').click();p.wait_for_function("document.querySelector('[data-tool-output=history]').textContent.includes('sessions')");assert p.locator('[data-standard-restore]').is_disabled()
     # Simulate a ready plan without performing any USB or write operation.
     p.locator('[data-page=dashboard]').click();p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:true,busy:false})");p.wait_for_function("!document.querySelector('[data-restore]').disabled");p.locator('[data-restore]').first.click();p.wait_for_selector('#agreement[open]');assert p.locator('#agreement-accept').is_disabled();p.locator('#agreement-check').check();assert p.locator('#agreement-accept').is_enabled();p.locator('#agreement-close').click();assert not p.locator('#agreement').is_visible()
