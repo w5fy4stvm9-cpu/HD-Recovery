@@ -58,8 +58,8 @@ class ReleaseChecks(unittest.TestCase):
             def read(self,*args):return json.dumps(self.v).encode()
         with patch('urllib.request.urlopen',return_value=R({'firmwares':[{'version':'27.2.1','buildid':'24B156','signed':True}]})):
             self.assertTrue(x.catalog('iPhone12,1')[0]['signed'])
-        with patch('urllib.request.urlopen',return_value=R([{'tag_name':'v9.0.0','draft':False,'prerelease':True,'published_at':'2026-01-01','assets':[{'name':n,'state':'uploaded','size':1} for n in ('SRecovery_Setup.exe','SHA256SUMS.txt')]}])):
-            self.assertTrue(x.release_check('SalmanTSP/SRecovery')['newer'])
+        with patch('urllib.request.urlopen',return_value=R([{'tag_name':'v9.0.0','draft':False,'prerelease':True,'published_at':'2026-01-01','assets':[{'name':n,'state':'uploaded','size':1} for n in ('HDRecovery_Setup.exe','SHA256SUMS.txt')]}])):
+            self.assertTrue(x.release_check('w5fy4stvm9-cpu/HD-Recovery')['newer'])
     def test_firmware_inventory(self):
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/'fw.ipsw'
@@ -85,16 +85,16 @@ class ReleaseChecks(unittest.TestCase):
                 x.launch_standard(p);self.assertNotIn(c.MARKER.decode(),proc.call_args.kwargs['env']);self.assertNotIn('--erase',proc.call_args.args[0])
 
 class UpdateChecks(unittest.TestCase):
-    REPO='SalmanTSP/SRecovery'
+    REPO='w5fy4stvm9-cpu/HD-Recovery'
     def release(self,tag,preview=True,**changes):
-        d={'tag_name':tag,'draft':False,'prerelease':preview,'published_at':'2026-12-07T00:00:00Z','assets':[{'name':n,'state':'uploaded','size':1} for n in ('SRecovery_Setup.exe','SHA256SUMS.txt')]}
+        d={'tag_name':tag,'draft':False,'prerelease':preview,'published_at':'2026-12-07T00:00:00Z','assets':[{'name':n,'state':'uploaded','size':1} for n in ('HDRecovery_Setup.exe','SHA256SUMS.txt')]}
         d.update(changes);return d
     def response(self,obj):
         m=Mock();m.__enter__=Mock(return_value=m);m.__exit__=Mock(return_value=False);m.read.return_value=json.dumps(obj).encode();return m
     def check(self,rows):
         with patch('urllib.request.urlopen',return_value=self.response(rows)) as req:
             out=x.release_check(self.REPO)
-            self.assertEqual(req.call_args.args[0].full_url,'https://api.github.com/repos/SalmanTSP/SRecovery/releases?per_page=100&page=1')
+            self.assertEqual(req.call_args.args[0].full_url,'https://api.github.com/repos/w5fy4stvm9-cpu/HD-Recovery/releases?per_page=100&page=1')
             return out
     def test_preview_found(self):
         r=self.check([self.release('v1.2.1',False),self.release('v1.2.3')]);self.assertTrue(r['newer']);self.assertTrue(r['prerelease']);self.assertEqual(r['latest'],'v1.2.3')
@@ -119,8 +119,8 @@ class UpdateChecks(unittest.TestCase):
     def test_browser_safe_destination(self):
         s=Studio()
         with patch('app.webbrowser.open',return_value=True) as w:
-            s._tools['updates']={'latest':'v1.2.3','page':'https://evil.test'};self.assertTrue(s.open_release_page()['ok']);w.assert_called_with('https://github.com/SalmanTSP/SRecovery/releases/tag/v1.2.3')
-            s._tools['updates']={'latest':'../../evil'};self.assertTrue(s.open_release_page()['ok']);w.assert_called_with('https://github.com/SalmanTSP/SRecovery/releases')
+            s._tools['updates']={'latest':'v1.2.3','page':'https://evil.test'};self.assertTrue(s.open_release_page()['ok']);w.assert_called_with('https://github.com/w5fy4stvm9-cpu/HD-Recovery/releases/tag/v1.2.3')
+            s._tools['updates']={'latest':'../../evil'};self.assertTrue(s.open_release_page()['ok']);w.assert_called_with('https://github.com/w5fy4stvm9-cpu/HD-Recovery/releases')
             s._busy=True;self.assertFalse(s.open_release_page()['ok']);self.assertEqual(w.call_count,2)
     def test_official_packaged_config(self):
         self.assertEqual(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))['github_repository'],self.REPO)

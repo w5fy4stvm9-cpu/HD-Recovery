@@ -328,7 +328,11 @@ class Studio:
             if self._busy:return {'ok':False}
             result=self._tools.get('updates',{})
         tag=result.get('latest')
-        url='https://github.com/SalmanTSP/SRecovery/releases'
+        try:
+            repo=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository','')
+        except (OSError,ValueError,AttributeError):repo=''
+        if not isinstance(repo,str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,39}/[A-Za-z0-9_.-]{1,100}',repo):repo='w5fy4stvm9-cpu/HD-Recovery'
+        url='https://github.com/'+repo+'/releases'
         if isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag):url+='/tag/'+tag
         try:
             if webbrowser.open(url):return {'ok':True}

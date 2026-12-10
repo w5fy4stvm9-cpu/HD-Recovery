@@ -38,7 +38,7 @@ def run_selftest(output: Path):
         report['checks']['panic_parser']=True
         c.require(all(s.agreement(l)['text'] for l in LANGUAGES),'Agreement resource missing')
         report['checks']['languages']=list(LANGUAGES)
-        c.require(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository')=='SalmanTSP/SRecovery','Official update configuration missing')
+        c.require(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository')=='w5fy4stvm9-cpu/HD-Recovery','Official update configuration missing')
         report['checks']['update_repository']=True
         if os.name=='nt':
             import webview, clr_loader

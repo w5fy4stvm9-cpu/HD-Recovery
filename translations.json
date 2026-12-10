@@ -884,11 +884,6 @@
     "zh": "已是最新版本",
     "ar": "لديك أحدث إصدار"
   },
-  "Нет доступных релизов": {
-    "en": "No eligible releases found",
-    "zh": "没有符合条件的版本",
-    "ar": "لا توجد إصدارات مؤهلة"
-  },
   "Предварительный релиз": {
     "en": "Preview release",
     "zh": "预览版",
@@ -913,5 +908,10 @@
     "en": "HD Recovery · Local processing · No automatic erase",
     "zh": "HD Recovery · 本地处理 · 不自动抹除",
     "ar": "HD Recovery · معالجة محلية · لا مسح تلقائي"
+  },
+  "Обновлений нет": {
+    "en": "No update available",
+    "zh": "暂无可用更新",
+    "ar": "لا يوجد تحديث متاح"
   }
 }

@@ -143,8 +143,8 @@ def release_check(repo):
     Never trust external download URLs or automatically install software.
     Only releases with both installer and checksum assets are eligible.
     """
-    c.require(isinstance(repo,str) and repo.casefold()=='salmantsp/srecovery','Official release repository not configured.')
-    repo='SalmanTSP/SRecovery'
+    c.require(isinstance(repo,str) and repo.casefold()=='w5fy4stvm9-cpu/hd-recovery','Official release repository not configured.')
+    repo='w5fy4stvm9-cpu/HD-Recovery'
     current=tuple(map(int,c.VERSION.split('.')))
     candidates=[]
     for page in range(1,11):
@@ -163,7 +163,7 @@ def release_check(repo):
             assets=item.get('assets')
             if not isinstance(assets,list):continue
             names={a.get('name') for a in assets if isinstance(a,dict) and isinstance(a.get('name'),str) and a.get('state')=='uploaded' and type(a.get('size')) is int and a['size']>0}
-            if not {'SRecovery_Setup.exe','SHA256SUMS.txt'}<=names:continue
+            if not {'HDRecovery_Setup.exe','SHA256SUMS.txt'}<=names:continue
             candidates.append((tuple(map(int,m.groups())),not item['prerelease'],tag))
         if len(rows)<100:break
     else:raise ValueError('Too many release pages to verify; open the official release page manually.')

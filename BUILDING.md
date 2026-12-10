@@ -1,6 +1,5 @@
 # HD Recovery 1.2.2 — Windows x64, release candidate
 
-Professional iOS Recovery · Developed by SalmanTSP · 2026
 
 HD Recovery is a free local diagnostic and recovery application. Original Cryptex method and patch: Senne / 3SENN. Restore engine: libimobiledevice / idevicerestore. Not affiliated with Apple.
 
@@ -51,7 +50,7 @@ The app and installer are not Authenticode-signed unless the author separately s
 
 ## Авторство и зависимости / Attribution
 
-- Interface and automation: SalmanTSP. Original method and patch: Senne / 3SENN, https://github.com/3SENN/iphone-stuck-in-recovery-full-storage (repository CC0; patch license LGPL-2.1-or-later per upstream). Engine and libraries: https://github.com/libimobiledevice/idevicerestore and contributors.
+- Interface and automation: HD Recovery. Original method and patch: Senne / 3SENN, https://github.com/3SENN/iphone-stuck-in-recovery-full-storage (repository CC0; patch license LGPL-2.1-or-later per upstream). Engine and libraries: https://github.com/libimobiledevice/idevicerestore and contributors.
 - Original manual engine commits: idevicerestore `60192e97f87d1bbab5c493684e0a245b0966363f`, libtatsu `5be0a015d293fe942833ea4bf5d14d98e539fd4f`, libirecovery `d767ca577ad4bc365570a7ef079c8d9a8ab03baa`, libimobiledevice `a7c6a134fec64be56bf689032d0487f728e22d84`.
 - Original 3SENN patch revision is not yet fixed: the build script records the commit and checks applicability, but upstream may change. Record the original local repository commit and patch SHA256 before public distribution, then pin and validate it. MSYS2 and pip package versions may change; `build-dependencies.txt` records the installed Python dependencies. No guarantee of reproducible native builds yet.
 - Build collects third-party license notices. Review licenses and distribution rights (including all bundled dependencies and Inno Setup). The proposed MIT license for the original SRecovery application files is in LICENSE; the author must accept it before public distribution. Do not imply ownership of third-party code or use an unverified publisher certificate.
