@@ -364,11 +364,6 @@
     "zh": "关于",
     "ar": "حول البرنامج"
   },
-  "Автор нового проекта, интерфейса и автоматизации: SalmanTSP.": {
-    "en": "New project, interface and automation: SalmanTSP.",
-    "zh": "新项目、界面及自动化：SalmanTSP。",
-    "ar": "المشروع الجديد والواجهة والأتمتة: SalmanTSP."
-  },
   "Оригинальный метод и Cryptex-патч: Senne / 3SENN.": {
     "en": "Original method and Cryptex patch: Senne / 3SENN.",
     "zh": "原始方法及 Cryptex 补丁：Senne / 3SENN。",
@@ -659,11 +654,6 @@
     "zh": "未知",
     "ar": "غير معروف"
   },
-  "SalmanTSP · Local processing · No automatic erase": {
-    "en": "SalmanTSP · Local processing · No automatic erase",
-    "zh": "SalmanTSP · 本地处理 · 不自动抹除",
-    "ar": "SalmanTSP · معالجة محلية · لا مسح تلقائي"
-  },
   "Smart Diagnostics": {
     "en": "Smart Diagnostics",
     "zh": "智能诊断",
@@ -918,5 +908,10 @@
     "en": "HD Recovery · local diagnostics. Start by checking the engine.",
     "zh": "HD Recovery · 本地诊断。请先检查引擎。",
     "ar": "HD Recovery · تشخيص محلي. ابدأ بالتحقق من المحرك."
+  },
+  "HD Recovery · Local processing · No automatic erase": {
+    "en": "HD Recovery · Local processing · No automatic erase",
+    "zh": "HD Recovery · 本地处理 · 不自动抹除",
+    "ar": "HD Recovery · معالجة محلية · لا مسح تلقائي"
   }
 }

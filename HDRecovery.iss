@@ -4,7 +4,7 @@
 AppId={{CD41029C-21A7-49D8-BA32-D26CA72E88B2}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppPublisher=SalmanTSP
+AppPublisher=HD Recovery
 AppCopyright=Copyright (C) 2026 SalmanTSP (interface and automation)
 DefaultDirName={localappdata}\Programs\HDRecovery
 DefaultGroupName=HD Recovery
@@ -18,7 +18,7 @@ OutputBaseFilename=HDRecovery_Setup
 SetupIconFile=app.ico
 UninstallDisplayIcon={app}\HDRecovery.exe
 VersionInfoVersion=1.2.2.0
-VersionInfoCompany=SalmanTSP
+VersionInfoCompany=HD Recovery
 VersionInfoDescription=HD Recovery Setup
 VersionInfoProductName=HD Recovery
 VersionInfoProductVersion=1.2.2

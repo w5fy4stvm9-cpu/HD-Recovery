@@ -70,7 +70,7 @@ class Studio:
         if kind=='package':kw['file_types']=('Installer (*.exe)', 'All files (*.*)')
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
-        if save:kw.update(save_filename='SalmanTSP-summary.txt',file_types=('Text (*.txt)',))
+        if save:kw.update(save_filename='HD-Recovery-summary.txt',file_types=('Text (*.txt)',))
         r=self._window.create_file_dialog(mode,**kw)
         return (r[0] if isinstance(r,(tuple,list)) else r) if r else None
     def browse(self,kind):
