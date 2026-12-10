@@ -1,55 +1,55 @@
 <div align="center">
   <img src="assets/logo.png" width="120" alt="HD Recovery" />
   <h1>HD Recovery</h1>
-  <p><strong>استرجاع وتشخيص آيفون على ويندوز</strong></p>
-  <p>مجاني · ويندوز 10/11 نسخة 64 بت</p>
+  <p><strong>iPhone recovery and diagnostics on Windows</strong></p>
+  <p>Free · Windows 10/11, 64-bit</p>
 </div>
 
-## إيه هي HD Recovery؟
+## What is HD Recovery?
 
-أداة ويندوز محلية للآيفون اللي بيقف على وضع الريكافري بعد تحديث فشل بسبب امتلاء المساحة (خطأ `-100` أو `install_splat`). بتحسب حجم `Cryptex1,SystemOS` من جديد وتعيد تشغيل التحديث من غير ما تمسح الجهاز، عشان iOS يفضّي مساحة لوحده ويكمّل التحديث.
+A local Windows tool for an iPhone that stays in Recovery mode after an update failed because the storage filled up (error `-100` or `install_splat`). It recalculates the `Cryptex1,SystemOS` size and restarts the update without erasing the device, so iOS can free the space itself and finish the update.
 
-جنب ده، الأداة بتقرا لوجات الاستعادة بتاعة آيفون و3uTools وتطلع ملاحظات لكل خطأ على حدة، وفيها محلل بانيك، وإدارة IPSW، وباكاب مشفّر للأجهزة اللي تقدر تقرا منها، وسجل عمليات محلي.
+Alongside that, it reads Apple and 3uTools restore logs and writes a note for each error it finds, and it includes a panic analyzer, IPSW management, encrypted backups for devices it can read, and a local session history.
 
-> **البيانات مش مضمونة.** التحديث بيكتب على الجهاز، وiOS ممكن يمسح كاشات وصور وإيميلات وتطبيقات وهو بيفضّي مساحة. الأداة مش بتتخطى الباسكود ولا Activation Lock ولا توقيع آبل. خد باكاب قبل أي خطوة، ولو البيانات ملهاش نسخة تانية راجع متخصص الأول.
+> **Your data is not guaranteed.** An update writes to the device, and iOS may clear caches, photos, emails and apps while it frees space. The tool does not bypass the passcode, Activation Lock or Apple signing. Take a backup before any step, and if the data has no other copy, talk to a specialist first.
 
-## المتطلبات
+## Requirements
 
-- ويندوز 10 أو 11، نسخة 64 بت.
+- Windows 10 or 11, 64-bit.
 - Microsoft Edge WebView2 Runtime.
-- درايفرات Apple Mobile Device (بتيجي مع iTunes أو تطبيق Apple Devices).
-- إنترنت أول مرة، عشان تجهّز محرك الاستعادة وتنزّل الـIPSW.
-- ملف IPSW موقّع من آبل، بنفس موديل الجهاز ونسخة iOS اللي فشلت أو أحدث.
+- Apple Mobile Device drivers (they come with iTunes or the Apple Devices app).
+- Internet the first time, to prepare the restore engine and download the IPSW.
+- An IPSW signed by Apple, for the same device model and the same iOS version that failed, or newer.
 
-## التشغيل من الكود
+## Run from source
 
-دوس دبل كليك على `START.cmd`، أو:
+Double-click `START.cmd`, or:
 
 ```powershell
 py -m pip install -r requirements.txt
 py app.py
 ```
 
-`requirements.txt` فيه `pywebview` بس. محرك الاستعادة بيتجهز من جوه البرنامج نفسه على ويندوز، والتفاصيل في [BUILDING.md](BUILDING.md).
+`requirements.txt` only lists `pywebview`. The restore engine is prepared from inside the app on Windows; details are in [BUILDING.md](BUILDING.md).
 
-## بناء نسخة exe
+## Build the exe
 
 ```powershell
 BUILD_EXE.cmd
 ```
 
-بيعمل بيئة `.build-venv`، ينزّل `pyinstaller` و`pywebview`، يشغّل الاختبارات، ويطلع `dist\HDRecovery.exe` (ملف واحد، من غير كونسول).
+It creates a `.build-venv` environment, installs `pyinstaller` and `pywebview`, runs the tests, and produces `dist\HDRecovery.exe` (single file, no console).
 
-## بناء ملف التثبيت
+## Build the installer
 
 ```powershell
 BUILD_SETUP.cmd
 ```
 
-بينده `BUILD_EXE.cmd` الأول، وبعدين يبني بـ Inno Setup 6 من `HDRecovery.iss` ويطلع `release\HDRecovery_Setup.exe` مع `release\SHA256SUMS.txt`. لو Inno Setup مش متسطّب، السكريبت بينزّله من winget.
+It calls `BUILD_EXE.cmd` first, then builds with Inno Setup 6 from `HDRecovery.iss` and produces `release\HDRecovery_Setup.exe` with `release\SHA256SUMS.txt`. If Inno Setup is not installed, the script downloads it from winget.
 
-## الرخصة والأصل
+## License and origin
 
-الأداة دي مبنية على مشروع SRecovery بتاع SalmanTSP، والكود الأصلي مرخّص MIT.
+This tool is built on the SRecovery project by SalmanTSP, and the original code is licensed MIT.
 
-ملفات المشروع الأصلي تحت رخصة [MIT](LICENSE) بحقوق 2026 SalmanTSP، والمكتبات والباتشات والفرموير بتحتفظ بشروطها — التفاصيل في [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). طريقة Cryptex الأصلية والباتش من [Senne / 3SENN](https://github.com/3SENN/iphone-stuck-in-recovery-full-storage)، ومحرك الاستعادة من [libimobiledevice](https://github.com/libimobiledevice/idevicerestore).
+The original project files stay under the [MIT](LICENSE) licence, copyright 2026 SalmanTSP, and the bundled libraries, patches and firmware keep their own terms, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). The original Cryptex method and patch come from [Senne / 3SENN](https://github.com/3SENN/iphone-stuck-in-recovery-full-storage), and the restore engine from [libimobiledevice](https://github.com/libimobiledevice/idevicerestore).

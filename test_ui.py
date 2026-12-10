@@ -15,12 +15,12 @@ with sync_playwright() as pw:
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content((Path(__file__).parent/'ui.html').read_text(encoding='utf-8'))
     p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
-    p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Не подключено'")
+    p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
     for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','toolbox','backup','center','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
-    p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert 'необратимой потере' in p.locator('#agreement-copy').inner_text();assert not p.locator('#agreement-accept').is_visible();p.locator('#agreement-close').click()
+    p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert 'irreversible data loss' in p.locator('#agreement-copy').inner_text();assert not p.locator('#agreement-accept').is_visible();p.locator('#agreement-close').click()
     for lang,label,dir,token in [('en','Settings','ltr','irreversible data loss'),('zh','设置','ltr','不可逆'),('ar','الإعدادات','rtl','لا رجعة فيه'),('ru','Настройки','ltr','необратимой потере')]:
         p.locator('.top [data-lang='+lang+']').click()
         p.wait_for_function("document.documentElement.dir === "+repr(dir))

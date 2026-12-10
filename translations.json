@@ -913,5 +913,10 @@
     "en": "Could not check for updates",
     "zh": "无法检查更新",
     "ar": "تعذر التحقق من التحديثات"
+  },
+  "HD Recovery · локальная диагностика. Начните с проверки движка.": {
+    "en": "HD Recovery · local diagnostics. Start by checking the engine.",
+    "zh": "HD Recovery · 本地诊断。请先检查引擎。",
+    "ar": "HD Recovery · تشخيص محلي. ابدأ بالتحقق من المحرك."
   }
 }

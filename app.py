@@ -13,8 +13,8 @@ TRANSLATIONS=json.loads((c.BASE/'translations.json').read_text(encoding='utf-8')
 def load_language():
     try:
         value=json.loads((c.DATA/'preferences.json').read_text(encoding='utf-8')).get('language')
-        return value if value in LANGUAGES else 'ru'
-    except (OSError,ValueError,AttributeError):return 'ru'
+        return value if value in LANGUAGES else 'en'
+    except (OSError,ValueError,AttributeError):return 'en'
 
 
 class Studio:
@@ -23,7 +23,7 @@ class Studio:
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
-        self._write('HD Recovery · локальная диагностика. Начните с проверки движка.')
+        self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
     def _tr(self,text):
         return TRANSLATIONS.get(text,{}).get(self._language,text)
     def set_language(self,language):
