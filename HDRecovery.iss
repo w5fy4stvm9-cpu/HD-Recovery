@@ -5,7 +5,7 @@ AppId={{CD41029C-21A7-49D8-BA32-D26CA72E88B2}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher=HD Recovery
-AppCopyright=Copyright (C) 2026 SalmanTSP (interface and automation)
+AppCopyright=Copyright (C) 2026 HD Recovery (interface and automation)
 DefaultDirName={localappdata}\Programs\HDRecovery
 DefaultGroupName=HD Recovery
 DisableProgramGroupPage=yes
@@ -25,14 +25,14 @@ VersionInfoProductVersion=1.2.2
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
-LicenseFile=agreement.txt
+LicenseFile=agreement.en.txt
 AppMutex=SRecovery.SalmanTSP.2026
 CloseApplications=no
 RestartApplications=no
 SetupLogging=yes
 [Languages]
-Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"; LicenseFile: "agreement.txt"
-Name: "english"; MessagesFile: "compiler:Default.isl"; LicenseFile: "agreement.en.txt"
+Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 [Files]
