@@ -204,7 +204,8 @@ class Studio:
         if not self._paths['ipsw']:self._find_ipsw()
         self._check()
     def agreement(self,language=None):
-        language=language if language in LANGUAGES else DEFAULT_LANGUAGE
+        # No argument means the source agreement, which is what the file set ships with.
+        language=language if language in LANGUAGES else i18n.catalog().source
         # The source language uses agreement.txt; a new language without its own file falls back to English.
         names=(['agreement.txt'] if language==i18n.catalog().source else [f'agreement.{language}.txt'])+['agreement.en.txt','agreement.txt']
         for name in names:
