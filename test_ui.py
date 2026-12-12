@@ -3,6 +3,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from app import Studio, ui_html
 from test_backupdata import build_backup
+from test_backup_types import add_rows, make_sms, make_calls
 import os
 import tempfile
 _tmp=tempfile.TemporaryDirectory()
@@ -12,10 +13,10 @@ s=Studio()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts}
+    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
-    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
@@ -63,6 +64,8 @@ with sync_playwright() as pw:
     p.locator('[data-console-clear]').click();p.wait_for_function("document.querySelectorAll('.console-entry').length===0")
     # Accounts and contacts: read out of a local backup the way the button reads them.
     backup=build_backup(Path(_tmp.name)/'backup', encrypted=False)
+    add_rows(backup,'HomeDomain','Library/SMS/sms.db',[('sms.db',make_sms)])
+    add_rows(backup,'HomeDomain','Library/CallHistoryDB/CallHistory.storedata',[('CallHistory.storedata',make_calls)])
     p.evaluate("window.__backup="+repr(str(backup)))
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),paths:{...(await window.bridge('state',[0])).paths,backup:window.__backup},busy:false})")
     p.locator('[data-page=backup]').click()
@@ -74,6 +77,28 @@ with sync_playwright() as pw:
     assert p.locator('.contact-row').count()==3
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     assert p.locator('[data-restore]').first.is_disabled(), 'reading a backup must not unlock a restore'
+    # The expanded reader: one checkbox per type, the size and count before anything is written,
+    # then one folder per type inside a single job folder.
+    p.locator('[data-page=backup]').click()
+    p.wait_for_selector('[data-backup-types] input[data-type=sms]')
+    assert p.locator('[data-backup-types] input').count()==9, p.locator('[data-backup-types] input').count()
+    assert p.locator('[data-backup-types] input:checked').count()==9
+    for key in ('accounts','contacts','photos','whatsapp','safari','notes','calendar'):
+        p.uncheck('[data-backup-types] input[data-type='+key+']')
+    p.locator('[data-backup-estimate]').click()
+    p.wait_for_selector('[data-backup-estimate-result] .type-row')
+    assert p.locator('[data-backup-estimate-result] .type-row').count()==2
+    estimate=p.locator('[data-backup-estimate-result]').inner_text()
+    assert 'SMS and iMessage' in estimate and 'Call history' in estimate, estimate
+    assert 'Items' in estimate and 'Size' in estimate and 'ready to export' in estimate, estimate
+    assert 'only an estimate' in estimate
+    assert list(Path(_tmp.name).glob('backup-*'))==[], 'an estimate must not write a job folder'
+    p.locator('[data-backup-export]').click()
+    p.wait_for_function("document.querySelector('[data-backup-export-result]').textContent.includes('Export folder')")
+    exported=p.locator('[data-backup-export-result]').inner_text()
+    assert 'Exported' in exported and 'Call history' in exported, exported
+    assert list(Path(_tmp.name).glob('backup-*/sms/sms.json')) and list(Path(_tmp.name).glob('backup-*/calls/calls.json'))
+    assert p.locator('[data-restore]').first.is_disabled(), 'exporting a backup must not unlock a restore'
     # Arabic: every run of digits and Latin identifiers must sit in its own LTR isolation,
     # or the bidi algorithm reorders a phone number and the technician reads it wrong.
     p.evaluate("window.__bidiLeaks=(sel)=>{const root=document.querySelector(sel);if(!root)return ['no such element: '+sel];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
@@ -86,6 +111,11 @@ with sync_playwright() as pw:
     p.wait_for_selector('.contact-row')
     leaks=p.evaluate("window.__bidiLeaks('[data-accounts-result]')")
     assert leaks==[], leaks
+    leaks=p.evaluate("window.__bidiLeaks('[data-backup-estimate-result]')")
+    assert leaks==[], leaks
+    leaks=p.evaluate("window.__bidiLeaks('[data-backup-export-result]')")
+    assert leaks==[], leaks
+    assert 'الصور والفيديو' in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     p.locator('[data-page=logcheck]').click()
     p.fill('#log-input','Product BuildVersion: 21C62\nCheckpoint FAILURE id: 0x6B4 result=1113: failed to restore APFS image\n')

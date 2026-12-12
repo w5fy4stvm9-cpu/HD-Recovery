@@ -1,4 +1,4 @@
-# SRecovery 1.5.0 — validation
+# SRecovery 1.6.0 — validation
 
 ## 1.5.0 — accounts and contacts from a backup, and the Commands tab
 

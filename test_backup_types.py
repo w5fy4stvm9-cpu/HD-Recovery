@@ -2,8 +2,10 @@
 import json
 import sqlite3
 import tempfile
+import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import backupdata
 import backupdata_types as types
@@ -181,6 +183,114 @@ class TestReadOnly(unittest.TestCase):
         source = (c.BASE / 'backupdata_types.py').read_text(encoding='utf-8')
         for name in ('launch_restore', 'standard_plan', 'revalidate', 'subprocess'):
             self.assertNotIn(name, source)
+
+
+class TestWindowWiring(unittest.TestCase):
+    """The window offers the types, estimates before writing, and exports one folder per type."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name) / 'backup'
+        build_backup(self.root, encrypted=False)
+        add_rows(self.root, 'HomeDomain', 'Library/SMS/sms.db', [('sms.db', make_sms)])
+        add_rows(self.root, 'HomeDomain', 'Library/CallHistoryDB/CallHistory.storedata',
+                 [('CallHistory.storedata', make_calls)])
+        self.data = Path(self._tmp.name) / 'appdata'
+        self.data.mkdir()
+        self._patch = patch.object(c, 'DATA', self.data)
+        self._patch.start()
+
+    def tearDown(self):
+        self._patch.stop()
+        self._tmp.cleanup()
+
+    def test_every_type_is_offered_with_a_label_in_the_interface_language(self):
+        from app import Studio
+        s = Studio()
+        offered = s.backup_types()
+        self.assertEqual([item['key'] for item in offered], types.keys())
+        self.assertEqual(len(offered), 9)
+        self.assertTrue(all(item['label'] for item in offered))
+        self.assertTrue(s.set_language('ar')['ok'])
+        arabic = [item['label'] for item in s.backup_types()]
+        self.assertEqual(arabic[2], 'الصور والفيديو')
+
+    def test_the_estimate_counts_only_the_chosen_types_and_writes_nothing(self):
+        from app import Studio
+        s = Studio()
+        answer = s.backup_survey(str(self.root), None, ['sms', 'calls'])
+        self.assertTrue(answer['ok'], answer)
+        result = answer['result']
+        self.assertEqual([item['key'] for item in result['types']], ['sms', 'calls'])
+        self.assertEqual(result['items'], 3)
+        self.assertGreater(result['bytes'], 0)
+        self.assertEqual(list(self.data.glob('backup-*')), [], 'an estimate must not write a job folder')
+
+    def test_an_export_writes_one_folder_per_type_inside_one_job_folder(self):
+        from app import Studio
+        s = Studio()
+        self.assertTrue(s.backup_export(str(self.root), None, ['sms', 'calls'])['ok'])
+        for _ in range(200):
+            if not s.state()['busy']:
+                break
+            time.sleep(0.05)
+        exported = s.state()['export']
+        self.assertFalse(exported['running'])
+        self.assertEqual([item['key'] for item in exported['types']], ['sms', 'calls'])
+        self.assertTrue(Path(exported['folder']).name.startswith('backup-'))
+        self.assertTrue((Path(exported['folder']) / 'sms' / 'sms.json').is_file())
+        self.assertTrue((Path(exported['folder']) / 'calls' / 'calls.json').is_file())
+        self.assertEqual(exported['items'], 3)
+
+    def test_progress_moves_across_the_chosen_types(self):
+        from app import Studio
+        s = Studio()
+        s._export_step(0, 2, 1, 2)
+        self.assertEqual(s.state()['progress'], 25)
+        s._export_step(1, 2, 0, 1)
+        self.assertEqual(s.state()['progress'], 50)
+
+    def test_an_export_that_skips_a_type_says_which_file(self):
+        from app import Studio
+        s = Studio()
+        self.assertTrue(s.backup_export(str(self.root), None, ['whatsapp'])['ok'])
+        for _ in range(200):
+            if not s.state()['busy']:
+                break
+            time.sleep(0.05)
+        exported = s.state()['export']
+        self.assertEqual(exported['types'][0]['key'], 'whatsapp')
+        self.assertEqual(exported['types'][0]['state'], 'missing')
+        self.assertEqual(exported['types'][0]['missing'][0]['file'], 'ChatStorage.sqlite')
+        self.assertEqual(list(Path(exported['folder']).glob('whatsapp/*.json')), [])
+
+    def test_a_locked_backup_is_an_answer_not_an_error(self):
+        locked = Path(self._tmp.name) / 'locked'
+        build_backup(locked, encrypted=True)
+        from app import Studio
+        s = Studio()
+        answer = s.backup_survey(str(locked), None, ['sms'])
+        self.assertTrue(answer['ok'])
+        self.assertTrue(answer['result']['locked'])
+        self.assertEqual(answer['result']['types'], [])
+        self.assertTrue(answer['result']['notes'])
+        answer = s.backup_export(str(locked), None, ['sms'])
+        self.assertTrue(answer['ok'])
+        self.assertTrue(answer['result']['locked'])
+        self.assertEqual(list(self.data.glob('backup-*')), [])
+
+    def test_a_folder_that_is_not_a_backup_is_refused(self):
+        from app import Studio
+        s = Studio()
+        answer = s.backup_survey(str(self.data), None, ['sms'])
+        self.assertFalse(answer['ok'])
+        self.assertTrue(answer['error'])
+
+    def test_no_type_chosen_is_refused(self):
+        from app import Studio
+        s = Studio()
+        self.assertFalse(s.backup_survey(str(self.root), None, [])['ok'])
+        self.assertFalse(s.backup_export(str(self.root), None, [])['ok'])
 
 
 if __name__ == '__main__':

@@ -58,6 +58,19 @@ TYPES = [
 MAX_ROWS = 20000
 MAX_BODY = 4000
 
+# The label for each type is a catalogue key: the interface translates it, the reader never does.
+LABELS = {
+    'accounts': 'Аккаунты',
+    'contacts': 'Контакты',
+    'photos': 'Фото и видео',
+    'whatsapp': 'WhatsApp',
+    'sms': 'Сообщения SMS и iMessage',
+    'calls': 'История вызовов',
+    'safari': 'История Safari',
+    'notes': 'Заметки',
+    'calendar': 'Календарь',
+}
+
 
 def spec(key):
     for entry in TYPES:
@@ -68,6 +81,10 @@ def spec(key):
 
 def keys():
     return [entry['key'] for entry in TYPES]
+
+def labelled():
+    """The types in the order they are offered, each with its catalogue label."""
+    return [{'key': entry['key'], 'label': LABELS[entry['key']]} for entry in TYPES]
 
 
 def _tables(connection):
