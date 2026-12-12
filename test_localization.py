@@ -295,3 +295,13 @@ class TestNoRawLiterals(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class LanguageShortCodes(unittest.TestCase):
+    """The switcher prints `short` beside each name, so it must be a code, not the name."""
+    def test_short_is_a_code_for_every_language(self):
+        import re
+        table = json.loads((Path(__file__).resolve().parent / 'translations.json').read_text(encoding='utf-8'))['languages']
+        for entry in table:
+            self.assertRegex(entry['short'], r'^[A-Z]{2,3}$', entry['code'])
+            self.assertEqual(entry['short'], entry['code'].upper(), entry['code'])

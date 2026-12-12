@@ -18,14 +18,14 @@
   {
    "code": "zh",
    "name": "中文",
-   "short": "中文",
+   "short": "ZH",
    "lang": "zh-Hans",
    "dir": "ltr"
   },
   {
    "code": "ar",
    "name": "العربية",
-   "short": "العربية",
+   "short": "AR",
    "lang": "ar",
    "dir": "rtl"
   },
