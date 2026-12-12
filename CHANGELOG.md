@@ -1,3 +1,9 @@
+## 1.11.2 - December 13, 2026
+Two fixes a user could see. Nothing else changed.
+
+- Light theme was broken on the Backups page and in every other component that had been styled for the dark palette alone: the nine backup type chips kept a dark background while their text turned dark too, and the backup password field was a dark bar on a white card. Each of those components now has both palettes, and a contrast sweep of every page in both themes reports no text pair under AA.
+- The sidebar did not fit the default 1400x900 window: its items measured more than the 768px panel, so from Firmware Center down, and the version and engine block, could not be reached. The window is the frame now and the sidebar scrolls inside it, with every item and the version block reachable at 1400x900 and at 1024 height.
+
 ## 1.11.1 - December 13, 2026
 One fix. The language list opened with the Arabic row's code on the opposite edge from the other six.
 
