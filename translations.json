@@ -3740,6 +3740,1256 @@
    "en": "Stopped here",
    "zh": "停在这里",
    "ar": "توقف هنا"
+  },
+  "Не удалось использовать AP nonce (предупреждение)": {
+   "en": "Failed to consume AP nonce (warning)",
+   "zh": "未能使用 AP nonce（警告）",
+   "ar": "تعذّر استخدام AP nonce (تحذير)"
+  },
+  "MAIN umask": {
+   "en": "MAIN umask",
+   "zh": "MAIN umask",
+   "ar": "MAIN umask"
+  },
+  "MAIN setvbuf": {
+   "en": "MAIN setvbuf",
+   "zh": "MAIN setvbuf",
+   "ar": "MAIN setvbuf"
+  },
+  "очистить переменную переназначения NAND": {
+   "en": "clear NAND remap variable",
+   "zh": "清除 NAND 重映射变量",
+   "ar": "مسح متغيّر إعادة تعيين NAND"
+  },
+  "скопировать информацию об оборудовании": {
+   "en": "copy hardware information",
+   "zh": "复制硬件信息",
+   "ar": "نسخ معلومات العتاد"
+  },
+  "создать контекст FDR (Factory Data Restore)": {
+   "en": "create FDR (Factory Data Restore) context",
+   "zh": "创建 FDR（出厂数据恢复）上下文",
+   "ar": "إنشاء سياق FDR (استعادة بيانات المصنع)"
+  },
+  "сохранить данные миграции модема": {
+   "en": "store baseband migration data",
+   "zh": "保存基带迁移数据",
+   "ar": "تخزين بيانات ترحيل المودم"
+  },
+  "обновить прошивку устройства (общий этап": {
+   "en": "update device firmware (general",
+   "zh": "更新设备固件（一般阶段",
+   "ar": "تحديث برنامج الجهاز (مرحلة عامة"
+  },
+  "СБОЙ — не удалось восстановить образ APFS": {
+   "en": "FAILURE - failed to restore APFS image",
+   "zh": "失败 — 无法恢复 APFS 镜像",
+   "ar": "فشل — تعذّرت استعادة صورة APFS"
+  },
+  "связано со сбоем APFS 0x06B4": {
+   "en": "related to 0x06B4 APFS failure",
+   "zh": "与 0x06B4 APFS 失败相关",
+   "ar": "مرتبط بفشل APFS في 0x06B4"
+  },
+  "начало инициализации модема": {
+   "en": "Baseband Init Start",
+   "zh": "基带初始化开始",
+   "ar": "بدء تهيئة المودم"
+  },
+  "рукопожатие с PMIC выполнено": {
+   "en": "PMIC handshake done",
+   "zh": "PMIC 握手完成",
+   "ar": "اكتملت مصافحة PMIC"
+  },
+  "прошивка X80 загружена": {
+   "en": "X80 FW loaded",
+   "zh": "X80 固件已加载",
+   "ar": "تم تحميل برنامج X80"
+  },
+  "обнаружение SIM": {
+   "en": "SIM detection",
+   "zh": "SIM 检测",
+   "ar": "كشف SIM"
+  },
+  "начало регистрации в NAS": {
+   "en": "NAS registration start",
+   "zh": "NAS 注册开始",
+   "ar": "بدء التسجيل في NAS"
+  },
+  "попытка RACH №1": {
+   "en": "RACH attempt #1",
+   "zh": "RACH 尝试 #1",
+   "ar": "محاولة RACH رقم 1"
+  },
+  "RRC подключён": {
+   "en": "RRC Connected",
+   "zh": "RRC 已连接",
+   "ar": "RRC متصل"
+  },
+  "контекст PDP в норме": {
+   "en": "PDP Context OK",
+   "zh": "PDP 上下文正常",
+   "ar": "سياق PDP سليم"
+  },
+  "Wi-Fi/USI готов": {
+   "en": "Wi-Fi/USI ready",
+   "zh": "Wi-Fi/USI 就绪",
+   "ar": "Wi-Fi/USI جاهز"
+  },
+  "настройка DRX": {
+   "en": "DRX config",
+   "zh": "DRX 配置",
+   "ar": "إعداد DRX"
+  },
+  "отчёт измерений": {
+   "en": "Measurement report",
+   "zh": "测量报告",
+   "ar": "تقرير القياسات"
+  },
+  "выбор кодека VoLTE": {
+   "en": "VoLTE codec select",
+   "zh": "VoLTE 编解码器选择",
+   "ar": "اختيار ترميز VoLTE"
+  },
+  "начало регистрации SIP": {
+   "en": "SIP register start",
+   "zh": "SIP 注册开始",
+   "ar": "بدء تسجيل SIP"
+  },
+  "SIP 200 OK": {
+   "en": "SIP 200 OK",
+   "zh": "SIP 200 OK",
+   "ar": "SIP 200 OK"
+  },
+  "канал IMS поднят": {
+   "en": "IMS bearer up",
+   "zh": "IMS 承载已建立",
+   "ar": "تم رفع حامل IMS"
+  },
+  "агрегация несущих 2CC": {
+   "en": "CA combo 2CC",
+   "zh": "载波聚合 2CC",
+   "ar": "تجميع الحوامل 2CC"
+  },
+  "добавление SCG": {
+   "en": "SCG addition",
+   "zh": "SCG 添加",
+   "ar": "إضافة SCG"
+  },
+  "NR NSA SCG": {
+   "en": "NR NSA SCG",
+   "zh": "NR NSA SCG",
+   "ar": "NR NSA SCG"
+  },
+  "скорость 860 Мбит/с": {
+   "en": "Throughput 860 Mbps",
+   "zh": "吞吐量 860 Mbps",
+   "ar": "معدّل النقل 860 Mbps"
+  },
+  "температура 42 °C": {
+   "en": "Temp 42 °C",
+   "zh": "温度 42 °C",
+   "ar": "الحرارة 42 °C"
+  },
+  "энергосбережение включено": {
+   "en": "Power save ON",
+   "zh": "省电已开启",
+   "ar": "توفير الطاقة مفعّل"
+  },
+  "длинный цикл DRX": {
+   "en": "DRX long cycle",
+   "zh": "DRX 长周期",
+   "ar": "دورة DRX الطويلة"
+  },
+  "освобождение RRC": {
+   "en": "RRC release",
+   "zh": "RRC 释放",
+   "ar": "تحرير RRC"
+  },
+  "режим ожидания": {
+   "en": "Idle mode",
+   "zh": "空闲模式",
+   "ar": "وضع الخمول"
+  },
+  "приём пейджинга": {
+   "en": "Paging RX",
+   "zh": "接收寻呼",
+   "ar": "استقبال النداء"
+  },
+  "перевыбор соты": {
+   "en": "Cell reselect",
+   "zh": "小区重选",
+   "ar": "إعادة اختيار الخلية"
+  },
+  "SNR 28 дБ": {
+   "en": "SNR 28 dB",
+   "zh": "SNR 28 dB",
+   "ar": "SNR 28 dB"
+  },
+  "RSRP -72 дБм": {
+   "en": "RSRP -72 dBm",
+   "zh": "RSRP -72 dBm",
+   "ar": "RSRP -72 dBm"
+  },
+  "без обрывов": {
+   "en": "No drop",
+   "zh": "无掉线",
+   "ar": "بلا انقطاع"
+  },
+  "сброс журнала": {
+   "en": "Log flush",
+   "zh": "日志刷新",
+   "ar": "تفريغ السجل"
+  },
+  "конец выборки": {
+   "en": "End of sample",
+   "zh": "样本结束",
+   "ar": "نهاية العيّنة"
+  },
+  "обновить прошивку ИК-контроллера (IR MCU)": {
+   "en": "update IR MCU firmware",
+   "zh": "更新红外 MCU 固件",
+   "ar": "تحديث برنامج متحكّم الأشعة تحت الحمراء"
+  },
+  "обновить прошивку Stockholm (NFC)": {
+   "en": "update Stockholm (NFC) firmware",
+   "zh": "更新 Stockholm（NFC）固件",
+   "ar": "تحديث برنامج Stockholm (NFC)"
+  },
+  "обновить TCON (контроллер синхронизации дисплея": {
+   "en": "update TCON (display timing controller",
+   "zh": "更新 TCON（显示时序控制器",
+   "ar": "تحديث TCON (متحكّم توقيت الشاشة"
+  },
+  "обновить компонент Orion": {
+   "en": "update Orion component",
+   "zh": "更新 Orion 组件",
+   "ar": "تحديث مكوّن Orion"
+  },
+  "обновить компонент Madea": {
+   "en": "update Madea component",
+   "zh": "更新 Madea 组件",
+   "ar": "تحديث مكوّن Madea"
+  },
+  "обновить Secure Element": {
+   "en": "update Secure Element",
+   "zh": "更新安全元件 (Secure Element)",
+   "ar": "تحديث العنصر الآمن"
+  },
+  "установить пакеты FUD (Firmware Update Daemon)": {
+   "en": "install FUD (Firmware Update Daemon) payloads",
+   "zh": "安装 FUD（固件更新守护进程）负载",
+   "ar": "تثبيت حِزم FUD (خدمة تحديث البرامج)"
+  },
+  "обновить контроллер USB-C": {
+   "en": "update USB-C controller",
+   "zh": "更新 USB-C 控制器",
+   "ar": "تحديث متحكّم USB-C"
+  },
+  "обновить компонент AHT": {
+   "en": "update AHT component",
+   "zh": "更新 AHT 组件",
+   "ar": "تحديث مكوّن AHT"
+  },
+  "обновить Savage (система Face ID / Pearl": {
+   "en": "update Savage (Face ID / Pearl system",
+   "zh": "更新 Savage（Face ID / Pearl 系统",
+   "ar": "تحديث Savage (نظام Face ID / Pearl"
+  },
+  "обновить компонент Peppy": {
+   "en": "update Peppy component",
+   "zh": "更新 Peppy 组件",
+   "ar": "تحديث مكوّن Peppy"
+  },
+  "обновить компонент Nitrogen": {
+   "en": "update Nitrogen component",
+   "zh": "更新 Nitrogen 组件",
+   "ar": "تحديث مكوّن Nitrogen"
+  },
+  "обновить прошивку Rose (U1/UWB)": {
+   "en": "update Rose (U1/UWB) firmware",
+   "zh": "更新 Rose（U1/UWB）固件",
+   "ar": "تحديث برنامج Rose (U1/UWB)"
+  },
+  "обновить компонент Veridian": {
+   "en": "update Veridian component",
+   "zh": "更新 Veridian 组件",
+   "ar": "تحديث مكوّن Veridian"
+  },
+  "обновить EAN (связано с данными завода": {
+   "en": "update EAN (Factory data related",
+   "zh": "更新 EAN（与出厂数据相关",
+   "ar": "تحديث EAN (مرتبط ببيانات المصنع"
+  },
+  "обновить компонент / прошивку Fillmore": {
+   "en": "update Fillmore component / firmware",
+   "zh": "更新 Fillmore 组件 / 固件",
+   "ar": "تحديث مكوّن / برنامج Fillmore"
+  },
+  "обновить Apple TCON": {
+   "en": "update Apple TCON",
+   "zh": "更新 Apple TCON",
+   "ar": "تحديث Apple TCON"
+  },
+  "обновить retimer USB-C": {
+   "en": "update USB-C retimer",
+   "zh": "更新 USB-C 重定时器",
+   "ar": "تحديث مُعيد توقيت USB-C"
+  },
+  "убедиться, что данные FDR EAN готовы": {
+   "en": "ensure FDR EAN data is ready",
+   "zh": "确认 FDR EAN 数据就绪",
+   "ar": "التأكّد من جاهزية بيانات FDR EAN"
+  },
+  "подготовить данные FDR EAN к обновлению": {
+   "en": "stage FDR EAN data for update",
+   "zh": "为更新准备 FDR EAN 数据",
+   "ar": "تهيئة بيانات FDR EAN للتحديث"
+  },
+  "обновить прошивку модема": {
+   "en": "update baseband modem firmware",
+   "zh": "更新基带固件",
+   "ar": "تحديث برنامج المودم"
+  },
+  "обновить компонент ACE3": {
+   "en": "update ACE3 component",
+   "zh": "更新 ACE3 组件",
+   "ar": "تحديث مكوّن ACE3"
+  },
+  "обновить компонент Canary": {
+   "en": "update Canary component",
+   "zh": "更新 Canary 组件",
+   "ar": "تحديث مكوّن Canary"
+  },
+  "обновить Manta MCU": {
+   "en": "update Manta MCU",
+   "zh": "更新 Manta MCU",
+   "ar": "تحديث Manta MCU"
+  },
+  "обновить компонент Vinyl": {
+   "en": "update Vinyl component",
+   "zh": "更新 Vinyl 组件",
+   "ar": "تحديث مكوّن Vinyl"
+  },
+  "обновить прошивку Centauri (модем Apple C2)": {
+   "en": "update Centauri (Apple C2 modem) firmware",
+   "zh": "更新 Centauri（Apple C2 基带）固件",
+   "ar": "تحديث برنامج Centauri (مودم Apple C2)"
+  },
+  "обновить Apple TCON UART": {
+   "en": "update Apple TCON UART",
+   "zh": "更新 Apple TCON UART",
+   "ar": "تحديث Apple TCON UART"
+  },
+  "ожидание завершения обновления USB-C": {
+   "en": "await USB-C update completion",
+   "zh": "等待 USB-C 更新完成",
+   "ar": "انتظار اكتمال تحديث USB-C"
+  },
+  "ожидание завершения обновления TCON": {
+   "en": "await TCON update completion",
+   "zh": "等待 TCON 更新完成",
+   "ar": "انتظار اكتمال تحديث TCON"
+  },
+  "ожидание завершения обновления Orion": {
+   "en": "await Orion update completion",
+   "zh": "等待 Orion 更新完成",
+   "ar": "انتظار اكتمال تحديث Orion"
+  },
+  "ожидание завершения обновления Peppy": {
+   "en": "await Peppy update completion",
+   "zh": "等待 Peppy 更新完成",
+   "ar": "انتظار اكتمال تحديث Peppy"
+  },
+  "ожидание завершения обновления Nitrogen": {
+   "en": "await Nitrogen update completion",
+   "zh": "等待 Nitrogen 更新完成",
+   "ar": "انتظار اكتمال تحديث Nitrogen"
+  },
+  "ожидание обновления старого модема": {
+   "en": "await legacy baseband update",
+   "zh": "等待旧版基带更新",
+   "ar": "انتظار تحديث المودم القديم"
+  },
+  "ожидание завершения обновления модема": {
+   "en": "await baseband update completion",
+   "zh": "等待基带更新完成",
+   "ar": "انتظار اكتمال تحديث المودم"
+  },
+  "ожидание завершения обновления Veridian": {
+   "en": "await Veridian update completion",
+   "zh": "等待 Veridian 更新完成",
+   "ar": "انتظار اكتمال تحديث Veridian"
+  },
+  "ожидание завершения обновления Vinyl": {
+   "en": "await Vinyl update completion",
+   "zh": "等待 Vinyl 更新完成",
+   "ar": "انتظار اكتمال تحديث Vinyl"
+  },
+  "ожидание завершения обновления Rose": {
+   "en": "await Rose update completion",
+   "zh": "等待 Rose 更新完成",
+   "ar": "انتظار اكتمال تحديث Rose"
+  },
+  "ожидание завершения обновления Secure Element": {
+   "en": "await Secure Element update completion",
+   "zh": "等待安全元件更新完成",
+   "ar": "انتظار اكتمال تحديث العنصر الآمن"
+  },
+  "ожидание завершения обновления Stockholm": {
+   "en": "await Stockholm update completion",
+   "zh": "等待 Stockholm 更新完成",
+   "ar": "انتظار اكتمال تحديث Stockholm"
+  },
+  "ожидание завершения обновления Manta MCU": {
+   "en": "await Manta MCU update completion",
+   "zh": "等待 Manta MCU 更新完成",
+   "ar": "انتظار اكتمال تحديث Manta MCU"
+  },
+  "ожидание завершения обновления Apple TCON": {
+   "en": "await Apple TCON update completion",
+   "zh": "等待 Apple TCON 更新完成",
+   "ar": "انتظار اكتمال تحديث Apple TCON"
+  },
+  "после восстановления отсутствует программатор Mav25 / X80 (семейство iPhone 17)": {
+   "en": "Mav25 / X80 programmer missing after restore (iPhone 17 family)",
+   "zh": "恢复后缺少 Mav25 / X80 编程器（iPhone 17 系列）",
+   "ar": "برنامج Mav25 / X80 غير موجود بعد الاستعادة (عائلة iPhone 17)"
+  },
+  "обновление Savage после запечатывания тома": {
+   "en": "Savage post-seal update",
+   "zh": "Savage 封存后更新",
+   "ar": "تحديث Savage بعد الإغلاق"
+  },
+  "ранний этап (до RootTicket)": {
+   "en": "early stage (pre-RootTicket)",
+   "zh": "早期阶段（RootTicket 之前）",
+   "ar": "مرحلة مبكّرة (قبل RootTicket)"
+  },
+  "ранний этап / подготовка RootTicket": {
+   "en": "early stage / RootTicket prep",
+   "zh": "早期阶段 / RootTicket 准备",
+   "ar": "مرحلة مبكّرة / تحضير RootTicket"
+  },
+  "после NORData / начало файловой системы": {
+   "en": "after NORData / early filesystem",
+   "zh": "NORData 之后 / 早期文件系统",
+   "ar": "بعد NORData / بداية نظام الملفات"
+  },
+  "связано с RootTicket": {
+   "en": "RootTicket related",
+   "zh": "与 RootTicket 相关",
+   "ar": "مرتبط بـ RootTicket"
+  },
+  "середина восстановления": {
+   "en": "mid-restore stage",
+   "zh": "恢复中段",
+   "ar": "منتصف الاستعادة"
+  },
+  "этап восстановления Recovery OS (родительский": {
+   "en": "Recovery OS restore stage (parent",
+   "zh": "Recovery OS 恢复阶段（上级",
+   "ar": "مرحلة استعادة Recovery OS (الأصلية"
+  },
+  "изменить размер основного контейнера файловой системы": {
+   "en": "resize main filesystem container",
+   "zh": "调整主文件系统容器大小",
+   "ar": "تغيير حجم حاوية نظام الملفات الرئيسية"
+  },
+  "создать контейнер Recovery OS": {
+   "en": "create Recovery OS container",
+   "zh": "创建 Recovery OS 容器",
+   "ar": "إنشاء حاوية Recovery OS"
+  },
+  "создать том / файловую систему Recovery OS": {
+   "en": "create Recovery OS volume / filesystem",
+   "zh": "创建 Recovery OS 卷 / 文件系统",
+   "ar": "إنشاء مجلد / نظام ملفات Recovery OS"
+  },
+  "проверка тома Recovery OS (fsck)": {
+   "en": "fsck Recovery OS volume",
+   "zh": "检查 Recovery OS 卷（fsck）",
+   "ar": "فحص مجلد Recovery OS (fsck)"
+  },
+  "смонтировать файловую систему Recovery OS": {
+   "en": "mount Recovery OS filesystem",
+   "zh": "挂载 Recovery OS 文件系统",
+   "ar": "تركيب نظام ملفات Recovery OS"
+  },
+  "получить / установить файлы Recovery OS": {
+   "en": "get / install Recovery OS files",
+   "zh": "获取 / 安装 Recovery OS 文件",
+   "ar": "جلب / تثبيت ملفات Recovery OS"
+  },
+  "получить / отправить образ Recovery OS": {
+   "en": "get / send Recovery OS image",
+   "zh": "获取 / 发送 Recovery OS 镜像",
+   "ar": "جلب / إرسال صورة Recovery OS"
+  },
+  "обработка версии Recovery OS": {
+   "en": "Recovery OS version handling",
+   "zh": "Recovery OS 版本处理",
+   "ar": "معالجة إصدار Recovery OS"
+  },
+  "очистка тома Recovery OS": {
+   "en": "cleanup Recovery OS volume",
+   "zh": "清理 Recovery OS 卷",
+   "ar": "تنظيف مجلد Recovery OS"
+  },
+  "связано с файловой системой": {
+   "en": "filesystem related",
+   "zh": "与文件系统相关",
+   "ar": "مرتبط بنظام الملفات"
+  },
+  "файловая система / тома": {
+   "en": "filesystem / volumes",
+   "zh": "文件系统 / 卷",
+   "ar": "نظام الملفات / المجلدات"
+  },
+  "проверка файловых систем": {
+   "en": "checking filesystems",
+   "zh": "正在检查文件系统",
+   "ar": "جارٍ فحص أنظمة الملفات"
+  },
+  "C2 BootROM": {
+   "en": "C2 BootROM",
+   "zh": "C2 BootROM",
+   "ar": "C2 BootROM"
+  },
+  "прошивка C2 FW1 (Sakura) загружена": {
+   "en": "C2 FW1 (Sakura) loaded",
+   "zh": "C2 FW1（Sakura）固件已加载",
+   "ar": "تم تحميل برنامج C2 FW1 (Sakura)"
+  },
+  "инициализация PHY mmWave": {
+   "en": "mmWave PHY Init",
+   "zh": "毫米波 PHY 初始化",
+   "ar": "تهيئة PHY للموجات المليمترية"
+  },
+  "рукопожатие PMIC-BB": {
+   "en": "PMIC-BB handshake",
+   "zh": "PMIC-BB 握手",
+   "ar": "مصافحة PMIC-BB"
+  },
+  "сертификат Secure Boot": {
+   "en": "Secure Boot cert",
+   "zh": "安全启动证书",
+   "ar": "شهادة الإقلاع الآمن"
+  },
+  "подключение NAS-5G SA": {
+   "en": "NAS-5G SA attach",
+   "zh": "NAS-5G SA 接入",
+   "ar": "اتصال NAS-5G SA"
+  },
+  "переход на NSA": {
+   "en": "fallback to NSA",
+   "zh": "回落到 NSA",
+   "ar": "الرجوع إلى NSA"
+  },
+  "калибровка C2-RF": {
+   "en": "C2-RF calibration",
+   "zh": "C2-RF 校准",
+   "ar": "معايرة C2-RF"
+  },
+  "Wi-Fi 7 Apple N2 готов": {
+   "en": "Wi-Fi 7 Apple N2 ready",
+   "zh": "Wi-Fi 7 Apple N2 就绪",
+   "ar": "Wi-Fi 7 Apple N2 جاهز"
+  },
+  "конец выборки C2": {
+   "en": "End of C2 sample",
+   "zh": "C2 样本结束",
+   "ar": "نهاية عيّنة C2"
+  },
+  "C1 BootROM": {
+   "en": "C1 BootROM",
+   "zh": "C1 BootROM",
+   "ar": "C1 BootROM"
+  },
+  "прошивка C1 (Orion) загружена": {
+   "en": "C1 FW (Orion) loaded",
+   "zh": "C1（Orion）固件已加载",
+   "ar": "تم تحميل برنامج C1 (Orion)"
+  },
+  "инициализация PHY Sub-6": {
+   "en": "Sub-6 PHY Init",
+   "zh": "Sub-6 PHY 初始化",
+   "ar": "تهيئة PHY لنطاق Sub-6"
+  },
+  "скорость 420 Мбит/с": {
+   "en": "Throughput 420 Mbps",
+   "zh": "吞吐量 420 Mbps",
+   "ar": "معدّل النقل 420 Mbps"
+  },
+  "конец выборки C1": {
+   "en": "End of C1 sample",
+   "zh": "C1 样本结束",
+   "ar": "نهاية عيّنة C1"
+  },
+  "поздняя правка /var": {
+   "en": "late fixup /var stage",
+   "zh": "后期修正 /var 阶段",
+   "ar": "مرحلة إصلاح /var المتأخّرة"
+  },
+  "поздний этап правки": {
+   "en": "late fixup stage",
+   "zh": "后期修正阶段",
+   "ar": "مرحلة الإصلاح المتأخّرة"
+  },
+  "поздний этап правки (иногда зависает)": {
+   "en": "late fixup stage (sometimes hangs)",
+   "zh": "后期修正阶段（有时卡住）",
+   "ar": "مرحلة الإصلاح المتأخّرة (قد تتوقّف أحيانًا)"
+  },
+  "СБОЙ: не удалось запечатать системный том": {
+   "en": "FAILURE: failed to seal system volume",
+   "zh": "失败：无法封存系统卷",
+   "ar": "فشل: تعذّر إغلاق مجلد النظام"
+  },
+  "задать команду загрузки": {
+   "en": "set boot command",
+   "zh": "设置启动命令",
+   "ar": "ضبط أمر الإقلاع"
+  },
+  "СБОЙ: не удалось установить splat": {
+   "en": "FAILURE: failed to install splat",
+   "zh": "失败：无法安装 splat",
+   "ar": "فشل: تعذّر تثبيت splat"
+  },
+  "согласовать версию протокола восстановления между ПК и устройством": {
+   "en": "negotiate restore protocol version between host and device",
+   "zh": "在主机与设备之间协商恢复协议版本",
+   "ar": "التوافق على إصدار بروتوكول الاستعادة بين الحاسوب والجهاز"
+  },
+  "скопировать параметры восстановления (CreateFilesystemPartitions, UUID, PersonalizedDuringPreflight и др.": {
+   "en": "copy restore options (CreateFilesystemPartitions, UUID, PersonalizedDuringPreflight, etc.",
+   "zh": "复制恢复参数（CreateFilesystemPartitions、UUID、PersonalizedDuringPreflight 等",
+   "ar": "نسخ خيارات الاستعادة (CreateFilesystemPartitions وUUID وPersonalizedDuringPreflight وغيرها"
+  },
+  "применить правила проверки USB-C Retimer и DFU": {
+   "en": "enforce USB-C Retimer + DFU check rules",
+   "zh": "执行 USB-C 重定时器与 DFU 检查规则",
+   "ar": "تطبيق قواعد فحص USB-C Retimer وDFU"
+  },
+  "применить сетевую конфигурацию при восстановлении": {
+   "en": "apply / enforce network configuration during restore",
+   "zh": "在恢复过程中应用网络配置",
+   "ar": "تطبيق إعدادات الشبكة أثناء الاستعادة"
+  },
+  "обновить / перемонтировать корневую файловую систему в начале восстановления": {
+   "en": "update / remount root filesystem during early restore init",
+   "zh": "在恢复初期更新 / 重新挂载根文件系统",
+   "ar": "تحديث / إعادة تركيب نظام الملفات الجذري في بداية الاستعادة"
+  },
+  "отключить аппаратный и программный watchdog на время восстановления": {
+   "en": "disable hardware/software watchdog during restore",
+   "zh": "恢复期间关闭硬件/软件看门狗",
+   "ar": "تعطيل مراقب العتاد والبرنامج أثناء الاستعادة"
+  },
+  "сбросить индикатор хода восстановления на 0%": {
+   "en": "set restore progress indicator to 0%",
+   "zh": "将恢复进度指示器归零到 0%",
+   "ar": "تصفير مؤشّر تقدّم الاستعادة إلى 0%"
+  },
+  "запустить поток контроля заряда (gas gauge)": {
+   "en": "start gas gauge (battery monitoring) thread",
+   "zh": "启动电量计（电池监控）线程",
+   "ar": "بدء خيط مراقبة البطارية (gas gauge)"
+  },
+  "ожидать подключения клиента журнала": {
+   "en": "listen for incoming log client connection",
+   "zh": "监听日志客户端连接",
+   "ar": "الاستماع لاتصال عميل السجل"
+  },
+  "создать слушающий сокет для связи восстановления": {
+   "en": "create listen socket for restore communication",
+   "zh": "为恢复通信创建监听套接字",
+   "ar": "إنشاء مقبس استماع لتواصل الاستعادة"
+  },
+  "включить USB-интерфейс в режиме восстановления": {
+   "en": "enable USB interface in restore mode",
+   "zh": "在恢复模式下启用 USB 接口",
+   "ar": "تفعيل واجهة USB في وضع الاستعادة"
+  },
+  "установить кеш ядра": {
+   "en": "install kernel cache",
+   "zh": "安装内核缓存",
+   "ar": "تثبيت ذاكرة النواة المؤقّتة"
+  },
+  "изменить постоянные boot-args": {
+   "en": "modify persistent boot-args",
+   "zh": "修改持久化 boot-args",
+   "ar": "تعديل boot-args الدائمة"
+  },
+  "записать переменные NVRAM": {
+   "en": "set NVRAM variables",
+   "zh": "设置 NVRAM 变量",
+   "ar": "ضبط متغيّرات NVRAM"
+  },
+  "задать задержку автозагрузки": {
+   "en": "set autoboot delay",
+   "zh": "设置自动启动延时",
+   "ar": "ضبط تأخير الإقلاع التلقائي"
+  },
+  "отмонтировать файловые системы": {
+   "en": "unmount filesystems",
+   "zh": "卸载文件系统",
+   "ar": "فصل أنظمة الملفات"
+  },
+  "проверить смонтированные тома": {
+   "en": "check mounted volumes",
+   "zh": "检查已挂载的卷",
+   "ar": "فحص المجلدات المركّبة"
+  },
+  "задать TDM (Trusted Device Mode": {
+   "en": "set TDM (Trusted Device Mode / related",
+   "zh": "设置 TDM（Trusted Device Mode",
+   "ar": "ضبط TDM (وضع الجهاز الموثوق"
+  },
+  "создать снимок системы": {
+   "en": "create system snapshot",
+   "zh": "创建系统快照",
+   "ar": "إنشاء لقطة للنظام"
+  },
+  "заполнить том Preboot": {
+   "en": "populate Preboot volume",
+   "zh": "填充 Preboot 卷",
+   "ar": "تعبئة مجلد Preboot"
+  },
+  "задать однократную команду загрузки": {
+   "en": "set one-time boot command",
+   "zh": "设置一次性启动命令",
+   "ar": "ضبط أمر إقلاع لمرّة واحدة"
+  },
+  "разделить том данных": {
+   "en": "split data volume",
+   "zh": "拆分数据卷",
+   "ar": "تقسيم مجلد البيانات"
+  },
+  "зафиксировать временную точку": {
+   "en": "commit temporary checkpoint",
+   "zh": "提交临时检查点",
+   "ar": "تثبيت نقطة تحقّق مؤقّتة"
+  },
+  "преобразовать тома EDS": {
+   "en": "convert EDS volumes",
+   "zh": "转换 EDS 卷",
+   "ar": "تحويل مجلدات EDS"
+  },
+  "подготовить разделение данных": {
+   "en": "prepare data split",
+   "zh": "准备数据拆分",
+   "ar": "تحضير تقسيم البيانات"
+  },
+  "перенести пользовательские fsevents": {
+   "en": "migrate user fsevents",
+   "zh": "迁移用户 fsevents",
+   "ar": "ترحيل fsevents الخاصة بالمستخدم"
+  },
+  "подтвердить восстановление (attest)": {
+   "en": "attest restore",
+   "zh": "认证恢复（attest）",
+   "ar": "توثيق الاستعادة (attest)"
+  },
+  "записать сведения о системе для NERD": {
+   "en": "write OS info for NERD",
+   "zh": "写入 NERD 所需的系统信息",
+   "ar": "كتابة معلومات النظام الخاصة بـ NERD"
+  },
+  "установить кеш ядра (этап E": {
+   "en": "install kernel cache (E-stage",
+   "zh": "安装内核缓存（E 阶段",
+   "ar": "تثبيت ذاكرة النواة المؤقّتة (مرحلة E"
+  },
+  "установить DeviceTree": {
+   "en": "install DeviceTree",
+   "zh": "安装 DeviceTree",
+   "ar": "تثبيت DeviceTree"
+  },
+  "записать тикет": {
+   "en": "write ticket",
+   "zh": "写入票据",
+   "ar": "كتابة التذكرة"
+  },
+  "установить хеш корня": {
+   "en": "install root hash",
+   "zh": "安装根哈希",
+   "ar": "تثبيت بصمة الجذر"
+  },
+  "исправить переменные": {
+   "en": "fixup variables",
+   "zh": "修正变量",
+   "ar": "إصلاح المتغيّرات"
+  },
+  "восстановить журналы OTA": {
+   "en": "restore OTA logs",
+   "zh": "恢复 OTA 日志",
+   "ar": "استعادة سجلات OTA"
+  },
+  "создать точки монтирования разделов": {
+   "en": "create partition mount points",
+   "zh": "创建分区挂载点",
+   "ar": "إنشاء نقاط تركيب الأقسام"
+  },
+  "создать production DCRT": {
+   "en": "create production DCRT",
+   "zh": "创建 production DCRT",
+   "ar": "إنشاء production DCRT"
+  },
+  "финальная проверка тома Recovery OS (fsck)": {
+   "en": "final fsck on Recovery OS volume",
+   "zh": "对 Recovery OS 卷做最终 fsck",
+   "ar": "فحص fsck نهائي لمجلد Recovery OS"
+  },
+  "отмонтировать файловую систему Recovery OS": {
+   "en": "unmount Recovery OS filesystem",
+   "zh": "卸载 Recovery OS 文件系统",
+   "ar": "فصل نظام ملفات Recovery OS"
+  },
+  "восстановить и инвертировать Recovery OS": {
+   "en": "restore and invert Recovery OS",
+   "zh": "恢复并反转 Recovery OS",
+   "ar": "استعادة Recovery OS وعكسها"
+  },
+  "обновить root ticket Recovery OS": {
+   "en": "update Recovery OS root ticket",
+   "zh": "更新 Recovery OS 根票据",
+   "ar": "تحديث تذكرة جذر Recovery OS"
+  },
+  "записать тикет Recovery OS": {
+   "en": "write Recovery OS ticket",
+   "zh": "写入 Recovery OS 票据",
+   "ar": "كتابة تذكرة Recovery OS"
+  },
+  "получить дополнительные файлы iBoot для Recovery OS": {
+   "en": "get Recovery OS iBoot additional files",
+   "zh": "获取 Recovery OS 的 iBoot 附加文件",
+   "ar": "جلب ملفات iBoot الإضافية لـ Recovery OS"
+  },
+  "записать прошивку Recovery": {
+   "en": "write Recovery firmware",
+   "zh": "写入 Recovery 固件",
+   "ar": "كتابة برنامج Recovery"
+  },
+  "отправка BasebandData / передача данных модема": {
+   "en": "Sending BasebandData / Handoff Baseband Data",
+   "zh": "发送 BasebandData / 交接基带数据",
+   "ar": "إرسال BasebandData / تسليم بيانات المودم"
+  },
+  "сбой обновления Rose": {
+   "en": "Rose Updater Failure",
+   "zh": "Rose 更新器失败",
+   "ar": "فشل محدّث Rose"
+  },
+  "МОДЕМ (BASEBAND)": {
+   "en": "BASEBAND / MODEM",
+   "zh": "基带 / 调制解调器",
+   "ar": "المودم (Baseband)"
+  },
+  "МОДЕМ BASEBAND C1": {
+   "en": "BASEBAND MODEM C1",
+   "zh": "基带调制解调器 C1",
+   "ar": "مودم Baseband C1"
+  },
+  "МОДЕМ BASEBAND C2": {
+   "en": "BASEBAND MODEM C2",
+   "zh": "基带调制解调器 C2",
+   "ar": "مودم Baseband C2"
+  },
+  "МОДЕМ BASEBAND X80": {
+   "en": "BASEBAND MODEM X80",
+   "zh": "基带调制解调器 X80",
+   "ar": "مودم Baseband X80"
+  },
+  "ОБНОВЛЕНИЕ ПРОШИВОК": {
+   "en": "FIRMWARE UPDATE",
+   "zh": "固件更新",
+   "ar": "تحديث البرامج"
+  },
+  "ПАМЯТЬ NAND": {
+   "en": "NAND STORAGE",
+   "zh": "NAND 存储",
+   "ar": "ذاكرة NAND"
+  },
+  "RECOVERY OS": {
+   "en": "RECOVERY OS",
+   "zh": "Recovery OS",
+   "ar": "Recovery OS"
+  },
+  "СИСТЕМА ВОССТАНОВЛЕНИЯ": {
+   "en": "RESTORE SYSTEM",
+   "zh": "恢复系统",
+   "ar": "نظام الاستعادة"
+  },
+  "СИСТЕМА ВОССТАНОВЛЕНИЯ / APFS": {
+   "en": "RESTORE SYSTEM / APFS",
+   "zh": "恢复系统 / APFS",
+   "ar": "نظام الاستعادة / APFS"
+  },
+  "СИСТЕМА ВОССТАНОВЛЕНИЯ + МОДЕМ": {
+   "en": "RESTORE SYSTEM BASEBAND",
+   "zh": "恢复系统 + 基带",
+   "ar": "نظام الاستعادة والمودم"
+  },
+  "Высокая": {
+   "en": "High",
+   "zh": "高",
+   "ar": "عالية"
+  },
+  "Подтверждено": {
+   "en": "Confirmed",
+   "zh": "已确认",
+   "ar": "مؤكّد"
+  },
+  "Средняя": {
+   "en": "Medium",
+   "zh": "中",
+   "ar": "متوسّطة"
+  },
+  "ядро CPU — инициализация ARM TrustZone": {
+   "en": "CPU Kernel — Initialize ARM TrustZone",
+   "zh": "CPU 内核 — 初始化 ARM TrustZone",
+   "ar": "نواة CPU — تهيئة ARM TrustZone"
+  },
+  "X80 — начало инициализации модема": {
+   "en": "X80 — Baseband Init Start",
+   "zh": "X80 — 基带初始化开始",
+   "ar": "X80 — بدء تهيئة المودم"
+  },
+  "диагностическая паника — паника системы": {
+   "en": "Diagnostic Panic — System Panic",
+   "zh": "诊断恐慌 — 系统恐慌",
+   "ar": "انهيار تشخيصي — انهيار النظام"
+  },
+  "C2 — C2 BootROM": {
+   "en": "C2 — C2 BootROM",
+   "zh": "C2 — C2 BootROM",
+   "ar": "C2 — C2 BootROM"
+  },
+  "поздний этап / запись ФС": {
+   "en": "Late / Writing FS",
+   "zh": "后期 / 写入文件系统",
+   "ar": "متأخّرة / كتابة نظام الملفات"
+  },
+  "NAND / прошивка / USB": {
+   "en": "NAND / Firmware / USB",
+   "zh": "NAND / 固件 / USB",
+   "ar": "NAND / البرنامج / USB"
+  },
+  "result=1113 — не удалось восстановить образ APFS. 3uTools показывает Error 1113 или -1113. Обычно перед этим идёт ASR Sent 0 of 131072 bytes (сбой NAND/USB). В некоторых инструментах связано с семейством Error 14.": {
+   "en": "result=1113 = failed to restore APFS image. 3uTools shows Error 1113 or -1113. Often preceded by ASR Sent 0 of 131072 bytes (NAND/USB drop). Also linked to Error 14 family in some tools.",
+   "zh": "result=1113 表示恢复 APFS 镜像失败。3uTools 显示 Error 1113 或 -1113。通常前面会出现 ASR Sent 0 of 131072 bytes（NAND/USB 掉线）。部分工具将其归入 Error 14 系列。",
+   "ar": "result=1113 يعني فشل استعادة صورة APFS. يعرض 3uTools الخطأ Error 1113 أو -1113. غالبًا يسبقه ASR Sent 0 of 131072 bytes (انقطاع NAND/USB). ويربطه بعض الأدوات بعائلة Error 14."
+  },
+  "поздний этап": {
+   "en": "Late",
+   "zh": "后期",
+   "ar": "متأخّرة"
+  },
+  "NAND / прошивка": {
+   "en": "NAND / Firmware",
+   "zh": "NAND / 固件",
+   "ar": "NAND / البرنامج"
+  },
+  "родственная точка 0x06B4; то же семейство Error 14": {
+   "en": "Sister checkpoint to 0x06B4; same Error 14 family",
+   "zh": "与 0x06B4 同组检查点；同属 Error 14 系列",
+   "ar": "نقطة تحقّق شقيقة لـ 0x06B4؛ نفس عائلة Error 14"
+  },
+  "ближе к концу": {
+   "en": "Near end",
+   "zh": "接近结束",
+   "ar": "قرب النهاية"
+  },
+  "запечатывание системного тома": {
+   "en": "System Volume Seal",
+   "zh": "系统卷封存",
+   "ar": "إغلاق مجلد النظام"
+  },
+  "прямой сбой запечатывания системного тома → CFError 6": {
+   "en": "Direct failure of sealing system volume → CFError 6",
+   "zh": "封存系统卷直接失败 → CFError 6",
+   "ar": "فشل مباشر في إغلاق مجلد النظام → CFError 6"
+  },
+  "~80% или после зоны модема": {
+   "en": "~80% or after BB zone",
+   "zh": "约 80% 或基带区之后",
+   "ar": "~80% أو بعد منطقة المودم"
+  },
+  "программатор модема / EEPROM": {
+   "en": "Baseband Programmer / EEPROM",
+   "zh": "基带编程器 / EEPROM",
+   "ar": "مبرمج المودم / EEPROM"
+  },
+  "внутренний программатор модема отсутствует. После восстановления связь есть, но персонализация модема не проходит → No Service": {
+   "en": "Internal BB programmer missing. After restore connection OK but BB personalization fails → No Service",
+   "zh": "内部基带编程器缺失。恢复后连接正常，但基带个性化失败 → 无服务",
+   "ar": "مبرمج المودم الداخلي مفقود. بعد الاستعادة يكون الاتصال سليمًا لكن تخصيص المودم يفشل → لا خدمة"
+  },
+  "зона модема": {
+   "en": "BB zone",
+   "zh": "基带区",
+   "ar": "منطقة المودم"
+  },
+  "модем X80": {
+   "en": "X80 Baseband",
+   "zh": "X80 基带",
+   "ar": "مودم X80"
+  },
+  "связано с семейством 0x132A на пути 17 Pro / X80": {
+   "en": "Related to 0x132A family on 17 Pro / X80 path",
+   "zh": "与 17 Pro / X80 路径上的 0x132A 系列相关",
+   "ar": "مرتبط بعائلة 0x132A في مسار 17 Pro / X80"
+  },
+  "середина — конец": {
+   "en": "Mid-late",
+   "zh": "中后期",
+   "ar": "منتصف متأخّر"
+  },
+  "splat / система": {
+   "en": "Splat / System",
+   "zh": "splat / 系统",
+   "ar": "splat / النظام"
+  },
+  "result=100 — не удалось предвыделить место (Cryptex1/SystemOS). Публичный отпечаток Error 100 — 06A6.0064. Свободное место в настройках часто включает выгружаемые данные, которые нельзя использовать для записи Cryptex.": {
+   "en": "result=100 = Failed preallocation due to space (Cryptex1/SystemOS). Public Error 100 fingerprint is 06A6.0064. Free space in Settings often includes purgeable data that cannot be used for the Cryptex write.",
+   "zh": "result=100 表示因空间不足预分配失败（Cryptex1/SystemOS）。公开的 Error 100 指纹为 06A6.0064。设置里显示的空闲空间常包含可清除数据，无法用于写入 Cryptex。",
+   "ar": "result=100 يعني فشل الحجز المسبق بسبب المساحة (Cryptex1/SystemOS). بصمة Error 100 المعروفة هي 06A6.0064. المساحة الظاهرة في الإعدادات تتضمّن غالبًا بيانات قابلة للإزالة لا يمكن استخدامها لكتابة Cryptex."
+  },
+  "ранний этап": {
+   "en": "Early",
+   "zh": "早期",
+   "ar": "مبكّرة"
+  },
+  "безопасность / nonce": {
+   "en": "Security / Nonce",
+   "zh": "安全 / nonce",
+   "ar": "الأمان / nonce"
+  },
+  "раннее предупреждение, само по себе редко критично": {
+   "en": "Early warning, rarely fatal alone",
+   "zh": "早期警告，通常不会单独致命",
+   "ar": "تحذير مبكّر، نادرًا ما يكون قاتلًا وحده"
+  },
+  "~65%": {
+   "en": "~65%",
+   "zh": "~65%",
+   "ar": "~65%"
+  },
+  "3uTools переводит 0x06B4 именно в Error 1113. Обычно перед этим идёт \"Sent 0 of 131072 bytes\" — признак сбоя NAND.": {
+   "en": "3uTools specifically translates 0x06B4 to Error 1113. Usually preceded by \"Sent 0 of 131072 bytes\" indicating NAND drop.",
+   "zh": "3uTools 专门把 0x06B4 译成 Error 1113。通常前面会出现 “Sent 0 of 131072 bytes”，表示 NAND 掉线。",
+   "ar": "يحوّل 3uTools الرمز 0x06B4 تحديدًا إلى Error 1113. وغالبًا يسبقه \"Sent 0 of 131072 bytes\" وهو دليل على انقطاع NAND."
+  },
+  "~45% - 80%": {
+   "en": "~45% - 80%",
+   "zh": "~45% - 80%",
+   "ar": "~45% - 80%"
+  },
+  "модем / EEPROM": {
+   "en": "Baseband / EEPROM",
+   "zh": "基带 / EEPROM",
+   "ar": "المودم / EEPROM"
+  },
+  "3uTools несколько раз показывает \"ERROR: device didn't accept BasebandData\" перед 0x132A.": {
+   "en": "3uTools shows \"ERROR: device didn't accept BasebandData\" multiple times before 0x132A.",
+   "zh": "0x132A 之前，3uTools 会多次显示 “ERROR: device didn't accept BasebandData”。",
+   "ar": "يعرض 3uTools الرسالة \"ERROR: device didn't accept BasebandData\" عدة مرات قبل 0x132A."
+  },
+  "~80%": {
+   "en": "~80%",
+   "zh": "~80%",
+   "ar": "~80%"
+  },
+  "программатор модема": {
+   "en": "Baseband Programmer",
+   "zh": "基带编程器",
+   "ar": "مبرمج المودم"
+  },
+  "внутренний программатор модема отсутствует (Savage/Yonkers — отдельно).": {
+   "en": "Internal BB programmer missing (Savage/Yonkers is separate).",
+   "zh": "内部基带编程器缺失（Savage/Yonkers 是另一回事）。",
+   "ar": "مبرمج المودم الداخلي مفقود (Savage/Yonkers منفصل)."
+  },
+  "самый ранний этап": {
+   "en": "Very early",
+   "zh": "极早期",
+   "ar": "مبكّرة جدًا"
+  },
+  "ПО компьютера": {
+   "en": "Host software",
+   "zh": "主机软件",
+   "ar": "برنامج الحاسوب"
+  },
+  "result=10 — инструменты на ПК слишком старые для этой версии iOS. Обновите macOS / Apple Devices / iTunes / idevicerestore. У Apple: host_software_too_old_for_device.": {
+   "en": "result=10 = host tools too old for this device iOS. Update macOS / Apple Devices / iTunes / idevicerestore. Official Apple: host_software_too_old_for_device.",
+   "zh": "result=10 表示主机工具对该设备的 iOS 版本过旧。请更新 macOS / Apple Devices / iTunes / idevicerestore。Apple 的定义是 host_software_too_old_for_device。",
+   "ar": "result=10 يعني أن أدوات الحاسوب أقدم من إصدار iOS لهذا الجهاز. حدّث macOS / Apple Devices / iTunes / idevicerestore. لدى Apple: host_software_too_old_for_device."
+  },
+  "Cryptex / предвыделение": {
+   "en": "Cryptex / preallocation",
+   "zh": "Cryptex / 预分配",
+   "ar": "Cryptex / الحجز المسبق"
+  },
+  "память заполнена / файловая система": {
+   "en": "Storage full / Filesystem",
+   "zh": "存储已满 / 文件系统",
+   "ar": "الذاكرة ممتلئة / نظام الملفات"
+  },
+  "1110 часто означает цикл загрузки из-за заполненной памяти или ошибку класса ENOSPC. Освободите место / Fix Flash до работ по плате. 100 связан с install_splat result=100.": {
+   "en": "1110 often storage-full bootloop or ENOSPC-class. Free space / Fix Flash before board work. 100 pairs with install_splat result=100.",
+   "zh": "1110 常因存储满导致开机循环，或属于 ENOSPC 类错误。先释放空间 / Fix Flash 再做主板作业。100 与 install_splat result=100 对应。",
+   "ar": "غالبًا 1110 يعني إعادة إقلاع متكرّرة بسبب امتلاء الذاكرة أو خطأ من فئة ENOSPC. أفرغ مساحة / Fix Flash قبل العمل على اللوحة. و100 يقترن بـ install_splat result=100."
+  },
+  "Где остановилось восстановление и на каком коде": {
+   "en": "Where the restore stopped and on which code",
+   "zh": "恢复停在哪一步、停在哪个代码",
+   "ar": "أين توقّفت الاستعادة وعلى أي رمز"
+  },
+  "Проверка журнала восстановления": {
+   "en": "Restore log check",
+   "zh": "恢复日志检查",
+   "ar": "فحص سجل الاستعادة"
+  },
+  "Вставьте полный журнал idevicerestore, iTunes или 3uTools. Шаги идут по порядку, место остановки и последний код показаны отдельно. Журнал остаётся на этом компьютере.": {
+   "en": "Paste the full idevicerestore, iTunes or 3uTools log. Steps are listed in order, and the stop point and the last code are shown on their own. The log stays on this computer.",
+   "zh": "粘贴完整的 idevicerestore、iTunes 或 3uTools 日志。步骤按顺序列出，停止点和最后的代码单独显示。日志只留在这台电脑上。",
+   "ar": "الصق سجل idevicerestore أو iTunes أو 3uTools كاملًا. تُعرض الخطوات بالترتيب، وتظهر نقطة التوقّف والرمز الأخير كلٌّ على حدة. يبقى السجل على هذا الحاسوب."
+  },
+  "Вставьте журнал сюда": {
+   "en": "Paste the log here",
+   "zh": "在此粘贴日志",
+   "ar": "الصق السجل هنا"
+  },
+  "Проверить журнал": {
+   "en": "Check the log",
+   "zh": "检查日志",
+   "ar": "افحص السجل"
+  },
+  "Очистить": {
+   "en": "Clear",
+   "zh": "清除",
+   "ar": "مسح"
+  },
+  "Вставить журнал вместо файла": {
+   "en": "Paste a log instead",
+   "zh": "改为粘贴日志",
+   "ar": "الصق سجلًا بدلًا من الملف"
+  },
+  "Остановка": {
+   "en": "Stop point",
+   "zh": "停止点",
+   "ar": "نقطة التوقّف"
+  },
+  "Шаги журнала": {
+   "en": "Steps in the log",
+   "zh": "日志步骤",
+   "ar": "خطوات السجل"
+  },
+  "Строка": {
+   "en": "Line",
+   "zh": "行",
+   "ar": "السطر"
+  },
+  "Шагов в журнале": {
+   "en": "Steps found",
+   "zh": "找到的步骤数",
+   "ar": "عدد الخطوات الموجودة"
+  },
+  "Открыть в справочнике ошибок": {
+   "en": "Open in the error reference",
+   "zh": "在错误参考中打开",
+   "ar": "افتح في مرجع الأخطاء"
+  },
+  "Связанные ошибки": {
+   "en": "Related errors",
+   "zh": "相关错误",
+   "ar": "أخطاء مرتبطة"
+  },
+  "Начало шага": {
+   "en": "Step started",
+   "zh": "步骤开始",
+   "ar": "بدأت الخطوة"
+  },
+  "Шаг завершён": {
+   "en": "Step completed",
+   "zh": "步骤完成",
+   "ar": "اكتملت الخطوة"
+  },
+  "Сбой": {
+   "en": "Failure",
+   "zh": "失败",
+   "ar": "فشل"
+  },
+  "Повтор сбоя": {
+   "en": "Replay of a failure",
+   "zh": "失败重放",
+   "ar": "إعادة عرض فشل"
+  },
+  "Шаг очистки": {
+   "en": "Cleanup step",
+   "zh": "清理步骤",
+   "ar": "خطوة تنظيف"
+  },
+  "Предупреждение": {
+   "en": "Warning",
+   "zh": "警告",
+   "ar": "تحذير"
+  },
+  "Не найдено в справочнике": {
+   "en": "Not in the reference",
+   "zh": "参考中未找到",
+   "ar": "غير موجود في المرجع"
+  },
+  "3uTools пишет об успехе после сбоя": {
+   "en": "3uTools reports success after a failure",
+   "zh": "3uTools 在失败后仍显示成功",
+   "ar": "يعرض 3uTools النجاح بعد الفشل"
+  },
+  "Шаги очистки повторили сообщение сбоя": {
+   "en": "Cleanup steps repeated the failure message",
+   "zh": "清理步骤重复了失败信息",
+   "ar": "كرّرت خطوات التنظيف رسالة الفشل"
+  },
+  "Код с двумя значениями": {
+   "en": "A code with two meanings",
+   "zh": "一个代码两种含义",
+   "ar": "رمز بمعنيين"
+  },
+  "Журнал пуст: вставьте текст": {
+   "en": "The log is empty: paste the text",
+   "zh": "日志为空：请粘贴内容",
+   "ar": "السجل فارغ: الصق النص"
+  },
+  "В журнале нет строк шагов": {
+   "en": "No checkpoint lines in this log",
+   "zh": "此日志中没有步骤行",
+   "ar": "لا أسطر خطوات في هذا السجل"
+  },
+  "Устройство из журнала": {
+   "en": "Device from the log",
+   "zh": "日志中的设备",
+   "ar": "الجهاز من السجل"
+  },
+  "Версия iOS": {
+   "en": "iOS version",
+   "zh": "iOS 版本",
+   "ar": "إصدار iOS"
+  },
+  "Модель": {
+   "en": "Model",
+   "zh": "型号",
+   "ar": "الطراز"
+  },
+  "Значения нет в журнале": {
+   "en": "Not named in the log",
+   "zh": "日志中没有",
+   "ar": "غير مذكور في السجل"
+  },
+  "Последний код журнала": {
+   "en": "Last code in the log",
+   "zh": "日志最后的代码",
+   "ar": "آخر رمز في السجل"
   }
  }
 }

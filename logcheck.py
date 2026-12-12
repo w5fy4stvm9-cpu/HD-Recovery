@@ -51,6 +51,10 @@ ERROR_PATTERNS = [
     ('idevice', re.compile(r'(?i)unable\s+to\s+restore\s+idevice\(\s*(-?\d+)\s*\)')),
 ]
 SUCCESS_LINE = re.compile(r'(?i)congratulations[!.,]*\s*flashing\s+completed')
+# A workbook gloss can be the failure reading of a step ("FAILURE - failed to
+# restore APFS image"). It only belongs to a step that actually failed: next to a
+# completed step it would say the opposite of what the log says.
+FAILURE_READING = ('failure', 'сбой', '失败', 'فشل')
 
 DEVICE = [
     ('build', re.compile(r'(?im)(?:product buildversion|buildnumber\s*=>|product build version)\s*[:=]\s*([0-9]+[A-Z][0-9]+[a-z]?)')),
@@ -151,25 +155,36 @@ def walk(text, language=None):
     replays = []
     for event in seen:
         entry = checkpoints.get(event['code'])
-        is_cleanup = event['code'] in cleanup or (entry or {}).get('function', '').startswith('cleanup_')
+        is_cleanup = event['code'] in cleanup or (entry or {}).get('identifier', '').startswith('cleanup_')
         replay = event['state'] == 'failure' and event['result'] == 0
         stage = {
             'code': '0x' + event['code'],
-            'function': (entry or {}).get('function') or event['function'],
-            'description': (entry or {}).get('description', ''),
-            'category': (entry or {}).get('category', ''),
+            # The identifier is what the technician compares against the log line,
+            # so it is handed over exactly as the log and the data file spell it.
+            'identifier': (entry or {}).get('identifier', ''),
+            'function': tr((entry or {}).get('function')) or event['function'],
+            'gloss': tr((entry or {}).get('gloss')),
+            'description': tr((entry or {}).get('description')),
+            'category': tr((entry or {}).get('category')),
+            'confidence': tr((entry or {}).get('confidence')),
+            'kind': (entry or {}).get('kind', ''),
+            'namespace': (entry or {}).get('namespace', ''),
+            'models': (entry or {}).get('models', ''),
             'known': entry is not None,
             'state': 'replay' if replay else ('cleanup' if is_cleanup and event['state'] == 'failure' else event['state']),
             'result': event['result'],
             'line': event['line'],
             'text': event['text'],
         }
+        if stage['gloss'] and stage['state'] in ('started', 'completed') \
+                and stage['gloss'].strip().lower().startswith(FAILURE_READING):
+            stage['gloss'] = ''
         collision = collision_for(event['code'])
         if collision:
-            stage['collision'] = {'kernel': collision['kernel'], 'baseband': collision['baseband'],
+            stage['collision'] = {'kernel': tr(collision['kernel']), 'baseband': tr(collision['baseband']),
                                   'rule': collision['rule']}
             traps.append({'kind': 'collision', 'code': stage['code'],
-                          'kernel': collision['kernel'], 'baseband': collision['baseband']})
+                          'kernel': tr(collision['kernel']), 'baseband': tr(collision['baseband'])})
         stages.append(stage)
         if event['state'] == 'failure' and not replay:
             if is_cleanup:
@@ -194,8 +209,9 @@ def walk(text, language=None):
         stopped['why'] = tr('остановился здесь')
         link = bridge_for(last['code'][2:])
         if link:
-            stopped['bridge'] = {'errors': link['errors'], 'progress': link['progress'],
-                                 'domain': link['domain'], 'stage': link['stage']}
+            stopped['bridge'] = {'errors': link['errors'], 'progress': tr(link['progress']),
+                                 'domain': tr(link['domain']), 'how': tr(link['how']),
+                                 'confidence': tr(link.get('confidence')), 'stage': link['stage']}
     elif stages:
         last = stages[-1]
         if last['state'] == 'started':

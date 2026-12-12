@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+Log check: paste a restore log and see where it stopped.
+
+### Log check view
+- New sidebar page next to Errors, plus a "paste a log instead" link on the Overview log panel. Paste a full idevicerestore, iTunes or 3uTools log and the view walks its checkpoint lines in order.
+- The stop point is the last real failure, not the last line: a FAILURE line that carries result=0 did not fail, and the cleanup checkpoints (0x0647, 0x0648, 0x06C2, 0x06C6, 0x067C, 0x1613) print the previous failure's message again, so they are marked as a replay and never become the stop point.
+- The 3uTools "Congratulations! Flashing completed successfully" line after a real failure is reported as a trap, not as success.
+- The stop point names the checkpoint code, its log identifier, the workbook's reading of it, the result it ended on and the restore error the workbook links to it, with a button that hands that error to the Errors view.
+- 0x1001 and 0x2001 mean two different things each and are shown with both readings instead of one guess.
+- The device and firmware the log names (ProductType, build, iOS version, ECID) are shown above the steps.
+- Identifiers stay byte for byte in every language; only the prose is translated, into ru, en, zh and ar. Every entry says whether it is an identifier, an identifier with a gloss, or prose, and a workbook reading that describes a failure is not shown next to a step that did not fail.
+- Read only: nothing here touches a plan, a signing check or a restore.
+
+### Packaging
+- error_codes.json and checkpoints.json are now bundled into the Windows build. They were missing from the PyInstaller data list, so the Errors view and the log check had no data in the packaged EXE. The packaged self-test now loads both files and fails the build when either one does not answer.
+
 ## 1.4.2 — December 12, 2026
 The Errors cards say where each entry came from.
 

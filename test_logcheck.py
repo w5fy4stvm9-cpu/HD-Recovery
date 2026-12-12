@@ -112,6 +112,28 @@ class TestWalk(unittest.TestCase):
         for code in cleanup:
             self.assertTrue(DATA['checkpoints'][code]['function'].startswith('cleanup_'), code)
 
+    def test_identifiers_stay_verbatim_and_prose_is_read_from_the_catalogue(self):
+        catalog = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+        for code, entry in DATA['checkpoints'].items():
+            if entry['kind'] == 'identifier':
+                self.assertEqual(entry['function'], entry['identifier'], code)
+                self.assertTrue(entry['identifier'], code)
+                self.assertEqual(entry['gloss'], '', code)
+            else:
+                self.assertTrue(entry['gloss'], code)
+                self.assertIn(entry['gloss'], catalog, code)
+            self.assertIn(entry['category'], catalog, code)
+            self.assertIn(entry['confidence'], catalog, code)
+        self.assertEqual(DATA['meta']['kinds'],
+                         {'identifier': 65, 'identifier+gloss': 106, 'prose': 76})
+
+    def test_a_known_stage_is_answered_in_the_language_asked_for(self):
+        log = BASE + 'Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed to install splat)\n'
+        for language, token in (('en', 'failed to install splat'), ('ru', 'splat'), ('ar', 'splat')):
+            stage = [item for item in logcheck.walk(log, language)['stages'] if item['code'] == '0x06A6'][0]
+            self.assertEqual(stage['identifier'], 'install_splat')
+            self.assertIn('splat', stage['gloss'].lower() if language == 'en' else stage['gloss'])
+
     def test_odd_input_does_not_raise(self):
         for text in ('', None, 'x' * 5000, 'Checkpoint', '0x', 'Checkpoint FAILURE id: 0xZZZ'):
             logcheck.walk(text, 'en')

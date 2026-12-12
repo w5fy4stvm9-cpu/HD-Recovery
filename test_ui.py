@@ -11,14 +11,14 @@ s=Studio()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup}
+    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
-    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
-    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','toolbox','backup','center','history','updates','standard','dashboard']:
+    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','toolbox','backup','center','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
     # Errors view: a pasted log line is answered, and the restore stays gated by the plan only.
     p.locator('[data-page=errors]').click()
@@ -30,6 +30,23 @@ with sync_playwright() as pw:
     p.fill('#error-input','9999'); p.locator('[data-errors-check]').click()
     p.wait_for_function("document.querySelector('[data-errors-result]').textContent.includes('9999')")
     assert p.locator('[data-restore]').first.is_disabled(), 'a lookup must not unlock a restore'
+    # Log check view: a pasted log is walked in order, and the restore stays gated by the plan only.
+    p.locator('[data-page=logcheck]').click()
+    assert p.locator('[data-view=logcheck]').is_visible()
+    p.fill('#log-input','ProductType: iPhone12,1\nProduct BuildVersion: 21C62\nProduct Version: 17.2\nCheckpoint started id: 0x680 (read_new_os_build_version)\nCheckpoint FAILURE id: 0x6A6 result=100: [0]D(failed to install splat)\nCheckpoint FAILURE id: 0x648 result=0: [0]D(failed to install splat)\nCongratulations! Flashing completed successfully!\n')
+    p.locator('[data-log-check]').click(); p.wait_for_selector('.log-row')
+    assert p.locator('.log-row').count()>=3
+    log_text=p.locator('[data-log-result]').inner_text()
+    assert '0x06A6' in log_text and '21C62' in log_text
+    assert p.locator('.stop-card').count()==1
+    assert p.locator('.stop-card').inner_text().count('0x06A6')>=1
+    assert p.locator('[data-restore]').first.is_disabled(), 'a log check must not unlock a restore'
+    # the stop point hands its error over to the Errors view
+    p.locator('.stop-card button').first.click(); p.wait_for_selector('.error-card')
+    assert p.locator('[data-view=errors]').is_visible() and p.locator('.error-card').count()>=1
+    p.locator('[data-page=logcheck]').click(); p.locator('[data-log-clear]').click()
+    assert p.locator('.log-row').count()==0
+    p.locator('[data-log-check]').click(); p.wait_for_function("document.querySelector('[data-log-result]').textContent.includes('The log is empty')")
     p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert 'irreversible data loss' in p.locator('#agreement-copy').inner_text();assert not p.locator('#agreement-accept').is_visible();p.locator('#agreement-close').click()
     for lang,label,dir,token in [('en','Settings','ltr','irreversible data loss'),('zh','设置','ltr','不可逆'),('ar','الإعدادات','rtl','لا رجعة فيه'),('ru','Настройки','ltr','необратимой потере')]:
         p.locator('.top [data-lang='+lang+']').click()
@@ -58,4 +75,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()
-print('UI integration: PASS — 15 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')
+print('UI integration: PASS — 16 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')
