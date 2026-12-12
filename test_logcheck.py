@@ -1,0 +1,151 @@
+"""The log check: what the log did, where it stopped, and the traps it sets."""
+import ast
+import json
+import unittest
+
+import core as c
+import logcheck
+
+DATA = json.loads((c.BASE / 'checkpoints.json').read_text(encoding='utf-8'))
+
+BASE = (
+    'ProductType: iPhone12,1\n'
+    'Product Version: 17.2\n'
+    'Product BuildVersion: 21C62\n'
+    'Checkpoint started id: 0x680 (read_new_os_build_version)\n'
+    'Checkpoint completed id: 0x680 (read_new_os_build_version) result=0\n'
+    'Checkpoint started id: 0x68B (seal_system_volume)\n'
+)
+
+
+class TestWalk(unittest.TestCase):
+    def test_the_real_failure_is_the_stop_point(self):
+        log = BASE + ('Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed to install splat)\n'
+                      'Checkpoint FAILURE id: 0x648 result=0: [0]D(failed to install splat)\n')
+        result = logcheck.walk(log, 'en')
+        self.assertEqual(result['stopped']['code'], '0x06A6')
+        self.assertEqual(result['stopped']['function'], 'install_splat')
+        self.assertEqual(result['stopped']['result'], 100)
+
+    def test_a_cleanup_step_that_repeats_the_message_is_not_the_stop_point(self):
+        log = BASE + ('Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed to install splat)\n'
+                      'Checkpoint FAILURE id: 0x647 result=0: [0]D(failed to install splat)\n'
+                      'Checkpoint FAILURE id: 0x6C6 result=0: [0]D(failed to install splat)\n')
+        result = logcheck.walk(log, 'en')
+        self.assertEqual(result['stopped']['code'], '0x06A6')
+        states = {stage['code']: stage['state'] for stage in result['stages']}
+        self.assertEqual(states['0x0647'], 'replay')
+        self.assertEqual(states['0x06C6'], 'replay')
+        replay = [trap for trap in result['traps'] if trap['kind'] == 'cleanup_replay'][0]
+        self.assertEqual(replay['origin'], '0x06A6')
+        self.assertIn('0x0647', replay['codes'])
+
+    def test_a_failure_line_with_result_zero_did_not_fail(self):
+        log = BASE + 'Checkpoint FAILURE id: 0x67B result=0: [0]D(failed to install splat)\n'
+        result = logcheck.walk(log, 'en')
+        self.assertIsNone(result['stopped'])
+
+    def test_the_thirty_tools_success_line_after_a_failure_is_a_trap(self):
+        log = BASE + ('Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed to install splat)\n'
+                      'Congratulations! Flashing completed successfully!\n')
+        result = logcheck.walk(log, 'en')
+        kinds = [trap['kind'] for trap in result['traps']]
+        self.assertIn('success_after_failure', kinds)
+        self.assertEqual(result['stopped']['code'], '0x06A6')
+
+    def test_a_success_line_alone_is_not_a_trap(self):
+        log = BASE + ('Checkpoint completed id: 0x68B (seal_system_volume) result=0\n'
+                      'Congratulations! Flashing completed successfully!\n')
+        result = logcheck.walk(log, 'en')
+        self.assertEqual(result['traps'], [])
+        self.assertEqual(result['stopped']['code'], '0x068B')
+
+    def test_a_colliding_number_is_named_not_guessed(self):
+        log = BASE + 'Checkpoint FAILURE id: 0x1001 result=-1: [0]D(no function named)\n'
+        result = logcheck.walk(log, 'en')
+        trap = [item for item in result['traps'] if item['kind'] == 'collision'][0]
+        self.assertEqual(trap['code'], '0x1001')
+        self.assertIn('TrustZone', trap['kernel'])
+        self.assertIn('Baseband', trap['baseband'])
+        stage = [item for item in result['stages'] if item['code'] == '0x1001'][0]
+        self.assertEqual(stage['collision']['kernel'], trap['kernel'])
+
+    def test_the_device_and_the_firmware_come_out_of_the_log(self):
+        device = logcheck.walk(BASE, 'en')['device']
+        self.assertEqual(device['product'], 'iPhone12,1')
+        self.assertEqual(device['build'], '21C62')
+        self.assertEqual(device['ios'], '17.2')
+
+    def test_a_log_that_ends_inside_a_step_says_so(self):
+        log = BASE + 'Checkpoint started id: 0x06B4 (await_system_image_invert_retry)\n'
+        result = logcheck.walk(log, 'en')
+        self.assertEqual(result['stopped']['code'], '0x06B4')
+        self.assertIn('ends inside', result['stopped']['why'])
+
+    def test_the_error_the_log_ends_on_is_extracted(self):
+        log = BASE + ('Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed)\n'
+                      'AMRestorePerformRestoreModeRestoreWithError failed with error: 1113\n'
+                      'Flash error code: 100\n'
+                      'ERROR: Unable to restore iDevice(-100)\n')
+        codes = [item['code'] for item in logcheck.walk(log, 'en')['errors']]
+        self.assertEqual(codes, ['1113', '100', '-100'])
+
+    def test_stages_stay_in_log_order(self):
+        log = BASE + ('Checkpoint started id: 0x6A6 (install_splat)\n'
+                      'Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed)\n')
+        stages = logcheck.walk(log, 'en')['stages']
+        self.assertEqual([stage['code'] for stage in stages],
+                         ['0x0680', '0x0680', '0x068B', '0x06A6', '0x06A6'])
+        self.assertEqual([stage['line'] for stage in stages], sorted(stage['line'] for stage in stages))
+
+    def test_only_log_grounded_checkpoints_are_in_the_data(self):
+        excluded = DATA['meta']['excluded']
+        for kind in ('Standard', 'Deep-Inferred', 'New 2026', 'Predicted'):
+            self.assertIn(kind, excluded)
+        self.assertEqual(DATA['meta']['kept'], len(DATA['checkpoints']))
+        self.assertLessEqual(DATA['meta']['kept'], 250)
+
+    def test_cleanup_codes_come_from_the_workbook_not_a_hand_list(self):
+        cleanup = DATA['meta']['cleanup']
+        for code in ('0647', '0648', '06C2', '06C6'):
+            self.assertIn(code, cleanup)
+        for code in cleanup:
+            self.assertTrue(DATA['checkpoints'][code]['function'].startswith('cleanup_'), code)
+
+    def test_odd_input_does_not_raise(self):
+        for text in ('', None, 'x' * 5000, 'Checkpoint', '0x', 'Checkpoint FAILURE id: 0xZZZ'):
+            logcheck.walk(text, 'en')
+
+
+class TestCatalogue(unittest.TestCase):
+    def test_every_sentence_the_module_shows_is_translated(self):
+        catalog = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+        tree = ast.parse((c.BASE / 'logcheck.py').read_bytes())
+        checked = 0
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            name = getattr(node.func, 'id', '') or getattr(node.func, 'attr', '')
+            if name != 'tr':
+                continue
+            for argument in node.args:
+                if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
+                    checked += 1
+                    self.assertIn(argument.value, catalog, argument.value[:60])
+                    for code in ('en', 'zh', 'ar'):
+                        self.assertTrue(str(catalog[argument.value].get(code, '')).strip())
+        self.assertGreaterEqual(checked, 4, 'the scan found no sentences to check')
+
+
+class TestReadOnly(unittest.TestCase):
+    def test_the_module_cannot_reach_the_restore_path(self):
+        source = (c.BASE / 'logcheck.py').read_text(encoding='utf-8')
+        for name in ('launch_restore', 'standard_plan', 'make_plan', 'revalidate', 'require('):
+            self.assertNotIn(name, source, f'logcheck.py reaches {name}')
+
+    def test_the_answer_is_json_for_the_window(self):
+        json.dumps(logcheck.walk(BASE, 'ar'))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

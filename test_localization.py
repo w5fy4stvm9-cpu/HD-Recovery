@@ -31,7 +31,7 @@ class TestCatalog(unittest.TestCase):
 
     def test_every_string_shown_by_code_is_in_the_catalog(self):
         missing = []
-        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py'):
+        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py', 'logcheck.py'):
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Call):
