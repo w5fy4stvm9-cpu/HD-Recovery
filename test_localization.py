@@ -8,6 +8,10 @@ from app import Studio, LANGUAGES, DEFAULT_LANGUAGE, AGREEMENT_VERSION
 
 CATALOG = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))
 
+# Every language the catalogue declares must be complete; adding a language adds it here too.
+# The source language is carried by the key itself, so it is not a value column.
+SOURCE = CATALOG.get('source', 'ru')
+REQUIRED = tuple(entry['code'] for entry in CATALOG['languages'] if entry['code'] != SOURCE)
 
 class TestCatalog(unittest.TestCase):
     def test_languages_come_from_the_file(self):
@@ -67,7 +71,7 @@ class TestCatalog(unittest.TestCase):
                         keys.add(domain[field])
         missing = sorted(key for key in keys if key not in CATALOG['strings'])
         self.assertEqual(missing, [], f'error_codes.json strings missing from translations.json: {missing[:5]}')
-        gaps = sorted((key, code) for key in keys for code in ('en', 'zh', 'ar')
+        gaps = sorted((key, code) for key in keys for code in REQUIRED
                       if not str(CATALOG['strings'][key].get(code, '')).strip())
         self.assertEqual(gaps, [], f'untranslated error code strings: {gaps[:5]}')
 
@@ -88,7 +92,7 @@ class TestCatalog(unittest.TestCase):
                         if (value := row.get(field)))
         missing = sorted(key for key in keys if key not in CATALOG['strings'])
         self.assertEqual(missing, [], f'checkpoints.json strings missing from translations.json: {missing[:5]}')
-        gaps = sorted((key, code) for key in keys for code in ('en', 'zh', 'ar')
+        gaps = sorted((key, code) for key in keys for code in REQUIRED
                       if not str(CATALOG['strings'][key].get(code, '')).strip())
         self.assertEqual(gaps, [], f'untranslated checkpoint strings: {gaps[:5]}')
         for entry in data['checkpoints'].values():
@@ -118,7 +122,7 @@ class TestCatalog(unittest.TestCase):
             if not values:
                 gaps.append((item['key'], item['label']))
                 continue
-            gaps.extend((item['key'], code) for code in ('en', 'zh', 'ar')
+            gaps.extend((item['key'], code) for code in REQUIRED
                         if not str(values.get(code, '')).strip())
         self.assertEqual(gaps, [], f'type labels missing from translations.json: {gaps[:5]}')
         self.assertEqual([item['key'] for item in backupdata_types.labelled()], backupdata_types.keys())
