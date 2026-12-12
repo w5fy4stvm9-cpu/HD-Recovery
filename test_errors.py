@@ -35,7 +35,24 @@ class TestParsing(unittest.TestCase):
         self.assertEqual(errorcodes.extract('iOS 17.2 · IPSW 7.4 GB · 68% done · ECID 1234567890123'), [])
 
     def test_hex_is_not_a_decimal_code(self):
+        # 0x226 is 550, not 226; 0xE0 is not 224. The two are never folded together.
+        self.assertEqual(int('0x226', 16), 550)
+        self.assertEqual(errorcodes.extract('registry 0x226'), [])
+        self.assertEqual(errorcodes.extract('iBoot Panic 0xE0'), [])
         self.assertEqual(errorcodes.extract('panic 0x4F at 0x1000000'), [])
+        # the decimal form still reads, including the way the log prints it
+        self.assertEqual(errorcodes.extract('iBoot Panic :224'), ['224'])
+
+    def test_the_hex_pairing_the_source_got_wrong(self):
+        for decimal, printed in ((79, '0x4F'), (109, '0x6D'), (190, '0xBE'),
+                                 (224, '0xE0'), (258, '0x102'), (2321, '0x911')):
+            self.assertEqual(int(printed, 16), decimal, printed)
+        for wrong in ('0x204', '0x208', '0x20A'):
+            self.assertNotIn(int(wrong, 16), (109, 190, 224))
+
+    def test_a_timestamp_is_not_a_code(self):
+        self.assertEqual(errorcodes.extract('21:04:11 restore started'), [])
+        self.assertEqual(errorcodes.extract('23:40'), [])
 
     def test_an_unknown_code_is_still_reported(self):
         self.assertEqual(errorcodes.extract('error 9999'), ['9999'])
@@ -78,6 +95,51 @@ class TestData(unittest.TestCase):
     def test_environment_and_server_codes_stay_informational(self):
         for code in ('3194', '-9800', '-100', '75', '-9000'):
             self.assertFalse(CODES[code]['blocking'], code)
+
+    def test_panic_readings_survive_the_review(self):
+        def names(code, language='en'):
+            return [item['name'] for item in errorcodes.lookup(code, language)['codes'][0]['readings']]
+        self.assertEqual(names('190')[0], 'AOP / sensor hub')
+        self.assertIn('NAND', names('190'))
+        self.assertEqual(names('224'), ['PMIC / i2c0'])
+        self.assertEqual(names('109'), ['NAND (recognised, not verified)'])
+        self.assertEqual(names('190', 'ar')[0], 'AOP / مركز المستشعرات')
+
+    def test_the_panic_note_reads_as_a_sentence(self):
+        # 1.4.0 shipped an internal label here instead of the English sentence.
+        for code in ('79', '109', '190', '224', '258', '2321'):
+            note = errorcodes.lookup(code, 'en')['codes'][0]['boundary']
+            self.assertIn('iBoot panic', note, code)
+            self.assertNotIn('BOUNDARY_PANIC', note, code)
+
+    def test_no_internal_token_is_shipped_as_text(self):
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, list):
+                for item in value:
+                    yield from strings(item)
+        # an internal key looks like BOUNDARY_PANIC; component names such as
+        # NAND or EEPROM are real text and must stay allowed
+        for text in strings(DATA):
+            self.assertFalse(re.fullmatch(r'[A-Z][A-Z0-9]*_[A-Z0-9_]+', text), text)
+
+    def test_the_rejected_ddr_reading_is_not_a_candidate(self):
+        for code in ('109', '190', '224'):
+            for item in CODES[code]['readings']:
+                text = item['name'] + ' ' + (item['context'] or '')
+                self.assertNotIn('DDR', text, code)
+        rejected = DATA['meta']['panic_review']['rejected'][0]
+        self.assertEqual(rejected['codes'], ['109', '190', '224'])
+        self.assertEqual(rejected['reading'], 'DDR training')
+
+    def test_three_panic_numbers_stay_bare_boundaries(self):
+        for code in ('79', '258', '2321'):
+            self.assertEqual(CODES[code]['readings'], [], code)
+            self.assertTrue(CODES[code]['boundary'], code)
 
     def test_panic_numbers_get_no_restore_advice(self):
         for code in PANIC:
