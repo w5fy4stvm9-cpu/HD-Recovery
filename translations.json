@@ -69,7 +69,8 @@
   "Device Toolbox": {
    "en": "Device Toolbox",
    "zh": "设备工具箱",
-   "ar": "أدوات الجهاز"
+   "ar": "أدوات الجهاز",
+   "ru": "Инструменты устройства"
   },
   "ECID в журнале не подтверждает именно подключённый телефон. Нужен подробный оригинальный журнал.": {
    "en": "The ECID in the log does not confirm the phone that is connected. A detailed original log is required.",
@@ -79,7 +80,8 @@
   "Firmware Center": {
    "en": "Firmware Center",
    "zh": "固件中心",
-   "ar": "مركز البرامج الثابتة"
+   "ar": "مركز البرامج الثابتة",
+   "ru": "Центр прошивок"
   },
   "HD Recovery\nРежим: Update\nУстройство: {device}\nСборка: {build}\nCryptex: {cryptex}\nРезультат: {result}\nСохранность данных не подтверждается отчётом.\n": {
    "en": "HD Recovery\nMode: Update\nDevice: {device}\nBuild: {build}\nCryptex: {cryptex}\nResult: {result}\nThis report does not confirm that the data is preserved.\n",
@@ -89,7 +91,8 @@
   "HD Recovery · Local processing · No automatic erase": {
    "en": "HD Recovery · Local processing · No automatic erase",
    "zh": "HD Recovery · 本地处理 · 不自动抹除",
-   "ar": "HD Recovery · معالجة محلية · لا مسح تلقائي"
+   "ar": "HD Recovery · معالجة محلية · لا مسح تلقائي",
+   "ru": "HD Recovery · локальная обработка · без автоматического стирания"
   },
   "HD Recovery · локальная диагностика. Начните с проверки движка.": {
    "en": "HD Recovery · local diagnostics. Start by checking the engine.",
@@ -114,12 +117,14 @@
   "LOCAL / UPDATE": {
    "en": "LOCAL / UPDATE",
    "zh": "本地 / 更新",
-   "ar": "محلي / تحديث"
+   "ar": "محلي / تحديث",
+   "ru": "ЛОКАЛЬНО / ОБНОВЛЕНИЕ"
   },
   "Live Diagnostics": {
    "en": "Live diagnostics",
    "zh": "实时诊断",
-   "ar": "تشخيص مباشر"
+   "ar": "تشخيص مباشر",
+   "ru": "Живая диагностика"
   },
   "MSYS2 не найден в C:\\msys64.": {
    "en": "MSYS2 was not found in C:\\msys64.",
@@ -129,12 +134,14 @@
   "Original engine: libimobiledevice": {
    "en": "Original engine: libimobiledevice",
    "zh": "原始引擎：libimobiledevice",
-   "ar": "المحرك الأصلي: libimobiledevice"
+   "ar": "المحرك الأصلي: libimobiledevice",
+   "ru": "Оригинальный движок: libimobiledevice"
   },
   "Panic Analyzer": {
    "en": "Panic Analyzer",
    "zh": "崩溃分析",
-   "ar": "محلّل الأعطال"
+   "ar": "محلّل الأعطال",
+   "ru": "Анализ паники"
   },
   "Restore Finished · проверьте загрузку и данные": {
    "en": "Restore Finished · verify boot and data",
@@ -154,7 +161,8 @@
   "Smart Diagnostics": {
    "en": "Smart Diagnostics",
    "zh": "智能诊断",
-   "ar": "التشخيص الذكي"
+   "ar": "التشخيص الذكي",
+   "ru": "Умная диагностика"
   },
   "URL прошивки не относится к HTTPS CDN Apple.": {
    "en": "The firmware URL is not on an Apple HTTPS CDN.",
@@ -179,17 +187,20 @@
   "Update only": {
    "en": "Update only",
    "zh": "仅更新",
-   "ar": "تحديث فقط"
+   "ar": "تحديث فقط",
+   "ru": "Только обновление"
   },
   "Update-only workflow": {
    "en": "Update-only workflow",
    "zh": "仅更新模式",
-   "ar": "وضع التحديث فقط"
+   "ar": "وضع التحديث فقط",
+   "ru": "Только обновление"
   },
   "WORKSPACE": {
    "en": "WORKSPACE",
    "zh": "工作区",
-   "ar": "مساحة العمل"
+   "ar": "مساحة العمل",
+   "ru": "РАЗДЕЛЫ"
   },
   "Watchdog пользовательских процессов / зависшая служба": {
    "en": "Userspace watchdog / stalled service",
@@ -204,7 +215,8 @@
   "iOS RECOVERY / PROFESSIONAL TOOLS": {
    "en": "iOS RECOVERY / PROFESSIONAL TOOLS",
    "zh": "iOS 恢复 / 专业工具",
-   "ar": "استعادة iOS / أدوات احترافية"
+   "ar": "استعادة iOS / أدوات احترافية",
+   "ru": "ВОССТАНОВЛЕНИЕ iOS / ИНСТРУМЕНТЫ МАСТЕРА"
   },
   "iPhone не обнаружен. Проверьте Recovery, кабель, USB и драйверы Apple. Не заменяйте драйверы вслепую.": {
    "en": "No iPhone found. Check Recovery mode, cable, USB port and Apple drivers. Do not replace drivers blindly.",
