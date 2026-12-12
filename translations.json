@@ -8975,6 +8975,22 @@
    "es": "Borra",
    "pt": "Apaga",
    "vi": "Xóa"
+  },
+  "Остальное только читает": {
+   "en": "Everything else only reads",
+   "zh": "其余仅读取",
+   "ar": "والباقي يقرأ فقط",
+   "es": "El resto solo lee",
+   "pt": "O resto apenas lê",
+   "vi": "Phần còn lại chỉ đọc"
+  },
+  "Не удалось подключить интерфейс к Python. Запускайте START.cmd, а не ui.html.": {
+   "en": "Could not connect the interface to Python. Start START.cmd, not ui.html.",
+   "zh": "无法将界面连接到 Python。请运行 START.cmd，而不是 ui.html。",
+   "ar": "تعذّر ربط الواجهة بـ Python. شغّل START.cmd وليس ui.html.",
+   "es": "No se pudo conectar la interfaz con Python. Ejecute START.cmd, no ui.html.",
+   "pt": "Não foi possível conectar a interface ao Python. Execute o START.cmd, não o ui.html.",
+   "vi": "Không kết nối được giao diện với Python. Hãy chạy START.cmd, không phải ui.html."
   }
  }
 }
