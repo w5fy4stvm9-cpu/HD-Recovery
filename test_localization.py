@@ -256,5 +256,42 @@ class TestPanicTerms(unittest.TestCase):
             for code in ('es', 'pt', 'vi'):
                 self.assertNotIn(code, row, f'{key[:40]} is an identifier and must not carry {code}')
 
+class TestNoRawLiterals(unittest.TestCase):
+    """A string the technician reads comes from the catalogue, never from a literal.
+
+    The completeness tests prove every key is translated; they cannot see a
+    sentence typed straight into the source, which is how a Russian button label
+    survived in an English dialog.
+    """
+
+    @staticmethod
+    def _letters(text):
+        return [ch for ch in text if ord(ch) > 127 and ch.isalpha()]
+
+    def test_ui_source_has_no_untranslated_literal(self):
+        import core as c
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        script = ' '.join(re.findall(r'<script[^>]*>(.*?)</script>', html, re.S))
+        bad = []
+        for value in re.findall(r"'([^'\n]{1,400})'|\"([^\"\n]{1,400})\"", script):
+            text = value[0] or value[1]
+            if not self._letters(text) or text in CATALOG['strings']:
+                continue
+            bad.append(text[:60])
+        self.assertEqual(bad, [], f'non-ASCII literals in the interface source: {bad[:5]}')
+
+    def test_markup_text_is_a_catalogue_key(self):
+        import core as c
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        markup = re.sub(r'<script[^>]*>.*?</script>|<style[^>]*>.*?</style>', ' ', html, flags=re.S)
+        bad = []
+        for chunk in re.findall(r'>([^<>]+)<', markup):
+            text = chunk.strip()
+            if not text or not self._letters(text) or text in CATALOG['strings']:
+                continue
+            bad.append(text[:60])
+        self.assertEqual(bad, [], f'non-ASCII markup not in the catalogue: {bad[:5]}')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

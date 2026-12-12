@@ -1,3 +1,29 @@
+## 1.10.0 — December 12, 2026
+The interface says what each page does to the phone, reads properly in daylight, and stops moving when nothing is happening.
+
+### Risk classes in the sidebar
+- Every page carries one of three classes, taken from a table that says what that page does to the device rather than where it sits in the menu: it only reads, it changes the device and the technician can undo it, or it wipes.
+- A page that only reads carries no mark at all. A page that changes the phone gets an amber triangle, and Recovery, the page that erases, gets a red square. The shape carries the class as well as the colour, so the marks survive a colour-blind technician and a printed screenshot, and the footer key names all three with the same shapes.
+- Settings, Firmware, Firmware Center, Updates and Smart Diagnostics are read-only: they select, download, verify or check, and write nothing to the phone. Device Toolbox and Commands change the phone, because the toolbox enters and leaves Recovery and restarts it, and the console can start a restore through the same gate.
+- The restore and standard-update buttons take the destructive treatment, and the agreement dialog turns red when it is asking about a restore. The gate itself is unchanged: the same consent, the same version check, the same disabled state until the plan is ready.
+
+### Light theme
+- A second palette for workshop daylight, designed rather than inverted: white paper, the same violet accent, the same hierarchy, and status colours darkened so they read on white.
+- Every text pair clears WCAG AA in both themes, measured rather than judged. The lowest is red on a card at 5.7:1 in dark and 7.0:1 in light.
+- The change and wipe marks are graphics that carry meaning, so they are measured too and darkened for the light theme, where the dark-theme amber would have been 1.9:1 on white.
+- A toggle in the top bar switches theme and remembers the choice.
+
+### Motion that comes from the device
+- The phone avatar used to float and its ring used to glow on a 4.5 second loop whether or not anything was connected. That is gone.
+- The avatar now reads the same state object the rest of the dashboard reads. Idle is still. A connected phone pulses slowly. A restore sweeps the ring from the real progress value and prints that percentage under the phone. A passed check settles once and turns the ring green. An error turns the edge red and stops. An unknown state stays still rather than inventing a movement.
+- The ring says one thing per state: absent when nothing is happening, dim when a phone is merely attached, a progress sweep while a restore runs, green after a check passes, absent on an error.
+- A panel enters over 180ms when a device connects, and new log lines fade in. Neither delays a click.
+- Reduce motion is honoured from the system preference on first run and can be turned off with a button that remembers the choice.
+- The entrance timing during a real restore has not yet been measured on hardware, so no figure is quoted here.
+
+### Interface
+- A test now fails the build when a non-ASCII string reaches the interface without going through the catalogue. It found a Russian button label and a Russian log line that had been typed straight into the source.
+
 ## 1.9.0 — December 12, 2026
 Seven interface languages, and the panic result reads in the one the technician chose while the workbook's English stays beside it.
 
