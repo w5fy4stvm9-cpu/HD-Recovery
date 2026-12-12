@@ -1,5 +1,14 @@
 # SRecovery 1.7.0 — validation
 
+## 1.7.0 — panic sensor codes, routed by layer and answered only where the workbook is sure
+
+- 231 source unittest tests passed on Linux: the 1.6.0 set plus 22 for the panic sensor table (an iBoot number is never looked up as a sensor code, a log carrying both layers answers each separately, the placeholder zero is dropped, a decimal sensor-array value still routes to the sensor layer, the series decides what a code means, a code the workbook gives two readings for is not answered, an unmapped upper bit names no component, the model-dependent row is a caution and not an answer, thermalmonitord reports both workbooks, and every row carries a series and a known label).
+- Chromium/Playwright integration passed: 17 sections, live Python bridge, the sensor panel renders a resolved code and renders no sensor card at all for an iBoot number, the Arabic digit-leak scan is clean on the panel, and no JavaScript error.
+- Read-only: the panic view reads a log the technician chooses, writes nothing, and cannot touch a plan, a signing check or a restore.
+- Windows workflow on feat/panic-sensors built the EXE and the Setup and the packaged self-test reported version 1.7.0 with the panic sensor table answering and a contradicted code refused (run 49013048636). The publish step runs on main only.
+- Known limit: the component, action and trace text is the workbook's own English, shown as written. Only the interface labels are translated into ru, en, zh and ar.
+- Still not validated: a real panic log from an affected device, a real iPhone restore, Apple USB, a native WebView2 window on Windows, and clean install/uninstall on a technician's PC.
+
 ## 1.6.0 — the backup reader covers photos, messages, calls, Safari, notes and calendar
 
 - 209 source unittest tests passed on Linux: the 1.5.0 set plus 14 for the expanded reader and its wiring (the survey counts each type and names the missing file, one folder per type inside one job folder, an estimate that creates no job folder, a locked backup answered as a lock rather than an error, a type absent from the backup named by its file, progress arithmetic, and the status bar re-read after a language change), and a catalogue check that every type label exists in ru, en, zh and ar.
