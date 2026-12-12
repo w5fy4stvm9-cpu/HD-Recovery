@@ -10,6 +10,13 @@ import os
 import tempfile
 _tmp=tempfile.TemporaryDirectory()
 import core as c
+
+def pick_language(p, code):
+    """One button, then the list: the top bar no longer carries seven segments."""
+    if p.locator('#lang-menu').is_hidden():
+        p.locator('#lang-button').click()
+    p.locator('#lang-menu [data-lang=' + code + ']').click()
+
 c.DATA=Path(_tmp.name)
 s=Studio()
 with sync_playwright() as pw:
@@ -125,7 +132,7 @@ with sync_playwright() as pw:
                "zh:/[\\u0400-\\u04ff\\u0600-\\u06ff]/,ar:/[\\u0400-\\u04ff\\u4e00-\\u9fff]/,es:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/,pt:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/,vi:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/};"
                "const re=ranges[lang];if(!re)return ['no range'];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
                "while(w.nextNode()){const text=w.currentNode.textContent;const m=text.match(re);if(m)bad.push(text.trim().slice(0,50))}return bad}")
-    p.locator('.top [data-lang=ar]').click()
+    pick_language(p, 'ar')
     p.wait_for_function("document.documentElement.dir==='rtl'")
     p.locator('[data-page=backup]').click()
     p.wait_for_selector('.contact-row')
@@ -141,7 +148,7 @@ with sync_playwright() as pw:
     leaks=p.evaluate("window.__bidiLeaks('[data-panic-result]')")
     assert leaks==[], leaks
     for lang in [entry['code'] for entry in json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['languages']]:
-        p.locator('.top [data-lang='+lang+']').click()
+        pick_language(p, lang)
         p.wait_for_function("document.documentElement.lang.startsWith("+repr(lang)+")")
         p.wait_for_timeout(300)
         leaks=p.evaluate("window.__scriptLeaks('[data-view=panic]',"+repr(lang)+")")
@@ -164,11 +171,11 @@ with sync_playwright() as pw:
     p.locator('[data-log-check]').click(); p.wait_for_selector('.log-row')
     leaks=p.evaluate("window.__bidiLeaks('[data-log-result]')")
     assert leaks==[], leaks
-    p.locator('.top [data-lang=en]').click()
+    pick_language(p, 'en')
     p.wait_for_function("document.documentElement.dir==='ltr'")
     p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert 'irreversible data loss' in p.locator('#agreement-copy').inner_text();assert not p.locator('#agreement-accept').is_visible();p.locator('#agreement-close').click()
     for lang,label,dir,token in [('en','Settings','ltr','irreversible data loss'),('zh','设置','ltr','不可逆'),('ar','الإعدادات','rtl','لا رجعة فيه'),('ru','Настройки','ltr','необратимой потере')]:
-        p.locator('.top [data-lang='+lang+']').click()
+        pick_language(p, lang)
         p.wait_for_function("document.documentElement.dir === "+repr(dir))
         assert label in p.locator('[data-page=settings]').inner_text()
         p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert token in p.locator('#agreement-copy').inner_text();p.locator('#agreement-close').click()
@@ -188,7 +195,7 @@ with sync_playwright() as pw:
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
     p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
     for lang,label in [('en','Update available'),('zh','有可用更新'),('ar','يتوفر تحديث'),('ru','Доступно обновление')]:
-        p.locator('.top [data-lang='+lang+']').click();p.wait_for_function("document.getElementById('update-summary').textContent.includes("+repr(label)+")")
+        pick_language(p, lang);p.wait_for_function("document.getElementById('update-summary').textContent.includes("+repr(label)+")")
     p.evaluate("window.releaseOpened=false;window.pywebview.api.open_release_page=async()=>{window.releaseOpened=true;return {ok:true}}")
     p.locator('[data-release-page]').click();p.wait_for_function('window.releaseOpened===true')
     assert not errors,errors
