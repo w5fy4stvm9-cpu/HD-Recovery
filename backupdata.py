@@ -242,6 +242,31 @@ class Backup:
             (domain, relative_path))
         return cursor.fetchone()
 
+    def read_entry(self, file_id, blob):
+        """One file in the backup by its manifest row, decrypted when the backup is."""
+        if not isinstance(file_id, str) or len(file_id) != 40:
+            return None
+        source = self.folder / file_id[:2] / file_id
+        if not source.is_file():
+            return None
+        data = source.read_bytes()
+        if not self.encrypted:
+            return data
+        if self.manifest_key is None:
+            raise ValueError('Сначала нужен пароль копии.')
+        entry = _record(blob)
+        if entry['wrapped_key'] is None:
+            return None
+        key = self.keybag.unwrap(entry['protection_class'], entry['wrapped_key'])
+        if len(data) % 16:
+            return None
+        try:
+            plain = crypto.pkcs7_unpad(crypto.cbc_decrypt(key, data))
+        except ValueError:
+            return None
+        size = entry['size']
+        return plain[:size] if 0 < size <= len(plain) else plain
+
     def read_file(self, domain, relative_path):
         """The bytes of one file in the backup, or (None, reason)."""
         found = self.row(domain, relative_path)

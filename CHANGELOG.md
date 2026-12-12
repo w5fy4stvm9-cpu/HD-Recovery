@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.0 — December 12, 2026
+The backup reader covers the data a technician actually asks for, and shows what it would give before it writes anything.
+
+### Backup reader (Backups tab)
+- Nine data types now: photos and videos, WhatsApp, SMS and iMessage, call history, Safari history, notes, calendar, and the accounts and contacts from 1.5.0. One checkbox per type, in that order on screen.
+- The schemas follow iLEAPP's current modules rather than the older script: ChatStorage.sqlite (ZWAMESSAGE, ZWACHATSESSION, ZWAMEDIAITEM with ZMEDIALOCALPATH), sms.db (message, handle, chat), CallHistory.storedata (ZCALLRECORD), History.db (history_items, history_visits), NoteStore.sqlite (ZICCLOUDSYNCINGOBJECT plus the zlib-compressed body in ZICNOTEDATA), Calendar.sqlitedb (CalendarItem), and the image and video files under CameraRollDomain.
+- The estimate comes before anything is written: items and size for each type and in total, with the missing files named. Nothing is created until the export button is pressed.
+- The export writes one folder per type inside one job folder in the reports folder, a JSON file per type, and reports every type as exported, skipped with the reason, or failed with the reason.
+- Progress runs while it works, and a long media export reports the file it is on.
+- From iOS 16 a message body often sits in attributedBody as a typedstream blob instead of the text column. Those rows say their body is there rather than showing as an empty message.
+- Read only: each reader asks the database what it holds, a database without the table it needs is refused rather than half-read, and nothing here touches a plan, a signing check or a restore.
+
+### Packaging
+- test_backup_types joins the build's test list. The packaged self-test checks that the type table is complete and that the window offers every type.
+
 ## 1.5.0 — December 12, 2026
 The accounts and contacts stored on the device, and a command line for the app's own verbs.
 

@@ -36,6 +36,10 @@ def run_selftest(output: Path):
             pass
         c.require(len(commands.names())==10 and 'accounts' in commands.names(),'The console command table is incomplete')
         report['checks']['backup_reader_and_commands']=True
+        import backupdata_types
+        c.require([item['key'] for item in backupdata_types.labelled()]==backupdata_types.keys() and len(backupdata_types.keys())==9,'The backup type table is incomplete')
+        c.require(all(item['label'] for item in s.backup_types()),'The window does not offer every backup type')
+        report['checks']['backup_types']=len(backupdata_types.keys())
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11')
         f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)
         e=c.analyse(SYNTHETIC)

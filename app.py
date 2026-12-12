@@ -7,6 +7,7 @@ import core as c
 import extensions as x
 import i18n
 import backupdata
+import backupdata_types
 import commands
 import errorcodes
 import logcheck
@@ -35,14 +36,20 @@ class Studio:
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
-        self._console=[];self._accounts=None
+        self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
+        self._stage_key=None;self._stage_fields={}
         self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
     def _tr(self,text,**fields):
         return i18n.t(text,**fields)
+    def _set_stage(self,key,**fields):
+        """Keep the stage as its catalogue key, so a language switch re-reads the status bar."""
+        with self._lock:
+            self._stage_key=key;self._stage_fields=fields;self._stage=self._tr(key,**fields)
     def set_language(self,language):
         if language not in LANGUAGES:return {'ok':False}
         with self._lock:
             self._language=language;i18n.set_language(language)
+            if self._stage_key:self._stage=self._tr(self._stage_key,**self._stage_fields)
             try:
                 c.DATA.mkdir(parents=True,exist_ok=True)
                 tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps({'language':language}),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
@@ -58,17 +65,17 @@ class Studio:
     def state(self,after=0):
         with self._lock:
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
-            self._busy=True; self._stage=self._tr(title); self._progress=None
+            self._busy=True; self._stage_key=title; self._stage_fields={}; self._stage=self._tr(title); self._progress=None
         def run():
             try:
                 fn()
-                with self._lock:self._stage='Операция завершена'
+                with self._lock:self._stage_key='Операция завершена';self._stage_fields={};self._stage=self._tr('Операция завершена')
             except Exception as e:
-                with self._lock:self._plan=None; self._standard_plan=None; self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
+                with self._lock:self._plan=None; self._standard_plan=None; self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
                 self._write(str(e),'warn')
             finally:
                 with self._lock:self._busy=False; self._proc=None
@@ -95,7 +102,7 @@ class Studio:
         with self._lock:
             if self._busy:return {'ok':False}
             self._clear()
-            if kind=='backupfolder':self._paths['backup']=p
+            if kind=='backupfolder':self._paths['backup']=p;self._backup_survey=None;self._backup_export=None
             elif kind=='folder':self._extra=p
             else:
                 self._paths[kind]=p
@@ -373,6 +380,105 @@ class Studio:
         except OSError:
             pass
         return {'ok':True,'result':result}
+
+    def backup_types(self):
+        """The data types the reader offers, labelled in the interface language."""
+        return [{'key':item['key'],'label':self._tr(item['label'])} for item in backupdata_types.labelled()]
+    def _wanted_types(self,types):
+        """The chosen types, in the order the reader offers them; no choice means all of them."""
+        known=backupdata_types.keys()
+        if types is None:return known
+        chosen=[key for key in types if key in known] if isinstance(types,(list,tuple)) else []
+        return [key for key in known if key in chosen]
+    def _open_backup(self,path,password):
+        """Open a local backup for reading. A locked one is an answer the technician can act on."""
+        if not path:return {'error':self._tr('Сначала выберите папку копии')}
+        try:
+            backup=backupdata.Backup(path)
+        except ValueError as error:
+            return {'error':self._tr(str(error))}
+        except OSError as error:
+            return {'error':self._tr('Не удалось открыть папку копии: {detail}',detail=str(error)[:120])}
+        if not backup.encrypted:return {'backup':backup}
+        if password and backup.unlock(password):return {'backup':backup}
+        folder=str(backup.folder);device=dict(backup.device);backup.close()
+        note='Пароль копии не подошёл.' if password else 'Копия зашифрована. Нужен пароль копии, чтобы прочитать данные.'
+        return {'locked':{'locked':True,'encrypted':True,'folder':folder,'device':device,'types':[],'items':0,'bytes':0,'notes':[note]}}
+    def backup_survey(self,path,password=None,types=None):
+        """What the chosen types would give, before anything is written. Read only."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        wanted=self._wanted_types(types)
+        if not wanted:return {'ok':False,'error':self._tr('Выберите хотя бы один тип данных')}
+        opened=self._open_backup(path,password)
+        if opened.get('error'):return {'ok':False,'error':opened['error']}
+        if 'locked' in opened:
+            with self._lock:self._backup_survey=opened['locked']
+            return {'ok':True,'result':opened['locked']}
+        backup=opened['backup']
+        try:
+            report=backupdata_types.survey(backup,wanted)
+            result={'locked':False,'encrypted':backup.encrypted,'folder':str(backup.folder),'device':dict(backup.device),'types':report,
+                    'items':sum(item['items'] for item in report),'bytes':sum(item['bytes'] for item in report)}
+        except ValueError as error:
+            return {'ok':False,'error':self._tr(str(error))}
+        finally:
+            backup.close()
+        with self._lock:self._backup_survey=result
+        self._write(self._tr('Оценка копии: элементов {items}',items=result['items']),'ok')
+        return {'ok':True,'result':result}
+    def _export_step(self,index,total,done,count):
+        """Progress across the chosen types, so a long export shows where it stands."""
+        with self._lock:self._progress=int(100*(index+(done/count if count else 0))/max(total,1))
+    def backup_export(self,path,password=None,types=None):
+        """Export the chosen types, one folder each, inside one job folder. Read only."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        wanted=self._wanted_types(types)
+        if not wanted:return {'ok':False,'error':self._tr('Выберите хотя бы один тип данных')}
+        opened=self._open_backup(path,password)
+        if opened.get('error'):return {'ok':False,'error':opened['error']}
+        if 'locked' in opened:
+            with self._lock:self._backup_export=opened['locked']
+            return {'ok':True,'result':opened['locked']}
+        backup=opened['backup']
+        try:
+            c.DATA.mkdir(parents=True,exist_ok=True)
+            folder=c.DATA/('backup-'+time.strftime('%Y%m%d-%H%M%S'))
+            folder.mkdir(parents=True,exist_ok=True)
+        except OSError as error:
+            backup.close()
+            return {'ok':False,'error':self._tr('Не удалось создать папку экспорта: {detail}',detail=str(error)[:120])}
+        total=len(wanted)
+        def work():
+            results=[]
+            try:
+                for index,key in enumerate(wanted):
+                    self._set_stage('Экспорт: {name}',name=self._tr(backupdata_types.LABELS[key]))
+                    results.append(backupdata_types.export_type(backup,key,folder,progress=lambda done,count,name:self._export_step(index,total,done,count)))
+                    with self._lock:
+                        self._progress=int(100*(index+1)/total)
+                        self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':list(results),
+                                             'items':sum(item['items'] for item in results),'bytes':sum(item['bytes'] for item in results)}
+            except Exception as error:
+                with self._lock:
+                    self._write(str(error)[:200],'warn');self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка')
+                    if self._backup_export is not None:self._backup_export={**self._backup_export,'error':str(error)[:200]}
+            finally:
+                backup.close()
+                with self._lock:
+                    if self._backup_export is not None:self._backup_export={**self._backup_export,'running':False}
+                    self._busy=False;self._progress=None
+                    written=(self._backup_export or {}).get('items',0)
+                    self._stage_key='Экспорт завершён: элементов {items}';self._stage_fields={'items':written}
+                    self._stage=self._tr(self._stage_key,**self._stage_fields)
+                self._write(self._stage,'ok')
+        with self._lock:
+            self._busy=True;self._progress=0;self._stage_key='Экспорт из локальной копии';self._stage_fields={}
+            self._stage=self._tr(self._stage_key)
+            self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':[],'items':0,'bytes':0}
+        threading.Thread(target=work,daemon=True).start()
+        return {'ok':True}
     def console_clear(self):
         with self._lock:self._console=[]
         return {'ok':True}

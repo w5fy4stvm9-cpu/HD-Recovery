@@ -100,7 +100,7 @@ class TestCatalog(unittest.TestCase):
     def test_every_data_string_in_the_new_readers_is_in_the_catalog(self):
         """The backup reader and the console carry keys, not sentences."""
         missing = []
-        for name in ('backupdata.py', 'commands.py'):
+        for name in ('backupdata.py', 'backupdata_types.py', 'commands.py'):
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Constant) or not isinstance(node.value, str):
@@ -108,6 +108,20 @@ class TestCatalog(unittest.TestCase):
                 if re.search('[А-Яа-яЁё]', node.value) and node.value not in CATALOG['strings']:
                     missing.append((name, node.value[:60]))
         self.assertEqual(missing, [], f'strings missing from translations.json: {missing[:5]}')
+
+    def test_every_data_type_label_is_in_the_catalog(self):
+        """A type is offered with a catalogue key, never with a sentence of its own."""
+        import backupdata_types
+        gaps = []
+        for item in backupdata_types.labelled():
+            values = CATALOG['strings'].get(item['label'])
+            if not values:
+                gaps.append((item['key'], item['label']))
+                continue
+            gaps.extend((item['key'], code) for code in ('en', 'zh', 'ar')
+                        if not str(values.get(code, '')).strip())
+        self.assertEqual(gaps, [], f'type labels missing from translations.json: {gaps[:5]}')
+        self.assertEqual([item['key'] for item in backupdata_types.labelled()], backupdata_types.keys())
 
     def test_russian_direction_and_fallback(self):
         self.assertEqual(i18n.direction('ar'), 'rtl')
