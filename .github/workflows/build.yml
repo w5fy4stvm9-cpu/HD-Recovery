@@ -61,13 +61,41 @@ jobs:
             release/SHA256SUMS.txt
             release/self-test.json
 
-      - name: Publish the release
-        if: github.ref == 'refs/heads/main'
+      # Read-only: it looks at core.py and asks the API whether the tag is there.
+      # It runs on branches too, so the check itself is exercised before main.
+      # A published version is never overwritten. A push to main that leaves the
+      # version alone (a test fix, a doc, a CI change) therefore has nothing to
+      # publish: the publish step skips and the run stays green, so a red run on
+      # main always means a defect and never a version that was already released.
+      - name: Which version is this, and has it been published?
+        id: version
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = 'v1.11.4'
+          # One source of truth: the tag comes from core.py, not from a second copy here.
+          $line = (Select-String -Path core.py -Pattern '^VERSION=' | Select-Object -First 1).Line
+          if (-not $line) { throw "core.py has no VERSION line" }
+          $version = ($line -split '=', 2)[1].Trim().Trim("'").Trim('"')
+          if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw "core.py VERSION is not x.y.z: $version" }
+          $tag = "v$version"
+          gh api "repos/${{ github.repository }}/git/ref/tags/$tag" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "version ${version}, tag ${tag} already exists, so there is nothing to publish. Skipping."
+            "exists=true" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host "version ${version}, tag ${tag} is free, so this run publishes."
+            "exists=false" >> $env:GITHUB_OUTPUT
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Publish the release
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ steps.version.outputs.tag }}'
           $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe')
           # The checksum file is written here from exactly the files this run publishes,
           # so it can never list a subset of them. BUILD_SETUP.cmd writes the same two
@@ -93,5 +121,5 @@ jobs:
             Write-Error "Release $tag exists without its tag. Nothing was published; look at the release by hand before retrying."
             exit 1
           }
-          gh release create $tag @assets --title "HD Recovery 1.11.4" --latest --notes "Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run."
+          gh release create $tag @assets --title "HD Recovery $($tag -replace '^v','')" --latest --notes "Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run."
           if ($LASTEXITCODE -ne 0) { throw "release step failed" }
