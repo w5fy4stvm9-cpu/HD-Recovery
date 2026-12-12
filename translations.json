@@ -8991,6 +8991,14 @@
    "es": "No se pudo conectar la interfaz con Python. Ejecute START.cmd, no ui.html.",
    "pt": "Não foi possível conectar a interface ao Python. Execute o START.cmd, não o ui.html.",
    "vi": "Không kết nối được giao diện với Python. Hãy chạy START.cmd, không phải ui.html."
+  },
+  "Движение": {
+   "en": "Motion",
+   "zh": "动效",
+   "ar": "الحركة",
+   "es": "Movimiento",
+   "pt": "Movimento",
+   "vi": "Chuyển động"
   }
  }
 }
