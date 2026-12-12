@@ -1,0 +1,2439 @@
+{
+ "source_language": "en",
+ "rows": {
+  "14 non-Pro=Charge · 14 Pro=Power button · 15=Front": {
+   "section": "القطع / Component",
+   "en": "14 non-Pro=Charge · 14 Pro=Power button · 15=Front",
+   "ar": "14 غير برو = الشحن · 14 Pro = زر الباور · 15 = الأمامي",
+   "ru": "14 не-Pro — зарядка · 14 Pro — кнопка питания · 15 — фронтальный датчик",
+   "zh": "14 非 Pro=充电 · 14 Pro=电源键 · 15=前置传感器",
+   "es": "14 no-Pro = carga · 14 Pro = botón de encendido · 15 = frontal",
+   "pt": "14 não-Pro = carga · 14 Pro = botão de energia · 15 = frontal",
+   "vi": "14 không-Pro = sạc · 14 Pro = nút nguồn · 15 = mặt trước"
+  },
+  "14 Pro=Front sensor · 15/16=Charge port": {
+   "section": "القطع / Component",
+   "en": "14 Pro=Front sensor · 15/16=Charge port",
+   "ar": "14 Pro = الحساس الأمامي · 15/16 = منفذ الشحن",
+   "ru": "14 Pro — датчик приближения · 15/16 — разъём зарядки",
+   "zh": "14 Pro=前置传感器 · 15/16=充电口",
+   "es": "14 Pro = sensor frontal · 15/16 = puerto de carga",
+   "pt": "14 Pro = sensor frontal · 15/16 = conector de carga",
+   "vi": "14 Pro = cảm biến mặt trước · 15/16 = cổng sạc"
+  },
+  "14/15/16 composite vs 17 tail flex": {
+   "section": "القطع / Component",
+   "en": "14/15/16 composite vs 17 tail flex",
+   "ar": "14/15/16 مركّب مقابل فليكس الذيل في 17",
+   "ru": "14/15/16 — составная неисправность, 17 — хвостовой шлейф",
+   "zh": "14/15/16 为复合故障，17 为尾排线",
+   "es": "14/15/16 compuesto frente a flex de cola en 17",
+   "pt": "14/15/16 composto contra flex de cauda no 17",
+   "vi": "14/15/16 tổ hợp so với cáp đuôi trên 17"
+  },
+  "17=Wireless; other gens may differ": {
+   "section": "القطع / Component",
+   "en": "17=Wireless; other gens may differ",
+   "ar": "17 = الشحن اللاسلكي؛ الأجيال الأخرى قد تختلف",
+   "ru": "17 — беспроводная зарядка; в других поколениях может быть иначе",
+   "zh": "17=无线充电；其他代可能不同",
+   "es": "17 = inalámbrico; otras generaciones pueden variar",
+   "pt": "17 = sem fio; outras gerações podem variar",
+   "vi": "17 = không dây; các thế hệ khác có thể khác"
+  },
+  "Audio DSP & Codec": {
+   "section": "القطع / Component",
+   "en": "Audio DSP & Codec",
+   "ar": "معالج الصوت DSP والكوديك",
+   "ru": "аудио-DSP и кодек",
+   "zh": "音频 DSP 与编解码器",
+   "es": "DSP de audio y códec",
+   "pt": "DSP de áudio e codec",
+   "vi": "DSP âm thanh và codec"
+  },
+  "Battery / taptic communication path": {
+   "section": "القطع / Component",
+   "en": "Battery / taptic communication path",
+   "ar": "مسار اتصال البطارية ومحرك الاهتزاز",
+   "ru": "линия связи АКБ и вибромотора",
+   "zh": "电池与震动马达的通信线路",
+   "es": "Ruta de comunicación de batería y motor táctil",
+   "pt": "Caminho de comunicação da bateria e do motor tátil",
+   "vi": "Đường giao tiếp pin và động cơ rung"
+  },
+  "Battery / Taptic Engine": {
+   "section": "القطع / Component",
+   "en": "Battery / Taptic Engine",
+   "ar": "البطارية / محرك الاهتزاز",
+   "ru": "АКБ / вибромотор",
+   "zh": "电池 / 震动马达",
+   "es": "Batería / Taptic Engine",
+   "pt": "Bateria / Taptic Engine",
+   "vi": "Pin / Taptic Engine"
+  },
+  "Battery data": {
+   "section": "القطع / Component",
+   "en": "Battery data",
+   "ar": "بيانات البطارية",
+   "ru": "данные АКБ",
+   "zh": "电池数据",
+   "es": "Datos de batería",
+   "pt": "Dados da bateria",
+   "vi": "Dữ liệu pin"
+  },
+  "Battery Data (+ Extra Line)": {
+   "section": "القطع / Component",
+   "en": "Battery Data (+ Extra Line)",
+   "ar": "بيانات البطارية (+ خط إضافي)",
+   "ru": "данные АКБ (+ дополнительная линия)",
+   "zh": "电池数据（+ 额外线路）",
+   "es": "Datos de batería (+ línea extra)",
+   "pt": "Dados da bateria (+ linha extra)",
+   "vi": "Dữ liệu pin (+ dòng phụ)"
+  },
+  "Battery Data / Temp Variant (TB0T/TB0V)": {
+   "section": "القطع / Component",
+   "en": "Battery Data / Temp Variant (TB0T/TB0V)",
+   "ar": "بيانات البطارية / نسخة الحرارة (TB0T/TB0V)",
+   "ru": "данные АКБ / вариант с температурой (TB0T/TB0V)",
+   "zh": "电池数据/温度变体（TB0T/TB0V）",
+   "es": "Datos de batería / variante de temperatura (TB0T/TB0V)",
+   "pt": "Dados da bateria / variante de temperatura (TB0T/TB0V)",
+   "vi": "Dữ liệu pin / biến thể nhiệt độ (TB0T/TB0V)"
+  },
+  "Battery data variant": {
+   "section": "القطع / Component",
+   "en": "Battery data variant",
+   "ar": "نسخة بيانات البطارية",
+   "ru": "вариант данных АКБ",
+   "zh": "电池数据变体",
+   "es": "Variante de datos de batería",
+   "pt": "Variante de dados da bateria",
+   "vi": "Biến thể dữ liệu pin"
+  },
+  "Battery path (alternate listing)": {
+   "section": "القطع / Component",
+   "en": "Battery path (alternate listing)",
+   "ar": "مسار البطارية (تسجيل بديل)",
+   "ru": "цепь АКБ (другая запись)",
+   "zh": "电池线路（另一处记录）",
+   "es": "Ruta de batería (listado alternativo)",
+   "pt": "Caminho da bateria (listagem alternativa)",
+   "vi": "Đường pin (danh mục khác)"
+  },
+  "Battery sensor": {
+   "section": "القطع / Component",
+   "en": "Battery sensor",
+   "ar": "حساس البطارية",
+   "ru": "датчик АКБ",
+   "zh": "电池传感器",
+   "es": "Sensor de batería",
+   "pt": "Sensor da bateria",
+   "vi": "Cảm biến pin"
+  },
+  "Battery sensor (TB0T / TB0V)": {
+   "section": "القطع / Component",
+   "en": "Battery sensor (TB0T / TB0V)",
+   "ar": "حساس البطارية (TB0T / TB0V)",
+   "ru": "датчик АКБ (TB0T / TB0V)",
+   "zh": "电池传感器（TB0T / TB0V）",
+   "es": "Sensor de batería (TB0T / TB0V)",
+   "pt": "Sensor da bateria (TB0T / TB0V)",
+   "vi": "Cảm biến pin (TB0T / TB0V)"
+  },
+  "Battery sensor / data line": {
+   "section": "القطع / Component",
+   "en": "Battery sensor / data line",
+   "ar": "حساس البطارية / خط البيانات",
+   "ru": "датчик АКБ / линия данных",
+   "zh": "电池传感器/数据线",
+   "es": "Sensor de batería / línea de datos",
+   "pt": "Sensor da bateria / linha de dados",
+   "vi": "Cảm biến pin / đường dữ liệu"
+  },
+  "Battery sensor TB0T/TB0V": {
+   "section": "القطع / Component",
+   "en": "Battery sensor TB0T/TB0V",
+   "ar": "حساس البطارية TB0T/TB0V",
+   "ru": "датчик АКБ TB0T/TB0V",
+   "zh": "电池传感器 TB0T/TB0V",
+   "es": "Sensor de batería TB0T/TB0V",
+   "pt": "Sensor da bateria TB0T/TB0V",
+   "vi": "Cảm biến pin TB0T/TB0V"
+  },
+  "Charge + Baro + Compass (Multi)": {
+   "section": "القطع / Component",
+   "en": "Charge + Baro + Compass (Multi)",
+   "ar": "شحن + باروميتر + بوصلة (متعدد)",
+   "ru": "зарядка + барометр + компас (мульти)",
+   "zh": "充电+气压计+指南针（多重）",
+   "es": "Carga + barómetro + brújula (múltiple)",
+   "pt": "Carga + barômetro + bússola (múltiplo)",
+   "vi": "Sạc + khí áp + la bàn (đa)"
+  },
+  "Charge + multi-sensor on port flex": {
+   "section": "القطع / Component",
+   "en": "Charge + multi-sensor on port flex",
+   "ar": "شحن + عدة حساسات على فليكس المنفذ",
+   "ru": "зарядка + несколько датчиков на шлейфе разъёма",
+   "zh": "充电+尾插排线上的多个传感器",
+   "es": "Carga + multisensor en el flex del puerto",
+   "pt": "Carga + multissensor no flex da porta",
+   "vi": "Sạc + đa cảm biến trên cáp cổng"
+  },
+  "Charge + Power + Prox (Triple)": {
+   "section": "القطع / Component",
+   "en": "Charge + Power + Prox (Triple)",
+   "ar": "شحن + باور + بروكسيمتي (ثلاثي)",
+   "ru": "зарядка + питание + приближение (тройной)",
+   "zh": "充电+电源+距离（三重）",
+   "es": "Carga + encendido + proximidad (triple)",
+   "pt": "Carga + energia + proximidade (triplo)",
+   "vi": "Sạc + nguồn + tiệm cận (ba)"
+  },
+  "Charge + power + proximity": {
+   "section": "القطع / Component",
+   "en": "Charge + power + proximity",
+   "ar": "شحن + باور + بروكسيمتي",
+   "ru": "зарядка + питание + приближение",
+   "zh": "充电+电源+距离",
+   "es": "Carga + encendido + proximidad",
+   "pt": "Carga + energia + proximidade",
+   "vi": "Sạc + nguồn + tiệm cận"
+  },
+  "Charge + Proximity (Dual)": {
+   "section": "القطع / Component",
+   "en": "Charge + Proximity (Dual)",
+   "ar": "شحن + بروكسيمتي (ثنائي)",
+   "ru": "зарядка + приближение (двойной)",
+   "zh": "充电+距离（双路）",
+   "es": "Carga + proximidad (doble)",
+   "pt": "Carga + proximidade (duplo)",
+   "vi": "Sạc + tiệm cận (đôi)"
+  },
+  "Charge + Wireless (Dual)": {
+   "section": "القطع / Component",
+   "en": "Charge + Wireless (Dual)",
+   "ar": "شحن + لاسلكي (ثنائي)",
+   "ru": "зарядка + беспроводная (двойной)",
+   "zh": "充电+无线（双路）",
+   "es": "Carga + inalámbrico (doble)",
+   "pt": "Carga + sem fio (duplo)",
+   "vi": "Sạc + không dây (đôi)"
+  },
+  "Charge + Wireless (Triple Bitmask)": {
+   "section": "القطع / Component",
+   "en": "Charge + Wireless (Triple Bitmask)",
+   "ar": "شحن + لاسلكي (قناع من ثلاث بتات)",
+   "ru": "зарядка + беспроводная (тройная маска битов)",
+   "zh": "充电+无线（三重位掩码）",
+   "es": "Carga + inalámbrico (máscara de bits triple)",
+   "pt": "Carga + sem fio (máscara de bits tripla)",
+   "vi": "Sạc + không dây (bitmask ba)"
+  },
+  "Charge port + proximity": {
+   "section": "القطع / Component",
+   "en": "Charge port + proximity",
+   "ar": "منفذ الشحن + بروكسيمتي",
+   "ru": "разъём зарядки + приближение",
+   "zh": "充电口+距离传感器",
+   "es": "Puerto de carga + proximidad",
+   "pt": "Conector de carga + proximidade",
+   "vi": "Cổng sạc + tiệm cận"
+  },
+  "Charge port + wireless": {
+   "section": "القطع / Component",
+   "en": "Charge port + wireless",
+   "ar": "منفذ الشحن + الشحن اللاسلكي",
+   "ru": "разъём зарядки + беспроводная зарядка",
+   "zh": "充电口+无线充电",
+   "es": "Puerto de carga + inalámbrico",
+   "pt": "Conector de carga + sem fio",
+   "vi": "Cổng sạc + không dây"
+  },
+  "Charge port + wireless (early)": {
+   "section": "القطع / Component",
+   "en": "Charge port + wireless (early)",
+   "ar": "منفذ الشحن + اللاسلكي (تقارير مبكرة)",
+   "ru": "разъём зарядки + беспроводная (ранние отчёты)",
+   "zh": "充电口+无线（早期报告）",
+   "es": "Puerto de carga + inalámbrico (temprano)",
+   "pt": "Conector de carga + sem fio (inicial)",
+   "vi": "Cổng sạc + không dây (đầu)"
+  },
+  "Charge Port / Battery Flex": {
+   "section": "القطع / Component",
+   "en": "Charge Port / Battery Flex",
+   "ar": "فليكس منفذ الشحن / البطارية",
+   "ru": "шлейф разъёма зарядки / АКБ",
+   "zh": "充电口/电池排线",
+   "es": "Puerto de carga / flex de batería",
+   "pt": "Conector de carga / flex da bateria",
+   "vi": "Cổng sạc / cáp pin"
+  },
+  "Charge port flex": {
+   "section": "القطع / Component",
+   "en": "Charge port flex",
+   "ar": "فليكس منفذ الشحن",
+   "ru": "шлейф разъёма зарядки",
+   "zh": "充电口排线",
+   "es": "Flex del puerto de carga",
+   "pt": "Flex do conector de carga",
+   "vi": "Cáp cổng sạc"
+  },
+  "Charging + Wireless Flexes (Triple Fault)": {
+   "section": "القطع / Component",
+   "en": "Charging + Wireless Flexes (Triple Fault)",
+   "ar": "فليكس الشحن واللاسلكي (عطل ثلاثي)",
+   "ru": "шлейфы зарядки и беспроводной зарядки (тройная неисправность)",
+   "zh": "充电与无线排线（三重故障）",
+   "es": "Flex de carga + inalámbrico (fallo triple)",
+   "pt": "Flex de carga + sem fio (falha tripla)",
+   "vi": "Cáp sạc + không dây (lỗi ba)"
+  },
+  "Charging Circuit / PMIC": {
+   "section": "القطع / Component",
+   "en": "Charging Circuit / PMIC",
+   "ar": "دائرة الشحن / PMIC",
+   "ru": "цепь зарядки / PMIC",
+   "zh": "充电电路 / PMIC",
+   "es": "Circuito de carga / PMIC",
+   "pt": "Circuito de carga / PMIC",
+   "vi": "Mạch sạc / PMIC"
+  },
+  "Charging circuit / PMIC path": {
+   "section": "القطع / Component",
+   "en": "Charging circuit / PMIC path",
+   "ar": "دائرة الشحن / مسار PMIC",
+   "ru": "цепь зарядки / путь PMIC",
+   "zh": "充电电路 / PMIC 通路",
+   "es": "Circuito de carga / ruta del PMIC",
+   "pt": "Circuito de carga / caminho do PMIC",
+   "vi": "Mạch sạc / đường PMIC"
+  },
+  "Charging Flex / Barometer (18 & Duo)": {
+   "section": "القطع / Component",
+   "en": "Charging Flex / Barometer (18 & Duo)",
+   "ar": "فليكس الشحن / الباروميتر (18 وDuo)",
+   "ru": "шлейф зарядки / барометр (18 и Duo)",
+   "zh": "充电排线 / 气压计（18 与 Duo）",
+   "es": "Flex de carga / barómetro (18 y Duo)",
+   "pt": "Flex de carga / barômetro (18 e Duo)",
+   "vi": "Cáp sạc / khí áp (18 và Duo)"
+  },
+  "Face ID / TrueDepth": {
+   "section": "القطع / Component",
+   "en": "Face ID / TrueDepth",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "Front Sensor + Taptic (Dual)": {
+   "section": "القطع / Component",
+   "en": "Front Sensor + Taptic (Dual)",
+   "ar": "الحساس الأمامي + محرك الاهتزاز (ثنائي)",
+   "ru": "фронтальный датчик + вибромотор (двойной)",
+   "zh": "前置传感器+震动马达（双路）",
+   "es": "Sensor frontal + táctil (doble)",
+   "pt": "Sensor frontal + tátil (duplo)",
+   "vi": "Cảm biến trước + rung (đôi)"
+  },
+  "Front sensor + taptic (early)": {
+   "section": "القطع / Component",
+   "en": "Front sensor + taptic (early)",
+   "ar": "الحساس الأمامي + محرك الاهتزاز (مبكر)",
+   "ru": "фронтальный датчик + вибромотор (ранние отчёты)",
+   "zh": "前置传感器+震动马达（早期）",
+   "es": "Sensor frontal + táctil (temprano)",
+   "pt": "Sensor frontal + tátil (inicial)",
+   "vi": "Cảm biến trước + rung (đầu)"
+  },
+  "Front sensor assembly": {
+   "section": "القطع / Component",
+   "en": "Front sensor assembly",
+   "ar": "مجموعة الحساس الأمامي",
+   "ru": "узел фронтального датчика",
+   "zh": "前置传感器组件",
+   "es": "Conjunto del sensor frontal",
+   "pt": "Conjunto do sensor frontal",
+   "vi": "Cụm cảm biến trước"
+  },
+  "Front sensor assembly (alternate listing)": {
+   "section": "القطع / Component",
+   "en": "Front sensor assembly (alternate listing)",
+   "ar": "مجموعة الحساس الأمامي (تسجيل بديل)",
+   "ru": "узел фронтального датчика (другая запись)",
+   "zh": "前置传感器组件（另一处记录）",
+   "es": "Conjunto del sensor frontal (listado alternativo)",
+   "pt": "Conjunto do sensor frontal (listagem alternativa)",
+   "vi": "Cụm cảm biến trước (danh mục khác)"
+  },
+  "Front sensor assembly / sandwich": {
+   "section": "القطع / Component",
+   "en": "Front sensor assembly / sandwich",
+   "ar": "مجموعة الحساس الأمامي / الساندوتش",
+   "ru": "узел фронтального датчика / сэндвич платы",
+   "zh": "前置传感器组件 / 夹层",
+   "es": "Conjunto del sensor frontal / sándwich",
+   "pt": "Conjunto do sensor frontal / sanduíche",
+   "vi": "Cụm cảm biến trước / lớp kẹp"
+  },
+  "Front Sensor OR Wireless Coil": {
+   "section": "القطع / Component",
+   "en": "Front Sensor OR Wireless Coil",
+   "ar": "الحساس الأمامي أو ملف الشحن اللاسلكي",
+   "ru": "фронтальный датчик ИЛИ катушка беспроводной зарядки",
+   "zh": "前置传感器 或 无线充电线圈",
+   "es": "Sensor frontal O bobina inalámbrica",
+   "pt": "Sensor frontal OU bobina sem fio",
+   "vi": "Cảm biến trước HOẶC cuộn không dây"
+  },
+  "Gas gauge": {
+   "section": "القطع / Component",
+   "en": "Gas gauge",
+   "ar": "عداد شحن البطارية",
+   "ru": "контроль заряда АКБ",
+   "zh": "电量计",
+   "es": "Medidor de carga",
+   "pt": "Medidor de carga",
+   "vi": "Đo mức pin"
+  },
+  "Gas Gauge / Battery Data": {
+   "section": "القطع / Component",
+   "en": "Gas Gauge / Battery Data",
+   "ar": "عداد شحن البطارية / بيانات البطارية",
+   "ru": "контроль заряда АКБ / данные АКБ",
+   "zh": "电量计 / 电池数据",
+   "es": "Medidor de carga / datos de batería",
+   "pt": "Medidor de carga / dados da bateria",
+   "vi": "Đo mức pin / dữ liệu pin"
+  },
+  "Gyro / accelerometer IC path": {
+   "section": "القطع / Component",
+   "en": "Gyro / accelerometer IC path",
+   "ar": "مسار آيسي الجيروسكوب / مقياس التسارع",
+   "ru": "цепь ИС гироскопа / акселерометра",
+   "zh": "陀螺仪/加速度计 IC 通路",
+   "es": "Ruta del circuito de giroscopio / acelerómetro",
+   "pt": "Caminho do CI de giroscópio / acelerômetro",
+   "vi": "Đường IC con quay / gia tốc"
+  },
+  "Gyro / sandwich separation": {
+   "section": "القطع / Component",
+   "en": "Gyro / sandwich separation",
+   "ar": "الجيروسكوب / انفصال الساندوتش",
+   "ru": "гироскоп / расслоение сэндвича",
+   "zh": "陀螺仪 / 夹层分离",
+   "es": "Giroscopio / separación del sándwich",
+   "pt": "Giroscópio / separação do sanduíche",
+   "vi": "Con quay / tách lớp kẹp"
+  },
+  "Gyroscope / Sandwich": {
+   "section": "القطع / Component",
+   "en": "Gyroscope / Sandwich",
+   "ar": "الجيروسكوب / الساندوتش",
+   "ru": "гироскоп / сэндвич платы",
+   "zh": "陀螺仪 / 夹层",
+   "es": "Giroscopio / sándwich",
+   "pt": "Giroscópio / sanduíche",
+   "vi": "Con quay / lớp kẹp"
+  },
+  "Gyroscope / Sandwich Separation": {
+   "section": "القطع / Component",
+   "en": "Gyroscope / Sandwich Separation",
+   "ar": "الجيروسكوب / انفصال الساندوتش",
+   "ru": "гироскоп / расслоение сэндвича",
+   "zh": "陀螺仪 / 夹层分离",
+   "es": "Giroscopio / separación del sándwich",
+   "pt": "Giroscópio / separação do sanduíche",
+   "vi": "Con quay / tách lớp kẹp"
+  },
+  "IR Camera / Dot Projector": {
+   "section": "القطع / Component",
+   "en": "IR Camera / Dot Projector",
+   "ar": "كاميرا الأشعة تحت الحمراء / مسقط النقاط",
+   "ru": "ИК-камера / проектор точек",
+   "zh": "红外相机 / 点阵投影器",
+   "es": "Cámara IR / proyector de puntos",
+   "pt": "Câmera IR / projetor de pontos",
+   "vi": "Camera IR / đầu chiếu điểm"
+  },
+  "Logic board / interposer path": {
+   "section": "القطع / Component",
+   "en": "Logic board / interposer path",
+   "ar": "البوردة / مسار الطبقة البينية",
+   "ru": "плата / межплатный разъём",
+   "zh": "主板 / 夹层连接",
+   "es": "Placa lógica / ruta del interposer",
+   "pt": "Placa lógica / caminho do interposer",
+   "vi": "Bo mạch chủ / đường lớp kẹp"
+  },
+  "Meaning changes by generation": {
+   "section": "القطع / Component",
+   "en": "Meaning changes by generation",
+   "ar": "المعنى يختلف حسب الجيل",
+   "ru": "значение зависит от поколения",
+   "zh": "含义随代际变化",
+   "es": "El significado cambia según la generación",
+   "pt": "O significado muda conforme a geração",
+   "vi": "Ý nghĩa thay đổi theo thế hệ"
+  },
+  "Not mapped in public logs": {
+   "section": "القطع / Component",
+   "en": "Not mapped in public logs",
+   "ar": "غير مُحدَّد في السجلات العامة",
+   "ru": "не размечено в публичных журналах",
+   "zh": "公开日志中未标注",
+   "es": "No está mapeado en registros públicos",
+   "pt": "Não mapeado em logs públicos",
+   "vi": "Chưa có trong nhật ký công khai"
+  },
+  "Power + Charge Port (Dual)": {
+   "section": "القطع / Component",
+   "en": "Power + Charge Port (Dual)",
+   "ar": "باور + منفذ الشحن (ثنائي)",
+   "ru": "питание + разъём зарядки (двойной)",
+   "zh": "电源+充电口（双路）",
+   "es": "Encendido + puerto de carga (doble)",
+   "pt": "Energia + conector de carga (duplo)",
+   "vi": "Nguồn + cổng sạc (đôi)"
+  },
+  "Power / Charge / Front Flex": {
+   "section": "القطع / Component",
+   "en": "Power / Charge / Front Flex",
+   "ar": "فليكس الباور / الشحن / الأمامي",
+   "ru": "шлейф питания / зарядки / фронтального датчика",
+   "zh": "电源/充电/前置排线",
+   "es": "Flex de encendido / carga / frontal",
+   "pt": "Flex de energia / carga / frontal",
+   "vi": "Cáp nguồn / sạc / trước"
+  },
+  "Power button + charge port": {
+   "section": "القطع / Component",
+   "en": "Power button + charge port",
+   "ar": "زر الباور + منفذ الشحن",
+   "ru": "кнопка питания + разъём зарядки",
+   "zh": "电源键+充电口",
+   "es": "Botón de encendido + puerto de carga",
+   "pt": "Botão de energia + conector de carga",
+   "vi": "Nút nguồn + cổng sạc"
+  },
+  "Power button flex": {
+   "section": "القطع / Component",
+   "en": "Power button flex",
+   "ar": "فليكس زر الباور",
+   "ru": "шлейф кнопки питания",
+   "zh": "电源键排线",
+   "es": "Flex del botón de encendido",
+   "pt": "Flex do botão de energia",
+   "vi": "Cáp nút nguồn"
+  },
+  "Proximity + charge port": {
+   "section": "القطع / Component",
+   "en": "Proximity + charge port",
+   "ar": "بروكسيمتي + منفذ الشحن",
+   "ru": "приближение + разъём зарядки",
+   "zh": "距离+充电口",
+   "es": "Proximidad + puerto de carga",
+   "pt": "Proximidade + conector de carga",
+   "vi": "Tiệm cận + cổng sạc"
+  },
+  "Proximity + Charge Port (Dual)": {
+   "section": "القطع / Component",
+   "en": "Proximity + Charge Port (Dual)",
+   "ar": "بروكسيمتي + منفذ الشحن (ثنائي)",
+   "ru": "приближение + разъём зарядки (двойной)",
+   "zh": "距离+充电口（双路）",
+   "es": "Proximidad + puerto de carga (doble)",
+   "pt": "Proximidade + conector de carga (duplo)",
+   "vi": "Tiệm cận + cổng sạc (đôi)"
+  },
+  "Proximity + Power (Dual)": {
+   "section": "القطع / Component",
+   "en": "Proximity + Power (Dual)",
+   "ar": "بروكسيمتي + باور (ثنائي)",
+   "ru": "приближение + питание (двойной)",
+   "zh": "距离+电源（双路）",
+   "es": "Proximidad + encendido (doble)",
+   "pt": "Proximidade + energia (duplo)",
+   "vi": "Tiệm cận + nguồn (đôi)"
+  },
+  "Proximity + power button": {
+   "section": "القطع / Component",
+   "en": "Proximity + power button",
+   "ar": "بروكسيمتي + زر الباور",
+   "ru": "приближение + кнопка питания",
+   "zh": "距离+电源键",
+   "es": "Proximidad + botón de encendido",
+   "pt": "Proximidade + botão de energia",
+   "vi": "Tiệm cận + nút nguồn"
+  },
+  "Proximity / front sensor": {
+   "section": "القطع / Component",
+   "en": "Proximity / front sensor",
+   "ar": "حساس القرب / الحساس الأمامي",
+   "ru": "датчик приближения / фронтальный датчик",
+   "zh": "距离 / 前置传感器",
+   "es": "Proximidad / sensor frontal",
+   "pt": "Proximidade / sensor frontal",
+   "vi": "Tiệm cận / cảm biến trước"
+  },
+  "Proximity / front sensor flex": {
+   "section": "القطع / Component",
+   "en": "Proximity / front sensor flex",
+   "ar": "فليكس حساس القرب / الحساس الأمامي",
+   "ru": "шлейф датчика приближения / фронтального датчика",
+   "zh": "距离/前置传感器排线",
+   "es": "Flex de proximidad / sensor frontal",
+   "pt": "Flex de proximidade / sensor frontal",
+   "vi": "Cáp tiệm cận / cảm biến trước"
+  },
+  "Proximity OR Charge Port (Model Dependent)": {
+   "section": "القطع / Component",
+   "en": "Proximity OR Charge Port (Model Dependent)",
+   "ar": "حساس القرب أو منفذ الشحن (يعتمد على الطراز)",
+   "ru": "приближение ИЛИ разъём зарядки (зависит от модели)",
+   "zh": "距离 或 充电口（取决于机型）",
+   "es": "Proximidad O puerto de carga (según el modelo)",
+   "pt": "Proximidade OU conector de carga (depende do modelo)",
+   "vi": "Tiệm cận HOẶC cổng sạc (tùy model)"
+  },
+  "QET7100, U_HBPAD (AFEM-8234/45), U_COUPLER": {
+   "section": "القطع / Component",
+   "en": "QET7100, U_HBPAD (AFEM-8234/45), U_COUPLER",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "Tail flex cable": {
+   "section": "القطع / Component",
+   "en": "Tail flex cable",
+   "ar": "فليكس الذيل",
+   "ru": "хвостовой шлейф",
+   "zh": "尾排线",
+   "es": "Cable flex de cola",
+   "pt": "Cabo flex de cauda",
+   "vi": "Cáp đuôi"
+  },
+  "Taptic engine (early reports)": {
+   "section": "القطع / Component",
+   "en": "Taptic engine (early reports)",
+   "ar": "محرك الاهتزاز (تقارير مبكرة)",
+   "ru": "вибромотор (ранние отчёты)",
+   "zh": "震动马达（早期报告）",
+   "es": "Motor táctil (informes tempranos)",
+   "pt": "Motor tátil (relatos iniciais)",
+   "vi": "Động cơ rung (báo cáo đầu)"
+  },
+  "USB-C charge port flex": {
+   "section": "القطع / Component",
+   "en": "USB-C charge port flex",
+   "ar": "فليكس منفذ الشحن USB-C",
+   "ru": "шлейф разъёма зарядки USB-C",
+   "zh": "USB-C 充电口排线",
+   "es": "Flex del puerto de carga USB-C",
+   "pt": "Flex do conector de carga USB-C",
+   "vi": "Cáp cổng sạc USB-C"
+  },
+  "USB-C Port Flex": {
+   "section": "القطع / Component",
+   "en": "USB-C Port Flex",
+   "ar": "فليكس منفذ USB-C",
+   "ru": "шлейф порта USB-C",
+   "zh": "USB-C 接口排线",
+   "es": "Flex del puerto USB-C",
+   "pt": "Flex da porta USB-C",
+   "vi": "Cáp cổng USB-C"
+  },
+  "Usually charge port / power / battery sensor": {
+   "section": "أسماء القطع / Part",
+   "en": "Usually charge port / power / battery sensor",
+   "ar": "غالبًا منفذ الشحن / الباور / حساس البطارية",
+   "ru": "обычно разъём зарядки / питание / датчик АКБ",
+   "zh": "通常是充电口 / 电源 / 电池传感器",
+   "es": "Normalmente puerto de carga / encendido / sensor de batería",
+   "pt": "Normalmente conector de carga / energia / sensor da bateria",
+   "vi": "Thường là cổng sạc / nguồn / cảm biến pin"
+  },
+  "Wireless + front sensor": {
+   "section": "القطع / Component",
+   "en": "Wireless + front sensor",
+   "ar": "اللاسلكي + الحساس الأمامي",
+   "ru": "беспроводная зарядка + фронтальный датчик",
+   "zh": "无线+前置传感器",
+   "es": "Inalámbrico + sensor frontal",
+   "pt": "Sem fio + sensor frontal",
+   "vi": "Không dây + cảm biến trước"
+  },
+  "Wireless + front sensor (typical)": {
+   "section": "القطع / Component",
+   "en": "Wireless + front sensor (typical)",
+   "ar": "اللاسلكي + الحساس الأمامي (الشائع)",
+   "ru": "беспроводная зарядка + фронтальный датчик (типично)",
+   "zh": "无线+前置传感器（典型）",
+   "es": "Inalámbrico + sensor frontal (típico)",
+   "pt": "Sem fio + sensor frontal (típico)",
+   "vi": "Không dây + cảm biến trước (điển hình)"
+  },
+  "Wireless charge coil issue": {
+   "section": "القطع / Component",
+   "en": "Wireless charge coil issue",
+   "ar": "مشكلة ملف الشحن اللاسلكي",
+   "ru": "неисправность катушки беспроводной зарядки",
+   "zh": "无线充电线圈故障",
+   "es": "Problema de la bobina de carga inalámbrica",
+   "pt": "Problema na bobina de carga sem fio",
+   "vi": "Lỗi cuộn sạc không dây"
+  },
+  "Wireless Charging (MagSafe/Qi)": {
+   "section": "القطع / Component",
+   "en": "Wireless Charging (MagSafe/Qi)",
+   "ar": "الشحن اللاسلكي (MagSafe/Qi)",
+   "ru": "беспроводная зарядка (MagSafe/Qi)",
+   "zh": "无线充电（MagSafe/Qi）",
+   "es": "Carga inalámbrica (MagSafe/Qi)",
+   "pt": "Carga sem fio (MagSafe/Qi)",
+   "vi": "Sạc không dây (MagSafe/Qi)"
+  },
+  "Wireless charging flex": {
+   "section": "القطع / Component",
+   "en": "Wireless charging flex",
+   "ar": "فليكس الشحن اللاسلكي",
+   "ru": "шлейф беспроводной зарядки",
+   "zh": "无线充电排线",
+   "es": "Flex de carga inalámbrica",
+   "pt": "Flex de carga sem fio",
+   "vi": "Cáp sạc không dây"
+  },
+  "Wireless charging flex (back glass)": {
+   "section": "القطع / Component",
+   "en": "Wireless charging flex (back glass)",
+   "ar": "فليكس الشحن اللاسلكي (الزجاج الخلفي)",
+   "ru": "шлейф беспроводной зарядки (заднее стекло)",
+   "zh": "无线充电排线（后玻璃）",
+   "es": "Flex de carga inalámbrica (tapa trasera)",
+   "pt": "Flex de carga sem fio (tampa traseira)",
+   "vi": "Cáp sạc không dây (mặt kính lưng)"
+  },
+  "Wireless charging flex / coil": {
+   "section": "القطع / Component",
+   "en": "Wireless charging flex / coil",
+   "ar": "فليكس الشحن اللاسلكي / الملف",
+   "ru": "шлейф беспроводной зарядки / катушка",
+   "zh": "无线充电排线 / 线圈",
+   "es": "Flex de carga inalámbrica / bobina",
+   "pt": "Flex de carga sem fio / bobina",
+   "vi": "Cáp sạc không dây / cuộn"
+  },
+  "18 & Duo: Test charging flex/barometer & U4400 traces (14–17: Prox + Wireless).": {
+   "section": "الإجراءات / Action",
+   "en": "18 & Duo: Test charging flex/barometer & U4400 traces (14–17: Prox + Wireless).",
+   "ar": "18 وDuo: اختبر فليكس الشحن/الباروميتر ومسارات U4400 (14–17: بروكسيمتي + لاسلكي).",
+   "ru": "18 и Duo: проверьте шлейф зарядки/барометр и цепи U4400 (14–17: приближение + беспроводная).",
+   "zh": "18 与 Duo：测试充电排线/气压计与 U4400 相关线路（14–17：距离+无线）。",
+   "es": "18 y Duo: probar el flex de carga/barómetro y las pistas U4400 (14–17: proximidad + inalámbrico).",
+   "pt": "18 e Duo: testar o flex de carga/barômetro e as trilhas U4400 (14–17: proximidade + sem fio).",
+   "vi": "18 và Duo: kiểm tra cáp sạc/khí áp và đường U4400 (14–17: tiệm cận + không dây)."
+  },
+  "Battery first, then taptic; if persists treat as composite": {
+   "section": "الإجراءات / Action",
+   "en": "Battery first, then taptic; if persists treat as composite",
+   "ar": "البطارية أولًا ثم محرك الاهتزاز؛ وإن استمر فاعتبرها عطلًا مركّبًا",
+   "ru": "сначала АКБ, затем вибромотор; если не прошло — считать составной",
+   "zh": "先查电池，再查震动马达；仍存在则按复合故障处理",
+   "es": "Primero la batería, luego el táctil; si persiste, tratarlo como compuesto",
+   "pt": "Bateria primeiro, depois o tátil; se persistir, tratar como composto",
+   "vi": "Pin trước, rồi đến rung; nếu vẫn lỗi thì coi là tổ hợp"
+  },
+  "Battery first; clean SWI; rare PMIC if still fails": {
+   "section": "الإجراءات / Action",
+   "en": "Battery first; clean SWI; rare PMIC if still fails",
+   "ar": "البطارية أولًا؛ نظّف SWI؛ ونادرًا PMIC إن استمر العطل",
+   "ru": "сначала АКБ; почистить SWI; PMIC — редко, если не помогло",
+   "zh": "先查电池；清洁 SWI；仍失败则少见为 PMIC",
+   "es": "Primero la batería; limpiar SWI; PMIC raro si sigue fallando",
+   "pt": "Bateria primeiro; limpar SWI; PMIC raro se continuar falhando",
+   "vi": "Pin trước; vệ sinh SWI; hiếm khi PMIC nếu vẫn lỗi"
+  },
+  "Battery or battery connector": {
+   "section": "الإجراءات / Action",
+   "en": "Battery or battery connector",
+   "ar": "البطارية أو موصل البطارية",
+   "ru": "АКБ или разъём АКБ",
+   "zh": "电池或电池座",
+   "es": "Batería o conector de batería",
+   "pt": "Bateria ou conector da bateria",
+   "vi": "Pin hoặc đầu nối pin"
+  },
+  "Battery or connector": {
+   "section": "الإجراءات / Action",
+   "en": "Battery or connector",
+   "ar": "البطارية أو الموصل",
+   "ru": "АКБ или разъём",
+   "zh": "电池或连接座",
+   "es": "Batería o conector",
+   "pt": "Bateria ou conector",
+   "vi": "Pin hoặc đầu nối"
+  },
+  "Battery or connector / SWI": {
+   "section": "الإجراءات / Action",
+   "en": "Battery or connector / SWI",
+   "ar": "البطارية أو الموصل / SWI",
+   "ru": "АКБ или разъём / SWI",
+   "zh": "电池或连接座 / SWI",
+   "es": "Batería o conector / SWI",
+   "pt": "Bateria ou conector / SWI",
+   "vi": "Pin hoặc đầu nối / SWI"
+  },
+  "Battery or connector; rare PMIC if battery OK": {
+   "section": "الإجراءات / Action",
+   "en": "Battery or connector; rare PMIC if battery OK",
+   "ar": "البطارية أو الموصل؛ ونادرًا PMIC إن كانت البطارية سليمة",
+   "ru": "АКБ или разъём; PMIC — редко, если АКБ в порядке",
+   "zh": "电池或连接座；电池正常时少见为 PMIC",
+   "es": "Batería o conector; PMIC raro si la batería está bien",
+   "pt": "Bateria ou conector; PMIC raro se a bateria estiver OK",
+   "vi": "Pin hoặc đầu nối; hiếm khi PMIC nếu pin tốt"
+  },
+  "Battery path; confirm series context": {
+   "section": "الإجراءات / Action",
+   "en": "Battery path; confirm series context",
+   "ar": "مسار البطارية؛ تحقّق من السلسلة",
+   "ru": "цепь АКБ; уточните серию",
+   "zh": "电池线路；确认机型系列",
+   "es": "Ruta de la batería; confirmar el contexto de la serie",
+   "pt": "Caminho da bateria; confirmar o contexto da série",
+   "vi": "Đường pin; xác nhận bối cảnh dòng máy"
+  },
+  "Board-level diagnosis": {
+   "section": "الإجراءات / Action",
+   "en": "Board-level diagnosis",
+   "ar": "تشخيص على مستوى البوردة",
+   "ru": "диагностика на уровне платы",
+   "zh": "主板级诊断",
+   "es": "Diagnóstico a nivel de placa",
+   "pt": "Diagnóstico em nível de placa",
+   "vi": "Chẩn đoán mức bo mạch"
+  },
+  "Board-level gyro path": {
+   "section": "الإجراءات / Action",
+   "en": "Board-level gyro path",
+   "ar": "مسار الجيروسكوب على مستوى البوردة",
+   "ru": "цепь гироскопа на уровне платы",
+   "zh": "主板级陀螺仪通路",
+   "es": "Ruta del giroscopio a nivel de placa",
+   "pt": "Caminho do giroscópio em nível de placa",
+   "vi": "Đường con quay mức bo mạch"
+  },
+  "Board-level power diagnosis": {
+   "section": "الإجراءات / Action",
+   "en": "Board-level power diagnosis",
+   "ar": "تشخيص التغذية على مستوى البوردة",
+   "ru": "диагностика питания на уровне платы",
+   "zh": "主板级供电诊断",
+   "es": "Diagnóstico de alimentación a nivel de placa",
+   "pt": "Diagnóstico de alimentação em nível de placa",
+   "vi": "Chẩn đoán nguồn mức bo mạch"
+  },
+  "Board-level sandwich diagnosis": {
+   "section": "الإجراءات / Action",
+   "en": "Board-level sandwich diagnosis",
+   "ar": "تشخيص الساندوتش على مستوى البوردة",
+   "ru": "диагностика сэндвича на уровне платы",
+   "zh": "主板级夹层诊断",
+   "es": "Diagnóstico del sándwich a nivel de placa",
+   "pt": "Diagnóstico do sanduíche em nível de placa",
+   "vi": "Chẩn đoán lớp kẹp mức bo mạch"
+  },
+  "Charge port + wireless — verify": {
+   "section": "الإجراءات / Action",
+   "en": "Charge port + wireless — verify",
+   "ar": "منفذ الشحن + اللاسلكي — تحقّق",
+   "ru": "разъём зарядки + беспроводная — проверьте",
+   "zh": "充电口+无线 — 请确认",
+   "es": "Puerto de carga + inalámbrico: verificar",
+   "pt": "Conector de carga + sem fio — verificar",
+   "vi": "Cổng sạc + không dây — xác minh"
+  },
+  "Check battery / gauge path": {
+   "section": "الإجراءات / Action",
+   "en": "Check battery / gauge path",
+   "ar": "افحص البطارية / مسار عداد الشحن",
+   "ru": "проверьте АКБ и цепь контроля заряда",
+   "zh": "检查电池 / 电量计线路",
+   "es": "Comprobar la batería / la ruta del medidor",
+   "pt": "Verificar a bateria / o caminho do medidor",
+   "vi": "Kiểm tra pin / đường đo mức pin"
+  },
+  "Check battery connector, SWI trace, and test known-good battery.": {
+   "section": "الإجراءات / Action",
+   "en": "Check battery connector, SWI trace, and test known-good battery.",
+   "ar": "افحص موصل البطارية وخط SWI وجرّب بطارية سليمة معروفة.",
+   "ru": "проверьте разъём АКБ и цепь SWI, поставьте заведомо исправную АКБ.",
+   "zh": "检查电池座与 SWI 线路，并换上确认良好的电池测试。",
+   "es": "Comprobar el conector de la batería, la pista SWI y probar con una batería que funcione.",
+   "pt": "Verificar o conector da bateria, a trilha SWI e testar com uma bateria boa.",
+   "vi": "Kiểm tra đầu nối pin, đường SWI và thử bằng pin tốt."
+  },
+  "Check battery connector, Taptic Engine flex, and lower board comms.": {
+   "section": "الإجراءات / Action",
+   "en": "Check battery connector, Taptic Engine flex, and lower board comms.",
+   "ar": "افحص موصل البطارية وفليكس محرك الاهتزاز واتصال البوردة السفلية.",
+   "ru": "проверьте разъём АКБ, шлейф вибромотора и связь с нижней платой.",
+   "zh": "检查电池座、震动马达排线与下层板通信。",
+   "es": "Comprobar el conector de la batería, el flex del motor táctil y las comunicaciones de la placa inferior.",
+   "pt": "Verificar o conector da bateria, o flex do motor tátil e as comunicações da placa inferior.",
+   "vi": "Kiểm tra đầu nối pin, cáp động cơ rung và giao tiếp bo dưới."
+  },
+  "Check fold/hinge flex cables & secondary display sensors on Duo.": {
+   "section": "الإجراءات / Action",
+   "en": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "ar": "افحص فليكسات الطي/المفصلة وحساسات الشاشة الثانوية في Duo.",
+   "ru": "проверьте шлейфы сгиба/петли и датчики второго экрана на Duo.",
+   "zh": "检查 Duo 的折叠/铰链排线与副屏传感器。",
+   "es": "Comprobar los flex del pliegue/bisagra y los sensores de la pantalla secundaria en el Duo.",
+   "pt": "Verificar os flex da dobra/dobradiça e os sensores da tela secundária no Duo.",
+   "vi": "Kiểm tra cáp gập/bản lề và cảm biến màn hình phụ trên Duo."
+  },
+  "Check for sandwich interposer separation (especially on 13 Mini after drops).": {
+   "section": "الإجراءات / Action",
+   "en": "Check for sandwich interposer separation (especially on 13 Mini after drops).",
+   "ar": "افحص انفصال الطبقة البينية (خصوصًا 13 Mini بعد السقوط).",
+   "ru": "проверьте расслоение межплатного соединения (особенно на 13 Mini после падения).",
+   "zh": "检查夹层连接是否分离（尤其是跌落后的 13 Mini）。",
+   "es": "Comprobar la separación del interposer del sándwich (sobre todo en 13 Mini tras caídas).",
+   "pt": "Verificar a separação do interposer do sanduíche (especialmente no 13 Mini após quedas).",
+   "vi": "Kiểm tra tách lớp kẹp interposer (nhất là 13 Mini sau khi rơi)."
+  },
+  "Check model mapping; inspect power button flex and board connector.": {
+   "section": "الإجراءات / Action",
+   "en": "Check model mapping; inspect power button flex and board connector.",
+   "ar": "راجع مطابقة الطراز؛ افحص فليكس زر الباور وموصل البوردة.",
+   "ru": "проверьте соответствие модели; осмотрите шлейф кнопки питания и разъём платы.",
+   "zh": "核对机型对应关系；检查电源键排线与主板连接座。",
+   "es": "Comprobar el mapeo del modelo; inspeccionar el flex del botón de encendido y el conector de la placa.",
+   "pt": "Verificar o mapeamento do modelo; inspecionar o flex do botão de energia e o conector da placa.",
+   "vi": "Kiểm tra ánh xạ model; xem cáp nút nguồn và đầu nối bo mạch."
+  },
+  "Check QET_VPA_OUT (Diode 0.380–0.480V) & PP_VDD_MAIN on PA": {
+   "section": "الإجراءات / Action",
+   "en": "Check QET_VPA_OUT (Diode 0.380–0.480V) & PP_VDD_MAIN on PA",
+   "ar": "قِس QET_VPA_OUT (الدايود 0.380–0.480V) وPP_VDD_MAIN على PA · PP_VDD_MAIN",
+   "ru": "проверьте QET_VPA_OUT (диод 0.380–0.480 В) и PP_VDD_MAIN на PA",
+   "zh": "测量 QET_VPA_OUT（二极管 0.380–0.480V）与 PA 上的 PP_VDD_MAIN",
+   "es": "Comprobar QET_VPA_OUT (diodo 0.380–0.480 V) y PP_VDD_MAIN en la PA",
+   "pt": "Verificar QET_VPA_OUT (diodo 0.380–0.480 V) e PP_VDD_MAIN na PA",
+   "vi": "Kiểm tra QET_VPA_OUT (diode 0.380–0.480 V) và PP_VDD_MAIN trên PA"
+  },
+  "Check taptic; verify on unit": {
+   "section": "الإجراءات / Action",
+   "en": "Check taptic; verify on unit",
+   "ar": "افحص محرك الاهتزاز؛ وأكّد على الجهاز",
+   "ru": "проверьте вибромотор; подтвердите на устройстве",
+   "zh": "检查震动马达；在实机上确认",
+   "es": "Comprobar el táctil; verificar en la unidad",
+   "pt": "Verificar o tátil; confirmar na unidade",
+   "vi": "Kiểm tra rung; xác minh trên máy"
+  },
+  "Confirm exact series before action": {
+   "section": "الإجراءات / Action",
+   "en": "Confirm exact series before action",
+   "ar": "أكّد السلسلة بالضبط قبل الإجراء",
+   "ru": "уточните точную серию перед действием",
+   "zh": "动手前确认具体系列",
+   "es": "Confirmar la serie exacta antes de actuar",
+   "pt": "Confirmar a série exata antes de agir",
+   "vi": "Xác nhận đúng dòng máy trước khi làm"
+  },
+  "Confirm generation before action": {
+   "section": "الإجراءات / Action",
+   "en": "Confirm generation before action",
+   "ar": "أكّد الجيل قبل الإجراء",
+   "ru": "уточните поколение перед действием",
+   "zh": "动手前确认代际",
+   "es": "Confirmar la generación antes de actuar",
+   "pt": "Confirmar a geração antes de agir",
+   "vi": "Xác nhận thế hệ trước khi làm"
+  },
+  "Confirm model + full panic string": {
+   "section": "الإجراءات / Action",
+   "en": "Confirm model + full panic string",
+   "ar": "أكّد الطراز ونص الـpanic الكامل",
+   "ru": "уточните модель и полную строку panic",
+   "zh": "确认机型与完整 panic 字符串",
+   "es": "Confirmar el modelo y la cadena panic completa",
+   "pt": "Confirmar o modelo e a string panic completa",
+   "vi": "Xác nhận model và toàn bộ chuỗi panic"
+  },
+  "Confirm Pro vs non-Pro and generation": {
+   "section": "الإجراءات / Action",
+   "en": "Confirm Pro vs non-Pro and generation",
+   "ar": "أكّد إن كان Pro أم غير Pro والجيل",
+   "ru": "уточните Pro или не-Pro и поколение",
+   "zh": "确认是 Pro 还是非 Pro，以及代际",
+   "es": "Confirmar Pro o no-Pro y la generación",
+   "pt": "Confirmar Pro ou não-Pro e a geração",
+   "vi": "Xác nhận Pro hay không-Pro và thế hệ"
+  },
+  "Device may restart if tail flex is not installed": {
+   "section": "الإجراءات / Action",
+   "en": "Device may restart if tail flex is not installed",
+   "ar": "قد يعيد الجهاز التشغيل إذا لم يُثبَّت فليكس الذيل",
+   "ru": "устройство может перезагружаться, если хвостовой шлейф не установлен",
+   "zh": "未安装尾排线时设备可能反复重启",
+   "es": "El dispositivo puede reiniciarse si el flex de cola no está instalado",
+   "pt": "O dispositivo pode reiniciar se o flex de cauda não estiver instalado",
+   "vi": "Máy có thể khởi động lại nếu chưa gắn cáp đuôi"
+  },
+  "Device may restart if wireless flex is not installed": {
+   "section": "الإجراءات / Action",
+   "en": "Device may restart if wireless flex is not installed",
+   "ar": "قد يعيد الجهاز التشغيل إذا لم يُثبَّت فليكس الشحن اللاسلكي",
+   "ru": "устройство может перезагружаться, если шлейф беспроводной зарядки не установлен",
+   "zh": "未安装无线充电排线时设备可能反复重启",
+   "es": "El dispositivo puede reiniciarse si el flex inalámbrico no está instalado",
+   "pt": "O dispositivo pode reiniciar se o flex sem fio não estiver instalado",
+   "vi": "Máy có thể khởi động lại nếu chưa gắn cáp không dây"
+  },
+  "Front sensor + taptic — verify": {
+   "section": "الإجراءات / Action",
+   "en": "Front sensor + taptic — verify",
+   "ar": "الحساس الأمامي + محرك الاهتزاز — تحقّق",
+   "ru": "фронтальный датчик + вибромотор — проверьте",
+   "zh": "前置传感器+震动马达 — 请确认",
+   "es": "Sensor frontal + táctil: verificar",
+   "pt": "Sensor frontal + tátil — verificar",
+   "vi": "Cảm biến trước + rung — xác minh"
+  },
+  "Front sensor first; consider sandwich": {
+   "section": "الإجراءات / Action",
+   "en": "Front sensor first; consider sandwich",
+   "ar": "الحساس الأمامي أولًا؛ ثم افحص الساندوتش",
+   "ru": "сначала фронтальный датчик; проверьте сэндвич",
+   "zh": "先查前置传感器；再考虑夹层",
+   "es": "Primero el sensor frontal; considerar el sándwich",
+   "pt": "Sensor frontal primeiro; considerar o sanduíche",
+   "vi": "Cảm biến trước trước; cân nhắc lớp kẹp"
+  },
+  "Inspect and test replacement power button flex assembly.": {
+   "section": "الإجراءات / Action",
+   "en": "Inspect and test replacement power button flex assembly.",
+   "ar": "افحص واختبر مجموعة فليكس زر الباور البديلة.",
+   "ru": "осмотрите и проверьте новый узел шлейфа кнопки питания.",
+   "zh": "检查并测试替换用的电源键排线组件。",
+   "es": "Inspeccionar y probar el conjunto de repuesto del flex del botón de encendido.",
+   "pt": "Inspecionar e testar o conjunto de reposição do flex do botão de energia.",
+   "vi": "Kiểm tra và thử cụm cáp nút nguồn thay thế."
+  },
+  "Inspect back wireless coil flex and connector for damage.": {
+   "section": "الإجراءات / Action",
+   "en": "Inspect back wireless coil flex and connector for damage.",
+   "ar": "افحص فليكس ملف الشحن الخلفي والموصل بحثًا عن تلف.",
+   "ru": "осмотрите шлейф катушки беспроводной зарядки и разъём на повреждения.",
+   "zh": "检查背面无线线圈排线与连接座是否损伤。",
+   "es": "Inspeccionar el flex de la bobina inalámbrica trasera y su conector por daños.",
+   "pt": "Inspecionar o flex da bobina sem fio traseira e o conector quanto a danos.",
+   "vi": "Kiểm tra cáp cuộn không dây mặt lưng và đầu nối xem có hỏng."
+  },
+  "Inspect charging path, PMIC rails, and connector.": {
+   "section": "الإجراءات / Action",
+   "en": "Inspect charging path, PMIC rails, and connector.",
+   "ar": "افحص مسار الشحن وخطوط PMIC والموصل.",
+   "ru": "проверьте цепь зарядки, шины PMIC и разъём.",
+   "zh": "检查充电通路、PMIC 供电轨与接口。",
+   "es": "Inspeccionar la ruta de carga, los raíles del PMIC y el conector.",
+   "pt": "Inspecionar o caminho de carga, os trilhos do PMIC e o conector.",
+   "vi": "Kiểm tra đường sạc, các rail PMIC và đầu nối."
+  },
+  "Inspect front sensor flex for tears or liquid damage.": {
+   "section": "الإجراءات / Action",
+   "en": "Inspect front sensor flex for tears or liquid damage.",
+   "ar": "افحص فليكس الحساس الأمامي بحثًا عن تمزق أو آثار سائل.",
+   "ru": "осмотрите шлейф фронтального датчика на разрывы и следы жидкости.",
+   "zh": "检查前置传感器排线是否有撕裂或进水痕迹。",
+   "es": "Inspeccionar el flex del sensor frontal por desgarros o daño por líquido.",
+   "pt": "Inspecionar o flex do sensor frontal por rasgos ou dano por líquido.",
+   "vi": "Kiểm tra cáp cảm biến trước xem có rách hoặc vào nước."
+  },
+  "Inspect R5040 and sense traces; often a board trace issue rather than battery.": {
+   "section": "الإجراءات / Action",
+   "en": "Inspect R5040 and sense traces; often a board trace issue rather than battery.",
+   "ar": "افحص R5040 وخطوط الحس؛ فالغالب مشكلة مسار في البوردة وليست البطارية.",
+   "ru": "проверьте R5040 и цепи считывания; часто дело в дорожке платы, а не в АКБ.",
+   "zh": "检查 R5040 与检测线路；常是主板走线问题而非电池。",
+   "es": "Inspeccionar R5040 y las pistas de detección; a menudo es una pista de la placa y no la batería.",
+   "pt": "Inspecionar R5040 e as trilhas de detecção; muitas vezes é uma trilha da placa e não a bateria.",
+   "vi": "Kiểm tra R5040 và các đường cảm nhận; thường là đường trên bo mạch chứ không phải pin."
+  },
+  "Inspect rear wireless flex (especially after back glass repair) & check caps for shorts.": {
+   "section": "الإجراءات / Action",
+   "en": "Inspect rear wireless flex (especially after back glass repair) & check caps for shorts.",
+   "ar": "افحص فليكس الشحن الخلفي (خصوصًا بعد إصلاح الزجاج الخلفي) وقِس المكثفات بحثًا عن قصر.",
+   "ru": "осмотрите задний шлейф беспроводной зарядки (особенно после замены заднего стекла) и проверьте конденсаторы на КЗ.",
+   "zh": "检查背面无线排线（尤其在后玻璃维修后），并测电容是否短路。",
+   "es": "Inspeccionar el flex inalámbrico trasero (sobre todo tras cambiar la tapa) y buscar condensadores en corto.",
+   "pt": "Inspecionar o flex sem fio traseiro (especialmente após trocar a tampa) e procurar capacitores em curto.",
+   "vi": "Kiểm tra cáp không dây mặt lưng (nhất là sau khi thay kính lưng) và tìm tụ bị chập."
+  },
+  "Inspect USB-C flex and connector pins for corrosion, debris, or damage.": {
+   "section": "الإجراءات / Action",
+   "en": "Inspect USB-C flex and connector pins for corrosion, debris, or damage.",
+   "ar": "افحص فليكس USB-C وأسنان الموصل بحثًا عن تآكل أو أوساخ أو تلف.",
+   "ru": "осмотрите шлейф USB-C и контакты разъёма на коррозию, грязь и повреждения.",
+   "zh": "检查 USB-C 排线与接口针脚是否有腐蚀、异物或损伤。",
+   "es": "Inspeccionar el flex USB-C y los pines del conector por corrosión, suciedad o daño.",
+   "pt": "Inspecionar o flex USB-C e os pinos do conector por corrosão, sujeira ou dano.",
+   "vi": "Kiểm tra cáp USB-C và chân đầu nối xem có gỉ, bẩn hoặc hỏng."
+  },
+  "Install / replace tail flex cable": {
+   "section": "الإجراءات / Action",
+   "en": "Install / replace tail flex cable",
+   "ar": "ثبّت / استبدل فليكس الذيل",
+   "ru": "установите / замените хвостовой шлейф",
+   "zh": "安装 / 更换尾排线",
+   "es": "Instalar / cambiar el cable flex de cola",
+   "pt": "Instalar / trocar o cabo flex de cauda",
+   "vi": "Lắp / thay cáp đuôi"
+  },
+  "Install / replace wireless charging flex": {
+   "section": "الإجراءات / Action",
+   "en": "Install / replace wireless charging flex",
+   "ar": "ثبّت / استبدل فليكس الشحن اللاسلكي",
+   "ru": "установите / замените шлейф беспроводной зарядки",
+   "zh": "安装 / 更换无线充电排线",
+   "es": "Instalar / cambiar el flex de carga inalámbrica",
+   "pt": "Instalar / trocar o flex de carga sem fio",
+   "vi": "Lắp / thay cáp sạc không dây"
+  },
+  "Isolate and test Charge, Power, and Proximity flexes sequentially.": {
+   "section": "الإجراءات / Action",
+   "en": "Isolate and test Charge, Power, and Proximity flexes sequentially.",
+   "ar": "اعزل واختبر فليكسات الشحن والباور والبروكسيمتي واحدًا تلو الآخر.",
+   "ru": "проверяйте шлейфы зарядки, питания и приближения по очереди, изолируя каждый.",
+   "zh": "逐个隔离并依次测试充电、电源与距离排线。",
+   "es": "Aislar y probar los flex de carga, encendido y proximidad en orden.",
+   "pt": "Isolar e testar os flex de carga, energia e proximidade em sequência.",
+   "vi": "Tách và thử lần lượt cáp sạc, nguồn và tiệm cận."
+  },
+  "Measure R5040 (10K) and check sense line continuity before replacing battery.": {
+   "section": "الإجراءات / Action",
+   "en": "Measure R5040 (10K) and check sense line continuity before replacing battery.",
+   "ar": "قِس R5040 (10K) وافحص استمرارية خط الحس قبل استبدال البطارية.",
+   "ru": "измерьте R5040 (10 кОм) и проверьте целостность линии считывания, прежде чем менять АКБ.",
+   "zh": "更换电池前先测 R5040（10K）并检查检测线通断。",
+   "es": "Medir R5040 (10K) y comprobar la continuidad de la línea de detección antes de cambiar la batería.",
+   "pt": "Medir R5040 (10K) e verificar a continuidade da linha de detecção antes de trocar a bateria.",
+   "vi": "Đo R5040 (10K) và kiểm tra thông mạch đường cảm nhận trước khi thay pin."
+  },
+  "NEVER diagnose from HEX alone — use model series": {
+   "section": "الإجراءات / Action",
+   "en": "NEVER diagnose from HEX alone — use model series",
+   "ar": "لا تشخّص من الـHEX وحده أبدًا — استخدم سلسلة الطراز",
+   "ru": "НИКОГДА не ставьте диагноз только по HEX — нужна серия модели",
+   "zh": "切勿仅凭 HEX 判断 — 必须结合机型系列",
+   "es": "NUNCA diagnosticar solo por el HEX: usar la serie del modelo",
+   "pt": "NUNCA diagnosticar apenas pelo HEX — usar a série do modelo",
+   "vi": "KHÔNG BAO GIỜ chẩn đoán chỉ bằng HEX — dùng dòng máy"
+  },
+  "Perform physical sandwich separation check and inspect interposer pads.": {
+   "section": "الإجراءات / Action",
+   "en": "Perform physical sandwich separation check and inspect interposer pads.",
+   "ar": "أجرِ فحص انفصال الساندوتش فعليًا وافحص نقاط الطبقة البينية.",
+   "ru": "выполните физическую проверку расслоения сэндвича и осмотрите контакты межплатного соединения.",
+   "zh": "做夹层分离的实机检查，并查看夹层焊盘。",
+   "es": "Hacer la comprobación física de separación del sándwich e inspeccionar los pads del interposer.",
+   "pt": "Fazer a verificação física de separação do sanduíche e inspecionar os pads do interposer.",
+   "vi": "Kiểm tra thực tế tách lớp kẹp và xem các pad interposer."
+  },
+  "Prefer 0x1000 as primary; confirm on unit": {
+   "section": "الإجراءات / Action",
+   "en": "Prefer 0x1000 as primary; confirm on unit",
+   "ar": "اعتبرها 0x1000 أساسًا؛ وأكّد على الجهاز",
+   "ru": "основным считать 0x1000; подтвердите на устройстве",
+   "zh": "优先按 0x1000 判断；在实机上确认",
+   "es": "Preferir 0x1000 como principal; confirmar en la unidad",
+   "pt": "Preferir 0x1000 como principal; confirmar na unidade",
+   "vi": "Ưu tiên 0x1000 là chính; xác nhận trên máy"
+  },
+  "Replace all three flexes": {
+   "section": "الإجراءات / Action",
+   "en": "Replace all three flexes",
+   "ar": "استبدل الفليكسات الثلاثة",
+   "ru": "замените все три шлейфа",
+   "zh": "更换三条排线",
+   "es": "Cambiar los tres flex",
+   "pt": "Trocar os três flex",
+   "vi": "Thay cả ba cáp"
+  },
+  "Replace charge port + proximity flexes": {
+   "section": "الإجراءات / Action",
+   "en": "Replace charge port + proximity flexes",
+   "ar": "استبدل فليكس منفذ الشحن والبروكسيمتي",
+   "ru": "замените шлейфы разъёма зарядки и приближения",
+   "zh": "更换充电口与距离传感器排线",
+   "es": "Cambiar los flex del puerto de carga y de proximidad",
+   "pt": "Trocar os flex do conector de carga e de proximidade",
+   "vi": "Thay cáp cổng sạc và cáp tiệm cận"
+  },
+  "Replace charge port + wireless flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace charge port + wireless flex",
+   "ar": "استبدل فليكس منفذ الشحن والشحن اللاسلكي",
+   "ru": "замените шлейф разъёма зарядки и беспроводной зарядки",
+   "zh": "更换充电口与无线充电排线",
+   "es": "Cambiar el flex del puerto de carga y el inalámbrico",
+   "pt": "Trocar o flex do conector de carga e o sem fio",
+   "vi": "Thay cáp cổng sạc và cáp không dây"
+  },
+  "Replace charge port flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace charge port flex",
+   "ar": "استبدل فليكس منفذ الشحن",
+   "ru": "замените шлейф разъёма зарядки",
+   "zh": "更换充电口排线",
+   "es": "Cambiar el flex del puerto de carga",
+   "pt": "Trocar o flex do conector de carga",
+   "vi": "Thay cáp cổng sạc"
+  },
+  "Replace charge port flex; check mic/baro on same flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace charge port flex; check mic/baro on same flex",
+   "ar": "استبدل فليكس منفذ الشحن؛ وافحص المايك والباروميتر على نفس الفليكس",
+   "ru": "замените шлейф разъёма зарядки; проверьте микрофон и барометр на этом же шлейфе",
+   "zh": "更换充电口排线；检查同一条排线上的麦克风与气压计",
+   "es": "Cambiar el flex del puerto de carga; comprobar micrófono/barómetro en el mismo flex",
+   "pt": "Trocar o flex do conector de carga; verificar microfone/barômetro no mesmo flex",
+   "vi": "Thay cáp cổng sạc; kiểm tra mic/khí áp trên cùng cáp"
+  },
+  "Replace front sensor / proximity flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace front sensor / proximity flex",
+   "ar": "استبدل فليكس الحساس الأمامي / البروكسيمتي",
+   "ru": "замените шлейф фронтального датчика / приближения",
+   "zh": "更换前置/距离传感器排线",
+   "es": "Cambiar el flex de proximidad / sensor frontal",
+   "pt": "Trocar o flex de proximidade / sensor frontal",
+   "vi": "Thay cáp tiệm cận / cảm biến trước"
+  },
+  "Replace front sensor assembly": {
+   "section": "الإجراءات / Action",
+   "en": "Replace front sensor assembly",
+   "ar": "استبدل مجموعة الحساس الأمامي",
+   "ru": "замените узел фронтального датчика",
+   "zh": "更换前置传感器组件",
+   "es": "Cambiar el conjunto del sensor frontal",
+   "pt": "Trocar o conjunto do sensor frontal",
+   "vi": "Thay cụm cảm biến trước"
+  },
+  "Replace power button + charge port flexes": {
+   "section": "الإجراءات / Action",
+   "en": "Replace power button + charge port flexes",
+   "ar": "استبدل فليكس زر الباور ومنفذ الشحن",
+   "ru": "замените шлейфы кнопки питания и разъёма зарядки",
+   "zh": "更换电源键与充电口排线",
+   "es": "Cambiar los flex del botón de encendido y del puerto de carga",
+   "pt": "Trocar os flex do botão de energia e do conector de carga",
+   "vi": "Thay cáp nút nguồn và cáp cổng sạc"
+  },
+  "Replace power button flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace power button flex",
+   "ar": "استبدل فليكس زر الباور",
+   "ru": "замените шлейф кнопки питания",
+   "zh": "更换电源键排线",
+   "es": "Cambiar el flex del botón de encendido",
+   "pt": "Trocar o flex do botão de energia",
+   "vi": "Thay cáp nút nguồn"
+  },
+  "Replace power button flex; confirm Pro vs non-Pro": {
+   "section": "الإجراءات / Action",
+   "en": "Replace power button flex; confirm Pro vs non-Pro",
+   "ar": "استبدل فليكس زر الباور؛ وأكّد إن كان Pro أم غير Pro",
+   "ru": "замените шлейф кнопки питания; уточните Pro или не-Pro",
+   "zh": "更换电源键排线；确认是 Pro 还是非 Pro",
+   "es": "Cambiar el flex del botón de encendido; confirmar Pro o no-Pro",
+   "pt": "Trocar o flex do botão de energia; confirmar Pro ou não-Pro",
+   "vi": "Thay cáp nút nguồn; xác nhận Pro hay không-Pro"
+  },
+  "Replace proximity + charge port flexes": {
+   "section": "الإجراءات / Action",
+   "en": "Replace proximity + charge port flexes",
+   "ar": "استبدل فليكس البروكسيمتي ومنفذ الشحن",
+   "ru": "замените шлейфы приближения и разъёма зарядки",
+   "zh": "更换距离与充电口排线",
+   "es": "Cambiar los flex de proximidad y del puerto de carga",
+   "pt": "Trocar os flex de proximidade e do conector de carga",
+   "vi": "Thay cáp tiệm cận và cáp cổng sạc"
+  },
+  "Replace proximity + power button flexes": {
+   "section": "الإجراءات / Action",
+   "en": "Replace proximity + power button flexes",
+   "ar": "استبدل فليكس البروكسيمتي وزر الباور",
+   "ru": "замените шлейфы приближения и кнопки питания",
+   "zh": "更换距离与电源键排线",
+   "es": "Cambiar los flex de proximidad y del botón de encendido",
+   "pt": "Trocar os flex de proximidade e do botão de energia",
+   "vi": "Thay cáp tiệm cận và cáp nút nguồn"
+  },
+  "Replace proximity / front sensor": {
+   "section": "الإجراءات / Action",
+   "en": "Replace proximity / front sensor",
+   "ar": "استبدل البروكسيمتي / الحساس الأمامي",
+   "ru": "замените приближение / фронтальный датчик",
+   "zh": "更换距离/前置传感器",
+   "es": "Cambiar la proximidad / el sensor frontal",
+   "pt": "Trocar a proximidade / o sensor frontal",
+   "vi": "Thay tiệm cận / cảm biến trước"
+  },
+  "Replace proximity / front sensor flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace proximity / front sensor flex",
+   "ar": "استبدل فليكس البروكسيمتي / الحساس الأمامي",
+   "ru": "замените шлейф приближения / фронтального датчика",
+   "zh": "更换距离/前置传感器排线",
+   "es": "Cambiar el flex de proximidad / sensor frontal",
+   "pt": "Trocar o flex de proximidade / sensor frontal",
+   "vi": "Thay cáp tiệm cận / cảm biến trước"
+  },
+  "Replace the flex indicated by the sensor name": {
+   "section": "الإجراءات / Action",
+   "en": "Replace the flex indicated by the sensor name",
+   "ar": "استبدل الفليكس الذي يحدده اسم الحساس",
+   "ru": "замените шлейф, указанный в имени датчика",
+   "zh": "更换传感器名称所指的排线",
+   "es": "Cambiar el flex que indica el nombre del sensor",
+   "pt": "Trocar o flex indicado pelo nome do sensor",
+   "vi": "Thay cáp mà tên cảm biến chỉ ra"
+  },
+  "Replace USB-C charge port flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace USB-C charge port flex",
+   "ar": "استبدل فليكس منفذ الشحن USB-C",
+   "ru": "замените шлейф разъёма зарядки USB-C",
+   "zh": "更换 USB-C 充电口排线",
+   "es": "Cambiar el flex del puerto de carga USB-C",
+   "pt": "Trocar o flex do conector de carga USB-C",
+   "vi": "Thay cáp cổng sạc USB-C"
+  },
+  "Replace USB-C charge port flex; verify mic/baro path": {
+   "section": "الإجراءات / Action",
+   "en": "Replace USB-C charge port flex; verify mic/baro path",
+   "ar": "استبدل فليكس منفذ الشحن USB-C؛ وتحقّق من مسار المايك والباروميتر",
+   "ru": "замените шлейф разъёма зарядки USB-C; проверьте цепь микрофона и барометра",
+   "zh": "更换 USB-C 充电口排线；确认麦克风与气压计通路",
+   "es": "Cambiar el flex del puerto de carga USB-C; verificar la ruta de micrófono/barómetro",
+   "pt": "Trocar o flex do conector de carga USB-C; verificar o caminho de microfone/barômetro",
+   "vi": "Thay cáp cổng sạc USB-C; kiểm tra đường mic/khí áp"
+  },
+  "Replace wireless + front sensor": {
+   "section": "الإجراءات / Action",
+   "en": "Replace wireless + front sensor",
+   "ar": "استبدل الشحن اللاسلكي + الحساس الأمامي",
+   "ru": "замените беспроводную зарядку + фронтальный датчик",
+   "zh": "更换无线充电与前置传感器",
+   "es": "Cambiar el inalámbrico + sensor frontal",
+   "pt": "Trocar o sem fio + sensor frontal",
+   "vi": "Thay cáp không dây + cảm biến trước"
+  },
+  "Replace wireless flex": {
+   "section": "الإجراءات / Action",
+   "en": "Replace wireless flex",
+   "ar": "استبدل فليكس الشحن اللاسلكي",
+   "ru": "замените шлейф беспроводной зарядки",
+   "zh": "更换无线充电排线",
+   "es": "Cambiar el flex inalámbrico",
+   "pt": "Trocar o flex sem fio",
+   "vi": "Thay cáp không dây"
+  },
+  "Replace wireless flex + front sensor": {
+   "section": "الإجراءات / Action",
+   "en": "Replace wireless flex + front sensor",
+   "ar": "استبدل فليكس الشحن اللاسلكي + الحساس الأمامي",
+   "ru": "замените шлейф беспроводной зарядки + фронтальный датчик",
+   "zh": "更换无线排线与前置传感器",
+   "es": "Cambiar el flex inalámbrico + sensor frontal",
+   "pt": "Trocar o flex sem fio + sensor frontal",
+   "vi": "Thay cáp không dây + cảm biến trước"
+  },
+  "Replace wireless flex; check connector if already replaced": {
+   "section": "الإجراءات / Action",
+   "en": "Replace wireless flex; check connector if already replaced",
+   "ar": "استبدل فليكس الشحن اللاسلكي؛ وإن كان مستبدلًا فافحص الموصل",
+   "ru": "замените шлейф беспроводной зарядки; если уже меняли — проверьте разъём",
+   "zh": "更换无线排线；若已更换过，检查连接座",
+   "es": "Cambiar el flex inalámbrico; comprobar el conector si ya se cambió",
+   "pt": "Trocar o flex sem fio; verificar o conector se já foi trocado",
+   "vi": "Thay cáp không dây; kiểm tra đầu nối nếu đã thay rồi"
+  },
+  "Replace wireless flex; system config may be required": {
+   "section": "الإجراءات / Action",
+   "en": "Replace wireless flex; system config may be required",
+   "ar": "استبدل فليكس الشحن اللاسلكي؛ وقد يلزم ضبط إعدادات النظام",
+   "ru": "замените шлейф беспроводной зарядки; может потребоваться настройка системы",
+   "zh": "更换无线排线；可能需要做系统配置",
+   "es": "Cambiar el flex inalámbrico; puede hacer falta configurar el sistema",
+   "pt": "Trocar o flex sem fio; pode ser necessária configuração do sistema",
+   "vi": "Thay cáp không dây; có thể cần cấu hình hệ thống"
+  },
+  "Test both charging & wireless flexes simultaneously; check U4400 rail caps for shorts.": {
+   "section": "الإجراءات / Action",
+   "en": "Test both charging & wireless flexes simultaneously; check U4400 rail caps for shorts.",
+   "ar": "اختبر فليكس الشحن واللاسلكي معًا؛ وافحص مكثفات خط U4400 بحثًا عن قصر.",
+   "ru": "проверьте оба шлейфа — зарядки и беспроводной — одновременно; проверьте конденсаторы шины U4400 на КЗ.",
+   "zh": "同时测试充电与无线两条排线；检查 U4400 供电电容是否短路。",
+   "es": "Probar a la vez el flex de carga y el inalámbrico; buscar cortos en los condensadores del raíl U4400.",
+   "pt": "Testar ao mesmo tempo o flex de carga e o sem fio; procurar curtos nos capacitores do trilho U4400.",
+   "vi": "Thử đồng thời cáp sạc và cáp không dây; tìm chập ở tụ rail U4400."
+  },
+  "Test both charging port flex and front proximity flex on 14 Pro.": {
+   "section": "الإجراءات / Action",
+   "en": "Test both charging port flex and front proximity flex on 14 Pro.",
+   "ar": "في 14 Pro اختبر فليكس منفذ الشحن وفليكس البروكسيمتي الأمامي معًا.",
+   "ru": "на 14 Pro проверьте и шлейф разъёма зарядки, и шлейф фронтального приближения.",
+   "zh": "在 14 Pro 上同时测试充电口排线与前置距离排线。",
+   "es": "Probar el flex del puerto de carga y el de proximidad frontal en el 14 Pro.",
+   "pt": "Testar o flex do conector de carga e o de proximidade frontal no 14 Pro.",
+   "vi": "Thử cáp cổng sạc và cáp tiệm cận trước trên 14 Pro."
+  },
+  "Test both charging port flex and front proximity flex.": {
+   "section": "الإجراءات / Action",
+   "en": "Test both charging port flex and front proximity flex.",
+   "ar": "اختبر فليكس منفذ الشحن وفليكس البروكسيمتي الأمامي معًا.",
+   "ru": "проверьте и шлейф разъёма зарядки, и шлейф фронтального приближения.",
+   "zh": "同时测试充电口排线与前置距离排线。",
+   "es": "Probar el flex del puerto de carga y el de proximidad frontal.",
+   "pt": "Testar o flex do conector de carga e o de proximidade frontal.",
+   "vi": "Thử cáp cổng sạc và cáp tiệm cận trước."
+  },
+  "Test both charging port flex and rear wireless charging coil on 15 Series.": {
+   "section": "الإجراءات / Action",
+   "en": "Test both charging port flex and rear wireless charging coil on 15 Series.",
+   "ar": "في سلسلة 15 اختبر فليكس منفذ الشحن وملف الشحن اللاسلكي الخلفي معًا.",
+   "ru": "на 15 Series проверьте и шлейф разъёма зарядки, и заднюю катушку беспроводной зарядки.",
+   "zh": "在 15 系列上同时测试充电口排线与背面无线充电线圈。",
+   "es": "Probar el flex del puerto de carga y la bobina inalámbrica trasera en la serie 15.",
+   "pt": "Testar o flex do conector de carga e a bobina sem fio traseira na série 15.",
+   "vi": "Thử cáp cổng sạc và cuộn không dây mặt lưng trên dòng 15."
+  },
+  "Test both charging port flex and rear wireless charging flex.": {
+   "section": "الإجراءات / Action",
+   "en": "Test both charging port flex and rear wireless charging flex.",
+   "ar": "اختبر فليكس منفذ الشحن وفليكس الشحن اللاسلكي الخلفي معًا.",
+   "ru": "проверьте и шлейф разъёма зарядки, и задний шлейф беспроводной зарядки.",
+   "zh": "同时测试充电口排线与背面无线充电排线。",
+   "es": "Probar el flex del puerto de carga y el flex de carga inalámbrica trasera.",
+   "pt": "Testar o flex do conector de carga e o flex de carga sem fio traseira.",
+   "vi": "Thử cáp cổng sạc và cáp sạc không dây mặt lưng."
+  },
+  "Test both front proximity flex and power button flex on 14 Pro.": {
+   "section": "الإجراءات / Action",
+   "en": "Test both front proximity flex and power button flex on 14 Pro.",
+   "ar": "في 14 Pro اختبر فليكس البروكسيمتي الأمامي وفليكس زر الباور معًا.",
+   "ru": "на 14 Pro проверьте и шлейф фронтального приближения, и шлейф кнопки питания.",
+   "zh": "在 14 Pro 上同时测试前置距离排线与电源键排线。",
+   "es": "Probar el flex de proximidad frontal y el del botón de encendido en el 14 Pro.",
+   "pt": "Testar o flex de proximidade frontal e o do botão de energia no 14 Pro.",
+   "vi": "Thử cáp tiệm cận trước và cáp nút nguồn trên 14 Pro."
+  },
+  "Test both power button flex and charging port flex on 14 Pro.": {
+   "section": "الإجراءات / Action",
+   "en": "Test both power button flex and charging port flex on 14 Pro.",
+   "ar": "في 14 Pro اختبر فليكس زر الباور وفليكس منفذ الشحن معًا.",
+   "ru": "на 14 Pro проверьте и шлейф кнопки питания, и шлейф разъёма зарядки.",
+   "zh": "在 14 Pro 上同时测试电源键排线与充电口排线。",
+   "es": "Probar el flex del botón de encendido y el del puerto de carga en el 14 Pro.",
+   "pt": "Testar o flex do botão de energia e o do conector de carga no 14 Pro.",
+   "vi": "Thử cáp nút nguồn và cáp cổng sạc trên 14 Pro."
+  },
+  "Test front sensor flex and Taptic Engine / lower interconnect on 17 Series.": {
+   "section": "الإجراءات / Action",
+   "en": "Test front sensor flex and Taptic Engine / lower interconnect on 17 Series.",
+   "ar": "في سلسلة 17 اختبر فليكس الحساس الأمامي ومحرك الاهتزاز / الوصلة السفلية.",
+   "ru": "на 17 Series проверьте шлейф фронтального датчика и вибромотор / нижнее межплатное соединение.",
+   "zh": "在 17 系列上测试前置传感器排线与震动马达 / 下层连接。",
+   "es": "Probar el flex del sensor frontal y el Taptic Engine / interconexión inferior en la serie 17.",
+   "pt": "Testar o flex do sensor frontal e o Taptic Engine / interconexão inferior na série 17.",
+   "vi": "Thử cáp cảm biến trước và Taptic Engine / kết nối dưới trên dòng 17."
+  },
+  "Test R5030 resistance (10K) and verify continuity on NTC_RADIO_BB_SE_S2.": {
+   "section": "الإجراءات / Action",
+   "en": "Test R5030 resistance (10K) and verify continuity on NTC_RADIO_BB_SE_S2.",
+   "ar": "قِس مقاومة R5030 (10K) وتحقّق من استمرارية NTC_RADIO_BB_SE_S2.",
+   "ru": "измерьте сопротивление R5030 (10 кОм) и проверьте целостность NTC_RADIO_BB_SE_S2.",
+   "zh": "测 R5030 阻值（10K），并检查 NTC_RADIO_BB_SE_S2 通断。",
+   "es": "Medir la resistencia de R5030 (10K) y verificar la continuidad en NTC_RADIO_BB_SE_S2.",
+   "pt": "Medir a resistência de R5030 (10K) e verificar a continuidade em NTC_RADIO_BB_SE_S2.",
+   "vi": "Đo điện trở R5030 (10K) và kiểm tra thông mạch NTC_RADIO_BB_SE_S2."
+  },
+  "Test USB-C charge port multi-flex assembly (includes barometer/sensors).": {
+   "section": "الإجراءات / Action",
+   "en": "Test USB-C charge port multi-flex assembly (includes barometer/sensors).",
+   "ar": "اختبر مجموعة فليكس منفذ USB-C متعدد الطبقات (تشمل الباروميتر/الحساسات).",
+   "ru": "проверьте многошлейфный узел разъёма USB-C (включает барометр и датчики).",
+   "zh": "测试 USB-C 充电口多合一排线组件（含气压计/传感器）。",
+   "es": "Probar el conjunto multiflex del puerto de carga USB-C (incluye barómetro y sensores).",
+   "pt": "Testar o conjunto multiflex do conector de carga USB-C (inclui barômetro/sensores).",
+   "vi": "Thử cụm đa cáp cổng sạc USB-C (gồm khí áp và cảm biến)."
+  },
+  "Test with a known-good OEM charging port flex.": {
+   "section": "الإجراءات / Action",
+   "en": "Test with a known-good OEM charging port flex.",
+   "ar": "اختبر بفليكس منفذ شحن أصلي سليم معروف.",
+   "ru": "проверьте с заведомо исправным оригинальным шлейфом разъёма зарядки.",
+   "zh": "用确认良好的原装充电口排线测试。",
+   "es": "Probar con un flex de puerto de carga OEM que funcione.",
+   "pt": "Testar com um flex de conector de carga OEM bom.",
+   "vi": "Thử bằng cáp cổng sạc OEM tốt."
+  },
+  "Test/replace OEM charging flex and inspect dock connector.": {
+   "section": "الإجراءات / Action",
+   "en": "Test/replace OEM charging flex and inspect dock connector.",
+   "ar": "اختبر/استبدل فليكس الشحن الأصلي وافحص موصل الدوك.",
+   "ru": "проверьте/замените оригинальный шлейф зарядки и осмотрите разъём дока.",
+   "zh": "测试/更换原装充电排线，并检查尾插接口。",
+   "es": "Probar o cambiar el flex de carga OEM e inspeccionar el conector dock.",
+   "pt": "Testar ou trocar o flex de carga OEM e inspecionar o conector dock.",
+   "vi": "Thử hoặc thay cáp sạc OEM và kiểm tra đầu nối dock."
+  },
+  "Verify battery connector seating and SWI continuity.": {
+   "section": "الإجراءات / Action",
+   "en": "Verify battery connector seating and SWI continuity.",
+   "ar": "تحقّق من ثبات موصل البطارية واستمرارية SWI.",
+   "ru": "проверьте посадку разъёма АКБ и целостность SWI.",
+   "zh": "确认电池座是否到位，并检查 SWI 通断。",
+   "es": "Verificar el asiento del conector de la batería y la continuidad de SWI.",
+   "pt": "Verificar o encaixe do conector da bateria e a continuidade do SWI.",
+   "vi": "Kiểm tra đầu nối pin khớp và thông mạch SWI."
+  },
+  "Verify exact model first: test Proximity on 14 Pro; test Charge Port on 15–16.": {
+   "section": "الإجراءات / Action",
+   "en": "Verify exact model first: test Proximity on 14 Pro; test Charge Port on 15–16.",
+   "ar": "أكّد الطراز أولًا: اختبر البروكسيمتي في 14 Pro ومنفذ الشحن في 15–16.",
+   "ru": "сначала уточните модель: на 14 Pro проверяйте приближение, на 15–16 — разъём зарядки.",
+   "zh": "先确认具体机型：14 Pro 测距离传感器，15–16 测充电口。",
+   "es": "Verificar primero el modelo exacto: probar la proximidad en el 14 Pro; el puerto de carga en el 15–16.",
+   "pt": "Verificar primeiro o modelo exato: testar a proximidade no 14 Pro; o conector de carga no 15–16.",
+   "vi": "Xác minh đúng model trước: thử tiệm cận trên 14 Pro; thử cổng sạc trên 15–16."
+  },
+  "Verify model: test front sensor on 14; test wireless coil flex on 15.": {
+   "section": "الإجراءات / Action",
+   "en": "Verify model: test front sensor on 14; test wireless coil flex on 15.",
+   "ar": "أكّد الطراز: اختبر الحساس الأمامي في 14 وفليكس ملف الشحن اللاسلكي في 15.",
+   "ru": "уточните модель: на 14 проверяйте фронтальный датчик, на 15 — шлейф катушки беспроводной зарядки.",
+   "zh": "确认机型：14 测前置传感器，15 测无线线圈排线。",
+   "es": "Verificar el modelo: probar el sensor frontal en el 14; la bobina inalámbrica en el 15.",
+   "pt": "Verificar o modelo: testar o sensor frontal no 14; a bobina sem fio no 15.",
+   "vi": "Xác minh model: thử cảm biến trước trên 14; cuộn không dây trên 15."
+  },
+  "Wireless coil / back glass path": {
+   "section": "الإجراءات / Action",
+   "en": "Wireless coil / back glass path",
+   "ar": "ملف الشحن اللاسلكي / مسار الزجاج الخلفي",
+   "ru": "катушка беспроводной зарядки / цепь заднего стекла",
+   "zh": "无线线圈 / 后玻璃通路",
+   "es": "Bobina inalámbrica / ruta de la tapa trasera",
+   "pt": "Bobina sem fio / caminho da tampa traseira",
+   "vi": "Cuộn không dây / đường kính lưng"
+  },
+  "14 Pro: Front sensor flex | 15–16 Series: Charge port flex": {
+   "section": "المسارات / Traces",
+   "en": "14 Pro: Front sensor flex | 15–16 Series: Charge port flex",
+   "ar": "14 Pro: فليكس الحساس الأمامي | سلسلة 15–16: فليكس منفذ الشحن",
+   "ru": "14 Pro: шлейф фронтального датчика | 15–16 Series: шлейф разъёма зарядки",
+   "zh": "14 Pro：前置传感器排线 | 15–16 系列：充电口排线",
+   "es": "14 Pro: flex del sensor frontal | Serie 15–16: flex del puerto de carga",
+   "pt": "14 Pro: flex do sensor frontal | Série 15–16: flex do conector de carga",
+   "vi": "14 Pro: cáp cảm biến trước | Dòng 15–16: cáp cổng sạc"
+  },
+  "14 Series: Front sensor flex | 15 Series: Wireless charging coil": {
+   "section": "المسارات / Traces",
+   "en": "14 Series: Front sensor flex | 15 Series: Wireless charging coil",
+   "ar": "سلسلة 14: فليكس الحساس الأمامي | سلسلة 15: ملف الشحن اللاسلكي",
+   "ru": "14 Series: шлейф фронтального датчика | 15 Series: катушка беспроводной зарядки",
+   "zh": "14 系列：前置传感器排线 | 15 系列：无线充电线圈",
+   "es": "Serie 14: flex del sensor frontal | Serie 15: bobina de carga inalámbrica",
+   "pt": "Série 14: flex do sensor frontal | Série 15: bobina de carga sem fio",
+   "vi": "Dòng 14: cáp cảm biến trước | Dòng 15: cuộn sạc không dây"
+  },
+  "Battery connector & SWI data communication lines": {
+   "section": "المسارات / Traces",
+   "en": "Battery connector & SWI data communication lines",
+   "ar": "موصل البطارية وخطوط اتصال بيانات SWI",
+   "ru": "разъём АКБ и линии передачи данных SWI",
+   "zh": "电池座与 SWI 数据通信线路",
+   "es": "Conector de la batería y líneas de comunicación SWI",
+   "pt": "Conector da bateria e linhas de comunicação SWI",
+   "vi": "Đầu nối pin và đường giao tiếp SWI"
+  },
+  "Battery SWI data line + secondary sense line": {
+   "section": "المسارات / Traces",
+   "en": "Battery SWI data line + secondary sense line",
+   "ar": "خط بيانات SWI للبطارية + خط الحس الثانوي",
+   "ru": "линия данных SWI АКБ + вторая линия считывания",
+   "zh": "电池 SWI 数据线 + 次级检测线",
+   "es": "Línea de datos SWI de la batería + línea de detección secundaria",
+   "pt": "Linha de dados SWI da bateria + linha de detecção secundária",
+   "vi": "Đường dữ liệu SWI của pin + đường cảm nhận phụ"
+  },
+  "Charge port flex connector & barometer/mic lines on dock": {
+   "section": "المسارات / Traces",
+   "en": "Charge port flex connector & barometer/mic lines on dock",
+   "ar": "موصل فليكس منفذ الشحن وخطوط الباروميتر/المايك في الدوك",
+   "ru": "разъём шлейфа зарядки и линии барометра/микрофона в доке",
+   "zh": "充电口排线连接座与尾插上的气压计/麦克风线路",
+   "es": "Conector del flex del puerto de carga y líneas de barómetro/micrófono del dock",
+   "pt": "Conector do flex do conector de carga e linhas de barômetro/microfone do dock",
+   "vi": "Đầu nối cáp cổng sạc và đường khí áp/mic trên dock"
+  },
+  "Charger IC (U4400); Traces PAC_WLCHGR_COIL1 & PAC_WLCHGR_COIL2": {
+   "section": "المسارات / Traces",
+   "en": "Charger IC (U4400); Traces PAC_WLCHGR_COIL1 & PAC_WLCHGR_COIL2",
+   "ar": "آيسي الشحن (U4400)؛ مسارات PAC_WLCHGR_COIL1 وPAC_WLCHGR_COIL2 · PAC_WLCHGR_COIL2",
+   "ru": "ИС зарядки (U4400); цепи PAC_WLCHGR_COIL1 и PAC_WLCHGR_COIL2",
+   "zh": "充电 IC（U4400）；线路 PAC_WLCHGR_COIL1 与 PAC_WLCHGR_COIL2",
+   "es": "CI cargador (U4400); pistas PAC_WLCHGR_COIL1 y PAC_WLCHGR_COIL2",
+   "pt": "CI carregador (U4400); trilhas PAC_WLCHGR_COIL1 e PAC_WLCHGR_COIL2",
+   "vi": "IC sạc (U4400); đường PAC_WLCHGR_COIL1 và PAC_WLCHGR_COIL2"
+  },
+  "Charging port flex & dock barometer/mic sense lines": {
+   "section": "المسارات / Traces",
+   "en": "Charging port flex & dock barometer/mic sense lines",
+   "ar": "فليكس منفذ الشحن وخطوط حس الباروميتر/المايك في الدوك",
+   "ru": "шлейф разъёма зарядки и линии барометра/микрофона в доке",
+   "zh": "充电口排线与尾插气压计/麦克风检测线",
+   "es": "Flex del puerto de carga y líneas de detección de barómetro/micrófono del dock",
+   "pt": "Flex do conector de carga e linhas de detecção de barômetro/microfone do dock",
+   "vi": "Cáp cổng sạc và đường cảm nhận khí áp/mic trên dock"
+  },
+  "Composite (0x100000 + 0x200000 + 0x400000) on 14/15 Pro": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x100000 + 0x200000 + 0x400000) on 14/15 Pro",
+   "ar": "مركّب (0x100000 + 0x200000 + 0x400000) في 14/15 Pro",
+   "ru": "составная (0x100000 + 0x200000 + 0x400000) на 14/15 Pro",
+   "zh": "复合故障（0x100000 + 0x200000 + 0x400000），14/15 Pro",
+   "es": "Compuesto (0x100000 + 0x200000 + 0x400000) en 14/15 Pro",
+   "pt": "Composto (0x100000 + 0x200000 + 0x400000) no 14/15 Pro",
+   "vi": "Tổ hợp (0x100000 + 0x200000 + 0x400000) trên 14/15 Pro"
+  },
+  "Composite (0x100000 + 0x400000): Battery & Taptic comms": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x100000 + 0x400000): Battery & Taptic comms",
+   "ar": "مركّب (0x100000 + 0x400000): اتصال البطارية ومحرك الاهتزاز",
+   "ru": "составная (0x100000 + 0x400000): связь АКБ и вибромотора",
+   "zh": "复合（0x100000 + 0x400000）：电池与震动马达通信",
+   "es": "Compuesto (0x100000 + 0x400000): comunicaciones de batería y táctil",
+   "pt": "Composto (0x100000 + 0x400000): comunicações da bateria e do tátil",
+   "vi": "Tổ hợp (0x100000 + 0x400000): giao tiếp pin và rung"
+  },
+  "Composite (0x200000 + 0x800000) on 17 Series": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x200000 + 0x800000) on 17 Series",
+   "ar": "مركّب (0x200000 + 0x800000) في سلسلة 17",
+   "ru": "составная (0x200000 + 0x800000) на 17 Series",
+   "zh": "复合（0x200000 + 0x800000），17 系列",
+   "es": "Compuesto (0x200000 + 0x800000) en la serie 17",
+   "pt": "Composto (0x200000 + 0x800000) na série 17",
+   "vi": "Tổ hợp (0x200000 + 0x800000) trên dòng 17"
+  },
+  "Composite (0x40000 + 0x100000): Power & Charge flexes": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x40000 + 0x100000): Power & Charge flexes",
+   "ar": "مركّب (0x40000 + 0x100000): فليكس الباور والشحن",
+   "ru": "составная (0x40000 + 0x100000): шлейфы питания и зарядки",
+   "zh": "复合（0x40000 + 0x100000）：电源与充电排线",
+   "es": "Compuesto (0x40000 + 0x100000): flex de encendido y carga",
+   "pt": "Composto (0x40000 + 0x100000): flex de energia e carga",
+   "vi": "Tổ hợp (0x40000 + 0x100000): cáp nguồn và sạc"
+  },
+  "Composite (0x40000 + 0x80000): Both flexes on 14 Pro": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x40000 + 0x80000): Both flexes on 14 Pro",
+   "ar": "مركّب (0x40000 + 0x80000): الفليكسان في 14 Pro",
+   "ru": "составная (0x40000 + 0x80000): оба шлейфа на 14 Pro",
+   "zh": "复合（0x40000 + 0x80000）：14 Pro 上的两条排线",
+   "es": "Compuesto (0x40000 + 0x80000): ambos flex en el 14 Pro",
+   "pt": "Composto (0x40000 + 0x80000): os dois flex no 14 Pro",
+   "vi": "Tổ hợp (0x40000 + 0x80000): cả hai cáp trên 14 Pro"
+  },
+  "Composite (0x800 + 0x1000): Dock flex + Front sensor flex": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x800 + 0x1000): Dock flex + Front sensor flex",
+   "ar": "مركّب (0x800 + 0x1000): فليكس الدوك + فليكس الحساس الأمامي",
+   "ru": "составная (0x800 + 0x1000): шлейф дока + шлейф фронтального датчика",
+   "zh": "复合（0x800 + 0x1000）：尾插排线 + 前置传感器排线",
+   "es": "Compuesto (0x800 + 0x1000): flex del dock + flex del sensor frontal",
+   "pt": "Composto (0x800 + 0x1000): flex do dock + flex do sensor frontal",
+   "vi": "Tổ hợp (0x800 + 0x1000): cáp dock + cáp cảm biến trước"
+  },
+  "Composite (0x80000 + 0x100000): Proximity & Power flexes": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x80000 + 0x100000): Proximity & Power flexes",
+   "ar": "مركّب (0x80000 + 0x100000): فليكس البروكسيمتي والباور",
+   "ru": "составная (0x80000 + 0x100000): шлейфы приближения и питания",
+   "zh": "复合（0x80000 + 0x100000）：距离与电源排线",
+   "es": "Compuesto (0x80000 + 0x100000): flex de proximidad y encendido",
+   "pt": "Composto (0x80000 + 0x100000): flex de proximidade e energia",
+   "vi": "Tổ hợp (0x80000 + 0x100000): cáp tiệm cận và nguồn"
+  },
+  "Composite (0x80000 + 0x200000) on 15 Series": {
+   "section": "المسارات / Traces",
+   "en": "Composite (0x80000 + 0x200000) on 15 Series",
+   "ar": "مركّب (0x80000 + 0x200000) في سلسلة 15",
+   "ru": "составная (0x80000 + 0x200000) на 15 Series",
+   "zh": "复合（0x80000 + 0x200000），15 系列",
+   "es": "Compuesto (0x80000 + 0x200000) en la serie 15",
+   "pt": "Composto (0x80000 + 0x200000) na série 15",
+   "vi": "Tổ hợp (0x80000 + 0x200000) trên dòng 15"
+  },
+  "Earpiece / front sensor flex & ALS/proximity I2C lines": {
+   "section": "المسارات / Traces",
+   "en": "Earpiece / front sensor flex & ALS/proximity I2C lines",
+   "ar": "فليكس السماعة / الحساس الأمامي وخطوط I2C للـALS/البروكسيمتي",
+   "ru": "шлейф динамика / фронтального датчика и линии I2C ALS/приближения",
+   "zh": "听筒/前置传感器排线与 ALS/距离 I2C 线路",
+   "es": "Flex del auricular / sensor frontal y líneas I2C de ALS/proximidad",
+   "pt": "Flex do alto-falante auricular / sensor frontal e linhas I2C de ALS/proximidade",
+   "vi": "Cáp loa trong / cảm biến trước và đường I2C ALS/tiệm cận"
+  },
+  "Gyroscope IC & interposer board-to-board pads": {
+   "section": "المسارات / Traces",
+   "en": "Gyroscope IC & interposer board-to-board pads",
+   "ar": "آيسي الجيروسكوب ونقاط التوصيل بين الطبقات",
+   "ru": "ИС гироскопа и межплатные контакты",
+   "zh": "陀螺仪 IC 与夹层板对板焊盘",
+   "es": "CI del giroscopio y pads board-to-board del interposer",
+   "pt": "CI do giroscópio e pads board-to-board do interposer",
+   "vi": "IC con quay và pad board-to-board của interposer"
+  },
+  "Interposer Board Layers / Shields & Gyro SPI bus": {
+   "section": "المسارات / Traces",
+   "en": "Interposer Board Layers / Shields & Gyro SPI bus",
+   "ar": "طبقات الطبقة البينية / الدروع وناقل SPI للجيروسكوب",
+   "ru": "слои межплатной платы / экраны и шина SPI гироскопа",
+   "zh": "夹层板层 / 屏蔽罩与陀螺仪 SPI 总线",
+   "es": "Capas y blindajes del interposer y bus SPI del giroscopio",
+   "pt": "Camadas e blindagens do interposer e barramento SPI do giroscópio",
+   "vi": "Các lớp và vỏ che interposer cùng bus SPI con quay"
+  },
+  "Main PMIC / Charging IC & VBUS input lines": {
+   "section": "المسارات / Traces",
+   "en": "Main PMIC / Charging IC & VBUS input lines",
+   "ar": "PMIC الرئيسي / آيسي الشحن وخطوط إدخال VBUS",
+   "ru": "основной PMIC / ИС зарядки и входные линии VBUS",
+   "zh": "主 PMIC / 充电 IC 与 VBUS 输入线路",
+   "es": "PMIC principal / CI de carga y líneas de entrada VBUS",
+   "pt": "PMIC principal / CI de carga e linhas de entrada VBUS",
+   "vi": "PMIC chính / IC sạc và đường vào VBUS"
+  },
+  "NTC Resistor R5030 (10K); Trace NTC_RADIO_BB_SE_S2": {
+   "section": "المسارات / Traces",
+   "en": "NTC Resistor R5030 (10K); Trace NTC_RADIO_BB_SE_S2",
+   "ar": "مقاومة NTC R5030 (10K)؛ مسار NTC_RADIO_BB_SE_S2",
+   "ru": "NTC-резистор R5030 (10 кОм); цепь NTC_RADIO_BB_SE_S2",
+   "zh": "NTC 电阻 R5030（10K）；线路 NTC_RADIO_BB_SE_S2",
+   "es": "Resistencia NTC R5030 (10K); pista NTC_RADIO_BB_SE_S2",
+   "pt": "Resistor NTC R5030 (10K); trilha NTC_RADIO_BB_SE_S2",
+   "vi": "Điện trở NTC R5030 (10K); đường NTC_RADIO_BB_SE_S2"
+  },
+  "NTC Resistor R5040 (10K) & battery thermistor network": {
+   "section": "المسارات / Traces",
+   "en": "NTC Resistor R5040 (10K) & battery thermistor network",
+   "ar": "مقاومة NTC R5040 (10K) وشبكة ثيرمستور البطارية",
+   "ru": "NTC-резистор R5040 (10 кОм) и цепь термисторов АКБ",
+   "zh": "NTC 电阻 R5040（10K）与电池热敏电阻网络",
+   "es": "Resistencia NTC R5040 (10K) y red de termistores de la batería",
+   "pt": "Resistor NTC R5040 (10K) e rede de termistores da bateria",
+   "vi": "Điện trở NTC R5040 (10K) và mạng nhiệt trở pin"
+  },
+  "NTC Resistor R5040 (10K) for LAT PA & battery thermistors": {
+   "section": "المسارات / Traces",
+   "en": "NTC Resistor R5040 (10K) for LAT PA & battery thermistors",
+   "ar": "مقاومة NTC R5040 (10K) للـLAT PA وثيرمستورات البطارية",
+   "ru": "NTC-резистор R5040 (10 кОм) для LAT PA и термисторов АКБ",
+   "zh": "用于 LAT PA 与电池热敏电阻的 NTC 电阻 R5040（10K）",
+   "es": "Resistencia NTC R5040 (10K) para la PA LAT y los termistores de la batería",
+   "pt": "Resistor NTC R5040 (10K) para a PA LAT e os termistores da bateria",
+   "vi": "Điện trở NTC R5040 (10K) cho PA LAT và nhiệt trở pin"
+  },
+  "Power button flex & thermal/flash sensor lines on flex": {
+   "section": "المسارات / Traces",
+   "en": "Power button flex & thermal/flash sensor lines on flex",
+   "ar": "فليكس زر الباور وخطوط الحرارة/الفلاش عليه",
+   "ru": "шлейф кнопки питания и линии термо/вспышки на шлейфе",
+   "zh": "电源键排线与排线上的温度/闪光灯线路",
+   "es": "Flex del botón de encendido y líneas de sensor térmico/flash en el flex",
+   "pt": "Flex do botão de energia e linhas de sensor térmico/flash no flex",
+   "vi": "Cáp nút nguồn và đường cảm biến nhiệt/flash trên cáp"
+  },
+  "Power button flex (standard) or model-specific upper/lower flex": {
+   "section": "المسارات / Traces",
+   "en": "Power button flex (standard) or model-specific upper/lower flex",
+   "ar": "فليكس زر الباور (القياسي) أو الفليكس العلوي/السفلي الخاص بالطراز",
+   "ru": "шлейф кнопки питания (обычный) или верхний/нижний шлейф для конкретной модели",
+   "zh": "电源键排线（标准）或对应机型的上/下排线",
+   "es": "Flex del botón de encendido (estándar) o flex superior/inferior según el modelo",
+   "pt": "Flex do botão de energia (padrão) ou flex superior/inferior específico do modelo",
+   "vi": "Cáp nút nguồn (chuẩn) hoặc cáp trên/dưới theo model"
+  },
+  "Tail Flex installed; compass + barometer on tail flex": {
+   "section": "المسارات / Traces",
+   "en": "Tail Flex installed; compass + barometer on tail flex",
+   "ar": "فليكس الذيل مثبّت؛ البوصلة والباروميتر عليه",
+   "ru": "хвостовой шлейф установлен; компас и барометр на нём",
+   "zh": "尾排线已安装；指南针与气压计在其上",
+   "es": "Flex de cola instalado; brújula y barómetro en el flex de cola",
+   "pt": "Flex de cauda instalado; bússola e barômetro no flex de cauda",
+   "vi": "Đã gắn cáp đuôi; la bàn và khí áp trên cáp đuôi"
+  },
+  "Triple Bitmask (0x80000 + 0x100000 + 0x200000) on 15/16 Pro": {
+   "section": "المسارات / Traces",
+   "en": "Triple Bitmask (0x80000 + 0x100000 + 0x200000) on 15/16 Pro",
+   "ar": "قناع من ثلاث بتات (0x80000 + 0x100000 + 0x200000) في 15/16 Pro",
+   "ru": "тройная маска битов (0x80000 + 0x100000 + 0x200000) на 15/16 Pro",
+   "zh": "三重位掩码（0x80000 + 0x100000 + 0x200000），15/16 Pro",
+   "es": "Máscara de bits triple (0x80000 + 0x100000 + 0x200000) en 15/16 Pro",
+   "pt": "Máscara de bits tripla (0x80000 + 0x100000 + 0x200000) no 15/16 Pro",
+   "vi": "Bitmask ba (0x80000 + 0x100000 + 0x200000) trên 15/16 Pro"
+  },
+  "Triple Fault (0x40000 + 0x80000 + 0x100000) on 14 Pro": {
+   "section": "المسارات / Traces",
+   "en": "Triple Fault (0x40000 + 0x80000 + 0x100000) on 14 Pro",
+   "ar": "عطل ثلاثي (0x40000 + 0x80000 + 0x100000) في 14 Pro",
+   "ru": "тройная неисправность (0x40000 + 0x80000 + 0x100000) на 14 Pro",
+   "zh": "三重故障（0x40000 + 0x80000 + 0x100000），14 Pro",
+   "es": "Fallo triple (0x40000 + 0x80000 + 0x100000) en el 14 Pro",
+   "pt": "Falha tripla (0x40000 + 0x80000 + 0x100000) no 14 Pro",
+   "vi": "Lỗi ba (0x40000 + 0x80000 + 0x100000) trên 14 Pro"
+  },
+  "Triple Fault (0x600000 + 0x800000); U4400 caps C4400, C4412, C4461, C4464, C4465": {
+   "section": "المسارات / Traces",
+   "en": "Triple Fault (0x600000 + 0x800000); U4400 caps C4400, C4412, C4461, C4464, C4465",
+   "ar": "عطل ثلاثي (0x600000 + 0x800000)؛ مكثفات U4400: C4400, C4412, C4461, C4464, C4465",
+   "ru": "тройная неисправность (0x600000 + 0x800000); конденсаторы U4400: C4400, C4412, C4461, C4464, C4465",
+   "zh": "三重故障（0x600000 + 0x800000）；U4400 电容 C4400、C4412、C4461、C4464、C4465",
+   "es": "Fallo triple (0x600000 + 0x800000); condensadores del U4400 C4400, C4412, C4461, C4464, C4465",
+   "pt": "Falha tripla (0x600000 + 0x800000); capacitores do U4400 C4400, C4412, C4461, C4464, C4465",
+   "vi": "Lỗi ba (0x600000 + 0x800000); tụ U4400 C4400, C4412, C4461, C4464, C4465"
+  },
+  "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)": {
+   "section": "المسارات / Traces",
+   "en": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "ar": "قناع الحساسات العلوي 32 بت في SMC (الأرجح مفصلة Duo / الشاشة الثانوية)",
+   "ru": "старшая 32-битная маска датчиков SMC (вероятно петля Duo / второй экран)",
+   "zh": "SMC 高 32 位传感器掩码（可能是 Duo 铰链 / 副屏）",
+   "es": "Máscara superior de 32 bits del sensor SMC (probable bisagra o pantalla secundaria del Duo)",
+   "pt": "Máscara superior de 32 bits do sensor SMC (provavelmente dobradiça ou tela secundária do Duo)",
+   "vi": "Mặt nạ 32 bit trên của cảm biến SMC (có thể là bản lề hoặc màn hình phụ của Duo)"
+  },
+  "USB-C I/O Connector Flex (Math: Bit 21+22; Field: USB-C)": {
+   "section": "المسارات / Traces",
+   "en": "USB-C I/O Connector Flex (Math: Bit 21+22; Field: USB-C)",
+   "ar": "فليكس موصل USB-C (حسب القناع: البت 21+22؛ عمليًا: USB-C)",
+   "ru": "шлейф разъёма USB-C (по маске: биты 21+22; на практике: USB-C)",
+   "zh": "USB-C 接口排线（掩码：第 21+22 位；实测：USB-C）",
+   "es": "Flex del conector USB-C (cálculo: bits 21+22; campo: USB-C)",
+   "pt": "Flex do conector USB-C (cálculo: bits 21+22; campo: USB-C)",
+   "vi": "Cáp đầu nối USB-C (tính: bit 21+22; thực tế: USB-C)"
+  },
+  "Wireless charging coil flex & rear thermistor/NFC lines": {
+   "section": "المسارات / Traces",
+   "en": "Wireless charging coil flex & rear thermistor/NFC lines",
+   "ar": "فليكس ملف الشحن اللاسلكي وخطوط الثيرمستور/NFC الخلفية",
+   "ru": "шлейф катушки беспроводной зарядки и линии заднего термистора/NFC",
+   "zh": "无线充电线圈排线与背面热敏电阻/NFC 线路",
+   "es": "Flex de la bobina de carga inalámbrica y líneas del termistor trasero/NFC",
+   "pt": "Flex da bobina de carga sem fio e linhas do termistor traseiro/NFC",
+   "vi": "Cáp cuộn sạc không dây và đường nhiệt trở mặt lưng/NFC"
+  },
+  "Wireless charging flex installed": {
+   "section": "المسارات / Traces",
+   "en": "Wireless charging flex installed",
+   "ar": "فليكس الشحن اللاسلكي مثبّت",
+   "ru": "шлейф беспроводной зарядки установлен",
+   "zh": "无线充电排线已安装",
+   "es": "Flex de carga inalámbrica instalado",
+   "pt": "Flex de carga sem fio instalado",
+   "vi": "Đã gắn cáp sạc không dây"
+  },
+  "Wireless Coil & Caps C4438, C4441, C4439 (2.2uF); PP_VLCHGR_VBATT": {
+   "section": "المسارات / Traces",
+   "en": "Wireless Coil & Caps C4438, C4441, C4439 (2.2uF); PP_VLCHGR_VBATT",
+   "ar": "ملف الشحن اللاسلكي والمكثفات C4438, C4441, C4439 (2.2uF)؛ PP_VLCHGR_VBATT",
+   "ru": "катушка беспроводной зарядки и конденсаторы C4438, C4441, C4439 (2.2 мкФ); PP_VLCHGR_VBATT",
+   "zh": "无线线圈与电容 C4438、C4441、C4439（2.2uF）；PP_VLCHGR_VBATT",
+   "es": "Bobina inalámbrica y condensadores C4438, C4441, C4439 (2.2uF); PP_VLCHGR_VBATT",
+   "pt": "Bobina sem fio e capacitores C4438, C4441, C4439 (2.2uF); PP_VLCHGR_VBATT",
+   "vi": "Cuộn không dây và tụ C4438, C4441, C4439 (2.2uF); PP_VLCHGR_VBATT"
+  },
+  "AOP side sensors — Charge Port, Battery, Power Button": {
+   "section": "أسماء القطع / Part",
+   "en": "AOP side sensors — Charge Port, Battery, Power Button",
+   "ar": "حساسات جهة AOP — منفذ الشحن، البطارية، زر الباور",
+   "ru": "датчики со стороны AOP — разъём зарядки, АКБ, кнопка питания",
+   "zh": "AOP 侧传感器 — 充电口、电池、电源键",
+   "es": "Sensores del lado AOP: puerto de carga, batería, botón de encendido",
+   "pt": "Sensores do lado AOP — conector de carga, bateria, botão de energia",
+   "vi": "Cảm biến phía AOP — cổng sạc, pin, nút nguồn"
+  },
+  "Baseband or WiFi PCIe interface": {
+   "section": "أسماء القطع / Part",
+   "en": "Baseband or WiFi PCIe interface",
+   "ar": "البيس باند أو واجهة PCIe للـWiFi",
+   "ru": "модем или интерфейс PCIe WiFi",
+   "zh": "基带或 WiFi 的 PCIe 接口",
+   "es": "Interfaz PCIe del baseband o del WiFi",
+   "pt": "Interface PCIe do baseband ou do WiFi",
+   "vi": "Giao diện PCIe baseband hoặc WiFi"
+  },
+  "Battery connector or battery itself": {
+   "section": "أسماء القطع / Part",
+   "en": "Battery connector or battery itself",
+   "ar": "موصل البطارية أو البطارية نفسها",
+   "ru": "разъём АКБ или сама АКБ",
+   "zh": "电池座或电池本身",
+   "es": "Conector de la batería o la propia batería",
+   "pt": "Conector da bateria ou a própria bateria",
+   "vi": "Đầu nối pin hoặc chính pin"
+  },
+  "Charge Port Flex (barometer)": {
+   "section": "أسماء القطع / Part",
+   "en": "Charge Port Flex (barometer)",
+   "ar": "فليكس منفذ الشحن (الباروميتر)",
+   "ru": "шлейф разъёма зарядки (барометр)",
+   "zh": "充电口排线（气压计）",
+   "es": "Flex del puerto de carga (barómetro)",
+   "pt": "Flex do conector de carga (barômetro)",
+   "vi": "Cáp cổng sạc (khí áp)"
+  },
+  "Charge Port Flex or audio path": {
+   "section": "أسماء القطع / Part",
+   "en": "Charge Port Flex or audio path",
+   "ar": "فليكس منفذ الشحن أو مسار الصوت",
+   "ru": "шлейф разъёма зарядки или аудиотракт",
+   "zh": "充电口排线或音频通路",
+   "es": "Flex del puerto de carga o ruta de audio",
+   "pt": "Flex do conector de carga ou caminho de áudio",
+   "vi": "Cáp cổng sạc hoặc đường âm thanh"
+  },
+  "Charging Port Flex (barometer)": {
+   "section": "أسماء القطع / Part",
+   "en": "Charging Port Flex (barometer)",
+   "ar": "فليكس منفذ الشحن (الباروميتر)",
+   "ru": "шлейф разъёма зарядки (барометр)",
+   "zh": "充电口排线（气压计）",
+   "es": "Flex del puerto de carga (barómetro)",
+   "pt": "Flex do conector de carga (barômetro)",
+   "vi": "Cáp cổng sạc (khí áp)"
+  },
+  "Charging Port Flex (bottom mic)": {
+   "section": "أسماء القطع / Part",
+   "en": "Charging Port Flex (bottom mic)",
+   "ar": "فليكس منفذ الشحن (المايك السفلي)",
+   "ru": "шлейф разъёма зарядки (нижний микрофон)",
+   "zh": "充电口排线（底部麦克风）",
+   "es": "Flex del puerto de carga (micrófono inferior)",
+   "pt": "Flex do conector de carga (microfone inferior)",
+   "vi": "Cáp cổng sạc (mic dưới)"
+  },
+  "Component on that I2C bus (needs schematic)": {
+   "section": "أسماء القطع / Part",
+   "en": "Component on that I2C bus (needs schematic)",
+   "ar": "المكوّن على ناقل I2C هذا (يحتاج مخططًا)",
+   "ru": "компонент на этой шине I2C (нужна схема)",
+   "zh": "该 I2C 总线上的元件（需电路图）",
+   "es": "Componente de ese bus I2C (hace falta el esquema)",
+   "pt": "Componente nesse barramento I2C (precisa do esquema)",
+   "vi": "Linh kiện trên bus I2C đó (cần sơ đồ)"
+  },
+  "CPU / memory / logic board": {
+   "section": "أسماء القطع / Part",
+   "en": "CPU / memory / logic board",
+   "ar": "المعالج / الذاكرة / البوردة",
+   "ru": "CPU / память / плата",
+   "zh": "CPU / 内存 / 主板",
+   "es": "CPU / memoria / placa lógica",
+   "pt": "CPU / memória / placa lógica",
+   "vi": "CPU / bộ nhớ / bo mạch chủ"
+  },
+  "CPU thermal / power issue": {
+   "section": "أسماء القطع / Part",
+   "en": "CPU thermal / power issue",
+   "ar": "مشكلة حرارة / تغذية المعالج",
+   "ru": "проблема питания или перегрева CPU",
+   "zh": "CPU 温度 / 供电问题",
+   "es": "Problema térmico o de alimentación de la CPU",
+   "pt": "Problema térmico ou de alimentação da CPU",
+   "vi": "Lỗi nhiệt hoặc nguồn của CPU"
+  },
+  "Depends on context": {
+   "section": "أسماء القطع / Part",
+   "en": "Depends on context",
+   "ar": "يعتمد على السياق",
+   "ru": "зависит от контекста",
+   "zh": "取决于具体情况",
+   "es": "Depende del contexto",
+   "pt": "Depende do contexto",
+   "vi": "Tùy bối cảnh"
+  },
+  "Depends on which service failed": {
+   "section": "أسماء القطع / Part",
+   "en": "Depends on which service failed",
+   "ar": "يعتمد على الخدمة التي فشلت",
+   "ru": "зависит от того, какая служба упала",
+   "zh": "取决于哪个服务出错",
+   "es": "Depende de qué servicio falló",
+   "pt": "Depende de qual serviço falhou",
+   "vi": "Tùy dịch vụ nào bị lỗi"
+  },
+  "Display or software": {
+   "section": "أسماء القطع / Part",
+   "en": "Display or software",
+   "ar": "الشاشة أو البرمجيات",
+   "ru": "дисплей или ПО",
+   "zh": "屏幕或软件",
+   "es": "Pantalla o software",
+   "pt": "Tela ou software",
+   "vi": "Màn hình hoặc phần mềm"
+  },
+  "Display panel or display connector": {
+   "section": "أسماء القطع / Part",
+   "en": "Display panel or display connector",
+   "ar": "لوحة الشاشة أو موصل الشاشة",
+   "ru": "панель дисплея или разъём дисплея",
+   "zh": "显示屏面板或显示连接座",
+   "es": "Panel de pantalla o conector de pantalla",
+   "pt": "Painel da tela ou conector da tela",
+   "vi": "Tấm nền hoặc đầu nối màn hình"
+  },
+  "Flex, accessory, or software hang": {
+   "section": "أسماء القطع / Part",
+   "en": "Flex, accessory, or software hang",
+   "ar": "فليكس أو ملحق أو تعليق برمجي",
+   "ru": "шлейф, аксессуар или зависание ПО",
+   "zh": "排线、配件或软件卡死",
+   "es": "Flex, accesorio o bloqueo de software",
+   "pt": "Flex, acessório ou travamento de software",
+   "vi": "Cáp, phụ kiện hoặc phần mềm treo"
+  },
+  "Front Sensor / Mic / Proximity": {
+   "section": "أسماء القطع / Part",
+   "en": "Front Sensor / Mic / Proximity",
+   "ar": "الحساس الأمامي / المايك / البروكسيمتي",
+   "ru": "фронтальный датчик / микрофон / приближение",
+   "zh": "前置传感器 / 麦克风 / 距离",
+   "es": "Sensor frontal / micrófono / proximidad",
+   "pt": "Sensor frontal / microfone / proximidade",
+   "vi": "Cảm biến trước / mic / tiệm cận"
+  },
+  "Front Sensor or Charge Port area": {
+   "section": "أسماء القطع / Part",
+   "en": "Front Sensor or Charge Port area",
+   "ar": "الحساس الأمامي أو منطقة منفذ الشحن",
+   "ru": "фронтальный датчик или зона разъёма зарядки",
+   "zh": "前置传感器或充电口区域",
+   "es": "Zona del sensor frontal o del puerto de carga",
+   "pt": "Área do sensor frontal ou do conector de carga",
+   "vi": "Khu vực cảm biến trước hoặc cổng sạc"
+  },
+  "Front Sensor, Charge Port, or related flex": {
+   "section": "أسماء القطع / Part",
+   "en": "Front Sensor, Charge Port, or related flex",
+   "ar": "الحساس الأمامي أو منفذ الشحن أو الفليكس المرتبط",
+   "ru": "фронтальный датчик, разъём зарядки или их шлейф",
+   "zh": "前置传感器、充电口或相关排线",
+   "es": "Sensor frontal, puerto de carga o flex relacionado",
+   "pt": "Sensor frontal, conector de carga ou flex relacionado",
+   "vi": "Cảm biến trước, cổng sạc hoặc cáp liên quan"
+  },
+  "Memory / software / board": {
+   "section": "أسماء القطع / Part",
+   "en": "Memory / software / board",
+   "ar": "الذاكرة / البرمجيات / البوردة",
+   "ru": "память / ПО / плата",
+   "zh": "内存 / 软件 / 主板",
+   "es": "Memoria / software / placa",
+   "pt": "Memória / software / placa",
+   "vi": "Bộ nhớ / phần mềm / bo mạch"
+  },
+  "NAND chip or its communication lines": {
+   "section": "أسماء القطع / Part",
+   "en": "NAND chip or its communication lines",
+   "ar": "شريحة NAND أو خطوط اتصالها",
+   "ru": "чип NAND или его линии связи",
+   "zh": "NAND 芯片或其通信线路",
+   "es": "Chip NAND o sus líneas de comunicación",
+   "pt": "Chip NAND ou suas linhas de comunicação",
+   "vi": "Chip NAND hoặc đường giao tiếp của nó"
+  },
+  "NAND or PCIe path": {
+   "section": "أسماء القطع / Part",
+   "en": "NAND or PCIe path",
+   "ar": "NAND أو مسار PCIe",
+   "ru": "NAND или путь PCIe",
+   "zh": "NAND 或 PCIe 通路",
+   "es": "NAND o ruta PCIe",
+   "pt": "NAND ou caminho PCIe",
+   "vi": "NAND hoặc đường PCIe"
+  },
+  "Often CPU solder / board": {
+   "section": "أسماء القطع / Part",
+   "en": "Often CPU solder / board",
+   "ar": "غالبًا لحام المعالج / البوردة",
+   "ru": "часто пайка CPU / плата",
+   "zh": "常为 CPU 虚焊 / 主板",
+   "es": "A menudo soldadura de CPU / placa",
+   "pt": "Muitas vezes solda da CPU / placa",
+   "vi": "Thường là mối hàn CPU / bo mạch"
+  },
+  "Often Front Sensor or related": {
+   "section": "أسماء القطع / Part",
+   "en": "Often Front Sensor or related",
+   "ar": "غالبًا الحساس الأمامي أو ما يتصل به",
+   "ru": "часто фронтальный датчик или связанное",
+   "zh": "常为前置传感器或相关部件",
+   "es": "A menudo el sensor frontal o algo relacionado",
+   "pt": "Muitas vezes o sensor frontal ou algo relacionado",
+   "vi": "Thường là cảm biến trước hoặc liên quan"
+  },
+  "Often software; sometimes display": {
+   "section": "أسماء القطع / Part",
+   "en": "Often software; sometimes display",
+   "ar": "غالبًا برمجيات؛ وأحيانًا الشاشة",
+   "ru": "часто ПО; иногда дисплей",
+   "zh": "常为软件；有时是屏幕",
+   "es": "A menudo software; a veces pantalla",
+   "pt": "Muitas vezes software; às vezes tela",
+   "vi": "Thường là phần mềm; đôi khi màn hình"
+  },
+  "Power / board": {
+   "section": "أسماء القطع / Part",
+   "en": "Power / board",
+   "ar": "التغذية / البوردة",
+   "ru": "питание / плата",
+   "zh": "供电 / 主板",
+   "es": "Alimentación / placa",
+   "pt": "Alimentação / placa",
+   "vi": "Nguồn / bo mạch"
+  },
+  "Power / CPU / board": {
+   "section": "أسماء القطع / Part",
+   "en": "Power / CPU / board",
+   "ar": "التغذية / المعالج / البوردة",
+   "ru": "питание / CPU / плата",
+   "zh": "供电 / CPU / 主板",
+   "es": "Alimentación / CPU / placa",
+   "pt": "Alimentação / CPU / placa",
+   "vi": "Nguồn / CPU / bo mạch"
+  },
+  "Power Button Flex": {
+   "section": "أسماء القطع / Part",
+   "en": "Power Button Flex",
+   "ar": "فليكس زر الباور",
+   "ru": "шлейф кнопки питания",
+   "zh": "电源键排线",
+   "es": "Flex del botón de encendido",
+   "pt": "Flex do botão de energia",
+   "vi": "Cáp nút nguồn"
+  },
+  "Power delivery to AOP sensors": {
+   "section": "أسماء القطع / Part",
+   "en": "Power delivery to AOP sensors",
+   "ar": "تغذية حساسات AOP",
+   "ru": "подача питания на датчики AOP",
+   "zh": "AOP 传感器的供电",
+   "es": "Alimentación de los sensores AOP",
+   "pt": "Alimentação dos sensores AOP",
+   "vi": "Cấp nguồn cho cảm biến AOP"
+  },
+  "Proximity, ALS, mic, barometer, audio path": {
+   "section": "أسماء القطع / Part",
+   "en": "Proximity, ALS, mic, barometer, audio path",
+   "ar": "البروكسيمتي، ALS، المايك، الباروميتر، مسار الصوت",
+   "ru": "приближение, ALS, микрофон, барометр, аудиотракт",
+   "zh": "距离、ALS、麦克风、气压计、音频通路",
+   "es": "Proximidad, ALS, micrófono, barómetro, ruta de audio",
+   "pt": "Proximidade, ALS, microfone, barômetro, caminho de áudio",
+   "vi": "Tiệm cận, ALS, mic, khí áp, đường âm thanh"
+  },
+  "Same as above — flex or connector": {
+   "section": "أسماء القطع / Part",
+   "en": "Same as above — flex or connector",
+   "ar": "كما سبق — الفليكس أو الموصل",
+   "ru": "как выше — шлейф или разъём",
+   "zh": "同上 — 排线或连接座",
+   "es": "Igual que arriba: flex o conector",
+   "pt": "Igual ao acima — flex ou conector",
+   "vi": "Như trên — cáp hoặc đầu nối"
+  },
+  "Screen, display flex, True Tone, ALS": {
+   "section": "أسماء القطع / Part",
+   "en": "Screen, display flex, True Tone, ALS",
+   "ar": "الشاشة، فليكس الدسبلاي، True Tone، ALS",
+   "ru": "экран, шлейф дисплея, True Tone, ALS",
+   "zh": "屏幕、显示排线、原彩、ALS",
+   "es": "Pantalla, flex de pantalla, True Tone, ALS",
+   "pt": "Tela, flex da tela, True Tone, ALS",
+   "vi": "Màn hình, cáp màn hình, True Tone, ALS"
+  },
+  "Sensor Array hex/decimal code tells which part": {
+   "section": "أسماء القطع / Part",
+   "en": "Sensor Array hex/decimal code tells which part",
+   "ar": "كود Sensor Array بالهكس/العشري يحدد القطعة",
+   "ru": "код Sensor Array в hex/десятичном виде указывает деталь",
+   "zh": "Sensor Array 的十六进制/十进制代码指出具体部件",
+   "es": "El código hex/decimal del sensor array indica qué pieza",
+   "pt": "O código hex/decimal do sensor array indica qual peça",
+   "vi": "Mã hex/thập phân của mảng cảm biến cho biết linh kiện nào"
+  },
+  "Sensors (mic/prs/tg) or software": {
+   "section": "أسماء القطع / Part",
+   "en": "Sensors (mic/prs/tg) or software",
+   "ar": "الحساسات (mic/prs/tg) أو البرمجيات",
+   "ru": "датчики (mic/prs/tg) или ПО",
+   "zh": "传感器（mic/prs/tg）或软件",
+   "es": "Sensores (mic/prs/tg) o software",
+   "pt": "Sensores (mic/prs/tg) ou software",
+   "vi": "Cảm biến (mic/prs/tg) hoặc phần mềm"
+  },
+  "SEP / logic board": {
+   "section": "أسماء القطع / Part",
+   "en": "SEP / logic board",
+   "ar": "SEP / البوردة",
+   "ru": "SEP / плата",
+   "zh": "SEP / 主板",
+   "es": "SEP / placa lógica",
+   "pt": "SEP / placa lógica",
+   "vi": "SEP / bo mạch chủ"
+  },
+  "SEP ROM damage or communication": {
+   "section": "أسماء القطع / Part",
+   "en": "SEP ROM damage or communication",
+   "ar": "تلف ROM الخاص بـSEP أو مشكلة اتصال",
+   "ru": "повреждение ROM SEP или связь с ним",
+   "zh": "SEP ROM 损坏或通信故障",
+   "es": "Daño o comunicación del ROM del SEP",
+   "pt": "Dano ou comunicação do ROM do SEP",
+   "vi": "ROM SEP hỏng hoặc mất giao tiếp"
+  },
+  "Serious software or board issue": {
+   "section": "أسماء القطع / Part",
+   "en": "Serious software or board issue",
+   "ar": "مشكلة برمجية أو مشكلة بوردة خطيرة",
+   "ru": "серьёзная проблема ПО или платы",
+   "zh": "严重的软件或主板问题",
+   "es": "Problema serio de software o de placa",
+   "pt": "Problema sério de software ou de placa",
+   "vi": "Lỗi phần mềm hoặc bo mạch nghiêm trọng"
+  },
+  "Software / memory": {
+   "section": "أسماء القطع / Part",
+   "en": "Software / memory",
+   "ar": "البرمجيات / الذاكرة",
+   "ru": "ПО / память",
+   "zh": "软件 / 内存",
+   "es": "Software / memoria",
+   "pt": "Software / memória",
+   "vi": "Phần mềm / bộ nhớ"
+  },
+  "Software or board": {
+   "section": "أسماء القطع / Part",
+   "en": "Software or board",
+   "ar": "البرمجيات أو البوردة",
+   "ru": "ПО или плата",
+   "zh": "软件或主板",
+   "es": "Software o placa",
+   "pt": "Software ou placa",
+   "vi": "Phần mềm hoặc bo mạch"
+  },
+  "Storage": {
+   "section": "أسماء القطع / Part",
+   "en": "Storage",
+   "ar": "التخزين",
+   "ru": "накопитель",
+   "zh": "存储",
+   "es": "Almacenamiento",
+   "pt": "Armazenamento",
+   "vi": "Lưu trữ"
+  },
+  "Touch / display related": {
+   "section": "أسماء القطع / Part",
+   "en": "Touch / display related",
+   "ar": "مرتبط باللمس / الشاشة",
+   "ru": "связано с тачскрином / дисплеем",
+   "zh": "与触摸 / 显示相关",
+   "es": "Relacionado con el táctil o la pantalla",
+   "pt": "Relacionado ao toque ou à tela",
+   "vi": "Liên quan cảm ứng hoặc màn hình"
+  },
+  "Usually software": {
+   "section": "أسماء القطع / Part",
+   "en": "Usually software",
+   "ar": "غالبًا برمجيات",
+   "ru": "обычно ПО",
+   "zh": "通常为软件",
+   "es": "Normalmente software",
+   "pt": "Normalmente software",
+   "vi": "Thường là phần mềm"
+  },
+  "WiFi module": {
+   "section": "أسماء القطع / Part",
+   "en": "WiFi module",
+   "ar": "وحدة WiFi",
+   "ru": "модуль WiFi",
+   "zh": "WiFi 模块",
+   "es": "Módulo WiFi",
+   "pt": "Módulo WiFi",
+   "vi": "Module WiFi"
+  },
+  "WiFi/BT module or software": {
+   "section": "أسماء القطع / Part",
+   "en": "WiFi/BT module or software",
+   "ar": "وحدة WiFi/BT أو البرمجيات",
+   "ru": "модуль WiFi/BT или ПО",
+   "zh": "WiFi/BT 模块或软件",
+   "es": "Módulo WiFi/BT o software",
+   "pt": "Módulo WiFi/BT ou software",
+   "vi": "Module WiFi/BT hoặc phần mềm"
+  },
+  "13 Mini": {
+   "section": "اللافتات / Label",
+   "en": "13 Mini",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "13 Series": {
+   "section": "اللافتات / Label",
+   "en": "13 Series",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "14 / 14 Plus": {
+   "section": "اللافتات / Label",
+   "en": "14 / 14 Plus",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "14 Pro / Pro Max": {
+   "section": "اللافتات / Label",
+   "en": "14 Pro / Pro Max",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "15 / 15 Plus": {
+   "section": "اللافتات / Label",
+   "en": "15 / 15 Plus",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "15 Pro": {
+   "section": "اللافتات / Label",
+   "en": "15 Pro",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "15 Pro / 16 Pro": {
+   "section": "اللافتات / Label",
+   "en": "15 Pro / 16 Pro",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "16 Pro": {
+   "section": "اللافتات / Label",
+   "en": "16 Pro",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "16 Series": {
+   "section": "اللافتات / Label",
+   "en": "16 Series",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "17 Series": {
+   "section": "اللافتات / Label",
+   "en": "17 Series",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "Duo (bits 25–32)": {
+   "section": "اللافتات / Label",
+   "en": "Duo (bits 25–32)",
+   "ar": "Duo (البتات 25–32)",
+   "ru": "Duo (биты 25–32)",
+   "zh": "Duo（第 25–32 位）",
+   "es": "Duo (bits 25–32)",
+   "pt": "Duo (bits 25–32)",
+   "vi": "Duo (bit 25–32)"
+  },
+  "iPhone 18 & Duo": {
+   "section": "اللافتات / Label",
+   "en": "iPhone 18 & Duo",
+   "ar": "—",
+   "ru": "—",
+   "zh": "—",
+   "identifier": true
+  },
+  "MODEL-DEPENDENT": {
+   "section": "اللافتات / Label",
+   "en": "MODEL-DEPENDENT",
+   "ar": "يعتمد على الطراز",
+   "ru": "ЗАВИСИТ ОТ МОДЕЛИ",
+   "zh": "取决于机型",
+   "es": "SEGÚN EL MODELO",
+   "pt": "DEPENDE DO MODELO",
+   "vi": "TÙY MODEL"
+  },
+  "Universal (13+)": {
+   "section": "اللافتات / Label",
+   "en": "Universal (13+)",
+   "ar": "عام (13+)",
+   "ru": "универсально (13+)",
+   "zh": "通用（13+）",
+   "es": "Universal (13+)",
+   "pt": "Universal (13+)",
+   "vi": "Phổ quát (13+)"
+  },
+  "Model-dependent / context A": {
+   "section": "اللافتات / Label",
+   "en": "Model-dependent / context A",
+   "ar": "يعتمد على الطراز / الحالة A",
+   "ru": "зависит от модели / вариант A",
+   "zh": "取决于机型 / 情形 A",
+   "es": "Según el modelo / contexto A",
+   "pt": "Depende do modelo / contexto A",
+   "vi": "Tùy model / bối cảnh A"
+  },
+  "Model-dependent / context B": {
+   "section": "اللافتات / Label",
+   "en": "Model-dependent / context B",
+   "ar": "يعتمد على الطراز / الحالة B",
+   "ru": "зависит от модели / вариант B",
+   "zh": "取决于机型 / 情形 B",
+   "es": "Según el modelo / contexto B",
+   "pt": "Depende do modelo / contexto B",
+   "vi": "Tùy model / bối cảnh B"
+  }
+ }
+}
