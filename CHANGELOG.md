@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Apple signing check before a restore
+- The preflight now asks Apple's own signing server (TSS) whether it still signs the selected build for the connected iPhone, using that IPSW's BuildManifest and the device ECID, and blocks the restore when Apple says no. Until now the only signing evidence was the IPSW.me catalog row, which is cached and can lag a revocation.
+- The check runs twice: in the preflight the technician reads and approves, and again in the last revalidation immediately before the engine starts, so a revocation between the two still blocks the run.
+- A failed or unreachable TSS check blocks the restore with a readable reason instead of letting the engine discover it after the device has been worked on.
+- Firmware Center "Check IPSW" now reports the live TSS result for the connected device, and the dashboard shows the signing state next to the IPSW.
+- No device write, no ticket stored, and nothing sent beyond the ECID, board and chip IDs from the manifest, and random nonces for the single request.
+- New test_tss.py unit tests (15, no network); the packaged self-test also covers the request shape. Version string unchanged.
+
 ## 1.2.2 — maintenance preview
 - Official GitHub repository configured. Startup and manual release checks include published previews and stable releases with installer and SHA256 assets. Numeric version comparison, localized status and official release page action. No automatic download or execution.
 - The update check does not alter recovery plans or device state.

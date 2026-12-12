@@ -24,8 +24,9 @@ class ReleaseChecks(unittest.TestCase):
             m={'SupportedProductTypes':[d.product],'ProductVersion':'27.2.1','ProductBuildVersion':'24B156','BuildIdentities':[{'Info':{'DeviceClass':d.board,'RestoreBehavior':'Update','Variant':'Customer Upgrade Install (IPSW)','Cryptex1,SystemOSSize':5892}}]}
             with zipfile.ZipFile(fw,'w') as z:z.writestr('BuildManifest.plist',plistlib.dumps(m))
             row={'filesize':fw.stat().st_size,'sha256sum':hashlib.sha256(fw.read_bytes()).hexdigest()}
-            with patch.object(c,'check_engine'),patch.object(c,'get_device',return_value=d),patch.object(c,'sign_info',return_value=row),patch.object(c,'engine_bin',return_value=exe),patch.object(c,'command',return_value=(0,'Found device in Recovery mode\niPhone12,1')) as cmd,patch.object(c,'DATA',root):
-                plan=c.make_plan(root,fw,log);self.assertEqual(plan.value,6733);self.assertIn('--no-action',cmd.call_args.args[0]);c.revalidate(plan)
+            signed=c.tss.Signing(True,0,'SUCCESS','27.2.1','24B156',d.product,d.board,4096,'2026-12-12T00:00:00+00:00')
+            with patch.object(c,'check_engine'),patch.object(c,'get_device',return_value=d),patch.object(c,'sign_info',return_value=row),patch.object(c,'engine_bin',return_value=exe),patch.object(c,'command',return_value=(0,'Found device in Recovery mode\niPhone12,1')) as cmd,patch.object(c,'DATA',root),patch.object(c.tss,'require',return_value=signed) as gate:
+                plan=c.make_plan(root,fw,log);self.assertEqual(plan.value,6733);self.assertIn('--no-action',cmd.call_args.args[0]);self.assertEqual(plan.signing,signed);gate.assert_called_once();c.revalidate(plan);self.assertEqual(gate.call_count,2)
                 log.write_text(SYNTHETIC+'\nchanged');self.assertRaises(ValueError,c.revalidate,plan)
     def test_restore_result_does_not_claim_user_data(self):
         s=Studio()
