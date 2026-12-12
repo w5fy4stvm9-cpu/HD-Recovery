@@ -1,7 +1,7 @@
 """Chromium integration test of real JS/Python bridge behavior; no USB or writes."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from app import Studio
+from app import Studio, ui_html
 import os
 import tempfile
 _tmp=tempfile.TemporaryDirectory()
@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
-    p.set_content((Path(__file__).parent/'ui.html').read_text(encoding='utf-8'))
+    p.set_content(ui_html())
     p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
     assert p.locator('[data-action=demo]').count()==0

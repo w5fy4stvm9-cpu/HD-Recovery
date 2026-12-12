@@ -11,6 +11,11 @@ https://github.com/libimobiledevice/idevicerestore/blob/60192e97f87d1bbab5c49368
 The engine repository describes LGPL-3.0; individual source headers may specify LGPL-2.1-or-later. Preserve the actual license and copyright notices of every component and revision.
 Libraries: libtatsu, libirecovery, libimobiledevice, libplist, libimobiledevice-glue, libusbmuxd, plus other MSYS2 dependencies; see https://github.com/libimobiledevice and the respective source repositories and packages. No patched engine or engine libraries are bundled in the installer from this source tree; they are downloaded and built separately on the user's computer. If distributed in binary form later, review and fulfill applicable source, license, notice and relinking obligations before doing so. The patch revision is not yet pinned: see BUILDING.md.
 
+Apple TSS signing check: the request format follows the libauthinstall convention implemented by idevicerestore
+(https://github.com/libimobiledevice/idevicerestore), tsschecker (https://github.com/tihmstar/tsschecker) and
+pymobiledevice3 (https://github.com/doronz88/pymobiledevice3, MIT). Only the request shape is reproduced in tss.py;
+no third-party code is bundled. The signing server itself is Apple's and is used exactly as idevicerestore uses it.
+
 Firmware catalog: IPSW.me (https://ipsw.me/); Apple firmware remains subject to Apple's terms and is not distributed in this repository. Apple and iPhone are trademarks of their respective owner. No affiliation or endorsement.
 
 Application runtime dependencies include Python, pywebview, pythonnet, clr-loader, PyInstaller bootloader and their dependencies. Build script collects installed dependency license files separately in dist/third-party-licenses; review this inventory against the actual bundled binary, including Python runtime and PyInstaller bootloader terms, before distribution. Microsoft WebView2 is an external runtime. Inno Setup is the installer compiler; review the terms of the version actually used. This notice is not a substitute for the applicable license texts. No blanket third-party license is granted.

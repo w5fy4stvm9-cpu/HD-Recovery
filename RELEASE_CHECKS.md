@@ -1,4 +1,14 @@
-# SRecovery 1.2.2 — validation
+# SRecovery 1.3.0 — validation
+
+## 1.3.0 — Apple signing gate and one string catalogue
+
+- 96 source unittest tests passed on Linux: the 1.2.2 set plus 15 for the TSS signing check (identity selection, request shape, response parsing, the blocking gate, no device identifiers beyond the ECID) and 11 for the language catalogue (completeness of every declared language, every string the code shows and every Russian text node in the interface present in translations.json, the add-a-language path, agreement fallback, messages following the language). Device, network and GitHub calls are mocked.
+- Live Apple TSS exchange verified from the review environment, using the real BuildManifest of two iPhone12,1 builds: iOS 27.2.1 (24B156) returned STATUS=0 with a 9539-byte ApImg4Ticket and the gate allowed the restore; iOS 26.6.2 (23G90) returned STATUS=94 "This device isn't eligible for the requested build" and the gate blocked it. No device was connected and nothing was written to one.
+- Chromium/Playwright integration passed: 14 sections, live Python bridge, both language selectors built from translations.json, RU/EN/ZH/AR with Arabic RTL, agreement view, startup restore gate, no JavaScript errors.
+- A fifth language was added to translations.json only (no code change) and the window showed it, rendered in it, and passed the completeness check.
+- Windows workflow built dist/HDRecovery.exe, release/HDRecovery_Setup.exe and SHA256SUMS.txt on the branch; the packaged EXE self-test reported ok=true, frozen=true, platform=nt, version=1.3.0, tss_request=true, languages ru/en/zh/ar.
+- Still not validated: a real iPhone restore, Apple USB, WebView2 window on Windows, clean install/uninstall, and the native interactive restore console. The TSS gate proves what Apple will sign; it does not prove that a restore preserves data.
+
 
 - 81 source unittest tests passed on Linux, including version ordering, published preview selection, required assets, drafts, pagination, network failure, official URL allowlist, and independent background check. Device and GitHub API calls are mocked.
 - Chromium/Playwright integration passed: 14 sections, 17 tool dispatches, all four languages, new update status and release-page button, agreement and startup restore gate.

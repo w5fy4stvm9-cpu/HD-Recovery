@@ -5,31 +5,39 @@ from pathlib import Path
 from dataclasses import asdict
 import core as c
 import extensions as x
+import i18n
 
 AGREEMENT_VERSION='1.1'
-LANGUAGES=('ru','en','zh','ar')
-TRANSLATIONS=json.loads((c.BASE/'translations.json').read_text(encoding='utf-8'))
+# The languages the app offers come from translations.json, not from this file.
+LANGUAGES=tuple(i18n.catalog().codes)
+DEFAULT_LANGUAGE='en' if 'en' in LANGUAGES else i18n.catalog().source
 
 def load_language():
     try:
         value=json.loads((c.DATA/'preferences.json').read_text(encoding='utf-8')).get('language')
-        return value if value in LANGUAGES else 'en'
-    except (OSError,ValueError,AttributeError):return 'en'
+        return value if value in LANGUAGES else DEFAULT_LANGUAGE
+    except (OSError,ValueError,AttributeError):return DEFAULT_LANGUAGE
+
+def ui_html():
+    """The window page with the catalogue injected, so adding a language stays a data change."""
+    page=(c.BASE/'ui.html').read_text(encoding='utf-8')
+    data=json.dumps(i18n.catalog().payload(),ensure_ascii=False).replace('</','<\\/')
+    return page.replace('/*__I18N__*/','window.__i18n='+data+';',1)
 
 
 class Studio:
     def __init__(self):
-        self._language=load_language(); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
+        self._language=load_language();i18n.set_language(self._language); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
-    def _tr(self,text):
-        return TRANSLATIONS.get(text,{}).get(self._language,text)
+    def _tr(self,text,**fields):
+        return i18n.t(text,**fields)
     def set_language(self,language):
         if language not in LANGUAGES:return {'ok':False}
         with self._lock:
-            self._language=language
+            self._language=language;i18n.set_language(language)
             try:
                 c.DATA.mkdir(parents=True,exist_ok=True)
                 tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps({'language':language}),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
@@ -45,17 +53,17 @@ class Studio:
     def state(self,after=0):
         with self._lock:
             e=self._evidence; d=self._device; p=self._plan
-            return {'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
-            self._busy=True; self._stage=title; self._progress=None
+            self._busy=True; self._stage=self._tr(title); self._progress=None
         def run():
             try:
                 fn()
                 with self._lock:self._stage='Операция завершена'
             except Exception as e:
-                with self._lock:self._plan=None; self._standard_plan=None; self._stage='Требуется проверка'; self._result='Остановлено'
+                with self._lock:self._plan=None; self._standard_plan=None; self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
                 self._write(str(e),'warn')
             finally:
                 with self._lock:self._busy=False; self._proc=None
@@ -111,21 +119,21 @@ class Studio:
         root=Path(self._paths['engine'])
         try: v=c.check_engine(root)
         except (ValueError,OSError,subprocess.SubprocessError):
-            c.require(os.name=='nt','Сборка движка доступна на Windows.')
+            c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
             bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='MINGW64',CHERE_INVOKING='1')
             def stream(args,environment=None):
                 p=subprocess.Popen(list(map(str,args)),env=environment,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=c.NO_WINDOW)
                 for line in iter(p.stdout.readline,b''):self._write(line.decode('utf-8',errors='replace'))
-                c.require(p.wait()==0,'Сборка прервана. Проверьте журнал, интернет и обновление MSYS2.')
+                c.require(p.wait()==0,self._tr('Сборка прервана. Проверьте журнал, интернет и обновление MSYS2.'))
             if not bash.is_file():
                 stream(['winget','install','--id','MSYS2.MSYS2','--exact','--accept-package-agreements','--accept-source-agreements'])
-                c.require(bash.is_file(),'MSYS2 не найден в C:\\msys64.')
+                c.require(bash.is_file(),self._tr('MSYS2 не найден в C:\\msys64.'))
                 try:stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
-                except ValueError:self._write('Повторная проверка обновлений MSYS2.','warn')
+                except ValueError:self._write(self._tr('Повторная проверка обновлений MSYS2.'),'warn')
                 stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
             stream([bash,'--login','-c','bash "$(cygpath -u "$1")"','salmantsp',c.BASE/'build_engine.sh'],env)
             rc,out=c.command([bash,'--login','-c','cygpath -w "$HOME/salmantsp-recovery-engine-v03"'],env)
-            c.require(rc==0 and out.strip(),'Не найден каталог движка.');root=Path(out.strip().splitlines()[-1]);v=c.check_engine(root)
+            c.require(rc==0 and out.strip(),self._tr('Не найден каталог движка.'));root=Path(out.strip().splitlines()[-1]);v=c.check_engine(root)
         with self._lock:self._paths['engine']=str(root);self._engine_ready=True
         self._write(v,'ok')
     def _detect(self):
@@ -143,40 +151,41 @@ class Studio:
                     rows.append({'path':str(p),'name':p.name,'kind':e.kind,'build':e.build,'date':time.strftime('%d.%m %H:%M',time.localtime(p.stat().st_mtime))})
             except (OSError,ValueError):pass
         with self._lock:self._logs=rows
-        self._write(f'Найдено подходящих журналов: {len(rows)}. Для расчёта нужен полный лог Apple; −100 отдельно недостаточно.')
+        self._write(self._tr('Найдено подходящих журналов: {count}. Для расчёта нужен полный лог Apple; −100 отдельно недостаточно.',count=len(rows)))
     def _analyse(self):
-        c.require(self._paths['log'],'Выберите журнал последнего неудачного обновления.')
+        c.require(self._paths['log'],self._tr('Выберите журнал последнего неудачного обновления.'))
         e=c.analyse(c.read_log(self._paths['log']))
         with self._lock:self._evidence=e
         self._write(e.reason,'ok' if e.kind=='confirmed' else 'warn')
-        if e.kind=='confirmed':self._write(f'Cryptex: {e.declared} + ({e.free} − {e.needed}) + 150 = {e.proposed} МиБ. Сборка {e.build}.','ok')
+        if e.kind=='confirmed':self._write(self._tr('Cryptex: {declared} + ({free} − {needed}) + 150 = {proposed} МиБ. Сборка {build}.',declared=e.declared,free=e.free,needed=e.needed,proposed=e.proposed,build=e.build),'ok')
     def _find_ipsw(self):
         if not self._evidence:self._analyse()
         e=self._evidence;d=self._device
-        c.require(d and e and e.build,'Нужны модель iPhone и сборка из журнала.')
+        c.require(d and e and e.build,self._tr('Нужны модель iPhone и сборка из журнала.'))
         found=[]
         for p in c.discover_ipsw(d.product,e.build):
             try:
                 if c.firmware(p,d).build.lower()==e.build.lower():found.append(p)
             except Exception:pass
-        c.require(found,'Совпадающая IPSW не найдена. Выберите файл или скачайте прошивку.')
-        c.require(len(found)==1,'Найдено несколько IPSW. Выберите нужный файл вручную: '+', '.join(map(str,found)))
+        c.require(found,self._tr('Совпадающая IPSW не найдена. Выберите файл или скачайте прошивку.'))
+        c.require(len(found)==1,self._tr('Найдено несколько IPSW. Выберите нужный файл вручную: {files}',files=', '.join(map(str,found))))
         with self._lock:self._paths['ipsw']=str(found[0])
-        self._write('Найдена IPSW: '+found[0].name,'ok')
+        self._write(self._tr('Найдена IPSW: {name}',name=found[0].name),'ok')
     def _download(self):
         if not self._device:self._detect()
         if not self._evidence:self._analyse()
-        e=self._evidence;c.require(e and e.kind=='confirmed' and e.build,'Требуется подтверждённая ошибка и сборка из журнала.')
-        c.require(e.ecids==(self._device.ecid,) and e.update,'Журнал не соответствует подключённому iPhone и режиму Update.')
+        e=self._evidence;c.require(e and e.kind=='confirmed' and e.build,self._tr('Требуется подтверждённая ошибка и сборка из журнала.'))
+        c.require(e.ecids==(self._device.ecid,) and e.update,self._tr('Журнал не соответствует подключённому iPhone и режиму Update.'))
         p=c.download_firmware(self._device,e.build,self._write)
         with self._lock:self._paths['ipsw']=str(p)
-        self._write('IPSW скачана, размер и контрольная сумма проверены.','ok')
+        self._write(self._tr('IPSW скачана, размер и контрольная сумма проверены.'),'ok')
     def _check(self):
-        c.require(all(self._paths.values()),'Нужны движок, журнал и IPSW.')
-        self._analyse();self._write('Проверяем ECID, BuildManifest, подпись, хеш IPSW и --no-action. Это может занять время.')
+        c.require(all(self._paths.values()),self._tr('Нужны движок, журнал и IPSW.'))
+        self._analyse();self._write(self._tr('Проверяем ECID, BuildManifest, подпись, хеш IPSW и --no-action. Это может занять время.'))
         p=c.make_plan(self._paths['engine'],self._paths['ipsw'],self._paths['log'])
-        with self._lock:self._plan=p;self._device=p.device;self._engine_ready=True;self._fw=f'iOS {p.fw.version} · {p.fw.build}';self._progress=100;self._result='Проверка пройдена · запись не начиналась'
-        self._write(f'Проверка пройдена. Cryptex {p.value} МиБ. Готово к запуску.','ok')
+        with self._lock:self._plan=p;self._device=p.device;self._engine_ready=True;self._fw=f'iOS {p.fw.version} · {p.fw.build}';self._progress=100;self._result=self._tr('Проверка пройдена · запись не начиналась')
+        if p.signing:self._write(p.signing.describe(),'ok')
+        self._write(self._tr('Проверка пройдена. Cryptex {value} МиБ. Готово к запуску.',value=p.value),'ok')
     def _auto(self):
         self._detect();self._find_logs();d=self._device
         candidates=[]
@@ -187,17 +196,22 @@ class Studio:
             except (OSError,ValueError):pass
         # Never choose silently among distinct historical attempts; identical copies are OK.
         if not self._paths['log']:
-            c.require(candidates,'Нет журнала с подтверждённым ECID. Выберите оригинальный лог Apple.')
-            c.require(len({c.sha(r['path']) for r,e in candidates})==1,'Найдено несколько попыток этого телефона. Выберите именно последнюю в разделе «Журналы».')
-            r,e=candidates[0];c.require(e.kind=='confirmed' and e.update,'Журнал не подтверждает подходящую ошибку Update.')
+            c.require(candidates,self._tr('Нет журнала с подтверждённым ECID. Выберите оригинальный лог Apple.'))
+            c.require(len({c.sha(r['path']) for r,e in candidates})==1,self._tr('Найдено несколько попыток этого телефона. Выберите именно последнюю в разделе «Журналы».'))
+            r,e=candidates[0];c.require(e.kind=='confirmed' and e.update,self._tr('Журнал не подтверждает подходящую ошибку Update.'))
             with self._lock:self._paths['log']=r['path']
-        self._analyse();e=self._evidence;c.require(e.kind=='confirmed' and e.ecids==(d.ecid,) and e.update,'Нужен подтверждённый журнал Update именно этого телефона.')
+        self._analyse();e=self._evidence;c.require(e.kind=='confirmed' and e.ecids==(d.ecid,) and e.update,self._tr('Нужен подтверждённый журнал Update именно этого телефона.'))
         if not self._paths['ipsw']:self._find_ipsw()
         self._check()
-    def agreement(self,language='ru'):
-        language=language if language in LANGUAGES else 'ru'
-        name='agreement.txt' if language=='ru' else f'agreement.{language}.txt'
-        return {'version':AGREEMENT_VERSION,'text':(c.BASE/name).read_text(encoding='utf-8-sig')}
+    def agreement(self,language=None):
+        # No argument means the source agreement, which is what the file set ships with.
+        language=language if language in LANGUAGES else i18n.catalog().source
+        # The source language uses agreement.txt; a new language without its own file falls back to English.
+        names=(['agreement.txt'] if language==i18n.catalog().source else [f'agreement.{language}.txt'])+['agreement.en.txt','agreement.txt']
+        for name in names:
+            if (c.BASE/name).is_file():
+                return {'version':AGREEMENT_VERSION,'language':language,'text':(c.BASE/name).read_text(encoding='utf-8-sig')}
+        raise ValueError(i18n.t('Текст соглашения отсутствует в установке.'))
     def restore(self,consent,version=None):
         with self._lock:
             if consent is not True or version != AGREEMENT_VERSION or self._busy or not self._plan:return {'ok':False,'error':'Сначала выполните проверку и подтвердите согласие владельца.'}
@@ -206,11 +220,11 @@ class Studio:
         if not self._window or not self._window.create_confirmation_dialog(self._tr('Подтверждение запуска'),f'{p.device.name} — iOS {p.fw.version}\nCryptex {p.value} MiB. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
         with self._lock:
             if self._busy or self._plan is not p:return {'ok':False,'error':'План изменился. Повторите проверку.'}
-            self._write(f'Соглашение {AGREEMENT_VERSION} принято · {datetime.now(timezone.utc).isoformat()} · {p.device.name} · {p.fw.build}', 'ok')
+            self._write(self._tr('Соглашение {version} принято · {time} · {device} · {build}',version=AGREEMENT_VERSION,time=datetime.now(timezone.utc).isoformat(),device=p.device.name,build=p.fw.build), 'ok')
             self._plan=None
             return self._job('Восстановление · не отключайте iPhone',lambda:self._run_restore(p))
     def _run_restore(self,p,launcher=None):
-        self._write('Повторная проверка устройства, IPSW и подписи. Затем отдельная интерактивная консоль.','warn')
+        self._write(self._tr('Повторная проверка устройства, IPSW и подписи. Затем отдельная интерактивная консоль.'),'warn')
         proc,log=(launcher or c.launch_restore)(p)
         with self._lock:self._proc=proc
         offset=0;tail=''
@@ -233,7 +247,7 @@ class Studio:
                 break
             time.sleep(.5)
         ok=proc.returncode==0 and 'Status: Restore Finished' in tail
-        with self._lock:self._result='Restore Finished · проверьте загрузку и данные' if ok else f'Успех не подтверждён · код {proc.returncode}';self._progress=100 if ok else None;self._device=None
+        with self._lock:self._result=self._tr('Restore Finished · проверьте загрузку и данные') if ok else self._tr('Успех не подтверждён · код {code}',code=proc.returncode);self._progress=100 if ok else None;self._device=None
         self._write(self._result,'ok' if ok else 'warn')
     def reports(self):
         c.DATA.mkdir(parents=True,exist_ok=True)
@@ -243,7 +257,7 @@ class Studio:
         path=self._dialog('report')
         if not path:return {'ok':False}
         s=self.state();e=s['evidence'] or {};d=s['device'] or {}
-        Path(path).write_text(f"HD Recovery\nРежим: Update\nУстройство: {d.get('name','—')}\nСборка: {e.get('build','—')}\nCryptex: {e.get('proposed','—')}\nРезультат: {s['result']}\nСохранность данных не подтверждается отчётом.\n",encoding='utf-8');return {'ok':True}
+        Path(path).write_text(self._tr("HD Recovery\nРежим: Update\nУстройство: {device}\nСборка: {build}\nCryptex: {cryptex}\nРезультат: {result}\nСохранность данных не подтверждается отчётом.\n",device=d.get('name','—'),build=e.get('build','—'),cryptex=e.get('proposed','—'),result=s['result']),encoding='utf-8');return {'ok':True}
     def check_updates(self):
         # Read-only network check, independent of all device/recovery state.
         with self._lock:
@@ -288,7 +302,7 @@ class Studio:
             elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])
             elif name=='resume_ipsw':
                 d=c.get_device(root);e=c.analyse(c.read_log(self._paths['log']))
-                c.require(e.kind=='confirmed' and e.update and e.ecids==(d.ecid,) and e.build,'Matching confirmed Update log required.')
+                c.require(e.kind=='confirmed' and e.update and e.ecids==(d.ecid,) and e.build,self._tr('Нужен подтверждённый журнал Update для этого телефона.'))
                 path_result=x.resumable_download(d,e.build,self._write)
                 with self._lock:self._paths['ipsw']=str(path_result)
                 result={'file':str(path_result),'status':'Verified'}
@@ -301,7 +315,7 @@ class Studio:
                 d=x.device_info(root);result=x.catalog(d.get('product') or d.get('ProductType',''))
             elif name=='history':result=x.session_history()
             with self._lock:self._tools[name]=result
-            self._write('Tool: '+name+' · completed','ok')
+            self._write(self._tr('Инструмент: {name} · готово',name=name),'ok')
         with self._lock:
             if self._busy:return {'ok':False}
             self._clear();self._tools.pop(name,None)
@@ -314,7 +328,7 @@ class Studio:
         if not self._window or not self._window.create_confirmation_dialog('HD Recovery',f'{p.device.name} — iOS {p.fw.version} — Standard Update. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
         with self._lock:
             if self._busy or self._standard_plan is not p:return {'ok':False}
-            self._clear();self._write(f'Standard Update · agreement {AGREEMENT_VERSION} · {p.fw.build}')
+            self._clear();self._write(self._tr('Обычное обновление · соглашение {version} · {build}',version=AGREEMENT_VERSION,build=p.fw.build))
             return self._job('Standard Update',lambda:self._run_restore(p,x.launch_standard))
     def utility_export(self,name):
         with self._lock:
@@ -359,7 +373,7 @@ def main():
             ctypes.windll.user32.MessageBoxW(None,'HD Recovery is already running.','HD Recovery',0x40)
             return
     try:
-        api=Studio(); html=(c.BASE/'ui.html').read_text(encoding='utf-8')
+        api=Studio(); html=ui_html()
         w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#100c24')
         api._window=w;w.events.closing+=api._closing
         api.check_updates()

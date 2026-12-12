@@ -28,6 +28,11 @@ def run_selftest(output: Path):
         c.require(c.calculate(e,d,f)==6733,'Cryptex regression')
         c.require(c.analyse(SYNTHETIC+'\nStatus: Restore Finished\n').kind=='success','Success log must block retry')
         c.require(x.restore_diagnostics(SYNTHETIC)['cryptex_mib']==6733,'Diagnostics regression')
+        import tss
+        m={'ProductVersion':'27.2.1','ProductBuildVersion':'24B156','BuildIdentities':[{'Info':{'DeviceClass':'n104ap','RestoreBehavior':'Update','Variant':'Customer Upgrade Install (IPSW)'},'ApBoardID':4,'ApChipID':0x8030,'ApSecurityDomain':1,'UniqueBuildID':b'id','Manifest':{'Cryptex1,SystemOS':{'Digest':b'x','Info':{'RestoreRequestRules':[]}},'LLB':{'Digest':b'y','Info':{'RestoreRequestRules':[{'Conditions':{'ApRequiresImage4':True},'Actions':{'ESEC':True}}]}}}}]}
+        r=tss.request(tss.identity(m,'n104ap'),0x123456,b'n'*32,b's'*20)
+        c.require(r['@ApImg4Ticket'] is True and r['ApECID']==0x123456 and 'Cryptex1,SystemOS' not in r and r['LLB'].get('ESEC') is True,'TSS signing request shape')
+        report['checks']['tss_request']=True
         p=c.Plan(d,f,6733,Path('test.ipsw'),Path('test.log'),Path('engine'),'hash',(1,2),'hash')
         a=c.restore_args(p,Path('restore.log'))
         c.require(f.variant in a and not any(q in a for q in ('-e','--erase','-y','--no-input','--ignore-errors')),'Unsafe restore arguments')

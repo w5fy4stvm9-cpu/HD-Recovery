@@ -1,4 +1,4 @@
-# HD Recovery 1.2.2 — Windows x64, release candidate
+# HD Recovery 1.3.0 — Windows x64
 
 
 HD Recovery is a free local diagnostic and recovery application. Original Cryptex method and patch: Senne / 3SENN. Restore engine: libimobiledevice / idevicerestore. Not affiliated with Apple.
@@ -40,7 +40,7 @@ The original formula and launch flags are unchanged: declared + free − needed 
 
 ## Языки / Languages
 
-RU / EN / 简体中文 / العربية. Interface and agreement in four languages, language preference stored locally, Arabic RTL layout. Raw technical logs, certain diagnostic outputs, system dialogs and errors may remain in their source language or English. Setup itself is Russian/English. Donations are never required for any function.
+RU / EN / 简体中文 / العربية. Interface and agreement in four languages, language preference stored locally, Arabic RTL layout. The language list, labels, direction and every string come from translations.json: adding a language is a data change there, and test_localization.py refuses a language that is missing any value. Raw technical logs, certain diagnostic outputs, system dialogs and errors may remain in their source language or English. Setup itself is Russian/English. Donations are never required for any function.
 
 ## Проверки и публикация / Validation and publication
 

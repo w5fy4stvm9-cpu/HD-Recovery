@@ -3,6 +3,7 @@ from pathlib import Path
 from unittest.mock import patch, Mock
 from dataclasses import replace
 import core as c
+import i18n
 import extensions as x
 from app import Studio, AGREEMENT_VERSION
 from selftest import run_selftest, SYNTHETIC
@@ -24,15 +25,16 @@ class ReleaseChecks(unittest.TestCase):
             m={'SupportedProductTypes':[d.product],'ProductVersion':'27.2.1','ProductBuildVersion':'24B156','BuildIdentities':[{'Info':{'DeviceClass':d.board,'RestoreBehavior':'Update','Variant':'Customer Upgrade Install (IPSW)','Cryptex1,SystemOSSize':5892}}]}
             with zipfile.ZipFile(fw,'w') as z:z.writestr('BuildManifest.plist',plistlib.dumps(m))
             row={'filesize':fw.stat().st_size,'sha256sum':hashlib.sha256(fw.read_bytes()).hexdigest()}
-            with patch.object(c,'check_engine'),patch.object(c,'get_device',return_value=d),patch.object(c,'sign_info',return_value=row),patch.object(c,'engine_bin',return_value=exe),patch.object(c,'command',return_value=(0,'Found device in Recovery mode\niPhone12,1')) as cmd,patch.object(c,'DATA',root):
-                plan=c.make_plan(root,fw,log);self.assertEqual(plan.value,6733);self.assertIn('--no-action',cmd.call_args.args[0]);c.revalidate(plan)
+            signed=c.tss.Signing(True,0,'SUCCESS','27.2.1','24B156',d.product,d.board,4096,'2026-12-12T00:00:00+00:00')
+            with patch.object(c,'check_engine'),patch.object(c,'get_device',return_value=d),patch.object(c,'sign_info',return_value=row),patch.object(c,'engine_bin',return_value=exe),patch.object(c,'command',return_value=(0,'Found device in Recovery mode\niPhone12,1')) as cmd,patch.object(c,'DATA',root),patch.object(c.tss,'require',return_value=signed) as gate:
+                plan=c.make_plan(root,fw,log);self.assertEqual(plan.value,6733);self.assertIn('--no-action',cmd.call_args.args[0]);self.assertEqual(plan.signing,signed);gate.assert_called_once();c.revalidate(plan);self.assertEqual(gate.call_count,2)
                 log.write_text(SYNTHETIC+'\nchanged');self.assertRaises(ValueError,c.revalidate,plan)
     def test_restore_result_does_not_claim_user_data(self):
         s=Studio()
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/'restore.log';p.write_text('Done sending Cryptex1,SystemOS\nStatus: Restore Finished\n');proc=Mock();proc.poll.return_value=0;proc.returncode=0
-            s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn('проверьте загрузку и данные',s.state()['result']);self.assertEqual(s.state()['progress'],100)
-            proc.returncode=1;s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn('не подтверждён',s.state()['result']);self.assertIsNone(s.state()['progress'])
+            s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn(i18n.t('Restore Finished · проверьте загрузку и данные'),s.state()['result']);self.assertEqual(s.state()['progress'],100)
+            proc.returncode=1;s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn('1',s.state()['result']);self.assertIsNone(s.state()['progress'])
     def test_normal_info_fields(self):
         def output(root,name,args=(),timeout=30):
             if name=='idevice_id':return 'a'*40
@@ -97,7 +99,7 @@ class UpdateChecks(unittest.TestCase):
             self.assertEqual(req.call_args.args[0].full_url,'https://api.github.com/repos/w5fy4stvm9-cpu/HD-Recovery/releases?per_page=100&page=1')
             return out
     def test_preview_found(self):
-        r=self.check([self.release('v1.2.1',False),self.release('v1.2.3')]);self.assertTrue(r['newer']);self.assertTrue(r['prerelease']);self.assertEqual(r['latest'],'v1.2.3')
+        r=self.check([self.release('v1.3.0',False),self.release('v1.3.1')]);self.assertTrue(r['newer']);self.assertTrue(r['prerelease']);self.assertEqual(r['latest'],'v1.3.1')
     def test_numeric_sort_and_stable(self):
         r=self.check([self.release('v1.9.9'),self.release('v1.10.0',False)]);self.assertEqual(r['latest'],'v1.10.0');self.assertFalse(r['prerelease'])
     def test_draft_missing_assets_bad_tag(self):

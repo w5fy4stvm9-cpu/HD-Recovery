@@ -55,8 +55,9 @@ class TestExtensions(unittest.TestCase):
         d=c.Device(0x123456,'iPhone12,1','n104ap');f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)
         with tempfile.TemporaryDirectory() as t:
             log=Path(t)/'log.txt';log.write_text('restore library built X\nECID: 0x123456\nSoftware payload version: 24B156\nrequested restore behavior: Update\nState is now set to error: interrupted\n');fw=Path(t)/'fw.ipsw';fw.write_bytes(b'fw');exe=Path(t)/'exe';exe.write_bytes(b'exe')
-            with patch.object(c,'check_engine'),patch.object(c,'get_device',return_value=d),patch.object(c,'firmware',return_value=f),patch.object(c,'sign_info',return_value={}),patch.object(c,'verify_local_ipsw'),patch.object(c,'engine_bin',return_value=exe),patch.object(c,'command',return_value=(0,'Found device in Recovery mode\niPhone12,1')):
-                p=x.standard_plan(t,fw,log);self.assertEqual(p.value,0);self.assertNotIn('--erase',c.restore_args(p,log))
+            signed=c.tss.Signing(True,0,'SUCCESS','27.2.1','24B156',d.product,d.board,4096,'2026-12-12T00:00:00+00:00')
+            with patch.object(c,'check_engine'),patch.object(c,'get_device',return_value=d),patch.object(c,'firmware',return_value=f),patch.object(c,'sign_info',return_value={}),patch.object(c,'verify_local_ipsw'),patch.object(c,'read_manifest',return_value={}),patch.object(c.tss,'require',return_value=signed),patch.object(c,'engine_bin',return_value=exe),patch.object(c,'command',return_value=(0,'Found device in Recovery mode\niPhone12,1')):
+                p=x.standard_plan(t,fw,log);self.assertEqual(p.value,0);self.assertEqual(p.signing,signed);self.assertNotIn('--erase',c.restore_args(p,log))
     def test_resume_download(self):
         import hashlib,io
         data=b'abcdefghij';digest=hashlib.sha256(data).hexdigest();url='https://updates.cdn-apple.com/test.ipsw'
