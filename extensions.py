@@ -176,6 +176,24 @@ def release_check(repo):
     version,stable,tag=max(candidates)
     return {'latest':tag,'current':c.VERSION,'newer':version>current,'prerelease':not stable,'status':'update_available' if version>current else 'up_to_date','page':base+'/tag/'+tag,'note':t('Обновление только вручную. Перед установкой проверьте подпись издателя и контрольную сумму.')}
 
+def release_sums(tag):
+    """The published checksums for one release tag. Small, read-only, no installer download."""
+    c.require(isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag),t('Неожиданный номер версии.'))
+    url='https://github.com/w5fy4stvm9-cpu/HD-Recovery/releases/download/'+tag+'/SHA256SUMS.txt'
+    req=urllib.request.Request(url,headers={'User-Agent':'SRecovery/'+c.VERSION})
+    with urllib.request.urlopen(req,timeout=20) as response:
+        raw=response.read(64*1024+1)
+    c.require(len(raw)<=64*1024,t('Файл контрольных сумм слишком большой.'))
+    return raw.decode('utf-8','replace')
+
+def sums_entry(text,name):
+    """The published digest for one file name, or None. sha256sum output: <hex> <name>, star form allowed."""
+    if not isinstance(text,str) or not isinstance(name,str):return None
+    for line in text.splitlines():
+        parts=line.strip().split()
+        if len(parts)==2 and parts[1].lstrip('*')==name and re.fullmatch(r'[0-9a-fA-F]{64}',parts[0]):return parts[0].lower()
+    return None
+
 def standard_plan(root,ipsw,log):
     """Independent Update-only plan. Never substitute standard update for Cryptex evidence."""
     root,ipsw,log=map(lambda p:Path(p).resolve(),(root,ipsw,log))

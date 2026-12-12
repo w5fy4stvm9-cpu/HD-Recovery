@@ -68,7 +68,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = 'v1.10.0'
-          $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/SHA256SUMS.txt')
+          $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe')
+          # The checksum file is written here from exactly the files this run publishes,
+          # so it can never list a subset of them. BUILD_SETUP.cmd writes the same two
+          # lines for a local build; this step is the published copy.
+          $sums = 'release/SHA256SUMS.txt'
+          $lines = foreach ($a in $assets) { "$((Get-FileHash $a -Algorithm SHA256).Hash.ToLower())  $(Split-Path $a -Leaf)" }
+          Set-Content -Path $sums -Value $lines -Encoding ascii
+          foreach ($a in $assets) {
+            if (-not (Select-String -Path $sums -SimpleMatch (Split-Path $a -Leaf) -Quiet)) { throw "checksum file is missing $(Split-Path $a -Leaf)" }
+          }
+          $assets += $sums
           # A published version is never overwritten. Two different binaries under
           # one version number would both look current to the update checker, so a
           # run that finds its tag already there stops instead of publishing.
