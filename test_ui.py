@@ -11,15 +11,25 @@ s=Studio()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore}
+    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
-    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
-    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','toolbox','backup','center','history','updates','standard','dashboard']:
+    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','toolbox','backup','center','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
+    # Errors view: a pasted log line is answered, and the restore stays gated by the plan only.
+    p.locator('[data-page=errors]').click()
+    p.fill('#error-input','error 4013 while writing filesystem, then error -9800')
+    p.locator('[data-errors-check]').click(); p.wait_for_selector('.error-card')
+    assert p.locator('.error-card').count()==2
+    assert '4013' in p.locator('[data-errors-result]').inner_text()
+    assert p.locator('.error-card').first.locator('.error-domain').count()>=3
+    p.fill('#error-input','9999'); p.locator('[data-errors-check]').click()
+    p.wait_for_function("document.querySelector('[data-errors-result]').textContent.includes('9999')")
+    assert p.locator('[data-restore]').first.is_disabled(), 'a lookup must not unlock a restore'
     p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert 'irreversible data loss' in p.locator('#agreement-copy').inner_text();assert not p.locator('#agreement-accept').is_visible();p.locator('#agreement-close').click()
     for lang,label,dir,token in [('en','Settings','ltr','irreversible data loss'),('zh','设置','ltr','不可逆'),('ar','الإعدادات','rtl','لا رجعة فيه'),('ru','Настройки','ltr','необратимой потере')]:
         p.locator('.top [data-lang='+lang+']').click()
@@ -48,4 +58,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()
-print('UI integration: PASS — 14 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')
+print('UI integration: PASS — 15 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')

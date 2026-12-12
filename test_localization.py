@@ -31,7 +31,7 @@ class TestCatalog(unittest.TestCase):
 
     def test_every_string_shown_by_code_is_in_the_catalog(self):
         missing = []
-        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py'):
+        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py'):
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Call):
@@ -51,6 +51,25 @@ class TestCatalog(unittest.TestCase):
         texts = {text.strip() for text in re.findall(r'>([^<>]+)<', html) if re.search('[А-Яа-яЁё]', text)}
         missing = sorted(text for text in texts if text not in CATALOG['strings'])
         self.assertEqual(missing, [], f'interface text missing from translations.json: {missing[:5]}')
+
+    def test_every_error_code_string_is_in_the_catalog(self):
+        """The data file the Errors view reads carries catalogue keys, not sentences."""
+        data = json.loads((c.BASE / 'error_codes.json').read_text(encoding='utf-8'))
+        keys = set()
+        for entry in data['codes']:
+            for field in ('stage', 'confidence', 'action', 'do_not_assume', 'note',
+                          'boundary', 'blocking_reason'):
+                if entry.get(field):
+                    keys.add(entry[field])
+            for domain in entry['domains']:
+                for field in ('name', 'context', 'do_not', 'confidence'):
+                    if domain.get(field):
+                        keys.add(domain[field])
+        missing = sorted(key for key in keys if key not in CATALOG['strings'])
+        self.assertEqual(missing, [], f'error_codes.json strings missing from translations.json: {missing[:5]}')
+        gaps = sorted((key, code) for key in keys for code in ('en', 'zh', 'ar')
+                      if not str(CATALOG['strings'][key].get(code, '')).strip())
+        self.assertEqual(gaps, [], f'untranslated error code strings: {gaps[:5]}')
 
     def test_russian_direction_and_fallback(self):
         self.assertEqual(i18n.direction('ar'), 'rtl')
