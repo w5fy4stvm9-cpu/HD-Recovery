@@ -64,10 +64,21 @@ with sync_playwright() as pw:
     assert p.locator('[data-restore]').first.is_disabled()
     for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
-    # Apps page: it reads the phone and changes nothing, so it carries no risk mark.
-    p.locator('[data-page=apps]').click()
-    assert (p.locator('[data-page=apps]').get_attribute('data-risk') or 'none')=='read', 'the apps page is marked read-only'
-    assert p.locator('[data-page=apps] .mark, [data-page=apps] .tri, [data-page=apps] .sq').count()==0, 'a read-only page renders no risk mark'
+    # Every page carries the mark its own danger justifies, and the mark is drawn:
+    # a red square for the pages that erase, an amber triangle for the ones that
+    # change the phone, nothing for the ones that only read.
+    expected_risk={'recovery':'wipe','dashboard':'wipe','console':'change','toolbox':'change','standard':'change'}
+    for key in ['dashboard','device','firmware','logs','recovery','settings','diagnostics','panic','errors',
+                'logcheck','console','toolbox','apps','backup','center','history','updates','standard']:
+        want=expected_risk.get(key,'read')
+        got=p.evaluate("(k)=>{const n=document.querySelector('.nav[data-page='+k+']');const cs=getComputedStyle(n,'::before');"
+                       "return {risk:n.dataset.risk, drawn:cs.content!=='none'&&cs.content!=='normal', shape:'polygon'===cs.clipPath.slice(0,7)?'triangle':(cs.borderRadius==='1px'?'square':'other')}}", key)
+        assert got['risk']==want, (key, got['risk'], want)
+        if want=='read':
+            assert not got['drawn'], (key, 'a read-only page must render no risk mark')
+        else:
+            assert got['drawn'], (key, 'a page that can change or erase the phone must show its mark')
+            assert got['shape']==('square' if want=='wipe' else 'triangle'), (key, got['shape'])
     # Errors view: a pasted log line is answered, and the restore stays gated by the plan only.
     p.locator('[data-page=errors]').click()
     p.fill('#error-input','error 4013 while writing filesystem, then error -9800')
