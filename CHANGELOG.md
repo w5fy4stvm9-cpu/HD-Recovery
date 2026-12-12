@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+Read-only restore error code reference.
+
+### Errors view
+- New sidebar page next to Panic Analyzer. Paste a code (4013, -100, -9800, 1600) or a whole log line: every code in it is extracted, and versions, sizes, ECIDs, hex addresses and percentages are ignored.
+- Per code the view shows the ranked candidate domains with the context that separates them, the technician action, the "do not assume" line, the progress stage and the source confidence.
+- Where the workbook documents competing readings (4013, 4014, 4015, 14, 9, 56, 3, -10, 1110, 1113, 53, 75) every candidate is shown with its own context; nothing is collapsed to a single hint.
+- Each code is flagged blocking (a hardware candidate is listed, so a blind retry burns time and can cost a board) or informational (environment, software, server, signing).
+- Data comes from `error_codes.json`, built by `tools/gen_error_codes.py` from the technician workbook: 94 codes, 49 of them with competing candidates. No row is typed by hand.
+- The view is read only. It never gates a restore and does not change how the standard update or the restore preflight decide; test_errors.py checks that the module cannot reach the restore path and that a lookup leaves the plan and the window state untouched.
+- Destructive 3uTools steps (DFU, erase, Fix Flash) are not carried over as instructions: the safe part of the same instruction is kept and every replacement is recorded in `error_codes.json` under meta.sanitized. iBoot panic numbers (79, 109, 190, 224, 258, 2321) are recognised and named as a different layer instead of being given restore advice.
+- Every sentence in the data file is a key in translations.json, so the view answers in Russian, English, Chinese or Arabic; test_localization.py now fails if the data file carries a string the catalogue does not.
+
 ## 1.3.0 — December 12, 2026
 First release with the Apple signing gate and one catalogue for every visible string.
 

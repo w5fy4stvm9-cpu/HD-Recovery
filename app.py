@@ -6,6 +6,7 @@ from dataclasses import asdict
 import core as c
 import extensions as x
 import i18n
+import errorcodes
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -337,6 +338,11 @@ class Studio:
         path=self._dialog('report')
         if not path:return {'ok':False}
         Path(path).write_text(json.dumps({'tool':name,'result':result},ensure_ascii=False,indent=2),encoding='utf-8');return {'ok':True}
+    def errors_lookup(self,text):
+        """Errors view: read only, so a lookup can never change a restore."""
+        with self._lock:
+            language=self._language
+        return errorcodes.lookup(text,language)
     def open_release_page(self):
         with self._lock:
             if self._busy:return {'ok':False}
