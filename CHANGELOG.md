@@ -1,3 +1,8 @@
+## 1.11.4 - December 13, 2026
+The log card keeps its lines left to right in Arabic.
+
+- A Latin log line no longer has its closing period moved to the front in a right-to-left page. The card was inheriting the page direction; it now pins its own, the way the dashboard log already did.
+
 ## 1.11.3 - December 13, 2026
 A read-only Apps page: what is on the phone, and how much space each app uses.
 
