@@ -94,6 +94,35 @@ html[data-theme=light] .error-head b{color:#241d38}
 html[data-theme=light] .type-name{color:#241d38}
 html[data-theme=light] .type-row{border-color:#ece6f6}
 html[data-theme=light] .theme-toggle{background:#efe9f8;border:1px solid #cfc2e8;color:#3d2a72}
+/* Components that used to be styled for the dark palette only. Every surface here
+   is checked in both themes: a class that exists in one palette and not the other
+   is how the type chips ended up dark-on-dark text on a white card. */
+html[data-theme=light] .type-box{background:#fbf9ff;border-color:#ddd3ef}
+html[data-theme=light] .type-box:hover{background:#f3edfd}
+html[data-theme=light] .error-input,html[data-theme=light] .log-input{background:#fff;border-color:#d8cfeb;color:#1d1730}
+html[data-theme=light] .error-input::placeholder,html[data-theme=light] .log-input::placeholder{color:#6b6188}
+html[data-theme=light] .console-out{background:#fbf9ff;border-color:#ddd3ef}
+html[data-theme=light] .console-entry{background:#f6f2fe;border-color:#e4dbf5}
+html[data-theme=light] .console-entry.bad{border-color:#c2758b}
+html[data-theme=light] .console-cmd{color:#6534cc}
+html[data-theme=light] .account-row,html[data-theme=light] .contact-row{background:#f6f2fe;border-color:#e4dbf5}
+html[data-theme=light] .log-row{background:#f6f2fe;border-color:#e4dbf5}
+html[data-theme=light] .log-row[data-state=failure]{background:#fdeef2;border-color:#d99aae}
+html[data-theme=light] .log-row[data-state=replay]{background:#fdf4e8;border-color:#d8b184}
+html[data-theme=light] .stop-card{background:#fdeef2;border-color:#d99aae}
+html[data-theme=light] .sectionline{border-top-color:#e6ddf3}
+html[data-theme=light] .data-label{color:#5f5775}
+html[data-theme=light] .sideend{color:#5f5775}
+html[data-theme=light] .sideend b{color:#6534cc}
+html[data-theme=light] .avatar-pct{color:#8a5200}
+html[data-theme=light] .bad{color:#a8273b}
+/* The window is the frame: the sidebar and the page scroll inside it, so every
+   item and the version block stay reachable at the default 1400x900 size. */
+html,body{height:100%}
+.shell{height:100vh;min-height:0;overflow:hidden}
+.main{overflow-y:auto;overflow-x:hidden;min-height:0}
+.side{overflow-y:auto;overflow-x:hidden}
+@media(max-height:940px){.nav{padding:9px 10px;margin:2px 0}.navlabel{padding:8px 12px}.sideend{padding:9px 12px}}
 </style></head><body><div class="shell"><header class="top"><div class="mark">HD</div><div class="brand">HD Recovery <small>iOS RECOVERY / PROFESSIONAL TOOLS</small></div><div class="spacer"></div><div class="langpick"><button class="langbtn" id="lang-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language"><span id="lang-current">EN</span><span class="chev" aria-hidden="true"></span></button><ul class="langmenu" id="lang-menu" role="listbox" aria-label="Language" hidden></ul></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme">☀</button><button class="theme-toggle" id="motion-toggle" type="button">⏸</button><span class="pill" id="top-status"><i class="dot"></i><span id="top-label">Ожидание</span></span></header>
 <aside class="side"><div class="navlabel">WORKSPACE</div><button class="nav active" data-page="dashboard"><span data-icon="home"></span>Обзор</button><button class="nav" data-page="device"><span data-icon="phone"></span>Устройство</button><button class="nav" data-page="firmware"><span data-icon="box"></span>Прошивка</button><button class="nav" data-page="logs"><span data-icon="file"></span>Журналы</button><button class="nav" data-page="recovery"><span data-icon="rotate"></span>Восстановление</button><button class="nav" data-page="settings"><span data-icon="settings"></span>Настройки</button><button class="nav" data-page="diagnostics"><span data-icon="activity"></span>Smart Diagnostics</button><button class="nav" data-page="panic"><span data-icon="activity"></span>Panic Analyzer</button><button class="nav" data-page="errors"><span data-icon="activity"></span>Ошибки</button><button class="nav" data-page="logcheck"><span data-icon="activity"></span>Проверка журнала</button><button class="nav" data-page="console"><span data-icon="settings"></span>Команды</button><button class="nav" data-page="toolbox"><span data-icon="settings"></span>Device Toolbox</button><button class="nav" data-page="backup"><span data-icon="shield"></span>Резервные копии</button><button class="nav" data-page="center"><span data-icon="box"></span>Firmware Center</button><button class="nav" data-page="history"><span data-icon="file"></span>История ремонтов</button><button class="nav" data-page="updates"><span data-icon="rotate"></span>Обновления</button><button class="nav" data-page="standard"><span data-icon="rotate"></span>Обычное обновление</button><div class="sideend"><span data-val="version">—</span><br><button id="update-alert" hidden>Доступно обновление</button>Update-only workflow<br><span style="color:#8774ad">Original engine: libimobiledevice</span></div></aside>
 <main class="main"><div class="heading"><div><h1><span class="slash">//</span><span id="heading">Панель восстановления</span></h1><p id="subheading">Диагностика iOS · Cryptex · восстановление после сбоя обновления</p></div><span id="mode" class="pill">LOCAL / UPDATE</span></div>
