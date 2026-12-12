@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.5.0 — December 12, 2026
+The accounts and contacts stored on the device, and a command line for the app's own verbs.
+
+### Accounts & Contacts (Backups tab)
+- New section in the Backups tab: point it at a local iPhone backup and it reads the account usernames (the Gmail, iCloud or Hotmail address) with their account type, and the contacts with their names, phone numbers and emails. Nothing is read until the button is pressed.
+- A backup made by this app is encrypted, so the section asks for the backup password. The password unlocks the backup keybag in memory, is never stored and never leaves the machine. A wrong password is reported as a wrong password, not as an empty phone.
+- The decryption is the app's own: the backup keybag, the two-stage PBKDF2 the backup password goes through, RFC 3394 key unwrapping and AES-CBC in backupcrypto.py, pinned to the published FIPS-197 and NIST vectors. No third-party cryptography package is added.
+- A file missing from the backup is named with its reason, so a protected file never reads as "this phone has no contacts".
+- Read only: no plan, no signing check, no preflight and no restore path is touched. The answer is written to the reports folder on this computer and nowhere else.
+
+### Commands tab
+- New sidebar page: the app's own operations as typed commands, with help listing every command and its parameters and a scrollback of what ran and what came back.
+- The commands are the app's verbs, not a shell: help, status, device, log, errors, plan, signing, backup, accounts, restore. Nothing here starts a process or hands text to the operating system.
+- Each command calls the same method the matching button calls, so a typed command and a click cannot drift apart; restore from the console goes through the same owner confirmation dialog as the button.
+
+### Packaging
+- test_backupdata and test_console join the build's test list, and the packaged self-test now loads the backup reader and the console command table.
+
 ## 1.4.3 — December 12, 2026
 Log check: paste a restore log and see where it stopped.
 

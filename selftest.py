@@ -1,5 +1,5 @@
 """Packaged-resource self-check, no USB, no writes to devices, no network."""
-import json, os, traceback
+import json, os, tempfile, traceback
 from pathlib import Path
 import core as c
 import extensions as x
@@ -28,6 +28,14 @@ def run_selftest(output: Path):
         walk=logcheck.walk('Checkpoint FAILURE id: 0x6A6 result=100: failed to install splat\n','en')
         c.require(walk['stopped']['code']=='0x06A6','Checkpoint data does not answer')
         report['checks']['checkpoints']=True
+        import backupdata, commands
+        try:
+            backupdata.collect(Path(tempfile.gettempdir())/'hd-recovery-not-a-backup')
+            c.require(False,'The backup reader accepted a folder that is not a backup')
+        except ValueError:
+            pass
+        c.require(len(commands.names())==10 and 'accounts' in commands.names(),'The console command table is incomplete')
+        report['checks']['backup_reader_and_commands']=True
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11')
         f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)
         e=c.analyse(SYNTHETIC)
