@@ -19,7 +19,7 @@ def run_selftest(output: Path):
     try:
         from app import Studio, LANGUAGES, AGREEMENT_VERSION
         s=Studio()
-        for name in ('ui.html','translations.json','release_config.json','build_engine.sh','README.md','agreement.txt','agreement.en.txt','agreement.zh.txt','agreement.ar.txt','error_codes.json','checkpoints.json'):
+        for name in ('ui.html','translations.json','release_config.json','build_engine.sh','README.md','agreement.txt','agreement.en.txt','agreement.zh.txt','agreement.ar.txt','error_codes.json','checkpoints.json','panic_sensors_i18n.json'):
             c.require((c.BASE/name).stat().st_size>0,'Missing resource: '+name)
         report['checks']['resources']=True
         import errorcodes, logcheck
@@ -44,6 +44,10 @@ def run_selftest(output: Path):
         c.require(panicsensors.lookup(0x600000,'17 Series')['state']=='ready','The panic sensor table does not answer')
         c.require(panicsensors.lookup(0x800000)['state']=='contested','A contradicted panic code must not be answered')
         report['checks']['panic_sensors']=len(panicsensors.data()['rows'])
+        import panic_terms
+        c.require(panic_terms.translate('Charge port flex','es')=='Flex del puerto de carga','The panic terms do not answer in Spanish')
+        c.require(panic_terms.translate('Face ID / TrueDepth','vi') is None,'An identifier must not be translated')
+        report['checks']['panic_terms']=len(panic_terms.rows())
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11')
         f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)
         e=c.analyse(SYNTHETIC)
