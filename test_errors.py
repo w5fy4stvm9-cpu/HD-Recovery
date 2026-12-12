@@ -105,6 +105,49 @@ class TestData(unittest.TestCase):
         self.assertEqual(names('109'), ['NAND (recognised, not verified)'])
         self.assertEqual(names('190', 'ar')[0], 'AOP / مركز المستشعرات')
 
+    def test_every_entry_says_where_it_came_from(self):
+        for code, entry in CODES.items():
+            self.assertTrue(entry['source'] and entry['source']['file'], code)
+            self.assertTrue(entry['source']['sheet'], code)
+            self.assertTrue(entry['not_apple'], code)
+            self.assertTrue(entry['app_reading'], code)
+
+    def test_the_source_names_the_file_the_sheet_and_the_label(self):
+        source = errorcodes.lookup('-9800', 'en')['codes'][0]['source']
+        self.assertEqual(source['file'], 'Update .xlsx')
+        self.assertEqual(source['sheet'], '01_Error_Codes_Master')
+        self.assertEqual(source['label'], 'SOURCE')
+        self.assertIn('not confirmed by a measurement', source['meaning'])
+
+    def test_a_quick_lookup_row_shows_no_label_it_does_not_have(self):
+        source = errorcodes.lookup('-18', 'en')['codes'][0]['source']
+        self.assertEqual(source['sheet'], '02_Quick_Lookup')
+        self.assertIsNone(source['label'])
+
+    def test_panic_readings_name_the_review_file_not_the_workbook(self):
+        entry = CODES['224']
+        self.assertEqual(entry['readings_source']['file'], 'error_codes_review.json')
+        self.assertNotEqual(entry['readings_source']['file'], entry['source']['file'])
+        meaning = errorcodes.lookup('224', 'en')['codes'][0]['readings_source']['meaning']
+        self.assertIn('not the workbook', meaning)
+
+    def test_no_card_claims_apple_provenance(self):
+        # the only line allowed to mention Apple is the one that denies it
+        for code in CODES:
+            entry = errorcodes.lookup(code, 'en')['codes'][0]
+            for text in (entry['app_reading'], entry['source']['meaning'],
+                         entry['source']['label'], entry['source']['sheet'], entry['source']['file']):
+                if text:
+                    self.assertNotIn('Apple', text, code)
+            self.assertIn('not Apple documentation', entry['not_apple'], code)
+
+    def test_9800_rests_on_one_workbook_row(self):
+        entry = CODES['-9800']
+        self.assertEqual(entry['source']['sheet'], '01_Error_Codes_Master')
+        self.assertEqual(entry['confidence'], 'источник')
+        self.assertIsNone(entry['readings_source'])
+        self.assertEqual({domain['source'] for domain in entry['domains']}, {'01_Error_Codes_Master'})
+
     def test_the_panic_note_reads_as_a_sentence(self):
         # 1.4.0 shipped an internal label here instead of the English sentence.
         for code in ('79', '109', '190', '224', '258', '2321'):

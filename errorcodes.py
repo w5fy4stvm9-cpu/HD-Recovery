@@ -101,6 +101,16 @@ def lookup(text, language=None):
                 'class': domain.get('class'),
             } for domain in entry['domains']],
             'note': tr(entry.get('note')),
+            'source': {'file': (entry.get('source') or {}).get('file'),
+                       'sheet': (entry.get('source') or {}).get('sheet'),
+                       'label': tr((entry.get('source') or {}).get('label')),
+                       'meaning': tr((entry.get('source') or {}).get('meaning'))},
+            'readings_source': ({'file': entry['readings_source'].get('file'),
+                                 'label': tr(entry['readings_source'].get('label')),
+                                 'meaning': tr(entry['readings_source'].get('meaning'))}
+                                if entry.get('readings_source') else None),
+            'not_apple': tr(entry.get('not_apple')),
+            'app_reading': tr(entry.get('app_reading')),
             'readings': [{'name': tr(item.get('name')),
                           'context': tr(item.get('context')),
                           'confidence': tr(item.get('confidence'))}
