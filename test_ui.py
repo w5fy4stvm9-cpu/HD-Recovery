@@ -122,7 +122,7 @@ with sync_playwright() as pw:
                "if(/[0-9]/.test(n.textContent)||/[A-Za-z]{2,}[^A-Za-z]{1,3}[A-Za-z]{2,}/.test(n.textContent))bad.push(n.textContent.trim().slice(0,50))}return bad}")
     p.evaluate("window.__scriptLeaks=(sel,lang)=>{const root=document.querySelector(sel);if(!root)return ['no such element'];"
                "const ranges={ru:/[\\u4e00-\\u9fff\\u0600-\\u06ff]/,en:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/,"
-               "zh:/[\\u0400-\\u04ff\\u0600-\\u06ff]/,ar:/[\\u0400-\\u04ff\\u4e00-\\u9fff]/};"
+               "zh:/[\\u0400-\\u04ff\\u0600-\\u06ff]/,ar:/[\\u0400-\\u04ff\\u4e00-\\u9fff]/,es:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/,pt:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/,vi:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/};"
                "const re=ranges[lang];if(!re)return ['no range'];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
                "while(w.nextNode()){const text=w.currentNode.textContent;const m=text.match(re);if(m)bad.push(text.trim().slice(0,50))}return bad}")
     p.locator('.top [data-lang=ar]').click()
@@ -140,7 +140,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('[data-panic-result] .sensor-card')
     leaks=p.evaluate("window.__bidiLeaks('[data-panic-result]')")
     assert leaks==[], leaks
-    for lang in ('ru','zh','en','ar'):
+    for lang in [entry['code'] for entry in json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['languages']]:
         p.locator('.top [data-lang='+lang+']').click()
         p.wait_for_function("document.documentElement.lang.startsWith("+repr(lang)+")")
         p.wait_for_timeout(300)

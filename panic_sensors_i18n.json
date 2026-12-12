@@ -19,7 +19,7 @@
    "zh": "14 Pro=前置传感器 · 15/16=充电口",
    "es": "14 Pro = sensor frontal · 15/16 = puerto de carga",
    "pt": "14 Pro = sensor frontal · 15/16 = conector de carga",
-   "vi": "14 Pro = cảm biến mặt trước · 15/16 = cổng sạc"
+   "vi": "14 Pro = cảm biến trước · 15/16 = cổng sạc"
   },
   "14/15/16 composite vs 17 tail flex": {
    "section": "القطع / Component",
@@ -69,7 +69,7 @@
    "zh": "电池 / 震动马达",
    "es": "Batería / Taptic Engine",
    "pt": "Bateria / Taptic Engine",
-   "vi": "Pin / Taptic Engine"
+   "vi": "Pin / động cơ rung"
   },
   "Battery data": {
    "section": "القطع / Component",
@@ -1455,7 +1455,7 @@
    "zh": "在 17 系列上测试前置传感器排线与震动马达 / 下层连接。",
    "es": "Probar el flex del sensor frontal y el Taptic Engine / interconexión inferior en la serie 17.",
    "pt": "Testar o flex do sensor frontal e o Taptic Engine / interconexão inferior na série 17.",
-   "vi": "Thử cáp cảm biến trước và Taptic Engine / kết nối dưới trên dòng 17."
+   "vi": "Thử cáp cảm biến trước và động cơ rung / kết nối dưới trên dòng 17."
   },
   "Test R5030 resistance (10K) and verify continuity on NTC_RADIO_BB_SE_S2.": {
    "section": "الإجراءات / Action",
@@ -1525,7 +1525,7 @@
    "zh": "确认机型：14 测前置传感器，15 测无线线圈排线。",
    "es": "Verificar el modelo: probar el sensor frontal en el 14; la bobina inalámbrica en el 15.",
    "pt": "Verificar o modelo: testar o sensor frontal no 14; a bobina sem fio no 15.",
-   "vi": "Xác minh model: thử cảm biến trước trên 14; cuộn không dây trên 15."
+   "vi": "Xác minh model: thử cảm biến trước trên 14; thử cáp cuộn không dây trên 15."
   },
   "Wireless coil / back glass path": {
    "section": "الإجراءات / Action",
