@@ -74,7 +74,8 @@ jobs:
           # lines for a local build; this step is the published copy.
           $sums = 'release/SHA256SUMS.txt'
           $lines = foreach ($a in $assets) { "$((Get-FileHash $a -Algorithm SHA256).Hash.ToLower())  $(Split-Path $a -Leaf)" }
-          Set-Content -Path $sums -Value $lines -Encoding ascii
+          # LF endings: a checksum file with CRLF fails sha256sum -c on Linux and in WSL.
+          Set-Content -Path $sums -Value (($lines -join "`n") + "`n") -NoNewline -Encoding ascii
           foreach ($a in $assets) {
             if (-not (Select-String -Path $sums -SimpleMatch (Split-Path $a -Leaf) -Quiet)) { throw "checksum file is missing $(Split-Path $a -Leaf)" }
           }
