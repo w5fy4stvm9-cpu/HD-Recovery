@@ -218,5 +218,43 @@ class TestRuntime(unittest.TestCase):
         raise AssertionError('expected a ValueError')
 
 
+# A panic term is read by a technician, so a translation that loses an identifier
+# sends them to the wrong part. Identifiers stay byte for byte in every language.
+IDENTIFIER = re.compile(r'0x[0-9A-Fa-f]+|\b[A-Z]{1,5}[_0-9][A-Z0-9_./-]*\b|\b\d+\.\d+\b')
+PANIC_TERMS = json.loads((c.BASE / 'panic_sensors_i18n.json').read_text(encoding='utf-8'))
+
+
+class TestPanicTerms(unittest.TestCase):
+    def test_every_row_carries_every_language(self):
+        gaps = []
+        for key, row in PANIC_TERMS['rows'].items():
+            if row.get('identifier'):
+                continue
+            for code in REQUIRED:
+                if not str(row.get(code, '')).strip():
+                    gaps.append((key[:50], code))
+        self.assertEqual(gaps, [], f'panic terms missing a language: {gaps[:5]}')
+
+    def test_no_translation_loses_an_identifier(self):
+        lost = []
+        for key, row in PANIC_TERMS['rows'].items():
+            if row.get('identifier'):
+                continue
+            needed = set(IDENTIFIER.findall(key))
+            for code in REQUIRED:
+                missing = needed - set(IDENTIFIER.findall(row.get(code, '')))
+                if missing:
+                    lost.append((key[:50], code, sorted(missing)))
+        self.assertEqual(lost, [], f'identifiers lost in translation: {lost[:5]}')
+
+    def test_an_identifier_row_is_never_translated(self):
+        """An identifier is shown as written; the workbook's placeholders never reach the screen."""
+        for key, row in PANIC_TERMS['rows'].items():
+            if not row.get('identifier'):
+                continue
+            self.assertEqual(row['en'], key)
+            for code in ('es', 'pt', 'vi'):
+                self.assertNotIn(code, row, f'{key[:40]} is an identifier and must not carry {code}')
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
