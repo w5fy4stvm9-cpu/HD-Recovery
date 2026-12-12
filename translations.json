@@ -9151,6 +9151,62 @@
    "es": "La lista se leyó del teléfono. No se instaló, eliminó ni cambió nada.",
    "pt": "A lista foi lida do telefone. Nada foi instalado, removido ou alterado.",
    "vi": "Danh sách đã được đọc từ điện thoại. Không cài đặt, xóa hay thay đổi gì."
+  },
+  "Восстановление завершено · проверьте загрузку и данные": {
+   "en": "Restore finished · verify boot and data",
+   "zh": "恢复已完成 · 请检查启动及数据",
+   "ar": "اكتملت الاستعادة · تحقق من الإقلاع والبيانات",
+   "es": "Restauración finalizada · verifique el arranque y los datos",
+   "pt": "Restauração concluída · verifique a inicialização e os dados",
+   "vi": "Khôi phục đã hoàn tất · kiểm tra khởi động và dữ liệu"
+  },
+  "Подпись действительна": {
+   "en": "Signature valid",
+   "zh": "签名有效",
+   "ar": "التوقيع صالح",
+   "es": "Firma válida",
+   "pt": "Assinatura válida",
+   "vi": "Chữ ký hợp lệ"
+  },
+  "Без подписи": {
+   "en": "Not signed",
+   "zh": "未签名",
+   "ar": "بدون توقيع",
+   "es": "Sin firmar",
+   "pt": "Não assinado",
+   "vi": "Chưa ký"
+  },
+  "Хеш не совпадает": {
+   "en": "Hash does not match",
+   "zh": "哈希不匹配",
+   "ar": "البصمة غير مطابقة",
+   "es": "El hash no coincide",
+   "pt": "Hash não corresponde",
+   "vi": "Mã băm không khớp"
+  },
+  "Подпись не доверена": {
+   "en": "Signature not trusted",
+   "zh": "签名不受信任",
+   "ar": "التوقيع غير موثوق",
+   "es": "Firma no confiable",
+   "pt": "Assinatura não confiável",
+   "vi": "Chữ ký không đáng tin cậy"
+  },
+  "Состояние подписи неизвестно": {
+   "en": "Signature state unknown",
+   "zh": "签名状态未知",
+   "ar": "حالة التوقيع غير معروفة",
+   "es": "Estado de la firma desconocido",
+   "pt": "Estado da assinatura desconhecido",
+   "vi": "Không rõ trạng thái chữ ký"
+  },
+  "Команды консоли — на английском языке.": {
+   "en": "The console commands are in English.",
+   "zh": "控制台命令为英文。",
+   "ar": "أوامر الطرفية باللغة الإنجليزية.",
+   "es": "Los comandos de la consola están en inglés.",
+   "pt": "Os comandos do console estão em inglês.",
+   "vi": "Các lệnh trong bảng điều khiển bằng tiếng Anh."
   }
  }
 }

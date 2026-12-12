@@ -88,12 +88,16 @@ class TestNoShell(unittest.TestCase):
         self.assertEqual(name, 'log')
         self.assertEqual(options, {'password': 'y'})
 
-    def test_every_summary_is_in_the_catalogue(self):
+    def test_every_summary_is_english_and_never_a_catalogue_key(self):
+        """The console is a technical surface and its verbs are English, so the summaries
+        are English in every interface language. This fails if a Russian summary creeps
+        back in, which is how the Arabic interface ended up listing Russian help text."""
         catalog = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
         for row in commands.help_entries():
-            self.assertIn(row['summary'], catalog, row['name'])
-            for code in ('en', 'zh', 'ar'):
-                self.assertTrue(str(catalog[row['summary']].get(code, '')).strip(), row['name'])
+            summary = row['summary']
+            self.assertTrue(summary.strip(), row['name'])
+            self.assertNotRegex(summary, '[А-Яа-яЁё]', row['name'])
+            self.assertNotIn(summary, catalog, row['name'])
 
 
 class TestConsoleAnswers(unittest.TestCase):
