@@ -18,9 +18,24 @@ def pick_language(p, code):
     p.locator('#lang-menu [data-lang=' + code + ']').click()
 
 c.DATA=Path(_tmp.name)
+
+_CAT=_json.loads((c.BASE/'translations.json').read_text(encoding='utf-8'))
+_LANGS=[entry['code'] for entry in _CAT['languages']]
+def tr(source, lang):
+    """The catalogue's own copy. A test that freezes a wording starts lying the day the wording improves."""
+    value=_CAT['strings'][source].get(lang)
+    return value or source
+def agreement_text(lang):
+    f=c.BASE/('agreement.txt' if lang=='ru' else 'agreement.'+lang+'.txt')
+    return ' '.join(f.read_text(encoding='utf-8-sig').split())
+def browser_path():
+    for path in [os.environ.get('CHROMIUM'),'/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/google-chrome','/opt/google/chrome/chrome']:
+        if path and Path(path).exists(): return path
+    raise SystemExit('test_ui: no Chromium found. Set CHROMIUM=/path/to/chrome, or run: python -m playwright install chromium')
+
 s=Studio()
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
+    browser=pw.chromium.launch(executable_path=browser_path(),headless=True,args=['--no-sandbox'])
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
@@ -31,6 +46,10 @@ with sync_playwright() as pw:
     assert p.locator('[data-restore]').first.is_disabled()
     for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
+    # Apps page: it reads the phone and changes nothing, so it carries no risk mark.
+    p.locator('[data-page=apps]').click()
+    assert (p.locator('[data-page=apps]').get_attribute('data-risk') or 'none')=='read', 'the apps page is marked read-only'
+    assert p.locator('[data-page=apps] .mark, [data-page=apps] .tri, [data-page=apps] .sq').count()==0, 'a read-only page renders no risk mark'
     # Errors view: a pasted log line is answered, and the restore stays gated by the plan only.
     p.locator('[data-page=errors]').click()
     p.fill('#error-input','error 4013 while writing filesystem, then error -9800')
@@ -147,7 +166,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('[data-panic-result] .sensor-card')
     leaks=p.evaluate("window.__bidiLeaks('[data-panic-result]')")
     assert leaks==[], leaks
-    for lang in [entry['code'] for entry in json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['languages']]:
+    for lang in _LANGS:
         pick_language(p, lang)
         p.wait_for_function("document.documentElement.lang.startsWith("+repr(lang)+")")
         p.wait_for_timeout(300)
@@ -155,7 +174,7 @@ with sync_playwright() as pw:
         assert leaks==[], (lang, leaks)
         if lang=='ru':
             sidebar=p.locator('.side').inner_text()
-            for token in ('РАЗДЕЛЫ','Умная диагностика','Анализ паники','Инструменты устройства','Центр прошивок'):
+            for token in (tr(k,'ru') for k in ('WORKSPACE','Smart Diagnostics','Panic Analyzer','Device Toolbox','Firmware Center')):
                 assert token in sidebar, (token, sidebar)
             tall=p.locator('[data-page=recovery]').bounding_box()['height']
             short=p.locator('[data-page=settings]').bounding_box()['height']
@@ -163,8 +182,16 @@ with sync_playwright() as pw:
         if lang=='ar':
             head=p.locator('[data-panic-result] .sensor-head').first.inner_text()
             assert head.startswith('0x600000'), head
-    p.wait_for_function("document.querySelector('[data-backup-types]').textContent.includes('الصور')")
-    assert 'الصور والفيديو' in p.locator('[data-backup-types]').inner_text()
+            p.locator('[data-page=apps]').click();p.wait_for_timeout(300)
+            card=p.evaluate("(()=>{const c=[...document.querySelectorAll('.console')].filter(x=>x.getBoundingClientRect().height>0)[0];return c?{dir:getComputedStyle(c).direction,text:c.textContent.trim()}:null})()")
+            assert card and card['dir']=='ltr', card
+            assert card['text'].startswith('HD Recovery'), card
+            p.locator('[data-page=panic]').click()
+    pick_language(p, 'ar')
+    p.wait_for_function("document.documentElement.dir==='rtl'")
+    photos=tr('Фото и видео','ar')
+    p.wait_for_function("document.querySelector('[data-backup-types]').textContent.includes("+repr(photos)+")")
+    assert photos in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     p.locator('[data-page=logcheck]').click()
     p.fill('#log-input','Product BuildVersion: 21C62\nCheckpoint FAILURE id: 0x6B4 result=1113: failed to restore APFS image\n')
@@ -173,19 +200,24 @@ with sync_playwright() as pw:
     assert leaks==[], leaks
     pick_language(p, 'en')
     p.wait_for_function("document.documentElement.dir==='ltr'")
-    p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert 'irreversible data loss' in p.locator('#agreement-copy').inner_text();assert not p.locator('#agreement-accept').is_visible();p.locator('#agreement-close').click()
-    for lang,label,dir,token in [('en','Settings','ltr','irreversible data loss'),('zh','设置','ltr','不可逆'),('ar','الإعدادات','rtl','لا رجعة فيه'),('ru','Настройки','ltr','необратимой потере')]:
+    p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]')
+    assert agreement_text('en')[:120] in ' '.join(p.locator('#agreement-copy').inner_text().split()), 'the dialog shows the agreement file, word for word'
+    assert not p.locator('#agreement-accept').is_visible()
+    p.locator('#agreement-close').click()
+    for lang,dirn in [('en','ltr'),('zh','ltr'),('ar','rtl'),('ru','ltr')]:
         pick_language(p, lang)
-        p.wait_for_function("document.documentElement.dir === "+repr(dir))
-        assert label in p.locator('[data-page=settings]').inner_text()
-        p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert token in p.locator('#agreement-copy').inner_text();p.locator('#agreement-close').click()
+        p.wait_for_function("document.documentElement.dir === "+repr(dirn))
+        assert tr('Настройки',lang) in p.locator('[data-page=settings]').inner_text()
+        p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]')
+        assert agreement_text(lang)[:120] in ' '.join(p.locator('#agreement-copy').inner_text().split()), lang
+        p.locator('#agreement-close').click()
     p.locator('[data-page=history]').click();p.locator('[data-utility=history]').click();p.wait_for_function("document.querySelector('[data-tool-output=history]').textContent.includes('sessions')");assert p.locator('[data-standard-restore]').is_disabled()
     # Simulate a ready plan without performing any USB or write operation.
     p.locator('[data-page=dashboard]').click();p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:true,busy:false})");p.wait_for_function("!document.querySelector('[data-restore]').disabled");p.locator('[data-restore]').first.click();p.wait_for_selector('#agreement[open]');assert p.locator('#agreement-accept').is_disabled();p.locator('#agreement-check').check();assert p.locator('#agreement-accept').is_enabled();p.locator('#agreement-close').click();assert not p.locator('#agreement').is_visible()
     # Exercise every tool button through the actual JS dispatch, without any device actions.
     p.evaluate("()=>{window.toolClicks=[];window.pywebview.api.utility=async(name)=>{window.toolClicks.push(name);return {ok:true}}}")
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:false,busy:false})")
-    for key in ['diagnostics','panic','toolbox','backup','center','history','updates','standard']:
+    for key in ['diagnostics','panic','toolbox','apps','backup','center','history','updates','standard']:
         p.locator('[data-page='+key+']').click()
         buttons=p.locator('[data-view='+key+'] [data-utility]')
         for i in range(buttons.count()):
@@ -194,7 +226,8 @@ with sync_playwright() as pw:
     p.locator('[data-page=updates]').click()
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
     p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
-    for lang,label in [('en','Update available'),('zh','有可用更新'),('ar','يتوفر تحديث'),('ru','Доступно обновление')]:
+    for lang in ('en','zh','ar','ru'):
+        label=tr('Доступно обновление',lang)
         pick_language(p, lang);p.wait_for_function("document.getElementById('update-summary').textContent.includes("+repr(label)+")")
     p.evaluate("window.releaseOpened=false;window.pywebview.api.open_release_page=async()=>{window.releaseOpened=true;return {ok:true}}")
     p.locator('[data-release-page]').click();p.wait_for_function('window.releaseOpened===true')
