@@ -4986,10 +4986,320 @@
    "zh": "日志最后的代码",
    "ar": "آخر رمز في السجل"
   },
-  "Версия 1.4.3": {
-   "en": "Version 1.4.3",
-   "zh": "版本 1.4.3",
-   "ar": "الإصدار 1.4.3"
+  "Те же действия, что и кнопки: команды выполняет приложение, а не системная оболочка. Введите help, чтобы увидеть список.": {
+   "en": "The same actions as the buttons: the app runs the commands, not a system shell. Type help to see the list.",
+   "zh": "与按钮相同的操作：由应用执行命令，而不是系统外壳。输入 help 查看列表。",
+   "ar": "نفس إجراءات الأزرار: التطبيق ينفّذ الأوامر لا صدفة النظام. اكتب help لعرض القائمة."
+  },
+  "Команда": {
+   "en": "Command",
+   "zh": "命令",
+   "ar": "الأمر"
+  },
+  "Выполнить": {
+   "en": "Run",
+   "zh": "执行",
+   "ar": "تنفيذ"
+  },
+  "Восстановление из командной строки требует того же подтверждения, что и кнопка.": {
+   "en": "A restore from the command line needs the same confirmation the button asks for.",
+   "zh": "从命令行恢复需要与按钮相同的确认。",
+   "ar": "الاستعادة من سطر الأوامر تحتاج نفس التأكيد الذي يطلبه الزر."
+  },
+  "Это читает аккаунты и контакты, сохранённые на устройстве, из локальной копии на этом компьютере. Ничего не отправляется.": {
+   "en": "This reads the accounts and contacts stored on the device, out of the local backup on this computer. Nothing is sent anywhere.",
+   "zh": "这里读取设备上保存的账号和联系人，来源是本机的本地备份。不会发送任何内容。",
+   "ar": "يقرأ هذا الحسابات وجهات الاتصال المحفوظة على الجهاز من النسخة المحلية على هذا الحاسوب. لا يُرسل شيء."
+  },
+  "Копия не выбрана": {
+   "en": "No backup selected",
+   "zh": "未选择备份",
+   "ar": "لم تُحدَّد نسخة"
+  },
+  "Выбрать папку копии": {
+   "en": "Choose the backup folder",
+   "zh": "选择备份文件夹",
+   "ar": "اختر مجلد النسخة"
+  },
+  "Пароль копии": {
+   "en": "Backup password",
+   "zh": "备份密码",
+   "ar": "كلمة سر النسخة"
+  },
+  "Прочитать": {
+   "en": "Read",
+   "zh": "读取",
+   "ar": "قراءة"
+  },
+  "Копия, созданная здесь, зашифрована: нужен пароль, который задан на телефоне. Пароль не сохраняется.": {
+   "en": "A backup made here is encrypted: it needs the password set on the phone. The password is not saved.",
+   "zh": "此处创建的备份是加密的：需要手机上设置的密码。密码不会被保存。",
+   "ar": "النسخة المُنشأة هنا مشفّرة: تحتاج كلمة السر المعيّنة على الهاتف. لا تُحفظ كلمة السر."
+  },
+  "Те же действия, что и кнопки, в виде команд": {
+   "en": "The same actions as the buttons, as typed commands",
+   "zh": "与按钮相同的操作，以命令形式",
+   "ar": "نفس إجراءات الأزرار على شكل أوامر"
+  },
+  "Команд пока нет: введите help": {
+   "en": "No commands yet: type help",
+   "zh": "还没有命令：请输入 help",
+   "ar": "لا أوامر بعد: اكتب help"
+  },
+  "Команда не выполнена": {
+   "en": "The command did not run",
+   "zh": "命令未执行",
+   "ar": "لم يُنفَّذ الأمر"
+  },
+  "Без имени": {
+   "en": "No name",
+   "zh": "无姓名",
+   "ar": "بلا اسم"
+  },
+  "Копия зашифрована: введите пароль копии.": {
+   "en": "The backup is encrypted: enter the backup password.",
+   "zh": "备份已加密：请输入备份密码。",
+   "ar": "النسخة مشفّرة: أدخل كلمة سر النسخة."
+  },
+  "Аккаунты": {
+   "en": "Accounts",
+   "zh": "账号",
+   "ar": "الحسابات"
+  },
+  "Контакты": {
+   "en": "Contacts",
+   "zh": "联系人",
+   "ar": "جهات الاتصال"
+  },
+  "Файл отсутствует в копии": {
+   "en": "File missing from the backup",
+   "zh": "备份中缺少文件",
+   "ar": "الملف غير موجود في النسخة"
+  },
+  "файл защищён и не читается": {
+   "en": "the file is protected and cannot be read",
+   "zh": "文件受保护，无法读取",
+   "ar": "الملف محميّ ولا يمكن قراءته"
+  },
+  "такого файла в копии нет": {
+   "en": "the backup does not contain that file",
+   "zh": "备份中没有该文件",
+   "ar": "النسخة لا تحتوي هذا الملف"
+  },
+  "Сохранено в папку отчётов": {
+   "en": "Saved to the reports folder",
+   "zh": "已保存到报告文件夹",
+   "ar": "حُفظ في مجلد التقارير"
+  },
+  "Сначала выберите папку копии": {
+   "en": "Choose the backup folder first",
+   "zh": "请先选择备份文件夹",
+   "ar": "اختر مجلد النسخة أولًا"
+  },
+  "Локальная копия: аккаунтов {accounts}, контактов {contacts}": {
+   "en": "Local backup: {accounts} accounts, {contacts} contacts",
+   "zh": "本地备份：{accounts} 个账号，{contacts} 个联系人",
+   "ar": "نسخة محلية: {accounts} حسابًا و{contacts} جهة اتصال"
+  },
+  "Не удалось открыть папку копии: {detail}": {
+   "en": "Could not open the backup folder: {detail}",
+   "zh": "无法打开备份文件夹：{detail}",
+   "ar": "تعذّر فتح مجلد النسخة: {detail}"
+  },
+  "Нужно подтверждение: --confirm.": {
+   "en": "Confirmation is required: --confirm.",
+   "zh": "需要确认：--confirm。",
+   "ar": "يلزم التأكيد: --confirm."
+  },
+  "Копия зашифрована. Нужен пароль копии, чтобы прочитать аккаунты и контакты.": {
+   "en": "The backup is encrypted. The backup password is needed to read the accounts and contacts.",
+   "zh": "备份已加密。需要备份密码才能读取账号和联系人。",
+   "ar": "النسخة مشفّرة. يلزم كلمة سر النسخة لقراءة الحسابات وجهات الاتصال."
+  },
+  "Пароль копии не подошёл.": {
+   "en": "The backup password did not match.",
+   "zh": "备份密码不正确。",
+   "ar": "كلمة سر النسخة غير صحيحة."
+  },
+  "Прочитано из локальной копии на этом компьютере. Ничего не отправляется.": {
+   "en": "Read from the local backup on this computer. Nothing is sent anywhere.",
+   "zh": "读取自本机的本地备份。不会发送任何内容。",
+   "ar": "قُرئت من النسخة المحلية على هذا الحاسوب. لا يُرسل شيء."
+  },
+  "Часть файлов в копии отсутствует: это не пустой телефон, а данные, которые Apple не положила в копию.": {
+   "en": "Some files are missing from the backup: that is not an empty phone, it is data Apple did not put in the backup.",
+   "zh": "备份中缺少部分文件：这并不表示手机是空的，而是 Apple 没有把这些数据放进备份。",
+   "ar": "بعض الملفات غير موجودة في النسخة: هذا لا يعني هاتفًا فارغًا، بل بيانات لم تضعها Apple في النسخة."
+  },
+  "Папка копии не найдена.": {
+   "en": "The backup folder was not found.",
+   "zh": "未找到备份文件夹。",
+   "ar": "لم يُعثر على مجلد النسخة."
+  },
+  "В этой папке нет локальной копии iPhone.": {
+   "en": "This folder does not hold a local iPhone backup.",
+   "zh": "此文件夹中没有 iPhone 本地备份。",
+   "ar": "هذا المجلد لا يحتوي نسخة iPhone محلية."
+  },
+  "В папке несколько копий: выберите нужную.": {
+   "en": "The folder holds more than one backup: choose the one you need.",
+   "zh": "文件夹中有多个备份：请选择需要的那个。",
+   "ar": "المجلد يحتوي أكثر من نسخة: اختر المطلوبة."
+  },
+  "Файл копии содержит недопустимое число итераций.": {
+   "en": "The backup file carries an invalid iteration count.",
+   "zh": "备份文件中的迭代次数无效。",
+   "ar": "ملف النسخة يحتوي عدد تكرارات غير صالح."
+  },
+  "Файл копии не содержит параметров пароля.": {
+   "en": "The backup file carries no password parameters.",
+   "zh": "备份文件中没有密码参数。",
+   "ar": "ملف النسخة لا يحتوي معطيات كلمة السر."
+  },
+  "Сначала нужен пароль копии.": {
+   "en": "The backup password is needed first.",
+   "zh": "请先提供备份密码。",
+   "ar": "كلمة سر النسخة مطلوبة أولًا."
+  },
+  "В копии нет ключа для этого файла.": {
+   "en": "The backup holds no key for this file.",
+   "zh": "备份中没有该文件的密钥。",
+   "ar": "لا مفتاح لهذا الملف في النسخة."
+  },
+  "Ключ файла в копии повреждён.": {
+   "en": "The file key in the backup is damaged.",
+   "zh": "备份中的文件密钥已损坏。",
+   "ar": "مفتاح الملف في النسخة تالف."
+  },
+  "Файл копии не содержит ключей.": {
+   "en": "The backup file carries no keys.",
+   "zh": "备份文件中没有密钥。",
+   "ar": "ملف النسخة لا يحتوي مفاتيح."
+  },
+  "В копии нет файла Manifest.db.": {
+   "en": "The backup has no Manifest.db.",
+   "zh": "备份中没有 Manifest.db。",
+   "ar": "لا يوجد Manifest.db في النسخة."
+  },
+  "Файл Manifest.db повреждён.": {
+   "en": "Manifest.db is damaged.",
+   "zh": "Manifest.db 已损坏。",
+   "ar": "ملف Manifest.db تالف."
+  },
+  "В файле аккаунтов нет таблицы ZACCOUNT.": {
+   "en": "The accounts file has no ZACCOUNT table.",
+   "zh": "账号文件中没有 ZACCOUNT 表。",
+   "ar": "ملف الحسابات لا يحتوي جدول ZACCOUNT."
+  },
+  "В файле аккаунтов нет имён пользователей.": {
+   "en": "The accounts file has no usernames.",
+   "zh": "账号文件中没有用户名。",
+   "ar": "ملف الحسابات لا يحتوي أسماء مستخدمين."
+  },
+  "В файле контактов нет таблицы ABPerson.": {
+   "en": "The contacts file has no ABPerson table.",
+   "zh": "联系人文件中没有 ABPerson 表。",
+   "ar": "ملف جهات الاتصال لا يحتوي جدول ABPerson."
+  },
+  "Пустая команда.": {
+   "en": "Empty command.",
+   "zh": "空命令。",
+   "ar": "أمر فارغ."
+  },
+  "Нужно значение для параметра.": {
+   "en": "That option needs a value.",
+   "zh": "该参数需要一个值。",
+   "ar": "هذا الخيار يحتاج قيمة."
+  },
+  "Неизвестный параметр команды.": {
+   "en": "Unknown command option.",
+   "zh": "未知的命令参数。",
+   "ar": "خيار أمر غير معروف."
+  },
+  "Показать все команды и их параметры.": {
+   "en": "List every command and its parameters.",
+   "zh": "显示所有命令及其参数。",
+   "ar": "عرض كل الأوامر ومعطياتها."
+  },
+  "Что известно о телефоне, плане и подписи прямо сейчас.": {
+   "en": "What is known about the phone, the plan and the signing right now.",
+   "zh": "当前关于手机、方案和签名的已知信息。",
+   "ar": "ما هو معروف الآن عن الهاتف والخطة والتوقيع."
+  },
+  "Определить подключённый iPhone.": {
+   "en": "Identify the connected iPhone.",
+   "zh": "识别已连接的 iPhone.",
+   "ar": "تحديد iPhone الموصول."
+  },
+  "Разобрать журнал восстановления из файла.": {
+   "en": "Walk a restore log from a file.",
+   "zh": "解析文件中的恢复日志。",
+   "ar": "تحليل سجل استعادة من ملف."
+  },
+  "Найти код ошибки или строку журнала в справочнике.": {
+   "en": "Look up an error code or a log line in the reference.",
+   "zh": "在参考中查找错误码或日志行。",
+   "ar": "ابحث عن رمز خطأ أو سطر سجل في المرجع."
+  },
+  "Проверить журнал, IPSW и подпись Apple.": {
+   "en": "Check the log, the IPSW and the Apple signing.",
+   "zh": "检查日志、IPSW 与 Apple 签名。",
+   "ar": "افحص السجل وIPSW وتوقيع Apple."
+  },
+  "Показать последний результат проверки подписи.": {
+   "en": "Show the last signing result.",
+   "zh": "显示上次签名检查结果。",
+   "ar": "عرض آخر نتيجة لفحص التوقيع."
+  },
+  "Создать зашифрованную локальную копию в указанной папке.": {
+   "en": "Make an encrypted local backup in that folder.",
+   "zh": "在指定文件夹中创建加密本地备份。",
+   "ar": "إنشاء نسخة محلية مشفّرة في المجلد المحدّد."
+  },
+  "Прочитать аккаунты и контакты из локальной копии.": {
+   "en": "Read the accounts and contacts from a local backup.",
+   "zh": "从本地备份读取账号和联系人。",
+   "ar": "قراءة الحسابات وجهات الاتصال من نسخة محلية."
+  },
+  "Начать восстановление после того же подтверждения, что и кнопкой.": {
+   "en": "Start a restore after the same confirmation the button asks for.",
+   "zh": "在与按钮相同的确认之后开始恢复。",
+   "ar": "بدء الاستعادة بعد نفس التأكيد الذي يطلبه الزر."
+  },
+  "Дождитесь завершения операции.": {
+   "en": "Wait for the current operation to finish.",
+   "zh": "请等待当前操作完成。",
+   "ar": "انتظر انتهاء العملية الحالية."
+  },
+  "Команды": {
+   "en": "Commands",
+   "zh": "命令",
+   "ar": "الأوامر"
+  },
+  "Аккаунты и контакты": {
+   "en": "Accounts & Contacts",
+   "zh": "账号与联系人",
+   "ar": "الحسابات وجهات الاتصال"
+  },
+  "Команда не найдена: {name}": {
+   "en": "No such command: {name}",
+   "zh": "没有这个命令：{name}",
+   "ar": "لا يوجد أمر بهذا الاسم: {name}"
+  },
+  "Неверные параметры команды {name}.": {
+   "en": "Wrong parameters for {name}.",
+   "zh": "{name} 的参数不正确。",
+   "ar": "معطيات غير صحيحة للأمر {name}."
+  },
+  "Команда не выполнена.": {
+   "en": "The command was not run.",
+   "zh": "命令未执行。",
+   "ar": "لم يُنفَّذ الأمر."
+  },
+  "Версия 1.5.0": {
+   "en": "Version 1.5.0",
+   "zh": "版本 1.5.0",
+   "ar": "الإصدار 1.5.0"
   }
  }
 }

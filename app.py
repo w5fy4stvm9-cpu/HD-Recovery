@@ -6,6 +6,8 @@ from dataclasses import asdict
 import core as c
 import extensions as x
 import i18n
+import backupdata
+import commands
 import errorcodes
 import logcheck
 
@@ -33,6 +35,7 @@ class Studio:
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
+        self._console=[];self._accounts=None
         self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
     def _tr(self,text,**fields):
         return i18n.t(text,**fields)
@@ -55,7 +58,7 @@ class Studio:
     def state(self,after=0):
         with self._lock:
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
@@ -73,7 +76,7 @@ class Studio:
     def _dialog(self,kind):
         import webview
         D=getattr(webview,'FileDialog',None)
-        folder=kind in ('engine','folder'); save=kind=='report'
+        folder=kind in ('engine','folder','backupfolder'); save=kind=='report'
         mode=(D.FOLDER if folder else D.SAVE if save else D.OPEN) if D else (webview.FOLDER_DIALOG if folder else webview.SAVE_DIALOG if save else webview.OPEN_DIALOG)
         kw={}
         if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
@@ -84,7 +87,7 @@ class Studio:
         r=self._window.create_file_dialog(mode,**kw)
         return (r[0] if isinstance(r,(tuple,list)) else r) if r else None
     def browse(self,kind):
-        if kind not in ('engine','log','ipsw','folder'):return {'ok':False}
+        if kind not in ('engine','log','ipsw','folder','backupfolder'):return {'ok':False}
         with self._lock:
             if self._busy:return {'ok':False}
         p=self._dialog(kind)
@@ -92,11 +95,13 @@ class Studio:
         with self._lock:
             if self._busy:return {'ok':False}
             self._clear()
-            if kind=='folder':self._extra=p
+            if kind=='backupfolder':self._paths['backup']=p
+            elif kind=='folder':self._extra=p
             else:
                 self._paths[kind]=p
                 if kind=='engine':self._engine_ready=False; self._device=None
                 if kind=='log':self._evidence=None
+        if kind=='backupfolder':return {'ok':True}
         if kind=='folder':return self.action('logs')
         if kind=='log':return self.action('analyse')
         return {'ok':True}
@@ -276,18 +281,17 @@ class Studio:
                 self._tools['updates']=result;self._update_checking=False
         threading.Thread(target=task,daemon=True).start()
         return {'ok':True}
-    def utility(self,name):
+    def utility(self,name,path=None):
         names={'diagnostics','panic','copy_panics','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
         if name not in names:return {'ok':False,'error':'Unknown tool.'}
         if name=='updates':return self.check_updates()
         with self._lock:
             if self._busy:return {'ok':False,'error':'Operation in progress.'}
-        path=None
         if name in ('panic','diagnostics','inspect_installer'):
             path=self._dialog('panic' if name=='panic' else 'package' if name=='inspect_installer' else 'log')
             if not path:return {'ok':False}
         if name in ('backup','copy_panics'):
-            path=self._dialog('folder')
+            path=path or self._dialog('folder')
             if not path:return {'ok':False}
         if name in ('enter_recovery','exit_recovery','restart','backup','copy_panics','resume_ipsw'):
             if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr('Подтвердите согласие владельца устройства. Продолжить операцию?')):return {'ok':False}
@@ -349,6 +353,51 @@ class Studio:
         with self._lock:
             language=self._language
         return logcheck.walk(text,language)
+    def backup_accounts(self,path,password=None):
+        """Accounts and contacts out of a local backup. Read only."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        try:
+            result=backupdata.collect(path,password or None)
+        except ValueError as error:
+            return {'ok':False,'error':self._tr(str(error))}
+        except OSError as error:
+            return {'ok':False,'error':self._tr('Не удалось открыть папку копии: {detail}',detail=str(error)[:120])}
+        self._write(self._tr('Локальная копия: аккаунтов {accounts}, контактов {contacts}',accounts=result['counts'].get('accounts',0),contacts=result['counts'].get('contacts',0)),'ok')
+        with self._lock:self._tools['accounts']=result;self._accounts=result
+        try:
+            c.DATA.mkdir(parents=True,exist_ok=True)
+            target=c.DATA/('accounts-contacts-'+time.strftime('%Y%m%d-%H%M%S')+'.json')
+            target.write_text(backupdata.to_json(result),encoding='utf-8')
+            result['saved']=str(target)
+        except OSError:
+            pass
+        return {'ok':True,'result':result}
+    def console_clear(self):
+        with self._lock:self._console=[]
+        return {'ok':True}
+    def _console_handlers(self):
+        """One handler per console command, each one a call into the window's own methods."""
+        def current_status():
+            s=self.state();return {'stage':s['stage'],'busy':s['busy'],'device':s['device'],'signing':s['signing'],'ready':s['ready']}
+        return {'help':lambda *a,**k:commands.help_entries(),
+                  'status':lambda *a,**k:current_status(),
+                  'device':lambda *a,**k:(self._detect(),self.state()['device'])[1],
+                  'log':lambda path,*a,**k:logcheck.walk(c.read_log(path),self._language),
+                  'errors':lambda *a,**k:self.errors_lookup(' '.join(a)),
+                  'plan':lambda *a,**k:self.action('check'),
+                  'signing':lambda *a,**k:self.state()['signing'],
+                  'backup':lambda folder,*a,**k:self.utility('backup',folder),
+                  'accounts':lambda folder,*a,**k:self.backup_accounts(folder,k.get('password')),
+                  'restore':lambda *a,**k:(self.restore(True,AGREEMENT_VERSION) if k.get('confirm')
+                                           else {'ok':False,'error':self._tr('Нужно подтверждение: --confirm.')})}
+    def console(self,line):
+        """Console view: the same methods the buttons call, typed."""
+        answer=commands.run(line,self._console_handlers(),self._tr)
+        with self._lock:
+            self._console.append({'line':answer.get('line',''),'ok':bool(answer.get('ok')),'answer':json.loads(json.dumps(answer.get('result'),default=str)) if answer.get('ok') else None,'error':answer.get('error') or ''})
+            self._console=self._console[-200:]
+        return answer
     def open_release_page(self):
         with self._lock:
             if self._busy:return {'ok':False}

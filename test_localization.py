@@ -97,6 +97,18 @@ class TestCatalog(unittest.TestCase):
                 self.assertNotIn(entry['function'], CATALOG['strings'],
                                  'an identifier is never a catalogue key')
 
+    def test_every_data_string_in_the_new_readers_is_in_the_catalog(self):
+        """The backup reader and the console carry keys, not sentences."""
+        missing = []
+        for name in ('backupdata.py', 'commands.py'):
+            tree = ast.parse((c.BASE / name).read_bytes())
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Constant) or not isinstance(node.value, str):
+                    continue
+                if re.search('[А-Яа-яЁё]', node.value) and node.value not in CATALOG['strings']:
+                    missing.append((name, node.value[:60]))
+        self.assertEqual(missing, [], f'strings missing from translations.json: {missing[:5]}')
+
     def test_russian_direction_and_fallback(self):
         self.assertEqual(i18n.direction('ar'), 'rtl')
         self.assertEqual(i18n.direction('en'), 'ltr')
