@@ -1,3 +1,20 @@
+## 1.11.5 - December 13, 2026
+Sizes match the phone, the pages read as sentences, and Arabic keeps its numbers in order.
+
+### Sizes
+- App and backup sizes are measured the way the iPhone's own Settings measures them, so Photos reads 12.9 GB here where it reads 12.9 GB there, not 12.0.
+
+### Risk marks
+- Overview carries the same mark as Recovery: the button on that page starts the restore from there, it does not send you to another page to do it.
+
+### Pages that answer in words
+- The maintenance history lists each session as a line with its date, the verdict in your language and the folder underneath, instead of printing the raw data. The updates page shows the release check and the installer verdict as lines. The JSON is still what the export button writes.
+
+### Arabic
+- A found log row keeps its date day before time and its path whole, with the leading slash where it belongs.
+- The history verdict and the installer signature state are translated instead of appearing as raw English.
+- The console lists its commands in English in every language, as its verbs already are, and the page says so.
+
 ## 1.11.4 - December 13, 2026
 The log card keeps its lines left to right in Arabic.
 
