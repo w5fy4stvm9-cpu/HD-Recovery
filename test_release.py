@@ -100,7 +100,8 @@ class UpdateChecks(unittest.TestCase):
             return out
     def test_preview_found(self):
         # Anchored to the running version, so a version bump cannot make this stale.
-        major,minor,_=c.VERSION.split('.');stable=f'v{major}.{minor}.0';preview=f'v{major}.{minor}.1'
+        major,minor,patch=(int(part) for part in c.VERSION.split('.'))
+        stable=f'v{major}.{minor}.{patch+1}';preview=f'v{major}.{minor}.{patch+2}'
         r=self.check([self.release(stable,False),self.release(preview)]);self.assertTrue(r['newer']);self.assertTrue(r['prerelease']);self.assertEqual(r['latest'],preview)
     def test_numeric_sort_and_stable(self):
         r=self.check([self.release('v1.9.9'),self.release('v1.10.0',False)]);self.assertEqual(r['latest'],'v1.10.0');self.assertFalse(r['prerelease'])

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.1 — December 12, 2026
+Corrects the panic entries in the Errors view and closes the hex hole in the parser.
+
+### iBoot panic numbers
+- 109, 190 and 224 now carry the readings the panic review left standing instead of a bare boundary note. 190 shows AOP / sensor hub with its A16-and-newer scope, and NAND only as "also seen labelled NAND", never as the headline. 224 shows PMIC / i2c0 against the one real case (iPhone 7, d10ap, literal "iBoot Panic :224", i2c0 failure plus PMU setup write failed). 109 shows NAND as recognised but not verified, with no model or log text behind it. 79, 258 and 2321 stay bare boundary entries.
+- A DDR-training reading for those three numbers is rejected and recorded in error_codes.json under meta.panic_review.rejected. It comes from a decimal and hex mix-up in the newer source file, which pairs 109 with 0x204, 190 with 0x208 and 224 with 0x20A, while 109 is 0x6D, 190 is 0xBE and 224 is 0xE0. The DDR readings belong to a hex-coded registry, not to these decimal codes.
+- Panic readings live in error_codes_review.json, apart from the workbook, and each one carries its own confidence line.
+- The parser now reads the way the log prints a panic ("iBoot Panic :224") without turning timestamps into codes.
+- The English card for a panic number showed an internal label instead of the sentence; it now reads as written, and a test fails if an internal token ever reaches a card again.
+
+### A hex number is not a decimal code
+- Hex literals are dropped before any lookup, so 0x226 is never read as 226 (it is 550) and 0xE0 is never read as 224. A test pins the rule together with the decimal and hex pairs the source got wrong.
+
 ## 1.4.0 — December 12, 2026
 Read-only restore error code reference.
 

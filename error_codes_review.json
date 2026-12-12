@@ -1,0 +1,43 @@
+{
+ "source": "Review of the iBoot panic files, 12 December 2026",
+ "note": "The workbook the error view is generated from does not describe these numbers. These readings come from the panic review, and the confidence line says how strong each one is.",
+ "readings": {
+  "109": [
+   {
+    "name": "NAND (recognised, not verified)",
+    "context": "no model or log text behind it",
+    "confidence": "unverified"
+   }
+  ],
+  "190": [
+   {
+    "name": "AOP / sensor hub",
+    "context": "A16 and newer",
+    "confidence": "SOURCE"
+   },
+   {
+    "name": "NAND",
+    "context": "also seen labelled NAND",
+    "confidence": "unverified"
+   }
+  ],
+  "224": [
+   {
+    "name": "PMIC / i2c0",
+    "context": "iPhone 7 (d10ap), iBoot Panic :224: i2c0 failure plus PMU setup write failed",
+    "confidence": "FIELD CASE"
+   }
+  ]
+ },
+ "rejected": [
+  {
+   "codes": [
+    "109",
+    "190",
+    "224"
+   ],
+   "reading": "DDR training",
+   "reason": "decimal and hex mixed up in the newer source file: it pairs 109 with 0x204, 190 with 0x208 and 224 with 0x20A, but 109 is 0x6D, 190 is 0xBE and 224 is 0xE0. The DDR readings belong to a hex-coded registry, not to these decimal codes."
+  }
+ ]
+}

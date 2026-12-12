@@ -2902,7 +2902,7 @@
    "ar": "استعادة حوالي 80%"
   },
   "Этот номер в справочнике относится к панике iBoot, а не к ошибке восстановления; используйте анализатор паник": {
-   "en": "BOUNDARY_PANIC",
+   "en": "This number is an iBoot panic code in the reference, not a restore error; use the Panic Analyzer",
    "zh": "该编号在参考中属于 iBoot 恐慌码，不是恢复错误；请使用恐慌分析器",
    "ar": "هذا الرقم في المرجع يخص ذعر iBoot وليس خطأ استعادة؛ استخدم محلل الذعر"
   },
@@ -3521,10 +3521,50 @@
    "zh": "设备被密码锁锁定；没有密码 iTunes 无法更新",
    "ar": "الجهاز مقفل برمز؛ ولا يمكن لـ iTunes التحديث بدون الرمز"
   },
-  "Версия 1.4.0": {
-   "en": "Version 1.4.0",
-   "zh": "版本 1.4.0",
-   "ar": "الإصدار 1.4.0"
+  "NAND (распознано, не проверено)": {
+   "en": "NAND (recognised, not verified)",
+   "zh": "NAND（已识别，未验证）",
+   "ar": "NAND (معروف، غير متحقق)"
+  },
+  "за этим нет модели или текста лога": {
+   "en": "no model or log text behind it",
+   "zh": "背后没有机型或日志文本",
+   "ar": "لا يوجد موديل أو نص سجل وراءه"
+  },
+  "AOP / датчики (sensor hub)": {
+   "en": "AOP / sensor hub",
+   "zh": "AOP / 传感器中枢",
+   "ar": "AOP / مركز المستشعرات"
+  },
+  "A16 и новее": {
+   "en": "A16 and newer",
+   "zh": "A16 及以后",
+   "ar": "A16 وما بعده"
+  },
+  "в источнике также подписано NAND": {
+   "en": "also seen labelled NAND",
+   "zh": "来源中也标注为 NAND",
+   "ar": "ورد أيضًا موسومًا بـ NAND"
+  },
+  "PMIC / i2c0": {
+   "en": "PMIC / i2c0",
+   "zh": "PMIC / i2c0",
+   "ar": "PMIC / i2c0"
+  },
+  "iPhone 7 (d10ap), iBoot Panic :224: сбой i2c0 и ошибка записи при настройке PMU": {
+   "en": "iPhone 7 (d10ap), iBoot Panic :224: i2c0 failure plus PMU setup write failed",
+   "zh": "iPhone 7（d10ap），iBoot Panic :224：i2c0 故障，PMU 设置写入失败",
+   "ar": "iPhone 7 (d10ap)، iBoot Panic :224: فشل i2c0 وفشل كتابة إعداد PMU"
+  },
+  "не проверено": {
+   "en": "unverified",
+   "zh": "未验证",
+   "ar": "غير متحقق"
+  },
+  "Версия 1.4.1": {
+   "en": "Version 1.4.1",
+   "zh": "版本 1.4.1",
+   "ar": "الإصدار 1.4.1"
   }
  }
 }
