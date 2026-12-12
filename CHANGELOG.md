@@ -7,6 +7,10 @@ A read-only Apps page: what is on the phone, and how much space each app uses.
 - The tool that reads the list is new in the engine. An engine built before this version answers with the existing "no tool, prepare the engine" message, and Prepare/check on an engine that is already ready now builds the missing optional tool instead of stopping at "engine ready". The restore engine itself is not touched, and a failed optional build leaves it working: the build script reports the failure and finishes.
 - The page is translated in all seven languages, and its styles use the palette variables only, so light and dark are covered by construction rather than by a second rule.
 
+### Sidebar
+- A label never breaks inside a word now. Making the sidebar scroll in 1.11.2 let the scrollbar narrow the items enough that Russian "Восстановление" split across two lines. The sidebar keeps a width that holds its longest word in every one of the seven languages, the scrollbar's space is reserved so items do not change width between states, and the page gives up the space instead of the words.
+- The theme is applied from storage in the page head, before the first paint, so a light-mode launch no longer shows the top bar in dark for a moment.
+
 ## 1.11.2 - December 13, 2026
 Two fixes a user could see. Nothing else changed.
 
