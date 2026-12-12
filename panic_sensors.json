@@ -1,0 +1,1585 @@
+{
+ "series": [
+  "Universal (13+)",
+  "13 Mini",
+  "13 Series",
+  "14 / 14 Plus",
+  "14 Pro / Pro Max",
+  "15 / 15 Plus",
+  "15 Pro",
+  "16 Series",
+  "16 Pro",
+  "17 Series",
+  "MODEL-DEPENDENT",
+  "15 Pro / 16 Pro",
+  "iPhone 18 & Duo"
+ ],
+ "product_types": {
+  "iPhone13,1": "Pre-13 / universal battery",
+  "iPhone13,2": "Pre-13 / universal battery",
+  "iPhone13,3": "Pre-13 / universal battery",
+  "iPhone13,4": "Pre-13 / universal battery",
+  "iPhone14,4": "13 Series (+ Mini gyro)",
+  "iPhone14,5": "13 Series",
+  "iPhone14,2": "13 Series",
+  "iPhone14,3": "13 Series",
+  "iPhone14,7": "14 / 14 Plus",
+  "iPhone14,8": "14 / 14 Plus",
+  "iPhone15,2": "14 Pro / Pro Max",
+  "iPhone15,3": "14 Pro / Pro Max",
+  "iPhone15,4": "15 / 15 Plus",
+  "iPhone15,5": "15 / 15 Plus",
+  "iPhone16,1": "15 Pro",
+  "iPhone16,2": "15 Pro",
+  "iPhone17,3": "16 Series",
+  "iPhone17,4": "16 Series",
+  "iPhone17,1": "16 Pro",
+  "iPhone17,2": "16 Pro",
+  "iPhone17,5": "16 Series",
+  "iPhone18,1": "17 Series",
+  "iPhone18,2": "17 Series",
+  "iPhone18,3": "17 Series",
+  "iPhone18,4": "17 Series"
+ },
+ "rows": [
+  {
+   "code": "0x20",
+   "decimal": 32,
+   "series": "Universal (13+)",
+   "path": "BOARD-POWER",
+   "component": "Charging circuit / PMIC path",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Board-level power diagnosis",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x40",
+   "decimal": 64,
+   "series": "Universal (13+)",
+   "path": "BATTERY",
+   "component": "Gas gauge",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Check battery / gauge path",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x400",
+   "decimal": 1024,
+   "series": "13 Mini",
+   "path": "BOARD/IMU",
+   "component": "Gyro / sandwich separation",
+   "composite": false,
+   "confidence": "High",
+   "action": "Board-level sandwich diagnosis",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x800",
+   "decimal": 2048,
+   "series": "13 Series",
+   "path": "CHARGE-PORT",
+   "component": "Charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace charge port flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x1000",
+   "decimal": 4096,
+   "series": "13 Series",
+   "path": "FRONT-SENSOR",
+   "component": "Proximity / front sensor flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace proximity / front sensor flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x1800",
+   "decimal": 6144,
+   "series": "13 Series",
+   "path": "COMPOSITE",
+   "component": "Charge port + proximity",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace charge port + proximity flexes",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x4000",
+   "decimal": 16384,
+   "series": "13 Series",
+   "path": "BATTERY",
+   "component": "Battery sensor / data line",
+   "composite": false,
+   "confidence": "High",
+   "action": "Battery or battery connector",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x10000",
+   "decimal": 65536,
+   "series": "13 Series",
+   "path": "FRONT-SENSOR",
+   "component": "Front sensor assembly (alternate listing)",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Prefer 0x1000 as primary; confirm on unit",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x40000",
+   "decimal": 262144,
+   "series": "13 Series",
+   "path": "BATTERY",
+   "component": "Battery path (alternate listing)",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Battery path; confirm series context",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x20000",
+   "decimal": 131072,
+   "series": "14 / 14 Plus",
+   "path": "BOARD/IMU",
+   "component": "Logic board / interposer path",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Board-level diagnosis",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x100000",
+   "decimal": 1048576,
+   "series": "14 / 14 Plus",
+   "path": "CHARGE-PORT",
+   "component": "Charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace charge port flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "series": "14 / 14 Plus",
+   "path": "FRONT-SENSOR",
+   "component": "Proximity / front sensor flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace front sensor / proximity flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x400000",
+   "decimal": 4194304,
+   "series": "14 / 14 Plus",
+   "path": "WIRELESS",
+   "component": "Wireless charging flex / coil",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace wireless flex; system config may be required",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x500000",
+   "decimal": 5242880,
+   "series": "14 / 14 Plus",
+   "path": "BATTERY",
+   "component": "Battery / taptic communication path",
+   "composite": false,
+   "confidence": "High",
+   "action": "Battery first, then taptic; if persists treat as composite",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x600000",
+   "decimal": 6291456,
+   "series": "14 / 14 Plus",
+   "path": "COMPOSITE",
+   "component": "Wireless + front sensor",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace wireless flex + front sensor",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x41",
+   "decimal": 65,
+   "series": "14 Pro / Pro Max",
+   "path": "BATTERY",
+   "component": "Battery data",
+   "composite": false,
+   "confidence": "High",
+   "action": "Battery or connector / SWI",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0xa1",
+   "decimal": 161,
+   "series": "14 Pro / Pro Max",
+   "path": "BATTERY",
+   "component": "Battery sensor (TB0T / TB0V)",
+   "composite": false,
+   "confidence": "High",
+   "action": "Battery first; clean SWI; rare PMIC if still fails",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x10000",
+   "decimal": 65536,
+   "series": "14 Pro / Pro Max",
+   "path": "POWER-BTN",
+   "component": "Power button flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace power button flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x20000",
+   "decimal": 131072,
+   "series": "14 Pro / Pro Max",
+   "path": "BOARD/IMU",
+   "component": "Gyro / sandwich separation",
+   "composite": false,
+   "confidence": "High",
+   "action": "Board-level sandwich diagnosis",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x40000",
+   "decimal": 262144,
+   "series": "14 Pro / Pro Max",
+   "path": "CHARGE-PORT",
+   "component": "Charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace charge port flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x80000",
+   "decimal": 524288,
+   "series": "14 Pro / Pro Max",
+   "path": "FRONT-SENSOR",
+   "component": "Proximity / front sensor flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace proximity / front sensor flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0xc0000",
+   "decimal": 786432,
+   "series": "14 Pro / Pro Max",
+   "path": "COMPOSITE",
+   "component": "Proximity + charge port",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace proximity + charge port flexes",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x100000",
+   "decimal": 1048576,
+   "series": "14 Pro / Pro Max",
+   "path": "POWER-BTN",
+   "component": "Power button flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace power button flex; confirm Pro vs non-Pro",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x140000",
+   "decimal": 1310720,
+   "series": "14 Pro / Pro Max",
+   "path": "COMPOSITE",
+   "component": "Power button + charge port",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace power button + charge port flexes",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x180000",
+   "decimal": 1572864,
+   "series": "14 Pro / Pro Max",
+   "path": "COMPOSITE",
+   "component": "Proximity + power button",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace proximity + power button flexes",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x1c0000",
+   "decimal": 1835008,
+   "series": "14 Pro / Pro Max",
+   "path": "COMPOSITE",
+   "component": "Charge + power + proximity",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace all three flexes",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x400000",
+   "decimal": 4194304,
+   "series": "14 Pro / Pro Max",
+   "path": "WIRELESS",
+   "component": "Wireless charging flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace wireless flex; system config may be required",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x700000",
+   "decimal": 7340032,
+   "series": "14 Pro / Pro Max",
+   "path": "COMPOSITE",
+   "component": "Charge port + wireless",
+   "composite": true,
+   "confidence": "Medium",
+   "action": "Replace charge port + wireless flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0xa1",
+   "decimal": 161,
+   "series": "15 / 15 Plus",
+   "path": "BATTERY",
+   "component": "Battery sensor",
+   "composite": false,
+   "confidence": "High",
+   "action": "Battery or connector",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x80000",
+   "decimal": 524288,
+   "series": "15 / 15 Plus",
+   "path": "CHARGE-PORT",
+   "component": "Charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace charge port flex; check mic/baro on same flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x100000",
+   "decimal": 1048576,
+   "series": "15 / 15 Plus",
+   "path": "FRONT-SENSOR",
+   "component": "Front sensor assembly",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace front sensor assembly",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "series": "15 / 15 Plus",
+   "path": "WIRELESS",
+   "component": "Wireless charging flex (back glass)",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace wireless flex; system config may be required",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x280000",
+   "decimal": 2621440,
+   "series": "15 / 15 Plus",
+   "path": "COMPOSITE",
+   "component": "Charge port + wireless",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace charge port + wireless flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x400000",
+   "decimal": 4194304,
+   "series": "15 / 15 Plus",
+   "path": "WIRELESS",
+   "component": "Wireless charge coil issue",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Wireless coil / back glass path",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0xa1",
+   "decimal": 161,
+   "series": "15 Pro",
+   "path": "BATTERY",
+   "component": "Battery sensor TB0T/TB0V",
+   "composite": false,
+   "confidence": "High",
+   "action": "Battery or connector; rare PMIC if battery OK",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "series": "15 Pro",
+   "path": "FRONT-SENSOR",
+   "component": "Front sensor assembly / sandwich",
+   "composite": false,
+   "confidence": "High",
+   "action": "Front sensor first; consider sandwich",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x300000",
+   "decimal": 3145728,
+   "series": "15 Pro",
+   "path": "CHARGE-PORT",
+   "component": "USB-C charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace USB-C charge port flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x380000",
+   "decimal": 3670016,
+   "series": "15 Pro",
+   "path": "COMPOSITE",
+   "component": "Charge + multi-sensor on port flex",
+   "composite": true,
+   "confidence": "Medium",
+   "action": "Replace charge port flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x400000",
+   "decimal": 4194304,
+   "series": "15 Pro",
+   "path": "WIRELESS",
+   "component": "Wireless charging flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace wireless flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x700000",
+   "decimal": 7340032,
+   "series": "15 Pro",
+   "path": "COMPOSITE",
+   "component": "Charge port + wireless",
+   "composite": true,
+   "confidence": "High",
+   "action": "Replace charge port + wireless flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0xa9",
+   "decimal": 169,
+   "series": "16 Series",
+   "path": "BATTERY",
+   "component": "Battery data variant",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Battery or connector",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x40000",
+   "decimal": 262144,
+   "series": "16 Series",
+   "path": "BOARD/IMU",
+   "component": "Gyro / accelerometer IC path",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Board-level gyro path",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x80000",
+   "decimal": 524288,
+   "series": "16 Series",
+   "path": "CHARGE-PORT",
+   "component": "Charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace charge port flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x600000",
+   "decimal": 6291456,
+   "series": "16 Series",
+   "path": "COMPOSITE",
+   "component": "Wireless + front sensor (typical)",
+   "composite": true,
+   "confidence": "Medium",
+   "action": "Replace wireless + front sensor",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x80000",
+   "decimal": 524288,
+   "series": "16 Pro",
+   "path": "CHARGE-PORT",
+   "component": "Charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace charge port flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "series": "16 Pro",
+   "path": "FRONT-SENSOR",
+   "component": "Proximity / front sensor",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace proximity / front sensor",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x300000",
+   "decimal": 3145728,
+   "series": "16 Pro",
+   "path": "CHARGE-PORT",
+   "component": "USB-C charge port flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace USB-C charge port flex; verify mic/baro path",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x400000",
+   "decimal": 4194304,
+   "series": "16 Pro",
+   "path": "WIRELESS",
+   "component": "Wireless charging flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Replace wireless flex; check connector if already replaced",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x400000",
+   "decimal": 4194304,
+   "series": "17 Series",
+   "path": "TAPTIC",
+   "component": "Taptic engine (early reports)",
+   "composite": false,
+   "confidence": "Reference",
+   "action": "Check taptic; verify on unit",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x600000",
+   "decimal": 6291456,
+   "series": "17 Series",
+   "path": "TAIL-FLEX",
+   "component": "Tail flex cable",
+   "composite": false,
+   "confidence": "High",
+   "action": "Install / replace tail flex cable",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x800000",
+   "decimal": 8388608,
+   "series": "17 Series",
+   "path": "WIRELESS",
+   "component": "Wireless charging flex (back glass)",
+   "composite": false,
+   "confidence": "High",
+   "action": "Install / replace wireless charging flex",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0xa00000",
+   "decimal": 10485760,
+   "series": "17 Series",
+   "path": "COMPOSITE",
+   "component": "Front sensor + taptic (early)",
+   "composite": true,
+   "confidence": "Reference",
+   "action": "Front sensor + taptic — verify",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0xe00000",
+   "decimal": 14680064,
+   "series": "17 Series",
+   "path": "COMPOSITE",
+   "component": "Charge port + wireless (early)",
+   "composite": true,
+   "confidence": "Reference",
+   "action": "Charge port + wireless — verify",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x80000",
+   "decimal": 524288,
+   "series": "MODEL-DEPENDENT",
+   "path": "OTHER",
+   "component": "14 Pro=Front sensor · 15/16=Charge port",
+   "composite": false,
+   "confidence": "High",
+   "action": "Confirm Pro vs non-Pro and generation",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x100000",
+   "decimal": 1048576,
+   "series": "MODEL-DEPENDENT",
+   "path": "OTHER",
+   "component": "14 non-Pro=Charge · 14 Pro=Power button · 15=Front",
+   "composite": false,
+   "confidence": "High",
+   "action": "Confirm exact series before action",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "series": "MODEL-DEPENDENT",
+   "path": "OTHER",
+   "component": "Meaning changes by generation",
+   "composite": false,
+   "confidence": "High",
+   "action": "NEVER diagnose from HEX alone — use model series",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x600000",
+   "decimal": 6291456,
+   "series": "MODEL-DEPENDENT",
+   "path": "OTHER",
+   "component": "14/15/16 composite vs 17 tail flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Confirm generation before action",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x800000",
+   "decimal": 8388608,
+   "series": "MODEL-DEPENDENT",
+   "path": "OTHER",
+   "component": "17=Wireless; other gens may differ",
+   "composite": false,
+   "confidence": "Medium",
+   "action": "Confirm model + full panic string",
+   "traces": "",
+   "source": "02_By_Generation"
+  },
+  {
+   "code": "0x20",
+   "decimal": 32,
+   "series": "Universal (13+)",
+   "path": "",
+   "component": "Charging Circuit / PMIC",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Inspect charging path, PMIC rails, and connector.",
+   "traces": "Main PMIC / Charging IC & VBUS input lines",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x40",
+   "decimal": 64,
+   "series": "Universal (13+)",
+   "path": "",
+   "component": "Gas Gauge / Battery Data",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Check battery connector, SWI trace, and test known-good battery.",
+   "traces": "Battery connector & SWI data communication lines",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x41",
+   "decimal": 65,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Battery Data (+ Extra Line)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Verify battery connector seating and SWI continuity.",
+   "traces": "Battery SWI data line + secondary sense line",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0xa1",
+   "decimal": 161,
+   "series": "MODEL-DEPENDENT",
+   "path": "",
+   "component": "Battery Sensor (TB0T / TB0V)",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Inspect R5040 and sense traces; often a board trace issue rather than battery.",
+   "traces": "NTC Resistor R5040 (10K) for LAT PA & battery thermistors",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0xa9",
+   "decimal": 169,
+   "series": "MODEL-DEPENDENT",
+   "path": "",
+   "component": "Battery Data / Temp Variant (TB0T/TB0V)",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Measure R5040 (10K) and check sense line continuity before replacing battery.",
+   "traces": "NTC Resistor R5040 (10K) & battery thermistor network",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x400",
+   "decimal": 1024,
+   "series": "13 Series",
+   "path": "",
+   "component": "Gyroscope / Sandwich",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Check for sandwich interposer separation (especially on 13 Mini after drops).",
+   "traces": "Gyroscope IC & interposer board-to-board pads",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x800",
+   "decimal": 2048,
+   "series": "13 Series",
+   "path": "",
+   "component": "Charge Port Flex",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Test with a known-good OEM charging port flex.",
+   "traces": "Charge port flex connector & barometer/mic lines on dock",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x1000",
+   "decimal": 4096,
+   "series": "13 Series",
+   "path": "",
+   "component": "Proximity / Front Sensor",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Inspect front sensor flex for tears or liquid damage.",
+   "traces": "Earpiece / front sensor flex & ALS/proximity I2C lines",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x1800",
+   "decimal": 6144,
+   "series": "13 Series",
+   "path": "",
+   "component": "Charge + Proximity (Dual)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test both charging port flex and front proximity flex.",
+   "traces": "Composite (0x800 + 0x1000): Dock flex + Front sensor flex",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x4000",
+   "decimal": 16384,
+   "series": "13 Series",
+   "path": "",
+   "component": "Battery Sensor",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Test R5030 resistance (10K) and verify continuity on NTC_RADIO_BB_SE_S2.",
+   "traces": "NTC Resistor R5030 (10K); Trace NTC_RADIO_BB_SE_S2",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x10000",
+   "decimal": 65536,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Power Button Flex",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Inspect and test replacement power button flex assembly.",
+   "traces": "Power button flex & thermal/flash sensor lines on flex",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x20000",
+   "decimal": 131072,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Gyroscope / Sandwich Separation",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Perform physical sandwich separation check and inspect interposer pads.",
+   "traces": "Interposer Board Layers / Shields & Gyro SPI bus",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x40000",
+   "decimal": 262144,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Charge Port / Battery Flex",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Test/replace OEM charging flex and inspect dock connector.",
+   "traces": "Charging port flex & dock barometer/mic sense lines",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x80000",
+   "decimal": 524288,
+   "series": "MODEL-DEPENDENT",
+   "path": "",
+   "component": "Proximity OR Charge Port (Model Dependent)",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Verify exact model first: test Proximity on 14 Pro; test Charge Port on 15–16.",
+   "traces": "14 Pro: Front sensor flex | 15–16 Series: Charge port flex",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0xc0000",
+   "decimal": 786432,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Proximity + Charge Port (Dual)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test both charging port flex and front proximity flex on 14 Pro.",
+   "traces": "Composite (0x40000 + 0x80000): Both flexes on 14 Pro",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x100000",
+   "decimal": 1048576,
+   "series": "Universal (13+)",
+   "path": "",
+   "component": "Power / Charge / Front Flex",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Check model mapping; inspect power button flex and board connector.",
+   "traces": "Power button flex (standard) or model-specific upper/lower flex",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x140000",
+   "decimal": 1310720,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Power + Charge Port (Dual)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test both power button flex and charging port flex on 14 Pro.",
+   "traces": "Composite (0x40000 + 0x100000): Power & Charge flexes",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x180000",
+   "decimal": 1572864,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Proximity + Power (Dual)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test both front proximity flex and power button flex on 14 Pro.",
+   "traces": "Composite (0x80000 + 0x100000): Proximity & Power flexes",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x1c0000",
+   "decimal": 1835008,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Charge + Power + Prox (Triple)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Isolate and test Charge, Power, and Proximity flexes sequentially.",
+   "traces": "Triple Fault (0x40000 + 0x80000 + 0x100000) on 14 Pro",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "series": "MODEL-DEPENDENT",
+   "path": "",
+   "component": "Front Sensor OR Wireless Coil",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Verify model: test front sensor on 14; test wireless coil flex on 15.",
+   "traces": "14 Series: Front sensor flex | 15 Series: Wireless charging coil",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x280000",
+   "decimal": 2621440,
+   "series": "MODEL-DEPENDENT",
+   "path": "",
+   "component": "Charge + Wireless (Dual)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test both charging port flex and rear wireless charging coil on 15 Series.",
+   "traces": "Composite (0x80000 + 0x200000) on 15 Series",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x300000",
+   "decimal": 3145728,
+   "series": "15 Pro / 16 Pro",
+   "path": "",
+   "component": "USB-C Port Flex",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Inspect USB-C flex and connector pins for corrosion, debris, or damage.",
+   "traces": "USB-C I/O Connector Flex (Math: Bit 21+22; Field: USB-C)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x380000",
+   "decimal": 3670016,
+   "series": "15 Pro / 16 Pro",
+   "path": "",
+   "component": "Charge + Baro + Compass (Multi)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test USB-C charge port multi-flex assembly (includes barometer/sensors).",
+   "traces": "Triple Bitmask (0x80000 + 0x100000 + 0x200000) on 15/16 Pro",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x400000",
+   "decimal": 4194304,
+   "series": "MODEL-DEPENDENT",
+   "path": "",
+   "component": "Wireless Charging Flex",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Inspect back wireless coil flex and connector for damage.",
+   "traces": "Wireless charging coil flex & rear thermistor/NFC lines",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x500000",
+   "decimal": 5242880,
+   "series": "14 Pro / Pro Max",
+   "path": "",
+   "component": "Battery / Taptic Engine",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Check battery connector, Taptic Engine flex, and lower board comms.",
+   "traces": "Composite (0x100000 + 0x400000): Battery & Taptic comms",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x600000",
+   "decimal": 6291456,
+   "series": "iPhone 18 & Duo",
+   "path": "",
+   "component": "Charging Flex / Barometer (18 & Duo)",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "18 & Duo: Test charging flex/barometer & U4400 traces (14–17: Prox + Wireless).",
+   "traces": "Charger IC (U4400); Traces PAC_WLCHGR_COIL1 & PAC_WLCHGR_COIL2",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x700000",
+   "decimal": 7340032,
+   "series": "15 Pro / 16 Pro",
+   "path": "",
+   "component": "Charge + Wireless (Triple Bitmask)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test both charging port flex and rear wireless charging flex.",
+   "traces": "Composite (0x100000 + 0x200000 + 0x400000) on 14/15 Pro",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x800000",
+   "decimal": 8388608,
+   "series": "iPhone 18 & Duo",
+   "path": "",
+   "component": "Wireless Charging Flex",
+   "composite": false,
+   "confidence": "unclassified",
+   "action": "Inspect rear wireless flex (especially after back glass repair) & check caps for shorts.",
+   "traces": "Wireless Coil & Caps C4438, C4441, C4439 (2.2uF); PP_VLCHGR_VBATT",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0xa00000",
+   "decimal": 10485760,
+   "series": "17 Series",
+   "path": "",
+   "component": "Front Sensor + Taptic (Dual)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test front sensor flex and Taptic Engine / lower interconnect on 17 Series.",
+   "traces": "Composite (0x200000 + 0x800000) on 17 Series",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0xe00000",
+   "decimal": 14680064,
+   "series": "iPhone 18 & Duo",
+   "path": "",
+   "component": "Charging + Wireless Flexes (Triple Fault)",
+   "composite": true,
+   "confidence": "unclassified",
+   "action": "Test both charging & wireless flexes simultaneously; check U4400 rail caps for shorts.",
+   "traces": "Triple Fault (0x600000 + 0x800000); U4400 caps C4400, C4412, C4461, C4464, C4465",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x600000",
+   "decimal": 6291456,
+   "series": "17 Series",
+   "path": "",
+   "component": "Tail Flex Cable",
+   "composite": false,
+   "confidence": "High",
+   "action": "Device may restart if tail flex is not installed",
+   "traces": "Tail Flex installed; compass + barometer on tail flex",
+   "source": "11_17Pro_Evidence"
+  },
+  {
+   "code": "0x800000",
+   "decimal": 8388608,
+   "series": "17 Series",
+   "path": "",
+   "component": "Wireless Charging Flex",
+   "composite": false,
+   "confidence": "High",
+   "action": "Device may restart if wireless flex is not installed",
+   "traces": "Wireless charging flex installed",
+   "source": "11_17Pro_Evidence"
+  }
+ ],
+ "unmapped": [
+  {
+   "code": "0x1000000",
+   "decimal": 16777216,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x2000000",
+   "decimal": 33554432,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x4000000",
+   "decimal": 67108864,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x8000000",
+   "decimal": 134217728,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x10000000",
+   "decimal": 268435456,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x20000000",
+   "decimal": 536870912,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x40000000",
+   "decimal": 1073741824,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  },
+  {
+   "code": "0x80000000",
+   "decimal": 2147483648,
+   "series": "Duo (bits 25–32)",
+   "path": "",
+   "component": "Not mapped in public logs",
+   "composite": false,
+   "confidence": "",
+   "action": "Check fold/hinge flex cables & secondary display sensors on Duo.",
+   "traces": "Upper 32-bit SMC sensor mask (Likely Duo hinge / secondary display)",
+   "source": "19_SMC_MASTER"
+  }
+ ],
+ "reference": [
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "context": "Model-dependent / context A",
+   "component": "Face ID / TrueDepth",
+   "confidence": "Reference",
+   "note": "Interpret code together with Model + SoC + Panic String + log context."
+  },
+  {
+   "code": "0x200000",
+   "decimal": 2097152,
+   "context": "Model-dependent / context B",
+   "component": "Wireless Charging (MagSafe/Qi)",
+   "confidence": "Reference",
+   "note": "Interpret code together with Model + SoC + Panic String + log context."
+  },
+  {
+   "code": "0x800000",
+   "decimal": 8388608,
+   "context": "Model-dependent / context A",
+   "component": "IR Camera / Dot Projector",
+   "confidence": "Reference",
+   "note": "Interpret code together with Model + SoC + Panic String + log context."
+  },
+  {
+   "code": "0x800000",
+   "decimal": 8388608,
+   "context": "Model-dependent / context B",
+   "component": "Audio DSP & Codec",
+   "confidence": "Reference",
+   "note": "Interpret code together with Model + SoC + Panic String + log context."
+  }
+ ],
+ "keywords": [
+  {
+   "keyword": "mic1 / Missing sensor: mic1",
+   "meaning": "Bottom microphone not responding",
+   "part": "Charging Port Flex (bottom mic)",
+   "action": "Replace Charge Port Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "mic2 / Missing sensor: mic2",
+   "meaning": "Microphone near flash / power area",
+   "part": "Power Button Flex",
+   "action": "Replace Power Button Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "mic3 / mic4",
+   "meaning": "Front or secondary mics",
+   "part": "Front Sensor or Charge Port area",
+   "action": "Check related flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "prs0 / Prs0 / Missing sensor: Prs0",
+   "meaning": "Barometer / pressure sensor missing",
+   "part": "Charging Port Flex (barometer)",
+   "action": "Replace Charge Port Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "TG0B / TG0V / TG1B",
+   "meaning": "Battery temperature / voltage data line",
+   "part": "Battery connector or battery itself",
+   "action": "Replace battery or clean connector",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "thermalmonitord + Missing sensor",
+   "meaning": "Thermal daemon cannot read a sensor",
+   "part": "Usually charge port / power / battery sensor",
+   "action": "Replace the flex indicated by the sensor name",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "SMC PANIC / BSC failure / Assertion Failed",
+   "meaning": "SMC lost communication with sensor(s)",
+   "part": "Sensor Array hex/decimal code tells which part",
+   "action": "Replace flex matching the code",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "OUTBOX1 not ready / OUTBOX not ready",
+   "meaning": "AOP or SMC mailbox communication failed",
+   "part": "Front Sensor, Charge Port, or related flex",
+   "action": "Replace Front Sensor or Charge Port Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "AOP PANIC",
+   "meaning": "Always-On Processor failure",
+   "part": "Proximity, ALS, mic, barometer, audio path",
+   "action": "Front Sensor Flex or Charge Port Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "AOP PANIC - Pressure Controller",
+   "meaning": "Barometer / pressure controller issue",
+   "part": "Charge Port Flex (barometer)",
+   "action": "Replace Charge Port Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "AOP PANIC - K2 / Bosch control channel",
+   "meaning": "Audio / vibration related AOP failure",
+   "part": "Charge Port Flex or audio path",
+   "action": "Replace Charge Port Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "AOP DATA ABORT",
+   "meaning": "AOP memory access error",
+   "part": "Often Front Sensor or related",
+   "action": "Front Sensor Flex first",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "AOP NMI POWER",
+   "meaning": "Non-maskable interrupt on AOP power",
+   "part": "Power delivery to AOP sensors",
+   "action": "Check power rails / flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "Ipulse / OUTBOX3 not ready",
+   "meaning": "AOP pulse / low-latency communication fail",
+   "part": "Front Sensor / Mic / Proximity",
+   "action": "Front Sensor Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "DCP PANIC",
+   "meaning": "Display Coprocessor failure",
+   "part": "Screen, display flex, True Tone, ALS",
+   "action": "Screen / Display flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "AppleDCPSynopsys / MIPIDSI",
+   "meaning": "Display interface controller panic",
+   "part": "Display panel or display connector",
+   "action": "Screen assembly",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "AppleSPMIController / aop-spmi",
+   "meaning": "SPMI bus communication error",
+   "part": "AOP side sensors — Charge Port, Battery, Power Button",
+   "action": "Charge Port / Battery / Power Flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "Request/Response header mismatch",
+   "meaning": "SPMI transaction failed",
+   "part": "Same as above — flex or connector",
+   "action": "Replace related flex",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "SEP monitor error / INACCESSIBLE SEP REGISTERS",
+   "meaning": "Secure Enclave inaccessible",
+   "part": "SEP / logic board",
+   "action": "Usually board-level (hard)",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "SEP ROM Boot Panic",
+   "meaning": "SEP ROM failed to boot / verify",
+   "part": "SEP ROM damage or communication",
+   "action": "Board-level / data recovery difficult",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "ANS2 / ANS / Recoverable Panic",
+   "meaning": "Apple NAND Storage controller issue",
+   "part": "NAND chip or its communication lines",
+   "action": "NAND / board-level",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "Unexpected link down / apcie / PRE_DETECT_QUIET",
+   "meaning": "PCIe link to NAND dropped",
+   "part": "NAND or PCIe path",
+   "action": "NAND related",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "nvme / NAND_FindFlashMedia",
+   "meaning": "NVMe / flash media failure",
+   "part": "Storage",
+   "action": "NAND / board",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "userspace watchdog timeout",
+   "meaning": "A userspace process stopped responding (180s typical)",
+   "part": "Depends on which service failed",
+   "action": "See specific service below",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "no successful checkins from thermalmonitord",
+   "meaning": "Thermal daemon hung or missing sensors",
+   "part": "Sensors (mic/prs/tg) or software",
+   "action": "Check missing sensor first, else software",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "no successful checkins from SpringBoard",
+   "meaning": "Home screen / UI process hung",
+   "part": "Often software; sometimes display",
+   "action": "Restore / update first",
+   "kind": "Software"
+  },
+  {
+   "keyword": "no successful checkins from wifid",
+   "meaning": "WiFi daemon hung",
+   "part": "WiFi/BT module or software",
+   "action": "Software first, then WiFi module",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "no successful checkins from logd",
+   "meaning": "Logging daemon hung",
+   "part": "Usually software",
+   "action": "Restore / update",
+   "kind": "Software"
+  },
+  {
+   "keyword": "no successful checkins from backboardd",
+   "meaning": "Backboard (display/UI server) hung",
+   "part": "Display or software",
+   "action": "Software or display related",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "Watchdog_Timeout (general)",
+   "meaning": "Hardware or process watchdog fired",
+   "part": "Depends on context",
+   "action": "Read full string",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "LLC double-bit cache ECC error / LLC Bus error",
+   "meaning": "Uncorrectable CPU cache error",
+   "part": "CPU / memory / logic board",
+   "action": "Board-level (difficult)",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "Kernel data abort",
+   "meaning": "CPU accessed invalid memory",
+   "part": "Software or board",
+   "action": "Software restore first",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "corrupt list around element",
+   "meaning": "Kernel data structure corruption",
+   "part": "Memory / software / board",
+   "action": "Software or board",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "refcount overflowed",
+   "meaning": "Kernel object reference count overflow",
+   "part": "Software / memory",
+   "action": "Software restore",
+   "kind": "Software"
+  },
+  {
+   "keyword": "initproc exited",
+   "meaning": "System init process crashed",
+   "part": "Serious software or board issue",
+   "action": "Software then board",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "A freed zone element has been modified",
+   "meaning": "Memory corruption (freed zone)",
+   "part": "Often CPU solder / board",
+   "action": "Board-level",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "CPU Machine Check / AppleARMPE",
+   "meaning": "CPU reported machine check exception",
+   "part": "Power / CPU / board",
+   "action": "Board-level",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "AppleOLYHAL / Timeout waiting for event",
+   "meaning": "PCIe event timeout",
+   "part": "Baseband or WiFi PCIe interface",
+   "action": "Baseband / WiFi related",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "apcie[0:wlan] / handleCompletionTimeout",
+   "meaning": "WiFi PCIe timeout",
+   "part": "WiFi module",
+   "action": "WiFi/BT module",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "busy timeout (IOKit / SIOEndpoint)",
+   "meaning": "Driver held registry lock too long",
+   "part": "Flex, accessory, or software hang",
+   "action": "Check recent hardware changes",
+   "kind": "Mixed"
+  },
+  {
+   "keyword": "AppleSocHot / hot hot hot",
+   "meaning": "SoC overheating detected",
+   "part": "CPU thermal / power issue",
+   "action": "Check cooling / power rails",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "Unexpected SoC watchdog reset",
+   "meaning": "SoC hardware watchdog reset",
+   "part": "Power / board",
+   "action": "Board-level",
+   "kind": "Board-level"
+  },
+  {
+   "keyword": "MTP PANIC / TOUCH_MGR",
+   "meaning": "Multi-Touch Processor / Touch Manager",
+   "part": "Touch / display related",
+   "action": "Screen / touch IC",
+   "kind": "Hardware"
+  },
+  {
+   "keyword": "i2c error / i2c0 / i2c1",
+   "meaning": "I2C bus communication failure",
+   "part": "Component on that I2C bus (needs schematic)",
+   "action": "Identify bus then component",
+   "kind": "Hardware"
+  }
+ ],
+ "contested": [
+  {
+   "keyword": "thermalmonitord",
+   "readings": [
+    {
+     "source": "panic",
+     "component": "Usually charge port / power / battery sensor",
+     "action": "Replace the flex indicated by the sensor name"
+    },
+    {
+     "source": "rffe",
+     "component": "QET7100, U_HBPAD (AFEM-8234/45), U_COUPLER",
+     "action": "Check QET_VPA_OUT (Diode 0.380–0.480V) & PP_VDD_MAIN on PA"
+    }
+   ]
+  }
+ ]
+}

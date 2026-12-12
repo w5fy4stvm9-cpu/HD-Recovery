@@ -17,6 +17,30 @@ class TestExtensions(unittest.TestCase):
         t=json.dumps({'os_version':'iOS 18'})+'\n'+json.dumps({'product':'iPhone12,1','panicString':'userspace watchdog timeout: thermalmonitord; Missing sensor(s): mic1'})
         d=x.panic_analysis(t);self.assertTrue(d['recognized']);self.assertIn('mic1',d['sensor_codes']);self.assertIn('thermalmonitord',[y['marker'] for y in d['hints']])
     def test_no_panic_false_positive(self):self.assertFalse(x.panic_analysis('baseband SEP watchdog in random report')['recognized'])
+    def test_panic_sensor_array_is_mapped_for_the_model_series(self):
+        log=json.dumps({'product':'iPhone18,1','panicString':'SMC PANIC - ASSERTION FAILED: SMC BSC failure sensor array : 0x0 0x600000'})
+        sensors=x.panic_analysis(log)['sensors']
+        self.assertEqual(sensors['series'],'17 Series')
+        self.assertEqual(sensors['sensor'][0]['series'][0]['component'],'Tail flex cable')
+        self.assertEqual(sensors['sensor'][0]['series'][0]['confidence'],'High')
+
+    def test_an_iboot_numeric_panic_is_not_read_as_a_sensor_code(self):
+        log=json.dumps({'product':'iPhone18,1','panicString':'iBoot Panic :190'})
+        sensors=x.panic_analysis(log)['sensors']
+        self.assertEqual(sensors['sensor'],[])
+        self.assertEqual(len(sensors['iboot']),1)
+
+    def test_a_code_the_workbook_gives_twice_is_not_answered(self):
+        log=json.dumps({'product':'iPhone18,1','panicString':'SMC PANIC sensor array : 0x0 0x800000'})
+        sensors=x.panic_analysis(log)['sensors']
+        self.assertEqual(sensors['sensor'][0]['state'],'contested')
+        self.assertEqual(len(sensors['sensor'][0]['reference']),2)
+
+    def test_thermalmonitord_is_reported_as_two_sources_disagreeing(self):
+        log=json.dumps({'product':'iPhone18,1','panicString':'userspace watchdog timeout: no successful checkins from thermalmonitord'})
+        sensors=x.panic_analysis(log)['sensors']
+        self.assertEqual(len(sensors['contested']),1)
+        self.assertEqual({item['source'] for item in sensors['contested'][0]['readings']},{'panic','rffe'})
     def test_one_device_required(self):
         with patch.object(x,'run',return_value='a'*40+'\n'+'b'*40):
             with self.assertRaises(ValueError):x.normal_id('root')

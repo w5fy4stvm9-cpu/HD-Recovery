@@ -40,6 +40,10 @@ def run_selftest(output: Path):
         c.require([item['key'] for item in backupdata_types.labelled()]==backupdata_types.keys() and len(backupdata_types.keys())==9,'The backup type table is incomplete')
         c.require(all(item['label'] for item in s.backup_types()),'The window does not offer every backup type')
         report['checks']['backup_types']=len(backupdata_types.keys())
+        import panicsensors
+        c.require(panicsensors.lookup(0x600000,'17 Series')['state']=='ready','The panic sensor table does not answer')
+        c.require(panicsensors.lookup(0x800000)['state']=='contested','A contradicted panic code must not be answered')
+        report['checks']['panic_sensors']=len(panicsensors.data()['rows'])
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11')
         f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)
         e=c.analyse(SYNTHETIC)
