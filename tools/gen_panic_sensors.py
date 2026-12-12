@@ -82,6 +82,9 @@ def build(panic_path, rf_path):
         if key in seen:
             return
         seen.add(key)
+        if not row['confidence']:
+            # The workbook has no label for this row. It is shown as unclassified, never blank.
+            row['confidence'] = 'unclassified'
         rows.append(row)
 
     section = ''

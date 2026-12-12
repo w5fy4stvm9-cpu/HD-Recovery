@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.7.0 — December 12, 2026
+The panic analyzer reads the sensor table, and says nothing where the workbook contradicts itself.
+
+### Panic Analyzer
+- Sensor codes from a panic log are mapped to a component for the model series: 0x600000 on a 17 Series is the tail flex cable, on an 18 / Duo it is the charging flex and barometer with the U4400 traces named.
+- The iPhone 18 and Duo rows are in, including the upper bits 25 to 32 that the workbook marks as not mapped: those show as not mapped and name no component.
+- Every row keeps the workbook's own label: High, Medium, Reference, or Unclassified where the workbook has no label. Nothing is inferred.
+- The layer is decided before anything is mapped. A sensor-array bitmask (hex or the large decimal), an iBoot panic number and a named sensor such as mic1 are three different tables. An iBoot number is never read as a sensor code, and a log carrying both answers each layer separately.
+- Where the workbook gives a code two readings, the panel says so and shows neither as the answer, naming the series it belongs to. The same holds where a code is model-dependent: the row is shown as a caution, not as a component.
+- thermalmonitord is contested between the panic workbook (a flex or sensor path) and the RFFE workbook (the PA and envelope tracker path). Both readings are shown; neither is chosen.
+- The 18 / Duo mapping sheet has no confidence column, so those rows carry the explicit Unclassified label rather than a blank slot.
+
+### Packaging
+- test_panicsensors joins the build's test list, and panic_sensors.json is bundled with the other data files.
+
 ## 1.6.0 — December 12, 2026
 The backup reader covers the data a technician actually asks for, and shows what it would give before it writes anything.
 

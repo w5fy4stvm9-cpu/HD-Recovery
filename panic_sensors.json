@@ -745,7 +745,7 @@
    "path": "",
    "component": "Charging Circuit / PMIC",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Inspect charging path, PMIC rails, and connector.",
    "traces": "Main PMIC / Charging IC & VBUS input lines",
    "source": "19_SMC_MASTER"
@@ -757,7 +757,7 @@
    "path": "",
    "component": "Gas Gauge / Battery Data",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Check battery connector, SWI trace, and test known-good battery.",
    "traces": "Battery connector & SWI data communication lines",
    "source": "19_SMC_MASTER"
@@ -769,7 +769,7 @@
    "path": "",
    "component": "Battery Data (+ Extra Line)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Verify battery connector seating and SWI continuity.",
    "traces": "Battery SWI data line + secondary sense line",
    "source": "19_SMC_MASTER"
@@ -781,7 +781,7 @@
    "path": "",
    "component": "Battery Sensor (TB0T / TB0V)",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Inspect R5040 and sense traces; often a board trace issue rather than battery.",
    "traces": "NTC Resistor R5040 (10K) for LAT PA & battery thermistors",
    "source": "19_SMC_MASTER"
@@ -793,7 +793,7 @@
    "path": "",
    "component": "Battery Data / Temp Variant (TB0T/TB0V)",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Measure R5040 (10K) and check sense line continuity before replacing battery.",
    "traces": "NTC Resistor R5040 (10K) & battery thermistor network",
    "source": "19_SMC_MASTER"
@@ -805,7 +805,7 @@
    "path": "",
    "component": "Gyroscope / Sandwich",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Check for sandwich interposer separation (especially on 13 Mini after drops).",
    "traces": "Gyroscope IC & interposer board-to-board pads",
    "source": "19_SMC_MASTER"
@@ -817,7 +817,7 @@
    "path": "",
    "component": "Charge Port Flex",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test with a known-good OEM charging port flex.",
    "traces": "Charge port flex connector & barometer/mic lines on dock",
    "source": "19_SMC_MASTER"
@@ -829,7 +829,7 @@
    "path": "",
    "component": "Proximity / Front Sensor",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Inspect front sensor flex for tears or liquid damage.",
    "traces": "Earpiece / front sensor flex & ALS/proximity I2C lines",
    "source": "19_SMC_MASTER"
@@ -841,7 +841,7 @@
    "path": "",
    "component": "Charge + Proximity (Dual)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test both charging port flex and front proximity flex.",
    "traces": "Composite (0x800 + 0x1000): Dock flex + Front sensor flex",
    "source": "19_SMC_MASTER"
@@ -853,7 +853,7 @@
    "path": "",
    "component": "Battery Sensor",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test R5030 resistance (10K) and verify continuity on NTC_RADIO_BB_SE_S2.",
    "traces": "NTC Resistor R5030 (10K); Trace NTC_RADIO_BB_SE_S2",
    "source": "19_SMC_MASTER"
@@ -865,7 +865,7 @@
    "path": "",
    "component": "Power Button Flex",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Inspect and test replacement power button flex assembly.",
    "traces": "Power button flex & thermal/flash sensor lines on flex",
    "source": "19_SMC_MASTER"
@@ -877,7 +877,7 @@
    "path": "",
    "component": "Gyroscope / Sandwich Separation",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Perform physical sandwich separation check and inspect interposer pads.",
    "traces": "Interposer Board Layers / Shields & Gyro SPI bus",
    "source": "19_SMC_MASTER"
@@ -889,7 +889,7 @@
    "path": "",
    "component": "Charge Port / Battery Flex",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test/replace OEM charging flex and inspect dock connector.",
    "traces": "Charging port flex & dock barometer/mic sense lines",
    "source": "19_SMC_MASTER"
@@ -901,7 +901,7 @@
    "path": "",
    "component": "Proximity OR Charge Port (Model Dependent)",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Verify exact model first: test Proximity on 14 Pro; test Charge Port on 15–16.",
    "traces": "14 Pro: Front sensor flex | 15–16 Series: Charge port flex",
    "source": "19_SMC_MASTER"
@@ -913,7 +913,7 @@
    "path": "",
    "component": "Proximity + Charge Port (Dual)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test both charging port flex and front proximity flex on 14 Pro.",
    "traces": "Composite (0x40000 + 0x80000): Both flexes on 14 Pro",
    "source": "19_SMC_MASTER"
@@ -925,7 +925,7 @@
    "path": "",
    "component": "Power / Charge / Front Flex",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Check model mapping; inspect power button flex and board connector.",
    "traces": "Power button flex (standard) or model-specific upper/lower flex",
    "source": "19_SMC_MASTER"
@@ -937,7 +937,7 @@
    "path": "",
    "component": "Power + Charge Port (Dual)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test both power button flex and charging port flex on 14 Pro.",
    "traces": "Composite (0x40000 + 0x100000): Power & Charge flexes",
    "source": "19_SMC_MASTER"
@@ -949,7 +949,7 @@
    "path": "",
    "component": "Proximity + Power (Dual)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test both front proximity flex and power button flex on 14 Pro.",
    "traces": "Composite (0x80000 + 0x100000): Proximity & Power flexes",
    "source": "19_SMC_MASTER"
@@ -961,7 +961,7 @@
    "path": "",
    "component": "Charge + Power + Prox (Triple)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Isolate and test Charge, Power, and Proximity flexes sequentially.",
    "traces": "Triple Fault (0x40000 + 0x80000 + 0x100000) on 14 Pro",
    "source": "19_SMC_MASTER"
@@ -973,7 +973,7 @@
    "path": "",
    "component": "Front Sensor OR Wireless Coil",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Verify model: test front sensor on 14; test wireless coil flex on 15.",
    "traces": "14 Series: Front sensor flex | 15 Series: Wireless charging coil",
    "source": "19_SMC_MASTER"
@@ -985,7 +985,7 @@
    "path": "",
    "component": "Charge + Wireless (Dual)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test both charging port flex and rear wireless charging coil on 15 Series.",
    "traces": "Composite (0x80000 + 0x200000) on 15 Series",
    "source": "19_SMC_MASTER"
@@ -997,7 +997,7 @@
    "path": "",
    "component": "USB-C Port Flex",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Inspect USB-C flex and connector pins for corrosion, debris, or damage.",
    "traces": "USB-C I/O Connector Flex (Math: Bit 21+22; Field: USB-C)",
    "source": "19_SMC_MASTER"
@@ -1009,7 +1009,7 @@
    "path": "",
    "component": "Charge + Baro + Compass (Multi)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test USB-C charge port multi-flex assembly (includes barometer/sensors).",
    "traces": "Triple Bitmask (0x80000 + 0x100000 + 0x200000) on 15/16 Pro",
    "source": "19_SMC_MASTER"
@@ -1021,7 +1021,7 @@
    "path": "",
    "component": "Wireless Charging Flex",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Inspect back wireless coil flex and connector for damage.",
    "traces": "Wireless charging coil flex & rear thermistor/NFC lines",
    "source": "19_SMC_MASTER"
@@ -1033,7 +1033,7 @@
    "path": "",
    "component": "Battery / Taptic Engine",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Check battery connector, Taptic Engine flex, and lower board comms.",
    "traces": "Composite (0x100000 + 0x400000): Battery & Taptic comms",
    "source": "19_SMC_MASTER"
@@ -1045,7 +1045,7 @@
    "path": "",
    "component": "Charging Flex / Barometer (18 & Duo)",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "18 & Duo: Test charging flex/barometer & U4400 traces (14–17: Prox + Wireless).",
    "traces": "Charger IC (U4400); Traces PAC_WLCHGR_COIL1 & PAC_WLCHGR_COIL2",
    "source": "19_SMC_MASTER"
@@ -1057,7 +1057,7 @@
    "path": "",
    "component": "Charge + Wireless (Triple Bitmask)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test both charging port flex and rear wireless charging flex.",
    "traces": "Composite (0x100000 + 0x200000 + 0x400000) on 14/15 Pro",
    "source": "19_SMC_MASTER"
@@ -1069,7 +1069,7 @@
    "path": "",
    "component": "Wireless Charging Flex",
    "composite": false,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Inspect rear wireless flex (especially after back glass repair) & check caps for shorts.",
    "traces": "Wireless Coil & Caps C4438, C4441, C4439 (2.2uF); PP_VLCHGR_VBATT",
    "source": "19_SMC_MASTER"
@@ -1081,7 +1081,7 @@
    "path": "",
    "component": "Front Sensor + Taptic (Dual)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test front sensor flex and Taptic Engine / lower interconnect on 17 Series.",
    "traces": "Composite (0x200000 + 0x800000) on 17 Series",
    "source": "19_SMC_MASTER"
@@ -1093,7 +1093,7 @@
    "path": "",
    "component": "Charging + Wireless Flexes (Triple Fault)",
    "composite": true,
-   "confidence": "",
+   "confidence": "unclassified",
    "action": "Test both charging & wireless flexes simultaneously; check U4400 rail caps for shorts.",
    "traces": "Triple Fault (0x600000 + 0x800000); U4400 caps C4400, C4412, C4461, C4464, C4465",
    "source": "19_SMC_MASTER"

@@ -16,7 +16,7 @@ import re
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / 'panic_sensors.json'
-ORDER = {'High': 3, 'Medium': 2, 'Reference': 1, '': 0}
+ORDER = {'High': 3, 'Medium': 2, 'Reference': 1, 'unclassified': 0, '': 0}
 _cache = {}
 
 
@@ -176,6 +176,8 @@ def analyse(text, product=''):
                                 'note': 'iBoot panic numbers are a separate table and are not sensor codes.'})
     names = list(layers['named'])
     for name in mentioned(text):
+        if layers['sensor'] and ('sensor array' in name or name.startswith('smc panic')):
+            continue
         if name not in [item.lower() for item in names]:
             names.append(name)
     for name in names:

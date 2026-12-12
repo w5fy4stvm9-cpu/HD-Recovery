@@ -1,4 +1,4 @@
-# SRecovery 1.6.0 — validation
+# SRecovery 1.7.0 — validation
 
 ## 1.6.0 — the backup reader covers photos, messages, calls, Safari, notes and calendar
 

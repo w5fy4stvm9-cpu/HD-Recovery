@@ -95,12 +95,13 @@ class TestData(unittest.TestCase):
     def test_every_row_carries_its_series_and_a_known_label(self):
         for row in panicsensors.data()['rows']:
             self.assertTrue(row['series'], row)
-            self.assertIn(row['confidence'], ('High', 'Medium', 'Reference', ''), row)
+            self.assertIn(row['confidence'], ('High', 'Medium', 'Reference', 'unclassified'), row)
 
-    def test_the_18_and_duo_rows_are_present(self):
+    def test_the_18_and_duo_rows_are_present_and_labelled(self):
         rows = [row for row in panicsensors.data()['rows'] if row['series'] == 'iPhone 18 & Duo']
         self.assertTrue(rows)
         self.assertTrue(all(row['component'] for row in rows))
+        self.assertTrue(all(row['confidence'] == 'unclassified' for row in rows))
 
     def test_the_module_cannot_reach_the_restore_path(self):
         from pathlib import Path

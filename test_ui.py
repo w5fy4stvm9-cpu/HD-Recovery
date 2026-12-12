@@ -4,6 +4,8 @@ from playwright.sync_api import sync_playwright
 from app import Studio, ui_html
 from test_backupdata import build_backup
 from test_backup_types import add_rows, make_sms, make_calls
+import json as _json
+from extensions import panic_analysis
 import os
 import tempfile
 _tmp=tempfile.TemporaryDirectory()
@@ -77,6 +79,19 @@ with sync_playwright() as pw:
     assert p.locator('.contact-row').count()==3
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     assert p.locator('[data-restore]').first.is_disabled(), 'reading a backup must not unlock a restore'
+    # Panic sensor panel: a sensor-array code is mapped for the series, an iBoot number is not.
+    sensor_payload=panic_analysis(_json.dumps({'product':'iPhone18,1','panicString':'SMC PANIC - ASSERTION FAILED: SMC BSC failure sensor array : 0x0 0x600000'}))
+    p.locator('[data-page=panic]').click()
+    p.evaluate("(payload)=>{const prev=window.pywebview.api.state;window.pywebview.api.state=async()=>{const s=await prev();return {...s,tools:{...s.tools,panic:payload},busy:false}}}",sensor_payload)
+    p.wait_for_selector('[data-panic-result] .sensor-card')
+    panel=p.locator('[data-panic-result]').inner_text()
+    assert 'Tail flex cable' in panel and '0x600000' in panel and '17 Series' in panel, panel
+    assert 'High' in panel
+    iboot_payload=panic_analysis(_json.dumps({'product':'iPhone18,1','panicString':'iBoot Panic :190'}))
+    p.evaluate("(payload)=>{const prev=window.pywebview.api.state;window.pywebview.api.state=async()=>{const s=await prev();return {...s,tools:{...s.tools,panic:payload},busy:false}}}",iboot_payload)
+    p.wait_for_function("document.querySelector('[data-panic-result]').textContent.includes('190')")
+    assert p.locator('[data-panic-result] .sensor-card').count()==0, 'an iBoot number must not render a sensor card'
+    assert 'iBoot panic number' in p.locator('[data-panic-result]').inner_text()
     # The expanded reader: one checkbox per type, the size and count before anything is written,
     # then one folder per type inside a single job folder.
     p.locator('[data-page=backup]').click()
@@ -114,6 +129,11 @@ with sync_playwright() as pw:
     leaks=p.evaluate("window.__bidiLeaks('[data-backup-estimate-result]')")
     assert leaks==[], leaks
     leaks=p.evaluate("window.__bidiLeaks('[data-backup-export-result]')")
+    assert leaks==[], leaks
+    p.evaluate("(payload)=>{const prev=window.pywebview.api.state;window.pywebview.api.state=async()=>{const s=await prev();return {...s,tools:{...s.tools,panic:payload},busy:false}}}",sensor_payload)
+    p.locator('[data-page=panic]').click()
+    p.wait_for_selector('[data-panic-result] .sensor-card')
+    leaks=p.evaluate("window.__bidiLeaks('[data-panic-result]')")
     assert leaks==[], leaks
     assert 'الصور والفيديو' in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
