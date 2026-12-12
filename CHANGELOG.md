@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.3 — December 12, 2026
 Log check: paste a restore log and see where it stopped.
 
 ### Log check view

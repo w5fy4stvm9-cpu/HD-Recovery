@@ -1,4 +1,13 @@
-# SRecovery 1.4.2 — validation
+# SRecovery 1.4.3 — validation
+
+## 1.4.3 — log check, and the data files that were missing from the package
+
+- 158 source unittest tests passed on Linux: the 1.4.2 set plus tests for the checkpoint data (every entry marked as identifier, identifier+gloss or prose; identifiers verbatim and never a catalogue key; prose present in translations.json in all four languages).
+- Chromium/Playwright integration passed: 16 sections, live Python bridge, the log check walks a pasted log in order, marks the stop point, hands its error to the Errors view, and a log check cannot unlock a restore; no JavaScript errors.
+- 247 log-grounded checkpoints kept from Apple_Checkpoints_PRO_Edition_v69_UPDATED, with the workbook's Standard, Deep-Inferred, New 2026 and Predicted rows excluded and counted: 65 identifiers verbatim, 106 identifier with a gloss, 76 prose. 220 strings translated into ru, en, zh and ar.
+- error_codes.json and checkpoints.json were missing from the PyInstaller data list in BUILD_EXE.cmd and nothing copied them next to the exe, so the Errors view had no data in the packaged build. Both are bundled now, and the packaged self-test loads them (errorcodes.lookup and logcheck.walk) and fails the build when either one does not answer.
+- Windows workflow on feat/log-check built the EXE, the Setup and SHA256SUMS.txt and passed the packaged self-test with the two new resource checks (run 48944401976). The publish step ran on main only.
+- Still not validated: a real iPhone restore, Apple USB, a native WebView2 window on Windows, and clean install/uninstall on a technician's PC.
 
 ## 1.4.2 — Apple signing gate and one string catalogue
 

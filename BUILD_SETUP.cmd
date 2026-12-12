@@ -5,7 +5,7 @@ set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 set "SETUPLOG=%CD%\build-setup.log"
 set "SETUP=%CD%\release\HDRecovery_Setup.exe"
-echo HD Recovery 1.4.2 - Windows x64 setup build
+echo HD Recovery 1.4.3 - Windows x64 setup build
 call "%~dp0BUILD_EXE.cmd" /batch
 if errorlevel 1 goto failed
 call :findcompiler
