@@ -7,6 +7,7 @@ import core as c
 import extensions as x
 import i18n
 import errorcodes
+import logcheck
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -343,6 +344,11 @@ class Studio:
         with self._lock:
             language=self._language
         return errorcodes.lookup(text,language)
+    def log_walk(self,text):
+        """Log check view: read only, so a pasted log can never change a restore."""
+        with self._lock:
+            language=self._language
+        return logcheck.walk(text,language)
     def open_release_page(self):
         with self._lock:
             if self._busy:return {'ok':False}

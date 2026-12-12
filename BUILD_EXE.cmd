@@ -7,7 +7,7 @@ set "PY="
 set "LOG=%CD%\build-exe.log"
 set "VENV=%CD%\.build-venv"
 set "EXE=%CD%\dist\HDRecovery.exe"
-echo HD Recovery 1.4.2 - Windows x64 build
+echo HD Recovery 1.4.3 - Windows x64 build
 where py >nul 2>nul
 if not errorlevel 1 (
   py -3.13 -c "import sys,struct; assert sys.platform=='win32' and struct.calcsize('P')==8" >nul 2>nul
@@ -31,14 +31,14 @@ set "VPY=%VENV%\Scripts\python.exe"
 echo Installing build dependencies. Internet required.
 "%VPY%" -m pip install -r requirements.txt "pyinstaller>=6.12,<7" >"%LOG%" 2>&1
 if errorlevel 1 goto failed
-"%VPY%" -m unittest test_core test_tss test_studio test_localization test_extensions test_release test_errors >>"%LOG%" 2>&1
+"%VPY%" -m unittest test_core test_tss test_studio test_localization test_extensions test_release test_errors test_logcheck >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
 "%VPY%" -m pip freeze > build-dependencies.txt
 if errorlevel 1 goto failed
 if exist "%EXE%" del /q "%EXE%"
 if exist "%EXE%" goto failed
 echo Compiling one-file Windows EXE. See build-exe.log for details.
-"%VPY%" -m PyInstaller --noconfirm --clean --windowed --onefile --noupx --name HDRecovery --icon app.ico --version-file version_info.txt --collect-all webview --collect-all pythonnet --collect-all clr_loader --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide2 --exclude-module PySide6 --add-data "ui.html;." --add-data "agreement.txt;." --add-data "agreement.en.txt;." --add-data "agreement.zh.txt;." --add-data "agreement.ar.txt;." --add-data "translations.json;." --add-data "release_config.json;." --add-data "build_engine.sh;." --add-data "README.md;." app.py >>"%LOG%" 2>&1
+"%VPY%" -m PyInstaller --noconfirm --clean --windowed --onefile --noupx --name HDRecovery --icon app.ico --version-file version_info.txt --collect-all webview --collect-all pythonnet --collect-all clr_loader --exclude-module PyQt5 --exclude-module PyQt6 --exclude-module PySide2 --exclude-module PySide6 --add-data "ui.html;." --add-data "agreement.txt;." --add-data "agreement.en.txt;." --add-data "agreement.zh.txt;." --add-data "agreement.ar.txt;." --add-data "translations.json;." --add-data "error_codes.json;." --add-data "checkpoints.json;." --add-data "release_config.json;." --add-data "build_engine.sh;." --add-data "README.md;." app.py >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
 if not exist "%EXE%" goto failed
 echo Running packaged EXE self-test (no USB or internet).
@@ -46,7 +46,7 @@ if exist "%CD%\dist\self-test.json" del /q "%CD%\dist\self-test.json"
 start "" /wait "%EXE%" --self-test "%CD%\dist\self-test.json"
 if errorlevel 1 goto failed
 if not exist "%CD%\dist\self-test.json" goto failed
-"%VPY%" -c "import json; d=json.load(open(r'dist/self-test.json',encoding='utf-8')); assert d['ok'] is True and d['frozen'] is True and d['version']=='1.4.2' and d['platform']=='nt'; print(d)" >>"%LOG%" 2>&1
+"%VPY%" -c "import json; d=json.load(open(r'dist/self-test.json',encoding='utf-8')); assert d['ok'] is True and d['frozen'] is True and d['version']=='1.4.3' and d['platform']=='nt'; print(d)" >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
 "%VPY%" collect_licenses.py >>"%LOG%" 2>&1
 if errorlevel 1 goto failed

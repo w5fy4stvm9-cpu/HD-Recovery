@@ -31,7 +31,7 @@ class TestCatalog(unittest.TestCase):
 
     def test_every_string_shown_by_code_is_in_the_catalog(self):
         missing = []
-        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py'):
+        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py', 'logcheck.py'):
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Call):
@@ -70,6 +70,32 @@ class TestCatalog(unittest.TestCase):
         gaps = sorted((key, code) for key in keys for code in ('en', 'zh', 'ar')
                       if not str(CATALOG['strings'][key].get(code, '')).strip())
         self.assertEqual(gaps, [], f'untranslated error code strings: {gaps[:5]}')
+
+    def test_every_checkpoint_string_is_in_the_catalog(self):
+        """The checkpoint data carries catalogue keys for prose and verbatim identifiers."""
+        data = json.loads((c.BASE / 'checkpoints.json').read_text(encoding='utf-8'))
+        keys = set()
+        for entry in data['checkpoints'].values():
+            if entry.get('kind') != 'identifier' and entry.get('gloss'):
+                keys.add(entry['gloss'])
+            for field in ('category', 'confidence'):
+                if entry.get(field):
+                    keys.add(entry[field])
+        for row in data['collisions']:
+            keys.update(value for value in (row.get('kernel'), row.get('baseband')) if value)
+        for row in data['bridge']:
+            keys.update(value for field in ('progress', 'domain', 'how', 'confidence')
+                        if (value := row.get(field)))
+        missing = sorted(key for key in keys if key not in CATALOG['strings'])
+        self.assertEqual(missing, [], f'checkpoints.json strings missing from translations.json: {missing[:5]}')
+        gaps = sorted((key, code) for key in keys for code in ('en', 'zh', 'ar')
+                      if not str(CATALOG['strings'][key].get(code, '')).strip())
+        self.assertEqual(gaps, [], f'untranslated checkpoint strings: {gaps[:5]}')
+        for entry in data['checkpoints'].values():
+            if entry.get('kind') == 'identifier':
+                self.assertEqual(entry['function'], entry['identifier'])
+                self.assertNotIn(entry['function'], CATALOG['strings'],
+                                 'an identifier is never a catalogue key')
 
     def test_russian_direction_and_fallback(self):
         self.assertEqual(i18n.direction('ar'), 'rtl')

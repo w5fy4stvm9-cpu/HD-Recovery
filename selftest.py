@@ -19,9 +19,15 @@ def run_selftest(output: Path):
     try:
         from app import Studio, LANGUAGES, AGREEMENT_VERSION
         s=Studio()
-        for name in ('ui.html','translations.json','release_config.json','build_engine.sh','README.md','agreement.txt','agreement.en.txt','agreement.zh.txt','agreement.ar.txt'):
+        for name in ('ui.html','translations.json','release_config.json','build_engine.sh','README.md','agreement.txt','agreement.en.txt','agreement.zh.txt','agreement.ar.txt','error_codes.json','checkpoints.json'):
             c.require((c.BASE/name).stat().st_size>0,'Missing resource: '+name)
         report['checks']['resources']=True
+        import errorcodes, logcheck
+        c.require(bool(errorcodes.lookup('4013','en')['codes']),'Error code data does not answer')
+        report['checks']['error_codes']=True
+        walk=logcheck.walk('Checkpoint FAILURE id: 0x6A6 result=100: failed to install splat\n','en')
+        c.require(walk['stopped']['code']=='0x06A6','Checkpoint data does not answer')
+        report['checks']['checkpoints']=True
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11')
         f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)
         e=c.analyse(SYNTHETIC)
