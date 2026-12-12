@@ -96,7 +96,11 @@ jobs:
           if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw "core.py VERSION is not x.y.z: $version" }
           $tag = "v$version"
           gh api "repos/${{ github.repository }}/git/ref/tags/$tag" *> $null
-          if ($LASTEXITCODE -eq 0) {
+          $found = ($LASTEXITCODE -eq 0)
+          # A missing tag makes gh exit 1, and GitHub's pwsh wrapper ends the
+          # step with $LASTEXITCODE, so the branch that publishes must clear it.
+          $LASTEXITCODE = 0
+          if ($found) {
             Write-Host "version ${version}, tag ${tag} already exists, so there is nothing to publish. Skipping."
             "exists=true" >> $env:GITHUB_OUTPUT
           } else {
