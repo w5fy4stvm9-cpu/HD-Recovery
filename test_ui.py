@@ -72,7 +72,28 @@ with sync_playwright() as pw:
     accounts=p.locator('[data-accounts-result]').inner_text()
     assert 'owner@gmail.com' in accounts and 'Ahmed Hassan' in accounts
     assert p.locator('.contact-row').count()==3
+    assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     assert p.locator('[data-restore]').first.is_disabled(), 'reading a backup must not unlock a restore'
+    # Arabic: every run of digits and Latin identifiers must sit in its own LTR isolation,
+    # or the bidi algorithm reorders a phone number and the technician reads it wrong.
+    p.evaluate("window.__bidiLeaks=(sel)=>{const root=document.querySelector(sel);if(!root)return ['no such element: '+sel];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
+               "while(w.nextNode()){const n=w.currentNode;if(!/[0-9]/.test(n.textContent))continue;const el=n.parentElement;if(!el)continue;"
+               "if(el.closest('bdi[dir=ltr],[dir=ltr],pre,.console-out,.log,.utility-result,script,style'))continue;"
+               "bad.push(n.textContent.trim().slice(0,40))}return bad}")
+    p.locator('.top [data-lang=ar]').click()
+    p.wait_for_function("document.documentElement.dir==='rtl'")
+    p.locator('[data-page=backup]').click()
+    p.wait_for_selector('.contact-row')
+    leaks=p.evaluate("window.__bidiLeaks('[data-accounts-result]')")
+    assert leaks==[], leaks
+    assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
+    p.locator('[data-page=logcheck]').click()
+    p.fill('#log-input','Product BuildVersion: 21C62\nCheckpoint FAILURE id: 0x6B4 result=1113: failed to restore APFS image\n')
+    p.locator('[data-log-check]').click(); p.wait_for_selector('.log-row')
+    leaks=p.evaluate("window.__bidiLeaks('[data-log-result]')")
+    assert leaks==[], leaks
+    p.locator('.top [data-lang=en]').click()
+    p.wait_for_function("document.documentElement.dir==='ltr'")
     p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]');assert 'irreversible data loss' in p.locator('#agreement-copy').inner_text();assert not p.locator('#agreement-accept').is_visible();p.locator('#agreement-close').click()
     for lang,label,dir,token in [('en','Settings','ltr','irreversible data loss'),('zh','设置','ltr','不可逆'),('ar','الإعدادات','rtl','لا رجعة فيه'),('ru','Настройки','ltr','необратимой потере')]:
         p.locator('.top [data-lang='+lang+']').click()
