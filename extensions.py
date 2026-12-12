@@ -3,8 +3,8 @@ import re, json, os, time, subprocess, plistlib, zipfile, shutil, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 import core as c
-import panicsensors
-from i18n import t
+import panicsensors, panic_terms
+from i18n import t, get_language
 
 # Diagnostic hints, not a component-level diagnosis.
 RULES={
@@ -48,7 +48,7 @@ def panic_analysis(text):
     hints=[{'marker':marker,'hint':t(hint),'hint_key':hint} for marker,hint in PANIC_RULES if re.search(r'(?i)(?<!\w)'+re.escape(marker)+r'(?!\w)',panic)]
     sensors=re.findall(r'(?i)missing sensor\(s\)\s*:\s*([A-Za-z0-9_, -]{1,100})',panic)
     return {'recognized':True,'product':product,'version':version,'hints':hints,'sensor_codes':sensors[:5],
-            'sensors':panicsensors.analyse(panic,product),
+            'sensors':panic_terms.decorate(panicsensors.analyse(panic,product),get_language()),
             'note':t('Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'),'note_key':'Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'}
 
 def tool(root,name):

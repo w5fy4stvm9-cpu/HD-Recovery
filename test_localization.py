@@ -8,6 +8,10 @@ from app import Studio, LANGUAGES, DEFAULT_LANGUAGE, AGREEMENT_VERSION
 
 CATALOG = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))
 
+# Every language the catalogue declares must be complete; adding a language adds it here too.
+# The source language is carried by the key itself, so it is not a value column.
+SOURCE = CATALOG.get('source', 'ru')
+REQUIRED = tuple(entry['code'] for entry in CATALOG['languages'] if entry['code'] != SOURCE)
 
 class TestCatalog(unittest.TestCase):
     def test_languages_come_from_the_file(self):
@@ -67,7 +71,7 @@ class TestCatalog(unittest.TestCase):
                         keys.add(domain[field])
         missing = sorted(key for key in keys if key not in CATALOG['strings'])
         self.assertEqual(missing, [], f'error_codes.json strings missing from translations.json: {missing[:5]}')
-        gaps = sorted((key, code) for key in keys for code in ('en', 'zh', 'ar')
+        gaps = sorted((key, code) for key in keys for code in REQUIRED
                       if not str(CATALOG['strings'][key].get(code, '')).strip())
         self.assertEqual(gaps, [], f'untranslated error code strings: {gaps[:5]}')
 
@@ -88,7 +92,7 @@ class TestCatalog(unittest.TestCase):
                         if (value := row.get(field)))
         missing = sorted(key for key in keys if key not in CATALOG['strings'])
         self.assertEqual(missing, [], f'checkpoints.json strings missing from translations.json: {missing[:5]}')
-        gaps = sorted((key, code) for key in keys for code in ('en', 'zh', 'ar')
+        gaps = sorted((key, code) for key in keys for code in REQUIRED
                       if not str(CATALOG['strings'][key].get(code, '')).strip())
         self.assertEqual(gaps, [], f'untranslated checkpoint strings: {gaps[:5]}')
         for entry in data['checkpoints'].values():
@@ -118,7 +122,7 @@ class TestCatalog(unittest.TestCase):
             if not values:
                 gaps.append((item['key'], item['label']))
                 continue
-            gaps.extend((item['key'], code) for code in ('en', 'zh', 'ar')
+            gaps.extend((item['key'], code) for code in REQUIRED
                         if not str(values.get(code, '')).strip())
         self.assertEqual(gaps, [], f'type labels missing from translations.json: {gaps[:5]}')
         self.assertEqual([item['key'] for item in backupdata_types.labelled()], backupdata_types.keys())
@@ -213,6 +217,44 @@ class TestRuntime(unittest.TestCase):
             return error
         raise AssertionError('expected a ValueError')
 
+
+# A panic term is read by a technician, so a translation that loses an identifier
+# sends them to the wrong part. Identifiers stay byte for byte in every language.
+IDENTIFIER = re.compile(r'0x[0-9A-Fa-f]+|\b[A-Z]{1,5}[_0-9][A-Z0-9_./-]*\b|\b\d+\.\d+\b')
+PANIC_TERMS = json.loads((c.BASE / 'panic_sensors_i18n.json').read_text(encoding='utf-8'))
+
+
+class TestPanicTerms(unittest.TestCase):
+    def test_every_row_carries_every_language(self):
+        gaps = []
+        for key, row in PANIC_TERMS['rows'].items():
+            if row.get('identifier'):
+                continue
+            for code in REQUIRED:
+                if not str(row.get(code, '')).strip():
+                    gaps.append((key[:50], code))
+        self.assertEqual(gaps, [], f'panic terms missing a language: {gaps[:5]}')
+
+    def test_no_translation_loses_an_identifier(self):
+        lost = []
+        for key, row in PANIC_TERMS['rows'].items():
+            if row.get('identifier'):
+                continue
+            needed = set(IDENTIFIER.findall(key))
+            for code in REQUIRED:
+                missing = needed - set(IDENTIFIER.findall(row.get(code, '')))
+                if missing:
+                    lost.append((key[:50], code, sorted(missing)))
+        self.assertEqual(lost, [], f'identifiers lost in translation: {lost[:5]}')
+
+    def test_an_identifier_row_is_never_translated(self):
+        """An identifier is shown as written; the workbook's placeholders never reach the screen."""
+        for key, row in PANIC_TERMS['rows'].items():
+            if not row.get('identifier'):
+                continue
+            self.assertEqual(row['en'], key)
+            for code in ('es', 'pt', 'vi'):
+                self.assertNotIn(code, row, f'{key[:40]} is an identifier and must not carry {code}')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

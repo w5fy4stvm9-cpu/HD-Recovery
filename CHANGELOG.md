@@ -1,3 +1,18 @@
+## 1.9.0 — December 12, 2026
+Seven interface languages, and the panic result reads in the one the technician chose while the workbook's English stays beside it.
+
+### Seven interface languages
+- Spanish (neutral Latin American), Portuguese (Brazilian) and Vietnamese join English, Arabic, Russian and Chinese. Arabic stays the only right-to-left language.
+- The language control is one segmented group instead of seven loose buttons: it holds seven chips in a single row at 296px, and no chip wraps at 1024px wide.
+- Every one of the 1111 interface strings is present in all seven languages. `test_localization.py` now takes its language list from the catalogue, so a language that is declared but not filled fails the build, and a Spanish or Vietnamese panel can never fall back to Russian or Chinese.
+
+### The panic result in the interface language
+- The component, the action, the traces and the series note are shown in the interface language, with the workbook's English on a muted line directly under each one, readable at a glance and never behind a hover.
+- The English is never replaced: the payload keeps the workbook wording in `component`, `action`, `traces` and `notes` and carries the localized value beside it in `component_l10n` and friends, so the export carries both fields and a technician can still search the term he knows from the schematic.
+- Identifiers are never translated and never duplicated: part numbers, refdes, trace names, hex codes and their decimal values stay exactly as the workbook wrote them.
+- The 233 translatable rows of the review table are filled in all seven languages; the 13 identifier rows are marked as identifiers.
+- A new check fails the build when a translation drops an identifier the English carries, when a row is missing a language, or when an identifier row is translated at all.
+
 # Changelog
 
 ## 1.8.0 — December 12, 2026
