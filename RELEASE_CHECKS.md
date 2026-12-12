@@ -1,5 +1,13 @@
 # SRecovery 1.6.0 — validation
 
+## 1.6.0 — the backup reader covers photos, messages, calls, Safari, notes and calendar
+
+- 209 source unittest tests passed on Linux: the 1.5.0 set plus 14 for the expanded reader and its wiring (the survey counts each type and names the missing file, one folder per type inside one job folder, an estimate that creates no job folder, a locked backup answered as a lock rather than an error, a type absent from the backup named by its file, progress arithmetic, and the status bar re-read after a language change), and a catalogue check that every type label exists in ru, en, zh and ar.
+- Chromium/Playwright integration passed: 17 sections, live Python bridge, nine checkboxes, the estimate shows items and size per type, the export writes one folder per type and those folders exist on disk, the Arabic digit-leak scan is clean on both new panels, and neither an estimate nor an export unlocks a restore; no JavaScript errors.
+- Read-only: with the Backups section on screen and untouched nothing is opened; an estimate creates no folder; the export writes only into its own job folder in the reports folder, one folder per type, and a database without the table it needs is refused instead of half-read.
+- Windows workflow on feat/backup-expand built the EXE and the Setup and the packaged self-test reported ok=true, frozen=true, platform=nt, version=1.6.0, backup_types=9 (run 49012004020). The publish step runs on main only.
+- Still not validated: reading a real backup from a real phone at real size (the tests build their own backups), a real encrypted backup at scale, a real iPhone restore, Apple USB, a native WebView2 window on Windows, and clean install/uninstall on a technician's PC.
+
 ## 1.5.0 — accounts and contacts from a backup, and the Commands tab
 
 - 193 source unittest tests passed on Linux: the 1.4.3 set plus 14 for the backup reader and 20 for the console. The reader tests build their own encrypted and unencrypted backups in the test (keybag, password-derived key, wrapped class and file keys, encrypted Manifest.db) and read them back; the crypto is pinned to the FIPS-197 AES vectors and the NIST CBC vector, and cross-checked against a reference implementation during review.
