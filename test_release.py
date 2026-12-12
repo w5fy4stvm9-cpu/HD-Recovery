@@ -99,7 +99,9 @@ class UpdateChecks(unittest.TestCase):
             self.assertEqual(req.call_args.args[0].full_url,'https://api.github.com/repos/w5fy4stvm9-cpu/HD-Recovery/releases?per_page=100&page=1')
             return out
     def test_preview_found(self):
-        r=self.check([self.release('v1.3.0',False),self.release('v1.3.1')]);self.assertTrue(r['newer']);self.assertTrue(r['prerelease']);self.assertEqual(r['latest'],'v1.3.1')
+        # Anchored to the running version, so a version bump cannot make this stale.
+        major,minor,_=c.VERSION.split('.');stable=f'v{major}.{minor}.0';preview=f'v{major}.{minor}.1'
+        r=self.check([self.release(stable,False),self.release(preview)]);self.assertTrue(r['newer']);self.assertTrue(r['prerelease']);self.assertEqual(r['latest'],preview)
     def test_numeric_sort_and_stable(self):
         r=self.check([self.release('v1.9.9'),self.release('v1.10.0',False)]);self.assertEqual(r['latest'],'v1.10.0');self.assertFalse(r['prerelease'])
     def test_draft_missing_assets_bad_tag(self):

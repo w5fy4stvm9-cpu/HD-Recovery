@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 — December 12, 2026
 Read-only restore error code reference.
 
 ### Errors view
