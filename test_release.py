@@ -68,8 +68,12 @@ class ReleaseChecks(unittest.TestCase):
             with zipfile.ZipFile(p,'w') as z:z.writestr('BuildManifest.plist',plistlib.dumps({'ProductVersion':'27.2.1','ProductBuildVersion':'24B156','SupportedProductTypes':['iPhone12,1']}))
             with patch.object(c,'discover_ipsw',return_value=[p]):self.assertEqual(x.firmware_inventory()[0]['build'],'24B156')
     def test_backend_ui_versions(self):
-        for name in ('ui.html','BUILD_EXE.cmd','BUILD_SETUP.cmd','HDRecovery.iss','version_info.txt'):
+        # The packaging files carry the number; the window reads it from the running application.
+        for name in ('BUILD_EXE.cmd','BUILD_SETUP.cmd','HDRecovery.iss','version_info.txt'):
             self.assertIn(c.VERSION,(c.BASE/name).read_text(encoding='utf-8'),name)
+        page=(c.BASE/'ui.html').read_text(encoding='utf-8')
+        self.assertIn('data-val="version"',page)
+        self.assertNotRegex(page,r'\d+\.\d+\.\d+','ui.html must not carry a version number of its own')
     def test_cryptex_launch_environment_and_command_mock(self):
         from types import SimpleNamespace
         d=c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11');f=c.Firmware('27.2.1','24B156','Customer Upgrade Install (IPSW)',5892)

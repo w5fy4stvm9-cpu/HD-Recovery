@@ -45,11 +45,11 @@ def panic_analysis(text):
         m=re.search(r'(?im)^\s*(?:panic\(cpu[^\n]*|panicString\s*[:=].*|panic string\s*[:=].*)',text)
         if m:panic=text[m.start():m.start()+16000];found=True
     if not found: return {'recognized':False,'note':t('panicString не найден. Выберите отчёт panic-full .ips или текстовый файл.')}
-    hints=[{'marker':marker,'hint':t(hint)} for marker,hint in PANIC_RULES if re.search(r'(?i)(?<!\w)'+re.escape(marker)+r'(?!\w)',panic)]
+    hints=[{'marker':marker,'hint':t(hint),'hint_key':hint} for marker,hint in PANIC_RULES if re.search(r'(?i)(?<!\w)'+re.escape(marker)+r'(?!\w)',panic)]
     sensors=re.findall(r'(?i)missing sensor\(s\)\s*:\s*([A-Za-z0-9_, -]{1,100})',panic)
     return {'recognized':True,'product':product,'version':version,'hints':hints,'sensor_codes':sensors[:5],
             'sensors':panicsensors.analyse(panic,product),
-            'note':t('Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.')}
+            'note':t('Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'),'note_key':'Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'}
 
 def tool(root,name):
     p=Path(root)/'deps/bin'/f'{name}.exe'; c.require(p.is_file(),t('Нет инструмента: {name}. Подготовьте движок.',name=name));return p

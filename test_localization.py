@@ -123,6 +123,18 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(gaps, [], f'type labels missing from translations.json: {gaps[:5]}')
         self.assertEqual([item['key'] for item in backupdata_types.labelled()], backupdata_types.keys())
 
+    def test_the_interface_carries_no_version_number_of_its_own(self):
+        """One source for the version: core.VERSION. The page has a slot, never a copy of the number."""
+        import core as c
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        self.assertNotRegex(html, r'\d+\.\d+\.\d+', 'ui.html carries a version number of its own')
+        self.assertIn('data-val="version"', html)
+
+    def test_the_window_reports_the_packaged_version(self):
+        import core as c
+        from app import Studio
+        self.assertEqual(Studio().state()['version'], c.VERSION)
+
     def test_russian_direction_and_fallback(self):
         self.assertEqual(i18n.direction('ar'), 'rtl')
         self.assertEqual(i18n.direction('en'), 'ltr')

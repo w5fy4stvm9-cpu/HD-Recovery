@@ -119,7 +119,12 @@ with sync_playwright() as pw:
     p.evaluate("window.__bidiLeaks=(sel)=>{const root=document.querySelector(sel);if(!root)return ['no such element: '+sel];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
                "while(w.nextNode()){const n=w.currentNode;if(!/[0-9]/.test(n.textContent))continue;const el=n.parentElement;if(!el)continue;"
                "if(el.closest('bdi[dir=ltr],[dir=ltr],pre,.console-out,.log,.utility-result,script,style'))continue;"
-               "bad.push(n.textContent.trim().slice(0,40))}return bad}")
+               "if(/[0-9]/.test(n.textContent)||/[A-Za-z]{2,}[^A-Za-z]{1,3}[A-Za-z]{2,}/.test(n.textContent))bad.push(n.textContent.trim().slice(0,50))}return bad}")
+    p.evaluate("window.__scriptLeaks=(sel,lang)=>{const root=document.querySelector(sel);if(!root)return ['no such element'];"
+               "const ranges={ru:/[\\u4e00-\\u9fff\\u0600-\\u06ff]/,en:/[\\u0400-\\u04ff\\u4e00-\\u9fff\\u0600-\\u06ff]/,"
+               "zh:/[\\u0400-\\u04ff\\u0600-\\u06ff]/,ar:/[\\u0400-\\u04ff\\u4e00-\\u9fff]/};"
+               "const re=ranges[lang];if(!re)return ['no range'];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
+               "while(w.nextNode()){const text=w.currentNode.textContent;const m=text.match(re);if(m)bad.push(text.trim().slice(0,50))}return bad}")
     p.locator('.top [data-lang=ar]').click()
     p.wait_for_function("document.documentElement.dir==='rtl'")
     p.locator('[data-page=backup]').click()
@@ -135,6 +140,13 @@ with sync_playwright() as pw:
     p.wait_for_selector('[data-panic-result] .sensor-card')
     leaks=p.evaluate("window.__bidiLeaks('[data-panic-result]')")
     assert leaks==[], leaks
+    for lang in ('ru','zh','en','ar'):
+        p.locator('.top [data-lang='+lang+']').click()
+        p.wait_for_function("document.documentElement.lang.startsWith("+repr(lang)+")")
+        p.wait_for_timeout(300)
+        leaks=p.evaluate("window.__scriptLeaks('[data-view=panic]',"+repr(lang)+")")
+        assert leaks==[], (lang, leaks)
+    p.wait_for_function("document.querySelector('[data-backup-types]').textContent.includes('الصور')")
     assert 'الصور والفيديو' in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     p.locator('[data-page=logcheck]').click()

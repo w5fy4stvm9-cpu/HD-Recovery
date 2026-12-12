@@ -134,7 +134,7 @@
   "Panic Analyzer": {
    "en": "Panic Analyzer",
    "zh": "崩溃分析",
-   "ar": "محلل Panic"
+   "ar": "محلّل الأعطال"
   },
   "Restore Finished · проверьте загрузку и данные": {
    "en": "Restore Finished · verify boot and data",
@@ -5296,11 +5296,6 @@
    "zh": "命令未执行。",
    "ar": "لم يُنفَّذ الأمر."
   },
-  "Версия 1.7.0": {
-   "en": "Version 1.7.0",
-   "zh": "版本 1.7.0",
-   "ar": "الإصدار 1.7.0"
-  },
   "Локальная копия": {
    "en": "Local backup",
    "zh": "本地备份",
@@ -5585,6 +5580,11 @@
    "en": "The codes come from the sensor table: the layer first, then the model series. Where the workbook gives two readings, nothing is chosen.",
    "zh": "代码取自传感器表：先确定层，再确定机型系列。手册给出两种解读时不作选择。",
    "ar": "الرموز من جدول المستشعرات: الطبقة أولًا ثم سلسلة الطراز. وحين يعطي الكتاب قراءتين لا يُختار شيء."
+  },
+  "Версия": {
+   "en": "Version",
+   "zh": "版本",
+   "ar": "الإصدار"
   }
  }
 }
