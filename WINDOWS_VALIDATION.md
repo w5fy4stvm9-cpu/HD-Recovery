@@ -1,11 +1,11 @@
-# Windows acceptance checklist — HD Recovery 1.4.1
+# Windows acceptance checklist — HD Recovery 1.4.2
 
 This checklist is for the author. Do not use the recovered customer's working iPhone.
 
 ## Build and installation (without phone)
 
 - [ ] Extract the archive, run BUILD_SETUP.cmd, confirm SETUP BUILD SUCCESS.
-- [ ] Check release/self-test.json: ok=true, frozen=true, platform=nt, version=1.4.1, cryptex_mib=6733.
+- [ ] Check release/self-test.json: ok=true, frozen=true, platform=nt, version=1.4.2, cryptex_mib=6733.
 - [ ] Verify SHA256SUMS.txt against actual Setup and app. Keep build-exe.log and build-setup.log.
 - [ ] Install on clean Windows 10/11 x64, verify WebView2 detection, launch and optional desktop shortcut.
 - [ ] Navigate 14 sections, test all 4 languages; close and reopen to verify persistence. Verify Arabic RTL and agreement.

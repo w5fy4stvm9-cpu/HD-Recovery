@@ -67,12 +67,20 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = 'v1.4.1'
+          $tag = 'v1.4.2'
           $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/SHA256SUMS.txt')
-          gh release view $tag 2>$null
+          # A published version is never overwritten. Two different binaries under
+          # one version number would both look current to the update checker, so a
+          # run that finds its tag already there stops instead of publishing.
+          gh api "repos/${{ github.repository }}/git/ref/tags/$tag" *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag @assets --clobber
-          } else {
-            gh release create $tag @assets --title "HD Recovery 1.4.1" --latest --notes "Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run."
+            Write-Error "Tag $tag already exists. A published version is never overwritten. Bump the version in core.py, BUILD_EXE.cmd, BUILD_SETUP.cmd, HDRecovery.iss, version_info.txt, translations.json and this workflow, then run again."
+            exit 1
           }
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Error "Release $tag exists without its tag. Nothing was published; look at the release by hand before retrying."
+            exit 1
+          }
+          gh release create $tag @assets --title "HD Recovery 1.4.2" --latest --notes "Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run."
           if ($LASTEXITCODE -ne 0) { throw "release step failed" }

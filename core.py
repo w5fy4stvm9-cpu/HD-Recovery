@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import tss
 from i18n import t
 
-VERSION='1.4.1'
+VERSION='1.4.2'
 BASE=Path(__file__).resolve().parent
 HOME=Path(os.environ.get('USERPROFILE', Path.home()))
 DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/ 'SalmanTSPRecovery'
