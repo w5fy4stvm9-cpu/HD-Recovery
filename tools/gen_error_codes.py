@@ -107,6 +107,27 @@ SANITIZE = {
 # One insight line in the workbook is a procedure step of the same kind.
 SANITIZE_DETAIL = {'Restore the device in DFU mode': 'Use stated restore path'}
 
+# What the workbook's own confidence label means, in words a technician can use.
+MEANING = {
+    'SOURCE': 'written in the reference, not confirmed by a measurement',
+    'FIELD': 'observed on a device',
+    'HIGH': 'high confidence in the source',
+    'MEDIUM': 'medium confidence in the source',
+    'MODERN': 'data from recent models',
+    'COMMUNITY': 'reports from the repair community',
+    'SOURCE + FIELD': 'both in the reference and on a device',
+    'FIELD + SOURCE': 'observed on a device and written in the reference',
+    'MODERN + SOURCE': 'recent model data plus the reference',
+    'SOURCE + POWER': 'the reference plus power measurements',
+    'FIELD CASE': 'one case seen in the files',
+    'unverified': 'recognised but not verified',
+}
+NOT_APPLE = "A technician's workbook, not Apple documentation."
+FROM_REVIEW = 'From the panic review, not the workbook.'
+APP_READING = ("Blocking or informational is the app's own reading of this row, "
+               'not a label from the workbook.')
+PANIC_NUMBER = ('The workbook lists this number as an iBoot panic, not a restore code.')
+
 # What a panic number says instead of restore advice. The English sentence is
 # also the catalogue value, so it is written out rather than kept as a token.
 BOUNDARY = ('This number is an iBoot panic code in the reference, not a restore '
@@ -215,6 +236,7 @@ def build(workbook_path):
                        'domains': [], 'readings': [], 'broad': [], 'action': None, 'note': None,
                        'do_not_assume': None, 'boundary': None,
                        'sanitized': [], 'standalone': False, 'source_sheet': None,
+                       'source': None, 'readings_source': None,
                        '_meta_warning': False}
         order.append(code)
         return codes[code]
@@ -240,6 +262,13 @@ def build(workbook_path):
             entry['stage'] = builder.key(stage, f'{MASTER} {code} stage') if stage else None
             entry['confidence'] = (builder.key(confidence, f'{MASTER} {code} confidence')
                                    if confidence else None)
+            entry['source'] = {
+                'file': Path(workbook_path).name,
+                'sheet': MASTER,
+                'label': entry['confidence'],
+                'meaning': (builder.key(MEANING[confidence], f'{MASTER} {code} meaning')
+                            if confidence in MEANING else None),
+            }
             entry['broad'] = [(tok, builder.key(tok, f'{MASTER} {code} domain'))
                               for tok in domain_tokens(domain)
                               if tok.lower() not in NEUTRAL]
@@ -280,6 +309,8 @@ def build(workbook_path):
                 'context': None, 'evidence': None, 'do_not': None,
                 'confidence': None, 'class': domain_class(tok), 'source': QUICK,
             } for tok in domain_tokens(priority) if tok.lower() not in NEUTRAL]
+            entry['source'] = {'file': Path(workbook_path).name, 'sheet': QUICK,
+                               'label': None, 'meaning': None}
             entry['action'] = builder.action(first, code, f'{QUICK} {code} action') if first else None
             entry['do_not_assume'] = builder.key(do_not, f'{QUICK} {code} do-not') if do_not else None
 
@@ -321,6 +352,9 @@ def build(workbook_path):
             continue
         entry = new_code(code)
         entry['boundary'] = builder.key(BOUNDARY, f'{CROSS} {code}')
+        entry['source'] = {'file': Path(workbook_path).name, 'sheet': CROSS,
+                           'label': None,
+                           'meaning': builder.key(PANIC_NUMBER, f'{CROSS} {code} meaning')}
         entry['source_sheet'] = CROSS
 
     # --- panic readings from the review of the iBoot files ---------------
@@ -335,6 +369,11 @@ def build(workbook_path):
             'context': builder.key(item['context'], f'review {code} context') if item.get('context') else None,
             'confidence': builder.key(item['confidence'], f'review {code} confidence') if item.get('confidence') else None,
         } for item in readings]
+        entry['readings_source'] = {
+            'file': REVIEW.name,
+            'label': builder.key('FIELD CASE', f'review {code} label'),
+            'meaning': builder.key(FROM_REVIEW, f'review {code} source'),
+        }
 
     # --- blocking flag and sanitize bookkeeping --------------------------
     for code in order:
@@ -343,6 +382,8 @@ def build(workbook_path):
         entry['sanitized'] = [s for s in builder.sanitized if s['code'] == code]
         hardware = [d['name'] for d in entry['domains'] if d['class'] == 'hardware']
         entry['blocking'] = bool(hardware)
+        entry['not_apple'] = builder.key(NOT_APPLE, f'{code} not-apple')
+        entry['app_reading'] = builder.key(APP_READING, f'{code} app-reading')
         entry['blocking_reason'] = hardware[0] if hardware else None
         entry['domains'] = entry['domains'][:8]
 

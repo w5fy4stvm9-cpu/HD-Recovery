@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+The Errors cards say where each entry came from.
+
+- Every card carries a source line: the file and sheet the row was read from, the workbook's own label (SOURCE, FIELD, HIGH, MEDIUM, MODERN, COMMUNITY, FIELD CASE) and what that label means in words, for example "written in the reference, not confirmed by a measurement".
+- The workbook says on its methodology sheet that it is an independent diagnostic aid and not official Apple documentation, so every card says that too. No row is given provenance it does not have.
+- Entries whose reading comes from the panic review instead of the workbook name error_codes_review.json and say it is not the workbook. Rows taken from the quick-lookup sheet, which has no confidence column, show the file and the sheet and no label rather than an invented one.
+- A closing line on each card marks the blocking / informational flag as the app's own reading of the row, not a workbook label.
+- Display only: no change to parsing, to the data, to the restore path or to the version.
+
 ## 1.4.1 — December 12, 2026
 Corrects the panic entries in the Errors view and closes the hex hole in the parser.
 
