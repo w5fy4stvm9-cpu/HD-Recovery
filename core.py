@@ -172,6 +172,13 @@ def check_engine(root):
     require(rc==0 and COMMIT in out,t('Версия движка отличается от проверенной сборки или не запускается.'))
     return out.strip()
 
+OPTIONAL_TOOLS=('ideviceinstaller',)
+
+def missing_tools(root):
+    """Optional tools the Apps page needs. The restore engine works without them,
+    so this is a separate question from whether the engine itself is ready."""
+    return tuple(name for name in OPTIONAL_TOOLS if not (Path(root)/'deps/bin'/f'{name}.exe').is_file())
+
 def get_device(root):
     rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),30)
     require(rc==0,t('iPhone не обнаружен. Проверьте Recovery, кабель, USB и драйверы Apple. Не заменяйте драйверы вслепую.'))

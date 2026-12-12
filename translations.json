@@ -9071,6 +9071,86 @@
    "es": "El archivo de sumas es demasiado grande.",
    "pt": "O arquivo de somas é grande demais.",
    "vi": "Tệp mã kiểm tra quá lớn."
+  },
+  "Приложения": {
+   "en": "Apps",
+   "zh": "应用",
+   "ar": "التطبيقات",
+   "es": "Aplicaciones",
+   "pt": "Aplicativos",
+   "vi": "Ứng dụng"
+  },
+  "Место на телефоне по каждому приложению": {
+   "en": "Space on the phone, app by app",
+   "zh": "手机上每个应用占用的空间",
+   "ar": "المساحة على الهاتف لكل تطبيق",
+   "es": "Espacio en el teléfono, aplicación por aplicación",
+   "pt": "Espaço no telefone, aplicativo por aplicativo",
+   "vi": "Dung lượng trên máy, theo từng ứng dụng"
+  },
+  "Список читается с телефона: ничего не устанавливается, не удаляется и не меняется. Телефон разблокирован и доверен этому компьютеру.": {
+   "en": "The list is read from the phone: nothing is installed, removed or changed. The phone is unlocked and trusted by this computer.",
+   "zh": "列表从手机读取：不会安装、删除或修改任何内容。手机已解锁并已信任此电脑。",
+   "ar": "تُقرأ القائمة من الهاتف: لا يتم تثبيت أو حذف أو تغيير أي شيء. الهاتف مفتوح وموسوم بالثقة لهذا الكمبيوتر.",
+   "es": "La lista se lee del teléfono: no se instala, elimina ni cambia nada. El teléfono está desbloqueado y confía en este ordenador.",
+   "pt": "A lista é lida do telefone: nada é instalado, removido ou alterado. O telefone está desbloqueado e confia neste computador.",
+   "vi": "Danh sách được đọc từ điện thoại: không cài đặt, xóa hay thay đổi gì. Điện thoại đã mở khóa và tin cậy máy tính này."
+  },
+  "Прочитать список приложений": {
+   "en": "Read the app list",
+   "zh": "读取应用列表",
+   "ar": "قراءة قائمة التطبيقات",
+   "es": "Leer la lista de aplicaciones",
+   "pt": "Ler a lista de aplicativos",
+   "vi": "Đọc danh sách ứng dụng"
+  },
+  "Системное": {
+   "en": "System",
+   "zh": "系统",
+   "ar": "نظامي",
+   "es": "Sistema",
+   "pt": "Sistema",
+   "vi": "Hệ thống"
+  },
+  "приложений": {
+   "en": "apps",
+   "zh": "个应用",
+   "ar": "تطبيقًا",
+   "es": "aplicaciones",
+   "pt": "aplicativos",
+   "vi": "ứng dụng"
+  },
+  "Всего занято": {
+   "en": "Total used",
+   "zh": "共占用",
+   "ar": "المساحة المستخدمة",
+   "es": "Total usado",
+   "pt": "Total usado",
+   "vi": "Tổng dung lượng"
+  },
+  "Список пуст": {
+   "en": "The list is empty",
+   "zh": "列表为空",
+   "ar": "القائمة فارغة",
+   "es": "La lista está vacía",
+   "pt": "A lista está vazia",
+   "vi": "Danh sách trống"
+  },
+  "Ответ ideviceinstaller не разобран. Подготовьте движок заново и повторите.": {
+   "en": "The ideviceinstaller answer could not be read. Prepare the engine again and repeat.",
+   "zh": "无法解析 ideviceinstaller 的返回内容。请重新准备引擎后再试。",
+   "ar": "لم يتم قراءة رد ideviceinstaller. أعد تجهيز المحرك ثم كرر المحاولة.",
+   "es": "No se pudo leer la respuesta de ideviceinstaller. Prepare el motor de nuevo y repita.",
+   "pt": "Não foi possível ler a resposta do ideviceinstaller. Prepare o motor novamente e repita.",
+   "vi": "Không đọc được phản hồi của ideviceinstaller. Hãy chuẩn bị lại engine rồi thử lại."
+  },
+  "Список прочитан с телефона. Ничего не установлено, не удалено и не изменено.": {
+   "en": "The list was read from the phone. Nothing was installed, removed or changed.",
+   "zh": "列表已从手机读取。未安装、删除或修改任何内容。",
+   "ar": "تمت قراءة القائمة من الهاتف. لم يتم تثبيت أو حذف أو تغيير أي شيء.",
+   "es": "La lista se leyó del teléfono. No se instaló, eliminó ni cambió nada.",
+   "pt": "A lista foi lida do telefone. Nada foi instalado, removido ou alterado.",
+   "vi": "Danh sách đã được đọc từ điện thoại. Không cài đặt, xóa hay thay đổi gì."
   }
  }
 }

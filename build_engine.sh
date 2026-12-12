@@ -26,6 +26,16 @@ for pair in 'libtatsu 5be0a015d293fe942833ea4bf5d14d98e539fd4f' 'libirecovery d7
   if [[ "$lib" == libimobiledevice ]]; then ./autogen.sh --prefix="$PREFIX" --without-cython --without-readline; else ./autogen.sh --prefix="$PREFIX"; fi
   make -j4 && make install
 done
+# Optional tool for the Apps page: per-app disk usage through installation_proxy.
+# The restore engine is complete without it, so a failure here is reported and
+# not fatal: the app then says the tool is missing instead of losing the engine.
+echo '=== BUILD ideviceinstaller ==='
+if fetch ideviceinstaller https://github.com/libimobiledevice/ideviceinstaller.git 1762d5f12fc590b48877aac644ba3bccb72f33f9 \
+   && cd "$ROOT/ideviceinstaller" && ./autogen.sh --prefix="$PREFIX" && make -j4 && make install; then
+  "$PREFIX/bin/ideviceinstaller.exe" --version
+else
+  echo 'WARNING: ideviceinstaller was not built. The restore engine is ready; the Apps page will ask for it again.'
+fi
 fetch iphone-stuck-in-recovery-full-storage https://github.com/3SENN/iphone-stuck-in-recovery-full-storage.git
 PATCH="$ROOT/iphone-stuck-in-recovery-full-storage/patches/0001-restore-Allow-overriding-the-declared-Cryptex1-SystemOSSize.patch"
 fetch idevicerestore https://github.com/libimobiledevice/idevicerestore.git 60192e97f87d1bbab5c493684e0a245b0966363f

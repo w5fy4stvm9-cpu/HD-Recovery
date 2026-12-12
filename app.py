@@ -143,7 +143,9 @@ class Studio:
     def _setup(self):
         root=Path(self._paths['engine'])
         try: v=c.check_engine(root)
-        except (ValueError,OSError,subprocess.SubprocessError):
+        except (ValueError,OSError,subprocess.SubprocessError): topup=True
+        else: topup=bool(c.missing_tools(root))
+        if topup:
             c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
             bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='MINGW64',CHERE_INVOKING='1')
             def stream(args,environment=None):
@@ -332,7 +334,7 @@ class Studio:
         match=expected==actual
         return {'ok':True,'match':match,'listed':True,'file':name,'expected':expected,'actual':actual,'note':self._tr('Хэш совпадает с опубликованным' if match else 'Хэш не совпадает')}
     def utility(self,name,path=None):
-        names={'diagnostics','panic','copy_panics','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
+        names={'diagnostics','panic','copy_panics','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
         if name not in names:return {'ok':False,'error':'Unknown tool.'}
         if name=='updates':return self.check_updates()
         with self._lock:
@@ -349,6 +351,7 @@ class Studio:
             root=self._paths['engine']
             if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))
             elif name=='panic':result=x.panic_analysis(c.read_log(path))
+            elif name=='apps':result=x.app_inventory(root)
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()
             elif name in ('enter_recovery','exit_recovery','restart'):result=x.change_mode(root,name)

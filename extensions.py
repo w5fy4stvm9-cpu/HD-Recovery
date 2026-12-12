@@ -74,6 +74,47 @@ def normal_info(root):
         except (OSError,ValueError,subprocess.SubprocessError):result[key]=t('Недоступно')
     return result
 
+APP_ATTRIBUTES=('CFBundleIdentifier','CFBundleDisplayName','CFBundleName','CFBundleShortVersionString','StaticDiskUsage','DynamicDiskUsage','ApplicationType')
+
+def app_usage(value):
+    """A usage figure the phone did not report is zero, never a guess."""
+    try:return max(0,int(value))
+    except (TypeError,ValueError):return 0
+
+def app_rows(data):
+    """One row per app from the installation_proxy answer, biggest first.
+    No device and no process, so a saved answer can be parsed again in a test."""
+    text=data.decode('utf-8','replace') if isinstance(data,(bytes,bytearray)) else str(data)
+    starts=[index for index in (text.find('<?xml'),text.find('<plist')) if index>=0]
+    c.require(bool(starts),t('Ответ ideviceinstaller не разобран. Подготовьте движок заново и повторите.'))
+    try:rows=plistlib.loads(text[min(starts):].encode('utf-8'))
+    except (plistlib.InvalidFileException,ValueError):rows=None
+    c.require(isinstance(rows,list),t('Ответ ideviceinstaller не разобран. Подготовьте движок заново и повторите.'))
+    apps=[]
+    for row in rows:
+        if not isinstance(row,dict):continue
+        bundle=str(row.get('CFBundleIdentifier') or '').strip()
+        if not bundle:continue
+        static=app_usage(row.get('StaticDiskUsage'));dynamic=app_usage(row.get('DynamicDiskUsage'))
+        apps.append({'bundle':bundle[:200],'name':str(row.get('CFBundleDisplayName') or row.get('CFBundleName') or bundle)[:120],
+                     'version':str(row.get('CFBundleShortVersionString') or '')[:40],'system':row.get('ApplicationType')=='System',
+                     'static':static,'dynamic':dynamic,'total':static+dynamic})
+    apps.sort(key=lambda a:(-a['total'],a['name'].lower(),a['bundle']))
+    return apps
+
+def app_inventory(root):
+    """Read-only: which apps are on the phone and how much space each one uses.
+    The list comes from installation_proxy through ideviceinstaller. Nothing is
+    installed, upgraded or removed, and nothing is written to the phone."""
+    u=normal_id(root)
+    args=['list','--all','--xml','-u',u]
+    for attribute in APP_ATTRIBUTES:args+=['-a',attribute]
+    apps=app_rows(run(root,'ideviceinstaller',args,timeout=180))
+    user=[app for app in apps if not app['system']]
+    return {'apps':apps,'count':len(apps),'user_count':len(user),'system_count':len(apps)-len(user),
+            'total':sum(app['total'] for app in apps),'user_total':sum(app['total'] for app in user),
+            'note':t('Список прочитан с телефона. Ничего не установлено, не удалено и не изменено.')}
+
 def device_info(root):
     try:
         out=run(root,'irecovery',['-q']); fields=dict(re.findall(r'(?m)^([A-Z]+):\s*([^\r\n]+)',out)); mode=fields.get('MODE','')

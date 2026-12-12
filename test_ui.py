@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
-    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','console','toolbox','backup','center','history','updates','standard','dashboard']:
+    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
     # Errors view: a pasted log line is answered, and the restore stays gated by the plan only.
     p.locator('[data-page=errors]').click()

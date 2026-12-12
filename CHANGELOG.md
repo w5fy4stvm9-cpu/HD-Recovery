@@ -1,3 +1,12 @@
+## 1.11.3 - December 13, 2026
+A read-only Apps page: what is on the phone, and how much space each app uses.
+
+### Apps page
+- Every installed app is listed with the space it takes, biggest first, user apps and system apps together and the system ones marked. The phone answers through its installation_proxy service, the same one iTunes uses for app management, and the numbers are the StaticDiskUsage and DynamicDiskUsage it reports. A figure the phone does not report is shown as zero, never guessed.
+- Nothing on this page installs, upgrades, removes or changes anything, so it carries no risk mark in the sidebar. The page says so in its own words and the exported result carries the same statement.
+- The tool that reads the list is new in the engine. An engine built before this version answers with the existing "no tool, prepare the engine" message, and Prepare/check on an engine that is already ready now builds the missing optional tool instead of stopping at "engine ready". The restore engine itself is not touched, and a failed optional build leaves it working: the build script reports the failure and finishes.
+- The page is translated in all seven languages, and its styles use the palette variables only, so light and dark are covered by construction rather than by a second rule.
+
 ## 1.11.2 - December 13, 2026
 Two fixes a user could see. Nothing else changed.
 

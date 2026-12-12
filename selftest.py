@@ -1,5 +1,5 @@
 """Packaged-resource self-check, no USB, no writes to devices, no network."""
-import json, os, tempfile, traceback
+import json, os, plistlib, tempfile, traceback
 from pathlib import Path
 import core as c
 import extensions as x
@@ -36,6 +36,10 @@ def run_selftest(output: Path):
             pass
         c.require(len(commands.names())==10 and 'accounts' in commands.names(),'The console command table is incomplete')
         report['checks']['backup_reader_and_commands']=True
+        rows=x.app_rows(plistlib.dumps([{'CFBundleIdentifier':'com.example.a','StaticDiskUsage':2048,'ApplicationType':'User'},
+                                        {'CFBundleIdentifier':'com.apple.b','StaticDiskUsage':1024,'ApplicationType':'System'}]))
+        c.require([row['bundle'] for row in rows]==['com.example.a','com.apple.b'] and rows[1]['system'] and rows[0]['total']==2048,'The app list parser does not answer')
+        report['checks']['app_list']=len(rows)
         import backupdata_types
         c.require([item['key'] for item in backupdata_types.labelled()]==backupdata_types.keys() and len(backupdata_types.keys())==9,'The backup type table is incomplete')
         c.require(all(item['label'] for item in s.backup_types()),'The window does not offer every backup type')
