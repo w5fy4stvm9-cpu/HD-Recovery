@@ -1,3 +1,9 @@
+## 1.11.1 - December 13, 2026
+One fix. The language list opened with the Arabic row's code on the opposite edge from the other six.
+
+- Each row used to carry its own direction, so the row for Arabic read AR on the left while RU, EN, ZH, ES, PT and VI sat on the right. The row is a grid now: every name sits on the list's start edge and every code on its end edge, in both directions. Nothing else changed.
+- The published checksum file is written with LF line endings, so sha256sum -c runs clean outside Windows. 1.11.0 shipped it with CRLF.
+
 ## 1.11.0 - December 13, 2026
 The language switcher is one button, the update check is the user's to switch off, and the published checksum file lists everything it publishes.
 
