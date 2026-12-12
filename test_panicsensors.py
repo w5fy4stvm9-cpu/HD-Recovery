@@ -62,6 +62,24 @@ class TestLookup(unittest.TestCase):
         self.assertEqual({item['component'] for item in answer['reference']},
                          {'IR Camera / Dot Projector', 'Audio DSP & Codec'})
 
+    def test_the_same_part_written_twice_is_not_a_contradiction(self):
+        """A case difference or a trailing word must not manufacture a contradiction."""
+        for code in (0x20, 0x40, 0x41, 0xA1):
+            answer = panicsensors.lookup(code)
+            self.assertEqual(answer['state'], 'ready', (hex(code), answer['contested']))
+            self.assertTrue(answer['series'], hex(code))
+
+    def test_a_real_contradiction_still_shows_both_readings(self):
+        answer = panicsensors.lookup(0x200000)
+        self.assertEqual(answer['state'], 'contested')
+        self.assertEqual(len({item['component'] for item in answer['reference']}), 2)
+
+    def test_normalising_a_reading_does_not_hide_a_different_part(self):
+        self.assertTrue(panicsensors.same_part('Charging circuit / PMIC path', 'Charging Circuit / PMIC'))
+        self.assertTrue(panicsensors.same_part('Battery data', 'Battery Data (+ Extra Line)'))
+        self.assertFalse(panicsensors.same_part('Wireless Charging Flex', 'IR Camera / Dot Projector'))
+        self.assertFalse(panicsensors.same_part('Tail flex cable', 'Wireless charging flex'))
+
     def test_an_unmapped_upper_bit_shows_no_component(self):
         answer = panicsensors.lookup(0x1000000)
         self.assertEqual(answer['state'], 'unmapped')

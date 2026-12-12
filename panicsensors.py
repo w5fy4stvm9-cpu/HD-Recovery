@@ -68,6 +68,27 @@ def series_for(product):
     return data()['product_types'].get(match.group(0), '')
 
 
+def _flat(text):
+    return re.sub(r'[^a-z0-9]+', ' ', str(text or '').casefold()).strip()
+
+
+def same_part(first, second):
+    """True when two readings name the same part, allowing a case or a trailing word.
+
+    The workbook writes the same component two ways in different sheets
+    ("Charging circuit / PMIC path" and "Charging Circuit / PMIC"). That is not a
+    contradiction, and saying it is would send a technician after the wrong thing.
+    A reading that adds a different part still counts as different.
+    """
+    one, other = _flat(first), _flat(second)
+    if not one or not other:
+        return one == other
+    if one == other:
+        return True
+    short, long = (one, other) if len(one) <= len(other) else (other, one)
+    return long.startswith(short + ' ')
+
+
 def _row(item):
     return {'series': item['series'], 'component': item['component'], 'confidence': item['confidence'],
             'action': item['action'], 'traces': item['traces'], 'source': item['source']}
@@ -102,23 +123,24 @@ def lookup(value, series=''):
         groups.setdefault(item['series'], []).append(item)
     for name, group in groups.items():
         components = []
-        seen = set()
         for item in group:
-            key = re.sub(r'[^a-z0-9]+', ' ', str(item['component']).casefold()).strip()
-            if key and key not in seen:
-                seen.add(key)
+            if not any(same_part(item['component'], seen) for seen in components):
                 components.append(item['component'])
         if len(components) > 1:
             answer['contested'].append({'series': name, 'components': components})
             continue
-        best = max(group, key=lambda item: ORDER.get(item['confidence'], 0))
+        best = max(group, key=lambda item: (ORDER.get(item['confidence'], 0), len(str(item['component']))))
         answer['series'].append(_row(best))
     for item in notes:
         answer['notes'].append({'series': item['series'], 'text': item['component'],
                                 'confidence': item['confidence']})
     references = [item for item in data()['reference'] if item['decimal'] == number]
     answer['reference'] = references
-    if len({item['component'] for item in references}) > 1 and not answer['caution']:
+    readings = []
+    for item in references:
+        if not any(same_part(item['component'], seen) for seen in readings):
+            readings.append(item['component'])
+    if len(readings) > 1 and not answer['caution']:
         answer['caution'] = 'reference-conflict' if not series else answer['caution']
     if answer['contested'] or answer['caution'] == 'reference-conflict':
         answer['state'] = 'contested'

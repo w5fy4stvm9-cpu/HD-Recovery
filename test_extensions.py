@@ -30,11 +30,16 @@ class TestExtensions(unittest.TestCase):
         self.assertEqual(sensors['sensor'],[])
         self.assertEqual(len(sensors['iboot']),1)
 
-    def test_a_code_the_workbook_gives_twice_is_not_answered(self):
+    def test_a_code_the_workbook_gives_twice_keeps_both_readings_visible(self):
         log=json.dumps({'product':'iPhone18,1','panicString':'SMC PANIC sensor array : 0x0 0x800000'})
         sensors=x.panic_analysis(log)['sensors']
-        self.assertEqual(sensors['sensor'][0]['state'],'contested')
+        # A known series answers from its own row; the two model-dependent readings stay attached.
+        self.assertEqual(sensors['sensor'][0]['state'],'ready')
+        self.assertEqual(sensors['sensor'][0]['series'][0]['series'],'17 Series')
         self.assertEqual(len(sensors['sensor'][0]['reference']),2)
+        # With no series in the log the same code is contested and no component is offered.
+        blind=x.panic_analysis(json.dumps({'panicString':'SMC PANIC sensor array : 0x0 0x800000'}))['sensors']
+        self.assertEqual(blind['sensor'][0]['state'],'contested')
 
     def test_thermalmonitord_is_reported_as_two_sources_disagreeing(self):
         log=json.dumps({'product':'iPhone18,1','panicString':'userspace watchdog timeout: no successful checkins from thermalmonitord'})

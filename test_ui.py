@@ -146,6 +146,16 @@ with sync_playwright() as pw:
         p.wait_for_timeout(300)
         leaks=p.evaluate("window.__scriptLeaks('[data-view=panic]',"+repr(lang)+")")
         assert leaks==[], (lang, leaks)
+        if lang=='ru':
+            sidebar=p.locator('.side').inner_text()
+            for token in ('РАЗДЕЛЫ','Умная диагностика','Анализ паники','Инструменты устройства','Центр прошивок'):
+                assert token in sidebar, (token, sidebar)
+            tall=p.locator('[data-page=recovery]').bounding_box()['height']
+            short=p.locator('[data-page=settings]').bounding_box()['height']
+            assert abs(tall-short)<=2, (tall, short)
+        if lang=='ar':
+            head=p.locator('[data-panic-result] .sensor-head').first.inner_text()
+            assert head.startswith('0x600000'), head
     p.wait_for_function("document.querySelector('[data-backup-types]').textContent.includes('الصور')")
     assert 'الصور والفيديو' in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()

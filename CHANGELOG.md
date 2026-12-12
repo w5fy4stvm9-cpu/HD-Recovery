@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.8.0 — December 12, 2026
+The panic panel stops calling a reworded row a contradiction, and the Russian interface stops speaking English.
+
+### Panic sensor panel
+- A part the workbook writes two ways is no longer reported as two readings. "Charging circuit / PMIC path" and "Charging Circuit / PMIC" are the same part, as are "Gas gauge" and "Gas Gauge / Battery Data", "Battery data" and "Battery Data (+ Extra Line)", and "Wireless charging flex (back glass)" and "Wireless Charging Flex" on a 17 Series. Those codes now answer instead of telling the technician his own workbook disagrees with itself.
+- The comparison ignores case and a trailing qualifier; a reading that names a different part still counts as different, so 0x200000 still shows Face ID / TrueDepth against Wireless Charging, and a code with no model in the log still refuses to answer.
+- Where two rows agree, the one with the workbook's stronger label is shown, and the longer wording when the labels tie.
+- The code and its decimal render as one left-to-right phrase, so the header keeps "0x600000 · 6291456" in Arabic instead of flipping the pair.
+
+### Russian interface
+- WORKSPACE, Smart Diagnostics, Panic Analyzer, Device Toolbox, Firmware Center, the LOCAL / UPDATE badge, the update-only line, the masthead and the engine credit carry Russian values now, and the panic panel is called Анализ паники in the sidebar and the heading.
+- The sidebar is wide enough for the longest Russian label and never splits a word mid-letter: Восстановление stays on one line.
+- The result text stays English as written in every interface language. Only the chrome is translated.
+
+### Packaging
+- No new files.
+
 ## 1.7.1 — December 12, 2026
 Three things a technician would have seen in the first second, fixed.
 

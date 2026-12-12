@@ -135,6 +135,26 @@ class TestCatalog(unittest.TestCase):
         from app import Studio
         self.assertEqual(Studio().state()['version'], c.VERSION)
 
+    def test_the_russian_interface_is_not_english(self):
+        """A chrome label written in Latin needs its own Russian value; the key alone is English."""
+        chrome = ('WORKSPACE', 'Smart Diagnostics', 'Panic Analyzer', 'Device Toolbox',
+                  'Firmware Center', 'LOCAL / UPDATE', 'Update-only workflow')
+        for key in chrome:
+            values = CATALOG['strings'][key]
+            self.assertTrue(str(values.get('ru', '')).strip(), f'{key} has no Russian value')
+            self.assertNotEqual(values['ru'], key, f'{key} would read English in the Russian interface')
+
+    def test_no_latin_chrome_is_left_untranslated_for_russian(self):
+        import core as c
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        texts = {text.strip() for text in re.findall(r'>([^<>]+)<', html)}
+        brand = {'HD Recovery', 'IPSW', 'USB', 'Cryptex, МиБ'}
+        gaps = sorted(text for text in texts
+                      if text in CATALOG['strings'] and re.fullmatch(r'[A-Za-z0-9 /&·:.\-]+', text)
+                      and text not in brand
+                      and not str(CATALOG['strings'][text].get('ru', '')).strip())
+        self.assertEqual(gaps, [], f'Latin chrome without a Russian value: {gaps[:5]}')
+
     def test_russian_direction_and_fallback(self):
         self.assertEqual(i18n.direction('ar'), 'rtl')
         self.assertEqual(i18n.direction('en'), 'ltr')
