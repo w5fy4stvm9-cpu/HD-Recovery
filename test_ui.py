@@ -240,7 +240,12 @@ with sync_playwright() as pw:
         p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]')
         assert agreement_text(lang)[:120] in ' '.join(p.locator('#agreement-copy').inner_text().split()), lang
         p.locator('#agreement-close').click()
-    p.locator('[data-page=history]').click();p.locator('[data-utility=history]').click();p.wait_for_function("document.querySelector('[data-tool-output=history]').textContent.includes('sessions')");assert p.locator('[data-standard-restore]').is_disabled()
+    # The history page answers in lines a technician can read, never as a JSON dump.
+    p.locator('[data-page=history]').click();p.locator('[data-utility=history]').click()
+    p.wait_for_function("document.querySelector('[data-tool-output=history]').textContent.trim()!=='—'")
+    hist=p.locator('[data-tool-output=history]').inner_text()
+    assert not hist.strip().startswith('{') and '"sessions"' not in hist, hist[:120]
+    assert p.locator('[data-standard-restore]').is_disabled()
     # Simulate a ready plan without performing any USB or write operation.
     p.locator('[data-page=dashboard]').click();p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:true,busy:false})");p.wait_for_function("!document.querySelector('[data-restore]').disabled");p.locator('[data-restore]').first.click();p.wait_for_selector('#agreement[open]');assert p.locator('#agreement-accept').is_disabled();p.locator('#agreement-check').check();assert p.locator('#agreement-accept').is_enabled();p.locator('#agreement-close').click();assert not p.locator('#agreement').is_visible()
     # Exercise every tool button through the actual JS dispatch, without any device actions.
@@ -258,6 +263,23 @@ with sync_playwright() as pw:
     for lang in ('en','zh','ar','ru'):
         label=tr('Доступно обновление',lang)
         pick_language(p, lang);p.wait_for_function("document.getElementById('update-summary').textContent.includes("+repr(label)+")")
+    # A found log keeps each run in its own direction, so a date stays day before time
+    # and a path keeps its leading slash in Arabic.
+    p.evaluate("""()=>{const real=window.pywebview.api.state;window.pywebview.api.state=async()=>{const s0=await real();
+      return {...s0,logs:[{date:'12.12 20:43',name:'iPhone12,1_17.2_update.log',kind:'suspected',build:'21C62',path:'/tmp/x/iPhone12,1_17.2_update.log'}]}}}""")
+    p.locator('[data-page=logs]').click()
+    p.wait_for_selector('.logchoice')
+    for lang in ('ar','en'):
+        pick_language(p, lang)
+        p.locator('[data-page=logs]').click(); p.wait_for_timeout(300)
+        runs=p.evaluate("""()=>{const b=document.querySelector('.logchoice');return [...b.querySelectorAll('bdi')].map(x=>({text:x.textContent,dir:getComputedStyle(x).direction}))}""")
+        assert runs and all(r['dir']=='ltr' for r in runs), (lang, runs)
+        assert runs[0]['text']=='12.12 20:43', (lang, runs[0])
+        assert runs[-1]['text'].startswith('/tmp/'), (lang, runs[-1])
+    # put the update state back: the log override above replaced it
+    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
+    p.locator('[data-page=updates]').click()
+    p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
     p.evaluate("window.releaseOpened=false;window.pywebview.api.open_release_page=async()=>{window.releaseOpened=true;return {ok:true}}")
     p.locator('[data-release-page]').click();p.wait_for_function('window.releaseOpened===true')
     assert not errors,errors
