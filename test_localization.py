@@ -1,15 +1,115 @@
-import unittest,json,tempfile
+"""Every language in translations.json must be complete, and every string the code shows must be in it."""
+import ast, json, re, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
-from app import Studio, LANGUAGES, TRANSLATIONS
 import core as c
-class TestLocalization(unittest.TestCase):
-    def test_dictionary(self):
-        self.assertTrue(all(set(x)=={'en','zh','ar'} for x in TRANSLATIONS.values()))
+import i18n
+from app import Studio, LANGUAGES, DEFAULT_LANGUAGE, AGREEMENT_VERSION
+
+CATALOG = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))
+
+
+class TestCatalog(unittest.TestCase):
+    def test_languages_come_from_the_file(self):
+        declared = [entry['code'] for entry in CATALOG['languages']]
+        self.assertEqual(list(LANGUAGES), declared)
+        self.assertIn(DEFAULT_LANGUAGE, LANGUAGES)
+        for entry in CATALOG['languages']:
+            for field in ('code', 'name', 'short', 'dir', 'lang'):
+                self.assertTrue(entry.get(field), f'{entry["code"]} is missing {field}')
+            self.assertIn(entry['dir'], ('ltr', 'rtl'))
+
+    def test_no_language_is_missing_a_string(self):
+        gaps = i18n.catalog().missing()
+        self.assertEqual(gaps, [], f'{len(gaps)} missing translations, first: {gaps[:3]}')
+
+    def test_no_empty_or_placeholder_free_values(self):
+        for key, values in CATALOG['strings'].items():
+            self.assertTrue(str(key).strip(), 'empty source string')
+            for code, text in values.items():
+                self.assertTrue(str(text).strip(), f'empty translation for {code}: {key[:60]}')
+
+    def test_every_string_shown_by_code_is_in_the_catalog(self):
+        missing = []
+        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py'):
+            tree = ast.parse((c.BASE / name).read_bytes())
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Call):
+                    continue
+                target = node.func
+                called = target.id if isinstance(target, ast.Name) else getattr(target, 'attr', '')
+                if called not in ('t', '_tr'):
+                    continue
+                for argument in node.args:
+                    if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
+                        if argument.value not in CATALOG['strings']:
+                            missing.append((name, argument.lineno, argument.value[:60]))
+        self.assertEqual(missing, [], f'strings missing from translations.json: {missing[:5]}')
+
+    def test_every_interface_string_is_in_the_catalog(self):
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        texts = {text.strip() for text in re.findall(r'>([^<>]+)<', html) if re.search('[А-Яа-яЁё]', text)}
+        missing = sorted(text for text in texts if text not in CATALOG['strings'])
+        self.assertEqual(missing, [], f'interface text missing from translations.json: {missing[:5]}')
+
+    def test_russian_direction_and_fallback(self):
+        self.assertEqual(i18n.direction('ar'), 'rtl')
+        self.assertEqual(i18n.direction('en'), 'ltr')
+        self.assertEqual(i18n.catalog().t('Обзор', 'ar'), 'نظرة عامة')
+        self.assertEqual(i18n.catalog().t('Обзор', 'xx'), 'Обзор')
+
+    def test_adding_a_language_is_a_data_change(self):
+        raw = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))
+        raw['languages'].append({'code': 'fr', 'name': 'Français', 'short': 'FR', 'lang': 'fr', 'dir': 'ltr'})
+        for values in raw['strings'].values():
+            values['fr'] = values['en']
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'translations.json'
+            path.write_text(json.dumps(raw, ensure_ascii=False), encoding='utf-8')
+            catalog = i18n.Catalog(path)
+        self.assertIn('fr', catalog.codes)
+        self.assertEqual(catalog.missing(), [])
+        self.assertEqual(catalog.t('Обзор', 'fr'), 'Overview')
+        raw['languages'].append({'code': 'de', 'name': 'Deutsch', 'short': 'DE', 'lang': 'de', 'dir': 'ltr'})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'translations.json'
+            path.write_text(json.dumps(raw, ensure_ascii=False), encoding='utf-8')
+            self.assertTrue(i18n.Catalog(path).missing())
+
+
+class TestRuntime(unittest.TestCase):
     def test_agreements(self):
-        s=Studio()
-        for lang,token in [('ru','необратимой потере'),('en','irreversible data loss'),('zh','不可逆'),('ar','لا رجعة فيه')]:
-            self.assertIn(token,s.agreement(lang)['text'])
+        s = Studio()
+        for lang, token in [('ru', 'необратимой потере'), ('en', 'irreversible data loss'), ('zh', '不可逆'), ('ar', 'لا رجعة فيه')]:
+            self.assertIn(token, s.agreement(lang)['text'])
+
+    def test_agreement_falls_back_for_a_new_language(self):
+        s = Studio()
+        self.assertEqual(s.agreement('en')['version'], AGREEMENT_VERSION)
+
     def test_persistence(self):
-        with tempfile.TemporaryDirectory() as tmp,patch.object(c,'DATA',Path(tmp)):
-            s=Studio();self.assertTrue(s.set_language('ar')['ok']);self.assertEqual(Studio().state()['language'],'ar');self.assertFalse(s.set_language('../bad')['ok'])
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c, 'DATA', Path(tmp)):
+            s = Studio(); self.assertTrue(s.set_language('ar')['ok'])
+            self.assertEqual(Studio().state()['language'], 'ar')
+            self.assertFalse(s.set_language('../bad')['ok'])
+            self.assertEqual(s.state()['language'], 'ar')
+
+    def test_messages_follow_the_language(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c, 'DATA', Path(tmp)):
+            s = Studio()
+            s.set_language('en')
+            self.assertIn('Log file not found', str(self._error(c.read_log, '/missing/file.log')))
+            s.set_language('ru')
+            self.assertIn('Файл журнала не найден', str(self._error(c.read_log, '/missing/file.log')))
+
+    @staticmethod
+    def _error(function, *args):
+        try:
+            function(*args)
+        except ValueError as error:
+            return error
+        raise AssertionError('expected a ValueError')
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

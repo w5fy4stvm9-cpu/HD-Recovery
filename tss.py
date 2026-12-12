@@ -13,6 +13,7 @@ and chip IDs from the IPSW's own BuildManifest, and random nonces for this
 single request.
 """
 import os, plistlib, urllib.parse, urllib.request, uuid
+from i18n import t
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -45,8 +46,8 @@ class Signing:
 
     def describe(self):
         if self.signed:
-            return f'Apple подписывает {self.label} для {self.product}.'
-        return f'Apple не подписывает {self.label} для {self.product}: {self.message}'
+            return t('Apple подписывает {label} для {product}.',label=self.label,product=self.product)
+        return t('Apple не подписывает {label} для {product}: {message}',label=self.label,product=self.product,message=self.message)
 
 
 def _number(value):
@@ -64,7 +65,7 @@ def identity(manifest, board):
                 and str(info.get('RestoreBehavior', '')).lower() == 'update'
                 and info.get('Variant') == 'Customer Upgrade Install (IPSW)'):
             return item
-    raise ValueError('В BuildManifest нет идентичности Update для этой платы. Подпись проверить нельзя.')
+    raise ValueError(t('В BuildManifest нет идентичности Update для этой платы. Подпись проверить нельзя.'))
 
 
 def _apply_rules(entry, parameters, rules):
@@ -148,7 +149,7 @@ def parse_response(text):
     try:
         status = int(fields.get('STATUS', ''))
     except ValueError:
-        raise ValueError('Ответ Apple TSS не разобран. Подпись не подтверждена.')
+        raise ValueError(t('Ответ Apple TSS не разобран. Подпись не подтверждена.'))
     message = urllib.parse.unquote(fields.get('MESSAGE', ''))
     ticket = b''
     if status == 0 and fields.get('REQUEST_STRING'):
@@ -175,10 +176,10 @@ def check(manifest, device, timeout=45, opener=None, apnonce=None, sepnonce=None
         with (opener or urllib.request.urlopen)(req, timeout=timeout) as response:
             raw = response.read(2 * 1024 * 1024).decode('utf-8', 'replace')
     except Exception as error:
-        raise ValueError(f'Не удалось связаться с Apple TSS: {str(error)[:200]}. '
-                         'Без подтверждения подписи запуск заблокирован.')
+        raise ValueError(t('Не удалось связаться с Apple TSS: {error}. Без подтверждения подписи запуск заблокирован.',
+                           error=str(error)[:200]))
     status, message, ticket = parse_response(raw)
-    return Signing(signed=bool(status == 0 and ticket), status=status, message=message or 'без сообщения',
+    return Signing(signed=bool(status == 0 and ticket), status=status, message=message or t('без сообщения'),
                    version=str(manifest.get('ProductVersion', '')), build=str(manifest.get('ProductBuildVersion', '')),
                    product=str(getattr(device, 'product', '')), board=str(getattr(device, 'board', '')),
                    ticket_bytes=len(ticket), checked_at=datetime.now(timezone.utc).isoformat(timespec='seconds'))
@@ -188,8 +189,8 @@ def require(manifest, device, timeout=45, opener=None):
     """The gate: raise a clear error unless Apple signs this build for this device now."""
     result = check(manifest, device, timeout=timeout, opener=opener)
     if not result.signed:
-        raise ValueError(f'{result.describe()} Восстановление заблокировано: Apple не выдаст билет, '
-                         'и прошивка остановится на проверке подписи.')
+        raise ValueError(t('{summary} Восстановление заблокировано: Apple не выдаст билет, и прошивка остановится на проверке подписи.',
+                           summary=result.describe()))
     return result
 
 

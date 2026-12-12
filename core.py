@@ -3,6 +3,7 @@ from pathlib import Path
 import os, re, sys, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time
 from dataclasses import dataclass
 import tss
+from i18n import t
 
 VERSION='1.2.2'
 BASE=Path(__file__).resolve().parent
@@ -65,8 +66,8 @@ def sha(p):
     return h.hexdigest()
 
 def read_log(path):
-    p=Path(path); require(p.is_file(),'Файл журнала не найден.')
-    require(p.stat().st_size<=100*1024*1024,'Журнал больше 100 МБ; выберите отдельную попытку.')
+    p=Path(path); require(p.is_file(),t('Файл журнала не найден.'))
+    require(p.stat().st_size<=100*1024*1024,t('Журнал больше 100 МБ; выберите отдельную попытку.'))
     b=p.read_bytes()
     if b.startswith((b'\xff\xfe',b'\xfe\xff')): return b.decode('utf-16',errors='replace')
     if b[:4096].count(b'\x00')>100: return b.decode('utf-16-le',errors='replace')
@@ -111,36 +112,36 @@ def analyse(text):
 
 def parse_device(out):
     d={k:v.strip() for k,v in re.findall(r'(?m)^([A-Z]+):\s*([^\r\n]+)',out)}
-    require(d.get('MODE','').lower()=='recovery','Нужен iPhone в Recovery Mode. Не переводите исправный телефон в Recovery для теста.')
-    require(re.fullmatch(r'0x[0-9a-fA-F]+',d.get('ECID','')) and re.fullmatch(r'iPhone\d+,\d+',d.get('PRODUCT','')) and re.fullmatch(r'[A-Za-z0-9]+',d.get('MODEL','')),'Не удалось однозначно определить iPhone.')
+    require(d.get('MODE','').lower()=='recovery',t('Нужен iPhone в Recovery Mode. Не переводите исправный телефон в Recovery для теста.'))
+    require(re.fullmatch(r'0x[0-9a-fA-F]+',d.get('ECID','')) and re.fullmatch(r'iPhone\d+,\d+',d.get('PRODUCT','')) and re.fullmatch(r'[A-Za-z0-9]+',d.get('MODEL','')),t('Не удалось однозначно определить iPhone.'))
     return Device(int(d['ECID'],16),d['PRODUCT'],d['MODEL'],d.get('NAME','iPhone'))
 
 def read_manifest(path):
-    p=Path(path); require(p.is_file() and p.suffix.lower()=='.ipsw','Выберите оригинальный файл IPSW.')
+    p=Path(path); require(p.is_file() and p.suffix.lower()=='.ipsw',t('Выберите оригинальный файл IPSW.'))
     with zipfile.ZipFile(p) as z:
-        x=z.getinfo('BuildManifest.plist'); require(x.file_size<32*1024*1024,'Необычный BuildManifest.')
+        x=z.getinfo('BuildManifest.plist'); require(x.file_size<32*1024*1024,t('Необычный BuildManifest.'))
         return plistlib.loads(z.read(x))
 
 def firmware(path,device):
     m=read_manifest(path)
-    require(device.product in m.get('SupportedProductTypes',[]),'IPSW не соответствует модели телефона.')
+    require(device.product in m.get('SupportedProductTypes',[]),t('IPSW не соответствует модели телефона.'))
     found=set()
     for item in m.get('BuildIdentities',[]):
         i=item.get('Info',{})
         if i.get('DeviceClass','').lower()==device.board.lower() and i.get('RestoreBehavior','').lower()=='update':
             size=i.get('Cryptex1,SystemOSSize'); variant=i.get('Variant','')
             if isinstance(size,int) and size>0 and variant=='Customer Upgrade Install (IPSW)': found.add((size,variant))
-    require(len(found)==1,'Не найден однозначный Customer Upgrade Install для платы.')
+    require(len(found)==1,t('Не найден однозначный Customer Upgrade Install для платы.'))
     size,var=found.pop(); return Firmware(str(m['ProductVersion']),str(m['ProductBuildVersion']),var,size)
 
 def calculate(e,d,f):
     require(e.kind=='confirmed',e.reason)
-    require(e.ecids==(d.ecid,), 'ECID в журнале не подтверждает именно подключённый телефон. Нужен подробный оригинальный журнал.')
-    require(e.update,'Журнал не подтверждает режим Update.')
-    require(e.build and e.build.lower()==f.build.lower(),'Номер сборки в журнале не совпадает с IPSW.')
-    require(e.declared==f.real,'Журнал уже использовал другой размер Cryptex или другую прошивку. Автоматический повтор запрещён.')
+    require(e.ecids==(d.ecid,), t('ECID в журнале не подтверждает именно подключённый телефон. Нужен подробный оригинальный журнал.'))
+    require(e.update,t('Журнал не подтверждает режим Update.'))
+    require(e.build and e.build.lower()==f.build.lower(),t('Номер сборки в журнале не совпадает с IPSW.'))
+    require(e.declared==f.real,t('Журнал уже использовал другой размер Cryptex или другую прошивку. Автоматический повтор запрещён.'))
     # Conservative preview envelope; other cases require manual specialist review.
-    require(0<e.needed<=e.free and 0<e.proposed-f.real<=2048,'Расчёт вне консервативного диапазона этой версии. Нужен ручной анализ.')
+    require(0<e.needed<=e.free and 0<e.proposed-f.real<=2048,t('Расчёт вне консервативного диапазона этой версии. Нужен ручной анализ.'))
     return e.proposed
 
 def env_for(root):
@@ -165,15 +166,15 @@ def engine_bin(root): return Path(root)/'deps/bin/idevicerestore.exe'
 
 def check_engine(root):
     exe=engine_bin(root); ir=Path(root)/'deps/bin/irecovery.exe'
-    require(exe.is_file() and ir.is_file(),'Движок не готов. Нажмите «Подготовить движок».')
-    require(MARKER in exe.read_bytes(),'Маркер оригинального патча не обнаружен.')
+    require(exe.is_file() and ir.is_file(),t('Движок не готов. Нажмите «Подготовить движок».'))
+    require(MARKER in exe.read_bytes(),t('Маркер оригинального патча не обнаружен.'))
     rc,out=command([exe,'--version'],env_for(root),20)
-    require(rc==0 and COMMIT in out,'Версия движка отличается от проверенной сборки или не запускается.')
+    require(rc==0 and COMMIT in out,t('Версия движка отличается от проверенной сборки или не запускается.'))
     return out.strip()
 
 def get_device(root):
     rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),30)
-    require(rc==0,'iPhone не обнаружен. Проверьте Recovery, кабель, USB и драйверы Apple. Не заменяйте драйверы вслепую.')
+    require(rc==0,t('iPhone не обнаружен. Проверьте Recovery, кабель, USB и драйверы Apple. Не заменяйте драйверы вслепую.'))
     return parse_device(out)
 
 def get_fingerprint(p):
@@ -181,27 +182,27 @@ def get_fingerprint(p):
 
 def sign_info(product,build):
     # Public third-party catalog; no ECID, serial, or logs are sent.
-    require(re.fullmatch(r'iPhone\d+,\d+',product),'Неверная модель.')
+    require(re.fullmatch(r'iPhone\d+,\d+',product),t('Неверная модель.'))
     req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':'SalmanTSP-Recovery/0.2'})
     with urllib.request.urlopen(req,timeout=18) as res: data=json.loads(res.read(4*1024*1024))
     rows=[f for f in data.get('firmwares',[]) if str(f.get('buildid','')).lower()==build.lower()]
-    require(len(rows)==1 and rows[0].get('signed') is True,'Каталог IPSW.me не подтверждает, что эта сборка подписывается. Запуск заблокирован.')
+    require(len(rows)==1 and rows[0].get('signed') is True,t('Каталог IPSW.me не подтверждает, что эта сборка подписывается. Запуск заблокирован.'))
     return rows[0]
 
 def verify_local_ipsw(path,row):
-    p=Path(path); size=int(row.get('filesize',0)); require(size>0 and p.stat().st_size==size,'Размер IPSW не совпадает с каталогом.')
+    p=Path(path); size=int(row.get('filesize',0)); require(size>0 and p.stat().st_size==size,t('Размер IPSW не совпадает с каталогом.'))
     expected=str(row.get('sha256sum','')).lower(); algorithm='sha256'
     if not re.fullmatch(r'[a-f0-9]{64}',expected):expected=str(row.get('sha1sum','')).lower(); algorithm='sha1'
-    require(re.fullmatch(r'[a-f0-9]{64}' if algorithm=='sha256' else r'[a-f0-9]{40}',expected),'Каталог не предоставляет контрольную сумму.')
+    require(re.fullmatch(r'[a-f0-9]{64}' if algorithm=='sha256' else r'[a-f0-9]{40}',expected),t('Каталог не предоставляет контрольную сумму.'))
     before=get_fingerprint(p); h=hashlib.new(algorithm)
     with p.open('rb') as f:
         for chunk in iter(lambda:f.read(4*1024*1024),b''):h.update(chunk)
-    require(h.hexdigest()==expected and get_fingerprint(p)==before,'Контрольная сумма IPSW не совпадает или файл изменился.')
+    require(h.hexdigest()==expected and get_fingerprint(p)==before,t('Контрольная сумма IPSW не совпадает или файл изменился.'))
 
 def make_plan(root,ipsw,log,online=True):
     root,ipsw,log=map(lambda x:Path(x).resolve(),(root,ipsw,log))
     check_engine(root); d=get_device(root); f=firmware(ipsw,d)
-    before=sha(log); e=analyse(read_log(log)); require(sha(log)==before,'Журнал изменился во время проверки.')
+    before=sha(log); e=analyse(read_log(log)); require(sha(log)==before,t('Журнал изменился во время проверки.'))
     value=calculate(e,d,f)
     stat=get_fingerprint(ipsw)
     if online: verify_local_ipsw(ipsw,sign_info(d.product,f.build))
@@ -210,26 +211,26 @@ def make_plan(root,ipsw,log,online=True):
     sign=tss.require(read_manifest(ipsw),d) if online else None
     exe=engine_bin(root); before_exe=sha(exe)
     rc,out=command([exe,'--no-action','-i',hex(d.ecid),'--variant',f.variant,ipsw],env_for(root),90)
-    require(rc==0 and 'Found device in Recovery mode' in out and d.product in out,'Предварительная проверка idevicerestore не прошла.')
-    require(sha(exe)==before_exe and get_fingerprint(ipsw)==stat,'Файлы изменились во время проверки.')
+    require(rc==0 and 'Found device in Recovery mode' in out and d.product in out,t('Предварительная проверка idevicerestore не прошла.'))
+    require(sha(exe)==before_exe and get_fingerprint(ipsw)==stat,t('Файлы изменились во время проверки.'))
     return Plan(d,f,value,ipsw,log,root,before,stat,before_exe,sign)
 
 def restore_args(plan,logfile):
     return [str(engine_bin(plan.engine)),'-d','-P','-i',hex(plan.device.ecid),'--variant',plan.fw.variant,'--logfile='+str(logfile),str(plan.ipsw)]
 
 def revalidate(plan):
-    require(get_device(plan.engine)==plan.device,'Подключён другой телефон или изменился режим.')
-    require(sha(plan.log)==plan.log_hash and get_fingerprint(plan.ipsw)==plan.ipsw_stat and sha(engine_bin(plan.engine))==plan.engine_hash,'После диагностики изменились файлы. Повторите проверку.')
-    require(firmware(plan.ipsw,plan.device)==plan.fw,'Изменился BuildManifest.')
+    require(get_device(plan.engine)==plan.device,t('Подключён другой телефон или изменился режим.'))
+    require(sha(plan.log)==plan.log_hash and get_fingerprint(plan.ipsw)==plan.ipsw_stat and sha(engine_bin(plan.engine))==plan.engine_hash,t('После диагностики изменились файлы. Повторите проверку.'))
+    require(firmware(plan.ipsw,plan.device)==plan.fw,t('Изменился BuildManifest.'))
     verify_local_ipsw(plan.ipsw,sign_info(plan.device.product,plan.fw.build))
     # Last gate before the engine starts: signing can be revoked between the
     # preflight and this moment, and this is the check that has to be fresh.
     tss.require(read_manifest(plan.ipsw),plan.device)
-    require(get_device(plan.engine)==plan.device,'Телефон изменился во время проверки IPSW.')
-    require(shutil.disk_usage(DATA).free>=2*plan.ipsw_stat[0], 'Недостаточно места в рабочей папке. Освободите хотя бы два размера IPSW.')
+    require(get_device(plan.engine)==plan.device,t('Телефон изменился во время проверки IPSW.'))
+    require(shutil.disk_usage(DATA).free>=2*plan.ipsw_stat[0], t('Недостаточно места в рабочей папке. Освободите хотя бы два размера IPSW.'))
 
 def launch_restore(plan):
-    require(os.name=='nt','Реальное восстановление доступно только на Windows.')
+    require(os.name=='nt',t('Реальное восстановление доступно только на Windows.'))
     DATA.mkdir(parents=True,exist_ok=True); revalidate(plan)
     run=DATA/'sessions'/time.strftime('%Y%m%d-%H%M%S'); run.mkdir(parents=True,exist_ok=False)
     logfile=run/'restore.log'; env=env_for(plan.engine); env[MARKER.decode()]=str(plan.value)
@@ -273,17 +274,17 @@ def download_firmware(device,build,notify=lambda x:None):
     row=sign_info(device.product,build)
     def apple_url(url):
         u=urlparse(url); host=(u.hostname or '').lower()
-        require(u.scheme=='https' and (host.endswith('.apple.com') or host.endswith('.cdn-apple.com')) and not u.username and not u.password,'URL прошивки не относится к HTTPS CDN Apple.')
+        require(u.scheme=='https' and (host.endswith('.apple.com') or host.endswith('.cdn-apple.com')) and not u.username and not u.password,t('URL прошивки не относится к HTTPS CDN Apple.'))
         return u
     url=row.get('url',''); u=apple_url(url)
-    filename=u.path.rsplit('/',1)[-1]; require(re.fullmatch(r'[A-Za-z0-9_,.\-]+\.ipsw',filename,re.I),'Неожиданное имя IPSW.')
-    size=int(row.get('filesize',0)); require(0<size<40*1024**3,'Неизвестный или необычный размер IPSW.')
+    filename=u.path.rsplit('/',1)[-1]; require(re.fullmatch(r'[A-Za-z0-9_,.\-]+\.ipsw',filename,re.I),t('Неожиданное имя IPSW.'))
+    size=int(row.get('filesize',0)); require(0<size<40*1024**3,t('Неизвестный или необычный размер IPSW.'))
     expected=str(row.get('sha256sum','')).lower(); algorithm='sha256'
     if not re.fullmatch(r'[a-f0-9]{64}',expected):expected=str(row.get('sha1sum','')).lower(); algorithm='sha1'
-    require(re.fullmatch(r'[a-f0-9]{64}' if algorithm=='sha256' else r'[a-f0-9]{40}',expected),'Каталог не предоставляет контрольную сумму.')
+    require(re.fullmatch(r'[a-f0-9]{64}' if algorithm=='sha256' else r'[a-f0-9]{40}',expected),t('Каталог не предоставляет контрольную сумму.'))
     dest=DATA/'firmware'; dest.mkdir(parents=True,exist_ok=True); final=dest/filename
-    require(not final.exists(),'Файл уже существует. Выберите его через «…»; перезапись запрещена.')
-    require(shutil.disk_usage(dest).free>=size*3,'Недостаточно места для скачивания и последующей работы.')
+    require(not final.exists(),t('Файл уже существует. Выберите его через «…»; перезапись запрещена.'))
+    require(shutil.disk_usage(dest).free>=size*3,t('Недостаточно места для скачивания и последующей работы.'))
     class Redirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self,req,fp,code,msg,headers,newurl):
             apple_url(newurl);return super().redirect_request(req,fp,code,msg,headers,newurl)
@@ -295,12 +296,12 @@ def download_firmware(device,build,notify=lambda x:None):
             while True:
                 b=res.read(1024*1024)
                 if not b:break
-                total+=len(b);require(total<=size,'Сервер прислал больше ожидаемого размера.');f.write(b);h.update(b)
+                total+=len(b);require(total<=size,t('Сервер прислал больше ожидаемого размера.'));f.write(b);h.update(b)
                 if time.monotonic()-last>4:notify(f'IPSW: {total/1024**3:.2f} / {size/1024**3:.2f} ГиБ');last=time.monotonic()
-        require(total==size and h.hexdigest()==expected,'Размер или контрольная сумма IPSW не совпадают.')
-        require(not final.exists(),'Файл появился во время загрузки. Перезапись запрещена.')
+        require(total==size and h.hexdigest()==expected,t('Размер или контрольная сумма IPSW не совпадают.'))
+        require(not final.exists(),t('Файл появился во время загрузки. Перезапись запрещена.'))
         os.rename(tmp,final)
-        try:require(firmware(final,device).build.lower()==build.lower(),'Загружена другая сборка.')
+        try:require(firmware(final,device).build.lower()==build.lower(),t('Загружена другая сборка.'))
         except Exception:final.unlink();raise
         return final
     finally:

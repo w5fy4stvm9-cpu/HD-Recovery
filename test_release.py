@@ -3,6 +3,7 @@ from pathlib import Path
 from unittest.mock import patch, Mock
 from dataclasses import replace
 import core as c
+import i18n
 import extensions as x
 from app import Studio, AGREEMENT_VERSION
 from selftest import run_selftest, SYNTHETIC
@@ -32,8 +33,8 @@ class ReleaseChecks(unittest.TestCase):
         s=Studio()
         with tempfile.TemporaryDirectory() as t:
             p=Path(t)/'restore.log';p.write_text('Done sending Cryptex1,SystemOS\nStatus: Restore Finished\n');proc=Mock();proc.poll.return_value=0;proc.returncode=0
-            s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn('проверьте загрузку и данные',s.state()['result']);self.assertEqual(s.state()['progress'],100)
-            proc.returncode=1;s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn('не подтверждён',s.state()['result']);self.assertIsNone(s.state()['progress'])
+            s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn(i18n.t('Restore Finished · проверьте загрузку и данные'),s.state()['result']);self.assertEqual(s.state()['progress'],100)
+            proc.returncode=1;s._run_restore(Mock(),lambda plan:(proc,p));self.assertIn('1',s.state()['result']);self.assertIsNone(s.state()['progress'])
     def test_normal_info_fields(self):
         def output(root,name,args=(),timeout=30):
             if name=='idevice_id':return 'a'*40

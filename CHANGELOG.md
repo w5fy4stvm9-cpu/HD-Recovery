@@ -1,4 +1,9 @@
-# Changelog
+## Unreleased — every visible string comes from the catalogue
+- No user-visible text is left in code. All 137 message strings in core.py, extensions.py, tss.py and app.py now go through the translator at the point they are raised or logged, and every interface string lives in translations.json. Russian is the source text (the key); English, Chinese and Arabic carry a value for every key.
+- translations.json now also declares the languages themselves (code, name, short label, `lang` tag, text direction). The language buttons in the window, the language list in the app and the RTL switch are read from that file, so adding a language is a data change: append it to `languages`, fill its values in `strings`, and the interface shows it.
+- A language that is missing a single value fails the build: test_localization.py checks completeness, checks that every string the code shows and every Russian text node in the interface exists in the catalogue, and checks that adding a language needs no code change.
+- Agreement text falls back to English when a new language has no agreement file yet, instead of failing.
+- Diagnostic hint tables (error codes, panic markers) were moved to the same catalogue.
 
 ## Unreleased — Apple signing check before a restore
 - The preflight now asks Apple's own signing server (TSS) whether it still signs the selected build for the connected iPhone, using that IPSW's BuildManifest and the device ECID, and blocks the restore when Apple says no. Until now the only signing evidence was the IPSW.me catalog row, which is cached and can lag a revocation.
