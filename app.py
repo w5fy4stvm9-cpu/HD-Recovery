@@ -45,7 +45,7 @@ class Studio:
     def state(self,after=0):
         with self._lock:
             e=self._evidence; d=self._device; p=self._plan
-            return {'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
@@ -176,6 +176,7 @@ class Studio:
         self._analyse();self._write('Проверяем ECID, BuildManifest, подпись, хеш IPSW и --no-action. Это может занять время.')
         p=c.make_plan(self._paths['engine'],self._paths['ipsw'],self._paths['log'])
         with self._lock:self._plan=p;self._device=p.device;self._engine_ready=True;self._fw=f'iOS {p.fw.version} · {p.fw.build}';self._progress=100;self._result='Проверка пройдена · запись не начиналась'
+        if p.signing:self._write(p.signing.describe(),'ok')
         self._write(f'Проверка пройдена. Cryptex {p.value} МиБ. Готово к запуску.','ok')
     def _auto(self):
         self._detect();self._find_logs();d=self._device

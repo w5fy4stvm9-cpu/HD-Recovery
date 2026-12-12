@@ -2,6 +2,7 @@
 from pathlib import Path
 import os, re, sys, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time
 from dataclasses import dataclass
+import tss
 
 VERSION='1.2.2'
 BASE=Path(__file__).resolve().parent
@@ -51,6 +52,7 @@ class Plan:
     log_hash:str
     ipsw_stat:tuple
     engine_hash:str
+    signing:object=None
 
 
 def require(ok,msg):
@@ -113,11 +115,14 @@ def parse_device(out):
     require(re.fullmatch(r'0x[0-9a-fA-F]+',d.get('ECID','')) and re.fullmatch(r'iPhone\d+,\d+',d.get('PRODUCT','')) and re.fullmatch(r'[A-Za-z0-9]+',d.get('MODEL','')),'Не удалось однозначно определить iPhone.')
     return Device(int(d['ECID'],16),d['PRODUCT'],d['MODEL'],d.get('NAME','iPhone'))
 
-def firmware(path,device):
+def read_manifest(path):
     p=Path(path); require(p.is_file() and p.suffix.lower()=='.ipsw','Выберите оригинальный файл IPSW.')
     with zipfile.ZipFile(p) as z:
         x=z.getinfo('BuildManifest.plist'); require(x.file_size<32*1024*1024,'Необычный BuildManifest.')
-        m=plistlib.loads(z.read(x))
+        return plistlib.loads(z.read(x))
+
+def firmware(path,device):
+    m=read_manifest(path)
     require(device.product in m.get('SupportedProductTypes',[]),'IPSW не соответствует модели телефона.')
     found=set()
     for item in m.get('BuildIdentities',[]):
@@ -200,11 +205,14 @@ def make_plan(root,ipsw,log,online=True):
     value=calculate(e,d,f)
     stat=get_fingerprint(ipsw)
     if online: verify_local_ipsw(ipsw,sign_info(d.product,f.build))
+    # Ask Apple itself, before the device is touched: a catalog row can be stale,
+    # and an unsigned build fails at the signing stage after time is spent.
+    sign=tss.require(read_manifest(ipsw),d) if online else None
     exe=engine_bin(root); before_exe=sha(exe)
     rc,out=command([exe,'--no-action','-i',hex(d.ecid),'--variant',f.variant,ipsw],env_for(root),90)
     require(rc==0 and 'Found device in Recovery mode' in out and d.product in out,'Предварительная проверка idevicerestore не прошла.')
     require(sha(exe)==before_exe and get_fingerprint(ipsw)==stat,'Файлы изменились во время проверки.')
-    return Plan(d,f,value,ipsw,log,root,before,stat,before_exe)
+    return Plan(d,f,value,ipsw,log,root,before,stat,before_exe,sign)
 
 def restore_args(plan,logfile):
     return [str(engine_bin(plan.engine)),'-d','-P','-i',hex(plan.device.ecid),'--variant',plan.fw.variant,'--logfile='+str(logfile),str(plan.ipsw)]
@@ -214,6 +222,9 @@ def revalidate(plan):
     require(sha(plan.log)==plan.log_hash and get_fingerprint(plan.ipsw)==plan.ipsw_stat and sha(engine_bin(plan.engine))==plan.engine_hash,'После диагностики изменились файлы. Повторите проверку.')
     require(firmware(plan.ipsw,plan.device)==plan.fw,'Изменился BuildManifest.')
     verify_local_ipsw(plan.ipsw,sign_info(plan.device.product,plan.fw.build))
+    # Last gate before the engine starts: signing can be revoked between the
+    # preflight and this moment, and this is the check that has to be fresh.
+    tss.require(read_manifest(plan.ipsw),plan.device)
     require(get_device(plan.engine)==plan.device,'Телефон изменился во время проверки IPSW.')
     require(shutil.disk_usage(DATA).free>=2*plan.ipsw_stat[0], 'Недостаточно места в рабочей папке. Освободите хотя бы два размера IPSW.')
 

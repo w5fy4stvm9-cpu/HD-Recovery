@@ -183,11 +183,11 @@ def standard_plan(root,ipsw,log):
     c.require(c.sha(log)==lh,'Log changed.')
     c.require(e.kind=='unknown' and update and failure and e.ecids==(d.ecid,) and e.build.lower()==f.build.lower(),'Standard Update requires a matching failed Update log without Cryptex/storage evidence.')
     c.require(not diag['hints'],'Recognized error requires diagnosis before another Update. Standard Update blocked.')
-    stat=c.get_fingerprint(ipsw);c.verify_local_ipsw(ipsw,c.sign_info(d.product,f.build));eh=c.sha(c.engine_bin(root))
+    stat=c.get_fingerprint(ipsw);c.verify_local_ipsw(ipsw,c.sign_info(d.product,f.build));sign=c.tss.require(c.read_manifest(ipsw),d);eh=c.sha(c.engine_bin(root))
     rc,out=c.command([c.engine_bin(root),'--no-action','-i',hex(d.ecid),'--variant',f.variant,ipsw],c.env_for(root),90)
     c.require(rc==0 and 'Found device in Recovery mode' in out and d.product in out,'Preflight failed.')
     c.require(c.sha(c.engine_bin(root))==eh and c.get_fingerprint(ipsw)==stat,'Files changed.')
-    return c.Plan(d,f,0,ipsw,log,root,lh,stat,eh)
+    return c.Plan(d,f,0,ipsw,log,root,lh,stat,eh,sign)
 
 def launch_standard(p):
     c.require(os.name=='nt' and p.value==0,'Standard Update only on Windows.')
@@ -200,7 +200,9 @@ def launch_standard(p):
 
 def verify_firmware(root,path):
     d=c.get_device(root);f=c.firmware(path,d);c.verify_local_ipsw(path,c.sign_info(d.product,f.build))
-    return {'version':f.version,'build':f.build,'status':'Catalog signature status and file hash verified. Apple signing checked again at actual restore.'}
+    # The catalog row says what was true when IPSW.me last looked; Apple says what is true now.
+    sign=c.tss.check(c.read_manifest(path),d)
+    return {'version':f.version,'build':f.build,'signing':{'signed':sign.signed,'status':sign.status,'message':sign.message,'ticket_bytes':sign.ticket_bytes,'checked_at':sign.checked_at},'status':'File hash and catalog row verified. Apple TSS signing checked for this iPhone: '+('signed' if sign.signed else 'NOT signed')}
 
 def resumable_download(device,build,notify=lambda _:None):
     """Resume only a known signed catalog asset; never promote partial/unverified data."""
