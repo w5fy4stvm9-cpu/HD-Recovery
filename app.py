@@ -37,13 +37,19 @@ class Studio:
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
+        self._stage_key=None;self._stage_fields={}
         self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
     def _tr(self,text,**fields):
         return i18n.t(text,**fields)
+    def _set_stage(self,key,**fields):
+        """Keep the stage as its catalogue key, so a language switch re-reads the status bar."""
+        with self._lock:
+            self._stage_key=key;self._stage_fields=fields;self._stage=self._tr(key,**fields)
     def set_language(self,language):
         if language not in LANGUAGES:return {'ok':False}
         with self._lock:
             self._language=language;i18n.set_language(language)
+            if self._stage_key:self._stage=self._tr(self._stage_key,**self._stage_fields)
             try:
                 c.DATA.mkdir(parents=True,exist_ok=True)
                 tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps({'language':language}),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
@@ -63,13 +69,13 @@ class Studio:
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
-            self._busy=True; self._stage=self._tr(title); self._progress=None
+            self._busy=True; self._stage_key=title; self._stage_fields={}; self._stage=self._tr(title); self._progress=None
         def run():
             try:
                 fn()
-                with self._lock:self._stage='Операция завершена'
+                with self._lock:self._stage_key='Операция завершена';self._stage_fields={};self._stage=self._tr('Операция завершена')
             except Exception as e:
-                with self._lock:self._plan=None; self._standard_plan=None; self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
+                with self._lock:self._plan=None; self._standard_plan=None; self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
                 self._write(str(e),'warn')
             finally:
                 with self._lock:self._busy=False; self._proc=None
@@ -448,7 +454,7 @@ class Studio:
             results=[]
             try:
                 for index,key in enumerate(wanted):
-                    with self._lock:self._stage=self._tr('Экспорт: {name}',name=self._tr(backupdata_types.LABELS[key]))
+                    self._set_stage('Экспорт: {name}',name=self._tr(backupdata_types.LABELS[key]))
                     results.append(backupdata_types.export_type(backup,key,folder,progress=lambda done,count,name:self._export_step(index,total,done,count)))
                     with self._lock:
                         self._progress=int(100*(index+1)/total)
@@ -456,7 +462,7 @@ class Studio:
                                              'items':sum(item['items'] for item in results),'bytes':sum(item['bytes'] for item in results)}
             except Exception as error:
                 with self._lock:
-                    self._write(str(error)[:200],'warn');self._stage=self._tr('Требуется проверка')
+                    self._write(str(error)[:200],'warn');self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка')
                     if self._backup_export is not None:self._backup_export={**self._backup_export,'error':str(error)[:200]}
             finally:
                 backup.close()
@@ -464,10 +470,12 @@ class Studio:
                     if self._backup_export is not None:self._backup_export={**self._backup_export,'running':False}
                     self._busy=False;self._progress=None
                     written=(self._backup_export or {}).get('items',0)
-                    self._stage=self._tr('Экспорт завершён: элементов {items}',items=written)
+                    self._stage_key='Экспорт завершён: элементов {items}';self._stage_fields={'items':written}
+                    self._stage=self._tr(self._stage_key,**self._stage_fields)
                 self._write(self._stage,'ok')
         with self._lock:
-            self._busy=True;self._progress=0;self._stage=self._tr('Экспорт из локальной копии')
+            self._busy=True;self._progress=0;self._stage_key='Экспорт из локальной копии';self._stage_fields={}
+            self._stage=self._tr(self._stage_key)
             self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':[],'items':0,'bytes':0}
         threading.Thread(target=work,daemon=True).start()
         return {'ok':True}

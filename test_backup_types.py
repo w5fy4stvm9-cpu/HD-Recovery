@@ -242,6 +242,18 @@ class TestWindowWiring(unittest.TestCase):
         self.assertTrue((Path(exported['folder']) / 'calls' / 'calls.json').is_file())
         self.assertEqual(exported['items'], 3)
 
+    def test_the_status_bar_follows_a_language_change(self):
+        """The status bar is interface, so a stage set in one language is re-read in the next."""
+        from app import Studio
+        s = Studio()
+        self.assertTrue(s.set_language('en')['ok'])
+        s._set_stage('Экспорт завершён: элементов {items}', items=3)
+        self.assertIn('Export finished', s.state()['stage'])
+        self.assertTrue(s.set_language('ar')['ok'])
+        self.assertIn('انتهى التصدير', s.state()['stage'])
+        self.assertTrue(s.set_language('ru')['ok'])
+        self.assertIn('Экспорт завершён', s.state()['stage'])
+
     def test_progress_moves_across_the_chosen_types(self):
         from app import Studio
         s = Studio()
