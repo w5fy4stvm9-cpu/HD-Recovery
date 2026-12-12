@@ -12,10 +12,21 @@ _tmp=tempfile.TemporaryDirectory()
 import core as c
 
 def pick_language(p, code):
-    """One button, then the list: the top bar no longer carries seven segments."""
-    if p.locator('#lang-menu').is_hidden():
-        p.locator('#lang-button').click()
-    p.locator('#lang-menu [data-lang=' + code + ']').click()
+    """One button, then the list: the top bar no longer carries seven segments.
+
+    The render that applies a language also closes the menu, so the next open can land
+    on a menu that is shutting. Wait for the choice to take effect before returning, and
+    give the open a couple of tries rather than assuming the click found it closed."""
+    item=p.locator('#lang-menu [data-lang=' + code + ']')
+    for _ in range(4):
+        if p.locator('#lang-menu').is_hidden():
+            p.locator('#lang-button').click()
+        if item.is_visible():
+            item.click()
+            p.wait_for_function("document.documentElement.lang.toLowerCase().startsWith("+repr(code)+")",timeout=5000)
+            return
+        p.wait_for_timeout(200)
+    raise SystemExit('test_ui: the language menu would not stay open for ' + code)
 
 c.DATA=Path(_tmp.name)
 
@@ -29,13 +40,20 @@ def agreement_text(lang):
     f=c.BASE/('agreement.txt' if lang=='ru' else 'agreement.'+lang+'.txt')
     return ' '.join(f.read_text(encoding='utf-8-sig').split())
 def browser_path():
+    """An installed Chrome when there is one; otherwise None, and Playwright uses its own."""
     for path in [os.environ.get('CHROMIUM'),'/usr/bin/chromium','/usr/bin/chromium-browser','/usr/bin/google-chrome','/opt/google/chrome/chrome']:
         if path and Path(path).exists(): return path
-    raise SystemExit('test_ui: no Chromium found. Set CHROMIUM=/path/to/chrome, or run: python -m playwright install chromium')
+    return None
 
 s=Studio()
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path=browser_path(),headless=True,args=['--no-sandbox'])
+    launch={'headless':True,'args':['--no-sandbox']}
+    found=browser_path()
+    if found: launch['executable_path']=found
+    try:
+        browser=pw.chromium.launch(**launch)
+    except Exception as exc:
+        raise SystemExit('test_ui: could not start Chromium. Run: python -m playwright install chromium\n'+str(exc).splitlines()[0])
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
