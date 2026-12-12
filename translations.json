@@ -8951,6 +8951,30 @@
    "es": "Versión",
    "pt": "Versão",
    "vi": "Phiên bản"
+  },
+  "Читает": {
+   "en": "Reads",
+   "zh": "读取",
+   "ar": "يقرأ",
+   "es": "Lee",
+   "pt": "Lê",
+   "vi": "Đọc"
+  },
+  "Меняет": {
+   "en": "Changes",
+   "zh": "修改",
+   "ar": "يغيّر",
+   "es": "Cambia",
+   "pt": "Altera",
+   "vi": "Thay đổi"
+  },
+  "Стирает": {
+   "en": "Wipes",
+   "zh": "抹除",
+   "ar": "يمسح",
+   "es": "Borra",
+   "pt": "Apaga",
+   "vi": "Xóa"
   }
  }
 }
