@@ -1,4 +1,4 @@
-import json, os, tempfile, time, unittest, zipfile, plistlib, hashlib
+import json, os, sys, tempfile, time, unittest, zipfile, plistlib, hashlib
 from pathlib import Path
 from unittest.mock import patch, Mock
 from dataclasses import replace
@@ -147,3 +147,60 @@ class UpdateChecks(unittest.TestCase):
                 if not s._update_checking:break
                 time.sleep(.01)
             self.assertEqual(s.state()['tools']['updates']['status'],'check_failed');self.assertIs(s._plan,p)
+
+
+class UpdatePreferences(unittest.TestCase):
+    """The update check is the user's to turn off, and it never speaks over a running job."""
+    def test_sums_entry_reads_published_lines(self):
+        text='a'*64+'  HDRecovery_Setup.exe\n'+'b'*64+' *HDRecovery.exe\r\n'
+        self.assertEqual(x.sums_entry(text,'HDRecovery_Setup.exe'),'a'*64)
+        self.assertEqual(x.sums_entry(text,'HDRecovery.exe'),'b'*64)
+        self.assertIsNone(x.sums_entry(text,'other.exe'))
+        self.assertIsNone(x.sums_entry('nothex  HDRecovery.exe','HDRecovery.exe'))
+        self.assertIsNone(x.sums_entry(None,'HDRecovery.exe'))
+        self.assertIsNone(x.sums_entry(text,None))
+    def test_release_sums_rejects_a_tag_that_is_not_a_version(self):
+        with patch('urllib.request.urlopen') as req:
+            for tag in ('../../evil','v1.2','latest',None):
+                with self.assertRaises(ValueError):x.release_sums(tag)
+            req.assert_not_called()
+    def test_check_can_be_turned_off_and_stays_off(self):
+        with tempfile.TemporaryDirectory() as t:
+            with patch.object(c,'DATA',Path(t)):
+                s=Studio();self.assertTrue(s.state()['update_check'])
+                with patch.object(x,'release_check') as check:
+                    self.assertTrue(s.set_update_check(False)['ok'])
+                    self.assertFalse(s.state()['update_check'])
+                    self.assertEqual(s.check_updates(),{'ok':False,'skipped':True,'reason':'disabled'})
+                    check.assert_not_called()
+                s.set_language('ru')
+                saved=json.loads((Path(t)/'preferences.json').read_text(encoding='utf-8'))
+                self.assertFalse(saved['update_check']);self.assertEqual(saved['language'],'ru')
+                self.assertFalse(Studio().state()['update_check'])
+                s.set_language('en')
+    def test_badge_stays_hidden_while_busy_or_connected(self):
+        s=Studio();self.assertTrue(s.state()['updates_visible'])
+        s._busy=True;self.assertFalse(s.state()['updates_visible'])
+        s._busy=False;s._device=c.Device(1,'iPhone12,1','n104ap','iPhone 11');self.assertFalse(s.state()['updates_visible'])
+        s._device=None;self.assertTrue(s.state()['updates_visible'])
+
+
+class ReleaseChecksums(unittest.TestCase):
+    """The published checksum file lists every artifact the release ships."""
+    def test_checksum_file_lists_every_published_artifact(self):
+        import hash_release
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);(root/'dist').mkdir();(root/'release').mkdir()
+            (root/'dist'/'HDRecovery.exe').write_bytes(b'app');(root/'release'/'HDRecovery_Setup.exe').write_bytes(b'setup')
+            with patch.object(hash_release,'__file__',str(root/'hash_release.py')),patch.object(sys,'argv',['hash_release.py']):hash_release.main()
+            lines=(root/'release'/'SHA256SUMS.txt').read_text(encoding='ascii').strip().splitlines()
+        self.assertEqual(len(lines),2)
+        self.assertEqual(lines[0],hashlib.sha256(b'app').hexdigest()+'  HDRecovery.exe')
+        self.assertEqual(lines[1],hashlib.sha256(b'setup').hexdigest()+'  HDRecovery_Setup.exe')
+    def test_checksum_file_refuses_an_incomplete_build(self):
+        import hash_release
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);(root/'dist').mkdir();(root/'release').mkdir();(root/'dist'/'HDRecovery.exe').write_bytes(b'app')
+            with patch.object(hash_release,'__file__',str(root/'hash_release.py')),patch.object(sys,'argv',['hash_release.py']):
+                with self.assertRaises(SystemExit):hash_release.main()
+            self.assertFalse((root/'release'/'SHA256SUMS.txt').exists())

@@ -1,3 +1,21 @@
+## 1.11.0 - December 13, 2026
+The language switcher is one button, the update check is the user's to switch off, and the published checksum file lists everything it publishes.
+
+### One language button
+- The top bar used to carry seven segments, one per language. It now carries the current language and a chevron; the list opens with all seven, each written in its own script and its own direction.
+- The list is keyboard operable: Tab reaches the button, Enter or Space opens it on the current language, the arrow keys move, Home and End jump, Enter selects, Escape closes and returns focus to the button, and Tab leaves it closed rather than trapping focus.
+- It is positioned with logical insets, so in Arabic it hangs off the button's own edge with nothing clipped, and the bar does not shift when the interface changes direction.
+- The choice is stored the same way the language always was, in preferences.json, and the button reads the right code after a restart in every one of the seven languages.
+
+### The update check is the user's to switch off
+- A setting turns the check off for shops that work offline on purpose. It survives a language change: preferences.json is merged now instead of being overwritten with the language alone.
+- The badge never appears while a phone is connected or a job is running. The check itself stays quiet and cheap; it is the notice that waits until the bench is free.
+- A downloaded installer can be compared with the checksums published for its release. The app still never downloads an installer and never runs one: the comparison reads the file the technician already saved.
+
+### Fixed
+- SHA256SUMS.txt listed only the installer. It now lists both published artifacts and is generated from the files the release actually ships, so it cannot drift back to a subset, and the build fails if an artifact is missing from it.
+- The language list printed the language name in the code column for Chinese and Arabic, so the row read the name twice. Both now show ZH and AR, and a test fails the build if any language's code field is not a code.
+
 ## 1.10.0 — December 12, 2026
 The interface says what each page does to the phone, reads properly in daylight, and stops moving when nothing is happening.
 

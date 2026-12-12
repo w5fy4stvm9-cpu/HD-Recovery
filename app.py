@@ -23,6 +23,19 @@ def load_language():
         return value if value in LANGUAGES else DEFAULT_LANGUAGE
     except (OSError,ValueError,AttributeError):return DEFAULT_LANGUAGE
 
+def load_preferences():
+    """The small file of interface choices. Never holds a secret."""
+    try: value=json.loads((c.DATA/'preferences.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError):return {}
+    return value if isinstance(value,dict) else {}
+
+def save_preferences(changes):
+    """Merge, so switching the language cannot wipe the update setting."""
+    data=load_preferences();data.update(changes)
+    c.DATA.mkdir(parents=True,exist_ok=True)
+    tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
+    return data
+
 def ui_html():
     """The window page with the catalogue injected, so adding a language stays a data change."""
     page=(c.BASE/'ui.html').read_text(encoding='utf-8')
@@ -32,7 +45,7 @@ def ui_html():
 
 class Studio:
     def __init__(self):
-        self._language=load_language();i18n.set_language(self._language); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
+        self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
@@ -50,9 +63,7 @@ class Studio:
         with self._lock:
             self._language=language;i18n.set_language(language)
             if self._stage_key:self._stage=self._tr(self._stage_key,**self._stage_fields)
-            try:
-                c.DATA.mkdir(parents=True,exist_ok=True)
-                tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps({'language':language}),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
+            try:save_preferences({'language':language})
             except OSError:return {'ok':False}
         return {'ok':True}
     def _write(self,text,level='info'):
@@ -65,7 +76,7 @@ class Studio:
     def state(self,after=0):
         with self._lock:
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
@@ -275,6 +286,9 @@ class Studio:
     def check_updates(self):
         # Read-only network check, independent of all device/recovery state.
         with self._lock:
+            # Off when the user turned it off. The check itself stays quiet and cheap; the
+            # badge is what never appears while a phone is connected or a job is running.
+            if not self._update_check:return {'ok':False,'skipped':True,'reason':'disabled'}
             if self._update_checking:return {'ok':False,'error':'Update check already running.'}
             self._update_checking=True
             self._tools['updates']={'status':'checking','newer':False,'current':c.VERSION}
@@ -288,6 +302,35 @@ class Studio:
                 self._tools['updates']=result;self._update_checking=False
         threading.Thread(target=task,daemon=True).start()
         return {'ok':True}
+    def set_update_check(self,enabled):
+        """The check is the user's to turn off: some shops work offline on purpose."""
+        enabled=bool(enabled)
+        with self._lock:
+            self._update_check=enabled
+            if not enabled:self._tools.pop('updates',None)
+        try:save_preferences({'update_check':enabled})
+        except OSError:return {'ok':False,'error':self._tr('Не удалось сохранить настройку.')}
+        return {'ok':True,'update_check':enabled}
+    def verify_installer(self,path=None):
+        """Compare a downloaded installer with the checksums published for its release.
+
+        The app never downloads and never runs an installer; this only reads the file
+        the user already saved, and the small checksum file from the same release.
+        """
+        if not path:
+            with self._lock:
+                if self._busy:return {'ok':False}
+            path=self._dialog('package')
+        if not path:return {'ok':False}
+        p=Path(path);name=p.name
+        with self._lock:tag=(self._tools.get('updates') or {}).get('latest')
+        if not isinstance(tag,str) or not re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag):tag='v'+c.VERSION
+        try:text=x.release_sums(tag)
+        except Exception as exc:return {'ok':False,'error':self._tr('Не удалось получить список контрольных сумм')+': '+str(exc)[:200]}
+        expected=x.sums_entry(text,name);actual=c.sha(p)
+        if not expected:return {'ok':True,'match':False,'listed':False,'file':name,'actual':actual,'note':self._tr('Файл не указан в списке контрольных сумм')}
+        match=expected==actual
+        return {'ok':True,'match':match,'listed':True,'file':name,'expected':expected,'actual':actual,'note':self._tr('Хэш совпадает с опубликованным' if match else 'Хэш не совпадает')}
     def utility(self,name,path=None):
         names={'diagnostics','panic','copy_panics','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
         if name not in names:return {'ok':False,'error':'Unknown tool.'}

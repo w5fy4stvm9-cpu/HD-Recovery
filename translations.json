@@ -18,14 +18,14 @@
   {
    "code": "zh",
    "name": "中文",
-   "short": "中文",
+   "short": "ZH",
    "lang": "zh-Hans",
    "dir": "ltr"
   },
   {
    "code": "ar",
    "name": "العربية",
-   "short": "العربية",
+   "short": "AR",
    "lang": "ar",
    "dir": "rtl"
   },
@@ -8999,6 +8999,78 @@
    "es": "Movimiento",
    "pt": "Movimento",
    "vi": "Chuyển động"
+  },
+  "Проверять обновления при запуске": {
+   "en": "Check for updates at launch",
+   "zh": "启动时检查更新",
+   "ar": "التحقق من التحديثات عند التشغيل",
+   "es": "Buscar actualizaciones al iniciar",
+   "pt": "Verificar atualizações ao iniciar",
+   "vi": "Kiểm tra cập nhật khi khởi động"
+  },
+  "Проверить хэш установщика": {
+   "en": "Check the installer hash",
+   "zh": "校验安装程序哈希",
+   "ar": "التحقق من بصمة المثبّت",
+   "es": "Comprobar el hash del instalador",
+   "pt": "Verificar o hash do instalador",
+   "vi": "Kiểm tra mã băm của bộ cài"
+  },
+  "Хэш совпадает с опубликованным": {
+   "en": "The hash matches the published one",
+   "zh": "哈希与公布值一致",
+   "ar": "البصمة مطابقة للبصمة المنشورة",
+   "es": "El hash coincide con el publicado",
+   "pt": "O hash corresponde ao publicado",
+   "vi": "Mã băm khớp với mã đã công bố"
+  },
+  "Хэш не совпадает": {
+   "en": "The hash does not match",
+   "zh": "哈希不一致",
+   "ar": "البصمة غير مطابقة",
+   "es": "El hash no coincide",
+   "pt": "O hash não corresponde",
+   "vi": "Mã băm không khớp"
+  },
+  "Файл не указан в списке контрольных сумм": {
+   "en": "The file is not listed in the published checksums",
+   "zh": "该文件不在公布的校验清单中",
+   "ar": "الملف غير مدرج في قائمة البصمات المنشورة",
+   "es": "El archivo no aparece en las sumas publicadas",
+   "pt": "O arquivo não consta nas somas publicadas",
+   "vi": "Tệp không có trong danh sách mã kiểm tra đã công bố"
+  },
+  "Не удалось получить список контрольных сумм": {
+   "en": "Could not fetch the published checksums",
+   "zh": "无法获取公布的校验清单",
+   "ar": "تعذّر جلب البصمات المنشورة",
+   "es": "No se pudieron obtener las sumas publicadas",
+   "pt": "Não foi possível obter as somas publicadas",
+   "vi": "Không tải được danh sách mã kiểm tra đã công bố"
+  },
+  "Не удалось сохранить настройку.": {
+   "en": "The setting could not be saved.",
+   "zh": "无法保存该设置。",
+   "ar": "تعذّر حفظ الإعداد.",
+   "es": "No se pudo guardar el ajuste.",
+   "pt": "Não foi possível salvar a configuração.",
+   "vi": "Không lưu được cài đặt."
+  },
+  "Неожиданный номер версии.": {
+   "en": "Unexpected version number.",
+   "zh": "版本号不符合预期。",
+   "ar": "رقم إصدار غير متوقع.",
+   "es": "Número de versión inesperado.",
+   "pt": "Número de versão inesperado.",
+   "vi": "Số phiên bản không như mong đợi."
+  },
+  "Файл контрольных сумм слишком большой.": {
+   "en": "The checksum file is too large.",
+   "zh": "校验文件过大。",
+   "ar": "ملف البصمات كبير جدًا.",
+   "es": "El archivo de sumas es demasiado grande.",
+   "pt": "O arquivo de somas é grande demais.",
+   "vi": "Tệp mã kiểm tra quá lớn."
   }
  }
 }
