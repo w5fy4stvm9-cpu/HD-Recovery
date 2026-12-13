@@ -52,6 +52,46 @@
     }
   ],
   "strings": {
+    "Сначала выполните проверку и подтвердите согласие владельца.": {
+      "en": "Run the check first, then confirm the owner's consent.",
+      "zh": "请先执行检查，再确认设备所有者的同意。",
+      "ar": "أجرِ الفحص أولًا ثم أكّد موافقة المالك.",
+      "es": "Ejecute primero la comprobación y confirme el consentimiento del propietario.",
+      "pt": "Execute a verificação primeiro e confirme o consentimento do proprietário.",
+      "vi": "Chạy kiểm tra trước rồi xác nhận sự đồng ý của chủ máy."
+    },
+    "План изменился. Повторите проверку.": {
+      "en": "The plan changed. Run the check again.",
+      "zh": "计划已改变。请重新检查。",
+      "ar": "تغيّرت الخطة. أعد الفحص.",
+      "es": "El plan cambió. Repita la comprobación.",
+      "pt": "O plano mudou. Repita a verificação.",
+      "vi": "Kế hoạch đã thay đổi. Chạy lại kiểm tra."
+    },
+    "Проверка обновлений уже выполняется.": {
+      "en": "The update check is already running.",
+      "zh": "更新检查已在进行中。",
+      "ar": "فحص التحديثات قيد التنفيذ بالفعل.",
+      "es": "La comprobación de actualizaciones ya está en curso.",
+      "pt": "A verificação de atualizações já está em curso.",
+      "vi": "Đang chạy kiểm tra cập nhật."
+    },
+    "Обычное обновление: сначала проверка и согласие владельца.": {
+      "en": "Standard Update: run the check and confirm the owner's consent first.",
+      "zh": "普通更新：请先检查并确认设备所有者的同意。",
+      "ar": "التحديث العادي: أجرِ الفحص وأكّد موافقة المالك أولًا.",
+      "es": "Actualización normal: ejecute la comprobación y confirme antes el consentimiento del propietario.",
+      "pt": "Atualização normal: execute a verificação e confirme antes o consentimento do proprietário.",
+      "vi": "Cập nhật thường: chạy kiểm tra và xác nhận sự đồng ý của chủ máy trước."
+    },
+    "Неизвестный инструмент.": {
+      "en": "Unknown tool.",
+      "zh": "未知工具。",
+      "ar": "أداة غير معروفة.",
+      "es": "Herramienta desconocida.",
+      "pt": "Ferramenta desconhecida.",
+      "vi": "Công cụ không xác định."
+    },
     "Apple не подписывает {label} для {product}: {message}": {
       "en": "Apple does not sign {label} for {product}: {message}",
       "zh": "Apple 不再为 {product} 签名 {label}：{message}",
