@@ -100,3 +100,22 @@ class TestExtensions(unittest.TestCase):
     def test_installer_reject_nonwindows(self):
         if x.os.name!='nt':
             with self.assertRaises(ValueError):x.inspect_installer('fake.exe')
+
+
+class TestThePanicCopy(unittest.TestCase):
+    """The copy ends in an analysis, and the newest report is the one that gets read."""
+
+    def test_reports_come_back_newest_first(self):
+        import os, tempfile, time
+        from pathlib import Path
+        import extensions as x
+        folder = Path(tempfile.mkdtemp())
+        older = folder / 'panic-full-2026-01-01.ips'
+        newer = folder / 'panic-full-2026-02-02.ips'
+        other = folder / 'not-a-panic.txt'
+        for path in (older, newer, other):
+            path.write_text('{}', encoding='utf-8')
+        os.utime(older, (1, 1))
+        os.utime(newer, (2, 2))
+        found = x.panic_reports(folder)
+        self.assertEqual([p.name for p in found], ['panic-full-2026-02-02.ips', 'panic-full-2026-01-01.ips'])

@@ -53,6 +53,7 @@ class Studio:
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
         self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
         self._boot_error='';self._boot_watch=True
+        self._panic_files=[];self._panic_index=0
         self._stage_key=None;self._stage_fields={}
         self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
     def _tr(self,text,**fields):
@@ -338,6 +339,15 @@ class Studio:
         if not expected:return {'ok':True,'match':False,'listed':False,'file':name,'actual':actual,'note':self._tr('Файл не указан в списке контрольных сумм')}
         match=expected==actual
         return {'ok':True,'match':match,'listed':True,'file':name,'expected':expected,'actual':actual,'note':self._tr('Хэш совпадает с опубликованным' if match else 'Хэш не совпадает')}
+    def panic_previous(self):
+        """The next older report from the last copy, analyzed the same way. Read only."""
+        with self._lock:
+            if not self._panic_files:return {'ok':False}
+            self._panic_index=min(self._panic_index+1,len(self._panic_files)-1)
+            path=self._panic_files[self._panic_index]
+            self._tools['panic']=x.panic_analysis(c.read_log(path))
+            return {'ok':True,'analyzed':Path(path).name,'others':len(self._panic_files)-self._panic_index-1}
+
     def utility(self,name,path=None):
         names={'diagnostics','panic','copy_panics','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
         if name not in names:return {'ok':False,'error':'Unknown tool.'}
@@ -360,7 +370,17 @@ class Studio:
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()
             elif name in ('enter_recovery','exit_recovery','restart'):result=x.change_mode(root,name)
-            elif name=='copy_panics':result=x.copy_panics(root,Path(path)/('HDRecovery-panics-'+time.strftime('%Y%m%d-%H%M%S')))
+            elif name=='copy_panics':
+                result=x.copy_panics(root,Path(path)/('HDRecovery-panics-'+time.strftime('%Y%m%d-%H%M%S')))
+                # The copy is only half the job: he pressed one button to get the fault and
+                # the fix, so the newest report is analyzed straight away, on the same page.
+                with self._lock:
+                    self._panic_files=[str(f) for f in x.panic_reports(result['folder'])]
+                    self._panic_index=0
+                if self._panic_files:
+                    result['analyzed']=Path(self._panic_files[0]).name
+                    result['others']=len(self._panic_files)-1
+                    with self._lock:self._tools['panic']=x.panic_analysis(c.read_log(self._panic_files[0]))
             elif name=='backup':result=x.encrypted_backup(root,Path(path)/('HDRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
             elif name=='inventory':result=x.firmware_inventory()
             elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])

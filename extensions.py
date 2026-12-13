@@ -140,9 +140,22 @@ def change_mode(root,action):
     if action=='restart':return run(root,'idevicediagnostics',['-u',u,'restart']) or t('Перезагрузка запрошена.')
     raise ValueError(t('Неизвестная операция.'))
 
+def panic_reports(dest):
+    """The panic reports a copy left behind, newest first. Read only, no device."""
+    # A panic report is named panic-full-... or panic-base-... . A file that merely
+    # mentions the word is not one, and reading it would answer with an empty card.
+    found=[p for p in Path(dest).rglob('*') if p.is_file() and p.name.lower().startswith('panic')]
+    found.sort(key=lambda p:(p.stat().st_mtime,p.name),reverse=True)
+    return found
+
+
 def copy_panics(root,dest):
     u=normal_id(root); dest=Path(dest);dest.mkdir(parents=True,exist_ok=False)
-    run(root,'idevicecrashreport',['-u',u,'-k',str(dest)],timeout=180);return {'folder':str(dest),'panic_files':sum(1 for p in dest.rglob('*') if p.is_file() and 'panic' in p.name.lower())}
+    # -k keeps the phone's own copies. Without it idevicecrashreport moves the reports
+    # off the device, which would make this a write to somebody's phone.
+    run(root,'idevicecrashreport',['-u',u,'-k',str(dest)],timeout=180)
+    files=panic_reports(dest)
+    return {'folder':str(dest),'panic_files':len(files),'files':[p.name for p in files]}
 
 def encrypted_backup(root,dest):
     u=normal_id(root)

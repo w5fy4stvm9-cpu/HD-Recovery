@@ -10039,6 +10039,30 @@
    "es": "La palabra clave de este registro no está en la tabla: no hay causa que nombrar y el programa no la inventa",
    "pt": "A palavra-chave deste registro não está na tabela: não há causa a indicar e o programa não a inventa",
    "vi": "Từ khóa trong nhật ký này không có trong bảng: không có nguyên nhân để nêu và chương trình không tự bịa ra"
+  },
+  "Разобран": {
+   "en": "Analyzed",
+   "zh": "已分析",
+   "ar": "تم تحليله",
+   "es": "Analizado",
+   "pt": "Analisado",
+   "vi": "Đã phân tích"
+  },
+  "Есть ещё": {
+   "en": "more in the folder",
+   "zh": "文件夹中还有",
+   "ar": "غيره في المجلد",
+   "es": "más en la carpeta",
+   "pt": "mais na pasta",
+   "vi": "tệp khác trong thư mục"
+  },
+  "Предыдущий журнал": {
+   "en": "Previous log",
+   "zh": "上一个日志",
+   "ar": "السجل السابق",
+   "es": "Registro anterior",
+   "pt": "Registro anterior",
+   "vi": "Nhật ký trước"
   }
  }
 }

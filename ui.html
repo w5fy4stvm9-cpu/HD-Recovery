@@ -667,7 +667,14 @@ if(r.error){box.append(errorLine(r.error,'notice'));return}
 const line=document.createElement('div');line.className='small';
 line.append(document.createTextNode(T('Скопировано журналов panic')+': '),ltrValue(String(r.panic_files||0)));
 if(r.folder){line.append(document.createTextNode(' · '+T('Папка')+': '));line.append(codeMark(r.folder))}
-box.append(line)}
+box.append(line);
+if(r.analyzed){const row=document.createElement('div');row.className='small';
+  row.append(document.createTextNode(T('Разобран')+': '));row.append(codeMark(r.analyzed));
+  if(r.others)row.append(document.createTextNode(' · '+T('Есть ещё')+': '),ltrValue(String(r.others)));
+  box.append(row);
+  if(r.others){const b=document.createElement('button');b.className='ghost';b.textContent=T('Предыдущий журнал');
+    b.onclick=async()=>{if(!api())return;try{const answer=await api().panic_previous();if(answer&&answer.ok){copySignature=null;await tick()}}catch(e){log({text:String(e),level:'warn'})}};
+    box.append(b)}}}
 function showPanic(s){const box=document.querySelector('[data-panic-result]');if(!box)return;
 const r=s.tools&&s.tools.panic;const a=r&&r.sensors;const sig=JSON.stringify(a||null);if(sig===panicSignature)return;
 panicSignature=sig;box.replaceChildren();if(!a)return;
