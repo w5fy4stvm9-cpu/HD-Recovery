@@ -103,10 +103,14 @@ class TestTheLogHeSent(unittest.TestCase):
         counter = [row for row in self.result['lines'] if row['kind'] == 'counter'][0]
         self.assertEqual(counter['severity'], 'info')
 
-    def test_the_prompt_answers_and_its_list_is_shown(self):
+    def test_the_prompt_answers_and_its_list_is_reference(self):
         texts = [row['text'] for row in self.result['lines']]
         self.assertIn('help', texts)
-        self.assertTrue(any('bootx' in text for text in texts), texts[-5:])
+        # The list of 23 commands is reference the app shows as a table, not 23 log
+        # lines poured into the stream. It is still counted, so nothing vanishes.
+        self.assertFalse(any('bootx' in text for text in texts), texts[-5:])
+        self.assertEqual(self.result['summary']['commands'], 23)
+        self.assertGreaterEqual(self.result['summary']['hidden'].get('command_list', 0), 23)
 
     def test_the_display_and_usb_lines_are_kept(self):
         self.assertIn('display', kinds(self.result))

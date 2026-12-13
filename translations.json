@@ -9488,14 +9488,6 @@
    "pt": "Linhas do telefone",
    "vi": "Dòng từ điện thoại"
   },
-  "Телефон печатает свою консоль в последовательный порт. Выберите файл, в который пишет адаптер или программа захвата: терминал читает его по мере роста. На телефон ничего не отправляется.": {
-   "en": "The phone prints its console to a serial port. Choose the file your adapter or capture tool writes to: the terminal reads it as it grows. Nothing is sent to the phone.",
-   "zh": "手机把控制台输出到串口。请选择适配器或捕获工具写入的文件：终端会随着文件增长读取它。不会向手机发送任何内容。",
-   "ar": "يطبع الهاتف طرفيته إلى منفذ تسلسلي. اختر الملف الذي يكتب فيه المحوّل أو أداة الالتقاط: تقرأه الطرفية أثناء نموّه. لا يُرسَل شيء إلى الهاتف.",
-   "es": "El teléfono imprime su consola en un puerto serie. Elija el archivo que escribe el adaptador o la herramienta de captura: el terminal lo lee a medida que crece. No se envía nada al teléfono.",
-   "pt": "O telefone imprime a sua consola numa porta série. Escolha o ficheiro que o adaptador ou a ferramenta de captura escreve: o terminal lê-o à medida que cresce. Nada é enviado para o telefone.",
-   "vi": "Điện thoại in bảng điều khiển ra cổng nối tiếp. Hãy chọn tệp mà bộ chuyển đổi hoặc công cụ thu thập ghi vào: terminal đọc tệp khi nó lớn dần. Không có gì được gửi tới điện thoại."
-  },
   "В DFU телефон не печатает ничего: пустой экран здесь — норма, а не сбой.": {
    "en": "In DFU the phone prints nothing: an empty screen here is normal, not a fault.",
    "zh": "在 DFU 模式下手机不输出任何内容：这里的空屏是正常现象，不是故障。",
@@ -9655,6 +9647,390 @@
    "es": "Este modelo no está en la referencia: solo se muestra el código, sin pieza.",
    "pt": "Este modelo não está na referência: apenas o código é mostrado, sem peça.",
    "vi": "Mẫu máy này không có trong tài liệu tham chiếu: chỉ hiện mã, không nêu linh kiện."
+  },
+  "Завершение работы": {
+   "en": "Shutting down",
+   "zh": "正在关机",
+   "ar": "إيقاف التشغيل",
+   "es": "Apagando",
+   "pt": "Desligando",
+   "vi": "Đang tắt nguồn"
+  },
+  "Остановка ядра": {
+   "en": "Kernel teardown",
+   "zh": "内核卸载",
+   "ar": "إنهاء النواة",
+   "es": "Descarga del kernel",
+   "pt": "Desmontagem do kernel",
+   "vi": "Gỡ nhân"
+  },
+  "Инициализация DRAM в iBoot": {
+   "en": "iBoot DRAM init",
+   "zh": "iBoot DRAM 初始化",
+   "ar": "تهيئة DRAM في iBoot",
+   "es": "Inicio de DRAM en iBoot",
+   "pt": "Início da DRAM no iBoot",
+   "vi": "Khởi tạo DRAM trong iBoot"
+  },
+  "Сторожевой таймер": {
+   "en": "Watchdog reset",
+   "zh": "看门狗复位",
+   "ar": "إعادة تشغيل بواسطة المراقب",
+   "es": "Reinicio por watchdog",
+   "pt": "Reinício por watchdog",
+   "vi": "Khởi động lại do watchdog"
+  },
+  "Таблица сенсоров": {
+   "en": "Sensor table",
+   "zh": "传感器表",
+   "ar": "جدول المستشعرات",
+   "es": "Tabla de sensores",
+   "pt": "Tabela de sensores",
+   "vi": "Bảng cảm biến"
+  },
+  "Блок паники iBoot": {
+   "en": "iBoot panic block",
+   "zh": "iBoot 崩溃块",
+   "ar": "كتلة عطل iBoot",
+   "es": "Bloque de pánico de iBoot",
+   "pt": "Bloco de pânico do iBoot",
+   "vi": "Khối panic iBoot"
+  },
+  "Кадр стека": {
+   "en": "Stack frame",
+   "zh": "栈帧",
+   "ar": "إطار المكدّس",
+   "es": "Marco de pila",
+   "pt": "Quadro de pilha",
+   "vi": "Khung ngăn xếp"
+  },
+  "Справка iBoot": {
+   "en": "iBoot reference",
+   "zh": "iBoot 参考",
+   "ar": "مرجع iBoot",
+   "es": "Referencia de iBoot",
+   "pt": "Referência do iBoot",
+   "vi": "Tham chiếu iBoot"
+  },
+  "Консоль ждёт команду": {
+   "en": "The console is waiting for a command",
+   "zh": "控制台正在等待命令",
+   "ar": "الطرفية تنتظر أمرًا",
+   "es": "La consola espera una orden",
+   "pt": "O console aguarda um comando",
+   "vi": "Bảng điều khiển đang chờ lệnh"
+  },
+  "Список команд iBoot": {
+   "en": "iBoot command list",
+   "zh": "iBoot 命令列表",
+   "ar": "قائمة أوامر iBoot",
+   "es": "Lista de comandos de iBoot",
+   "pt": "Lista de comandos do iBoot",
+   "vi": "Danh sách lệnh iBoot"
+  },
+  "Выберите текстовый файл, который сохранила ваша консольная программа. Терминал читает его по мере роста и ничего не отправляет на телефон.": {
+   "en": "Choose the text file your console program saved. The terminal reads it as it grows and sends nothing to the phone.",
+   "zh": "选择你的控制台程序保存的文本文件。终端会随文件增长读取，不会向手机发送任何内容。",
+   "ar": "اختر ملفًا نصيًا حفظه برنامج الطرفية لديك. يقرأه البرنامج أثناء نموه ولا يرسل شيئًا إلى الهاتف.",
+   "es": "Elige el archivo de texto que guardó tu programa de consola. El terminal lo lee mientras crece y no envía nada al teléfono.",
+   "pt": "Escolha o arquivo de texto que o seu programa de console salvou. O terminal lê o arquivo enquanto ele cresce e não envia nada ao telefone.",
+   "vi": "Chọn tệp văn bản mà chương trình console của bạn đã lưu. Cửa sổ đọc tệp khi nó lớn dần và không gửi gì tới điện thoại."
+  },
+  "Файл консоли не выбран: сейчас ничего не читается.": {
+   "en": "No capture file is chosen: nothing is being read right now.",
+   "zh": "未选择控制台文件：当前没有读取任何内容。",
+   "ar": "لم يتم اختيار ملف سجل الطرفية: لا يُقرأ شيء الآن.",
+   "es": "No hay archivo de consola elegido: ahora mismo no se lee nada.",
+   "pt": "Nenhum arquivo de console escolhido: nada está sendo lido agora.",
+   "vi": "Chưa chọn tệp console: hiện không đọc gì."
+  },
+  "Сбоев в этой записи нет": {
+   "en": "No fault in this capture",
+   "zh": "此记录中没有故障",
+   "ar": "لا يوجد عطل في هذا السجل",
+   "es": "No hay fallo en esta captura",
+   "pt": "Nenhuma falha nesta captura",
+   "vi": "Không có lỗi trong bản ghi này"
+  },
+  "Загрузку остановили вручную: телефон ждёт команду": {
+   "en": "The boot was stopped by hand: the phone is waiting for a command",
+   "zh": "启动被手动中止：手机正在等待命令",
+   "ar": "تم إيقاف الإقلاع يدويًا: الهاتف ينتظر أمرًا",
+   "es": "El arranque se detuvo a mano: el teléfono espera una orden",
+   "pt": "A inicialização foi parada à mão: o telefone aguarda um comando",
+   "vi": "Quá trình khởi động bị dừng thủ công: điện thoại đang chờ lệnh"
+  },
+  "Показать в строках": {
+   "en": "Show in the lines",
+   "zh": "在行中显示",
+   "ar": "إظهار في الأسطر",
+   "es": "Mostrar en las líneas",
+   "pt": "Mostrar nas linhas",
+   "vi": "Hiện trong các dòng"
+  },
+  "Стоит посмотреть": {
+   "en": "Worth a look",
+   "zh": "值得一看",
+   "ar": "يستحق النظر",
+   "es": "Vale la pena mirar",
+   "pt": "Vale a pena olhar",
+   "vi": "Đáng xem"
+  },
+  "Подозрительных строк нет": {
+   "en": "No suspicious lines",
+   "zh": "没有可疑行",
+   "ar": "لا توجد أسطر مريبة",
+   "es": "No hay líneas sospechosas",
+   "pt": "Nenhuma linha suspeita",
+   "vi": "Không có dòng đáng ngờ"
+  },
+  "Датчики": {
+   "en": "Sensors",
+   "zh": "传感器",
+   "ar": "المستشعرات",
+   "es": "Sensores",
+   "pt": "Sensores",
+   "vi": "Cảm biến"
+  },
+  "Датчик": {
+   "en": "Sensor",
+   "zh": "传感器",
+   "ar": "المستشعر",
+   "es": "Sensor",
+   "pt": "Sensor",
+   "vi": "Cảm biến"
+  },
+  "Описание": {
+   "en": "Description",
+   "zh": "描述",
+   "ar": "الوصف",
+   "es": "Descripción",
+   "pt": "Descrição",
+   "vi": "Mô tả"
+  },
+  "Установлен": {
+   "en": "Installed",
+   "zh": "已安装",
+   "ar": "مثبّت",
+   "es": "Instalado",
+   "pt": "Instalado",
+   "vi": "Đã lắp"
+  },
+  "Да": {
+   "en": "Yes",
+   "zh": "是",
+   "ar": "نعم",
+   "es": "Sí",
+   "pt": "Sim",
+   "vi": "Có"
+  },
+  "Нет": {
+   "en": "No",
+   "zh": "否",
+   "ar": "لا",
+   "es": "No",
+   "pt": "Não",
+   "vi": "Không"
+  },
+  "Не установлены": {
+   "en": "Not installed",
+   "zh": "未安装",
+   "ar": "غير مثبّتة",
+   "es": "No instalados",
+   "pt": "Não instalados",
+   "vi": "Chưa lắp"
+  },
+  "Плата": {
+   "en": "Board",
+   "zh": "主板",
+   "ar": "اللوحة",
+   "es": "Placa",
+   "pt": "Placa",
+   "vi": "Bo mạch"
+  },
+  "Чип": {
+   "en": "Chip",
+   "zh": "芯片",
+   "ar": "الشريحة",
+   "es": "Chip",
+   "pt": "Chip",
+   "vi": "Chip"
+  },
+  "Причина": {
+   "en": "Cause",
+   "zh": "原因",
+   "ar": "السبب",
+   "es": "Causa",
+   "pt": "Causa",
+   "vi": "Nguyên nhân"
+  },
+  "Кадры стека": {
+   "en": "Stack frames",
+   "zh": "栈帧",
+   "ar": "إطارات المكدّس",
+   "es": "Marcos de pila",
+   "pt": "Quadros de pilha",
+   "vi": "Khung ngăn xếp"
+  },
+  "Код": {
+   "en": "Code",
+   "zh": "代码",
+   "ar": "الرمز",
+   "es": "Código",
+   "pt": "Código",
+   "vi": "Mã"
+  },
+  "В этой записи нет таблицы датчиков": {
+   "en": "This capture has no sensor table",
+   "zh": "此记录中没有传感器表",
+   "ar": "لا يوجد جدول مستشعرات في هذا السجل",
+   "es": "Esta captura no trae tabla de sensores",
+   "pt": "Esta captura não tem tabela de sensores",
+   "vi": "Bản ghi này không có bảng cảm biến"
+  },
+  "В этой записи нет блока паники iBoot": {
+   "en": "This capture has no iBoot panic block",
+   "zh": "此记录中没有 iBoot 崩溃块",
+   "ar": "لا توجد كتلة عطل iBoot في هذا السجل",
+   "es": "Esta captura no trae bloque de pánico de iBoot",
+   "pt": "Esta captura não tem bloco de pânico do iBoot",
+   "vi": "Bản ghi này không có khối panic iBoot"
+  },
+  "Все": {
+   "en": "All",
+   "zh": "全部",
+   "ar": "الكل",
+   "es": "Todo",
+   "pt": "Tudo",
+   "vi": "Tất cả"
+  },
+  "Сбои": {
+   "en": "Faults",
+   "zh": "故障",
+   "ar": "الأعطال",
+   "es": "Fallos",
+   "pt": "Falhas",
+   "vi": "Lỗi"
+  },
+  "Этапы": {
+   "en": "Stages",
+   "zh": "阶段",
+   "ar": "المراحل",
+   "es": "Etapas",
+   "pt": "Etapas",
+   "vi": "Giai đoạn"
+  },
+  "Внимание": {
+   "en": "Warnings",
+   "zh": "注意",
+   "ar": "تنبيه",
+   "es": "Avisos",
+   "pt": "Avisos",
+   "vi": "Cảnh báo"
+  },
+  "Запросы": {
+   "en": "Prompts",
+   "zh": "提示符",
+   "ar": "المطالبات",
+   "es": "Indicadores",
+   "pt": "Prompts",
+   "vi": "Dấu nhắc"
+  },
+  "К первому сбою": {
+   "en": "To the first fault",
+   "zh": "跳到第一个故障",
+   "ar": "إلى أول عطل",
+   "es": "Al primer fallo",
+   "pt": "Para a primeira falha",
+   "vi": "Tới lỗi đầu tiên"
+  },
+  "Поиск по строкам": {
+   "en": "Search the lines",
+   "zh": "搜索行",
+   "ar": "ابحث في الأسطر",
+   "es": "Buscar en las líneas",
+   "pt": "Procurar nas linhas",
+   "vi": "Tìm trong các dòng"
+  },
+  "Строки таблицы датчиков": {
+   "en": "Sensor table lines",
+   "zh": "传感器表行",
+   "ar": "أسطر جدول المستشعرات",
+   "es": "Líneas de la tabla de sensores",
+   "pt": "Linhas da tabela de sensores",
+   "vi": "Các dòng bảng cảm biến"
+  },
+  "Строки списка команд iBoot": {
+   "en": "iBoot command list lines",
+   "zh": "iBoot 命令列表行",
+   "ar": "أسطر قائمة أوامر iBoot",
+   "es": "Líneas de la lista de comandos de iBoot",
+   "pt": "Linhas da lista de comandos do iBoot",
+   "vi": "Các dòng danh sách lệnh iBoot"
+  },
+  "В этой записи нет счётчиков сбоев": {
+   "en": "This capture has no failure counters",
+   "zh": "此记录中没有失败计数器",
+   "ar": "لا توجد عدادات إخفاقات في هذا السجل",
+   "es": "Esta captura no trae contadores de fallos",
+   "pt": "Esta captura não tem contadores de falhas",
+   "vi": "Bản ghi này không có bộ đếm lỗi"
+  },
+  "Сбросов сторожевым таймером": {
+   "en": "Watchdog resets",
+   "zh": "看门狗复位次数",
+   "ar": "عدد إعادة التشغيل بواسطة المراقب",
+   "es": "Reinicios por watchdog",
+   "pt": "Reinícios por watchdog",
+   "vi": "Số lần khởi động lại do watchdog"
+  },
+  "Скрыто": {
+   "en": "Held back",
+   "zh": "已隐藏",
+   "ar": "مخفي",
+   "es": "Ocultas",
+   "pt": "Ocultas",
+   "vi": "Đã ẩn"
+  },
+  "Сложено повторов": {
+   "en": "Folded repeats",
+   "zh": "合并的重复行",
+   "ar": "تكرارات مطويّة",
+   "es": "Repeticiones plegadas",
+   "pt": "Repetições dobradas",
+   "vi": "Số lần lặp đã gộp"
+  },
+  "Место паники": {
+   "en": "Panic site",
+   "zh": "崩溃位置",
+   "ar": "موضع العطل",
+   "es": "Punto del pánico",
+   "pt": "Ponto do pânico",
+   "vi": "Vị trí panic"
+  },
+  "Технические данные (JSON)": {
+   "en": "Technical data (JSON)",
+   "zh": "技术数据（JSON）",
+   "ar": "بيانات تقنية (JSON)",
+   "es": "Datos técnicos (JSON)",
+   "pt": "Dados técnicos (JSON)",
+   "vi": "Dữ liệu kỹ thuật (JSON)"
+  },
+  "Скопировано журналов panic": {
+   "en": "Panic logs copied",
+   "zh": "已复制的 panic 日志",
+   "ar": "سجلات panic المنسوخة",
+   "es": "Registros de pánico copiados",
+   "pt": "Registros de pânico copiados",
+   "vi": "Số nhật ký panic đã sao chép"
+  },
+  "Папка": {
+   "en": "Folder",
+   "zh": "文件夹",
+   "ar": "المجلد",
+   "es": "Carpeta",
+   "pt": "Pasta",
+   "vi": "Thư mục"
   }
  }
 }

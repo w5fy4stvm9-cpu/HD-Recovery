@@ -414,8 +414,27 @@ class Studio:
                 'watching':self._boot_watch,'error':self._boot_error,
                 'mode':self._tr(bootlog.MODES.get(s['mode'],bootlog.MODES['unknown'])),
                 'stage':self._tr(bootlog.STAGE_KEYS[s['stage']]) if s['stage'] in bootlog.STAGE_KEYS else '',
-                'device':s['device'],'counters':s['counters'],'checkpoints':s['checkpoints'],
+                'device':s['device'],'checkpoints':s['checkpoints'],
+                # None, not zero: a capture that never printed the counters has no count,
+                # and the page says so instead of inventing two zeros.
+                'counters':dict(s['counters']) if s.get('counters_seen') else None,
+                'counters_seen':bool(s.get('counters_seen')),
+                'folded':s.get('folded',0),'watchdogs':s.get('watchdogs',0),
                 'failure':s['failure'],'repeats':s['repeats'],
+                # The one fault, whatever form it arrived in, and the plain answer when
+                # there is none: a healthy capture must say so instead of staying blank.
+                'fault':dict(s['fault'],kind=self._tr(bootlog.KIND_KEYS.get((s['fault'] or {}).get('kind',''),'')))
+                        if s.get('fault') else None,
+                'no_fault':bool(s.get('no_fault')),'stopped_by_user':bool(s.get('stopped_by_user')),
+                'waiting':bool(s.get('waiting')),'commands':s.get('commands',0),
+                'worth':[{'line':w.get('line',0),'text':w.get('text',''),
+                          'kind':self._tr(bootlog.KIND_KEYS.get(w.get('kind',''),''))}
+                         for w in s.get('worth_a_look') or []],
+                'sensors':[{'name':row.get('name',''),'description':row.get('description',''),
+                            'installed':row.get('installed','')} for row in s.get('sensors') or []],
+                'missing_sensors':list(s.get('missing_sensors') or []),
+                'panic_block':({key:value for key,value in (s.get('iboot_panic') or {}).items()}
+                               if s.get('iboot_panic') else None),
                 'hidden':[{'label':self._tr(bootlog.NOISE_KEYS[k]),'count':v} for k,v in s['hidden'].items()],
                 'hidden_total':s['hidden_total'],'shown':s['shown'],'total':s['total'],
                 'empty':bool(s['empty'] and self._boot_path),
@@ -423,6 +442,15 @@ class Studio:
                 # answer about a file that was read, so it only appears once one was.
                 'notes':[self._tr(k) for k in s['note_keys']] if self._boot_path else [],
                 'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()}}
+    def capture_hint(self):
+        """The one place a capture path can come from without a dialog.
+
+        Today it is the environment variable and nothing sets it, so the panel opens
+        with no file and says so. Anything that later knows where a capture is written
+        calls this same seam; nothing else in the app learns about a tool or a port.
+        """
+        return os.environ.get('HD_RECOVERY_CAPTURE','').strip()
+
     def _boot_open(self,path):
         """A fresh stream on a capture, from its first byte."""
         p=Path(path)
@@ -459,7 +487,7 @@ class Studio:
     def boot_attach(self,path=None):
         """Follow the phone's console: the file the adapter or capture tool writes to."""
         if not path:
-            path=self._dialog('capture')
+            path=self.capture_hint() or self._dialog('capture')
             if not path:return {'ok':False}
         error=self._boot_open(path)
         if error:return {'ok':False,'error':error}

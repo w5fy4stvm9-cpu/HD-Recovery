@@ -80,11 +80,15 @@ STAGES = (
     ('powerdown', re.compile(r'^Starting power-off simulation')),
     # "power button press detected: button wait cancelled"
     ('powerbutton', re.compile(r'^power button press detected')),
-    # The kernel's first words once iBoot has handed over: "Kext loading now disabled.",
-    # "constructing idle task", "DCS Init Lib Built for: iBoot SOC".
-    ('kernel_start', re.compile(
-        r'^(Kext loading now disabled|Kext unloading now disabled|Kext autounloading now disabled'
-        r'|constructing idle task|DCS Init Lib Built for)')),
+    # The kernel's first words once iBoot has handed over: "constructing idle task".
+    ('kernel_start', re.compile(r'^(constructing idle task)')),
+    # The kernel leaving, not arriving: "Kext loading now disabled." and its two
+    # siblings are printed as the kernel tears its kexts down.
+    ('kernel_teardown', re.compile(
+        r'^(Kext loading now disabled|Kext unloading now disabled|Kext autounloading now disabled)')),
+    # iBoot's own DRAM init, long before any kernel exists:
+    # "DCS Init Lib Built for: iBoot SOC" and "DCS Init [iBoot Build] for ChipID==0x8003".
+    ('dram', re.compile(r'^(DCS Init Lib Built for|DCS Init \[iBoot Build\])')),
 )
 
 # --- the counters iBoot prints before autoboot -------------------------------
@@ -103,7 +107,6 @@ PANIC_LINES = (
     re.compile(r'^Debugger message:'),
     re.compile(r'^iBoot not saving panic log'),
     re.compile(r'^LLB found invalid memory signature'),
-    re.compile(r'^wdog restart'),
     re.compile(r'panicString'),
 )
 
@@ -114,7 +117,8 @@ PANIC_LINES = (
 # untrusted images are permitted".
 FAILURE = re.compile(
     r'(?i)(?:^restore failed\b|\bAMRestoreErrorDomain/|\bAMFDRError/|^AMFDRCreateError:|^AMSupport\w*:'
-    r'|\bfailed\b|\bfailure\b|\berror\b|\bunable to\b|\bcould not\b|\binvalid\b|\bnot found\b'
+    r'|\bfailed\b|\bfailure\b|\berror\b|\bunable to\b|\bcould not\b|\bcannot\b|\binvalid\b'
+    r'|\bnot found\b|\bnot present\b'
     r'|\btimed out\b|\brefused\b|\bmismatch\b|\bcorrupt\b)')
 # A failure line that is the phone working as designed, so it is not a finding.
 BENIGN = re.compile(
@@ -144,6 +148,51 @@ USB = re.compile(
 DISPLAY = re.compile(
     r'^(?:Display PMU found|pinot_init|mipi_dsim_init|paint_install_gamma_table|int_install_gamma_table'
     r'|pll_config|fps set to|otf clock divisor|merlot_init|Merlot Panel ID|SFN:)')
+
+# --- what the console says about itself --------------------------------------
+# Proven: "wdog restart" in the 6s Plus capture, two screens above
+# "Panic Fail Count: 0". A watchdog reset is its own event, not a panic.
+WATCHDOG = re.compile(r'^wdog restart')
+# Proven: "Thu Jan  8 20:13:00 1970 iPhone com.apple.xpc.launchd[1] ... <Notice>:
+# System shutdown initiated by: reboot.139<-sh.132<-login.51<-launchd.develop.1"
+# The only line that says who asked for the reboot.
+SHUTDOWN = re.compile(r'System shutdown initiated by:\s*(.+)$')
+
+# --- "sensor --listsensors", read as a table ---------------------------------
+# Proven: a console capture of "sensor --listsensors", "Name: accel" /
+# "Description: Bosch BMI282A
+# Accelerometer (Kobo1)" / "Installed: yes". Three lines are one row.
+SENSOR_NAME = re.compile(r'^Name:\s*(\S+)\s*$')
+SENSOR_DESC = re.compile(r'^Description:\s*(.+)$')
+SENSOR_INSTALLED = re.compile(r'^Installed:\s*(yes|no)\s*$', re.I)
+
+# --- an iBoot panic, which names its own cause --------------------------------
+# Proven: "iBoot Panic :: d6d8d53d72d7850a:245", "Board: d42lap:0xf",
+# "Chip: 8030:0x11", "Build: RELEASE:mBoot-18000.162.10",
+# "UUID: 4C4A5036-1CC5-3986-B310-81F0DA8B1D7E", and stack frames that carry the
+# driver file and line: "<drivers/als_eprom/als_gen_eeprom/als_gen_eeprom.c:168>".
+PANIC_HEAD = re.compile(r'^iBoot Panic\s*::\s*(\w+):(\d+)')
+PANIC_FIELD = re.compile(r'^(Board|Chip|Build|UUID):\s*(\S+)')
+FRAME_LINE = re.compile(r'<((?:drivers|lib|sys|bsd|osfmk)/[^>]+:\d+)>')
+
+# --- a boot a person stopped on purpose --------------------------------------
+# Proven: "Delaying boot for 10 seconds. Hit enter to break into the command
+# prompt..." then "aborting autoboot due to user intervention." then
+# "Entering recovery mode, starting command prompt". The delay line is on every
+# boot; the intervention line is what says a hand stopped this one.
+USER_STOP = re.compile(r'aborting autoboot due to user intervention', re.I)
+
+# --- identity when the capture has no banner ---------------------------------
+# A bare panic or a shell session can arrive without iBootStage2's banner. The
+# DCS line and the panic block still carry the chip and the board.
+CHIPID = re.compile(r'ChipID==0x([0-9A-Fa-f]+)')
+NVME_NS = re.compile(r'nvme: num_namespaces\s+(\d+)')
+
+# --- the iBoot command list, which is reference and not a log ------------------
+# Proven: "] help" answered with "command list:" and 24 rows of
+# "        bootx            boot a kernel cache at specified address".
+COMMAND_HEAD = re.compile(r'^command list:\s*$')
+COMMAND_ROW = re.compile(r'^\s{2,}([a-z_]+)\s{2,}(.+)$')
 
 # --- the device's own shell --------------------------------------------------
 # Proven: "iPhone:~ root# nvram -p" and the bare prompt that follows it.
@@ -183,6 +232,11 @@ NOISE = (
     ('retry', re.compile(
         r'^(?:recv\(\d+, \d+\) failed: connection closed|unable to read message size: -?\d+'
         r'|could not receive message)$')),
+    # Not noise the phone prints, but lines the parser folds into a table or a list
+    # instead of one row each: the sensor listing and the iBoot command list. They are
+    # declared here so every held-back line is named and counted on the page.
+    ('sensor_table', None),
+    ('command_list', None),
     # 216 lines: the capture's own blank lines.
     ('blank', re.compile(r'^\s*$')),
 )
@@ -193,6 +247,10 @@ NOISE_KEYS = {
     'asr_progress': 'Прогресс копирования ASR',
     'retry': 'Повторы оборванной связи',
     'blank': 'Пустые строки',
+    # Shown as a table or as a list instead of one line each, and counted so the
+    # technician can see how many lines became the table.
+    'sensor_table': 'Строки таблицы датчиков',
+    'command_list': 'Строки списка команд iBoot',
 }
 
 # Lines that carry no state of their own but are worth seeing once. Consecutive
@@ -202,15 +260,20 @@ REPEATABLE = frozenset(('image', 'usb', 'display', 'info'))
 
 # Every word the view shows is a catalogue key. The window translates them, so a
 # language switch re-reads the terminal without the module knowing about languages.
-KINDS = ('banner', 'stage', 'counter', 'checkpoint', 'panic', 'error', 'usb', 'display',
-         'image', 'host', 'shell', 'prompt', 'info')
+KINDS = ('banner', 'stage', 'counter', 'checkpoint', 'panic', 'watchdog', 'error', 'usb', 'display',
+         'image', 'host', 'shell', 'prompt', 'sensor', 'panic_block', 'frame', 'reference', 'info')
 KIND_KEYS = {
     'banner': 'Заголовок iBoot',
     'stage': 'Этап загрузки',
     'counter': 'Счётчики сбоев',
     'checkpoint': 'Шаг восстановления',
     'panic': 'Паника',
+    'watchdog': 'Сторожевой таймер',
     'error': 'Сбой',
+    'sensor': 'Датчик',
+    'panic_block': 'Блок паники iBoot',
+    'frame': 'Кадр стека',
+    'reference': 'Справка iBoot',
     'usb': 'USB и питание',
     'display': 'Дисплей',
     'image': 'Образ прошивки',
@@ -240,6 +303,11 @@ STAGE_KEYS = {
     'powerdown': 'Выключение',
     'powerbutton': 'Кнопка питания',
     'kernel_start': 'Старт ядра',
+    'kernel_teardown': 'Остановка ядра',
+    'dram': 'Инициализация DRAM в iBoot',
+    'shutdown': 'Завершение работы',
+    'waiting': 'Консоль ждёт команду',
+    'command_list': 'Список команд iBoot',
 }
 
 # What this module infers and cannot prove from a capture. Kept in one place so a
@@ -275,7 +343,7 @@ def serial_fields(text):
 def noise_kind(line):
     """The noise bucket a line belongs to, or '' when it is worth showing."""
     for name, pattern in NOISE:
-        if pattern.search(line):
+        if pattern is not None and pattern.search(line):
             return name
     return ''
 
@@ -340,6 +408,52 @@ def classify(line):
             record['severity'] = 'bad'
         return record
 
+    sensor = SENSOR_NAME.match(text) or SENSOR_DESC.match(text) or SENSOR_INSTALLED.match(text)
+    if sensor:
+        record['kind'] = 'sensor'
+        if SENSOR_NAME.match(text):
+            record.update(name=SENSOR_NAME.match(text).group(1), field='name')
+        elif SENSOR_DESC.match(text):
+            record.update(detail=SENSOR_DESC.match(text).group(1), field='description')
+        else:
+            record.update(state=SENSOR_INSTALLED.match(text).group(1).lower(), field='installed')
+        return record
+
+    if COMMAND_HEAD.match(text):
+        record.update(kind='reference', field='head')
+        return record
+    row = COMMAND_ROW.match(text)
+    if row and record['kind'] == 'info':
+        record.update(kind='reference', field='row', name=row.group(1), detail=row.group(2).strip())
+        return record
+
+    head = PANIC_HEAD.match(text)
+    if head:
+        record.update(kind='panic_block', field='head', code=head.group(1),
+                      severity='bad', detail=head.group(2))
+        return record
+    field = PANIC_FIELD.match(text)
+    if field:
+        record.update(kind='panic_block', field=field.group(1).lower(),
+                      name=field.group(2), severity='bad')
+        return record
+    frame = FRAME_LINE.search(text)
+    if frame:
+        record.update(kind='frame', name=frame.group(1))
+        return record
+
+    if USER_STOP.search(text):
+        record.update(kind='stage', stage='waiting', user_stop=True)
+        return record
+
+    shutdown = SHUTDOWN.search(text)
+    if shutdown:
+        record.update(kind='stage', stage='shutdown', detail=shutdown.group(1).strip())
+        return record
+    if WATCHDOG.match(text):
+        record.update(kind='watchdog', severity='warn')
+        return record
+
     for name, pattern in STAGES:
         match = pattern.match(text)
         if match:
@@ -373,6 +487,8 @@ def classify(line):
     if prompt:
         record.update(kind='prompt',
                       prompt_type={'iRecovery>': 'tool'}.get(prompt.group(1), 'recovery'))
+        if prompt.group(1) == ']':
+            record['stage'] = 'waiting'
         return record
     typed = PROMPT_COMMAND.match(text)
     if typed:
@@ -421,12 +537,30 @@ class Stream:
         self._shown = 0
         self._device = {}
         self._counters = {'boot_failures': 0, 'panic_failures': 0}
+        # A capture that never printed the counters has no count to report. Zero and
+        # "never said" are different answers and the page must not blur them.
+        self._counters_seen = False
+        self._folded = 0
         self._checkpoints = {'begin': 0, 'end': 0, 'notice': 0, 'warning': 0, 'failure': 0, 'progress': 0}
         self._failures = []
         self._last_stage = ''
         self._mode = 'unknown'
         self._seen = set()
         self._panics = 0
+        self._watchdogs = 0
+        self._sensors = []
+        self._sensor = {}
+        self._commands = []
+        self._in_commands = False
+        self._panic_block = {}
+        self._frames = []
+        self._panic_frames = []
+        self._in_panic_block = False
+        self._worth = []
+        self._first_panic = None
+        self._first_bad_counter = None
+        self._waiting = False
+        self._user_stop = False
 
     # -- reading ------------------------------------------------------------
     def feed(self, text):
@@ -453,6 +587,13 @@ class Stream:
             return None
         record = classify(line)
         self._absorb(record)
+        if record['kind'] in ('sensor', 'reference'):
+            # Rendered as a table or as reference by the view, not as log lines; the
+            # count still shows, so nothing disappears without a number beside it. Stack
+            # frames are NOT folded away: they are the evidence the cause is read from.
+            bucket = {'sensor': 'sensor_table', 'reference': 'command_list'}[record['kind']]
+            self._hidden[bucket] = self._hidden.get(bucket, 0) + 1
+            return None
         return self._keep(record)
 
     def _absorb(self, record):
@@ -486,10 +627,73 @@ class Stream:
                                        'detail': record.get('detail', ''),
                                        'line': self._total})
         elif kind == 'counter':
+            self._counters_seen = True
             self._counters['boot_failures'] = record.get('boot_failures', 0)
             self._counters['panic_failures'] = record.get('panic_failures', 0)
+            if record.get('severity') == 'bad' and self._first_bad_counter is None:
+                self._first_bad_counter = record
         elif kind == 'panic' and record.get('severity') == 'bad':
             self._panics += 1
+            if self._first_panic is None or self._first_panic.get('text', '').strip() == '*** Panic Report ***':
+                if record.get('text', '').strip() != '*** Panic Report ***' or self._first_panic is None:
+                    self._first_panic = record
+        elif record.get('user_stop'):
+            self._user_stop = True
+            self._waiting = True
+        elif kind == 'watchdog':
+            self._watchdogs += 1
+            self._worth.append({'kind': 'watchdog', 'text': record.get('text', ''),
+                                'line': self._total})
+        elif kind == 'sensor':
+            field = record.get('field')
+            if field == 'name':
+                if self._sensor:
+                    self._sensors.append(self._sensor)
+                self._sensor = {'name': record.get('name', ''), 'description': '', 'installed': '',
+                                'line': record.get('line', self._total)}
+            elif field == 'description' and self._sensor:
+                self._sensor['description'] = record.get('detail', '')
+            elif field == 'installed' and self._sensor:
+                self._sensor['installed'] = record.get('state', '')
+        elif kind == 'reference':
+            if record.get('field') == 'head':
+                self._in_commands = True
+            elif record.get('field') == 'row' and self._in_commands:
+                self._commands.append({'name': record.get('name', ''), 'about': record.get('detail', '')})
+        elif kind == 'panic_block':
+            field = record.get('field')
+            if field == 'head':
+                self._in_panic_block = True
+                self._panic_block['id'] = record.get('code', '')
+                # Where the block starts, so the page can jump to it like any other finding.
+                self._panic_block['line'] = self._total
+                self._panic_block['offset'] = record.get('detail', '')
+            elif field:
+                self._panic_block[field] = record.get('name', '')
+        elif kind == 'frame':
+            # Frames printed inside the panic block are the panic site; the ones above it
+            # are the stack that led there. Both are named, and they are not the same line.
+            if self._in_panic_block:
+                self._panic_frames.append(record.get('name', ''))
+            else:
+                self._frames.append(record.get('name', ''))
+        if kind in ('error', 'panic', 'checkpoint') and record.get('severity') in ('bad', 'warn'):
+            self._worth.append({'kind': kind, 'text': record.get('text', ''),
+                                'line': self._total, 'code': record.get('code', '')})
+        if record.get('stage') == 'waiting':
+            self._waiting = True
+        if kind == 'info':
+            chip = CHIPID.search(record.get('text', ''))
+            if chip and not self._device.get('CPID'):
+                self._device.update(CPID=chip.group(1).upper(), identity_from='dcs')
+            namespaces = NVME_NS.search(record.get('text', ''))
+            if namespaces:
+                self._device.setdefault('namespaces', namespaces.group(1))
+        if kind == 'panic_block' and record.get('field') in ('board', 'chip'):
+            key = 'board_name' if record['field'] == 'board' else 'CPID'
+            value = (record.get('name') or '').split(':')[0]
+            if value and not self._device.get(key):
+                self._device.update({key: value, 'identity_from': 'panic'})
         if record.get('stage') in ('recovery', 'kernel', 'handoff', 'autoboot', 'powerdown'):
             self._last_stage = record['stage']
         # The mode is whichever phase spoke last: a capture can hold a shell session,
@@ -513,6 +717,7 @@ class Stream:
             last = self._records[-1]
             if last['kind'] == record['kind'] and last['text'] == record['text']:
                 last['repeat'] += 1
+                self._folded += 1
                 return last
         self._number += 1
         record['id'] = self._number
@@ -533,22 +738,66 @@ class Stream:
 
     def summary(self):
         first = self._failures[0] if self._failures else None
+        # A fault is a line that failed, a panic the phone printed, or an iBoot panic
+        # block. Counters above zero are the phone's own count of past failures.
+        block = ({'code': self._panic_block.get('id', ''), 'name': self._panic_block.get('driver', ''),
+                  'detail': self._panic_block.get('offset', ''),
+                  'line': self._panic_block.get('line', 0)}
+                 if self._panic_block.get('id') else None)
+        counted = (self._counters.get('boot_failures', 0) or 0) + (self._counters.get('panic_failures', 0) or 0)
+        fault = first or self._first_panic or block
+        if fault is None and counted and self._first_bad_counter is not None:
+            # Nothing failed in this capture, but the phone counted past failures: the
+            # count is the finding, and its line is where the technician should look.
+            fault = {'code': '', 'name': ('boot_failures' if self._counters.get('boot_failures')
+                                          else 'panic_failures'),
+                     'detail': str(counted), 'line': self._first_bad_counter.get('line', 0)}
+        sensors = self._sensors + ([self._sensor] if self._sensor else [])
+        # Every sensor the phone says is not installed is a finding of its own, named and
+        # placed with the other lines worth a look.
+        worth = list(self._worth)
+        for row in sensors:
+            if row.get('installed') == 'no':
+                worth.append({'kind': 'sensor', 'text': '%s: %s' % (row.get('name', ''),
+                                                                   row.get('description', '')),
+                              'line': row.get('line', 0), 'code': row.get('name', '')})
+        worth.sort(key=lambda item: item.get('line') or 0)
         # A panic report on its own is not a boot: it has no banner and no stages.
-        mode = 'panic' if self._mode == 'unknown' and self._panics else self._mode
+        # An iBoot panic block is a panic even when no single line says the word.
+        mode = 'panic' if self._mode == 'unknown' and (self._panics or self._panic_block) else self._mode
+        driver_frame = self._frames[-1] if self._frames else ''
+        panic_site = self._panic_frames[0] if self._panic_frames else ''
         return {
             'mode': mode,
             'stage': self._last_stage,
             'device': dict(self._device),
             'counters': dict(self._counters),
+            # A capture that never printed the counters has no count, which is not zero.
+            'counters_seen': self._counters_seen,
             'checkpoints': dict(self._checkpoints),
             'failure': dict(first) if first else None,
             'repeats': len(self._failures) - 1 if self._failures else 0,
             'hidden': {name: count for name, count in self._hidden.items() if count},
             'hidden_total': sum(self._hidden.values()),
             'shown': self._shown,
+            'folded': self._folded,
             'dropped': self._dropped,
             'total': self._total,
             'empty': self._total == 0,
+            'fault': dict(fault) if fault else None,
+            'no_fault': fault is None and not counted,
+            'worth_a_look': worth[:10],
+            'watchdogs': self._watchdogs,
+            'waiting': self._waiting,
+            'stopped_by_user': self._user_stop,
+            'sensors': sensors,
+            'missing_sensors': [row['name'] for row in sensors if row.get('installed') == 'no'],
+            'iboot_panic': (dict(self._panic_block, frames=self._frames[-8:],
+                                 frames_total=len(self._frames),
+                                 driver_frame=driver_frame, panic_site=panic_site,
+                                 cause=(driver_frame or panic_site))
+                            if self._panic_block else None),
+            'commands': len(self._commands),
             'note_keys': (['Консоль пуста: телефон мог быть в DFU, где он ничего не печатает.']
                           if self._total == 0 else []),
         }

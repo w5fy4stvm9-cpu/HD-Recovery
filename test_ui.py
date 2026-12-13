@@ -183,24 +183,98 @@ with sync_playwright() as pw:
                "window.pywebview.api.boot_clear=()=>window.bridge('boot_clear',[]);"
                "window.pywebview.api.boot_watch=(v)=>window.bridge('boot_watch',[v])")
     p.locator('[data-browse=capture]').click()
-    p.wait_for_selector('.boot-line')
-    assert p.locator('.boot-line').count()>500, p.locator('.boot-line').count()
-    term=p.locator('[data-boot-out]').inner_text()
+    # The page and the Restore-page panel are two mounts of one renderer, so every
+    # assertion names the mount it means.
+    p.wait_for_selector('[data-view=boot] .boot-line')
+    assert p.locator('[data-view=boot] .boot-line').count()>500, p.locator('[data-view=boot] .boot-line').count()
+    term=p.locator('[data-view=boot] [data-boot-out]').inner_text()
     assert 'restore-step-ids' not in term, 'a counted noise line reached the view'
     assert 'CHECKPOINT FAILURE' in term, term[-300:]
-    facts=p.locator('[data-boot-summary]').inner_text()
-    assert '0x0634' in facts and '552' in facts, facts
+    facts=p.locator('[data-view=boot] [data-boot-summary]').inner_text()
+    assert '552' in facts, facts
+    # A capture that never printed the counters must say so, not print two zeros.
+    assert 'no failure counters' in facts, facts
+    # The counts reconcile: what is shown, what was held back and what was folded add up
+    # to the whole capture, so a technician never has to wonder where lines went.
+    assert 'Held back: 943' in facts and 'Folded repeats: 2' in facts, facts
+    assert 'Lines in the capture: 1845' in facts, facts
+    # The one line a technician reads first names the failure, and its code.
+    verdict=p.locator('[data-view=boot] [data-boot-verdict]').inner_text()
+    assert '0x0634' in verdict, verdict
     with capture.open('a',encoding='utf-8') as handle:
         handle.write('Entering recovery mode, starting command prompt\n')
-    p.wait_for_function("document.querySelector('[data-boot-out]').textContent.includes('Entering recovery mode, starting command prompt')",timeout=8000)
+    p.wait_for_function("document.querySelector('[data-view=boot] [data-boot-out]').textContent.includes('Entering recovery mode, starting command prompt')",timeout=8000)
     p.locator('[data-boot-clear]').click()
-    p.wait_for_function("document.querySelectorAll('.boot-line').length===0")
+    p.wait_for_function("document.querySelectorAll('[data-view=boot] .boot-line').length===0")
+    # His two real inputs: an iBoot panic with a stacktrace, and a sensor listing.
+    real=Path(_tmp.name)/'real.log'
+    real.write_text('\n'.join([
+        '3a2af965d49e02c:168\t<drivers/als_eprom/als_gen_eeprom/als_gen_eeprom.c:168>',
+        '',
+        'iBoot Panic :: d6d8d53d72d7850a:245',
+        'Board: d42lap:0xf',
+        'Chip: 8030:0x11',
+        'Build: RELEASE:mBoot-18000.162.10',
+        'UUID: 4C4A5036-1CC5-3986-B310-81F0DA8B1D7E',
+        '<drivers/apple/iic/iic.c:245>',
+        'Stacktrace:',
+        '---> 0x000000019c0a9850',
+        '',
+        'Name: accel',
+        'Description: Bosch BMI282AA Accelerometer (Kobol)',
+        'Installed: yes',
+        'Name: compass',
+        'Description: ALPS HSCDTD620A-2SA Magnetometer',
+        'Installed: no',
+        'OK',
+    ]),encoding='utf-8')
+    p.evaluate("window.pywebview.api.browse=async()=>window.bridge('boot_attach',["+repr(str(real))+"]);")
+    p.locator('[data-browse=capture]').click()
+    p.wait_for_function("document.querySelector('[data-view=boot] [data-boot-verdict]').textContent.includes('als_gen_eeprom')",timeout=8000)
+    verdict=p.locator('[data-view=boot] [data-boot-verdict]').inner_text()
+    # Both frames he arrowed are named: the driver the trace ends in, and the panic site.
+    assert 'als_gen_eeprom.c:168' in verdict and 'iic.c:245' in verdict, verdict
+    assert 'd6d8d53d72d7850a' in verdict, verdict
+    facts=p.locator('[data-view=boot] [data-boot-summary]').inner_text()
+    assert 'no failure counters' in facts, facts
+    panic=p.locator('[data-boot-panic]').inner_text()
+    for needle in ('d42lap','8030','mBoot-18000.162.10','4C4A5036','als_gen_eeprom.c:168','iic.c:245'):
+        assert needle in panic, (needle, panic)
+    # The sensor listing is a table with a state per sensor, and the missing one is a finding.
+    table=p.locator('[data-boot-sensors] table')
+    assert table.count()==1
+    assert p.locator('[data-boot-sensors] tr[data-missing="1"]').count()==1
+    assert 'compass' in p.locator('[data-boot-sensors]').inner_text()
+    assert 'compass' in verdict, verdict
+    # Search, filter and jump work on the rendered lines.
+    p.fill('#boot-search','iic.c')
+    p.wait_for_timeout(200)
+    narrowed=p.evaluate("document.querySelectorAll('[data-view=boot] .boot-line:not([data-hide])').length")
+    assert 0<narrowed<8, narrowed
+    p.fill('#boot-search','')
+    p.locator('[data-boot-filter=fault]').click(); p.wait_for_timeout(200)
+    kinds=set(p.evaluate("[...document.querySelectorAll('[data-view=boot] .boot-line:not([data-hide])')].map(r=>r.dataset.kind)"))
+    assert kinds and kinds<={'error','panic','panic_block','watchdog','counter','checkpoint'}, kinds
+    p.locator('[data-boot-filter=all]').click()
+    p.locator('[data-boot-jump]').click(); p.wait_for_timeout(200)
+    assert p.locator('[data-view=boot] .boot-line[data-flash="1"]').count()==1
+    # The Restore page carries the same panel, and it says plainly what it is reading.
+    p.locator('[data-page=recovery]').click()
+    dock=p.locator('[data-boot-dock]')
+    assert dock.is_visible()
+    assert dock.locator('.boot-line').count()>0
+    dock.locator('.boot-dock-body [data-boot-dock-toggle]').click(); p.wait_for_timeout(200)
+    assert dock.get_attribute('data-dock-open')=='0'
+    assert dock.locator('.boot-dock-body').is_hidden()
+    dock.locator('.boot-dock-tab').click(); p.wait_for_timeout(200)
+    assert dock.get_attribute('data-dock-open')=='1'
+    p.locator('[data-page=boot]').click()
     assert p.locator('[data-restore]').first.is_disabled(), 'the terminal must not unlock a restore'
     # Arabic: the panel pins its own direction, so a Latin console line stays in order.
     pick_language(p, 'ar')
     p.wait_for_function("document.documentElement.dir==='rtl'")
     p.locator('[data-page=boot]').click(); p.wait_for_timeout(400)
-    direction=p.evaluate("(()=>{const c=document.querySelector('[data-boot-out]');return c?getComputedStyle(c).direction:null})()")
+    direction=p.evaluate("(()=>{const c=document.querySelector('[data-view=boot] [data-boot-out]');return c?getComputedStyle(c).direction:null})()")
     assert direction=='ltr', direction
     pick_language(p, 'en')
     p.wait_for_function("document.documentElement.dir==='ltr'")

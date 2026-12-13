@@ -121,6 +121,18 @@ class TestResponse(unittest.TestCase):
 
 
 class TestCheck(unittest.TestCase):
+    def setUp(self):
+        # These assertions quote the source language, and the module answers in whatever
+        # language the interface is set to. Another test in the same process can leave it
+        # on English, so pin it here rather than depending on the order the file runs in.
+        import i18n
+        self._language = i18n.get_language()
+        i18n.set_language(i18n.catalog().source)
+
+    def tearDown(self):
+        import i18n
+        i18n.set_language(self._language)
+
     def test_signed(self):
         with patch('urllib.request.urlopen', return_value=success()) as req:
             result = tss.check(manifest(), DEVICE)
