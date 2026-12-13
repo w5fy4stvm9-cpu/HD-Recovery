@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+
+# Every step whose output is a list or a count calls this before it goes on: a step that
+# produced nothing must fail where it happened, not three steps later.
+require_nonempty() {
+  what="$1"; value="$2"
+  if [ -z "$(printf '%s' "$value" | tr -d '[:space:]')" ]; then
+    echo "FAILED: $what is empty" >&2; exit 1
+  fi
+  echo "--- $what: $value"
+}
 set -euo pipefail
 # Dedicated workspace; never remove existing data or overwrite the user's old workspace.
 # UCRT64, not MINGW64: libusb, libusbmuxd and libimobiledevice-glue are published for
