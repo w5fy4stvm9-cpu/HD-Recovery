@@ -10877,12 +10877,12 @@
       "vi": "Chưa kiểm tra chế độ"
     },
     "Нажмите «Проверить снова», чтобы прочитать режим телефона.": {
-      "en": "Press \"Check again\" to read the phone mode.",
-      "zh": "按“重新检查”读取手机模式。",
-      "ar": "اضغط «أعد الفحص» لقراءة وضع الهاتف.",
-      "es": "Pulse \"Comprobar de nuevo\" para leer el modo del teléfono.",
-      "pt": "Prima \"Verificar de novo\" para ler o modo do telefone.",
-      "vi": "Nhấn \"Kiểm tra lại\" để đọc chế độ của điện thoại."
+      "en": "The phone mode has not been read yet.",
+      "zh": "尚未读取手机模式。",
+      "ar": "لم يُقرأ وضع الهاتف بعد.",
+      "es": "El modo del teléfono aún no se ha leído.",
+      "pt": "O modo do telefone ainda não foi lido.",
+      "vi": "Chế độ điện thoại chưa được đọc."
     },
     "Проверить снова": {
       "en": "Check again",
