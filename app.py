@@ -161,7 +161,13 @@ class Studio:
     def action(self,name):
         jobs={'setup':('Подготовка движка',self._setup),'detect':('Проверка USB',self._detect),'logs':('Поиск журналов',self._find_logs),'analyse':('Анализ журнала',self._analyse),'find_ipsw':('Поиск IPSW',self._find_ipsw),'download':('Загрузка IPSW',self._download),'check':('Предварительная проверка',self._check),'auto':('Автоматическая диагностика',self._auto)}
         if name in ('setup','download') and self._window is not None:
-            prompt='Проверить или установить движок? При сборке отключите iPhone. Нужен интернет.' if name=='setup' else 'Загрузить оригинальную IPSW? Размер может превышать 10 ГБ.'
+            if name=='setup':
+                # Two sentences, one per thing: what will happen, and what it costs. The old
+                # line glued an internet warning and an iPhone line together and read as
+                # though the phone needed the internet.
+                prompt='Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.'
+            else:
+                prompt='Загрузить оригинальную IPSW? Размер может превышать 10 ГБ.'
             if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt)):return {'ok':False}
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -175,6 +181,21 @@ class Studio:
         try: v=c.check_engine(root)
         except (ValueError,OSError,subprocess.SubprocessError): topup=True
         else: topup=bool(c.missing_tools(root))
+        if topup and not (root/'deps/bin/idevicerestore.exe').is_file():
+            # A prepared engine is downloaded first. A technician on a fresh Windows
+            # install has no MSYS2 and no toolchain, so the build is the long road and
+            # only taken when the download itself fails.
+            try:
+                cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
+                self._write(self._tr('Скачиваем готовый движок.'))
+                count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine())
+                root=c.payload_engine()
+                c.check_engine(root)
+                with self._lock:self._paths['engine']=str(root);self._engine_ready=True
+                self._write(self._tr('Готовый движок на месте: файлов {n}.',n=count),'ok')
+                return
+            except Exception as error:
+                self._write(self._tr('Готовый движок скачать не удалось: {error}. Собираем из исходников.',error=str(error)[:200]),'warn')
         if topup:
             c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
             bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='MINGW64',CHERE_INVOKING='1')

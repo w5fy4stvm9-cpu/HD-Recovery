@@ -1,5 +1,5 @@
 """Independent optional tools; never change the Cryptex plan or invoke erase."""
-import re, json, os, time, subprocess, plistlib, zipfile, shutil, tarfile, urllib.request
+import re, json, os, io, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfile, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 import core as c
@@ -369,6 +369,44 @@ def release_check(repo):
     if not candidates:return {'latest':None,'current':c.VERSION,'newer':False,'prerelease':None,'status':'no_eligible_release','page':base,'note':t('Опубликованный релиз с установщиком и контрольными суммами не найден.')}
     version,stable,tag=max(candidates)
     return {'latest':tag,'current':c.VERSION,'newer':version>current,'prerelease':not stable,'status':'update_available' if version>current else 'up_to_date','page':base+'/tag/'+tag,'note':t('Обновление только вручную. Перед установкой проверьте подпись издателя и контрольную сумму.')}
+
+ENGINE_ASSET='HDRecovery-engine.zip'
+
+def engine_payload(repo,dest,opener=None,sums_text=None):
+    """Download the prepared engine, check it against the release checksums, unpack it.
+
+    Nothing is unpacked before the digest matches, and nothing is put in place until the
+    unpack succeeded, so a dropped download can never leave a half engine that later
+    looks prepared. Returns the number of files written.
+    """
+    c.require(bool(re.fullmatch(r'[\w.-]+/[\w.-]+',repo or '')),t('Не настроен репозиторий выпусков.'))
+    base='https://github.com/'+repo+'/releases/latest/download/'
+    def fetch(url,limit):
+        req=urllib.request.Request(url,headers={'User-Agent':'HDRecovery/'+c.VERSION})
+        with (opener or urllib.request.urlopen)(req,timeout=180) as response:
+            raw=response.read(limit+1)
+        c.require(len(raw)<=limit,t('Файл больше, чем выпуск может весить.'))
+        return raw
+    text=sums_text if isinstance(sums_text,str) else fetch(base+'SHA256SUMS.txt',64*1024).decode('utf-8','replace')
+    want=sums_entry(text,ENGINE_ASSET)
+    c.require(bool(want),t('В выпуске нет подготовленного движка.'))
+    raw=fetch(base+ENGINE_ASSET,512*1024*1024)
+    c.require(hashlib.sha256(raw).hexdigest()==want,t('Контрольная сумма движка не совпала. Ничего не распаковано.'))
+    dest=Path(dest); staging=dest.parent/(dest.name+'.unpacking')
+    if staging.exists():shutil.rmtree(staging)
+    staging.mkdir(parents=True)
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for member in z.infolist():
+                target=(staging/member.filename).resolve()
+                c.require(str(target).startswith(str(staging.resolve())),t('Архив движка указывает за пределы папки.'))
+            z.extractall(staging)
+        c.require((staging/'deps/bin/idevicerestore.exe').is_file(),t('В архиве движка нет idevicerestore.'))
+        if dest.exists():shutil.rmtree(dest)
+        staging.replace(dest)
+    finally:
+        if staging.exists():shutil.rmtree(staging,ignore_errors=True)
+    return sum(1 for _ in dest.rglob('*') if _.is_file())
 
 def release_sums(tag):
     """The published checksums for one release tag. Small, read-only, no installer download."""

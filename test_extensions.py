@@ -103,6 +103,45 @@ class TestExtensions(unittest.TestCase):
         d=c.Device(123,'iPhone12,1','n104ap');
         with patch.object(c,'get_device',return_value=d),patch.object(x,'run',return_value='OK') as r:
             x.change_mode('root','exit_recovery');r.assert_called_once_with('root','irecovery',['-i',hex(123),'-n'])
+    def test_engine_payload_verifies_before_it_unpacks(self):
+        import io, hashlib, zipfile as _zip, tempfile as _tf
+        buf = io.BytesIO()
+        with _zip.ZipFile(buf, 'w') as z:
+            z.writestr('deps/bin/idevicerestore.exe', b'MZ')
+            z.writestr('deps/bin/irecovery.exe', b'MZ')
+        good = buf.getvalue()
+        digest = hashlib.sha256(good).hexdigest()
+        sums = digest + '  HDRecovery-engine.zip\n'
+        class Reply(io.BytesIO):
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+        def opener(url, data=None, timeout=None):
+            return Reply(good)
+        with _tf.TemporaryDirectory() as t:
+            dest = Path(t) / 'engine'
+            self.assertEqual(x.engine_payload('owner/repo', dest, opener=opener, sums_text=sums), 2)
+            self.assertTrue((dest / 'deps/bin/idevicerestore.exe').is_file())
+            # A digest that does not match must leave nothing behind at all.
+            bad = '0' * 64 + '  HDRecovery-engine.zip\n'
+            dest2 = Path(t) / 'engine2'
+            with self.assertRaises(ValueError): x.engine_payload('owner/repo', dest2, opener=opener, sums_text=bad)
+            self.assertFalse(dest2.exists())
+            # An archive that escapes its folder is refused.
+            esc = io.BytesIO()
+            with _zip.ZipFile(esc, 'w') as z: z.writestr('../../evil.exe', b'MZ')
+            raw = esc.getvalue()
+            sums3 = hashlib.sha256(raw).hexdigest() + '  HDRecovery-engine.zip\n'
+            with self.assertRaises(ValueError):
+                x.engine_payload('owner/repo', Path(t) / 'engine3', opener=lambda *a, **k: Reply(raw), sums_text=sums3)
+
+    def test_a_downloaded_engine_is_found_before_the_msys_tree(self):
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as t:
+            with patch.object(c, 'DATA', Path(t)):
+                (Path(t) / 'engine' / 'deps' / 'bin').mkdir(parents=True)
+                (Path(t) / 'engine' / 'deps' / 'bin' / 'idevicerestore.exe').write_bytes(b'MZ')
+                self.assertEqual(c.default_engine(), Path(t) / 'engine')
+
     def test_copy_keeps_logs(self):
         with tempfile.TemporaryDirectory() as t,patch.object(x,'normal_id',return_value='a'*40),patch.object(x,'run',return_value='') as r:
             x.copy_panics('root',Path(t)/'logs');args=r.call_args.args[2]

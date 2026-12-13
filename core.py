@@ -352,7 +352,17 @@ def command(args,env=None,timeout=60):
     p=subprocess.run([str(x) for x in args],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout,creationflags=NO_WINDOW)
     return p.returncode,p.stdout.decode('utf-8',errors='replace')
 
+def payload_engine():
+    """Where a downloaded engine lives: the app's own data folder, never an MSYS tree."""
+    return DATA/'engine'
+
+
 def default_engine():
+    # A downloaded engine is the normal case and it is ours, so it is looked at first.
+    # The MSYS2 tree stays as the fallback for a machine that built the engine from source.
+    try:
+        if (payload_engine()/'deps/bin/idevicerestore.exe').is_file(): return payload_engine()
+    except OSError: pass
     home=MSYS/'home'
     try:
         candidates=[p/'hd-recovery-engine' for p in home.iterdir()]+[p/'iphone-recovery' for p in home.iterdir()]+[p/'pcalman-recovery-engine-v02' for p in home.iterdir()]

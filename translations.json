@@ -11195,6 +11195,86 @@
       "es": "Ámbito",
       "pt": "Âmbito",
       "vi": "Phạm vi"
+    },
+    "Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.": {
+      "en": "Prepare the engine? The program downloads a ready engine and unpacks it into its own folder. Nothing is compiled. Internet is needed.",
+      "zh": "准备引擎？程序会下载已准备好的引擎并解压到自己的文件夹。不会编译任何内容。需要联网。",
+      "ar": "تهيئة المحرّك؟ سينزّل البرنامج محرّكًا جاهزًا ويفكّ ضغطه في مجلّده الخاص. لا يُبنى أي شيء. يلزم اتصال بالإنترنت.",
+      "es": "¿Preparar el motor? El programa descarga un motor ya preparado y lo descomprime en su propia carpeta. No se compila nada. Se necesita internet.",
+      "pt": "Preparar o motor? O programa transfere um motor já preparado e descomprime-o na sua própria pasta. Nada é compilado. É necessária internet.",
+      "vi": "Chuẩn bị bộ máy? Chương trình sẽ tải bộ máy đã chuẩn bị sẵn và giải nén vào thư mục riêng. Không biên dịch gì. Cần internet."
+    },
+    "Не настроен репозиторий выпусков.": {
+      "en": "No release repository is configured.",
+      "zh": "未配置发布仓库。",
+      "ar": "لم يُضبط مستودع الإصدارات.",
+      "es": "No hay repositorio de versiones configurado.",
+      "pt": "Não está configurado um repositório de versões.",
+      "vi": "Chưa cấu hình kho phát hành."
+    },
+    "Файл больше, чем выпуск может весить.": {
+      "en": "The file is bigger than a release can be.",
+      "zh": "文件大于发布允许的大小。",
+      "ar": "الملف أكبر من أن يكون ضمن إصدار.",
+      "es": "El archivo es mayor de lo que puede pesar una versión.",
+      "pt": "O ficheiro é maior do que uma versão pode pesar.",
+      "vi": "Tệp lớn hơn mức một bản phát hành có thể có."
+    },
+    "В выпуске нет подготовленного движка.": {
+      "en": "This release has no prepared engine.",
+      "zh": "该发布没有已准备的引擎。",
+      "ar": "لا يوجد محرّك جاهز في هذا الإصدار.",
+      "es": "Esta versión no incluye un motor preparado.",
+      "pt": "Esta versão não inclui um motor preparado.",
+      "vi": "Bản phát hành này không có bộ máy chuẩn bị sẵn."
+    },
+    "Контрольная сумма движка не совпала. Ничего не распаковано.": {
+      "en": "The engine checksum does not match. Nothing was unpacked.",
+      "zh": "引擎校验和不匹配，未解压任何内容。",
+      "ar": "بصمة المحرّك غير مطابقة. لم يُفكّ ضغط أي شيء.",
+      "es": "La suma de comprobación del motor no coincide. No se descomprimió nada.",
+      "pt": "A soma de verificação do motor não coincide. Nada foi descomprimido.",
+      "vi": "Mã kiểm tra của bộ máy không khớp. Không có gì được giải nén."
+    },
+    "Архив движка указывает за пределы папки.": {
+      "en": "The engine archive points outside its folder.",
+      "zh": "引擎压缩包指向文件夹之外。",
+      "ar": "أرشيف المحرّك يشير إلى خارج المجلد.",
+      "es": "El archivo del motor apunta fuera de su carpeta.",
+      "pt": "O arquivo do motor aponta para fora da sua pasta.",
+      "vi": "Tệp nén bộ máy trỏ ra ngoài thư mục."
+    },
+    "В архиве движка нет idevicerestore.": {
+      "en": "The engine archive has no idevicerestore.",
+      "zh": "引擎压缩包中没有 idevicerestore。",
+      "ar": "لا يوجد idevicerestore في أرشيف المحرّك.",
+      "es": "El archivo del motor no contiene idevicerestore.",
+      "pt": "O arquivo do motor não contém o idevicerestore.",
+      "vi": "Tệp nén bộ máy không có idevicerestore."
+    },
+    "Скачиваем готовый движок.": {
+      "en": "Downloading the prepared engine.",
+      "zh": "正在下载已准备的引擎。",
+      "ar": "جارٍ تنزيل محرّك جاهز.",
+      "es": "Descargando el motor preparado.",
+      "pt": "A transferir o motor preparado.",
+      "vi": "Đang tải bộ máy chuẩn bị sẵn."
+    },
+    "Готовый движок на месте: файлов {n}.": {
+      "en": "The prepared engine is in place: {n} files.",
+      "zh": "已准备好的引擎就位：{n} 个文件。",
+      "ar": "المحرّك الجاهز في مكانه: {n} ملفًا.",
+      "es": "El motor preparado está en su sitio: {n} archivos.",
+      "pt": "O motor preparado está no lugar: {n} ficheiros.",
+      "vi": "Bộ máy đã sẵn sàng: {n} tệp."
+    },
+    "Готовый движок скачать не удалось: {error}. Собираем из исходников.": {
+      "en": "The prepared engine could not be downloaded: {error}. Building from source.",
+      "zh": "无法下载已准备的引擎：{error}。改为从源码编译。",
+      "ar": "تعذّر تنزيل المحرّك الجاهز: {error}. سنبنيه من المصدر.",
+      "es": "No se pudo descargar el motor preparado: {error}. Compilando desde el código fuente.",
+      "pt": "Não foi possível transferir o motor preparado: {error}. A compilar a partir do código-fonte.",
+      "vi": "Không tải được bộ máy chuẩn bị sẵn: {error}. Đang biên dịch từ mã nguồn."
     }
   }
 }
