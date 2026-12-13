@@ -232,6 +232,52 @@
    "property_keys": 88,
    "syscfg_fields": 76,
    "member": "Firmware/all_flash/DeviceTree.d22ap.im4p"
+  },
+  {
+   "board": "d53gap",
+   "ipsw_model": "iPhone13,2",
+   "models": [
+    "iPhone13,2",
+    "iPhone13,3"
+   ],
+   "ios": "15.5",
+   "build": "19F77",
+   "property_keys": 86,
+   "syscfg_fields": 71,
+   "member": "Firmware/all_flash/DeviceTree.d53gap.im4p"
+  },
+  {
+   "board": "d53gdev",
+   "ipsw_model": "iPhone13,2",
+   "models": [],
+   "ios": "15.5",
+   "build": "19F77",
+   "property_keys": 86,
+   "syscfg_fields": 71,
+   "member": "Firmware/all_flash/DeviceTree.d53gdev.im4p"
+  },
+  {
+   "board": "d53pap",
+   "ipsw_model": "iPhone13,2",
+   "models": [
+    "iPhone13,2",
+    "iPhone13,3"
+   ],
+   "ios": "15.5",
+   "build": "19F77",
+   "property_keys": 86,
+   "syscfg_fields": 71,
+   "member": "Firmware/all_flash/DeviceTree.d53pap.im4p"
+  },
+  {
+   "board": "d53pdev",
+   "ipsw_model": "iPhone13,2",
+   "models": [],
+   "ios": "15.5",
+   "build": "19F77",
+   "property_keys": 86,
+   "syscfg_fields": 71,
+   "member": "Firmware/all_flash/DeviceTree.d53pdev.im4p"
   }
  ]
 }
