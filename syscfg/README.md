@@ -15,10 +15,10 @@ hundred KB per IPSW, never the whole file. The member is a DER SEQUENCE holding 
 a small trailing manifest. From iOS 13 the payload is LZFSE; before that it is stored as it is.
 
 Inside, Apple writes each string as a 32-bit length word with the top bit set, followed by
-exactly that many bytes ending in NUL. A SysCfg field appears there as the value of a property,
-for example the property `mlb-serial-number` carrying `syscfg/MLB#/0x20,zeroes/0x20`. The tool
-accepts a word only when the length it states is exactly the printable NUL-terminated string
-that follows it, so a number cannot pass for a string, and a path inside a longer value, like
+exactly that many bytes ending in NUL, and every SysCfg field in the tree is one of those
+strings, `syscfg/MLB#/0x20,zeroes/0x20` among them. The tool accepts a word only when the
+length it states is exactly the printable NUL-terminated string that follows it, so a number
+cannot pass for a string, and a path inside a longer value, like
 `macaddr/wifiaddr,syscfg/WMac/6`, is not counted as a field of its own.
 
 Regenerate with:
@@ -94,7 +94,7 @@ path and the moment it was read. `index.json` is the same table in one file.
 
 - Not DTS and not FDT in Apple's file. There is no `0xd00dfeed` anywhere in these payloads, so
   `dtc` cannot decompile them and Apple publishes no `.dts` source. This is Apple's own
-  serialization, and the lists above are the SysCfg values it carries.
+  serialization, and the lists above are the SysCfg field paths it carries.
 - Not values in the sense of contents. Only the field paths are decoded. What each field holds,
   and which ones the purple-mode tools write, is a separate question and is not answered here.
 - Not a live device. Everything here is Apple's signed IPSW.
