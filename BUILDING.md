@@ -1,4 +1,4 @@
-# HD Recovery 1.11.8 — Windows x64
+# HD Recovery 1.11.9 — Windows x64
 
 
 HD Recovery is a free local diagnostic and recovery application. Original Cryptex method and patch: Senne / 3SENN. Restore engine: libimobiledevice / idevicerestore. Not affiliated with Apple.

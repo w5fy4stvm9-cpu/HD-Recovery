@@ -1,3 +1,11 @@
+## 1.11.9 - December 13, 2026
+A boot terminal that reads the phone's own console while it boots or restores.
+
+### Boot terminal
+- A read-only page beside Commands follows the file the adapter writes during a boot or a restore and classifies every line. The header gives the first failure with its code, how many failures there were, and how many lines were held back as noise out of how many. On a real restore capture that reads 900 shown of 1845, with 0x0634 fdr_recover named as the first failure.
+- It reads a file. It does not open the serial port and does not drive the recovery tool, so nothing on this page can change the phone.
+- The classification comes from 13 real captures in the repository, with their sources recorded beside them, and 36 tests built on them.
+
 ## 1.11.8 - December 13, 2026
 A phone the reference has never seen no longer gets another model's part.
 
