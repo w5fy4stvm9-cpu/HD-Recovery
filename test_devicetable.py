@@ -46,6 +46,27 @@ class TestTable(unittest.TestCase):
         self.assertEqual(devicetable.by_chip('0xFFFF'), [])
 
 
+class TestBoardMap(unittest.TestCase):
+    def test_a_board_a_panic_prints_finds_the_model_apple_puts_it_with(self):
+        hits = devicetable.by_board('d73')
+        self.assertEqual([row['product_type'] for row in hits], ['iPhone15,2'])
+        self.assertEqual(hits[0]['device_class'], 'd73ap')
+        self.assertIn('updates.cdn-apple.com', hits[0]['ipsw_url'])
+
+    def test_the_suffix_apple_appends_does_not_matter(self):
+        for name in ('d73', 'd73ap', 'D73AP', ' d73 '):
+            self.assertEqual([row['product_type'] for row in devicetable.by_board(name)], ['iPhone15,2'], name)
+
+    def test_a_board_apple_has_never_named_is_not_guessed(self):
+        self.assertEqual(devicetable.by_board('zzz'), [])
+        self.assertEqual(devicetable.by_board(''), [])
+
+    def test_the_panic_carries_the_models_apple_puts_with_its_board(self):
+        answer = panic_analysis('{"panicString":"SMC PANIC - ASSERTION FAILED: target/d73/target.cpp:245 sensor array : 0x40000"}')
+        self.assertEqual(answer['board'], 'd73')
+        self.assertEqual([row['product_type'] for row in answer['board_models']], ['iPhone15,2'])
+
+
 class TestCaptureFacts(unittest.TestCase):
     def test_soc_id_and_board_come_out_of_the_report(self):
         answer = panic_analysis(IPS)
