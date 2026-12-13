@@ -61,6 +61,22 @@ One file per board and iOS version, named `<board>_<ios>.json`, each carrying th
 is for, the models Apple's own table puts with the board, the iOS version, the build, the member
 path and the moment it was read. `index.json` is the same table in one file.
 
+## The A14 column was checked against something we did not produce
+
+Every other column in this folder rests on the same parser reading Apple's file, so a fault in
+the parser would be invisible: it would agree with itself in all of them. The A14 row had an
+independent check. A device-tree dump of d53gap on 15.5 19F77, produced by someone else from a
+live device and published as text, lists 71 distinct `syscfg/` paths. Our parser, reading
+Apple's own IPSW for the same build, produces the same 71 paths: nothing in ours that is not in
+that dump, nothing in the dump that is not in ours. That dump resolves to 75 assignments of 71
+distinct paths, because four paths are assigned in two places each, and both sides exclude the
+seven compound values that name a field inside a longer string.
+
+That agreement is the reason to trust the rest of the columns, and it is the only cross-check in
+this folder. Nothing from that dump is in this repository: no path list, no URL, no author, no
+fixture. Only path names were compared, no number was read out of it, and it is not a source for
+any row here.
+
 ## What the numbers say
 
 - **The iOS era sets the size, and the chip moves it a little.** Grouped by build: 47 to 52 fields
