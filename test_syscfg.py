@@ -19,13 +19,14 @@ def files():
 
 class TestSyscfgLists(unittest.TestCase):
     def test_there_are_lists_to_check(self):
-        self.assertGreaterEqual(len(files()), 15)
+        self.assertGreaterEqual(len(files()), 19)
 
     def test_every_file_carries_its_provenance(self):
         for path in files():
             data = json.loads(path.read_text(encoding='utf-8'))
             self.assertEqual(path.name, f"{data['board']}_{data['ios']}.json", path.name)
-            self.assertRegex(data['board'], r'^[a-z]\d{2,3}[a-z]{0,3}ap$')
+            # a board class ends in ap, or in dev for a development board
+            self.assertRegex(data['board'], r'^[a-z]\d{2,3}[a-z]{2,5}$')
             self.assertTrue(data['ios'], path.name)
             self.assertTrue(data['build'], path.name)
             self.assertIn('updates.cdn-apple.com', data['ipsw'], path.name)
@@ -75,6 +76,7 @@ class TestSyscfgLists(unittest.TestCase):
         self.assertEqual(counts[('n71ap', '15.8.8')], 61)
         self.assertEqual(counts[('d10ap', '15.8.8')], 72)
         self.assertEqual(counts[('d22ap', '16.7.16')], 78)
+        self.assertEqual(counts[('d53gap', '15.5')], 71)
         # stable inside an era: the A8 list does not move across the builds it has
         self.assertEqual(lists[('n61ap', '11.4.1')], lists[('n61ap', '12.4.1')])
         self.assertEqual(lists[('n61ap', '12.4.1')], lists[('n61ap', '12.5.8')])
@@ -82,10 +84,24 @@ class TestSyscfgLists(unittest.TestCase):
         self.assertNotEqual(counts[('d10ap', '13.7')], counts[('d10ap', '15.8.8')])
         added = set(lists[('d10ap', '15.8.8')]) - set(lists[('d10ap', '13.7')])
         self.assertEqual(added, set(lists[('n71ap', '15.8.8')]) - set(lists[('n71ap', '12.4.1')]))
-        # the two dies of one chip agree in every build read
-        for first, second in (('n71ap', 'n71map'), ('d10ap', 'd101ap'), ('d22ap', 'd221ap')):
-            for ios in {key[1] for key in lists if key[0] == first}:
-                self.assertEqual(lists[(first, ios)], lists[(second, ios)], (first, second, ios))
+        # every board of one chip agrees in every build read, dev boards included
+        for group in (('n71ap', 'n71map'), ('d10ap', 'd101ap'), ('d22ap', 'd221ap'),
+                      ('d53gap', 'd53gdev', 'd53pap', 'd53pdev')):
+            for ios in {key[1] for key in lists if key[0] == group[0]}:
+                first = lists[(group[0], ios)]
+                for board in group[1:]:
+                    self.assertEqual(first, lists[(board, ios)], (group[0], board, ios))
+
+    def test_a_later_chip_does_not_mean_more_fields(self):
+        """The era sets the size, not the chip: the A14 on 15.5 has fewer fields than the A10 on 15.8.8."""
+        counts = {}
+        for path in files():
+            data = json.loads(path.read_text(encoding='utf-8'))
+            counts[(data['board'], data['ios'])] = data['syscfg_fields']
+        self.assertLess(counts[('d53gap', '15.5')], counts[('d10ap', '15.8.8')])
+        self.assertLess(counts[('d53gap', '15.5')], counts[('d22ap', '16.7.16')])
+        # and inside one era the chips sit close together
+        self.assertEqual(counts[('d10ap', '13.7')], counts[('d20ap', '13.7')])
 
 
 if __name__ == '__main__':
