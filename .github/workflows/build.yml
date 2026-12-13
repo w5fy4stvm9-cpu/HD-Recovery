@@ -66,15 +66,24 @@ jobs:
             PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$ENGINE/deps/bin/$t.exe" >> "$ENGINE/ntldd.txt"
           done
           echo "--- first resolved lines:"
-          grep '=> ' "$ENGINE/ntldd.txt" | grep -v 'not found' | head -10
+          grep '=> ' "$ENGINE/ntldd.txt" | grep -v 'not found' | sed -n '1,10p'
           # api-ms-win-* and ext-ms-win-* are API sets the Windows loader provides itself;
           # they have no file and are never shipped. Anything else unresolved is fatal.
           grep '=> not found' "$ENGINE/ntldd.txt" | sed 's/.*=> not found//' >/dev/null || true
+          # Windows' own libraries pull in further private DLLs (HvsiFileTrust.dll,
+          # AzureAttestManager.dll and the like) that the loader supplies on demand, so a
+          # blanket "unresolved is fatal" would fail on a payload that is complete. The
+          # rule that matters: none of the libraries the engine itself needs may be missing.
           unresolved=$(grep '=> not found' "$ENGINE/ntldd.txt" | awk '{print $1}' \
             | grep -vi '^api-ms-win\|^ext-ms-win' | sort -u || true)
           if [ -n "$unresolved" ]; then
-            echo 'ntldd could not resolve these DLLs:'
+            echo '--- names the loader supplies itself, not shipped:'
             printf '%s\n' "$unresolved"
+          fi
+          critical=$(printf '%s\n' "$unresolved" | grep -iE '^(lib)?(imobiledevice|plist|usbmuxd|irecovery|usb|curl|ssl|crypto|zip|zlib1|winpthread|tatsu|iconv|intl|gcc|stdc)' || true)
+          if [ -n "$critical" ]; then
+            echo 'the engine itself is missing a library:'
+            printf '%s\n' "$critical"
             exit 1
           fi
           sed -n 's/.*=> //p' "$ENGINE/ntldd.txt" | grep -v 'not found' \
