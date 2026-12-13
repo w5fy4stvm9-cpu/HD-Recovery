@@ -2,7 +2,7 @@
 set -euo pipefail
 # Dedicated workspace; never remove existing data or overwrite the user's old workspace.
 [[ "$MSYSTEM" == MINGW64 ]] || { echo 'MINGW64 required'; exit 1; }
-ROOT="$HOME/salmantsp-recovery-engine-v03"
+ROOT="$HOME/hd-recovery-engine"
 mkdir -p "$ROOT"
 cd "$ROOT"
 pacman -S --needed --noconfirm base-devel git make autoconf automake-wrapper libtool mingw-w64-x86_64-gcc mingw-w64-x86_64-pkgconf mingw-w64-x86_64-curl mingw-w64-x86_64-libzip mingw-w64-x86_64-libplist mingw-w64-x86_64-libimobiledevice-glue mingw-w64-x86_64-libusbmuxd mingw-w64-x86_64-openssl mingw-w64-x86_64-libusb

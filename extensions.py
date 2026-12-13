@@ -187,7 +187,7 @@ def encrypted_backup(root,dest):
 
 def catalog(product):
     c.require(re.fullmatch(r'iPhone\d+,\d+',product),t('Нужен идентификатор модели iPhone.'))
-    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':'SRecovery'})
+    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':'HDRecovery'})
     with urllib.request.urlopen(req,timeout=20) as r:obj=json.loads(r.read(4*1024*1024))
     return [{'version':str(x.get('version','')),'build':str(x.get('buildid','')),'signed':x.get('signed') is True,'size':x.get('filesize')} for x in obj.get('firmwares',[])][:150]
 
@@ -225,7 +225,7 @@ def release_check(repo):
     candidates=[]
     for page in range(1,11):
         url=f'https://api.github.com/repos/{repo}/releases?per_page=100&page={page}'
-        req=urllib.request.Request(url,headers={'User-Agent':'SRecovery/'+c.VERSION,'Accept':'application/vnd.github+json'})
+        req=urllib.request.Request(url,headers={'User-Agent':'HDRecovery/'+c.VERSION,'Accept':'application/vnd.github+json'})
         with urllib.request.urlopen(req,timeout=20) as response:
             raw=response.read(8*1024*1024+1)
         c.require(len(raw)<=8*1024*1024,t('Ответ GitHub о релизах слишком большой.'))
@@ -252,7 +252,7 @@ def release_sums(tag):
     """The published checksums for one release tag. Small, read-only, no installer download."""
     c.require(isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag),t('Неожиданный номер версии.'))
     url='https://github.com/w5fy4stvm9-cpu/HD-Recovery/releases/download/'+tag+'/SHA256SUMS.txt'
-    req=urllib.request.Request(url,headers={'User-Agent':'SRecovery/'+c.VERSION})
+    req=urllib.request.Request(url,headers={'User-Agent':'HDRecovery/'+c.VERSION})
     with urllib.request.urlopen(req,timeout=20) as response:
         raw=response.read(64*1024+1)
     c.require(len(raw)<=64*1024,t('Файл контрольных сумм слишком большой.'))
@@ -320,7 +320,7 @@ def resumable_download(device,build,notify=lambda _:None):
             apple_url(newurl);return super().redirect_request(req,fp,code,msg,headers,newurl)
     opener=urllib.request.build_opener(Redirect())
     if offset<size:
-        headers={'User-Agent':'SRecovery','Accept-Encoding':'identity'}
+        headers={'User-Agent':'HDRecovery','Accept-Encoding':'identity'}
         if offset:headers['Range']=f'bytes={offset}-'
         with opener.open(urllib.request.Request(url,headers=headers),timeout=60) as res:
             apple_url(res.geturl());status=res.getcode()
@@ -351,6 +351,6 @@ def resumable_download(device,build,notify=lambda _:None):
 def inspect_installer(path):
     c.require(os.name=='nt',t('Только Windows.'));p=Path(path);c.require(p.is_file() and p.suffix.lower()=='.exe',t('Выберите установочный EXE.'))
     # Pass path via environment, not interpolated into PowerShell source.
-    env=os.environ.copy();env['SREC_PACKAGE']=str(p.resolve());cmd="$s=Get-AuthenticodeSignature -LiteralPath $env:SREC_PACKAGE; [pscustomobject]@{Status=$s.Status.ToString();Signer=$s.SignerCertificate.Subject;Thumbprint=$s.SignerCertificate.Thumbprint} | ConvertTo-Json -Compress"
+    env=os.environ.copy();env['HDREC_PACKAGE']=str(p.resolve());cmd="$s=Get-AuthenticodeSignature -LiteralPath $env:HDREC_PACKAGE; [pscustomobject]@{Status=$s.Status.ToString();Signer=$s.SignerCertificate.Subject;Thumbprint=$s.SignerCertificate.Thumbprint} | ConvertTo-Json -Compress"
     rc,out=c.command(['powershell.exe','-NoProfile','-NonInteractive','-Command',cmd],env,60);c.require(rc==0,t('Не удалось проверить подпись установщика.'))
     return {'sha256':c.sha(p),'authenticode':json.loads(out),'note':t('Сравните хеш и отпечаток подписи с независимым доверенным источником издателя. Ничего не устанавливается.')}

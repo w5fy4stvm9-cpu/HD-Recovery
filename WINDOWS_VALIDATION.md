@@ -25,7 +25,7 @@ This checklist is for the author. Do not use the recovered customer's working iP
 
 ## Before public release
 
-- [ ] Record original patch commit and SHA256 from the successful manual checkout, pin it and rebuild. Verify third-party license and source availability. Choose SRecovery distribution license.
+- [ ] Record original patch commit and SHA256 from the successful manual checkout, pin it and rebuild. Verify third-party license and source availability. The distribution licence is in LICENSE.
 - [ ] Configure the real official GitHub repo in release_config.json; verify release lookup with actual signed distribution. Build checksum alone is not a signature.
 - [ ] Sign app and installer with publisher certificate if available; independently verify published checksums and signer. If unsigned, accurately disclose it.
 - [ ] Redact any serial, ECID or other customer data in shared logs and videos. Do not distribute original case logs.

@@ -1,4 +1,4 @@
-"""SRecovery. Local native WebView2 window and controlled recovery backend."""
+"""HD Recovery. Local native WebView2 window and controlled recovery backend."""
 import os, sys, threading, time, subprocess, webbrowser, traceback, json, re, codecs
 from datetime import datetime, timezone
 from pathlib import Path
@@ -175,8 +175,8 @@ class Studio:
                 try:stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
                 except ValueError:self._write(self._tr('Повторная проверка обновлений MSYS2.'),'warn')
                 stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
-            stream([bash,'--login','-c','bash "$(cygpath -u "$1")"','salmantsp',c.BASE/'build_engine.sh'],env)
-            rc,out=c.command([bash,'--login','-c','cygpath -w "$HOME/salmantsp-recovery-engine-v03"'],env)
+            stream([bash,'--login','-c','bash "$(cygpath -u "$1")"','hdrecovery',c.BASE/'build_engine.sh'],env)
+            rc,out=c.command([bash,'--login','-c','cygpath -w "$HOME/hd-recovery-engine"'],env)
             c.require(rc==0 and out.strip(),self._tr('Не найден каталог движка.'));root=Path(out.strip().splitlines()[-1]);v=c.check_engine(root)
         with self._lock:self._paths['engine']=str(root);self._engine_ready=True
         self._write(v,'ok')
@@ -825,7 +825,7 @@ def main():
         kernel.CreateMutexW.argtypes=[ctypes.c_void_p,wintypes.BOOL,wintypes.LPCWSTR]
         kernel.CreateMutexW.restype=wintypes.HANDLE
         kernel.CloseHandle.argtypes=[wintypes.HANDLE]
-        mutex=kernel.CreateMutexW(None,False,'SRecovery.SalmanTSP.2026')
+        mutex=kernel.CreateMutexW(None,False,'HDRecovery.2026')
         if not mutex:raise OSError(ctypes.get_last_error(),'Cannot create application mutex')
         if ctypes.get_last_error()==183:
             kernel.CloseHandle(mutex)

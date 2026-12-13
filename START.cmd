@@ -26,6 +26,6 @@ if not exist "%LocalAppData%\Programs\Python\Python313\python.exe" goto failed
 set PY="%LocalAppData%\Programs\Python\Python313\python.exe"
 goto run
 :failed
-echo Launch failed. Check output above and %%LOCALAPPDATA%%\SalmanTSPRecovery\startup-error.txt. Python 3.13 and Microsoft Edge WebView2 Runtime are required.
+echo Launch failed. Check output above and %%LOCALAPPDATA%%\HDRecovery\startup-error.txt. Python 3.13 and Microsoft Edge WebView2 Runtime are required.
 pause
 exit /b 1

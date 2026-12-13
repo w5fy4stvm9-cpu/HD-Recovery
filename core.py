@@ -1,4 +1,4 @@
-"""SRecovery — local Windows workflow; no erase or automatic retries."""
+"""HD Recovery — local Windows workflow; no erase or automatic retries."""
 from pathlib import Path
 import os, re, sys, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time
 from dataclasses import dataclass
@@ -8,7 +8,11 @@ from i18n import t
 VERSION='1.11.13'
 BASE=Path(__file__).resolve().parent
 HOME=Path(os.environ.get('USERPROFILE', Path.home()))
-DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/ 'SalmanTSPRecovery'
+_OLD_DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/'SalmanTSPRecovery'
+DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/'HDRecovery'
+# An install made before the rename keeps reading the folder it already has, so its
+# history, sessions and reports do not disappear from the window.
+if not DATA.exists() and _OLD_DATA.exists():DATA=_OLD_DATA
 MSYS=Path(r'C:\msys64')
 NO_WINDOW=getattr(subprocess,'CREATE_NO_WINDOW',0)
 NEW_CONSOLE=getattr(subprocess,'CREATE_NEW_CONSOLE',0)
@@ -156,11 +160,11 @@ def command(args,env=None,timeout=60):
 def default_engine():
     home=MSYS/'home'
     try:
-        candidates=[p/'iphone-recovery' for p in home.iterdir()]+[p/'salmantsp-recovery-engine-v03' for p in home.iterdir()]+[p/'pcalman-recovery-engine-v02' for p in home.iterdir()]
+        candidates=[p/'hd-recovery-engine' for p in home.iterdir()]+[p/'salmantsp-recovery-engine-v03' for p in home.iterdir()]+[p/'iphone-recovery' for p in home.iterdir()]+[p/'pcalman-recovery-engine-v02' for p in home.iterdir()]
         for p in candidates:
             if (p/'deps/bin/idevicerestore.exe').is_file(): return p
     except OSError: pass
-    return home/os.environ.get('USERNAME','user')/'salmantsp-recovery-engine-v03'
+    return home/os.environ.get('USERNAME','user')/'hd-recovery-engine'
 
 def engine_bin(root): return Path(root)/'deps/bin/idevicerestore.exe'
 
@@ -190,7 +194,7 @@ def get_fingerprint(p):
 def sign_info(product,build):
     # Public third-party catalog; no ECID, serial, or logs are sent.
     require(re.fullmatch(r'iPhone\d+,\d+',product),t('Неверная модель.'))
-    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':'SalmanTSP-Recovery/0.2'})
+    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':'HDRecovery/0.2'})
     with urllib.request.urlopen(req,timeout=18) as res: data=json.loads(res.read(4*1024*1024))
     rows=[f for f in data.get('firmwares',[]) if str(f.get('buildid','')).lower()==build.lower()]
     require(len(rows)==1 and rows[0].get('signed') is True,t('Каталог IPSW.me не подтверждает, что эта сборка подписывается. Запуск заблокирован.'))
@@ -298,7 +302,7 @@ def download_firmware(device,build,notify=lambda x:None):
     opener=urllib.request.build_opener(Redirect()); h=hashlib.new(algorithm); total=0; last=0
     fd,tmp=tempfile.mkstemp(prefix='download-',suffix='.partial',dir=dest)
     try:
-        with os.fdopen(fd,'wb') as f, opener.open(urllib.request.Request(url,headers={'User-Agent':'SalmanTSP-Recovery/0.2'}),timeout=60) as res:
+        with os.fdopen(fd,'wb') as f, opener.open(urllib.request.Request(url,headers={'User-Agent':'HDRecovery/0.2'}),timeout=60) as res:
             apple_url(res.geturl())
             while True:
                 b=res.read(1024*1024)
