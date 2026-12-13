@@ -10405,6 +10405,60 @@
       "es": "HD Recovery · procesamiento local · sin borrado automático",
       "pt": "HD Recovery · processamento local · sem apagamento automático",
       "vi": "HD Recovery · xử lý cục bộ · không tự động xóa"
+    },
+    "Модель взята из журнала": {
+      "ru": "Модель взята из журнала",
+      "en": "Model taken from the log",
+      "zh": "型号取自日志",
+      "ar": "الطراز مأخوذ من السجل",
+      "es": "Modelo tomado del registro",
+      "pt": "Modelo obtido do registro",
+      "vi": "Kiểu máy lấy từ nhật ký"
+    },
+    "В ваших таблицах нет номеров моделей (ProductType). Введите чип (A15), номер T (T8110), CPID (0x8110) или семейство (iPhone 13).": {
+      "ru": "В ваших таблицах нет номеров моделей (ProductType). Введите чип (A15), номер T (T8110), CPID (0x8110) или семейство (iPhone 13).",
+      "en": "Your tables carry no ProductType numbers. Enter a chip (A15), a T number (T8110), a CPID (0x8110) or a family (iPhone 13).",
+      "zh": "你的表格中没有机型编号（ProductType）。请输入芯片（A15）、T 编号（T8110）、CPID（0x8110）或系列名（iPhone 13）。",
+      "ar": "لا تحتوي جداولك على أرقام الطرازات (ProductType). اكتب الشريحة (A15) أو رقم T (T8110) أو CPID مثل 0x8110 أو اسم العائلة (iPhone 13).",
+      "es": "Sus tablas no incluyen números de modelo (ProductType). Escriba un chip (A15), un número T (T8110), un CPID (0x8110) o una familia (iPhone 13).",
+      "pt": "Suas tabelas não trazem números de modelo (ProductType). Digite um chip (A15), um número T (T8110), um CPID (0x8110) ou uma família (iPhone 13).",
+      "vi": "Bảng của bạn không có mã kiểu máy (ProductType). Hãy nhập chip (A15), số T (T8110), CPID (0x8110) hoặc tên dòng máy (iPhone 13)."
+    },
+    "Два источника расходятся по этому CPID: ниже оба, и ни один не выбран.": {
+      "ru": "Два источника расходятся по этому CPID: ниже оба, и ни один не выбран.",
+      "en": "Two sources disagree on this CPID: both are below, and neither is chosen.",
+      "zh": "两个来源对此 CPID 不一致：下面都列出，均未被选中。",
+      "ar": "يختلف المصدران على هذا CPID: كلتاهما أدناه، ولا واحدة منهما مختارة.",
+      "es": "Dos fuentes no coinciden en este CPID: abajo están ambas y ninguna está elegida.",
+      "pt": "Duas fontes divergem neste CPID: ambas estão abaixo e nenhuma foi escolhida.",
+      "vi": "Hai nguồn không khớp về CPID này: cả hai ở dưới và không nguồn nào được chọn."
+    },
+    "Этого значения нет в ваших таблицах.": {
+      "ru": "Этого значения нет в ваших таблицах.",
+      "en": "That value is not in your tables.",
+      "zh": "你的表格中没有这个值。",
+      "ar": "هذه القيمة غير موجودة في جداولك.",
+      "es": "Ese valor no está en sus tablas.",
+      "pt": "Esse valor não está nas suas tabelas.",
+      "vi": "Giá trị đó không có trong bảng của bạn."
+    },
+    "Карта файлов загрузки": {
+      "ru": "Карта файлов загрузки",
+      "en": "Boot file map",
+      "zh": "启动文件映射",
+      "ar": "خريطة ملفات الإقلاع",
+      "es": "Mapa de archivos de arranque",
+      "pt": "Mapa de arquivos de boot",
+      "vi": "Bản đồ tệp khởi động"
+    },
+    "Матрица этапов загрузки": {
+      "ru": "Матрица этапов загрузки",
+      "en": "Boot stage matrix",
+      "zh": "启动阶段矩阵",
+      "ar": "مصفوفة مراحل الإقلاع",
+      "es": "Matriz de etapas de arranque",
+      "pt": "Matriz de estágios de boot",
+      "vi": "Ma trận giai đoạn khởi động"
     }
   }
 }

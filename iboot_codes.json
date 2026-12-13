@@ -727,6 +727,113 @@
    "conflict": false
   }
  },
+ "models": [
+  {
+   "source": "bootstage",
+   "family": "iPhone 8 / X",
+   "chip": "A11",
+   "cpid": "8015",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone XS / XR",
+   "chip": "A12",
+   "cpid": "8020",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 12 Family",
+   "chip": "A14",
+   "cpid": "8020",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 13 Family",
+   "chip": "A15",
+   "cpid": "8025",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 14 Family",
+   "chip": "A16",
+   "cpid": "8030",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 15 Family",
+   "chip": "A17",
+   "cpid": "8035",
+   "t_number": ""
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 8 / X",
+   "chip": "A11",
+   "cpid": "8015",
+   "t_number": "T8015"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone XS / XR",
+   "chip": "A12",
+   "cpid": "8020",
+   "t_number": "T8020"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 12 Family",
+   "chip": "A14",
+   "cpid": "8101",
+   "t_number": "T8101"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 13 Family",
+   "chip": "A15",
+   "cpid": "8110",
+   "t_number": "T8110"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 14 Family",
+   "chip": "A16",
+   "cpid": "8120",
+   "t_number": "T8120"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 15 Family",
+   "chip": "A17 Pro",
+   "cpid": "8130",
+   "t_number": "T8130"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 16 Family",
+   "chip": "A18",
+   "cpid": "8200",
+   "t_number": "T8200"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 16 Pro",
+   "chip": "A18 Pro",
+   "cpid": "8210",
+   "t_number": "T8210"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 17 Family",
+   "chip": "A19",
+   "cpid": "8300",
+   "t_number": "T8300"
+  }
+ ],
  "strings": [
   {
    "stage": "Stage 0: BootROM",

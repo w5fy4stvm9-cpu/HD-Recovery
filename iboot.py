@@ -41,30 +41,71 @@ def parse_code(text):
     return int(numbers[0]) if numbers else 0
 
 
-SOC_ALIASES = {'t8110': 'A15', 't8120': 'A16', 't8130': 'A17', 't8020': 'A12', 't8030': 'A13', 't8101': 'A14',
-               '0x8110': 'A15', '0x8120': 'A16', '0x8130': 'A17', '8010': 'A15', '8110': 'A15',
-               '8120': 'A16', '8130': 'A17', '8030': 'A13', '8020': 'A12'}
+PRODUCT_TYPE = re.compile(r'(?i)\biPhone\s*\d{1,2}\s*,\s*\d{1,2}\b')
+CHIP = re.compile(r'(?i)\bA1[0-9](?:\s*pro)?\b')
+T_NUMBER = re.compile(r'(?i)\bT(\d{4})\b')
+CPID = re.compile(r'(?i)(?:0x)?([0-9a-f]{4})\b')
 
 
-def model_soc(model):
-    """The SoC family a model text names: 'A15', 'T8110', '0x8120' all reach A15/A16.
+def models():
+    """Who names a chip: both sheets, kept apart, because they disagree from A14 up."""
+    return list(data().get('models') or [])
 
-    A ProductType such as iPhone14,7 is not guessed at here: the tables scope themselves by
-    SoC family, and guessing the family from a model number is how a wrong answer starts.
+
+def resolve_model(text):
+    """What the model field names, and every sheet that says so.
+
+    The sheets carry families, not ProductTypes, so a ProductType is answered with that fact
+    and the four forms that do resolve, instead of a chip guessed for it.
     """
-    raw = str(model or '').strip()
+    raw = str(text or '').strip()
+    out = {'input': raw, 'kind': 'none', 'chips': [], 'readings': [], 'conflict': False, 'reason': ''}
     if not raw:
-        return ''
-    direct = re.search(r'(?i)\bA1[0-9]\b', raw)
-    if direct:
-        return direct.group(0).upper()
-    lowered = raw.lower()
-    if lowered in SOC_ALIASES:
-        return SOC_ALIASES[lowered]
-    for key, value in SOC_ALIASES.items():
-        if key in lowered:
-            return value
-    return ''
+        return out
+    rows = models()
+    if PRODUCT_TYPE.search(raw):
+        out['kind'] = 'product_type'
+        out['reason'] = 'product_type_not_in_sources'
+        return out
+    chip = CHIP.search(raw)
+    if chip:
+        out['kind'] = 'chip'
+        out['chips'] = [re.sub(r'\s+', ' ', chip.group(0).upper())]
+        out['readings'] = [row for row in rows if row['chip'].upper() == out['chips'][0]]
+        return out
+    t_number = T_NUMBER.search(raw)
+    if t_number:
+        out['kind'] = 't_number'
+        out['readings'] = [row for row in rows if (row.get('t_number') or '').upper() == 'T' + t_number.group(1)]
+        out['chips'] = sorted({row['chip'] for row in out['readings']})
+        if not out['chips']:
+            out['reason'] = 'not_in_sources'
+        return out
+    cpid = CPID.search(raw)
+    if cpid:
+        out['kind'] = 'cpid'
+        out['readings'] = [row for row in rows if row['cpid'].lower() == cpid.group(1).lower()]
+        out['chips'] = sorted({row['chip'] for row in out['readings']})
+        out['conflict'] = len(out['chips']) > 1
+        if not out['chips']:
+            out['reason'] = 'not_in_sources'
+        return out
+    needle = re.sub(r'(?i)\bfamily\b', '', raw).strip().lower()
+    hits = [row for row in rows if needle and needle in row['family'].lower()]
+    if hits:
+        out['kind'] = 'family'
+        out['readings'] = hits
+        out['chips'] = sorted({row['chip'] for row in hits})
+        out['conflict'] = len(out['chips']) > 1
+        return out
+    out['reason'] = 'not_recognised'
+    return out
+
+
+def derive_model(text):
+    """The model a capture states about itself: its CPID, else nothing at all."""
+    found = re.search(r'(?i)CPID:([0-9a-f]{4})', str(text or ''))
+    return '0x' + found.group(1).lower() if found else ''
 
 
 def _scope_of(reading):
@@ -86,27 +127,28 @@ def lookup(text, model=''):
     entry = data()['codes'].get(str(code)) if code else None
     if not entry:
         return {'code': code, 'known': False, 'conflict': False, 'readings': [],
-                'groups': [], 'in_scope': [], 'out_of_scope': [], 'soc': model_soc(model),
-                'settle': ''}
-    soc = model_soc(model)
+                'groups': [], 'in_scope': [], 'out_of_scope': [], 'soc': '',
+                'model': resolve_model(model), 'settle': ''}
+    resolved = resolve_model(model)
+    chips = resolved['chips']
     readings = sorted(entry['readings'], key=lambda item: ORDER.get(item['source'], 9))
     for item in readings:
         scope = _scope_of(item)
         item['scope'] = scope
         if not scope:
             item['scope_state'] = 'any'          # not a claim about a model
-        elif not soc:
+        elif not chips:
             item['scope_state'] = 'unknown'      # scoped, but no model was given
-        elif soc in scope.upper():
+        elif any(chip in scope.upper() for chip in chips):
             item['scope_state'] = 'in'
-        elif item.get('source') == 'case' and soc in str(item.get('soc', '')).upper():
+        elif item.get('source') == 'case' and any(chip in str(item.get('soc', '')).upper() for chip in chips):
             item['scope_state'] = 'in'
         else:
             item['scope_state'] = 'out'
     in_scope = [item for item in readings if item['scope_state'] in ('in', 'any')]
     out_scope = [item for item in readings if item['scope_state'] == 'out']
     groups = []
-    if not soc:
+    if not chips:
         # No model: group by what each reading is scoped to, so nothing is blended.
         seen = {}
         for item in readings:
@@ -118,8 +160,8 @@ def lookup(text, model=''):
               if conflict else
               'Этот код есть только в одном источнике, и он не проверен по снятым журналам.')
     return {'code': code, 'known': True, 'conflict': conflict, 'readings': readings,
-            'groups': groups, 'in_scope': in_scope, 'out_of_scope': out_scope, 'soc': soc,
-            'settle': settle}
+            'groups': groups, 'in_scope': in_scope, 'out_of_scope': out_scope,
+            'soc': ' · '.join(chips), 'model': resolved, 'settle': settle}
 
 
 def strings():

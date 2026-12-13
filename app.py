@@ -443,7 +443,17 @@ class Studio:
         Never one answer when the sources disagree: each reading keeps its source and its
         evidence status, because a repeated DEC is a collision and not a diagnosis.
         """
+        # A capture states its own CPID; with an empty model field the page reads the model
+        # from the log and says which one it used, so he can correct it rather than trust it.
+        derived=''
+        if not str(model or '').strip():
+            derived=iboot.derive_model(text)
+            if derived:model=derived
         answer=iboot.lookup(text,model)
+        answer['derived_model']=derived
+        model_labels={'filemap':'Карта файлов загрузки','bootstage':'Матрица этапов загрузки'}
+        for row in (answer.get('model') or {}).get('readings') or []:
+            row['source_label']=self._tr(model_labels.get(row.get('source'),row.get('source') or ''))
         labels={'numeric':'Числовая таблица','master':'Мастер-база','case':'Реальный лог','registry':'Реестр'}
         evidence={'none':'Нет статуса проверки','unverified':'Не проверено по журналам',
                   'registry':'Из реестра','real log':'Подтверждено журналом'}

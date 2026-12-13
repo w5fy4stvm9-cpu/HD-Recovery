@@ -736,7 +736,17 @@ const head=document.createElement('div');head.className='iboot-head';
 head.append(ibootField('Код',ibootText(r.code)));
 if(r.soc)head.append(ibootField('Модель',ibootText(r.soc)));
 box.append(head);
-if(!r.soc&&(r.readings||[]).some(item=>item.scope_state==='unknown'))notice(T('Модель не указана: прочтения ниже сгруппированы по своей области, и ни одно не выдаётся за общее'));
+const mdl=r.model||{};
+if(r.derived_model)notice(T('Модель взята из журнала')+': '+r.derived_model);
+if(mdl.kind==='product_type')notice(T('В ваших таблицах нет номеров моделей (ProductType). Введите чип (A15), номер T (T8110), CPID (0x8110) или семейство (iPhone 13).'));
+else if(mdl.conflict)notice(T('Два источника расходятся по этому CPID: ниже оба, и ни один не выбран.'));
+else if(mdl.reason==='not_in_sources')notice(T('Этого значения нет в ваших таблицах.'));
+else if(mdl.kind==='none'&&(r.readings||[]).some(item=>item.scope_state==='unknown'))notice(T('Модель не указана: прочтения ниже сгруппированы по своей области, и ни одно не выдаётся за общее'));
+for(const row of mdl.readings||[]){const line=document.createElement('div');line.className='iboot-field';
+  const lab=document.createElement('span');lab.className='iboot-label';lab.textContent=(row.source_label||'')+':';
+  const val=document.createElement('span');val.className='iboot-val';val.dir='auto';
+  val.textContent=[row.family,row.chip,row.cpid?('CPID '+row.cpid):'',row.t_number].filter(Boolean).join(' · ');
+  line.append(lab,val);box.append(line)}
 if(r.soc&&(r.in_scope||[]).length===0)notice(T('Для этой модели прочтения нет: таблица относится к другой области'));
 if(r.conflict)notice(T('Этот номер имеет несколько значений: ниже все прочтения с источником, и ни одно не выбрано'));
 const rowsToShow=(r.soc?(r.in_scope||[]).concat(r.out_of_scope||[]):(r.readings||[]));

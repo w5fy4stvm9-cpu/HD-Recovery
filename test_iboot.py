@@ -75,10 +75,34 @@ class TestTheOtherTables(unittest.TestCase):
 class TestTheModelIsPartOfTheKey(unittest.TestCase):
     def test_a_chip_and_a_t_number_and_a_cpid_all_reach_the_family(self):
         for text in ('A16', 'a16', 'T8120', '0x8120', '8120'):
-            self.assertEqual(iboot.model_soc(text), 'A16', text)
+            self.assertEqual(iboot.resolve_model(text)['chips'], ['A16'], text)
 
-    def test_a_product_type_is_not_guessed_at(self):
-        self.assertEqual(iboot.model_soc('iPhone14,7'), '')
+    def test_a_family_name_reaches_its_chip_from_the_sheets(self):
+        self.assertEqual(iboot.resolve_model('iPhone 13')['chips'], ['A15'])
+        self.assertEqual(iboot.resolve_model('iPhone 13 Family')['chips'], ['A15'])
+
+    def test_a_product_type_says_the_sheets_do_not_carry_it(self):
+        answer = iboot.resolve_model('iPhone14,7')
+        self.assertEqual(answer['kind'], 'product_type')
+        self.assertEqual(answer['chips'], [])
+        self.assertEqual(answer['reason'], 'product_type_not_in_sources')
+
+    def test_a_contested_cpid_shows_both_sheets_and_picks_neither(self):
+        answer = iboot.resolve_model('0x8020')
+        self.assertTrue(answer['conflict'])
+        self.assertEqual(answer['chips'], ['A12', 'A14'])
+        self.assertEqual({row['source'] for row in answer['readings']}, {'filemap', 'bootstage'})
+
+    def test_the_two_sheets_disagree_from_a14_up(self):
+        by_sheet = {}
+        for row in iboot.models():
+            by_sheet.setdefault(row['chip'], set()).add(row['cpid'])
+        self.assertEqual(by_sheet['A15'], {'8025', '8110'})
+        self.assertEqual(by_sheet['A12'], {'8020'})
+
+    def test_a_capture_names_its_own_cpid_and_nothing_else(self):
+        self.assertEqual(iboot.derive_model('CPID:8120 BDID:04'), '0x8120')
+        self.assertEqual(iboot.derive_model('no counter here'), '')
 
     def test_a_reading_scoped_to_another_soc_is_out_of_scope(self):
         answer = iboot.lookup('512', 'A15')
