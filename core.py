@@ -222,7 +222,9 @@ def mode_payload_text(mode,pwnd=''):
         # The fields in a pwned descriptor were written by the payload, not by the phone's
         # own bootrom, so nothing in it is a fact about this phone. Saying that is the whole
         # point of the state: a technician reading CPID or ECID off it would be misled.
-        return t('Телефон в pwned DFU: описание записал эксплойт ({pwnd}), а не загрузчик телефона, поэтому его поля (CPID, ECID) могут быть не от этого телефона. Не выбирайте по ним модель или сборку и не проверяйте подпись. Для скачивания отчётов нужен режим Normal: выйдите из DFU и включите телефон.',pwnd=pwnd)
+        # The mode is not repeated here: the pill names it, and a Latin token glued to
+        # Arabic prose with a colon is exactly the seam this line must not have.
+        return t('Описание записал эксплойт ({pwnd}), а не загрузчик телефона, поэтому его поля, включая CPID и ECID, могут быть не от этого телефона, и по ним нельзя выбирать модель, сборку или проверять подпись.',pwnd=pwnd)
     if mode=='noengine':
         return t('Движок не подготовлен: без irecovery режим телефона не прочитать. Подготовьте движок и нажмите «Проверить снова».')
     if mode=='booted':
@@ -230,14 +232,21 @@ def mode_payload_text(mode,pwnd=''):
     return mode_refusal(mode,'normal')
 
 
-def mode_payload(root):
-    """What the panic card shows: the mode, whether an exploit wrote the descriptor, and the sentence.
+def mode_payload_need(mode,pwnd=''):
+    """What the action needs, on its own line, so the reason is read before the instruction."""
+    if mode=='dfu' and pwnd:
+        return t('Для скачивания отчётов нужен режим Normal: выйдите из DFU и включите телефон.')
+    return ''
 
-    Three keys only: nothing here can be handed to a model lookup, a build choice or a
+
+def mode_payload(root):
+    """What the panic card shows: the mode, whether an exploit wrote the descriptor, and the words.
+
+    Four keys only: nothing here can be handed to a model lookup, a build choice or a
     signing request, which is what keeps a pwned reading out of those decisions.
     """
     mode,pwnd=attached_state(root)
-    return {'mode':mode,'pwnd':pwnd,'text':mode_payload_text(mode,pwnd)}
+    return {'mode':mode,'pwnd':pwnd,'text':mode_payload_text(mode,pwnd),'need':mode_payload_need(mode,pwnd)}
 
 
 def mode_error(found,needed='recovery'):

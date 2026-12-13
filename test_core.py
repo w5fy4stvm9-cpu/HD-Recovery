@@ -127,7 +127,11 @@ class TestModes(unittest.TestCase):
                 payload=c.mode_payload(d)
         self.assertEqual((payload['mode'],payload['pwnd']),('dfu','checkm8'))
         self.assertIn('checkm8',payload['text'])
-        self.assertIn('Normal',payload['text'])
+        # The reason and the instruction are separate lines, and the mode is not repeated in
+        # the warning: the pill names it, and a Latin token glued into Arabic prose is a seam.
+        self.assertIn('Normal',payload['need'])
+        self.assertNotIn('DFU',payload['text'])
+        self.assertNotIn(':',payload['text'].split('(')[0])
     def test_a_descriptor_the_phone_wrote_itself_is_plain_dfu(self):
         with tempfile.TemporaryDirectory() as d:
             self._engine(d)
@@ -144,7 +148,7 @@ class TestModes(unittest.TestCase):
             with patch.object(c,'command',return_value=(0,'MODE: DFU\nECID: 0x123456\nPRODUCT: iPhone12,1\nMODEL: n104ap\nPWND: checkm8')):
                 payload=c.mode_payload(d)
         # Three keys, none of which a model lookup, a build choice or a signing request can use.
-        self.assertEqual(set(payload),{'mode','pwnd','text'})
+        self.assertEqual(set(payload),{'mode','pwnd','text','need'})
     def test_the_pwnd_tag_is_read_in_both_forms(self):
         self.assertEqual(c.pwnd_tag('MODE: DFU\nPWND: checkm8'),'checkm8')
         self.assertEqual(c.pwnd_tag('CPID:8015 PWND:[checkm8] SRTG:[iBoot-1]'),'checkm8')
