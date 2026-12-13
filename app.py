@@ -12,6 +12,7 @@ import commands
 import errorcodes
 import logcheck
 import bootlog
+import serialport
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -54,6 +55,10 @@ class Studio:
         self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
+        # The UART source. The same stream the file source fills, so one parser serves both.
+        self._serial=None;self._serial_thread=None;self._serial_state='off'
+        self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT
+        self._serial_error='';self._serial_lines=None;self._serial_bytes=0
         self._stage_key=None;self._stage_fields={}
         self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
     def _tr(self,text,**fields):
@@ -461,7 +466,14 @@ class Studio:
                 # An unattached terminal is not an empty capture: the DFU note is an
                 # answer about a file that was read, so it only appears once one was.
                 'notes':[self._tr(k) for k in s['note_keys']] if self._boot_path else [],
-                'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()}}
+                'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()},
+                'source':'port' if self._serial_state in ('connected','closed','error') else 'file',
+                'serial':{'ports':serialport.ports(),'baud':self._serial_baud,'rates':list(serialport.BAUD_RATES),
+                          'port':self._serial_port,'state':self._serial_state,'error':self._serial_error,
+                          'lines':self._serial_lines,'bytes':self._serial_bytes,
+                          'busy_key':'Порт занят другой программой: закройте её и подключитесь снова.',
+                          'missing_key':'Порт не найден. Проверьте кабель и выберите другой порт.',
+                          'closed_key':'Порт закрылся: телефон или кабель отключились.'}}
     def capture_hint(self):
         """The one place a capture path can come from without a dialog.
 
@@ -470,6 +482,79 @@ class Studio:
         calls this same seam; nothing else in the app learns about a tool or a port.
         """
         return os.environ.get('HD_RECOVERY_CAPTURE','').strip()
+
+    # -- the UART console ---------------------------------------------------
+    def serial_connect(self,port=None,baud=None):
+        """Open the console port. Read only: the port is opened, never written to."""
+        name=str(port or self._serial_port or '').strip()
+        rate=serialport.parse_baud(baud) or self._serial_baud or serialport.BAUD_DEFAULT
+        if not name:
+            ports=serialport.ports()
+            name=ports[0] if ports else ''
+        with self._lock:
+            self._serial_stop()
+            if not name:
+                self._serial_state='error'
+                self._serial_error=self._tr('Порт не найден. Проверьте кабель и выберите другой порт.')
+                return {'ok':False,'error':self._serial_error}
+            try:
+                port_obj=serialport.Port(name,rate).open()
+            except serialport.PortError as error:
+                self._serial_state='error';self._serial_port=name;self._serial_error=error.key
+                text={'port_busy':'Порт занят другой программой: закройте её и подключитесь снова.',
+                      'port_missing':'Порт не найден. Проверьте кабель и выберите другой порт.'}.get(
+                          error.key,'Порт не открылся.')
+                self._serial_error=self._tr(text)
+                return {'ok':False,'error':self._serial_error}
+            except OSError as error:
+                self._serial_state='error';self._serial_port=name;self._serial_error=str(error)[:160]
+                return {'ok':False,'error':self._serial_error}
+            self._serial=port_obj;self._serial_port=name;self._serial_baud=rate
+            self._serial_lines=port_obj.lines_left;self._serial_bytes=0
+            self._serial_state='connected';self._serial_error=''
+            self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0
+            self._boot_codec=codecs.getincrementaldecoder('utf-8')(errors='replace')
+            self._serial_thread=threading.Thread(target=self._serial_read,daemon=True)
+            self._serial_thread.start()
+        return {'ok':True,'boot':self.boot_state(0)}
+
+    def _serial_read(self):
+        """Read whatever the phone printed and hand it to the same parser the file uses."""
+        while True:
+            with self._lock:
+                port=self._serial
+            if port is None:return
+            try:
+                data=port.read(4096)
+            except serialport.PortClosed:
+                with self._lock:
+                    self._serial_state='closed'
+                    self._serial_error=self._tr('Порт закрылся: телефон или кабель отключились.')
+                return
+            except serialport.PortError as error:
+                with self._lock:
+                    self._serial_state='error';self._serial_error=self._tr('Порт закрылся: телефон или кабель отключились.')
+                return
+            if data:
+                with self._lock:
+                    self._serial_bytes+=len(data)
+                    self._boot.feed(self._boot_codec.decode(data))
+            time.sleep(0.15)
+
+    def _serial_stop(self):
+        thread=self._serial_thread;self._serial_thread=None
+        port=self._serial;self._serial=None
+        if port is not None:
+            try:port.close()
+            except OSError:pass
+        if thread is not None and thread.is_alive() and thread is not threading.current_thread():
+            thread.join(timeout=1.0)
+
+    def serial_disconnect(self):
+        with self._lock:
+            self._serial_stop()
+            self._serial_state='off';self._serial_error=''
+        return {'ok':True}
 
     def _boot_open(self,path):
         """A fresh stream on a capture, from its first byte."""

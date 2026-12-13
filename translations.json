@@ -10063,6 +10063,126 @@
    "es": "Registro anterior",
    "pt": "Registro anterior",
    "vi": "Nhật ký trước"
+  },
+  "Читает последовательный порт и ничего не отправляет в телефон. Или выберите текстовый файл, который сохранила ваша консольная программа: оба источника работают по отдельности, и ни один не обязателен.": {
+   "en": "Reads the serial port and sends nothing to the phone. Or choose the text file your console program saved: either source works on its own, and neither is required.",
+   "zh": "读取串口，不向手机发送任何内容。也可以选择控制台程序保存的文本文件：两个来源各自独立，都不是必需的。",
+   "ar": "يقرأ منفذ التسلسل ولا يرسل شيئًا إلى الهاتف. أو اختر ملفًا نصيًا حفظه برنامج الطرفية: كل مصدر يعمل وحده، ولا شيء منهما إلزامي.",
+   "es": "Lee el puerto serie y no envía nada al teléfono. O elige el archivo de texto que guardó tu programa de consola: cada fuente funciona sola y ninguna es obligatoria.",
+   "pt": "Lê a porta serial e não envia nada ao telefone. Ou escolha o arquivo de texto que o seu programa de console salvou: cada fonte funciona sozinha e nenhuma é obrigatória.",
+   "vi": "Đọc cổng nối tiếp và không gửi gì tới điện thoại. Hoặc chọn tệp văn bản do chương trình console của bạn lưu: mỗi nguồn hoạt động riêng và không nguồn nào bắt buộc."
+  },
+  "Подключиться": {
+   "en": "Connect",
+   "zh": "连接",
+   "ar": "اتصال",
+   "es": "Conectar",
+   "pt": "Conectar",
+   "vi": "Kết nối"
+  },
+  "Отключиться": {
+   "en": "Disconnect",
+   "zh": "断开",
+   "ar": "قطع الاتصال",
+   "es": "Desconectar",
+   "pt": "Desconectar",
+   "vi": "Ngắt kết nối"
+  },
+  "Порт не найден": {
+   "en": "No port found",
+   "zh": "未找到端口",
+   "ar": "لم يُعثر على منفذ",
+   "es": "No se encontró ningún puerto",
+   "pt": "Nenhuma porta encontrada",
+   "vi": "Không tìm thấy cổng"
+  },
+  "Порт не открыт": {
+   "en": "The port is not open",
+   "zh": "端口未打开",
+   "ar": "المنفذ غير مفتوح",
+   "es": "El puerto no está abierto",
+   "pt": "A porta não está aberta",
+   "vi": "Cổng chưa mở"
+  },
+  "Порт не открылся": {
+   "en": "The port did not open",
+   "zh": "端口未打开",
+   "ar": "لم يُفتح المنفذ",
+   "es": "El puerto no se abrió",
+   "pt": "A porta não abriu",
+   "vi": "Cổng không mở được"
+  },
+  "Подключено": {
+   "en": "Connected",
+   "zh": "已连接",
+   "ar": "متصل",
+   "es": "Conectado",
+   "pt": "Conectado",
+   "vi": "Đã kết nối"
+  },
+  "Прочитано байт": {
+   "en": "Bytes read",
+   "zh": "已读取字节",
+   "ar": "البايتات المقروءة",
+   "es": "Bytes leídos",
+   "pt": "Bytes lidos",
+   "vi": "Số byte đã đọc"
+  },
+  "Порт занят другой программой: закройте её и подключитесь снова.": {
+   "en": "The port is held by another program: close it and connect again.",
+   "zh": "端口被其他程序占用：请关闭它后重新连接。",
+   "ar": "المنفذ مشغول ببرنامج آخر: أغلقه ثم اتصل مرة أخرى.",
+   "es": "Otro programa tiene el puerto: ciérralo y vuelve a conectar.",
+   "pt": "Outro programa está com a porta: feche-o e conecte de novo.",
+   "vi": "Cổng đang bị chương trình khác giữ: hãy đóng nó rồi kết nối lại."
+  },
+  "Порт не найден. Проверьте кабель и выберите другой порт.": {
+   "en": "No port found. Check the cable and choose another port.",
+   "zh": "未找到端口。请检查线缆并选择其他端口。",
+   "ar": "لم يُعثر على منفذ. تحقق من الكابل واختر منفذًا آخر.",
+   "es": "No se encontró el puerto. Revisa el cable y elige otro puerto.",
+   "pt": "Porta não encontrada. Verifique o cabo e escolha outra porta.",
+   "vi": "Không tìm thấy cổng. Kiểm tra cáp và chọn cổng khác."
+  },
+  "Порт закрылся: телефон или кабель отключились.": {
+   "en": "The port closed: the phone or the cable was disconnected.",
+   "zh": "端口已关闭：手机或线缆断开。",
+   "ar": "أُغلق المنفذ: انقطع الهاتف أو الكابل.",
+   "es": "El puerto se cerró: se desconectó el teléfono o el cable.",
+   "pt": "A porta fechou: o telefone ou o cabo foi desconectado.",
+   "vi": "Cổng đã đóng: điện thoại hoặc cáp bị ngắt."
+  },
+  "DTR: был включён, оставлен как был": {
+   "en": "DTR: found enabled, kept",
+   "zh": "DTR：原本已启用，保持不变",
+   "ar": "DTR: كان مُفعّلًا وأُبقي كما هو",
+   "es": "DTR: estaba activo, se dejó igual",
+   "pt": "DTR: estava ativo, mantido",
+   "vi": "DTR: đang bật, giữ nguyên"
+  },
+  "DTR: был выключен, оставлен как был": {
+   "en": "DTR: found disabled, kept",
+   "zh": "DTR：原本已停用，保持不变",
+   "ar": "DTR: كان معطّلًا وأُبقي كما هو",
+   "es": "DTR: estaba inactivo, se dejó igual",
+   "pt": "DTR: estava inativo, mantido",
+   "vi": "DTR: đang tắt, giữ nguyên"
+  },
+  "RTS: был включён, оставлен как был": {
+   "en": "RTS: found enabled, kept",
+   "zh": "RTS：原本已启用，保持不变",
+   "ar": "RTS: كان مُفعّلًا وأُبقي كما هو",
+   "es": "RTS: estaba activo, se dejó igual",
+   "pt": "RTS: estava ativo, mantido",
+   "vi": "RTS: đang bật, giữ nguyên"
+  },
+  "RTS: был выключен, оставлен как был": {
+   "en": "RTS: found disabled, kept",
+   "zh": "RTS：原本已停用，保持不变",
+   "ar": "RTS: كان معطّلًا وأُبقي كما هو",
+   "es": "RTS: estaba inactivo, se dejó igual",
+   "pt": "RTS: estava inativo, mantido",
+   "vi": "RTS: đang tắt, giữ nguyên"
   }
  }
 }
