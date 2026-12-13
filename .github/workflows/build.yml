@@ -57,11 +57,27 @@ jobs:
           # The dependency closure, not a guess: every DLL ntldd resolves for these
           # executables, wherever it lives, is copied beside them.
           command -v ntldd >/dev/null || { echo 'ntldd is missing, so the DLL closure cannot be read'; exit 1; }
-          for t in $tools; do ntldd -R "$ENGINE/deps/bin/$t.exe"; done \
-            | awk '/=> \//{print $3}' | sort -u > "$ENGINE/dlls.txt"
-          [ -s "$ENGINE/dlls.txt" ] || { echo 'ntldd resolved no DLLs at all'; exit 1; }
-          while read -r dll; do [ -f "$dll" ] && cp "$dll" "$STAGE/"; done < "$ENGINE/dlls.txt"
-          echo "--- DLLs copied: $(wc -l < "$ENGINE/dlls.txt")";
+          # ntldd prints Windows paths (C:\msys64\ucrt64\bin\...), so the path is the whole
+          # remainder of the line, cygpath makes it usable here, and anything Windows itself
+          # provides stays out of the payload.
+          : > "$ENGINE/ntldd.txt"
+          for t in $tools; do ntldd -R "$ENGINE/deps/bin/$t.exe" >> "$ENGINE/ntldd.txt"; done
+          if grep -q '=> not found' "$ENGINE/ntldd.txt"; then
+            echo 'ntldd could not resolve these DLLs:'
+            grep '=> not found' "$ENGINE/ntldd.txt" | sort -u
+            exit 1
+          fi
+          sed -n 's/.*=> //p' "$ENGINE/ntldd.txt" | sed 's/ *(0x[0-9a-fA-F]*) *$//' \
+            | grep -i '\.dll$' | sort -u > "$ENGINE/dlls.txt"
+          copied=0
+          while read -r dll; do
+            p=$(cygpath -u "$dll" 2>/dev/null || printf '%s' "$dll")
+            case "$p" in /c/Windows/*|/c/WINDOWS/*) continue;; esac
+            if [ -f "$p" ]; then cp "$p" "$STAGE/"; copied=$((copied+1)); fi
+          done < "$ENGINE/dlls.txt"
+          echo "--- DLLs resolved: $(wc -l < "$ENGINE/dlls.txt"), copied beside the tools: $copied"
+          [ "$copied" -ge 5 ] || { echo "only $copied DLLs were staged, so the closure is not complete"; exit 1; }
+          ls "$STAGE" | grep -qix 'libimobiledevice-1.0.dll' || { echo 'libimobiledevice-1.0.dll was not staged'; exit 1; }
           # Bill of materials: the pinned commits and the exact package versions.
           {
             echo "HD Recovery engine payload"
