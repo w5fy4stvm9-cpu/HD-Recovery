@@ -105,8 +105,13 @@ def lookup(value, series=''):
               'contested': [], 'notes': [], 'reference': [], 'caution': ''}
     for item in data()['unmapped']:
         if item['decimal'] == number:
+            # The workbook has a row for this bit even though it names no component.
+            # Carry what it does say, so the card can show the guidance instead of a bare
+            # "not mapped" and the tool stays as complete as the reference it came from.
             answer['state'] = 'unmapped'
             answer['code'] = item['code']
+            answer['unmapped'] = {'series': item.get('series', ''), 'component': item.get('component', ''),
+                                  'traces': item.get('traces', ''), 'action': item.get('action', '')}
             return answer
     rows = [item for item in data()['rows'] if item['decimal'] == number]
     if not rows:

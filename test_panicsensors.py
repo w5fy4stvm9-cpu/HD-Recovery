@@ -121,6 +121,17 @@ class TestData(unittest.TestCase):
         self.assertTrue(all(row['component'] for row in rows))
         self.assertTrue(all(row['confidence'] == 'unclassified' for row in rows))
 
+    def test_an_unmapped_bit_still_carries_what_the_workbook_says(self):
+        """The workbook lists the upper Duo bits without naming a component. The card must
+        still show the guidance that row carries, or the tool is thinner than its source."""
+        unmapped = panicsensors.data()['unmapped']
+        self.assertTrue(unmapped)
+        for row in unmapped:
+            answer = panicsensors.lookup(row['decimal'])
+            self.assertEqual(answer['state'], 'unmapped', row['code'])
+            self.assertTrue(answer['unmapped']['action'], row['code'])
+            self.assertEqual(answer['unmapped']['action'], row['action'], row['code'])
+
     def test_the_module_cannot_reach_the_restore_path(self):
         from pathlib import Path
         source = Path(panicsensors.__file__).read_text(encoding='utf-8')
