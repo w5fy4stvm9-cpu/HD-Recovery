@@ -18,14 +18,17 @@ def pick_language(p, code):
     on a menu that is shutting. Wait for the choice to take effect before returning, and
     give the open a couple of tries rather than assuming the click found it closed."""
     item=p.locator('#lang-menu [data-lang=' + code + ']')
-    for _ in range(4):
+    for _ in range(6):
         if p.locator('#lang-menu').is_hidden():
             p.locator('#lang-button').click()
-        if item.is_visible():
-            item.click()
+        try:
+            # A bounded click: the menu can close between the visibility check and the
+            # click when a render lands, and the default 30 s wait turns that into a hang.
+            item.click(timeout=2000)
             p.wait_for_function("document.documentElement.lang.toLowerCase().startsWith("+repr(code)+")",timeout=5000)
             return
-        p.wait_for_timeout(200)
+        except Exception:
+            p.wait_for_timeout(200)
     raise SystemExit('test_ui: the language menu would not stay open for ' + code)
 
 c.DATA=Path(_tmp.name)
