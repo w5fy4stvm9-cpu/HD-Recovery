@@ -15,8 +15,12 @@
   chip, the board and the iBoot field in Arabic.
 - Known limit: iPhone16,3 and iPhone16,4 are absent from the chip and board table because
   the catalog gave no usable answer for them. They are absent, not guessed.
-- Known limit: chip_name is empty for the A9 and A10 models, because no source consulted
-  names the chip generation for them. The chip number is shown; the name is not invented.
+- Correction, added after this build: this line said no source names the chip generation for
+  the A9 and A10 models. That was wrong. The public CHIP tag table
+  (theapplewiki.com/wiki/CHIP) names 0x8000 and 0x8003 as A9 and 0x8010 as A10, and the next
+  build fills every chip name from it with the source on the line. What was true is narrower:
+  the device list consulted at the time did not name them, and the name was left empty rather
+  than guessed.
 - Still not validated here: the migration on a real Windows profile (its paths are Windows
   paths and this suite runs on Linux), a real iPhone restore, Apple USB, a native WebView2
   window on Windows, and clean install/uninstall on a technician's PC.
