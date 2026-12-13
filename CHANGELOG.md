@@ -1,4 +1,22 @@
 ## 1.11.9 - December 13, 2026
+
+## 1.11.10
+
+- The boot terminal names the cause of an iBoot panic: the driver the trace ends in
+  and the frame printed with the panic, with the full block beside them.
+- A capture that never printed the failure counters no longer shows zeros; it says
+  the capture carries none.
+- A sensor listing becomes a per-sensor table with a state each, and every sensor
+  the phone reports as not installed is a finding of its own.
+- A watchdog restart is a watchdog reset, not a panic.
+- Shown, held back and folded lines now add up to the whole capture.
+- The Restore page carries the same terminal in a side panel that remembers whether
+  it is open.
+- The Panic Analyzer finishes the job when it copies the logs off a phone: it reads
+  the newest report straight away and offers the one before.
+- A panic log the tables cannot answer says so in plain words instead of showing an
+  empty card, and the internal JSON under the card is gone.
+
 A boot terminal that reads the phone's own console while it boots or restores.
 
 ### Boot terminal
