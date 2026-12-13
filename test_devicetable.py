@@ -1,0 +1,85 @@
+"""The chip and board table comes from Apple, and a chip is never turned back into one model."""
+import json
+import unittest
+from extensions import panic_analysis
+import devicetable
+import iboot
+import panicsensors
+
+IPS = '\n'.join([
+    '{"bug_type":"210","os_version":"iPhone OS 17.4 (21E219)","product":"iPhone15,2","socId":"8120"}',
+    json.dumps({'panicString': 'panic(cpu 2 caller 0xfffffff0288b4b14): SMC PANIC - ASSERTION FAILED: '
+                'target/d73/target.cpp:245\nSMC BSC failure\nsensor array : 4194304'})])
+
+
+class TestTable(unittest.TestCase):
+    def test_the_table_is_apple_rows_with_their_provenance(self):
+        rows = devicetable.rows()
+        self.assertGreater(len(rows), 10)
+        for row in rows:
+            self.assertRegex(row['product_type'], r'^iPhone\d{1,2},\d{1,2}$')
+            self.assertRegex(row['chip'], r'^0x[0-9A-Fa-f]{4}$')
+            self.assertRegex(row['board'], r'^0x[0-9A-Fa-f]{2}$')
+            # every row says which IPSW it came from and when it was read
+            self.assertIn('updates.cdn-apple.com', row['ipsw_url'])
+            self.assertTrue(row['build'])
+            self.assertTrue(row['fetched_at'])
+        self.assertTrue(devicetable.generated_at())
+
+    def test_a_model_apple_has_not_read_is_not_guessed(self):
+        self.assertIsNone(devicetable.by_product('iPhone99,9'))
+        self.assertIsNone(devicetable.by_product(''))
+
+    def test_one_chip_is_several_models_and_never_one(self):
+        models = devicetable.by_chip('0x8120')
+        self.assertEqual([row['product_type'] for row in models], ['iPhone15,2', 'iPhone15,4'])
+        self.assertEqual(devicetable.by_chip('8120'), models)
+        self.assertEqual(devicetable.by_chip('0xFFFF'), [])
+
+
+class TestCaptureFacts(unittest.TestCase):
+    def test_soc_id_and_board_come_out_of_the_report(self):
+        answer = panic_analysis(IPS)
+        self.assertEqual(answer['soc_id'], '0x8120')
+        self.assertEqual(answer['board'], 'd73')
+
+    def test_the_board_is_read_from_the_rel_name_when_the_path_is_absent(self):
+        text = json.dumps({'panicString': 'SMC PANIC - ASSERTION FAILED: '
+                           'AppleSMCFirmware-1136.0.54.0.1.d73.REL:12 sensor array : 0x40000'})
+        self.assertEqual(panic_analysis(text)['board'], 'd73')
+
+    def test_the_model_row_is_apple_and_says_so(self):
+        device = panic_analysis(IPS)['device']
+        self.assertEqual(device['product_type'], 'iPhone15,2')
+        self.assertEqual(device['chip'], '0x8120')
+        self.assertIn('updates.cdn-apple.com', device['ipsw_url'])
+
+    def test_a_quoted_sensor_array_is_read(self):
+        self.assertEqual(panicsensors.route('"sensor array":"0x400000"')['sensor'], [4194304])
+
+    def test_a_decimal_code_is_the_same_code_as_its_hex(self):
+        a = panicsensors.route('sensor array : 4194304')['sensor']
+        b = panicsensors.route('sensor array : 0x400000')['sensor']
+        self.assertEqual(a, b)
+
+    def test_the_chip_is_carried_beside_the_answer_and_picks_no_series(self):
+        answer = panicsensors.analyse('sensor array : 0x40000', '', '0x8120')
+        self.assertEqual(answer['chip'], '0x8120')
+        self.assertEqual(answer['series'], '')          # a chip is not a model
+
+
+class TestIbootAgainstApple(unittest.TestCase):
+    def test_8020_is_a12_only_according_to_apple(self):
+        resolved = iboot.resolve_model('0x8020')
+        self.assertEqual(resolved['apple_models'], ['iPhone11,2'])
+        # the sheets still carry the second reading, and it is shown rather than dropped
+        self.assertIn('A14', resolved['chips'])
+
+    def test_a_capture_states_its_chip_with_soc_id(self):
+        self.assertEqual(iboot.derive_model('{"socId":"8120"}'), '0x8120')
+        self.assertEqual(iboot.derive_model('CPID:8015'), '0x8015')
+        self.assertEqual(iboot.derive_model('nothing here'), '')
+
+
+if __name__ == '__main__':
+    unittest.main()
