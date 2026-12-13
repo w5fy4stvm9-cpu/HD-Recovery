@@ -52,6 +52,22 @@
     }
   ],
   "strings": {
+    "Код iBoot: 224": {
+      "en": "iBoot code: 224",
+      "zh": "iBoot 代码：224",
+      "ar": "رمز iBoot: 224",
+      "es": "Código iBoot: 224",
+      "pt": "Código iBoot: 224",
+      "vi": "Mã iBoot: 224"
+    },
+    "Код iBoot — десятичное число: 224. Значение 0x — это номер из отчёта panic-full (журнал сбоя), а не код iBoot.": {
+      "en": "An iBoot code is a decimal number, for example 224. A 0x value is a number from a panic-full report, a crash log, not an iBoot code.",
+      "zh": "iBoot 代码是十进制数字，例如 224。0x 值是 panic-full 报告（崩溃日志）中的编号，不是 iBoot 代码。",
+      "ar": "رمز iBoot رقم عشري، مثل 224. أما قيمة 0x فهي رقم من تقرير panic-full، أي سجل سقوط، وليست رمز iBoot.",
+      "es": "Un código iBoot es un número decimal, por ejemplo 224. Un valor 0x es un número de un informe panic-full, un registro de fallo, no un código iBoot.",
+      "pt": "Um código iBoot é um número decimal, por exemplo 224. Um valor 0x é um número de um relatório panic-full, um registo de falha, não um código iBoot.",
+      "vi": "Mã iBoot là số thập phân, ví dụ 224. Giá trị 0x là số từ báo cáo panic-full, tức nhật ký sự cố, không phải mã iBoot."
+    },
     "Строки таблицы ниже — то, что хранит ваша таблица, а не второе прочтение кода": {
       "en": "The rows below are what your sheet holds, not a second reading of the code",
       "zh": "下面的行是您的表格所载内容，不是对该代码的第二种解读",

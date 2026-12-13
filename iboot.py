@@ -26,21 +26,26 @@ def data():
 
 
 def parse_code(text):
-    """A bare code from a technician: 190, 0xBE, 190:245, 'iBoot Panic :190', ' 0x911 '.
+    """A bare iBoot panic code from a technician: 224, 190, 536, or "iBoot Panic :190".
 
-    Returns the decimal the tables are keyed by, or 0 when the text holds no code.
+    iBoot panic codes are decimal. A 0x number is not one of them: it is a crash-log number
+    out of a panic-full report, a different object, and answering it from this table would
+    answer a question nobody asked. Returns the decimal the tables are keyed by, or 0 when
+    the text holds no decimal code.
     """
     raw = str(text or '').strip()
-    if not raw:
+    if not raw or is_crash_log(raw):
         return 0
     # "190:245" is the code and its offset; "iBoot Panic :190" is the code alone. The first
     # number in the text is the code in both, because the offset only ever follows a colon
     # that already had a number in front of it.
-    hexes = re.findall(r'(?i)0x([0-9a-f]{1,8})', raw)
-    if hexes:
-        return int(hexes[0], 16)
     numbers = re.findall(r'\d{1,10}', raw)
     return int(numbers[0]) if numbers else 0
+
+
+def is_crash_log(text):
+    """True when the text carries a 0x number, which belongs to a crash log and not to a code."""
+    return bool(re.search(r'(?i)\b0x[0-9a-f]+', str(text or '')))
 
 
 PRODUCT_TYPE = re.compile(r'(?i)\biPhone\s*\d{1,2}\s*,\s*\d{1,2}\b')
@@ -149,6 +154,12 @@ def lookup(text, model=''):
     the answer says so instead of handing it over anyway.
     """
     code = parse_code(text)
+    if is_crash_log(text):
+        # A 0x value is a crash-log number. Say which object this is instead of answering it
+        # as a code, and send the technician to the report it came from.
+        return {'code': 0, 'known': False, 'conflict': False, 'settled': None, 'readings': [],
+                'groups': [], 'in_scope': [], 'out_of_scope': [], 'soc': '', 'model': resolve_model(model),
+                'settle': '', 'crash_log': True}
     entry = data()['codes'].get(str(code)) if code else None
     if not entry:
         return {'code': code, 'known': False, 'conflict': False, 'readings': [],

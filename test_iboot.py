@@ -13,10 +13,14 @@ class TestParsing(unittest.TestCase):
         self.assertEqual(iboot.parse_code('iBoot Panic :190'), 190)
         self.assertEqual(iboot.parse_code('SOCD report: iBoot Panic :245'), 245)
 
-    def test_hex_in_either_case(self):
-        self.assertEqual(iboot.parse_code('0xBE'), 190)
-        self.assertEqual(iboot.parse_code('0xbe'), 190)
-        self.assertEqual(iboot.parse_code('0XBE'), 190)
+    def test_a_hex_value_is_a_crash_log_and_not_a_code(self):
+        # iBoot codes are decimal; a 0x value belongs to a panic-full report, not to this table
+        for text in ('0xBE', '0xbe', '0XBE', '0x911'):
+            self.assertEqual(iboot.parse_code(text), 0, text)
+            self.assertTrue(iboot.is_crash_log(text), text)
+            self.assertTrue(iboot.lookup(text)['crash_log'], text)
+        self.assertFalse(iboot.is_crash_log('224'))
+        self.assertFalse(iboot.is_crash_log('190:245'))
 
     def test_nothing_that_is_not_a_code(self):
         for text in ('', '   ', 'hello', 'no digits here'):
