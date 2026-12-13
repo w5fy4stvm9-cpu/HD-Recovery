@@ -1,3 +1,8 @@
+## 1.11.7 - December 13, 2026
+The English guidance in an unmapped panic card reads in order in Arabic.
+
+- 1.11.6 added the workbook's own action and traces to the card for an unmapped bit, but they sat in a right-to-left line, so the sentence came out in two swapped halves. They keep their own direction now.
+
 ## 1.11.6 - December 13, 2026
 An unmapped panic bit keeps the guidance the workbook gives it, and the history block aligns with the page.
 
