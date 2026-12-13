@@ -62,7 +62,9 @@ with sync_playwright() as pw:
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
     p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export','browse','boot_attach','boot_state','boot_clear','boot_watch','serial_connect','serial_disconnect'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
-    p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
+    # With no prepared engine the device line names the engine, not the cable, so the idle
+    # text is one of two honest sentences and never a claim about USB on its own.
+    p.wait_for_function("['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
     for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','boot','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:

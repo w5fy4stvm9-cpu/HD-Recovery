@@ -4,15 +4,44 @@ Original Cryptex method and patch: Senne / 3SENN
 https://github.com/3SENN/iphone-stuck-in-recovery-full-storage
 Upstream describes its guide as CC0 and its patch as LGPL-2.1-or-later. See the upstream LICENSE and patches/LICENSE for the exact revision.
 
-Restore engine: libimobiledevice / idevicerestore contributors
-https://github.com/libimobiledevice/idevicerestore
-https://github.com/libimobiledevice/idevicerestore/blob/60192e97f87d1bbab5c493684e0a245b0966363f/COPYING
-The engine repository describes LGPL-3.0; individual source headers may specify LGPL-2.1-or-later. Preserve the actual license and copyright notices of every component and revision.
-Libraries: libtatsu, libirecovery, libimobiledevice, libplist, libimobiledevice-glue, libusbmuxd, plus other MSYS2 dependencies; see https://github.com/libimobiledevice and the respective source repositories and packages. No patched engine or engine libraries are bundled in the installer from this source tree; they are downloaded and built separately on the user's computer. If distributed in binary form later, review and fulfill applicable source, license, notice and relinking obligations before doing so. The patch revision is not yet pinned: see BUILDING.md.
+Restore engine payload, shipped as HDRecovery-engine.zip
+https://github.com/libimobiledevice
+The program downloads this archive from its own release page and unpacks it into its data
+folder; it is built by .github/workflows/build.yml at the revisions below. It contains only
+the programs the app starts as separate child processes, plus the runtime libraries they
+link against. HD Recovery links against none of them: every call is a spawned process, so
+the payload is an aggregate and the HD Recovery licence in LICENSE is unaffected.
 
-Apps page: ideviceinstaller contributors
-https://github.com/libimobiledevice/ideviceinstaller
-version 1.2.0, commit 1762d5f12fc590b48877aac644ba3bccb72f33f9. Built from source on the user's computer by build_engine.sh and not bundled in the installer from this source tree. The repository states GPL-2.0; the program runs as a separate process and its own licence, source and notice obligations apply to it. If distributed in binary form later, review and fulfil those obligations before doing so.
+  idevicerestore  commit 60192e97f87d1bbab5c493684e0a245b0966363f   LGPL-3.0
+    Modified: the Cryptex size override from Senne / 3SENN is applied on top of that
+    revision (https://github.com/3SENN/iphone-stuck-in-recovery-full-storage,
+    patches/0001-restore-Allow-overriding-the-declared-Cryptex1-SystemOSSize.patch, itself
+    LGPL-2.1-or-later). No other change is made. The complete modified source is therefore
+    the upstream revision above plus that published patch, and it is what the shipped binary
+    was built from; LGPL-3.0 section 4 applies, and the sources are public and complete.
+  libirecovery   commit d767ca577ad4bc365570a7ef079c8d9a8ab03baa   LGPL-2.1
+  libimobiledevice commit a7c6a134fec64be56bf689032d0487f728e22d84  LGPL-2.1
+    Its COPYING file holds the plain GPL text; the operative licence for the library and its
+    command-line tools is COPYING.LESSER, LGPL-2.1.
+  libusbmuxd, libplist, libimobiledevice-glue, libtatsu            LGPL-2.1
+    libplist's COPYING is likewise the plain GPL text; its operative licence is
+    COPYING.LESSER, LGPL-2.1. These four come from the MSYS2 packages on the build machine;
+    the exact package versions are recorded in ENGINE-VERSIONS.txt inside the archive.
+  Runtime libraries bundled with them: OpenSSL (Apache-2.0), curl (MIT-like), zlib (zlib),
+    libzip (BSD-3-Clause), and the GCC runtime (GPL-3.0 with the GCC runtime exception).
+
+Every licence text is in the third-party-licenses folder beside the program, and the source
+for each component is at https://github.com/libimobiledevice/<component> at the revision
+above. LGPL-2.1 section 6 and LGPL-3.0 section 4 apply: you may relink these libraries with
+a modified version of your own, and the sources listed here are the exact ones the shipped
+binaries were built from.
+
+Apps page tool, not shipped: ideviceinstaller
+https://github.com/libimobiledevice/ideviceinstaller, commit 1762d5f12fc590b48877aac644ba3bccb72f33f9
+It is the only GPL-2.0 component the app can use, and it is deliberately left out of the
+payload so that everything shipped is LGPL. The Apps page reports it as missing. A machine
+that builds the engine from source gets it from build_engine.sh, and then its own GPL-2.0
+licence, source and notice obligations apply to that copy.
 
 Apple TSS signing check: the request format follows the libauthinstall convention implemented by idevicerestore
 (https://github.com/libimobiledevice/idevicerestore), tsschecker (https://github.com/tihmstar/tsschecker) and
