@@ -15,7 +15,7 @@ IPS = '\n'.join([
 class TestTable(unittest.TestCase):
     def test_the_table_is_apple_rows_with_their_provenance(self):
         rows = devicetable.rows()
-        self.assertGreater(len(rows), 10)
+        self.assertGreaterEqual(len(rows), 40)   # the older phones on his bench are in it too
         for row in rows:
             self.assertRegex(row['product_type'], r'^iPhone\d{1,2},\d{1,2}$')
             self.assertRegex(row['chip'], r'^0x[0-9A-Fa-f]{4}$')
@@ -24,7 +24,15 @@ class TestTable(unittest.TestCase):
             self.assertIn('updates.cdn-apple.com', row['ipsw_url'])
             self.assertTrue(row['build'])
             self.assertTrue(row['fetched_at'])
+            # and the board name a panic string prints, from the same identities
+            self.assertTrue(row['device_class'], row['product_type'])
+            for name in row['device_class']:
+                self.assertRegex(name, r'^[a-z]\d{2,3}[a-z]{0,3}ap$')
         self.assertTrue(devicetable.generated_at())
+
+    def test_the_old_phones_are_in_the_table(self):
+        for model in ('iPhone8,1', 'iPhone9,3', 'iPhone10,3', 'iPhone11,8', 'iPhone12,8'):
+            self.assertIsNotNone(devicetable.by_product(model), model)
 
     def test_a_model_apple_has_not_read_is_not_guessed(self):
         self.assertIsNone(devicetable.by_product('iPhone99,9'))
@@ -32,7 +40,8 @@ class TestTable(unittest.TestCase):
 
     def test_one_chip_is_several_models_and_never_one(self):
         models = devicetable.by_chip('0x8120')
-        self.assertEqual([row['product_type'] for row in models], ['iPhone15,2', 'iPhone15,4'])
+        self.assertEqual([row['product_type'] for row in models],
+                         ['iPhone15,2', 'iPhone15,3', 'iPhone15,4', 'iPhone15,5'])
         self.assertEqual(devicetable.by_chip('8120'), models)
         self.assertEqual(devicetable.by_chip('0xFFFF'), [])
 
@@ -71,7 +80,8 @@ class TestCaptureFacts(unittest.TestCase):
 class TestIbootAgainstApple(unittest.TestCase):
     def test_8020_is_a12_only_according_to_apple(self):
         resolved = iboot.resolve_model('0x8020')
-        self.assertEqual(resolved['apple_models'], ['iPhone11,2'])
+        # the whole XS / XR family carries this chip, and Apple's file names all four
+        self.assertEqual(resolved['apple_models'], ['iPhone11,2', 'iPhone11,4', 'iPhone11,6', 'iPhone11,8'])
         self.assertEqual(resolved['chips'], ['A12'])
         # the sheet's contradicting reading is recorded as corrected, not shown as an equal
         self.assertIn('A14', {row['chip'] for row in resolved['corrected']})
