@@ -97,7 +97,8 @@ class TestTheModelIsPartOfTheKey(unittest.TestCase):
         answer = iboot.resolve_model('0x8020')
         self.assertFalse(answer['conflict'])
         self.assertEqual(answer['chips'], ['A12'])
-        self.assertEqual([row['product_type'] for row in answer['apple']], ['iPhone11,2'])
+        self.assertEqual([row['product_type'] for row in answer['apple']],
+                         ['iPhone11,2', 'iPhone11,4', 'iPhone11,6', 'iPhone11,8'])
         self.assertEqual(answer['readings'], [])          # not shown beside the answer
         self.assertTrue(answer['corrected'])              # recorded, not dropped silently
 
