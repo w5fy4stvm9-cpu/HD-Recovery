@@ -410,11 +410,10 @@ if((steps.begin||0)||(steps.end||0)||(steps.failure||0)){const cp=document.creat
   cp.append(document.createTextNode(T('Шагов')+': '),ltrValue(String(steps.begin||0)),document.createTextNode(' · '+T('Завершено')+': '),ltrValue(String(steps.end||0)),document.createTextNode(' · '+T('Сбоев')+': '),ltrValue(String(steps.failure||0)));add(cp)}
 if(p.commands)add(bootFactLine(T('Список команд iBoot'),String(p.commands)));
 if((p.missing_sensors||[]).length)add(bootFactLine(T('Не установлены'),p.missing_sensors.join(', '),true));
-if((p.hidden||[]).length){const h=document.createElement('div');h.className='small';h.append(document.createTextNode(T('Скрыто как шум')+': '));
-  p.hidden.forEach((row,idx)=>{if(idx)h.append(document.createTextNode(' · '));h.append(document.createTextNode(row.label+' '),ltrValue(String(row.count)))});add(h)}
-if(p.total){const t=document.createElement('div');t.className='small';
+if(p.total){const breakdown=(p.hidden||[]).map(row=>row.label+' '+row.count).join(', ');const t=document.createElement('div');t.className='small';
   t.append(document.createTextNode(T('Показано строк')+': '),ltrValue(String(p.shown||0)),
     document.createTextNode(' · '+T('Скрыто')+': '),ltrValue(String(p.hidden_total||0)),
+    document.createTextNode(breakdown?(' ('+breakdown+')'):''),
     document.createTextNode(' · '+T('Сложено повторов')+': '),ltrValue(String(p.folded||0)),
     document.createTextNode(' · '+T('Строк в записи')+': '),ltrValue(String(p.total||0)));add(t)}
 for(const note of p.notes||[])add(bootNote(note));
@@ -677,7 +676,9 @@ if(r.analyzed){const row=document.createElement('div');row.className='small';
     box.append(b)}}}
 function showPanic(s){const box=document.querySelector('[data-panic-result]');if(!box)return;
 const r=s.tools&&s.tools.panic;const a=r&&r.sensors;const sig=JSON.stringify(a||null);if(sig===panicSignature)return;
-panicSignature=sig;box.replaceChildren();if(!a)return;
+panicSignature=sig;box.replaceChildren();
+if(r&&r.recognized===false){box.append(errorLine(r.note||T('panicString не найден. Выберите отчёт panic-full .ips или текстовый файл.'),'notice'));return}
+if(!a)return;
 if(a.series){const line=document.createElement('div');line.className='small';
 line.append(document.createTextNode(T('Серия модели')+': '));line.append(ltrValue(a.series));box.append(line)}
 else if((a.sensor||[]).length)box.append(errorLine(T('Серия модели не определена: показаны все серии'),'notice'));

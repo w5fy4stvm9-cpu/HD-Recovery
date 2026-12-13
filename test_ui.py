@@ -178,6 +178,15 @@ with sync_playwright() as pw:
     capture.write_text((c.BASE/'tests'/'boot_corpus'/'restore-iphone11-ramdisk.log').read_text(encoding='utf-8'),encoding='utf-8')
     p.locator('[data-page=boot]').click()
     assert p.locator('[data-view=boot]').is_visible()
+    # The copy button finishes the job: the card for the newest report, how many others
+    # are in the folder, and a way back to the one before.
+    p.evaluate("window.pywebview.api.state=async()=>{const s=await window.bridge('state',[0]);"
+               "return {...s,tools:{...s.tools,copy_panics:{folder:'/tmp/panics',panic_files:3,analyzed:'panic-full-2.ips',others:2}},busy:false}}")
+    p.locator('[data-page=panic]').click(); p.wait_for_timeout(700)
+    copy_line=p.locator('[data-panic-copy]').inner_text()
+    assert 'panic-full-2.ips' in copy_line and 'more in the folder' in copy_line, copy_line
+    assert p.locator('[data-panic-copy] button').count()==1
+    p.locator('[data-page=boot]').click()
     p.evaluate("window.pywebview.api.browse=async()=>window.bridge('boot_attach',["+repr(str(capture))+"]);"
                "window.pywebview.api.boot_state=(a)=>window.bridge('boot_state',[a]);"
                "window.pywebview.api.boot_clear=()=>window.bridge('boot_clear',[]);"
