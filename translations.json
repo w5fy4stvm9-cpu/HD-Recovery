@@ -10396,6 +10396,15 @@
       "es": "Evidencia",
       "pt": "Evidência",
       "vi": "Bằng chứng"
+    },
+    "HD Recovery · локальная обработка · без автоматического стирания": {
+      "ru": "HD Recovery · локальная обработка · без автоматического стирания",
+      "en": "HD Recovery · Local processing · No automatic erase",
+      "zh": "HD Recovery · 本地处理 · 不会自动擦除",
+      "ar": "HD Recovery · معالجة محلية · بلا محو تلقائي",
+      "es": "HD Recovery · procesamiento local · sin borrado automático",
+      "pt": "HD Recovery · processamento local · sem apagamento automático",
+      "vi": "HD Recovery · xử lý cục bộ · không tự động xóa"
     }
   }
 }
