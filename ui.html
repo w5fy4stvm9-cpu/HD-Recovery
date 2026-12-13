@@ -407,7 +407,7 @@ const right=document.createElement('div');right.className='error-meta';right.app
 function englishLine(text){const d=document.createElement('div');d.className='sensor-english';d.append(ltrPhrase(text));return d}
 function sensorCard(item){const card=document.createElement('div');card.className='sensor-card';
 const head=document.createElement('div');head.className='sensor-head';head.append(ltrPhrase(item.code+' · '+item.decimal));card.append(head);
-if(item.state==='unmapped'){card.append(errorLine(T('Этот бит не размечен: компонент не определён'),'notice'));const u=item.unmapped||{};if(u.action)card.append(errorLine(u.action));if(u.traces)card.append(errorLine(u.traces,'small'));}
+if(item.state==='unmapped'){card.append(errorLine(T('Этот бит не размечен: компонент не определён'),'notice'));const u=item.unmapped||{};if(u.action)card.append(englishLine(u.action));if(u.traces)card.append(englishLine(u.traces));}
 else if(item.state==='unknown')card.append(errorLine(T('Код не найден в таблице сенсоров'),'notice'));
 for(const row of item.series||[]){const meta=document.createDocumentFragment();meta.append(ltrPhrase(row.component_l10n||row.component));
 const pill=sensorPill(row.confidence);if(pill){meta.append(document.createTextNode(' · '));meta.append(pill)}
