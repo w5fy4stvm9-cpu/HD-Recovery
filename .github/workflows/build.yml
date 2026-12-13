@@ -86,8 +86,12 @@ jobs:
             printf '%s\n' "$critical"
             exit 1
           fi
-          sed -n 's/.*=> //p' "$ENGINE/ntldd.txt" | grep -v 'not found' \
-            | sed 's/ *(0x[0-9a-fA-F]*) *$//' | grep -i '\.dll$' | sort -u > "$ENGINE/dlls.txt"
+          # ntldd prints the load address as "(0x0x400000)", so the whole trailing
+          # parenthetical is stripped rather than a hex pattern that assumes one "0x".
+          sed -n 's/.*=> //p' "$ENGINE/ntldd.txt" > "$ENGINE/paths.txt"
+          grep -v 'not found' "$ENGINE/paths.txt" | sed 's/ *([^)]*) *$//' \
+            | grep -i '\.dll$' | sort -u > "$ENGINE/dlls.txt" || true
+          [ -s "$ENGINE/dlls.txt" ] || { echo 'no DLL paths were parsed out of the ntldd output'; exit 1; }
           copied=0
           while read -r dll; do
             p=$(cygpath -u "$dll" 2>/dev/null || printf '%s' "$dll")
