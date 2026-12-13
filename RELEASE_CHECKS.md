@@ -1,4 +1,26 @@
-# HD Recovery 1.11.13 — validation
+# HD Recovery 1.11.14 — validation
+
+## 1.11.14 — the sentences on screen, the facts out of the report, and the folder that keeps its history
+
+- 352 source unittest tests passed on Linux: the 1.11.13 set plus the checks that keep
+  every returned sentence in the catalogue, the errors page answering a query that matches
+  nothing, an iBoot code read as decimal with a 0x value refused, the Apple table carrying
+  46 models with a board class on each row, a board answering the model Apple names for it,
+  and the one-time folder migration.
+- The migration was run the way a technician meets it: a data folder left in the
+  pre-rename location, the program started, the history still listed afterwards with the
+  session it held, the new folder in place, and a second start doing nothing.
+- The interface was checked for a missing placeholder in all seven languages the catalogue
+  carries (ru, en, zh, ar, es, pt, vi), and the panic page was checked on screen for the
+  chip, the board and the iBoot field in Arabic.
+- Known limit: iPhone16,3 and iPhone16,4 are absent from the chip and board table because
+  the catalog gave no usable answer for them. They are absent, not guessed.
+- Known limit: chip_name is empty for the A9 and A10 models, because no source consulted
+  names the chip generation for them. The chip number is shown; the name is not invented.
+- Still not validated here: the migration on a real Windows profile (its paths are Windows
+  paths and this suite runs on Linux), a real iPhone restore, Apple USB, a native WebView2
+  window on Windows, and clean install/uninstall on a technician's PC.
+
 
 ## 1.7.0 — panic sensor codes, routed by layer and answered only where the workbook is sure
 

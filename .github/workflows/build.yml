@@ -141,5 +141,22 @@ jobs:
             Write-Error "Release $tag exists without its tag. Nothing was published; look at the release by hand before retrying."
             exit 1
           }
-          gh release create $tag @assets --title "HD Recovery $($tag -replace '^v','')" --latest --notes "Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.`n`nتحديث: حقل الطراز في «محلل الأعطال» يقبل الآن الشريحة (A15) أو رقم T (T8110) أو CPID مثل 0x8110 أو اسم العائلة (iPhone 13). وإذا كتبت رقم طراز مثل iPhone14,7 يقول لك بوضوح إن جداولك لا تحتوي على أرقام الطرازات ويعرض الصيغ الأربع بدلًا منها، ولا يخمّن شريحة.`n`nوإذا تركت حقل الطراز فارغًا ووضعت سطرًا من السجل، يأخذ الطراز من السجل نفسه ويقول لك من أين أخذه حتى تصحّحه.`n`nوحين يختلف المصدران على CPID نفسه تظهر القراءتان معًا مع اسم كل مصدر، ولا تُختار واحدة بدلًا عنك."
+          # The notes live in a file so the Arabic needs no escaping in PowerShell.
+          $notes = @'
+          Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
+
+          هذه النسخة تجمع كل ما جرى على الفرع الرئيسي بعد 1.11.13.
+
+          - ثماني رسائل كان البرنامج يعيدها إلى الشاشة كنص ثابت، خمس بالروسية وثلاث بالإنجليزية، فتظهر بالروسية على واجهة عربية. صارت كلها تُقرأ بلغة الواجهة، واختبار يمنع عودة هذا النوع.
+          - صفحة الأخطاء: سطر لا وجود له في المرجع كان يُجاب بـ«أدخل كودًا أو الصق سطر سجل». صارت تقول إن الكود غير موجود وتعيد ما كتبته.
+          - محلل الأعطال يقرأ socId من التقرير نفسه ويعرضه كما ورد فيه.
+          - عطل SMC يحمل اسم اللوحة داخل نص العطل. يُقرأ من هناك، وتعرض الصفحة الطراز الذي تضعه Apple مع تلك اللوحة، ولا تقول شيئًا إذا لم تسمِّ Apple تلك اللوحة.
+          - أكواد iBoot بالنظام العشري. القيمة 0x ليست كود iBoot بل رقم من تقرير panic-full، والحقل يقول ذلك ويرفضها بدلًا من قراءة 0xBE على أنها 190.
+          - جدول الشريحة واللوحة مبني من ملفات Apple نفسها (BuildManifest من IPSW الموقّع لكل طراز): 46 طرازًا من iPhone8,1 إلى iPhone19,2. الطرازان iPhone16,3 و iPhone16,4 غائبان لأن الكتالوج لم يعطِ جوابًا صالحًا لهما، ولم يُخمّنا.
+          - قراءة تخالفها ملفات Apple تُستبدل بقراءة Apple ولا تُعرض بجانبها. والقراءة التي لم تُثبت بعد تبقى مع مصدرها.
+          - مجلد البيانات يُنقل مرة واحدة عند أول تشغيل إلى الاسم الجديد، فلا يفقد أحد سجل جلساته. لا يُحذف شيء، وإن فشل النقل بقي المجلد القديم في مكانه.
+          - الترخيص: البرنامج مملوك، حقوق محفوظة 2026 Hamedo Dev. يُرخَّص للفني أن يثبّته ويستخدمه في عمله، ولا يُباع ولا يُنسخ ولا يُسلَّم لغيره.
+          '@
+          Set-Content -Path release/notes.md -Value $notes -Encoding utf8
+          gh release create $tag @assets --title "HD Recovery $($tag -replace '^v','')" --latest --notes-file release/notes.md
           if ($LASTEXITCODE -ne 0) { throw "release step failed" }

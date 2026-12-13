@@ -1,3 +1,31 @@
+## 1.11.14 - December 13, 2026
+
+- Eight sentences the program handed back to the window were literals, five Russian and
+  three English, so an Arabic interface printed a Russian refusal. All eight go through
+  the translator now, and a test keeps the class closed: every string returned as an
+  error or a note has to be a catalogue key.
+- The Errors page answers a query that matches nothing with the query itself, instead of
+  asking the technician to enter a code he has just entered.
+- A panic-full's socId is read out of the report and shown as what the report states, so
+  the page no longer asks a question the file already answered.
+- An SMC panic prints its board inside the panic string. The board is read from there and
+  the page names the model Apple's own file puts with it, and says nothing when Apple has
+  never named that board.
+- iBoot panic codes are decimal. A 0x value is a number out of a panic-full report, and
+  the field says so and refuses it instead of reading 0xBE as 190.
+- The chip and board table is Apple's own BuildManifest, read from each model's signed
+  IPSW: 46 models, iPhone8,1 to iPhone19,2. iPhone16,3 and iPhone16,4 are absent because
+  the catalog gave no usable answer for them, not filled in.
+- A reading Apple's own file contradicts is replaced by Apple's, not stood beside it. A
+  CPID Apple has never read keeps both sheets, because there nothing has been proven.
+- The data folder is moved to its new name once, at startup, so an install made before
+  the rename keeps its history. Nothing is deleted, and a failed move leaves the old
+  folder exactly where it was.
+- The program is proprietary now, with its own licence: Copyright (c) 2026 Hamedo Dev.
+  All rights reserved. The technician may install it and use it for the repair work he
+  does; it may not be sold, copied on, or handed to anyone else.
+
+
 ## 1.11.13 - December 13, 2026
 
 - The model field of the panic analyser takes a chip (A15), a T number (T8110), a CPID
