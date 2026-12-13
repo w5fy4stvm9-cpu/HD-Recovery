@@ -1,3 +1,12 @@
+## 1.11.6 - December 13, 2026
+An unmapped panic bit keeps the guidance the workbook gives it, and the history block aligns with the page.
+
+### Panic sensors
+- The upper Duo bits (0x1000000 to 0x80000000) are in the workbook without a named component. The tool used to answer only that the bit was not mapped; it now shows what that row says, so a technician is told to check the hinge and secondary display flex on a Duo instead of stopping at an unknown bit.
+
+### Alignment
+- The maintenance history sits with the page direction, right in Arabic like the rest of the text, instead of hugging the left edge.
+
 ## 1.11.5 - December 13, 2026
 Sizes match the phone, the pages read as sentences, and Arabic keeps its numbers in order.
 

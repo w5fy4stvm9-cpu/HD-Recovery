@@ -1,4 +1,4 @@
-# SRecovery 1.11.5 — validation
+# SRecovery 1.11.6 — validation
 
 ## 1.7.0 — panic sensor codes, routed by layer and answered only where the workbook is sure
 
