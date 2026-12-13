@@ -94,7 +94,7 @@ class Studio:
             return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
-            if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
             self._busy=True; self._stage_key=title; self._stage_fields={}; self._stage=self._tr(title); self._progress=None
         def run():
             try:
@@ -151,7 +151,7 @@ class Studio:
             prompt='Проверить или установить движок? При сборке отключите iPhone. Нужен интернет.' if name=='setup' else 'Загрузить оригинальную IPSW? Размер может превышать 10 ГБ.'
             if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt)):return {'ok':False}
         with self._lock:
-            if self._busy:return {'ok':False,'error':'Операция уже выполняется.'}
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
             if name not in jobs:return {'ok':False,'error':'Неизвестная операция.'}
             self._clear()
             if name in ('detect','auto','setup'): self._device=None
@@ -258,12 +258,12 @@ class Studio:
         raise ValueError(i18n.t('Текст соглашения отсутствует в установке.'))
     def restore(self,consent,version=None):
         with self._lock:
-            if consent is not True or version != AGREEMENT_VERSION or self._busy or not self._plan:return {'ok':False,'error':'Сначала выполните проверку и подтвердите согласие владельца.'}
+            if consent is not True or version != AGREEMENT_VERSION or self._busy or not self._plan:return {'ok':False,'error':self._tr('Сначала выполните проверку и подтвердите согласие владельца.')}
             p=self._plan
         # Native confirmation, not only JavaScript state.
         if not self._window or not self._window.create_confirmation_dialog(self._tr('Подтверждение запуска'),f'{p.device.name} — iOS {p.fw.version}\nCryptex {p.value} MiB. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
         with self._lock:
-            if self._busy or self._plan is not p:return {'ok':False,'error':'План изменился. Повторите проверку.'}
+            if self._busy or self._plan is not p:return {'ok':False,'error':self._tr('План изменился. Повторите проверку.')}
             self._write(self._tr('Соглашение {version} принято · {time} · {device} · {build}',version=AGREEMENT_VERSION,time=datetime.now(timezone.utc).isoformat(),device=p.device.name,build=p.fw.build), 'ok')
             self._plan=None
             return self._job('Восстановление · не отключайте iPhone',lambda:self._run_restore(p))
@@ -308,7 +308,7 @@ class Studio:
             # Off when the user turned it off. The check itself stays quiet and cheap; the
             # badge is what never appears while a phone is connected or a job is running.
             if not self._update_check:return {'ok':False,'skipped':True,'reason':'disabled'}
-            if self._update_checking:return {'ok':False,'error':'Update check already running.'}
+            if self._update_checking:return {'ok':False,'error':self._tr('Проверка обновлений уже выполняется.')}
             self._update_checking=True
             self._tools['updates']={'status':'checking','newer':False,'current':c.VERSION}
         def task():
@@ -361,10 +361,10 @@ class Studio:
 
     def utility(self,name,path=None):
         names={'diagnostics','panic','copy_panics','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
-        if name not in names:return {'ok':False,'error':'Unknown tool.'}
+        if name not in names:return {'ok':False,'error':self._tr('Неизвестный инструмент.')}
         if name=='updates':return self.check_updates()
         with self._lock:
-            if self._busy:return {'ok':False,'error':'Operation in progress.'}
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
         if name in ('panic','diagnostics','inspect_installer'):
             path=self._dialog('panic' if name=='panic' else 'package' if name=='inspect_installer' else 'log')
             if not path:return {'ok':False}
@@ -418,7 +418,7 @@ class Studio:
             return self._job('HD Recovery · '+name,task)
     def standard_restore(self,consent,version=None):
         with self._lock:
-            if consent is not True or version!=AGREEMENT_VERSION or self._busy or not self._standard_plan:return {'ok':False,'error':'Standard Update preflight and owner consent required.'}
+            if consent is not True or version!=AGREEMENT_VERSION or self._busy or not self._standard_plan:return {'ok':False,'error':self._tr('Обычное обновление: сначала проверка и согласие владельца.')}
             p=self._standard_plan
         if not self._window or not self._window.create_confirmation_dialog('HD Recovery',f'{p.device.name} — iOS {p.fw.version} — Standard Update. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
         with self._lock:

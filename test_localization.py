@@ -56,6 +56,32 @@ class TestCatalog(unittest.TestCase):
         missing = sorted(text for text in texts if text not in CATALOG['strings'])
         self.assertEqual(missing, [], f'interface text missing from translations.json: {missing[:5]}')
 
+    def test_every_message_handed_to_the_interface_is_in_the_catalog(self):
+        """A sentence the program hands back for a page to print must be a catalogue key.
+
+        The page prints whatever the bridge returns, so a literal here reaches the
+        technician in the language the code was written in, whatever he chose. Three
+        such literals sat in app.py: the refusal before a restore, the busy guard, and
+        the Standard Update refusal. The Russian ones were invisible in a Russian
+        build and the English ones read as English on an Arabic page.
+        """
+        missing = []
+        for name in ('app.py', 'extensions.py', 'core.py', 'commands.py'):
+            tree = ast.parse((c.BASE / name).read_bytes())
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Dict):
+                    continue
+                for key, value in zip(node.keys, node.values):
+                    if not (isinstance(key, ast.Constant) and key.value in ('error', 'note')):
+                        continue
+                    if not (isinstance(value, ast.Constant) and isinstance(value.value, str)):
+                        continue
+                    if len(value.value.split()) < 2:
+                        continue
+                    if value.value not in CATALOG['strings']:
+                        missing.append((name, node.lineno, value.value[:70]))
+        self.assertEqual(missing, [], f'messages outside the catalogue: {missing[:5]}')
+
     def test_every_error_code_string_is_in_the_catalog(self):
         """The data file the Errors view reads carries catalogue keys, not sentences."""
         data = json.loads((c.BASE / 'error_codes.json').read_text(encoding='utf-8'))
