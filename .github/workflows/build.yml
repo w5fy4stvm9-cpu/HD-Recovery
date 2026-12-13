@@ -25,6 +25,7 @@ jobs:
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
           if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $env:MSYSTEM = 'UCRT64'
           & $bash -lc "uname -a; pacman -Sy --noconfirm; echo '--- the packages the engine needs, as ucrt64 spells them:'; pacman -Ss mingw-w64-ucrt-x86_64-libimobiledevice-glue; pacman -Ss mingw-w64-ucrt-x86_64-libusbmuxd; pacman -Ss mingw-w64-ucrt-x86_64-libusb; pacman -Ss mingw-w64-ucrt-x86_64-libplist | head -2; echo '--- installed:'; pacman -Q | wc -l"
 
       - name: Build the engine at the pinned revisions
@@ -33,13 +34,15 @@ jobs:
           $bash = 'C:\msys64\usr\bin\bash.exe'
           if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
           $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
-          & $bash -lc "cd '$repo' && MSYSTEM=UCRT64 bash build_engine.sh"
+          $env:MSYSTEM = 'UCRT64'
+          & $bash -lc "cd '$repo' && bash build_engine.sh"
           if ($LASTEXITCODE -ne 0) { throw "build_engine.sh failed with $LASTEXITCODE" }
 
       - name: Package only what the app spawns, with the DLLs it really needs
         shell: pwsh
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'UCRT64'
           $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
           $script = @'
           set -euo pipefail
@@ -73,13 +76,14 @@ jobs:
           '@
           $tmp = Join-Path $env:RUNNER_TEMP 'engine-pkg.sh'
           Set-Content -Path $tmp -Value $script -Encoding utf8
-          & $bash -lc "cd '$repo' && MSYSTEM=UCRT64 bash '$($tmp -replace '\\','/')'"
+          & $bash -lc "cd '$repo' && bash '$($tmp -replace '\\','/')'"
           if ($LASTEXITCODE -ne 0) { throw "packaging failed with $LASTEXITCODE" }
 
       - name: Prove the payload runs with no MSYS2 on the path
         shell: pwsh
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'UCRT64'
           $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
           # A customer machine has no MSYS2, so the payload is copied somewhere neutral and
           # run with a PATH that cannot reach C:\msys64. Every tool must still answer.
@@ -99,7 +103,7 @@ jobs:
           '@
           $tmp = Join-Path $env:RUNNER_TEMP 'engine-proof.sh'
           Set-Content -Path $tmp -Value $script -Encoding utf8
-          & $bash -lc "MSYSTEM=UCRT64 bash '$($tmp -replace '\\','/')'"
+          & $bash -lc "bash '$($tmp -replace '\\','/')'"
           if ($LASTEXITCODE -ne 0) { throw "the payload does not run without MSYS2 (exit $LASTEXITCODE)" }
 
       - name: Zip the payload and hash it
