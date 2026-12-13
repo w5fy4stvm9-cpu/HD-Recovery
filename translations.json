@@ -11123,6 +11123,46 @@
       "es": "Por eso el archivo se leyó como texto, como siempre.",
       "pt": "Por isso o ficheiro foi lido como texto, como sempre.",
       "vi": "Vì vậy tệp được đọc như văn bản, như trước đây."
+    },
+    "Предыдущий выход восстановления": {
+      "en": "Previous restore exit status",
+      "zh": "上次恢复的退出状态",
+      "ar": "حالة خروج الاستعادة السابقة",
+      "es": "Estado de salida de la restauración anterior",
+      "pt": "Estado de saída do restauro anterior",
+      "vi": "Trạng thái thoát của lần khôi phục trước"
+    },
+    "Журнал паники с телефона": {
+      "en": "Panic log from the phone",
+      "zh": "手机上的 panic 日志",
+      "ar": "سجل البانيك من الهاتف",
+      "es": "Registro de pánico del teléfono",
+      "pt": "Registo de pânico do telefone",
+      "vi": "Nhật ký panic từ điện thoại"
+    },
+    "Не сообщено": {
+      "en": "Not reported",
+      "zh": "未报告",
+      "ar": "لم يُبلَّغ عنه",
+      "es": "No informado",
+      "pt": "Não comunicado",
+      "vi": "Không được báo cáo"
+    },
+    "Сообщено пустым": {
+      "en": "Reported as empty",
+      "zh": "报告为空",
+      "ar": "أُبلغ عنه فارغًا",
+      "es": "Informado vacío",
+      "pt": "Comunicado vazio",
+      "vi": "Được báo là trống"
+    },
+    "Движок печатает эти строки, когда телефон передал запись SavedDebugInfo в начале восстановления. Если их нет, запись не сообщена: это не значит, что сбоев не было.": {
+      "en": "The engine prints these lines when the phone hands over its SavedDebugInfo record at the start of a restore. When they are missing, nothing was reported: that does not mean there was no panic.",
+      "zh": "手机在恢复开始时交出 SavedDebugInfo 记录，引擎才会打印这两行。没有这两行，说明没有报告，不代表没有发生过崩溃。",
+      "ar": "يطبع المحرّك هذين السطرين عندما يسلّم الهاتف سجل SavedDebugInfo في بداية الاستعادة. وإذا غابا فلم يُبلَّغ عن شيء، وهذا لا يعني أنه لم يحدث سقوط.",
+      "es": "El motor imprime estas líneas cuando el teléfono entrega su registro SavedDebugInfo al inicio de la restauración. Si faltan, no se informó nada: eso no significa que no hubiera un pánico.",
+      "pt": "O motor imprime estas linhas quando o telefone entrega o registo SavedDebugInfo no início do restauro. Se faltarem, nada foi comunicado: isso não significa que não houve um pânico.",
+      "vi": "Bộ máy in hai dòng này khi điện thoại gửi bản ghi SavedDebugInfo vào đầu lần khôi phục. Nếu không có, nghĩa là không có gì được báo cáo, không có nghĩa là chưa từng có panic."
     }
   }
 }

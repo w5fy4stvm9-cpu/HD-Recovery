@@ -108,6 +108,22 @@ with sync_playwright() as pw:
     assert p.locator('[data-view=errors]').is_visible() and p.locator('.error-card').count()>=1
     p.locator('[data-page=logcheck]').click(); p.locator('[data-log-clear]').click()
     assert p.locator('.log-row').count()==0
+    # The phone's own restore record: the previous exit status and its panic log, and
+    # "not reported" when the log carries no record at all. It has to appear even in a
+    # log with no checkpoint lines, which is the log of a phone that will not boot.
+    p.fill('#log-input','21:35:12.500    <Info> Previous restore exit status: 0\n21:35:12.502    <Info> Panic log is available:\npanic(cpu 0 caller 0xfffffff0273d4a10): "userspace watchdog timeout"\nDebugger message: panic\n21:35:13.000    <Info> TSS: Requesting SHSH\n')
+    p.locator('[data-log-check]').click(); p.wait_for_selector('[data-log-result] .debug-card')
+    card=p.locator('[data-log-result] .debug-card').inner_text()
+    assert tr('Предыдущий выход восстановления','en') in card and tr('Журнал паники с телефона','en') in card
+    assert 'Debugger message: panic' in p.locator('.debug-log').inner_text()
+    assert 'TSS: Requesting SHSH' not in p.locator('.debug-log').inner_text(), 'the record ends where the next engine line starts'
+    assert tr('Не сообщено','en') not in card
+    p.fill('#log-input','Product BuildVersion: 21C62\n')
+    p.locator('[data-log-check]').click()
+    p.wait_for_function("document.querySelector('[data-log-result] .debug-card')")
+    assert p.locator('[data-log-result] .debug-card').inner_text().count(tr('Не сообщено','en'))==2
+    assert tr('В журнале нет строк шагов','en') in p.locator('[data-log-result]').inner_text()
+    p.locator('[data-log-clear]').click()
     p.locator('[data-log-check]').click(); p.wait_for_function("document.querySelector('[data-log-result]').textContent.includes('The log is empty')")
     # Console view: the app's verbs, typed, and a refused word answers instead of running.
     p.locator('[data-page=console]').click()
@@ -341,7 +357,7 @@ with sync_playwright() as pw:
     assert photos in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     p.locator('[data-page=logcheck]').click()
-    p.fill('#log-input','Product BuildVersion: 21C62\nCheckpoint FAILURE id: 0x6B4 result=1113: failed to restore APFS image\n')
+    p.fill('#log-input','Product BuildVersion: 21C62\nCheckpoint FAILURE id: 0x6B4 result=1113: failed to restore APFS image\n21:35:12.500    <Info> Previous restore exit status: 0\n21:35:12.502    <Info> Panic log is available:\npanic(cpu 0 caller 0xfffffff0273d4a10): "userspace watchdog timeout"\nDebugger message: panic\n')
     p.locator('[data-log-check]').click(); p.wait_for_selector('.log-row')
     leaks=p.evaluate("window.__bidiLeaks('[data-log-result]')")
     assert leaks==[], leaks

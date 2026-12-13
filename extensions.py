@@ -226,7 +226,11 @@ def copy_panics(root,dest=None):
     dest.mkdir(parents=True,exist_ok=False)
     # -k keeps the phone's own copies. Without it idevicecrashreport moves the reports
     # off the device, which would make this a write to somebody's phone.
-    run(root,'idevicecrashreport',['-u',u,'-k',str(dest)],timeout=180)
+    # -f panic copies only the panic set this card reads: the same reports, far less
+    # off the phone, and much less chance of the timeout on a full Crash Reporter
+    # directory. No -e (it only affects the legacy plist reports) and never
+    # --remove-all, which would delete the phone's own reports.
+    run(root,'idevicecrashreport',['-u',u,'-k','-f','panic',str(dest)],timeout=180)
     files=panic_reports(dest)
     return {'folder':str(dest),'panic_files':len(files),'files':[p.name for p in files]}
 

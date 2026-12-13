@@ -51,6 +51,52 @@ ERROR_PATTERNS = [
     ('idevice', re.compile(r'(?i)unable\s+to\s+restore\s+idevice\(\s*(-?\d+)\s*\)')),
 ]
 SUCCESS_LINE = re.compile(r'(?i)congratulations[!.,]*\s*flashing\s+completed')
+
+# The device's own record of its last restore, printed by the engine into the log
+# file at the start of a restore (idevicerestore asks the phone for SavedDebugInfo;
+# src/restore.c in the pinned tree). It is the only panic source that comes from a
+# phone that will not boot.
+#   "Previous restore exit status: 0"
+#   "Panic log is available:"      then the value on the following lines
+#   "USB log is available:"        (not read here)
+# Every engine line carries a "HH:MM:SS.mmm <Level> " prefix. The value of a
+# multi-line field does not, so the next prefixed line is where it ends.
+LOGGER_PREFIX = re.compile(r'^\d{2}:\d{2}:\d{2}\.\d{3}\s+<[A-Za-z]+>')
+EXIT_LINE = re.compile(r'(?i)previous restore exit status:[ \t]*(.*)$')
+PANIC_LINE = re.compile(r'(?i)panic log is available:[ \t]*(.*)$')
+
+# Three states, and the interface draws all three differently. "absent" says the
+# log carries no record. It is not a statement that the phone had no panic, and
+# the two must never be shown as the same thing.
+ABSENT, EMPTY, REPORTED = 'absent', 'empty', 'reported'
+
+
+def saved_debug(text):
+    """The previous restore exit status and the panic log the phone reported."""
+    lines = (text or '').splitlines()
+    exit_status = {'state': ABSENT, 'value': ''}
+    panic_log = {'state': ABSENT, 'value': ''}
+    for index, line in enumerate(lines):
+        match = EXIT_LINE.search(line)
+        if match and exit_status['state'] == ABSENT:
+            value = match.group(1).strip()
+            exit_status = {'state': REPORTED if value else EMPTY, 'value': value}
+            continue
+        match = PANIC_LINE.search(line)
+        if match and panic_log['state'] == ABSENT:
+            body = []
+            first = match.group(1).strip()
+            if first:
+                body.append(first)
+            for following in lines[index + 1:]:
+                if LOGGER_PREFIX.match(following):
+                    break
+                body.append(following)
+            while body and not body[-1].strip():
+                body.pop()
+            value = '\n'.join(body)
+            panic_log = {'state': REPORTED if value.strip() else EMPTY, 'value': value}
+    return {'exit_status': exit_status, 'panic_log': panic_log}
 # A workbook gloss can be the failure reading of a step ("FAILURE - failed to
 # restore APFS image"). It only belongs to a step that actually failed: next to a
 # completed step it would say the opposite of what the log says.
@@ -231,6 +277,7 @@ def walk(text, language=None):
 
     return {
         'device': device,
+        'saved_debug': saved_debug(text),
         'checkpoints': len([stage for stage in stages if stage['known']]),
         'stages': stages,
         'stopped': stopped,

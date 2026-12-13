@@ -4,6 +4,7 @@ import json
 import unittest
 
 import core as c
+import i18n
 import logcheck
 
 DATA = json.loads((c.BASE / 'checkpoints.json').read_text(encoding='utf-8'))
@@ -171,3 +172,60 @@ class TestReadOnly(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+# What idevicerestore prints when the phone hands over its SavedDebugInfo record at
+# the start of a restore (src/restore.c in the pinned tree). The value of a
+# multi-line field follows on raw lines, and the next engine line ends it.
+ENGINE = ('21:35:12.400    <Info> Hardware Information:\n'
+          '21:35:12.401    <Info> BoardID: 10\n'
+          '21:35:12.500    <Info> Previous restore exit status: 0\n'
+          '21:35:12.501    <Info> USB log is available:\n'
+          '21:35:12.502    <Info> Panic log is available:\n')
+
+
+class TestSavedDebugInfo(unittest.TestCase):
+    def test_the_phone_record_is_read_whole(self):
+        log = (BASE + ENGINE +
+               'panic(cpu 0 caller 0xfffffff0273d4a10): "userspace watchdog timeout"\n'
+               'Debugger message: panic\n'
+               'OS version: 17.0\n'
+               '21:35:13.000    <Info> TSS: Requesting SHSH\n')
+        info = logcheck.walk(log, 'en')['saved_debug']
+        self.assertEqual(info['exit_status'], {'state': 'reported', 'value': '0'})
+        self.assertEqual(info['panic_log']['state'], 'reported')
+        self.assertEqual(info['panic_log']['value'],
+                         'panic(cpu 0 caller 0xfffffff0273d4a10): "userspace watchdog timeout"\n'
+                         'Debugger message: panic\n'
+                         'OS version: 17.0')
+
+    def test_a_log_without_the_record_reports_nothing(self):
+        # No SavedDebugInfo block at all, which is what an iTunes or 3uTools log looks
+        # like. Absent is its own state, and it is not the same answer as "no panic".
+        info = logcheck.walk(BASE, 'en')['saved_debug']
+        self.assertEqual(info['exit_status']['state'], 'absent')
+        self.assertEqual(info['panic_log']['state'], 'absent')
+        self.assertEqual(info['panic_log']['value'], '')
+
+    def test_the_wording_for_absent_is_not_reported_in_every_language(self):
+        catalog = i18n.catalog()
+        for code in catalog.codes:
+            wording = catalog.t('Не сообщено', code)
+            self.assertTrue(wording.strip(), code)
+            if code != catalog.source:
+                self.assertNotEqual(wording, 'Не сообщено', code)
+
+    def test_an_empty_value_is_not_reported_as_a_clean_phone(self):
+        log = ('21:35:12.500    <Info> Previous restore exit status:\n'
+               '21:35:12.502    <Info> Panic log is available:\n'
+               '21:35:13.000    <Info> TSS: Requesting SHSH\n')
+        info = logcheck.saved_debug(log)
+        self.assertEqual(info['exit_status']['state'], 'empty')
+        self.assertEqual(info['panic_log']['state'], 'empty')
+
+    def test_the_record_is_read_even_with_no_checkpoints(self):
+        # The phone that will not boot is exactly the log with no checkpoint lines, so
+        # the record has to arrive without them.
+        log = '21:35:12.500    <Info> Previous restore exit status: -1\n'
+        result = logcheck.walk(log, 'en')
+        self.assertEqual(result['stages'], [])
+        self.assertEqual(result['saved_debug']['exit_status'], {'state': 'reported', 'value': '-1'})

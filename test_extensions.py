@@ -105,7 +105,13 @@ class TestExtensions(unittest.TestCase):
             x.change_mode('root','exit_recovery');r.assert_called_once_with('root','irecovery',['-i',hex(123),'-n'])
     def test_copy_keeps_logs(self):
         with tempfile.TemporaryDirectory() as t,patch.object(x,'normal_id',return_value='a'*40),patch.object(x,'run',return_value='') as r:
-            x.copy_panics('root',Path(t)/'logs');self.assertIn('-k',r.call_args.args[2])
+            x.copy_panics('root',Path(t)/'logs');args=r.call_args.args[2]
+        # -k keeps the phone's own copies; without it the tool moves them off the device.
+        self.assertIn('-k',args)
+        # The panic set only: the same reports this card reads, far less off the phone.
+        self.assertEqual(args[args.index('-f')+1],'panic')
+        # -e only touches the legacy plist reports, and --remove-all would delete them.
+        self.assertNotIn('-e',args);self.assertNotIn('--remove-all',args)
     def test_backup_encryption_required(self):
         with tempfile.TemporaryDirectory() as t,patch.object(x,'normal_id',return_value='a'*40),patch.object(x,'run',return_value='false'),patch.object(x.subprocess,'Popen') as p:
             with self.assertRaises(ValueError):x.encrypted_backup('root',Path(t)/'copy')
