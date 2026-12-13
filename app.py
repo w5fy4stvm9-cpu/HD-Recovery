@@ -13,6 +13,7 @@ import errorcodes
 import logcheck
 import bootlog
 import serialport
+import iboot
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -431,6 +432,22 @@ class Studio:
         with self._lock:
             language=self._language
         return errorcodes.lookup(text,language)
+    def iboot_lookup(self,text,model=''):
+        """One code typed in, answered by the same tables the log path uses.
+
+        Never one answer when the sources disagree: each reading keeps its source and its
+        evidence status, because a repeated DEC is a collision and not a diagnosis.
+        """
+        answer=iboot.lookup(text,model)
+        labels={'numeric':'Числовая таблица','master':'Мастер-база','case':'Реальный лог','registry':'Реестр'}
+        evidence={'none':'Нет статуса проверки','unverified':'Не проверено по журналам',
+                  'registry':'Из реестра','real log':'Подтверждено журналом'}
+        for item in answer['readings']:
+            item['source_label']=self._tr(labels.get(item['source'],item['source']))
+            item['evidence_label']=self._tr(evidence.get(item.get('evidence',''),''))
+        answer['settle']=self._tr(answer['settle']) if answer.get('settle') else ''
+        return answer
+
     # -- the boot terminal --------------------------------------------------
     def _boot_payload(self,lines=None,cursor=0):
         """The terminal's state as words the technician reads, in the chosen language."""

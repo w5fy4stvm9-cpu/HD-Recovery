@@ -10199,6 +10199,166 @@
    "es": "Se cambió el formato del puerto a la velocidad elegida",
    "pt": "O formato da porta foi alterado para a velocidade escolhida",
    "vi": "Định dạng cổng đã được đổi theo tốc độ đã chọn"
+  },
+  "Код iBoot: 190, 0xBE или 190:245": {
+   "en": "iBoot code: 190, 0xBE or 190:245",
+   "zh": "iBoot 代码：190、0xBE 或 190:245",
+   "ar": "رمز iBoot: 190 أو 0xBE أو 190:245",
+   "es": "Código iBoot: 190, 0xBE o 190:245",
+   "pt": "Código iBoot: 190, 0xBE ou 190:245",
+   "vi": "Mã iBoot: 190, 0xBE hoặc 190:245"
+  },
+  "Проверить код": {
+   "en": "Check the code",
+   "zh": "检查代码",
+   "ar": "تحقق من الرمز",
+   "es": "Comprobar el código",
+   "pt": "Verificar o código",
+   "vi": "Kiểm tra mã"
+  },
+  "Этого кода нет ни в одной таблице": {
+   "en": "This code is not in any of the tables",
+   "zh": "此代码不在任何表中",
+   "ar": "هذا الرمز غير موجود في أي جدول",
+   "es": "Este código no está en ninguna tabla",
+   "pt": "Este código não está em nenhuma tabela",
+   "vi": "Mã này không có trong bảng nào"
+  },
+  "Этот номер имеет несколько значений: ниже все прочтения с источником, и ни одно не выбрано": {
+   "en": "This number carries more than one meaning: every reading is below with its source, and none is chosen",
+   "zh": "该编号有多种含义：下面列出每个读法及其来源，未作选择",
+   "ar": "هذا الرقم له أكثر من معنى: كل قراءة أدناه مع مصدرها، ولم يُختَر أي منها",
+   "es": "Este número tiene más de un significado: abajo están todas las lecturas con su fuente, y no se elige ninguna",
+   "pt": "Este número tem mais de um significado: todas as leituras estão abaixo com a fonte, e nenhuma é escolhida",
+   "vi": "Con số này có nhiều nghĩa: mọi cách đọc ở dưới kèm nguồn, và không chọn cách nào"
+  },
+  "Числовая таблица": {
+   "en": "Numeric sheet",
+   "zh": "数字表",
+   "ar": "الجدول الرقمي",
+   "es": "Hoja numérica",
+   "pt": "Tabela numérica",
+   "vi": "Bảng số"
+  },
+  "Мастер-база": {
+   "en": "Master database",
+   "zh": "主数据库",
+   "ar": "قاعدة البيانات الرئيسية",
+   "es": "Base maestra",
+   "pt": "Base mestre",
+   "vi": "Cơ sở dữ liệu chính"
+  },
+  "Реальный лог": {
+   "en": "Real log",
+   "zh": "真实日志",
+   "ar": "سجل حقيقي",
+   "es": "Registro real",
+   "pt": "Registro real",
+   "vi": "Nhật ký thật"
+  },
+  "Реестр": {
+   "en": "Registry",
+   "zh": "注册表",
+   "ar": "السجل المرجعي",
+   "es": "Registro de referencia",
+   "pt": "Registo de referência",
+   "vi": "Sổ đăng ký"
+  },
+  "Нет статуса проверки": {
+   "en": "no evidence status",
+   "zh": "无证据状态",
+   "ar": "بلا حالة إثبات",
+   "es": "sin estado de evidencia",
+   "pt": "sem estado de evidência",
+   "vi": "không có trạng thái bằng chứng"
+  },
+  "Не проверено по журналам": {
+   "en": "not verified against logs",
+   "zh": "未经日志验证",
+   "ar": "غير محقّق مقابل السجلات",
+   "es": "sin verificar con registros",
+   "pt": "não verificado com registos",
+   "vi": "chưa đối chiếu nhật ký"
+  },
+  "Из реестра": {
+   "en": "from the registry",
+   "zh": "来自注册表",
+   "ar": "من السجل المرجعي",
+   "es": "del registro",
+   "pt": "do registo",
+   "vi": "từ sổ đăng ký"
+  },
+  "Подтверждено журналом": {
+   "en": "confirmed by a log",
+   "zh": "由日志确认",
+   "ar": "مؤكَّد بسجل",
+   "es": "confirmado por un registro",
+   "pt": "confirmado por um registo",
+   "vi": "được nhật ký xác nhận"
+  },
+  "Цепь": {
+   "en": "Circuit",
+   "zh": "电路",
+   "ar": "الدائرة",
+   "es": "Circuito",
+   "pt": "Circuito",
+   "vi": "Mạch"
+  },
+  "Этот номер имеет несколько значений. Решают полный журнал, слой паники и модель с SoC, а не сам номер.": {
+   "en": "This number carries more than one meaning. The full log, the layer the panic came from and the model with its SoC settle it, not the number itself.",
+   "zh": "该编号有多种含义。决定它的是完整日志、崩溃所属的层以及机型和 SoC，而不是编号本身。",
+   "ar": "هذا الرقم له أكثر من معنى. الذي يحسمه هو السجل الكامل وطبقة العطل والطراز مع شريحة SoC، لا الرقم نفسه.",
+   "es": "Este número tiene más de un significado. Lo resuelven el registro completo, la capa del pánico y el modelo con su SoC, no el número.",
+   "pt": "Este número tem mais de um significado. Resolvem-no o registo completo, a camada do pânico e o modelo com o SoC, não o número.",
+   "vi": "Con số này có nhiều nghĩa. Nhật ký đầy đủ, lớp phát sinh panic và model kèm SoC mới quyết định, không phải con số."
+  },
+  "Этот код есть только в одном источнике, и он не проверен по снятым журналам.": {
+   "en": "This code appears in one source only, and it is not verified against captured logs.",
+   "zh": "该代码只出现在一个来源中，且未经日志验证。",
+   "ar": "هذا الرمز موجود في مصدر واحد فقط، وغير محقّق مقابل سجلات مسجّلة.",
+   "es": "Este código aparece en una sola fuente y no está verificado con registros capturados.",
+   "pt": "Este código aparece apenas numa fonte e não está verificado com registos capturados.",
+   "vi": "Mã này chỉ có trong một nguồn và chưa được đối chiếu với nhật ký đã ghi."
+  },
+  "Модель: A15 или 0x8120": {
+   "en": "Model: A15 or 0x8120",
+   "zh": "机型：A15 或 0x8120",
+   "ar": "الطراز: A15 أو 0x8120",
+   "es": "Modelo: A15 o 0x8120",
+   "pt": "Modelo: A15 ou 0x8120",
+   "vi": "Model: A15 hoặc 0x8120"
+  },
+  "Модель не указана: прочтения ниже сгруппированы по своей области, и ни одно не выдаётся за общее": {
+   "en": "No model given: the readings below are grouped by the scope each one carries, and none is presented as general",
+   "zh": "未指定机型：以下读法按各自范围分组，均不作为通用结论",
+   "ar": "لم يُحدَّد الطراز: القراءات أدناه مجمّعة حسب نطاق كل منها، ولا تُقدَّم أي منها كحكم عام",
+   "es": "No se indicó modelo: las lecturas de abajo van agrupadas por su ámbito y ninguna se presenta como general",
+   "pt": "Modelo não indicado: as leituras abaixo estão agrupadas pelo âmbito de cada uma e nenhuma é apresentada como geral",
+   "vi": "Chưa nêu model: các cách đọc dưới đây được nhóm theo phạm vi của từng cái và không cái nào được trình bày như chung"
+  },
+  "Для этой модели прочтения нет: таблица относится к другой области": {
+   "en": "There is no reading for this model: the table covers a different scope",
+   "zh": "该机型没有读法：表格属于其他范围",
+   "ar": "لا توجد قراءة لهذا الطراز: الجدول يخص نطاقًا آخر",
+   "es": "No hay lectura para este modelo: la tabla cubre otro ámbito",
+   "pt": "Não há leitura para este modelo: a tabela cobre outro âmbito",
+   "vi": "Không có cách đọc cho model này: bảng thuộc phạm vi khác"
+  },
+  "Область": {
+   "en": "Scope",
+   "zh": "范围",
+   "ar": "النطاق",
+   "es": "Ámbito",
+   "pt": "Âmbito",
+   "vi": "Phạm vi"
+  },
+  "не для этой модели": {
+   "en": "not for this model",
+   "zh": "不适用于该机型",
+   "ar": "ليس لهذا الطراز",
+   "es": "no para este modelo",
+   "pt": "não para este modelo",
+   "vi": "không dành cho model này"
   }
  }
 }
