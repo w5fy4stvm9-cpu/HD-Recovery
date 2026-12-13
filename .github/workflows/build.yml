@@ -56,10 +56,12 @@ jobs:
           done
           # The dependency closure, not a guess: every DLL ntldd resolves for these
           # executables, wherever it lives, is copied beside them.
-          for t in $tools; do ntldd -R "$ENGINE/deps/bin/$t.exe" 2>/dev/null || true; done \
-            | awk '/=> \//{print $3}' | sort -u | while read -r dll; do
-                [ -f "$dll" ] && cp "$dll" "$STAGE/"
-              done
+          command -v ntldd >/dev/null || { echo 'ntldd is missing, so the DLL closure cannot be read'; exit 1; }
+          for t in $tools; do ntldd -R "$ENGINE/deps/bin/$t.exe"; done \
+            | awk '/=> \//{print $3}' | sort -u > "$ENGINE/dlls.txt"
+          [ -s "$ENGINE/dlls.txt" ] || { echo 'ntldd resolved no DLLs at all'; exit 1; }
+          while read -r dll; do [ -f "$dll" ] && cp "$dll" "$STAGE/"; done < "$ENGINE/dlls.txt"
+          echo "--- DLLs copied: $(wc -l < "$ENGINE/dlls.txt")";
           # Bill of materials: the pinned commits and the exact package versions.
           {
             echo "HD Recovery engine payload"

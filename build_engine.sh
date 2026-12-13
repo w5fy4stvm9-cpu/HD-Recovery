@@ -9,7 +9,7 @@ ROOT="$HOME/hd-recovery-engine"
 mkdir -p "$ROOT"
 cd "$ROOT"
 pacman -Sy --noconfirm
-pacman -S --needed --noconfirm base-devel git make autoconf automake-wrapper libtool mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-curl mingw-w64-ucrt-x86_64-libzip mingw-w64-ucrt-x86_64-libplist mingw-w64-ucrt-x86_64-libimobiledevice-glue mingw-w64-ucrt-x86_64-libusbmuxd mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-libusb
+pacman -S --needed --noconfirm ntldd base-devel git make autoconf automake-wrapper libtool mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-curl mingw-w64-ucrt-x86_64-libzip mingw-w64-ucrt-x86_64-libplist mingw-w64-ucrt-x86_64-libimobiledevice-glue mingw-w64-ucrt-x86_64-libusbmuxd mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-libusb
 PREFIX="$ROOT/deps"
 mkdir -p "$PREFIX"
 export PATH="$PREFIX/bin:$PATH"
