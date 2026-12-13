@@ -19,7 +19,7 @@ def files():
 
 class TestSyscfgLists(unittest.TestCase):
     def test_there_are_lists_to_check(self):
-        self.assertGreaterEqual(len(files()), 7)
+        self.assertGreaterEqual(len(files()), 15)
 
     def test_every_file_carries_its_provenance(self):
         for path in files():
@@ -66,15 +66,26 @@ class TestSyscfgLists(unittest.TestCase):
 
     def test_the_known_generations_are_where_they_were(self):
         counts = {}
+        lists = {}
         for path in files():
             data = json.loads(path.read_text(encoding='utf-8'))
             counts[(data['board'], data['ios'])] = data['syscfg_fields']
+            lists[(data['board'], data['ios'])] = data['syscfg']
         self.assertEqual(counts[('n61ap', '12.5.8')], 47)
         self.assertEqual(counts[('n71ap', '15.8.8')], 61)
         self.assertEqual(counts[('d10ap', '15.8.8')], 72)
         self.assertEqual(counts[('d22ap', '16.7.16')], 78)
-        # the set moves between iOS versions on the same board, which is why both are kept
+        # stable inside an era: the A8 list does not move across the builds it has
+        self.assertEqual(lists[('n61ap', '11.4.1')], lists[('n61ap', '12.4.1')])
+        self.assertEqual(lists[('n61ap', '12.4.1')], lists[('n61ap', '12.5.8')])
+        # and it does move across the 12/13 to 15 boundary, on A9 and on A10 alike
         self.assertNotEqual(counts[('d10ap', '13.7')], counts[('d10ap', '15.8.8')])
+        added = set(lists[('d10ap', '15.8.8')]) - set(lists[('d10ap', '13.7')])
+        self.assertEqual(added, set(lists[('n71ap', '15.8.8')]) - set(lists[('n71ap', '12.4.1')]))
+        # the two dies of one chip agree in every build read
+        for first, second in (('n71ap', 'n71map'), ('d10ap', 'd101ap'), ('d22ap', 'd221ap')):
+            for ios in {key[1] for key in lists if key[0] == first}:
+                self.assertEqual(lists[(first, ios)], lists[(second, ios)], (first, second, ios))
 
 
 if __name__ == '__main__':

@@ -12,6 +12,40 @@
    "member": "Firmware/all_flash/DeviceTree.n61ap.im4p"
   },
   {
+   "board": "n61ap",
+   "ipsw_model": "iPhone7,2",
+   "models": [],
+   "ios": "11.4.1",
+   "build": "15G77",
+   "property_keys": 55,
+   "syscfg_fields": 47,
+   "member": "Firmware/all_flash/DeviceTree.n61ap.im4p"
+  },
+  {
+   "board": "n71ap",
+   "ipsw_model": "iPhone7,2",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "11.4.1",
+   "build": "15G77",
+   "property_keys": 60,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71ap.im4p"
+  },
+  {
+   "board": "n71map",
+   "ipsw_model": "iPhone7,2",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "11.4.1",
+   "build": "15G77",
+   "property_keys": 60,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71map.im4p"
+  },
+  {
    "board": "n71ap",
    "ipsw_model": "iPhone8,1",
    "models": [
@@ -34,6 +68,40 @@
    "property_keys": 70,
    "syscfg_fields": 61,
    "member": "Firmware/all_flash/DeviceTree.n71map.im4p"
+  },
+  {
+   "board": "n71map",
+   "ipsw_model": "iPhone8,1",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "12.4.1",
+   "build": "16G102",
+   "property_keys": 61,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71map.im4p"
+  },
+  {
+   "board": "n61ap",
+   "ipsw_model": "iPhone8,1",
+   "models": [],
+   "ios": "12.4.1",
+   "build": "16G102",
+   "property_keys": 56,
+   "syscfg_fields": 47,
+   "member": "Firmware/all_flash/DeviceTree.n61ap.im4p"
+  },
+  {
+   "board": "n71ap",
+   "ipsw_model": "iPhone8,1",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "12.4.1",
+   "build": "16G102",
+   "property_keys": 61,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71ap.im4p"
   },
   {
    "board": "d101ap",

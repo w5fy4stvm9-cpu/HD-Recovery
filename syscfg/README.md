@@ -12,7 +12,7 @@ Reference only: nothing in the program reads these files yet.
 range requests, the same way `device_ids.json` reads a BuildManifest: 3 to 4 requests and a few
 hundred KB per IPSW, never the whole file. The member is a DER SEQUENCE holding the strings
 `IM4P` and `dtre`, an `EmbeddedDeviceTrees-<version>` name, an OCTET STRING with the payload, and
-a small trailing manifest. From iOS 13 the payload is LZFSE; on iOS 12 it is stored as it is.
+a small trailing manifest. From iOS 13 the payload is LZFSE; before that it is stored as it is.
 
 Inside, Apple writes each property as a 32-bit length word with the top bit set, followed by
 exactly that many bytes: the property path, NUL-terminated. The tool accepts a word only when
@@ -22,7 +22,7 @@ is a compound value and is not counted.
 
 Regenerate with:
 
-    make -C ../lzfse && PATH=... # Apple's lzfse decoder, a build tool only
+    make -C /path/to/lzfse && export PATH=/path/to/lzfse/build/bin:$PATH
     python tools/syscfg_fields.py syscfg/plan.json --out syscfg
 
 `plan.json` is the record of what was read: one entry per IPSW, with the model, the iOS version
@@ -32,38 +32,52 @@ and the build.
 
 | board | chip | models Apple puts with the board | iOS | build | property keys | SysCfg fields |
 |---|---|---|---|---|---|---|
-| n61ap | A8 | (iPhone7,2 is the IPSW's model; `device_ids.json` starts at iPhone8,1) | 12.5.8 | 16H88 | 56 | 47 |
+| n61ap | A8 | (iPhone7,2 is the IPSW's model; `device_ids.json` starts at iPhone8,1) | 11.4.1 | 15G77 | 55 | 47 |
+| n61ap | A8 | " | 12.4.1 | 16G102 | 56 | 47 |
+| n61ap | A8 | " | 12.5.8 | 16H88 | 56 | 47 |
+| n71ap | A9 | iPhone8,1 | 11.4.1 | 15G77 | 60 | 52 |
+| n71map | A9 | iPhone8,1 | 11.4.1 | 15G77 | 60 | 52 |
+| n71ap | A9 | iPhone8,1 | 12.4.1 | 16G102 | 61 | 52 |
+| n71map | A9 | iPhone8,1 | 12.4.1 | 16G102 | 61 | 52 |
 | n71ap | A9 | iPhone8,1 | 15.8.8 | 19H422 | 70 | 61 |
 | n71map | A9 | iPhone8,1 | 15.8.8 | 19H422 | 70 | 61 |
-| d10ap | A10 | iPhone9,1, iPhone9,3 | 15.8.8 | 19H422 | 86 | 72 |
-| d101ap | A10 | iPhone9,1, iPhone9,3 | 15.8.8 | 19H422 | 86 | 72 |
 | d10ap | A10 | iPhone9,1, iPhone9,3 | 13.7 | 17H35 | 77 | 63 |
 | d101ap | A10 | iPhone9,1, iPhone9,3 | 13.7 | 17H35 | 77 | 63 |
 | d20ap | A11 | iPhone10,1, iPhone10,4 | 13.7 | 17H35 | 79 | 63 |
 | d201ap | A11 | iPhone10,1, iPhone10,4 | 13.7 | 17H35 | 79 | 63 |
-| d22ap | A11 | iPhone10,3, iPhone10,6 | 16.7.16 | 20H392 | 90 | 78 |
-| d221ap | A11 | iPhone10,3, iPhone10,6 | 16.7.16 | 20H392 | 90 | 78 |
+| d10ap | A10 | iPhone9,1, iPhone9,3 | 15.8.8 | 19H422 | 86 | 72 |
+| d101ap | A10 | iPhone9,1, iPhone9,3 | 15.8.8 | 19H422 | 86 | 72 |
 | d22ap | A11 | iPhone10,3, iPhone10,6 | 14.8 | 18H17 | 88 | 76 |
 | d221ap | A11 | iPhone10,3, iPhone10,6 | 14.8 | 18H17 | 88 | 76 |
+| d22ap | A11 | iPhone10,3, iPhone10,6 | 16.7.16 | 20H392 | 90 | 78 |
+| d221ap | A11 | iPhone10,3, iPhone10,6 | 16.7.16 | 20H392 | 90 | 78 |
 
-One file per board and iOS version, named `<board>_<ios>.json`, each carrying the model, the iOS
-version, the build and the IPSW it was read from. `index.json` is the same table in one file.
+One file per board and iOS version, named `<board>_<ios>.json`, each carrying the model the IPSW
+is for, the models Apple's own table puts with the board, the iOS version, the build, the member
+path and the moment it was read. `index.json` is the same table in one file.
 
 ## What the numbers say
 
-- **The field set grows with the chip.** 47 fields on A8, 61 on A9, 72 on A10, 78 on A11.
-- **It moves between iOS versions on the same board.** On d10ap, iOS 13.7 has 63 fields and
-  15.8.8 has 72: ten appear (`ARNC`, `AROC`, `ARXC`, `ARXN`, `GRNC`, `GRXC`, `GRXN`, `MdlC`,
-  `rpcp`, and `CFG#/0x40,zeroes/0x40`) and one goes (`CFG#/0x20,zeroes/0x20`). On d22ap,
-  14.8 has 76 and 16.7.16 has 78, adding `Coor` and `rpcp`. So a list belongs to a board *and*
-  a build, not to a board alone.
-- **The two dies of one chip carry the same list.** n71ap and n71map are identical, as are
-  d10ap and d101ap, and d22ap and d221ap. They are still kept as separate files, because a
-  board is a board and the next build may not agree.
-- **One IPSW can carry several boards.** The 13.7 `iPhone_4.7_P3` restore carries d10ap,
-  d101ap, d20ap and d201ap, so the model an IPSW is named for is not the model a board belongs
-  to. Every file records both.
-- **30 fields appear on all four chips**, and 112 appear somewhere in the four.
+- **The set grows with the chip.** On the newest build read for each: 47 on A8, 61 on A9, 72 on
+  A10, 78 on A11.
+- **It is stable inside an era and moves at an iOS transition, not at every build.** n61ap is 47
+  on 11.4.1, on 12.4.1 and on 12.5.8, the same 47 fields each time. n71ap and n71map are 52 on
+  11.4.1 and 12.4.1, then 61 on 15.8.8.
+- **The move is the same one on A9 and on A10**, which is what makes it an iOS change rather
+  than a chip change: ten fields appear (`ARNC`, `AROC`, `ARXC`, `ARXN`, `GRNC`, `GRXC`, `GRXN`,
+  `MdlC`, `rpcp`, and `CFG#/0x40,zeroes/0x40`) and one goes (`CFG#/0x20,zeroes/0x20`), on both
+  chips, at the boundary between the iOS 12/13 builds and the iOS 15 one. The A8 never received
+  it, because the A8 stops at iOS 12.
+- **A11 shows the tail of the same story.** On d22ap, 14.8 already carries most of those ten, so
+  14.8 to 16.7.16 adds only `Coor` and `rpcp`.
+- **The two dies of one chip carry the same list in every build read.** n71ap and n71map are
+  identical, as are d10ap and d101ap, and d22ap and d221ap. They are still kept as separate
+  files, because a board is a board and the next build may not agree.
+- **One IPSW can carry several boards.** The 4.7-inch restores carry three or four boards each:
+  11.4.1 and 12.4.1 carry n61ap, n71ap and n71map; 13.7 carries d10ap, d101ap, d20ap and d201ap;
+  15.8.8 carries n71ap, n71map, d10ap and d101ap. So the model an IPSW is named for is not the
+  model a board belongs to, and every file records both.
+- **30 fields appear on all four chips**, and 112 appear somewhere across them.
 
 ## What this is not
 
@@ -77,5 +91,6 @@ version, the build and the IPSW it was read from. `index.json` is the same table
 
 ## Limits
 
-Two iOS versions for A10 and A11, one for A8 and A9, one model per chip. Older or newer builds
-of the same board may carry a different set, as the 13.7 to 15.8.8 comparison shows.
+Three builds for A8, three for A9, two for A10 and two for A11, one model per chip. A board that
+was never shipped on any of those models is not here at all, and a build older or newer than the
+ones listed may carry a different set, as the 12/13 to 15 comparison shows.

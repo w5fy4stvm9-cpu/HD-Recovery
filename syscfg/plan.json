@@ -6,10 +6,22 @@
   "ipsw": "https://updates.cdn-apple.com/2026WinterFCS/fullrestores/047-28352/B80B4A86-C206-4C4F-8D35-65579694AEE9/iPhone_4.7_12.5.8_16H88_Restore.ipsw"
  },
  {
+  "model": "iPhone7,2",
+  "ios": "11.4.1",
+  "build": "15G77",
+  "ipsw": "https://updates.cdn-apple.com/2018/ios/091-74855-20180709-81396E0E-7C1C-11E8-A003-A75B544C24EB/iPhone_4.7_11.4.1_15G77_Restore.ipsw"
+ },
+ {
   "model": "iPhone8,1",
   "ios": "15.8.8",
   "build": "19H422",
   "ipsw": "https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77510/5D4563BF-445C-4D8D-AF56-0BAC336265F3/iPhone_4.7_15.8.8_19H422_Restore.ipsw"
+ },
+ {
+  "model": "iPhone8,1",
+  "ios": "12.4.1",
+  "build": "16G102",
+  "ipsw": "https://updates.cdn-apple.com/2019SummerFCS/fullrestores/061-05179/A45E35B2-C4E7-11E9-9918-19610AD8B7A1/iPhone_4.7_12.4.1_16G102_Restore.ipsw"
  },
  {
   "model": "iPhone9,1",
