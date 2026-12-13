@@ -94,8 +94,12 @@ def _row(item):
             'action': item['action'], 'traces': item['traces'], 'source': item['source']}
 
 
-def lookup(value, series=''):
-    """What the workbook says about one sensor-array value, for one series when it is known."""
+def lookup(value, series='', model_known=True):
+    """What the workbook says about one sensor-array value, for one series when it is known.
+
+    When the phone's ProductType is not in the map at all, the code alone is all that is known:
+    only the rows the workbook marks universal come back, never another series' part.
+    """
     try:
         number = int(value)
     except (TypeError, ValueError):
@@ -119,10 +123,18 @@ def lookup(value, series=''):
     answer['code'] = rows[0]['code']
     notes = [item for item in rows if item['series'] == 'MODEL-DEPENDENT']
     scoped = [item for item in rows if item['series'] != 'MODEL-DEPENDENT']
-    chosen = [item for item in scoped if item['series'] == series] if series else scoped
-    if series and not chosen:
-        chosen = scoped
-        answer['caution'] = 'series-not-in-table'
+    if not model_known:
+        # The model is not in the reference. Say that, keep the universal rows the code
+        # carries on its own, and name no series-specific part at all.
+        answer['state'] = 'model-unknown'
+        answer['model_unknown'] = True
+        chosen = [item for item in scoped if item['series'] == 'Universal (13+)']
+        notes = []
+    else:
+        chosen = [item for item in scoped if item['series'] == series] if series else scoped
+        if series and not chosen:
+            chosen = scoped
+            answer['caution'] = 'series-not-in-table'
     groups = {}
     for item in chosen:
         groups.setdefault(item['series'], []).append(item)
@@ -151,6 +163,8 @@ def lookup(value, series=''):
         answer['state'] = 'contested'
     elif answer['series']:
         answer['state'] = 'ready'
+    elif answer['state'] == 'model-unknown':
+        pass                      # keep the flag: the code is known, the phone is not
     else:
         answer['state'] = 'contested' if answer['notes'] else 'unknown'
     return answer
@@ -195,9 +209,11 @@ def analyse(text, product=''):
     """Every layer the log carries, each answered by its own table."""
     layers = route(text)
     series = series_for(product) or series_for(text)
-    answer = {'series': series, 'sensor': [], 'iboot': [], 'named': [], 'contested': []}
+    model_known = bool(series) or not str(product or '').strip()
+    answer = {'series': series, 'model_unknown': not model_known,
+              'sensor': [], 'iboot': [], 'named': [], 'contested': []}
     for value in layers['sensor']:
-        answer['sensor'].append(lookup(value, series))
+        answer['sensor'].append(lookup(value, series, model_known))
     for value in layers['iboot']:
         answer['iboot'].append({'value': value,
                                 'note': 'iBoot panic numbers are a separate table and are not sensor codes.'})

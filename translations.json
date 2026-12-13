@@ -9207,6 +9207,14 @@
    "es": "Los comandos de la consola están en inglés.",
    "pt": "Os comandos do console estão em inglês.",
    "vi": "Các lệnh trong bảng điều khiển bằng tiếng Anh."
+  },
+  "Модель не найдена в справочнике: показан только сам код, без детали.": {
+   "en": "This model is not in the reference: only the code itself is shown, with no part.",
+   "zh": "该机型不在参考资料中：仅显示代码本身，不给部件。",
+   "ar": "هذا الطراز غير موجود في المرجع: يظهر الكود وحده دون أي قطعة.",
+   "es": "Este modelo no está en la referencia: solo se muestra el código, sin pieza.",
+   "pt": "Este modelo não está na referência: apenas o código é mostrado, sem peça.",
+   "vi": "Mẫu máy này không có trong tài liệu tham chiếu: chỉ hiện mã, không nêu linh kiện."
   }
  }
 }

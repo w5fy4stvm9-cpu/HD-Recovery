@@ -132,6 +132,22 @@ class TestData(unittest.TestCase):
             self.assertTrue(answer['unmapped']['action'], row['code'])
             self.assertEqual(answer['unmapped']['action'], row['action'], row['code'])
 
+    def test_a_model_outside_the_map_gets_no_part(self):
+        """A ProductType the workbook has never seen must not inherit another series' part.
+        The answer names the code and says the model is unknown; it names no component."""
+        answer = panicsensors.analyse('SMC PANIC - ASSERTION FAILED: SMC BSC failure sensor array : 0x0 0x600000',
+                                      'iPhone19,1')
+        self.assertTrue(answer['model_unknown'])
+        self.assertEqual(answer['series'], '')
+        card = answer['sensor'][0]
+        self.assertEqual(card['state'], 'model-unknown')
+        self.assertEqual(card['series'], [])
+        self.assertFalse(card['contested'])
+        known = panicsensors.analyse('SMC PANIC - ASSERTION FAILED: SMC BSC failure sensor array : 0x0 0x600000',
+                                     'iPhone18,1')
+        self.assertFalse(known['model_unknown'])
+        self.assertTrue(known['sensor'][0]['series'])
+
     def test_the_module_cannot_reach_the_restore_path(self):
         from pathlib import Path
         source = Path(panicsensors.__file__).read_text(encoding='utf-8')
