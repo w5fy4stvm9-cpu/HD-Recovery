@@ -331,6 +331,27 @@ with sync_playwright() as pw:
     # The mode read has to reach the card: the action stores its reading under tools.mode,
     # the pill names the mode, and the pull button is never a dead control that says
     # nothing. A booted phone is the only kind this card is for, so it is the case tested.
+    # A theme is only done when no text sits on its own colour. This walks every visible
+    # text node on the three pages a technician lives on, in both themes, and compares the
+    # computed colour with the surface behind it. A gradient background counts as a surface
+    # of its own, so it is skipped rather than reported as a false positive.
+    p.evaluate("window.__contrastScan=(sel)=>{const root=document.querySelector(sel)||document.body;"
+               "const parse=c=>{const m=c.match(/rgba?\\(([^)]+)\\)/);if(!m)return null;const v=m[1].split(',').map(Number);return {r:v[0],g:v[1],b:v[2],a:v.length>3?v[3]:1}};"
+               "const lum=c=>{const f=x=>{x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4)};return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b)};"
+               "const eff=el=>{let n=el;while(n){const cs=getComputedStyle(n);if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;const bg=parse(cs.backgroundColor);if(bg&&bg.a>0.5)return bg;n=n.parentElement}return {r:255,g:255,b:255,a:1}};"
+               "const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
+               "while(w.nextNode()){const t=w.currentNode.textContent.trim();if(!t)continue;const el=w.currentNode.parentElement;if(!el)continue;"
+               "const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;"
+               "const fg=parse(cs.color);const bg=eff(el);if(!fg||!bg)continue;const a=lum(fg),b=lum(bg);const ratio=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);"
+               "if(ratio<1.6)bad.push(t.slice(0,40)+' :: '+ratio.toFixed(2))}return bad}")
+    for _theme in ('dark', 'light'):
+        p.evaluate("t=>{document.documentElement.dataset.theme=t}", _theme)
+        for _page in ('dashboard', 'panic', 'logcheck'):
+            p.locator('[data-page=%s]' % _page).click(); p.wait_for_timeout(350)
+            _bad = p.evaluate("window.__contrastScan('[data-view=%s]')" % _page)
+            assert _bad == [], (_theme, _page, _bad)
+    p.evaluate("document.documentElement.dataset.theme='dark'")
+    p.locator('[data-page=dashboard]').click()
     pick_language(p, 'en')
     import tempfile as _tf
     from unittest.mock import patch as _patch

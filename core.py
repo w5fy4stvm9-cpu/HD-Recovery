@@ -259,10 +259,10 @@ def mode_error(found,needed='recovery'):
     return ModeError(mode_refusal(found,needed),found)
 
 
-def booted(root):
+def booted(root,timeout=20):
     """True when a booted phone answers on usbmux. Only asked after irecovery found nothing."""
     try:
-        rc,out=command([Path(root)/'deps/bin/idevice_id.exe','-l'],env_for(root),20)
+        rc,out=command([Path(root)/'deps/bin/idevice_id.exe','-l'],env_for(root),timeout)
     except (OSError,ValueError,subprocess.SubprocessError):
         return False
     return rc==0 and any(re.fullmatch(r'[0-9a-fA-F-]{20,50}',x.strip()) for x in out.split())
@@ -283,7 +283,7 @@ def pwnd_tag(out):
     return re.sub(r'[^A-Za-z0-9._-]','',(m.group(1) if m else '').strip())[:40]
 
 
-def attached_state(root):
+def attached_state(root,timeout=20):
     """(mode, pwnd) for the phone attached now.
 
     The engine check comes first: without irecovery nothing was read, and reporting
@@ -292,13 +292,13 @@ def attached_state(root):
     if not (Path(root)/'deps/bin/irecovery.exe').is_file():
         return ('noengine','')
     try:
-        rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),20)
+        rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),timeout)
     except (OSError,ValueError,subprocess.SubprocessError):
         rc,out=1,''
     if rc==0:
         m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out)
         if m:return (mode_name(m.group(1)),pwnd_tag(out))
-    return ('booted' if booted(root) else 'absent','')
+    return ('booted' if booted(root,timeout) else 'absent','')
 
 
 def attached_mode(root):

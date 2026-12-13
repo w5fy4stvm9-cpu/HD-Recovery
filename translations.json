@@ -10949,12 +10949,12 @@
       "vi": "Tệp mở từ đĩa"
     },
     "Движок не подготовлен: без irecovery режим телефона не прочитать. Подготовьте движок и нажмите «Проверить снова».": {
-      "en": "The engine is not prepared: without irecovery the phone mode cannot be read. Prepare the engine and press \"Check again\".",
-      "zh": "引擎未准备：没有 irecovery 无法读取手机模式。请准备引擎后按“重新检查”。",
-      "ar": "المحرّك غير مُجهّز: بدون irecovery لا يمكن قراءة وضع الهاتف. جهّز المحرّك واضغط «أعد الفحص».",
-      "es": "El motor no está preparado: sin irecovery no se puede leer el modo del teléfono. Prepare el motor y pulse \"Comprobar de nuevo\".",
-      "pt": "O motor não está preparado: sem o irecovery não é possível ler o modo do telefone. Prepare o motor e prima \"Verificar de novo\".",
-      "vi": "Bộ máy chưa sẵn sàng: không có irecovery thì không đọc được chế độ điện thoại. Hãy chuẩn bị bộ máy và nhấn \"Kiểm tra lại\"."
+      "en": "The engine is not prepared: without irecovery the phone mode cannot be read. Press \"Prepare / check\" on the engine page, then \"Check again\".",
+      "zh": "引擎未准备：没有 irecovery 无法读取手机模式。请在引擎页面按“准备 / 检查”，然后按“再次检查”。",
+      "ar": "المحرّك غير مُجهّز: بدون irecovery لا يمكن قراءة وضع الهاتف. اضغط «تهيئة / تحقّق» في صفحة المحرّك، ثم «أعد الفحص».",
+      "es": "El motor no está preparado: sin irecovery no se puede leer el modo del teléfono. Pulse \"Preparar / comprobar\" en la página del motor y luego \"Comprobar de nuevo\".",
+      "pt": "O motor não está preparado: sem o irecovery não é possível ler o modo do telefone. Carregue em \"Preparar / verificar\" na página do motor e depois em \"Verificar de novo\".",
+      "vi": "Bộ máy chưa được chuẩn bị: không có irecovery thì không đọc được chế độ điện thoại. Nhấn \"Chuẩn bị / kiểm tra\" ở trang bộ máy, sau đó nhấn \"Kiểm tra lại\"."
     },
     "pwned DFU": {
       "en": "pwned DFU",
@@ -11187,6 +11187,14 @@
       "es": "iOS cargado",
       "pt": "iOS carregado",
       "vi": "iOS đã được nạp"
+    },
+    "Область работы": {
+      "en": "Scope",
+      "zh": "范围",
+      "ar": "نطاق العمل",
+      "es": "Ámbito",
+      "pt": "Âmbito",
+      "vi": "Phạm vi"
     }
   }
 }

@@ -56,7 +56,7 @@ class Studio:
         self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
-        self._watch=None;self._watch_stop=False
+        self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
@@ -94,6 +94,7 @@ class Studio:
         self._plan=None; self._standard_plan=None; self._result=''; self._progress=None; self._fw=''
     def state(self,after=0):
         with self._lock:
+            self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
             return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
@@ -860,25 +861,37 @@ class Studio:
     # How often the watcher asks the engine what is attached. The probe itself can take
     # seconds on a machine with no phone, so a slow answer simply means the next tick is
     # late: the loop never starts a second probe on top of a running one.
-    WATCH_SECONDS=2.5
+    WATCH_SECONDS=2.5      # a phone appearing must still feel instant
+    WATCH_MAX_SECONDS=10   # a machine with nothing plugged in must not pay for that
+    WATCH_PROBE_TIMEOUT=4  # hard stop per probe: command() kills the child on expiry
+    WATCH_IDLE_POLLS=6     # no state() for this many seconds means the window is hidden
 
     def _watch_loop(self):
+        misses=0
         while not self._watch_stop:
-            time.sleep(self.WATCH_SECONDS)
-            try:self._watch_tick()
-            except Exception:pass
+            delay=min(self.WATCH_SECONDS*(2**misses),self.WATCH_MAX_SECONDS)
+            time.sleep(delay)
+            try:reading=self._watch_tick()
+            except Exception:continue
+            # Nothing answered: wait longer next time. Anything answered: back to instant.
+            misses=0 if (reading or {}).get('mode') not in ('absent','noengine') else misses+1
 
     def _watch_tick(self):
+        """One reading of the device line. Never spawns anything without a prepared engine."""
         """One reading of the device line. Never spawns anything without a prepared engine."""
         with self._lock:
             if self._busy:return
             root=self._paths['engine']
+            # The window polls state() about once a second while it is visible. A gap
+            # longer than a few seconds means it is hidden or minimised, and a probe is a
+            # spawned process: no reader, no probe.
+            if self._watch_last_state and time.time()-self._watch_last_state>self.WATCH_IDLE_POLLS:return None
         if not (Path(root)/'deps/bin/irecovery.exe').is_file():
             # No engine, no reading. Reporting "nothing on the bus" here would blame the
             # cable for a program that has not looked, which is the mistake this replaces.
             reading={'mode':'noengine','pwnd':''}
         else:
-            mode,pwnd=c.attached_state(root)
+            mode,pwnd=c.attached_state(root,self.WATCH_PROBE_TIMEOUT)
             reading={'mode':mode,'pwnd':pwnd}
         with self._lock:self._watch=reading
         return reading
