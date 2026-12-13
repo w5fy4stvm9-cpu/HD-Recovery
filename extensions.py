@@ -47,7 +47,10 @@ def panic_analysis(text):
     if not found: return {'recognized':False,'note':t('panicString не найден. Выберите отчёт panic-full .ips или текстовый файл.')}
     hints=[{'marker':marker,'hint':t(hint),'hint_key':hint} for marker,hint in PANIC_RULES if re.search(r'(?i)(?<!\w)'+re.escape(marker)+r'(?!\w)',panic)]
     sensors=re.findall(r'(?i)missing sensor\(s\)\s*:\s*([A-Za-z0-9_, -]{1,100})',panic)
-    return {'recognized':True,'product':product,'version':version,'hints':hints,'sensor_codes':sensors[:5],
+    # The log's own first line, so a page that cannot answer still says what it read
+    # instead of showing an empty card.
+    headline=' '.join(str(panic).split())[:180]
+    return {'recognized':True,'headline':headline,'product':product,'version':version,'hints':hints,'sensor_codes':sensors[:5],
             'sensors':panic_terms.decorate(panicsensors.analyse(panic,product),get_language()),
             'note':t('Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'),'note_key':'Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'}
 

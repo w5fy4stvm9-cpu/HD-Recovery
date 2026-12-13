@@ -178,7 +178,14 @@ def keyword(name):
     for item in data()['keywords']:
         head = item['keyword'].split('/')[0].strip().lower()
         if head and (head == wanted or head in wanted.split()):
-            return item
+            answer = dict(item)
+            # One workbook row names no part of its own: it says "Same as above", which is
+            # an instruction to the reader of the sheet, not a part. On screen it would be
+            # a part name that means nothing, so the row keeps its meaning and loses it.
+            if str(answer.get('part', '')).strip().lower().startswith('same as above'):
+                answer['part'] = ''
+                answer['part_refers_to_row'] = True
+            return answer
     return None
 
 

@@ -10031,6 +10031,14 @@
    "es": "Carpeta",
    "pt": "Pasta",
    "vi": "Thư mục"
+  },
+  "Ключ из журнала не найден в таблице: причину назвать нечем, и программа её не придумывает": {
+   "en": "The keyword in this log is not in the table: there is no cause to name, and the program will not invent one",
+   "zh": "日志中的关键字不在表中：无法给出原因，程序也不会凭空编造",
+   "ar": "الكلمة المفتاحية في هذا السجل غير موجودة في الجدول: لا يوجد سبب يمكن ذكره، والبرنامج لا يختلق سببًا",
+   "es": "La palabra clave de este registro no está en la tabla: no hay causa que nombrar y el programa no la inventa",
+   "pt": "A palavra-chave deste registro não está na tabela: não há causa a indicar e o programa não a inventa",
+   "vi": "Từ khóa trong nhật ký này không có trong bảng: không có nguyên nhân để nêu và chương trình không tự bịa ra"
   }
  }
 }

@@ -447,7 +447,9 @@ if((b.frames||[]).length){const d=document.createElement('div');d.className='boo
   const list=document.createElement('div');list.className='boot-worthy';for(const frame of b.frames){const s2=document.createElement('span');s2.className='ltr';const i2=document.createElement('bdi');i2.dir='ltr';i2.textContent=frame;s2.append(i2);list.append(s2)}d.append(list);box.append(d)}
 return box}
 function bootWorth(p){const box=document.createElement('div');box.className='boot-worthy';const rows=p.worth||[];
-if(!rows.length){box.className='';box.append(bootNote(T('Подозрительных строк нет')));return box}
+// Under a named fault an empty list is not news: the verdict above already says what
+// went wrong, and "no suspicious lines" beneath it reads like a contradiction.
+if(!rows.length){if(p.fault)return document.createDocumentFragment();box.className='';box.append(bootNote(T('Подозрительных строк нет')));return box}
 for(const row of rows){const b=document.createElement('button');b.textContent=row.text||'';
   b.title=row.kind||'';b.onclick=()=>bootJump(row.line);box.append(b)}
 return box}
@@ -677,8 +679,17 @@ for(const item of a.iboot||[]){const line=document.createElement('div');line.cla
 line.append(document.createTextNode(T('Номер iBoot panic — другая таблица, к сенсорам не относится')+': '));
 line.append(ltrValue(String(item.value)));box.append(line)}
 for(const item of a.named||[]){const meta=document.createDocumentFragment();
-meta.append(item.known?ltrPhrase(item.part_l10n||item.part):document.createTextNode(T('Код не найден в таблице сенсоров')));if(item.part_l10n)meta.append(englishLine(item.part));box.append(sensorRow(item.name,meta))}
-for(const item of a.contested||[])box.append(contestedCard(item))}
+// A row that names no part of its own still carries the workbook's own next step; a row
+// with neither says so rather than showing an empty line.
+const part=item.part_l10n||item.part||'';
+if(part)meta.append(ltrPhrase(part));
+else if(item.action)meta.append(document.createTextNode(item.action));
+else meta.append(document.createTextNode(T('Ключ из журнала не найден в таблице: причину назвать нечем, и программа её не придумывает')));
+if(item.part_l10n)meta.append(englishLine(item.part));box.append(sensorRow(item.name,meta))}
+for(const item of a.contested||[])box.append(contestedCard(item))
+const empty=!(a.sensor||[]).length&&!(a.named||[]).length&&!(a.contested||[]).length&&!(a.iboot||[]).length;
+if(empty){if(r.headline){const q=document.createElement('div');q.className='small';q.append(ltrText(r.headline));box.append(q)}
+  box.append(errorLine(T('Ключ из журнала не найден в таблице: причину назвать нечем, и программа её не придумывает'),'notice'))}}
 async function readAccounts(){const password=document.getElementById('backup-password');const box=document.querySelector('[data-accounts-result]');if(!api()||!box)return;
 const folder=(state&&state.paths&&state.paths.backup)||'';
 if(!folder){box.replaceChildren(logLine(T('Сначала выберите папку копии'),'small'));return}
