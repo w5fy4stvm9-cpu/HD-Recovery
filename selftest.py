@@ -28,6 +28,11 @@ def run_selftest(output: Path):
         walk=logcheck.walk('Checkpoint FAILURE id: 0x6A6 result=100: failed to install splat\n','en')
         c.require(walk['stopped']['code']=='0x06A6','Checkpoint data does not answer')
         report['checks']['checkpoints']=True
+        import bootlog
+        console=bootlog.read('[02:28:42.0145-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0400] umask\n'
+                             'd64e4ac4ef51039:2227\n')
+        c.require(console['lines'][0]['code']=='0x0400' and len(console['lines'])==1,'The boot console parser does not answer')
+        report['checks']['boot_console']=len(console['lines'])
         import backupdata, commands
         try:
             backupdata.collect(Path(tempfile.gettempdir())/'hd-recovery-not-a-backup')

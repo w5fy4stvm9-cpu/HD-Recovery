@@ -9,7 +9,7 @@
 
 A local Windows tool for an iPhone that stays in Recovery mode after an update failed because the storage filled up (error `-100` or `install_splat`). It recalculates the `Cryptex1,SystemOS` size and restarts the update without erasing the device, so iOS can free the space itself and finish the update.
 
-Alongside that, it reads Apple and 3uTools restore logs and writes a note for each error it finds, and it includes a panic analyzer, IPSW management, encrypted backups for devices it can read, and a local session history.
+Alongside that, it reads Apple and 3uTools restore logs and writes a note for each error it finds, and it includes a panic analyzer, a boot terminal that reads the phone's own console, IPSW management, encrypted backups for devices it can read, and a local session history.
 
 > **Your data is not guaranteed.** An update writes to the device, and iOS may clear caches, photos, emails and apps while it frees space. The tool does not bypass the passcode, Activation Lock or Apple signing. Take a backup before any step, and if the data has no other copy, talk to a specialist first.
 

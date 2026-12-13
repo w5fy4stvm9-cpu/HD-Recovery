@@ -58,21 +58,21 @@ with sync_playwright() as pw:
     except Exception as exc:
         raise SystemExit('test_ui: could not start Chromium. Run: python -m playwright install chromium\n'+str(exc).splitlines()[0])
     p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export}
+    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export,'browse':s.browse,'boot_attach':s.boot_attach,'boot_state':s.boot_state,'boot_clear':s.boot_clear,'boot_watch':s.boot_watch}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
-    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export','browse','boot_attach','boot_state','boot_clear','boot_watch'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     p.wait_for_function("document.querySelector('[data-val=device]').textContent==='Not connected'")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
-    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
+    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','boot','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
     # Every page carries the mark its own danger justifies, and the mark is drawn:
     # a red square for the pages that erase, an amber triangle for the ones that
     # change the phone, nothing for the ones that only read.
     expected_risk={'recovery':'wipe','dashboard':'wipe','console':'change','toolbox':'change','standard':'change'}
     for key in ['dashboard','device','firmware','logs','recovery','settings','diagnostics','panic','errors',
-                'logcheck','console','toolbox','apps','backup','center','history','updates','standard']:
+                'logcheck','boot','console','toolbox','apps','backup','center','history','updates','standard']:
         want=expected_risk.get(key,'read')
         got=p.evaluate("(k)=>{const n=document.querySelector('.nav[data-page='+k+']');const cs=getComputedStyle(n,'::before');"
                        "return {risk:n.dataset.risk, drawn:cs.content!=='none'&&cs.content!=='normal', shape:'polygon'===cs.clipPath.slice(0,7)?'triangle':(cs.borderRadius==='1px'?'square':'other')}}", key)
@@ -172,6 +172,38 @@ with sync_playwright() as pw:
     assert 'Exported' in exported and 'Call history' in exported, exported
     assert list(Path(_tmp.name).glob('backup-*/sms/sms.json')) and list(Path(_tmp.name).glob('backup-*/calls/calls.json'))
     assert p.locator('[data-restore]').first.is_disabled(), 'exporting a backup must not unlock a restore'
+    # Boot terminal: a real capture reads as lines, the counted noise stays out of the
+    # view, and a line written to the file after the attach appears on its own.
+    capture=Path(_tmp.name)/'capture.log'
+    capture.write_text((c.BASE/'tests'/'boot_corpus'/'restore-iphone11-ramdisk.log').read_text(encoding='utf-8'),encoding='utf-8')
+    p.locator('[data-page=boot]').click()
+    assert p.locator('[data-view=boot]').is_visible()
+    p.evaluate("window.pywebview.api.browse=async()=>window.bridge('boot_attach',["+repr(str(capture))+"]);"
+               "window.pywebview.api.boot_state=(a)=>window.bridge('boot_state',[a]);"
+               "window.pywebview.api.boot_clear=()=>window.bridge('boot_clear',[]);"
+               "window.pywebview.api.boot_watch=(v)=>window.bridge('boot_watch',[v])")
+    p.locator('[data-browse=capture]').click()
+    p.wait_for_selector('.boot-line')
+    assert p.locator('.boot-line').count()>500, p.locator('.boot-line').count()
+    term=p.locator('[data-boot-out]').inner_text()
+    assert 'restore-step-ids' not in term, 'a counted noise line reached the view'
+    assert 'CHECKPOINT FAILURE' in term, term[-300:]
+    facts=p.locator('[data-boot-summary]').inner_text()
+    assert '0x0634' in facts and '552' in facts, facts
+    with capture.open('a',encoding='utf-8') as handle:
+        handle.write('Entering recovery mode, starting command prompt\n')
+    p.wait_for_function("document.querySelector('[data-boot-out]').textContent.includes('Entering recovery mode, starting command prompt')",timeout=8000)
+    p.locator('[data-boot-clear]').click()
+    p.wait_for_function("document.querySelectorAll('.boot-line').length===0")
+    assert p.locator('[data-restore]').first.is_disabled(), 'the terminal must not unlock a restore'
+    # Arabic: the panel pins its own direction, so a Latin console line stays in order.
+    pick_language(p, 'ar')
+    p.wait_for_function("document.documentElement.dir==='rtl'")
+    p.locator('[data-page=boot]').click(); p.wait_for_timeout(400)
+    direction=p.evaluate("(()=>{const c=document.querySelector('[data-boot-out]');return c?getComputedStyle(c).direction:null})()")
+    assert direction=='ltr', direction
+    pick_language(p, 'en')
+    p.wait_for_function("document.documentElement.dir==='ltr'")
     # Arabic: every run of digits and Latin identifiers must sit in its own LTR isolation,
     # or the bidi algorithm reorders a phone number and the technician reads it wrong.
     p.evaluate("window.__bidiLeaks=(sel)=>{const root=document.querySelector(sel);if(!root)return ['no such element: '+sel];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
@@ -288,4 +320,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()
-print('UI integration: PASS — 17 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')
+print('UI integration: PASS — 18 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')

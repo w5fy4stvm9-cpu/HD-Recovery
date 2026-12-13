@@ -35,7 +35,7 @@ class TestCatalog(unittest.TestCase):
 
     def test_every_string_shown_by_code_is_in_the_catalog(self):
         missing = []
-        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py', 'logcheck.py'):
+        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py', 'logcheck.py', 'bootlog.py'):
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Call):
@@ -104,7 +104,7 @@ class TestCatalog(unittest.TestCase):
     def test_every_data_string_in_the_new_readers_is_in_the_catalog(self):
         """The backup reader and the console carry keys, not sentences."""
         missing = []
-        for name in ('backupdata.py', 'backupdata_types.py', 'commands.py'):
+        for name in ('backupdata.py', 'backupdata_types.py', 'commands.py', 'bootlog.py'):
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Constant) or not isinstance(node.value, str):

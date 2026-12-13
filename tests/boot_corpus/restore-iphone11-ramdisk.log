@@ -1,0 +1,1845 @@
+[02:28:42.0125-GMT]{3>6} CHECKPOINT NOTICE: Image4 device: AP nonce clearable
+entering ramrod_clear_ap_nonce
+[02:28:42.0136-GMT]{3>6} CHECKPOINT NOTICE: AP nonce consumed
+[02:28:42.0137-GMT]{3>6} CHECKPOINT NOTICE: Pre-existing NVRAM variable: auto-boot=false
+[02:28:42.0137-GMT]{3>6} CHECKPOINT NOTICE: Pre-existing NVRAM variable: restore-outcome=initial_monitor_no_return
+[02:28:42.0137-GMT]{3>6} CHECKPOINT PROGRESS: START (unknown) -> (initial_engine_no_return)
+[02:28:42.0137-GMT]{3>6} CHECKPOINT NOTICE: NVRAM access available on initial check
+restore-outcome = initial_engine_no_return
+executing /usr/sbin/nvram restore-outcome=initial_engine_no_return
+[02:28:42.0145-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0400] umask
+restore-step-ids = {0x11030400:1}
+restore-step-names = {0x11030400:umask}
+restore-step-uptime = 1
+restore-step-user-progress = -1
+[02:28:42.0145-GMT]{3>6} CHECKPOINT END: MAIN:[0x0400] umask
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = -1
+[02:28:42.0145-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0402] setvbuf
+restore-step-ids = {0x11030402:2}
+restore-step-names = {0x11030402:setvbuf}
+restore-step-uptime = 1
+restore-step-user-progress = -1
+[02:28:42.0145-GMT]{3>6} CHECKPOINT END: MAIN:[0x0402] setvbuf
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = -1
+[02:28:42.0145-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0403] kernel_logger_thread
+restore-step-ids = {0x11030403:3}
+restore-step-names = {0x11030403:kernel_logger_thread}
+restore-step-uptime = 1
+restore-step-user-progress = -1
+[02:28:42.0146-GMT]{3>6} CHECKPOINT END: MAIN:[0x0403] kernel_logger_thread
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = -1
+[02:28:42.0146-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0406] set_progress_0
+restore-step-ids = {0x11030406:4}
+restore-step-names = {0x11030406:set_progress_0}
+restore-step-uptime = 1
+restore-step-user-progress = -1
+found display: primary
+Will use display primary
+Display state is 1
+display-boot-rotation = 0
+display-scale = 2
+display-rotation = 0
+Using product_suffix of iphone
+found applelogo at /usr/share/progressui/applelogo@1792~iphone.tga
+display: 828 x 1792
+Progress Bar Y offset at 112, display class -1
+powering on display
+ramrod_display_set_granular_progress_forced: 0.000000
+[02:28:42.0154-GMT]{3>6} CHECKPOINT END: MAIN:[0x0406] set_progress_0
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0154-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0407] start_gasgauge_thread
+restore-step-ids = {0x11030407:5}
+restore-step-names = {0x11030407:start_gasgauge_thread}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0154-GMT]{3>6} CHECKPOINT WARNING: MAIN:[0x0407] gasgauge_start_update_thread failed: -1
+[02:28:42.0154-GMT]{3>6} CHECKPOINT END: MAIN:[0x0407] start_gasgauge_thread
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-warnings = {0x11060407:{0:"gasgauge_start_update_thread failed: -1"}}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0155-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0408] listen_for_log_client
+restore-step-ids = {0x11030408:6}
+restore-step-names = {0x11030408:listen_for_log_client}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0155-GMT]{3>6} CHECKPOINT END: MAIN:[0x0408] listen_for_log_client
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0155-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x040D] create_listen_socket
+restore-step-ids = {0x1103040D:7}
+restore-step-names = {0x1103040D:create_listen_socket}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0155-GMT]{3>6} CHECKPOINT END: MAIN:[0x040D] create_listen_socket
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0155-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0404] update_root_mount
+restore-step-ids = {0x11030404:8}
+restore-step-names = {0x11030404:update_root_mount}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0156-GMT]{3>6} CHECKPOINT END: MAIN:[0x0404] update_root_mount
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0156-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x0405] disable_watchdog
+restore-step-ids = {0x11030405:9}
+restore-step-names = {0x11030405:disable_watchdog}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0156-GMT]{3>6} CHECKPOINT END: MAIN:[0x0405] disable_watchdog
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+[02:28:42.0156-GMT]{3>6} CHECKPOINT BEGIN: MAIN:[0x040E] enable_usb
+restore-step-ids = {0x1103040E:10}
+restore-step-names = {0x1103040E:enable_usb}
+restore-step-uptime = 1
+restore-step-user-progress = 0
+waiting for matching IOKit service: {
+    IOProviderClass = AppleUSBDeviceMux;
+}
+[02:28:48.0198-GMT]{3>6} CHECKPOINT END: MAIN:[0x040E] enable_usb
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 7
+restore-step-user-progress = 0
+waiting for host to trigger start of restore [timeout of 120 seconds]
+recv(9, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(9, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(10, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(13, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(15, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(16, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(13, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(9, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(13, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(10, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(14, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+unrecognized key 'BootArgs' in value query
+failed to handle value query for key 'BootArgs', sending back empty response
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+unrecognized key 'MarketingPartNumber' in value query
+failed to handle value query for key 'MarketingPartNumber', sending back empty response
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(12, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+[02:28:52.0792-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0600] client_protocol_version
+restore-step-ids = {0x11030600:11}
+restore-step-names = {0x11030600:client_protocol_version}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+client protocol version 15
+[02:28:52.0793-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0600] client_protocol_version
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0794-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0601] copy_restore_options
+restore-step-ids = {0x11030601:12}
+restore-step-names = {0x11030601:copy_restore_options}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+unable to open /usr/local/share/restore//options.n104.plist: No such file or directory
+0: NSPOSIXErrorDomain/2: create_dictionary_from_plist: unable to open plist
+unable to open /usr/local/share/restore//options.plist: No such file or directory
+0: NSPOSIXErrorDomain/2: create_dictionary_from_plist: unable to open plist
+*** UUID 9C66BD8E-CDBA-442C-BCE3-9E9A41CD6F1C ***
+Restore options:
+	UUID                           => <CFString 0x108a070f0 [0x1028981b8]>{contents = "9C66BD8E-CDBA-442C-BCE3-9E9A41CD6F1C"}
+	CreateFilesystemPartitions     => <CFBoolean 0x102899c00 [0x1028981b8]>{value = true}
+[02:28:52.0797-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0601] copy_restore_options
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0797-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0655] is_host_compatible
+restore-step-ids = {0x11030655:13}
+restore-step-names = {0x11030655:is_host_compatible}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+Checkpoint engine recorder path set to /mnt5
+[02:28:52.0798-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0655] is_host_compatible
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0799-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0604] set_weight_from_options
+restore-step-ids = {0x11030604:14}
+restore-step-names = {0x11030604:set_weight_from_options}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0800-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0604] set_weight_from_options
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0801-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x068F] libauthinstall_callback
+restore-step-ids = {0x1103068F:15}
+restore-step-names = {0x1103068F:libauthinstall_callback}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0804-GMT]{3>6} CHECKPOINT END: RESTORED:[0x068F] libauthinstall_callback
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0804-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0608] device_has_hoover
+restore-step-ids = {0x11030608:16}
+restore-step-names = {0x11030608:device_has_hoover}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0807-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0608] device_has_hoover
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0807-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x060B] update_ticket
+restore-step-ids = {0x1103060B:17}
+restore-step-names = {0x1103060B:update_ticket}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+entering ramrod_ticket_update_verify
+looking up boot manifest hash
+device tree ticket_hash: FB2573B04BE7D067DFB2A663F5D1B67F8994C3E8074FFCF488FC28839B48EB5600CCEE8A063415F22030AE3383E2A9F7
+crypto-hash-method found. Using SHA2-384
+computed ticket_hash   : FB2573B04BE7D067DFB2A663F5D1B67F8994C3E8074FFCF488FC28839B48EB5600CCEE8A063415F22030AE3383E2A9F7
+received valid ticket (8656 bytes)
+[02:28:52.0812-GMT]{3>6} CHECKPOINT END: RESTORED:[0x060B] update_ticket
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0812-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x060D] wait_for_storage
+restore-step-ids = {0x1103060D:18}
+restore-step-names = {0x1103060D:wait_for_storage}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+entering wait_for_storage_device
+ramrod_display_set_granular_progress_forced: 0.000000
+Searching for NAND service
+Searching for NAND service
+Found NAND service: AppleANS2CGNVMeController
+NAND initialized. Waiting for devnode.
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+[02:28:52.0823-GMT]{3>6} CHECKPOINT END: RESTORED:[0x060D] wait_for_storage
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+[02:28:52.0824-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x060E] update_NAND_firmware
+restore-step-ids = {0x1103060E:19}
+restore-step-names = {0x1103060E:update_NAND_firmware}
+restore-step-uptime = 11
+restore-step-user-progress = 0
+ramrod_display_set_granular_progress_forced: 0.000000
+entering update_NAND
+executing /usr/bin/nvmefwupdater --query
+recv(14, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(14, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(14, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(14, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+recv(14, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+S4E/0000001102019315.pak
+NAND update file: "/usr/standalone/firmware/S4E/0000001102019315.pak"
+executing /usr/bin/nvmefwupdater --validate /usr/standalone/firmware/S4E/0000001102019315.pak
+s4e-bfh-params: 50555746 001C0001 004080D9 004080DB 004080DD 004280E6 004680EB 805080EC 030080FF 00060002 100108A8 
+Performing BFH OFW stage...
+set_pci_port_state: result=0
+set_pci_port_state: result=0
+returning Regular Update Required
+executing /usr/bin/nvmefwupdater --update /usr/standalone/firmware/S4E/0000001102019315.pak
+Downloading FW...
+Activating FW...
+Successfully updated FW...
+executing /usr/bin/nvmefwupdater --sendtunabletables
+BFH params: tunable-table-bundle - Property wasn't found
+nvmeupdater error: device tree entry not found. (IODeviceTree:/arm-io/ans2)
+Error - failed to read tunable table bundle file property
+nvmefwupdater was unable to find the tunable table bundle name in the device tree
+[02:28:59.0735-GMT]{3>6} CHECKPOINT END: RESTORED:[0x060E] update_NAND_firmware
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+[02:28:59.0736-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x060F] clear_remap_variable
+restore-step-ids = {0x1103060F:20}
+restore-step-names = {0x1103060F:clear_remap_variable}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+entering clear_remap_variable
+executing /usr/sbin/nvram -d enable-remap-mode
+Successfully deleted enable-remap-modeenable-remap-mode
+[02:28:59.0754-GMT]{3>6} CHECKPOINT END: RESTORED:[0x060F] clear_remap_variable
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+[02:28:59.0754-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x065C] print_nvram_variables
+restore-step-ids = {0x1103065C:21}
+restore-step-names = {0x1103065C:print_nvram_variables}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+ramrod_print_NVRAM_variables
+executing /usr/sbin/nvram -xp
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>auto-boot</key>
+	<data>
+	ZmFsc2U=
+	</data>
+	<key>backlight-level</key>
+	<data>
+	MTQyMQ==
+	</data>
+	<key>backlight-nits</key>
+	<data>
+	MHgwMGFhNzBhYg==
+	</data>
+	<key>boot-args</key>
+	<string></string>
+	<key>bootdelay</key>
+	<data>
+	MA==
+	</data>
+	<key>restore-outcome</key>
+	<data>
+	aW5pdGlhbF9lbmdpbmVfbm9fcmV0dXJu
+	</data>
+	<key>usbcfwflasherResult</key>
+	<data>
+	Tm8gZXJyb3Jz
+	</data>
+</dict>
+</plist>
+[02:28:59.0767-GMT]{3>6} CHECKPOINT END: RESTORED:[0x065C] print_nvram_variables
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+[02:28:59.0768-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0610] asp_nand_set_writable
+restore-step-ids = {0x11030610:22}
+restore-step-names = {0x11030610:asp_nand_set_writable}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+[02:28:59.0768-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0610] asp_nand_set_writable
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+[02:28:59.0768-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0613] find_filesystem_partitions
+restore-step-ids = {0x11030613:23}
+restore-step-names = {0x11030613:find_filesystem_partitions}
+restore-step-uptime = 18
+restore-step-user-progress = 0
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+device partitioning scheme is GPT
+APFS Container 'Container' /dev/disk0s1
+device is APFS formatted
+Captured preboot partition on main OS container 2
+find_filesystem_partitions: storage=/dev/disk0 container=/dev/disk0s1 system=/dev/disk0s1s1 data=/dev/disk0s1s2 baseband data=/dev/disk0s1s4 log= update=/dev/disk0s1s7 xart=/dev/disk0s1s3 hardware=/dev/disk0s1s5 scratch= preboot=/dev/disk0s1s6
+find_filesystem_partitions: recovery os container= volume= 
+[02:29:00.0172-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0613] find_filesystem_partitions
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 19
+restore-step-user-progress = 0
+[02:29:00.0172-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x067E] verify_storage_for_update
+restore-step-ids = {0x1103067E:24}
+restore-step-names = {0x1103067E:verify_storage_for_update}
+restore-step-uptime = 19
+restore-step-user-progress = 0
+[02:29:00.0173-GMT]{3>6} CHECKPOINT END: RESTORED:[0x067E] verify_storage_for_update
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 19
+restore-step-user-progress = 0
+[02:29:00.0173-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0609] load_sep_os
+restore-step-ids = {0x11030609:25}
+restore-step-names = {0x11030609:load_sep_os}
+restore-step-uptime = 19
+restore-step-user-progress = 0
+entering load_sep_os
+We should have an xART partition.
+device has xART volume - initializing gigalocker
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s3 /mnt7
+/dev/disk0s1s3 mounted on /mnt7
+xART mounted read-write
+entering ramrod_init_gigalocker
+We should have an xART partition.
+executing /usr/libexec/seputil --gigalocker-init
+seputil: Gigalocker file (/mnt7/4F999CFC-3BD6-5ADC-B871-5CCB0D70836A.gl) doesn't exist: No such file or directory
+seputil.c: Gigalocker initialization failed: -1
+seputil failure when attempting to init the gigalocker: 255
+gigalocker init failed, but ignoring failure for erase install
+device has sep - getting firmware
+entering copy_restore_sep
+got sep firmware - making call to load it
+entering ramrod_load_sep_os
+entering ramrod_execute_command_with_input_data: /usr/libexec/seputil (0x10ccf8000 - 8169293)
+executing /usr/libexec/seputil --restore -
+waiting for child to exit
+child exited
+exit status: 0
+entering ramrod_wait_for_sep_load
+executing /usr/libexec/seputil --ping
+seputil: ping failed
+executing /usr/libexec/seputil --ping
+seputil: ping failed
+executing /usr/libexec/seputil --ping
+SEP OS is booted
+entering ramrod_notify_sep_for_erase
+executing /usr/libexec/seputil --erase
+[02:29:05.0863-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0609] load_sep_os
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0863-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0693] preload_keys_for_fsck
+restore-step-ids = {0x11030693:26}
+restore-step-names = {0x11030693:preload_keys_for_fsck}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+Erase install, not preloading keys
+[02:29:05.0863-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0693] preload_keys_for_fsck
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0863-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0665] fsck_filesystems
+restore-step-ids = {0x11030665:27}
+restore-step-names = {0x11030665:fsck_filesystems}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+entering unmount_filesystems
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Preboot not mounted (unmount ignored)
+Skipping unmount of the update partition
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Hardware not mounted (unmount ignored)
+create_baseband_update_options: Got imeisv: 18
+baseband updater options = {
+    IMEISwVersion = 18;
+    autoSetupEnv = 0;
+    disablePing = 1;
+    restoredInternal = 0;
+}
+_baseband_update_requires_filesystems_once: querying baseband to determine if it requires system filesystem
+bbupdater: BEGIN: Command: requirePartitionMount
+bbupdater: 	cmdCopyRequirePartitionMount: supports flashless 1
+bbupdater: 	cmdCopyRequirePartitionMount: supports REFS 1
+bbupdater: END: Command: requirePartitionMount
+_baseband_update_requires_filesystems_once: query returned {
+    requestedBasebandFSPartitionMountSize = 10;
+    requireSystemPartitionMount = 1;
+    requireUserPartitionMount = 1;
+}
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Baseband Data not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Data not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+entering ramrod_shutdown_gigalocker
+We should have an xART partition.
+executing /usr/libexec/seputil --gigalocker-shutdown
+seputil failure when attempting to shutdown the gigalocker: 202
+xART unmounted
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+System not mounted (unmount ignored)
+Skipping fsck on erase install
+[02:29:05.0946-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0665] fsck_filesystems
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0946-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0614] mount_system_partition
+restore-step-ids = {0x11030614:28}
+restore-step-names = {0x11030614:mount_system_partition}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+entering mount_partition
+executing /sbin/mount_apfs -R -o rdonly /dev/disk0s1s1 /mnt1
+/dev/disk0s1s1 mounted on /mnt1
+System mounted read-only
+entering mount_partition
+executing /sbin/mount_apfs -R -o rdonly /dev/disk0s1s5 /mnt6
+/dev/disk0s1s5 mounted on /mnt6
+Hardware mounted read-only
+[02:29:05.0977-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0614] mount_system_partition
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0977-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0696] fix_cache_delete
+restore-step-ids = {0x11030696:29}
+restore-step-names = {0x11030696:fix_cache_delete}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+Skipping for erase install
+Done with restored_fix_cache_delete
+[02:29:05.0977-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0696] fix_cache_delete
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0977-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0654] read_previous_os_build_version
+restore-step-ids = {0x11030654:30}
+restore-step-names = {0x11030654:read_previous_os_build_version}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+ramrod_read_previous_os_build_version: previous OS version: 18B92 (user)
+[02:29:05.0981-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0654] read_previous_os_build_version
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0981-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0697] downgrade_check
+restore-step-ids = {0x11030697:31}
+restore-step-names = {0x11030697:downgrade_check}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0982-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0697] downgrade_check
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0982-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0615] copy_hardware_info
+restore-step-ids = {0x11030615:32}
+restore-step-names = {0x11030615:copy_hardware_info}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0982-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0615] copy_hardware_info
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+[02:29:05.0982-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0616] fdr_create
+restore-step-ids = {0x11030616:33}
+restore-step-names = {0x11030616:fdr_create}
+restore-step-uptime = 24
+restore-step-user-progress = 0
+restored_fdr_initialize: FDR is supported
+CryptoAcceleratorEncrypt: perform aes => 0 (kIOReturnSuccess)
+pseudo_ccrng_allocate: ccdrbg_init() -> 0
+CryptoGenerateRSAKeys: ccrsa_generate_key() -> 0
+CryptoGenerateRSAKeys: [RSA Public Key SHA1: 20 bytes]
+: 28 75 b6 d1 6b 14 c0 71 7c a4 9d 12 40 cf e5 c9 
+: 09 66 0f 17 
+: -----------------------------------------------
+CryptoGenerateRSAKeys: SecKeyCreateRSAPrivateKey -> 0x101414088
+CryptoGenerateRSAKeys: SecKeyCreateRSAPublicKey -> 0x101414090
+created HTTP FDR client 0x105f4d160
+created local FDR client 0x105f4cea0
+Received response without expected RESTORED_FDR_TRUST_DATA
+Received response without expected RESTORED_BOOTED_OS_FDR_TRUST_DATA
+Found local trust object, computing digest..
+Local trust object digest DOES match AP ticket.
+Not enabling SSO for FDR
+RestoredFDRCreate() returned 0
+FDR is supported on this device
+[02:29:06.0175-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0616] fdr_create
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0175-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0617] fdr_save_data
+restore-step-ids = {0x11030617:34}
+restore-step-names = {0x11030617:fdr_save_data}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+_AMFDRAPTicketHasBooleanEntitlement: no ticket in options
+AMFDRSealingMapCreateAndPopulateSealedData: populate sealedData with sealing manifest, sealingManifestOverride : (null), forceSealing : (null), allowForbidden : (null), allowUnSeal : 0
+AMSupportPlatformCreateBufferFromNativeFilePath: open failed: No such file or directory
+AMSupportPlatformCreateBufferFromNativeFilePath: /mnt6/FactoryData//System/Library/Caches/com.apple.factorydata/seal-00008030-000A2DCE3C50802E
+AMFDRCreateError: AMFDRDataLocalCopy: Failed to read data: code=4
+AMFDRCreateError: AMFDRDataCopy: seal:00008030-000A2DCE3C50802E get data failed - foundData is NULL: code=10
+AMFDRCreateError: AMFDRSealingMapPopulateSealingManifest: sealingManifest is NULL: code=10
+AMFDRCreateError: AMFDRSealingMapCreateAndPopulateSealedData: AMFDRSealingMapPopulateSealingManifest failed on amfdr: code=10
+AMFDRSealedDataRestoreOptions: sealedData is NULL
+failed to save FDR persistent state
+RestoredFDRSaveData success
+[02:29:06.0175-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0617] fdr_save_data
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0176-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0618] store_baseband_migration
+restore-step-ids = {0x11030618:35}
+restore-step-names = {0x11030618:store_baseband_migration}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+device partitioning scheme is GPT
+APFS Container 'Container' /dev/disk0s1
+device is APFS formatted
+Captured preboot partition on main OS container 2
+find_filesystem_partitions: storage=/dev/disk0 container=/dev/disk0s1 system=/dev/disk0s1s1 data=/dev/disk0s1s2 baseband data=/dev/disk0s1s4 log= update=/dev/disk0s1s7 xart=/dev/disk0s1s3 hardware=/dev/disk0s1s5 scratch= preboot=/dev/disk0s1s6
+find_filesystem_partitions: recovery os container= volume= 
+could not locate filesystems: 0, ignoring error for an erase install
+[02:29:06.0177-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0618] store_baseband_migration
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0178-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0619] check_for_restore_log
+restore-step-ids = {0x11030619:36}
+restore-step-names = {0x11030619:check_for_restore_log}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+entering check_for_restore_log
+ramrod_display_set_granular_progress_forced: 0.000000
+restore log does not exist
+[02:29:06.0178-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0619] check_for_restore_log
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0178-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x061A] check_for_ota_logs
+restore-step-ids = {0x1103061A:37}
+restore-step-names = {0x1103061A:check_for_ota_logs}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+Initializing libpartition
+Skipping OTA log submission on erase install with damaged gigalocker or missing data
+[02:29:06.0178-GMT]{3>6} CHECKPOINT END: RESTORED:[0x061A] check_for_ota_logs
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0178-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x061B] submit_update_stats
+restore-step-ids = {0x1103061B:38}
+restore-step-names = {0x1103061B:submit_update_stats}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+Skipping OTA metrics submission on erase install with damaged gigalocker
+[02:29:06.0178-GMT]{3>6} CHECKPOINT END: RESTORED:[0x061B] submit_update_stats
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0178-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0661] read_persistent_files
+restore-step-ids = {0x11030661:39}
+restore-step-names = {0x11030661:read_persistent_files}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+persistent_files_create has nothing to persist.
+Checking if hardware folder contents need to be stashed
+entering mount_partition
+executing /sbin/mount_apfs -R -o rdonly /dev/disk0s1s7 /mnt4
+/dev/disk0s1s7 mounted on /mnt4
+Update mounted read-only
+Hardware folder found on update volume(/mnt4/Hardware). Attempting to stash contents
+scan_directory: Directory(/mnt4/Hardware) opened
+scan_directory: Battery
+scan_directory: Directory(/mnt4/Hardware/Battery) opened
+scan_directory: Library
+scan_directory: Directory(/mnt4/Hardware/Battery/Library) opened
+scan_directory: Preferences
+scan_directory: Directory(/mnt4/Hardware/Battery/Library/Preferences) opened
+scan_directory: com.apple.batterydata.kioskmode.plist
+scan_directory: com.apple.batterydata.cyclecount.plist
+scan_directory: com.apple.batteryhealthdata.plist
+scan_directory: Directory(/mnt4/Hardware/Battery/Library/Preferences) closed
+scan_directory: Directory(/mnt4/Hardware/Battery/Library) closed
+scan_directory: Directory(/mnt4/Hardware/Battery) closed
+scan_directory: Directory(/mnt4/Hardware) closed
+hardware_folder_files_data_create: Only saving stat info for directory: /mnt4/Hardware/Battery
+hardware_folder_files_data_create: Initializing Array
+hardware_folder_files_data_create: Only saving stat info for directory: /mnt4/Hardware/Battery/Library
+hardware_folder_files_data_create: Only saving stat info for directory: /mnt4/Hardware/Battery/Library/Preferences
+hardware_folder_files_data_create: Attempting to save stat info and data for file to memory: /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.kioskmode.plist
+hardware_folder_files_data_create: File /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.kioskmode.plist: 408 bytes read into memory.
+hardware_folder_files_data_create: Attempting to save stat info and data for file to memory: /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.cyclecount.plist
+hardware_folder_files_data_create: File /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.cyclecount.plist: 508 bytes read into memory.
+hardware_folder_files_data_create: Attempting to save stat info and data for file to memory: /mnt4/Hardware/Battery/Library/Preferences/com.apple.batteryhealthdata.plist
+hardware_folder_files_data_create: File /mnt4/Hardware/Battery/Library/Preferences/com.apple.batteryhealthdata.plist: 125 bytes read into memory.
+hardware_folder_files_data_create: 6 files found in total.
+Copying of battery data into memory completed successfully
+Unmounting update volume
+entering force_unmount_partition
+Update unmounted
+Successfully unmounted update volume
+Done checking hardware folder contents
+[02:29:06.0192-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0661] read_persistent_files
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0192-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x061D] unmount_unconditionally
+restore-step-ids = {0x1103061D:40}
+restore-step-names = {0x1103061D:unmount_unconditionally}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+entering unmount_filesystems
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Preboot not mounted (unmount ignored)
+Skipping unmount of the update partition
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Hardware unmounted
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Baseband Data not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+Data not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+xART not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 0.000000
+entering force_unmount_partition
+System unmounted
+[02:29:06.0192-GMT]{3>6} CHECKPOINT END: RESTORED:[0x061D] unmount_unconditionally
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+[02:29:06.0192-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x064E] clean_nand
+restore-step-ids = {0x1103064E:41}
+restore-step-names = {0x1103064E:clean_nand}
+restore-step-uptime = 25
+restore-step-user-progress = 0
+entering clean_NAND
+NAND format complete
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+find_filesystem_partitions: storage=/dev/disk0 container= system= data= baseband data= log= update= xart= hardware= scratch= preboot=
+find_filesystem_partitions: recovery os container= volume= 
+[02:29:07.0414-GMT]{3>6} CHECKPOINT END: RESTORED:[0x064E] clean_nand
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0415-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x061F] format_effaceable_storage
+restore-step-ids = {0x1103061F:42}
+restore-step-names = {0x1103061F:format_effaceable_storage}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+entering format_effaceable_storage
+effaceable storage is formatted, clearing it
+effaceable storaged cleared
+[02:29:07.0536-GMT]{3>6} CHECKPOINT END: RESTORED:[0x061F] format_effaceable_storage
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0537-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x068A] format_ean_storage
+restore-step-ids = {0x1103068A:43}
+restore-step-names = {0x1103068A:format_ean_storage}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+entering format_ean_storage
+Ean storage not present for this device. Skipping ean format.
+[02:29:07.0538-GMT]{3>6} CHECKPOINT END: RESTORED:[0x068A] format_ean_storage
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0539-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0621] create_filesystem_partitions
+restore-step-ids = {0x11030621:44}
+restore-step-names = {0x11030621:create_filesystem_partitions}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+APFS Erase Install
+entering create_filesystem_partition
+ramrod_display_set_granular_progress_forced: 0.000000
+[02:29:07.0602-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0621] create_filesystem_partitions
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0603-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0677] perform_main_os_prepare
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0604-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0660] update_partitions_for_apfs
+restore-step-ids = {0x11030677:45;0x11030660:46}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030660:update_partitions_for_apfs}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0604-GMT]{3>6} CHECKPOINT END: (null):[0x0660] update_partitions_for_apfs
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0605-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0622] reload_filesystem_partitions
+restore-step-ids = {0x11030677:45;0x11030622:47}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030622:reload_filesystem_partitions}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+device partitioning scheme is GPT
+APFS Container 'Container' /dev/disk0s1
+find_filesystem_partitions: storage=/dev/disk0 container=/dev/disk0s1 system= data= baseband data= log= update= xart= hardware= scratch= preboot=
+find_filesystem_partitions: recovery os container= volume= 
+[02:29:07.0610-GMT]{3>6} CHECKPOINT END: (null):[0x0622] reload_filesystem_partitions
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0611-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x065D] delete_mobilebackups
+restore-step-ids = {0x11030677:45;0x1103065D:48}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x1103065D:delete_mobilebackups}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0612-GMT]{3>6} CHECKPOINT END: (null):[0x065D] delete_mobilebackups
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0613-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x160D] delete_recovery_partition
+restore-step-ids = {0x11030677:45;0x1103160D:49}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x1103160D:delete_recovery_partition}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0614-GMT]{3>6} CHECKPOINT END: (null):[0x160D] delete_recovery_partition
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+[02:29:07.0614-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0658] format_media
+restore-step-ids = {0x11030677:45;0x11030658:50}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030658:format_media}
+restore-step-uptime = 26
+restore-step-user-progress = 0
+entering create_apfs_filesystems
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+device partitioning scheme is GPT
+APFS Container 'Container' /dev/disk0s1
+find_filesystem_partitions: storage=/dev/disk0 container=/dev/disk0s1 system= data= baseband data= log= update= xart= hardware= scratch= preboot=
+find_filesystem_partitions: recovery os container= volume= 
+ramrod_display_set_granular_progress_forced: 0.000000
+/System/Library/Filesystems/apfs.fs/newfs_apfs -C /dev/disk0s1 
+executing /System/Library/Filesystems/apfs.fs/newfs_apfs -C /dev/disk0s1
+1970-01-01 02:29:07.657703+0000 newfs_apfs[26:1223] Warning, unable to start xartutil, spawn error: 2
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+device partitioning scheme is GPT
+APFS Container 'Container' /dev/disk0s1
+device is APFS formatted
+find_filesystem_partitions: storage=/dev/disk0 container=/dev/disk0s1 system= data= baseband data= log= update= xart= hardware= scratch= preboot=
+find_filesystem_partitions: recovery os container= volume= 
+block size for /dev/disk0s1: 4096
+/System/Library/Filesystems/apfs.fs/newfs_apfs -A -o role=s -v System /dev/disk0s1 
+executing /System/Library/Filesystems/apfs.fs/newfs_apfs -A -o role=s -v System /dev/disk0s1
+We should have an xART partition.
+Will create an xART partition.
+block size for /dev/disk0s1: 4096
+/System/Library/Filesystems/apfs.fs/newfs_apfs -s 10485760 -A -o role=x -v xART /dev/disk0s1 
+executing /System/Library/Filesystems/apfs.fs/newfs_apfs -s 10485760 -A -o role=x -v xART /dev/disk0s1
+block size for /dev/disk0s1: 4096
+/System/Library/Filesystems/apfs.fs/newfs_apfs -s 10485760 -A -o role=a -v Baseband Data /dev/disk0s1 
+executing /System/Library/Filesystems/apfs.fs/newfs_apfs -s 10485760 -A -o role=a -v Baseband Data /dev/disk0s1
+Hardware partition size calculation:
+  24 MiB FDR
+  15 MiB Pearl Reference Frames
+   4 MiB free space for apfs
+--------
+  43 MiB total
+IORegistry requires a 43 MiB Hardware Partition
+block size for /dev/disk0s1: 4096
+/System/Library/Filesystems/apfs.fs/newfs_apfs -s 45088768 -A -o role=h -v Hardware /dev/disk0s1 
+executing /System/Library/Filesystems/apfs.fs/newfs_apfs -s 45088768 -A -o role=h -v Hardware /dev/disk0s1
+Waiting to decide if scratch is needed.
+Update partition is not created as part of create_apfs_filesystems..skipping
+block size for /dev/disk0s1: 4096
+/System/Library/Filesystems/apfs.fs/newfs_apfs -A -o role=b -v Preboot /dev/disk0s1 
+executing /System/Library/Filesystems/apfs.fs/newfs_apfs -A -o role=b -v Preboot /dev/disk0s1
+[02:29:08.0204-GMT]{3>6} CHECKPOINT END: (null):[0x0658] format_media
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 27
+restore-step-user-progress = 0
+[02:29:08.0205-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0659] find_volumes_after_format
+restore-step-ids = {0x11030677:45;0x11030659:51}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030659:find_volumes_after_format}
+restore-step-uptime = 27
+restore-step-user-progress = 0
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+device partitioning scheme is GPT
+APFS Container 'Container' /dev/disk0s1
+device is APFS formatted
+Captured preboot partition on main OS container 2
+find_filesystem_partitions: storage=/dev/disk0 container=/dev/disk0s1 system=/dev/disk0s1s1 data= baseband data=/dev/disk0s1s4 log= update= xart=/dev/disk0s1s3 hardware=/dev/disk0s1s5 scratch= preboot=/dev/disk0s1s6
+find_filesystem_partitions: recovery os container= volume= 
+[02:29:08.0206-GMT]{3>6} CHECKPOINT END: (null):[0x0659] find_volumes_after_format
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 27
+restore-step-user-progress = 0
+[02:29:08.0207-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x065A] baseband_migration_data
+restore-step-ids = {0x11030677:45;0x1103065A:52}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x1103065A:baseband_migration_data}
+restore-step-uptime = 27
+restore-step-user-progress = 0
+[02:29:08.0207-GMT]{3>6} CHECKPOINT END: (null):[0x065A] baseband_migration_data
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 27
+restore-step-user-progress = 0
+[02:29:08.0207-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x065B] asr_and_invert_image
+restore-step-ids = {0x11030677:45;0x1103065B:53}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x1103065B:asr_and_invert_image}
+restore-step-uptime = 27
+restore-step-user-progress = 0
+libpartition: entering _partition_wait_for_device: 'EmbeddedDeviceTypeRoot'
+
+libpartition: Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+
+libpartition: entering partition_probe_media.
+libpartition: APFS Container 'Container' /dev/disk0s1
+
+libpartition: unexpected partition 'Hardware' - skipping
+libpartition: /sbin/newfs_apfs 
+libpartition: -o 
+libpartition: role=p 
+libpartition: -A 
+libpartition: -v 
+libpartition: Update 
+libpartition: /dev/disk0s1 
+libpartition: 
+
+executing /sbin/newfs_apfs -o role=p -A -v Update /dev/disk0s1
+libpartition: entering _partition_wait_for_device: 'EmbeddedDeviceTypeRoot'
+
+libpartition: Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+
+libpartition: entering partition_probe_media.
+libpartition: APFS Container 'Container' /dev/disk0s1
+
+libpartition: unexpected partition 'Hardware' - skipping
+executing /sbin/mount -t apfs -o nobrowse /dev/disk0s1s7 /mnt4
+libpartition: create_update_partition_folder_hierarchy: Creating folder hierarchy for update partition
+libpartition: Creating hardware folder hierarchy
+
+libpartition: Creating root folder
+libpartition: Successfully created root Hardware folder. Proceeding to create the rest of the folder hierarchy
+libpartition: Successfully created Battery under /mnt4/Hardware with permissions 0700 for user root
+libpartition: create_update_partition_folder_hierarchy: Done creating folder hierarchy for update partition
+Attempting to delete stale low space cleanup cookie file(if any)
+Successfully deleted low space cleanup cookie file
+Current system volume stats: 105 MiB blocks, 27 MiB available, 28 MiB free
+restore_apfs_image : started restoring an APFS image
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s1 /mnt1
+/dev/disk0s1s1 mounted on /mnt1
+System mounted read-write
+Successfully marked device node /dev/rdisk0s1s1 as static data
+OS digest = 9d95ea067aa31f87165077166859313aab40360c001465b365985b53cbc748e49c48c748fc89e9c3a41dc7c573bb462c
+Restoring to APFS Inverter Image = /mnt1/apfs_invert_asr_img
+executing /usr/sbin/asr -source asr://localhost:12345 -target /mnt1/apfs_invert_asr_img --embed -erase -noprompt --chunkchecksum --puppetstrings --expectedhash 9d95ea067aa31f87165077166859313aab40360c001465b365985b53cbc748e49c48c748fc89e9c3a41dc7c573bb462c
+ASR: 1970-01-01 02:29:08.482289+0000 asr[37:1275] [User Defaults] Could not connect to cfprefsd. No CFPreferences/NSUserDefaults changes will be saved
+ASR STATUS: start	537.12	multicast-client
+ASR: 1970-01-01 02:29:08.483929+0000 asr[37:1275] [si_destination_compare] send failed: Invalid argument
+ASR: 1970-01-01 02:29:08.483941+0000 asr[37:1275] [si_destination_compare] send failed: Undefined error: 0
+ASR: 1970-01-01 02:29:08.483952+0000 asr[37:1275] [si_destination_compare] send failed: Invalid argument
+ASR: Waiting for connection attempt from server
+ASR STATUS: setup
+ASR: Validating target...
+ASR: done
+ASR STATUS: metadata
+ASR: Validating source...
+ASR: done
+ASR: Retrieving scan information...
+ASR: done
+ASR: Validating sizes...
+ASR: done
+ASR STATUS: restore
+ASR RESTORE PROGRESS: 2%
+ramrod_display_set_granular_progress_forced: 4.000000
+ASR RESTORE PROGRESS: 4%
+ramrod_display_set_granular_progress_forced: 5.000000
+ASR RESTORE PROGRESS: 6%
+ramrod_display_set_granular_progress_forced: 6.000000
+recv(11, 4) failed: connection closed
+unable to read message size: -1
+could not receive message
+ASR RESTORE PROGRESS: 8%
+ramrod_display_set_granular_progress_forced: 6.000000
+ASR RESTORE PROGRESS: 10%
+ramrod_display_set_granular_progress_forced: 7.000000
+ASR RESTORE PROGRESS: 12%
+ramrod_display_set_granular_progress_forced: 7.000000
+ASR RESTORE PROGRESS: 14%
+ramrod_display_set_granular_progress_forced: 8.000000
+ASR RESTORE PROGRESS: 16%
+ramrod_display_set_granular_progress_forced: 8.000000
+ASR RESTORE PROGRESS: 18%
+ramrod_display_set_granular_progress_forced: 9.000000
+ASR RESTORE PROGRESS: 20%
+ramrod_display_set_granular_progress_forced: 9.000000
+ASR RESTORE PROGRESS: 22%
+ramrod_display_set_granular_progress_forced: 10.000000
+ASR RESTORE PROGRESS: 24%
+ramrod_display_set_granular_progress_forced: 10.000000
+ASR RESTORE PROGRESS: 26%
+ramrod_display_set_granular_progress_forced: 11.000000
+ASR RESTORE PROGRESS: 28%
+ramrod_display_set_granular_progress_forced: 11.000000
+ASR RESTORE PROGRESS: 30%
+ramrod_display_set_granular_progress_forced: 12.000000
+ASR RESTORE PROGRESS: 32%
+ramrod_display_set_granular_progress_forced: 12.000000
+ASR RESTORE PROGRESS: 34%
+ramrod_display_set_granular_progress_forced: 13.000000
+ASR RESTORE PROGRESS: 36%
+ramrod_display_set_granular_progress_forced: 13.000000
+ASR RESTORE PROGRESS: 38%
+ramrod_display_set_granular_progress_forced: 14.000000
+ASR RESTORE PROGRESS: 40%
+ramrod_display_set_granular_progress_forced: 15.000000
+ASR RESTORE PROGRESS: 42%
+ramrod_display_set_granular_progress_forced: 15.000000
+ASR RESTORE PROGRESS: 44%
+ramrod_display_set_granular_progress_forced: 16.000000
+ASR RESTORE PROGRESS: 46%
+ramrod_display_set_granular_progress_forced: 16.000000
+ASR RESTORE PROGRESS: 48%
+ramrod_display_set_granular_progress_forced: 17.000000
+ASR RESTORE PROGRESS: 50%
+ramrod_display_set_granular_progress_forced: 17.000000
+ASR RESTORE PROGRESS: 52%
+ramrod_display_set_granular_progress_forced: 18.000000
+ASR RESTORE PROGRESS: 54%
+ramrod_display_set_granular_progress_forced: 18.000000
+ASR RESTORE PROGRESS: 56%
+ramrod_display_set_granular_progress_forced: 19.000000
+ASR RESTORE PROGRESS: 58%
+ramrod_display_set_granular_progress_forced: 19.000000
+ASR RESTORE PROGRESS: 60%
+ramrod_display_set_granular_progress_forced: 20.000000
+ASR RESTORE PROGRESS: 62%
+ramrod_display_set_granular_progress_forced: 20.000000
+ASR RESTORE PROGRESS: 64%
+ramrod_display_set_granular_progress_forced: 21.000000
+ASR RESTORE PROGRESS: 66%
+ramrod_display_set_granular_progress_forced: 21.000000
+ASR RESTORE PROGRESS: 68%
+ramrod_display_set_granular_progress_forced: 22.000000
+ASR RESTORE PROGRESS: 70%
+ramrod_display_set_granular_progress_forced: 22.000000
+ASR RESTORE PROGRESS: 72%
+ramrod_display_set_granular_progress_forced: 23.000000
+ASR RESTORE PROGRESS: 74%
+ramrod_display_set_granular_progress_forced: 24.000000
+ASR RESTORE PROGRESS: 76%
+ramrod_display_set_granular_progress_forced: 24.000000
+ASR RESTORE PROGRESS: 78%
+ramrod_display_set_granular_progress_forced: 25.000000
+ASR RESTORE PROGRESS: 80%
+ramrod_display_set_granular_progress_forced: 25.000000
+ASR RESTORE PROGRESS: 82%
+ramrod_display_set_granular_progress_forced: 26.000000
+ASR RESTORE PROGRESS: 84%
+ramrod_display_set_granular_progress_forced: 26.000000
+ASR RESTORE PROGRESS: 86%
+ramrod_display_set_granular_progress_forced: 27.000000
+ASR RESTORE PROGRESS: 88%
+ramrod_display_set_granular_progress_forced: 27.000000
+ASR RESTORE PROGRESS: 90%
+ramrod_display_set_granular_progress_forced: 28.000000
+ASR RESTORE PROGRESS: 92%
+ramrod_display_set_granular_progress_forced: 28.000000
+ASR RESTORE PROGRESS: 94%
+ramrod_display_set_granular_progress_forced: 29.000000
+ASR RESTORE PROGRESS: 96%
+ramrod_display_set_granular_progress_forced: 29.000000
+ASR RESTORE PROGRESS: 98%
+ramrod_display_set_granular_progress_forced: 30.000000
+ASR RESTORE PROGRESS: 100%
+ramrod_display_set_granular_progress_forced: 30.000000
+ASR: Copied 7957954560 bytes in 136.04 seconds, 57126.12 KiB/s
+ASR STATUS: verify
+ASR VERIFY PROGRESS: 2%
+ramrod_display_set_granular_progress_forced: 31.000000
+ASR VERIFY PROGRESS: 4%
+ramrod_display_set_granular_progress_forced: 31.000000
+ASR VERIFY PROGRESS: 6%
+ramrod_display_set_granular_progress_forced: 32.000000
+ASR VERIFY PROGRESS: 8%
+ramrod_display_set_granular_progress_forced: 32.000000
+ASR VERIFY PROGRESS: 10%
+ramrod_display_set_granular_progress_forced: 32.000000
+ASR VERIFY PROGRESS: 12%
+ramrod_display_set_granular_progress_forced: 33.000000
+ASR VERIFY PROGRESS: 14%
+ramrod_display_set_granular_progress_forced: 33.000000
+ASR VERIFY PROGRESS: 16%
+ramrod_display_set_granular_progress_forced: 33.000000
+ASR VERIFY PROGRESS: 18%
+ramrod_display_set_granular_progress_forced: 34.000000
+ASR VERIFY PROGRESS: 20%
+ramrod_display_set_granular_progress_forced: 34.000000
+ASR VERIFY PROGRESS: 22%
+ramrod_display_set_granular_progress_forced: 35.000000
+ASR VERIFY PROGRESS: 24%
+ramrod_display_set_granular_progress_forced: 35.000000
+ASR VERIFY PROGRESS: 26%
+ramrod_display_set_granular_progress_forced: 35.000000
+ASR VERIFY PROGRESS: 28%
+ramrod_display_set_granular_progress_forced: 36.000000
+ASR VERIFY PROGRESS: 30%
+ramrod_display_set_granular_progress_forced: 36.000000
+ASR VERIFY PROGRESS: 32%
+ramrod_display_set_granular_progress_forced: 37.000000
+ASR VERIFY PROGRESS: 34%
+ramrod_display_set_granular_progress_forced: 37.000000
+ASR VERIFY PROGRESS: 36%
+ramrod_display_set_granular_progress_forced: 37.000000
+ASR VERIFY PROGRESS: 38%
+ramrod_display_set_granular_progress_forced: 38.000000
+ASR VERIFY PROGRESS: 40%
+ramrod_display_set_granular_progress_forced: 38.000000
+ASR VERIFY PROGRESS: 42%
+ramrod_display_set_granular_progress_forced: 38.000000
+ASR VERIFY PROGRESS: 44%
+ramrod_display_set_granular_progress_forced: 39.000000
+ASR VERIFY PROGRESS: 46%
+ramrod_display_set_granular_progress_forced: 39.000000
+ASR VERIFY PROGRESS: 48%
+ramrod_display_set_granular_progress_forced: 40.000000
+ASR VERIFY PROGRESS: 50%
+ramrod_display_set_granular_progress_forced: 40.000000
+ASR VERIFY PROGRESS: 52%
+ramrod_display_set_granular_progress_forced: 40.000000
+ASR VERIFY PROGRESS: 54%
+ramrod_display_set_granular_progress_forced: 41.000000
+ASR VERIFY PROGRESS: 56%
+ramrod_display_set_granular_progress_forced: 41.000000
+ASR VERIFY PROGRESS: 58%
+ramrod_display_set_granular_progress_forced: 41.000000
+ASR VERIFY PROGRESS: 60%
+ramrod_display_set_granular_progress_forced: 42.000000
+ASR VERIFY PROGRESS: 62%
+ramrod_display_set_granular_progress_forced: 42.000000
+ASR VERIFY PROGRESS: 64%
+ramrod_display_set_granular_progress_forced: 43.000000
+ASR VERIFY PROGRESS: 66%
+ramrod_display_set_granular_progress_forced: 43.000000
+ASR VERIFY PROGRESS: 68%
+ramrod_display_set_granular_progress_forced: 43.000000
+ASR VERIFY PROGRESS: 70%
+ramrod_display_set_granular_progress_forced: 44.000000
+ASR VERIFY PROGRESS: 72%
+ramrod_display_set_granular_progress_forced: 44.000000
+ASR VERIFY PROGRESS: 74%
+ramrod_display_set_granular_progress_forced: 45.000000
+ASR VERIFY PROGRESS: 76%
+ramrod_display_set_granular_progress_forced: 45.000000
+ASR VERIFY PROGRESS: 78%
+ramrod_display_set_granular_progress_forced: 45.000000
+ASR VERIFY PROGRESS: 80%
+ramrod_display_set_granular_progress_forced: 46.000000
+ASR VERIFY PROGRESS: 82%
+ramrod_display_set_granular_progress_forced: 46.000000
+ASR VERIFY PROGRESS: 84%
+ramrod_display_set_granular_progress_forced: 46.000000
+ASR VERIFY PROGRESS: 86%
+ramrod_display_set_granular_progress_forced: 47.000000
+ASR VERIFY PROGRESS: 88%
+ramrod_display_set_granular_progress_forced: 47.000000
+ASR VERIFY PROGRESS: 90%
+ramrod_display_set_granular_progress_forced: 48.000000
+ASR VERIFY PROGRESS: 92%
+ramrod_display_set_granular_progress_forced: 48.000000
+ASR VERIFY PROGRESS: 94%
+ramrod_display_set_granular_progress_forced: 48.000000
+ASR VERIFY PROGRESS: 96%
+ramrod_display_set_granular_progress_forced: 49.000000
+ASR VERIFY PROGRESS: 98%
+ramrod_display_set_granular_progress_forced: 49.000000
+ASR VERIFY PROGRESS: 100%
+ramrod_display_set_granular_progress_forced: 50.000000
+ASR: Calculated SHA-1 checksum 7957954560 bytes in 9.58 seconds, 811479.40 KiB/s
+ASR: Restored target device is /mnt1/apfs_invert_asr_img.
+ASR: Restore completed successfully.
+ASR STATUS: finish
+entering force_unmount_partition
+System unmounted
+restore_apfs_image : finished restoring an APFS image
+invert_apfs_image : inverting : /System/Library/Filesystems/apfs.fs/apfs_invert /dev/disk0s1 0 apfs_invert_asr_img
+executing /System/Library/Filesystems/apfs.fs/apfs_invert -d /dev/disk0s1 -s 1 -n apfs_invert_asr_img -f
+ASR: *** Mounting outer volume (/dev/disk0s1 s1)...
+ASR: nx_kernel_mount:1235: disk0s1 container cleanly-unmounted flag set.
+ASR: nx_kernel_mount:1403: disk0s1 checkpoint search: largest xid 17, best xid 17 @ 33
+ASR: spaceman_metazone_init:189: disk0s1 metazone for device 0 of size 976562 blocks (encrypted: 30273427-30761708 unencrypted: 30761708-31249989)
+ASR: spaceman_datazone_init:442: disk0s1 allocation zone on dev 0 for allocations of 1 blocks starting at paddr 4096000
+ASR: spaceman_datazone_init:442: disk0s1 allocation zone on dev 0 for allocations of 2 blocks starting at paddr 32768
+ASR: spaceman_datazone_init:442: disk0s1 allocation zone on dev 0 for allocations of 3 blocks starting at paddr 65536
+ASR: spaceman_datazone_init:442: disk0s1 allocation zone on dev 0 for allocations of 4 blocks starting at paddr 98304
+ASR: dev_dump:256: Aggregate constructed: dev=0x123d07270 di=0 dv_num_slice=53 dv_num_slice_blk=589824 dv_num_lslice_blk=579141
+ASR: spaceman_trim_free_blocks:3371: disk0s1 scan took 0.005318 s, trims took 0.000000 s
+ASR: spaceman_trim_free_blocks:3379: disk0s1 29227424 blocks free in 7 extents
+ASR: spaceman_trim_free_blocks:3387: disk0s1 29227424 blocks trimmed in 7 extents (0 us/trim, 7000000 trims/s)
+ASR: spaceman_trim_free_blocks:3390: disk0s1 trim distribution 1:0 2+:0 4+:1 16+:0 64+:1 256+:5
+ASR: *** Getting image dstream info...
+ASR:     apfs_invert_asr_img: dstream_id=16, size=8451268608
+ASR: *** Mounting inner volume (apfs_invert_asr_img)...
+ASR: nx_kernel_mount:1403:  checkpoint search: largest xid 61, best xid 61 @ 3
+ASR: *** Copying inner volume extentref tree into outer volume...
+ASR:     Copied 75551 original extents and created 4 new extents
+ASR: *** Copying inner volume fsroot tree into outer volume...
+ASR:     Copied 1025775 fs_root records plus 4 new file extents
+ASR: *** Cleaning up unused blocks...
+ASR:     Freed 151822 data blocks and kept 1839834 data blocks
+ASR: *** Updating the superblock...
+ASR: *** Deleting old fs_root...
+ASR: *** Deleting old extentref tree...
+ASR: *** Finishing transaction...
+ASR: *** Unmounting...
+ASR: nx_volume_group_update:6832: Volume System is not in a volume group
+ASR: sanity_check_alloced_blocks:767: fs_alloc_count mismatch: fs root nodes 1 extent 1 omap 410 snap_meta 1 fext: 0 pfkur: 0 er: 0 udata: 1839834 fs_alloc_count 1886340 != count 1840248
+ASR: dev_dump:256: Aggregate destructed: dev=0x123d07270 di=0 dv_num_slice=53 dv_num_slice_blk=589824 dv_num_lslice_blk=579141
+ASR: *** Success!
+invert_apfs_image : succeeded inverting : /System/Library/Filesystems/apfs.fs/apfs_invert /dev/disk0s1 0 apfs_invert_asr_img
+ASR succeed on initial attempt
+ASR and invert Succeeded
+[02:31:50.0129-GMT]{3>6} CHECKPOINT END: (null):[0x065B] asr_and_invert_image
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+[02:31:50.0130-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0680] read_new_os_build_version
+restore-step-ids = {0x11030677:45;0x11030680:54}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030680:read_new_os_build_version}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s1 /mnt1
+/dev/disk0s1s1 mounted on /mnt1
+System mounted read-write
+ramrod_read_new_os_build_version: new OS version: 18F72 (user)
+[02:31:50.0524-GMT]{3>6} CHECKPOINT END: (null):[0x0680] read_new_os_build_version
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+[02:31:50.0525-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0675] init_gigalocker
+restore-step-ids = {0x11030677:45;0x11030675:55}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030675:init_gigalocker}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+We should have an xART partition.
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s3 /mnt7
+/dev/disk0s1s3 mounted on /mnt7
+xART mounted read-write
+entering ramrod_init_gigalocker
+We should have an xART partition.
+executing /usr/libexec/seputil --gigalocker-init
+seputil: Gigalocker file (/mnt7/4F999CFC-3BD6-5ADC-B871-5CCB0D70836A.gl) doesn't exist: No such file or directory
+seputil: Gigalocker initialization completed
+gigalocker: ONLINE
+[02:31:50.0801-GMT]{3>6} CHECKPOINT END: (null):[0x0675] init_gigalocker
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+[02:31:50.0801-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x068C] init_permanent_update_volume
+restore-step-ids = {0x11030677:45;0x1103068C:56}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x1103068C:init_permanent_update_volume}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+libpartition: entering _partition_wait_for_device: 'EmbeddedDeviceTypeRoot'
+
+libpartition: Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+
+libpartition: entering partition_probe_media.
+libpartition: APFS Container 'Container' /dev/disk0s1
+
+libpartition: unexpected partition 'Hardware' - skipping
+libpartition: not deleting existing update filesystem
+executing /sbin/mount -t apfs -o nobrowse /dev/disk0s1s7 /mnt4
+libpartition: create_update_partition_folder_hierarchy: Creating folder hierarchy for update partition
+libpartition: Creating hardware folder hierarchy
+
+libpartition: Creating root folder
+libpartition: Successfully created root Hardware folder. Proceeding to create the rest of the folder hierarchy
+libpartition: Successfully created Battery under /mnt4/Hardware with permissions 0700 for user root
+libpartition: create_update_partition_folder_hierarchy: Done creating folder hierarchy for update partition
+Update volume was successfully unmounted.
+libpartition: Deleting contents of /mnt4...
+libpartition: Deleting contents of /mnt4 succeeded (result: 0).
+entering ramrod_probe_media_internal
+entering wait_for_device: 'EmbeddedDeviceTypeRoot'
+Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+device partitioning scheme is GPT
+APFS Container 'Container' /dev/disk0s1
+device is APFS formatted
+Captured preboot partition on main OS container 2
+[02:31:50.0834-GMT]{3>6} CHECKPOINT END: (null):[0x068C] init_permanent_update_volume
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+[02:31:50.0834-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0626] mount_filesystem
+restore-step-ids = {0x11030677:45;0x11030626:57}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030626:mount_filesystem}
+restore-step-uptime = 189
+restore-step-user-progress = 50
+restored_mount_filesystem: OK to fsck since this is a erase install
+entering unmount_filesystems
+ramrod_display_set_granular_progress_forced: 50.000000
+entering force_unmount_partition
+Preboot not mounted (unmount ignored)
+Skipping unmount of the update partition
+ramrod_display_set_granular_progress_forced: 50.000000
+entering force_unmount_partition
+Hardware not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 50.000000
+entering force_unmount_partition
+Baseband Data not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 50.000000
+entering force_unmount_partition
+Data not mounted (unmount ignored)
+ramrod_display_set_granular_progress_forced: 50.000000
+entering force_unmount_partition
+entering ramrod_shutdown_gigalocker
+We should have an xART partition.
+executing /usr/libexec/seputil --gigalocker-shutdown
+xART unmounted
+ramrod_display_set_granular_progress_forced: 50.000000
+entering force_unmount_partition
+System unmounted
+entering fsck_filesystems
+ramrod_display_set_granular_progress_forced: 50.000000
+Starting an xpc transaction.
+executing /sbin/fsck_apfs -dyo /dev/disk0s1s1
+Requested cache size: 482MB (15k blocks * 32kB)
+** Checking the container superblock.
+   Checking the checkpoint with transaction ID 22.
+** Checking the space manager.
+** Checking the space manager free queue trees.
+** Checking the object map.
+** Checking volume.
+** Checking the APFS volume superblock.
+   The volume System was formatted by newfs_apfs (945.200.129.100.12) and last modified by apfs_kext (1677.122.1).
+warning: apfs superblock at index 0: apfs_formatted_by.timestamp (1621337400928430412) is greater than current time (9111071273000)
+** Checking the object map.
+** Checking the snapshot metadata tree.
+** Checking the snapshot metadata.
+** Checking the extent ref tree.
+** Checking the fsroot tree.
+** Verifying allocated space.
+** The volume /dev/disk0s1s1 appears to be OK.
+fsck succeeded on /dev/disk0s1s1
+ramrod_display_set_granular_progress_forced: 50.000000
+Starting an xpc transaction.
+executing /sbin/fsck_apfs -dyo /dev/disk0s1s3
+Requested cache size: 482MB (15k blocks * 32kB)
+** Checking the container superblock.
+   Checking the checkpoint with transaction ID 22.
+** Checking the space manager.
+** Checking the space manager free queue trees.
+** Checking the object map.
+** Checking volume.
+** Checking the APFS volume superblock.
+   The volume xART was formatted by newfs_apfs (1677.122.1) and last modified by apfs_kext (1677.122.1).
+** Checking the object map.
+** Checking the snapshot metadata tree.
+** Checking the snapshot metadata.
+** Checking the extent ref tree.
+** Checking the fsroot tree.
+** Verifying allocated space.
+** The volume /dev/disk0s1s3 appears to be OK.
+fsck succeeded on /dev/disk0s1s3
+ramrod_display_set_granular_progress_forced: 50.000000
+fsck_filesystems: No dev node for 'Data' partition
+leaving fsck_filesystems, returning 26
+Ignoring fsck failure for this restore.
+We should have an xART partition.
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s3 /mnt7
+/dev/disk0s1s3 mounted on /mnt7
+xART mounted read-write
+entering ramrod_init_gigalocker
+We should have an xART partition.
+executing /usr/libexec/seputil --gigalocker-init
+seputil: Gigalocker file (/mnt7/4F999CFC-3BD6-5ADC-B871-5CCB0D70836A.gl) exists
+seputil: Gigalocker initialization completed
+gigalocker: ONLINE
+entering mount_filesystems
+ramrod_display_set_granular_progress_forced: 51.000000
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s1 /mnt1
+/dev/disk0s1s1 mounted on /mnt1
+System mounted read-write
+ramrod_display_set_granular_progress_forced: 51.000000
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s4 /mnt3
+/dev/disk0s1s4 mounted on /mnt3
+Baseband Data mounted read-write
+ramrod_display_set_granular_progress_forced: 51.000000
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s5 /mnt6
+/dev/disk0s1s5 mounted on /mnt6
+Hardware mounted read-write
+Skipping mount of update partition
+ramrod_display_set_granular_progress_forced: 51.000000
+entering mount_partition
+executing /sbin/mount_apfs -R /dev/disk0s1s6 /mnt9
+/dev/disk0s1s6 mounted on /mnt9
+Preboot mounted read-write
+Tried to unmount a volume at '/mnt4' that wasn't mounted. Ignoring the error.
+Successfully called unmount on the update partition mount point(/mnt4).
+Attempting to mount the update partition at /mnt4
+libpartition: entering mount_update_partition_if_exists
+
+libpartition: entering _partition_wait_for_device: 'EmbeddedDeviceTypeRoot'
+
+libpartition: Using device path /dev/disk0 for EmbeddedDeviceTypeRoot
+
+libpartition: entering partition_probe_media.
+libpartition: APFS Container 'Container' /dev/disk0s1
+
+libpartition: unexpected partition 'Hardware' - skipping
+executing /sbin/mount -t apfs -o nobrowse /dev/disk0s1s7 /mnt4
+libpartition: Successfully mounted update partition at /mnt4
+Successfully mounted update volume
+entering set_system_vol_name
+successfully renamed System partition after inverting it
+[02:32:02.0033-GMT]{3>6} CHECKPOINT END: (null):[0x0626] mount_filesystem
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0034-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0662] write_persistent_files
+restore-step-ids = {0x11030677:45;0x11030662:58}
+restore-step-names = {0x11030677:perform_main_os_prepare;0x11030662:write_persistent_files}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+_hardware_folder_data_write_file: Attempting to recreate directory /mnt4/Hardware/Battery
+_hardware_folder_data_write_file: Successfully created directory /mnt4/Hardware/Battery
+_hardware_folder_data_write_file: Attempting to recreate directory /mnt4/Hardware/Battery/Library
+creating directory (owner=0 group=0 mode=40700, class=4) /mnt4/Hardware/Battery/Library
+_hardware_folder_data_write_file: Successfully created directory /mnt4/Hardware/Battery/Library
+_hardware_folder_data_write_file: Attempting to recreate directory /mnt4/Hardware/Battery/Library/Preferences
+creating directory (owner=0 group=0 mode=40700, class=4) /mnt4/Hardware/Battery/Library/Preferences
+_hardware_folder_data_write_file: Successfully created directory /mnt4/Hardware/Battery/Library/Preferences
+_hardware_folder_data_write_file: Attempting to recreate file /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.kioskmode.plist
+File /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.kioskmode.plist: wrote out 408 bytes.
+_hardware_folder_data_write_file: Attempting to recreate file /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.cyclecount.plist
+File /mnt4/Hardware/Battery/Library/Preferences/com.apple.batterydata.cyclecount.plist: wrote out 508 bytes.
+_hardware_folder_data_write_file: Attempting to recreate file /mnt4/Hardware/Battery/Library/Preferences/com.apple.batteryhealthdata.plist
+File /mnt4/Hardware/Battery/Library/Preferences/com.apple.batteryhealthdata.plist: wrote out 125 bytes.
+Successfully persisted hardware folder contents
+[02:32:02.0040-GMT]{3>6} CHECKPOINT END: (null):[0x0662] write_persistent_files
+restore-step-ids = {0x11030677:45}
+restore-step-names = {0x11030677:perform_main_os_prepare}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0040-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0677] perform_main_os_prepare
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0040-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x067A] perform_short_prepare
+restore-step-ids = {0x1103067A:59}
+restore-step-names = {0x1103067A:perform_short_prepare}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0040-GMT]{3>6} CHECKPOINT END: RESTORED:[0x067A] perform_short_prepare
+restore-step-ids = {}
+restore-step-names = {}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0040-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x067B] perform_restore_installing
+restore-step-ids = {0x1103067B:60}
+restore-step-names = {0x1103067B:perform_restore_installing}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0040-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0627] fdr_restore_saved_data
+restore-step-ids = {0x1103067B:60;0x11030627:61}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030627:fdr_restore_saved_data}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+entering mount_partition
+System already mounted read-write (mount ignored)
+entering mount_partition
+Hardware already mounted read-write (mount ignored)
+creating directory (owner=0 group=0 mode=755, class=-1) /mnt6/FactoryData
+creating directory (owner=0 group=0 mode=755, class=-1) /mnt6/FactoryData/System
+creating directory (owner=0 group=0 mode=755, class=-1) /mnt6/FactoryData/System/Library
+creating directory (owner=0 group=0 mode=755, class=-1) /mnt6/FactoryData/System/Library/Caches
+creating directory (owner=0 group=0 mode=755, class=-1) /mnt6/FactoryData/System/Library/Caches/com.apple.factorydata
+restoredFDR is *not* NULL..proceeding with fdr_restore_saved_data
+RestoredFDRRestoreSavedData: No FDR state to restore
+RestoredFDRRestoreSavedData success
+[02:32:02.0040-GMT]{3>6} CHECKPOINT END: (null):[0x0627] fdr_restore_saved_data
+restore-step-ids = {0x1103067B:60}
+restore-step-names = {0x1103067B:perform_restore_installing}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0040-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0652] clear_fips_data_file
+restore-step-ids = {0x1103067B:60;0x11030652:62}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030652:clear_fips_data_file}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0041-GMT]{3>6} CHECKPOINT END: (null):[0x0652] clear_fips_data_file
+restore-step-ids = {0x1103067B:60}
+restore-step-names = {0x1103067B:perform_restore_installing}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0041-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x067D] fdr_auto_challenge_claim
+restore-step-ids = {0x1103067B:60;0x1103067D:63}
+restore-step-names = {0x1103067B:perform_restore_installing;0x1103067D:fdr_auto_challenge_claim}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+entering RestoredFDRAutoChallengeClaim
+AMFDRCreateError: AMFDRSealingMapCallMGCopyAnswerInternal: AMFDRSealingMapCallMGCopyAnswer received empty string for BatterySerialNumber: code=29
+AMFDRCreateError: _copyIdentifierListForSealingMapEntry: Could not query MobileGestalt for key 'BatterySerialNumber': code=29
+AMFDRSealingMapCopyDataClassesAndInstancesWithAttribute: Failed to get data instance for data class 'vcrt', but incomplete or unsealed dataentitlementispresent
+[02:32:02.0041-GMT]{3>6} CHECKPOINT END: (null):[0x067D] fdr_auto_challenge_claim
+restore-step-ids = {0x1103067B:60}
+restore-step-names = {0x1103067B:perform_restore_installing}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+[02:32:02.0041-GMT]{3>6} CHECKPOINT BEGIN: (null):[0x0634] fdr_recover
+restore-step-ids = {0x1103067B:60;0x11030634:64}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover}
+restore-step-uptime = 201
+restore-step-user-progress = 51
+entering RestoredFDRRecover
+AMFDRDataApTicketIsTrusted: AMFDRDataApTicketIsTrusted returning true
+AMFDRSealingMapRecoverCurrentDevice: populate sealedData with sealing manifest, sealingManifestOverride : (null), forceSealing : (null), allowForbidden : (null), allowUnSeal : 0, updateDataClasses : (null), updateProperties : (null)
+AMSupportPlatformCreateBufferFromNativeFilePath: open failed: No such file or directory
+AMSupportPlatformCreateBufferFromNativeFilePath: /mnt6/FactoryData//System/Library/Caches/com.apple.factorydata/seal-00008030-000A2DCE3C50802E
+AMFDRCreateError: AMFDRDataLocalCopy: Failed to read data: code=4
+AMFDRCreateError: AMFDRDataCopy: seal:00008030-000A2DCE3C50802E get data failed - foundData is NULL: code=10
+AMFDRCreateError: AMFDRSealingMapPopulateSealingManifest: sealingManifest is NULL: code=10
+_AMFDRHttpRequestSendSyncNoRetry: No cookie found
+_AMFDRHttpMessagePreAction: FDR SSO function is NULL, SSO ticket fetching disabled.
+_AMFDRHttpMessageSendSync: ^^^^^^^^^^^^^^^^^^^^^^^^^ BEGIN httpRequest ^^^^^^^^^^^^^^^^^^^^^^^^^
+_AMFDRHttpLogRequest: https://gg.apple.com/ca/authorize
+_AMFDRHttpLogRequest: Content-Type: application/x-pem-file
+_AMFDRHttpLogRequest: x-fdr-client-id: 00008030-000A2DCE3C50802E
+_AMFDRHttpLogRequest: x-fdr-libFDR-tag: @(#)PROGRAM:FDR  PROJECT:libFDR-640.100.30
+_AMFDRHttpLogRequest: x-fdr-metadata-ChipID: 32816
+_AMFDRHttpLogRequest: x-fdr-metadata-BoardID: 4
+_AMFDRHttpLogRequest: x-fdr-metadata-ProductionMode: true
+_AMFDRHttpLogRequest: x-fdr-metadata-MLBNumber: F3Y94161VKEL73WA
+_AMFDRHttpLogRequest: x-fdr-metadata-ECID: 2865113565528110
+_AMFDRHttpLogRequest: x-fdr-request-uuid: 7B0680AE-4E3B-41D2-AA56-EF1D3CB4508F
+_AMFDRHttpLogRequest: x-fdr-metadata-SerialNumber: JCXXJCXXJCXX
+_AMFDRHttpLogRequest: x-fdr-client-version: 2
+_AMFDRHttpLogRequest: Content-Length: 1174
+_AMFDRHttpLogRequest: x-fdr-key-attestation: MIIDwwIBAjCCA7wEIP4C3sqQtP1S2hwBZzCoHcsoH2xNu5c-a4Q45oJ1MKF3BEEEq23mCcEk87HCuevhQkoxsLZ-iblcOEb1uysPpSr8wJ58aFUSKfu2T4rI4uuYgN75ZusbXVRp9gw9YTfa_FuTxAQQlaJNUayyoCJsrJ3Z-oQgqgQQ1dGbrbdYjE3f89crZTCxeQSCAy8sLMDFB8Q68upqyzp_alX4-csWyZCVz30wsjmSaaRQOVCpiLBLxNvNsiJDeT5EGpAPfAcrBZeMlobNedG-zjyycOJ99eW--yHgQp3q9cyGKhVwzL1h-4Ub3n7SKKH7Uw3WRcJ1g2zODSeo8h4jnuNTpYvV5wL2aqxfcUGHqc-KC80O8BBJVRMI0l2_4CLuABfbf-vhLA9OJ-6IiGfmKpVeCyKlT1ACmPDMHlPabgb5WO8xxl8NaZ1BxRzImQdRiZ8he8Dwzx89ZkpcpoWSxoX7dOoE1hxZrdFh2qgSZ0wQwmPUTKfZXBuraDZ5Ss7uskoOsusK-thAOBNRmm_lKAhPDKH2rYdxjvvNW-QwErqajQN35rUAMixQoDL8hi4HeqYG0SkkjCCuoe63o2jYQqlJennEkhjYLvYyNtqx7BvrYADqYknaeTqwiSl8Bw9vgGO8b1125ozpnYhQsvCiwHkj_iyIb0vIaFWbDX19j-4PmvBpQdneU8Nxz6KLwoRKjYg5PthXASIqnlgHtRH7AdZisLAgYHgZGv7B3EZaxMOkzhQtMjdvthIR87g-pxdKI1fZbey7ap6V69vGa9jCNfrd6MHloDOaeo179uTlCbgmfLcg9h2ozh6FePjtFN63CQxf_lkC8T0BvS_IvJQCAZJu800AjDUrwPO2Z0SX181YNAI4xUKRpDOYoiro-qFF0heFQ58x-Du7ShH1dYf-poZvAK-8Uhg3bmUMWxjD8K_TRgRsF2ePA2ExI98NicxrEnxdDYRe7VfOhf1pkU6YGPSEWVVC1nux6xjxxHEnV-iNFIdHyQIOB_qJRU8qXOUtSvjAdevkS5KVpM1-7-zXqRHbHcmbVHq3ucruYeFaCo08dD2tqKfCNCB-2cT99zgPcocsDxmtZqZiHxWotlUtgbgqY4v8mbC8uo8U-7fjZRNIk7s-Tk8v0oExm0ytmiLGLv8Ao7lCFfSMXrRHwSrmWO4KPF_wHDSHu4N6AnxZ6yqRm3v66wweTNIsFi9_4Adm__4aOFv_qe3qWYC8Iti6MpDaFqzPRMYz90-izsoz4Ho-ztj2OoCpGSNTEh28SJtJiA==
+_AMFDRHttpLogRequest: x-fdr-device-certificate-version: 2
+_AMFDRHttpLogRequest: x-fdr-csr-signature: MEYCIQCF5SuG6mwpDw5by1l0bLmd7kc6DCGyxvqd_Vyo8S3JMgIhAJZVX3fwnJYqd47DPwxcVgDTC4O-H4RgEmqWVLbhzkwz
+_AMFDRHttpLogRequest: x-fdr-client-id-sik: sik-00008030-000A2DCE3C50802E-041170074B5315426820CDA48B10C3632417F6627303A887936D2DBD3F7EE1193BB891847C526223D29B4F052E1C578030DFCBF3BFA224B9CE2150DA25C07C0610
+_AMFDRHttpLogRequest: -----BEGIN CERTIFICATE REQUEST-----
+MIIDKzCCAs8CAQIwgeIxCzAJBgNVBAYTAlVTMRMwEQYDVQQKDApBcHBsZSBJbmMu
+MRAwDgYDVQQLDAdEZXZpY2VzMYGrMIGoBgNVBAMMgaBzaWstMDAwMDgwMzAtMDAw
+QTJEQ0UzQzUwODAyRS0wNDExNzAwNzRCNTMxNTQyNjgyMENEQTQ4QjEwQzM2MzI0
+MTdGNjYyNzMwM0E4ODc5MzZEMkRCRDNGN0VFMTE5M0JCODkxODQ3QzUyNjIyM0Qy
+OUI0RjA1MkUxQzU3ODAzMERGQ0JGM0JGQTIyNEI5Q0UyMTUwREEyNUMwN0MwNjEw
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE9OzOQJCHQmsAj0zbXZetLSnZZq17
+Ov6T0n+bse3cgu4NHWDguqdAQTpvP2ppI7TXjITbOj1vVJXkkpF3lVNks6CCAYgw
+ggGEBgkqhkiG9w0BCQ4xggF1MIIBcTCBugYJKoZIhvdjZAYQBIGsDIGpR0VUL3Nl
+YWw6c2lrLTAwMDA4MDMwLTAwMEEyRENFM0M1MDgwMkUtMDQxMTcwMDc0QjUzMTU0
+MjY4MjBDREE0OEIxMEMzNjMyNDE3RjY2MjczMDNBODg3OTM2RDJEQkQzRjdFRTEx
+OTNCQjg5MTg0N0M1MjYyMjNEMjlCNEYwNTJFMUM1NzgwMzBERkNCRjNCRkEyMjRC
+OUNFMjE1MERBMjVDMDdDMDYxMDCBsQYJKoZIhvdjZAYRBIGjDIGgc2lrLTAwMDA4
+MDMwLTAwMEEyRENFM0M1MDgwMkUtMDQxMTcwMDc0QjUzMTU0MjY4MjBDREE0OEIx
+MEMzNjMyNDE3RjY2MjczMDNBODg3OTM2RDJEQkQzRjdFRTExOTNCQjg5MTg0N0M1
+MjYyMjNEMjlCNEYwNTJFMUM1NzgwMzBERkNCRjNCRkEyMjRCOUNFMjE1MERBMjVD
+MDdDMDYxMDAMBggqhkjOPQQDAgUAA0gAMEUCIDZ7TMizSVYXqV7s2zRXbKP0VDRx
+AB7xSHJWc634acaIAiEA2ltDvMGN0oLM0cUbZ3ERRhVpYdqFJ9c+Krz3AdRgC2g=
+-----END CERTIFICATE REQUEST-----
+_AMFDRHttpMessageSendSync: ^^^^^^^^^^^^^^^^^^^^^^^^^ END httpRequest ^^^^^^^^^^^^^^^^^^^^^^^^^
+-[AMSupportURLSession URLSession:didReceiveChallenge:completionHandler:]: Authentication challenge received.  Method: NSURLAuthenticationMethodServerTrust
+-[AMSupportURLSession URLSession:didReceiveChallenge:completionHandler:]: Attempting trust evaluate
+AMSupportX509ChainEvaluateTrust: Number of trusted roots: 1
+AMSupportX509ChainEvaluateTrust: Number of server certificates: 1
+AMSupportX509ChainEvaluateTrust: First server cert length 1375
+AMSupportX509ChainEvaluateTrust: Trusted root #0 has length 1462
+AMSupportX509DecodeVerifyCertIssuer: PKI: verify cert was issued and signed by issuer (success)
+AMSupportX509ChainEvaluateTrust: PKI: verify cert was issued by trusted root 0 (success)
+AMSupportX509ChainEvaluateTrust: PKI: Chain validation complete. (success)
+-[AMSupportURLSession URLSession:didReceiveChallenge:completionHandler:]: Trust evaluation succeeded, proceeding..
+_AMFDRHttpMessageSendSync: vvvvvvvvvvvvvvvvvvvvvvvvv BEGIN httpResponse vvvvvvvvvvvvvvvvvvvvvvvvv
+_AMFDRHttpLogResponse: header count=7 status=403
+_AMFDRHttpLogResponse: Server: Apple
+_AMFDRHttpLogResponse: Strict-Transport-Security: max-age=31536000; includeSubdomains
+_AMFDRHttpLogResponse: x-fdr-message: DeviceAuth get SCRT failed
+_AMFDRHttpLogResponse: Date: Tue, 25 May 2021 05:23:03 GMT
+_AMFDRHttpLogResponse: X-Frame-Options: SAMEORIGIN
+_AMFDRHttpLogResponse: Content-Length: 26
+_AMFDRHttpLogResponse: Connection: keep-alive
+_AMFDRHttpLogResponse: DeviceAuth get SCRT failed
+_AMFDRHttpMessageSendSync: vvvvvvvvvvvvvvvvvvvvvvvvv END httpResponse vvvvvvvvvvvvvvvvvvvvvvvvv
+AMFDRCreateError: _AMFDRHttpHandleHeaderMessage: _AMFDRHttpHandleHeaderMessage returned status 403. x-fdr-message: 'DeviceAuth get SCRT failed': code=403
+AMFDRCreateError: _AMFDRPermissionsRequestWithString: AMFDRPermissionsRequest failed: code=8
+AMFDRCreateError: AMFDRPermissionsRequest: _AMFDRSavePersistentData failed: code=8
+AMFDRCreateError: AMFDRDataHTTPLoadPersistent: Permissions request failed.: code=12
+AMFDRCreateError: AMFDRDataHTTPCopy: AMFDRDataHTTPLoadPersistent failed: code=8
+AMFDRCreateError: AMFDRDataCopy: seal:00008030-000A2DCE3C50802E get data failed - foundData is NULL: code=10
+AMFDRCreateError: AMFDRSealingMapPopulateSealingManifest: sealingManifest is NULL: code=10
+AMFDRCreateError: AMFDRSealingMapRecoverCurrentDevice: AMFDRSealingMapPopulateSealingManifest failed on amfdrRemote: code=10
+AMFDRDataRecoverCurrentDevice(sealData=false) failed, errCode=10
+0: AMFDRError/a: AMFDRSealingMapPopulateSealingManifest failed on amfdrRemote
+1: AMFDRError/a: sealingManifest is NULL
+2: AMFDRError/a: seal:00008030-000A2DCE3C50802E get data failed - foundData is NULL
+3: AMFDRError/8: AMFDRDataHTTPLoadPersistent failed
+4: AMFDRError/c: Permissions request failed.
+5: AMFDRError/8: _AMFDRSavePersistentData failed
+6: AMFDRError/8: AMFDRPermissionsRequest failed
+7: AMFDRError/193: _AMFDRHttpHandleHeaderMessage returned status 403. x-fdr-message: 'DeviceAuth get SCRT failed'
+[02:32:05.0239-GMT]{3>6} CHECKPOINT FAILURE:(FAILURE:53) (null):[0x0634] fdr_recover (AMFDRDataHTTPLoadPersistent failed)[6]D(Permissions request failed.)[7]D(_AMFDRSavePersistentData failed)[8]D(AMFDRPermissionsRequest failed)[9]D(_AMFDRHttpHandleHeaderMessage returned status 403. x-fdr-message: 'DeviceAuth get SCRT failed')
+restore-step-results = {0x11070634:{0:53}}
+restore-step-codes = {0x11070634:{0:53}}
+restore-step-domains = {0x11070634:{0:"AMRestoreErrorDomain"}}
+restore-step-error = {0x11070634:"(AMFDRDataHTTPLoadPersistent failed)[6]D(Permissions request failed.)[7]D(_AMFDRSavePersistentData failed)[8]D(AMFDRPermissionsRequest failed)[9]D(_AMFDRHttpHandleHeaderMessage returned status 403. x-fdr-message: 'DeviceAuth get SCRT failed')"}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0240-GMT]{3>6} CHECKPOINT NOTICE: (NVRAM set) restore-step-user-progress=51 [sync=true] (first failure)
+[02:32:05.0241-GMT]{3>6} CHECKPOINT FAILURE:(FAILURE:53) RESTORED:[0x067B] perform_restore_installing (AMFDRDataHTTPLoadPersistent failed)[6]D(Permissions request failed.)[7]D(_AMFDRSavePersistentData failed)[8]D(AMFDRPermissionsRequest failed)[9]D(_AMFDRHttpHandleHeaderMessage returned status 403. x-fdr-message: 'DeviceAuth get SCRT failed')
+restore-step-results = {0x1107067B:{0:53};0x11070634:{0:53}}
+restore-step-codes = {0x1107067B:{0:53};0x11070634:{0:53}}
+restore-step-domains = {0x1107067B:{0:"AMRestoreErrorDomain"};0x11070634:{0:"AMRestoreErrorDomain"}}
+restore-step-error = {0x1107067B:"(AMFDRDataHTTPLoadPersistent failed)[6]D(Permissions request failed.)[7]D(_AMFDRSavePersistentData failed)[8]D(AMFDRPermissionsRequest failed)[9]D(_AMFDRHttpHandleHeaderMessage returned status 403. x-fdr-message: 'DeviceAuth get SCRT failed')"}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0242-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x067C] cleanup_boot_command
+restore-step-ids = {0x1103067B:60;0x11030634:64;0x1103067C:65}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover;0x1103067C:cleanup_boot_command}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+entering reset_boot_command_if_value
+executing /usr/sbin/nvram -d recovery-boot-mode
+Successfully deleted recovery-boot-moderecovery-boot-mode
+executing /usr/sbin/nvram -d iboot-failure-reason
+Successfully deleted iboot-failure-reasoniboot-failure-reason
+[02:32:05.0290-GMT]{3>6} CHECKPOINT END: RESTORED:[0x067C] cleanup_boot_command
+restore-step-ids = {0x1103067B:60;0x11030634:64}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0290-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x1613] cleanup_recovery_os_volume
+restore-step-ids = {0x1103067B:60;0x11030634:64;0x11031613:66}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover;0x11031613:cleanup_recovery_os_volume}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0290-GMT]{3>6} CHECKPOINT END: RESTORED:[0x1613] cleanup_recovery_os_volume
+restore-step-ids = {0x1103067B:60;0x11030634:64}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0291-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0647] cleanup_check_result
+restore-step-ids = {0x1103067B:60;0x11030634:64;0x11030647:67}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover;0x11030647:cleanup_check_result}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0291-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0647] cleanup_check_result
+restore-step-ids = {0x1103067B:60;0x11030634:64}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0291-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0648] cleanup_send_final_status
+restore-step-ids = {0x1103067B:60;0x11030634:64;0x11030648:68}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover;0x11030648:cleanup_send_final_status}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+restore failed with CFError:
+0: AMRestoreErrorDomain/35: failed to recover FDR data
+1: AMRestoreErrorDomain/35: Failed to recover FDR data
+2: AMFDRError/a: AMFDRSealingMapPopulateSealingManifest failed on amfdrRemote
+3: AMFDRError/a: sealingManifest is NULL
+4: AMFDRError/a: seal:00008030-000A2DCE3C50802E get data failed - foundData is NULL
+5: AMFDRError/8: AMFDRDataHTTPLoadPersistent failed
+6: AMFDRError/c: Permissions request failed.
+7: AMFDRError/8: _AMFDRSavePersistentData failed
+8: AMFDRError/8: AMFDRPermissionsRequest failed
+9: AMFDRError/193: _AMFDRHttpHandleHeaderMessage returned status 403. x-fdr-message: 'DeviceAuth get SCRT failed'
+[02:32:05.0292-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0648] cleanup_send_final_status
+restore-step-ids = {0x1103067B:60;0x11030634:64}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0292-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x0649] cleanup_wait_status_received
+restore-step-ids = {0x1103067B:60;0x11030634:64;0x11030649:69}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover;0x11030649:cleanup_wait_status_received}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+waiting for host to acknowledge final status received...
+host received final status
+[02:32:05.0298-GMT]{3>6} CHECKPOINT END: RESTORED:[0x0649] cleanup_wait_status_received
+restore-step-ids = {0x1103067B:60;0x11030634:64}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+[02:32:05.0298-GMT]{3>6} CHECKPOINT BEGIN: RESTORED:[0x064A] cleanup_write_restore_log
+restore-step-ids = {0x1103067B:60;0x11030634:64;0x1103064A:70}
+restore-step-names = {0x1103067B:perform_restore_installing;0x11030634:fdr_recover;0x1103064A:cleanup_write_restore_log}
+restore-step-uptime = 204
+restore-step-user-progress = 51
+attempting to dump restore log
+writing log file: /mnt1/restore.log

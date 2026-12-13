@@ -1,5 +1,5 @@
 """SRecovery. Local native WebView2 window and controlled recovery backend."""
-import os, sys, threading, time, subprocess, webbrowser, traceback, json, re
+import os, sys, threading, time, subprocess, webbrowser, traceback, json, re, codecs
 from datetime import datetime, timezone
 from pathlib import Path
 from dataclasses import asdict
@@ -11,6 +11,7 @@ import backupdata_types
 import commands
 import errorcodes
 import logcheck
+import bootlog
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -50,6 +51,8 @@ class Studio:
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
+        self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
+        self._boot_error='';self._boot_watch=True
         self._stage_key=None;self._stage_fields={}
         self._write(self._tr('HD Recovery · локальная диагностика. Начните с проверки движка.'))
     def _tr(self,text,**fields):
@@ -76,7 +79,7 @@ class Studio:
     def state(self,after=0):
         with self._lock:
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':'Дождитесь завершения операции.'}
@@ -101,11 +104,13 @@ class Studio:
         if kind=='package':kw['file_types']=('Installer (*.exe)', 'All files (*.*)')
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
+        if kind=='capture':kw['file_types']=('Console capture (*.log;*.txt;*.uart)', 'All files (*.*)')
         if save:kw.update(save_filename='HD-Recovery-summary.txt',file_types=('Text (*.txt)',))
         r=self._window.create_file_dialog(mode,**kw)
         return (r[0] if isinstance(r,(tuple,list)) else r) if r else None
     def browse(self,kind):
-        if kind not in ('engine','log','ipsw','folder','backupfolder'):return {'ok':False}
+        if kind not in ('engine','log','ipsw','folder','backupfolder','capture'):return {'ok':False}
+        if kind=='capture':return self.boot_attach()
         with self._lock:
             if self._busy:return {'ok':False}
         p=self._dialog(kind)
@@ -401,6 +406,81 @@ class Studio:
         with self._lock:
             language=self._language
         return errorcodes.lookup(text,language)
+    # -- the boot terminal --------------------------------------------------
+    def _boot_payload(self,lines=None,cursor=0):
+        """The terminal's state as words the technician reads, in the chosen language."""
+        s=self._boot.summary()
+        return {'lines':list(lines or []),'cursor':cursor,'path':self._boot_path,
+                'watching':self._boot_watch,'error':self._boot_error,
+                'mode':self._tr(bootlog.MODES.get(s['mode'],bootlog.MODES['unknown'])),
+                'stage':self._tr(bootlog.STAGE_KEYS[s['stage']]) if s['stage'] in bootlog.STAGE_KEYS else '',
+                'device':s['device'],'counters':s['counters'],'checkpoints':s['checkpoints'],
+                'failure':s['failure'],'repeats':s['repeats'],
+                'hidden':[{'label':self._tr(bootlog.NOISE_KEYS[k]),'count':v} for k,v in s['hidden'].items()],
+                'hidden_total':s['hidden_total'],'shown':s['shown'],'total':s['total'],
+                'empty':bool(s['empty'] and self._boot_path),
+                # An unattached terminal is not an empty capture: the DFU note is an
+                # answer about a file that was read, so it only appears once one was.
+                'notes':[self._tr(k) for k in s['note_keys']] if self._boot_path else [],
+                'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()}}
+    def _boot_open(self,path):
+        """A fresh stream on a capture, from its first byte."""
+        p=Path(path)
+        try:
+            with p.open('rb') as handle:head=handle.read(4096)
+        except OSError as error:return self._tr('Файл консоли недоступен: {detail}',detail=str(error)[:120])
+        # A serial tool writes plain text; a saved file from Windows may be UTF-16.
+        encoding='utf-16' if head.startswith((b'\xff\xfe',b'\xfe\xff')) or head.count(b'\x00')>100 else 'utf-8'
+        with self._lock:
+            self._boot=bootlog.Stream();self._boot_path=str(p);self._boot_offset=0
+            self._boot_codec=codecs.getincrementaldecoder(encoding)(errors='replace')
+            self._boot_error='';self._boot_watch=True
+        return ''
+    def _boot_read(self):
+        """Take whatever the capture has written since the last look. Never blocks on more."""
+        path=self._boot_path
+        if not path or not self._boot_watch:return
+        try:size=os.path.getsize(path)
+        except OSError as error:
+            with self._lock:self._boot_error=self._tr('Файл консоли недоступен: {detail}',detail=str(error)[:120])
+            return
+        with self._lock:
+            if size<self._boot_offset:
+                # The capture was restarted or truncated: read it from the top again.
+                self._boot=bootlog.Stream();self._boot_offset=0
+            if size<=self._boot_offset:return
+            try:
+                with open(path,'rb') as handle:
+                    handle.seek(self._boot_offset);data=handle.read(1024*1024)
+            except OSError as error:
+                self._boot_error=self._tr('Файл консоли недоступен: {detail}',detail=str(error)[:120]);return
+            self._boot_offset+=len(data);self._boot_error=''
+            self._boot.feed(self._boot_codec.decode(data))
+    def boot_attach(self,path=None):
+        """Follow the phone's console: the file the adapter or capture tool writes to."""
+        if not path:
+            path=self._dialog('capture')
+            if not path:return {'ok':False}
+        error=self._boot_open(path)
+        if error:return {'ok':False,'error':error}
+        return {'ok':True,'boot':self.boot_state(0)}
+    def boot_state(self,after=0):
+        """The console lines past the caller's cursor. Read only: nothing is sent to the phone."""
+        with self._lock:
+            self._boot_read()
+            report=self._boot.report(after)
+            return self._boot_payload(report['lines'],report['cursor'])
+    def boot_clear(self):
+        """Empty the view. The capture keeps its content and the cursor moves to its end."""
+        with self._lock:
+            self._boot=bootlog.Stream()
+            try:self._boot_offset=os.path.getsize(self._boot_path) if self._boot_path else 0
+            except OSError:self._boot_offset=0
+        return {'ok':True}
+    def boot_watch(self,enabled):
+        with self._lock:self._boot_watch=bool(enabled)
+        return {'ok':True,'watching':self._boot_watch}
+
     def log_walk(self,text):
         """Log check view: read only, so a pasted log can never change a restore."""
         with self._lock:

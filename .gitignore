@@ -27,3 +27,6 @@ logs/
 backups/
 firmware/
 reports/
+
+# The boot console corpus is test evidence, not a generated log.
+!tests/boot_corpus/*.log

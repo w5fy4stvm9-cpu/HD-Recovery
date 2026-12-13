@@ -9208,6 +9208,446 @@
    "pt": "Os comandos do console estão em inglês.",
    "vi": "Các lệnh trong bảng điều khiển bằng tiếng Anh."
   },
+  "Заголовок iBoot": {
+   "en": "iBoot banner",
+   "zh": "iBoot 启动头",
+   "ar": "ترويسة iBoot",
+   "es": "Cabecera de iBoot",
+   "pt": "Cabeçalho do iBoot",
+   "vi": "Tiêu đề iBoot"
+  },
+  "Этап загрузки": {
+   "en": "Boot stage",
+   "zh": "启动阶段",
+   "ar": "مرحلة الإقلاع",
+   "es": "Etapa de arranque",
+   "pt": "Etapa de arranque",
+   "vi": "Giai đoạn khởi động"
+  },
+  "Счётчики сбоев": {
+   "en": "Failure counters",
+   "zh": "失败计数",
+   "ar": "عدّادات الإخفاق",
+   "es": "Contadores de fallos",
+   "pt": "Contadores de falhas",
+   "vi": "Bộ đếm lỗi"
+  },
+  "Шаг восстановления": {
+   "en": "Restore step",
+   "zh": "恢复步骤",
+   "ar": "خطوة الاستعادة",
+   "es": "Paso de restauración",
+   "pt": "Etapa de restauração",
+   "vi": "Bước khôi phục"
+  },
+  "Паника": {
+   "en": "Panic",
+   "zh": "内核崩溃",
+   "ar": "انهيار",
+   "es": "Pánico",
+   "pt": "Pânico",
+   "vi": "Sập hệ thống"
+  },
+  "USB и питание": {
+   "en": "USB and power",
+   "zh": "USB 与供电",
+   "ar": "USB والطاقة",
+   "es": "USB y alimentación",
+   "pt": "USB e alimentação",
+   "vi": "USB và nguồn"
+  },
+  "Дисплей": {
+   "en": "Display",
+   "zh": "显示屏",
+   "ar": "الشاشة",
+   "es": "Pantalla",
+   "pt": "Ecrã",
+   "vi": "Màn hình"
+  },
+  "Образ прошивки": {
+   "en": "Firmware image",
+   "zh": "固件映像",
+   "ar": "صورة البرنامج الثابت",
+   "es": "Imagen de firmware",
+   "pt": "Imagem de firmware",
+   "vi": "Ảnh firmware"
+  },
+  "Инструмент захвата": {
+   "en": "Capture tool",
+   "zh": "捕获工具",
+   "ar": "أداة الالتقاط",
+   "es": "Herramienta de captura",
+   "pt": "Ferramenta de captura",
+   "vi": "Công cụ thu thập"
+  },
+  "Команда в консоли": {
+   "en": "Command in the console",
+   "zh": "控制台命令",
+   "ar": "أمر في الطرفية",
+   "es": "Comando en la consola",
+   "pt": "Comando na consola",
+   "vi": "Lệnh trong bảng điều khiển"
+  },
+  "Приглашение": {
+   "en": "Prompt",
+   "zh": "提示符",
+   "ar": "دعوة الإدخال",
+   "es": "Indicador de entrada",
+   "pt": "Indicador de entrada",
+   "vi": "Dấu nhắc"
+  },
+  "Recovery": {
+   "en": "Recovery",
+   "zh": "Recovery",
+   "ar": "Recovery",
+   "es": "Recovery",
+   "pt": "Recovery",
+   "vi": "Recovery"
+  },
+  "Загрузка": {
+   "en": "Boot",
+   "zh": "启动",
+   "ar": "الإقلاع",
+   "es": "Arranque",
+   "pt": "Arranque",
+   "vi": "Khởi động"
+  },
+  "Оболочка телефона": {
+   "en": "Phone shell",
+   "zh": "手机终端",
+   "ar": "طرفية الهاتف",
+   "es": "Shell del teléfono",
+   "pt": "Shell do telefone",
+   "vi": "Shell của điện thoại"
+  },
+  "Неизвестно": {
+   "en": "Unknown",
+   "zh": "未知",
+   "ar": "غير معروف",
+   "es": "Desconocido",
+   "pt": "Desconhecido",
+   "vi": "Không rõ"
+  },
+  "Ожидание автозагрузки": {
+   "en": "Waiting for autoboot",
+   "zh": "等待自动启动",
+   "ar": "انتظار الإقلاع التلقائي",
+   "es": "Esperando el arranque automático",
+   "pt": "À espera do arranque automático",
+   "vi": "Đang chờ tự khởi động"
+  },
+  "Автозагрузка прервана": {
+   "en": "Autoboot interrupted",
+   "zh": "自动启动已中断",
+   "ar": "أُوقف الإقلاع التلقائي",
+   "es": "Arranque automático interrumpido",
+   "pt": "Arranque automático interrompido",
+   "vi": "Tự khởi động bị ngắt"
+  },
+  "Вход в Recovery": {
+   "en": "Entering Recovery",
+   "zh": "进入 Recovery",
+   "ar": "الدخول إلى Recovery",
+   "es": "Entrando en Recovery",
+   "pt": "A entrar em Recovery",
+   "vi": "Đang vào Recovery"
+  },
+  "Загрузка ядра": {
+   "en": "Loading the kernel",
+   "zh": "载入内核",
+   "ar": "تحميل النواة",
+   "es": "Cargando el kernel",
+   "pt": "A carregar o kernel",
+   "vi": "Đang tải nhân"
+  },
+  "Аргументы загрузки": {
+   "en": "Boot arguments",
+   "zh": "启动参数",
+   "ar": "وسائط الإقلاع",
+   "es": "Argumentos de arranque",
+   "pt": "Argumentos de arranque",
+   "vi": "Tham số khởi động"
+  },
+  "Передача ядру": {
+   "en": "Handover to the kernel",
+   "zh": "移交内核",
+   "ar": "التسليم إلى النواة",
+   "es": "Entrega al kernel",
+   "pt": "Entrega ao kernel",
+   "vi": "Bàn giao cho nhân"
+  },
+  "Перезагрузка": {
+   "en": "Reboot",
+   "zh": "重新启动",
+   "ar": "إعادة التشغيل",
+   "es": "Reinicio",
+   "pt": "Reinício",
+   "vi": "Khởi động lại"
+  },
+  "Выключение": {
+   "en": "Power off",
+   "zh": "关机",
+   "ar": "إيقاف التشغيل",
+   "es": "Apagado",
+   "pt": "Desligar",
+   "vi": "Tắt nguồn"
+  },
+  "Кнопка питания": {
+   "en": "Power button",
+   "zh": "电源键",
+   "ar": "زر الطاقة",
+   "es": "Botón de encendido",
+   "pt": "Botão de energia",
+   "vi": "Nút nguồn"
+  },
+  "Старт ядра": {
+   "en": "Kernel start",
+   "zh": "内核启动",
+   "ar": "بدء النواة",
+   "es": "Inicio del kernel",
+   "pt": "Início do kernel",
+   "vi": "Nhân khởi động"
+  },
+  "Отладочные строки iBoot": {
+   "en": "iBoot trace lines",
+   "zh": "iBoot 跟踪行",
+   "ar": "أسطر تتبع iBoot",
+   "es": "Líneas de traza de iBoot",
+   "pt": "Linhas de rastreio do iBoot",
+   "vi": "Dòng dấu vết iBoot"
+  },
+  "Повтор таблицы шагов": {
+   "en": "Repeated step table",
+   "zh": "重复的步骤表",
+   "ar": "تكرار جدول الخطوات",
+   "es": "Tabla de pasos repetida",
+   "pt": "Tabela de passos repetida",
+   "vi": "Bảng bước lặp lại"
+  },
+  "Отметки прогресса": {
+   "en": "Progress ticks",
+   "zh": "进度刻度",
+   "ar": "علامات التقدّم",
+   "es": "Marcas de progreso",
+   "pt": "Marcas de progresso",
+   "vi": "Mốc tiến độ"
+  },
+  "Прогресс копирования ASR": {
+   "en": "ASR copy progress",
+   "zh": "ASR 复制进度",
+   "ar": "تقدّم نسخ ASR",
+   "es": "Progreso de copia ASR",
+   "pt": "Progresso da cópia ASR",
+   "vi": "Tiến độ sao chép ASR"
+  },
+  "Повторы оборванной связи": {
+   "en": "Repeated dropped connections",
+   "zh": "连接中断重复",
+   "ar": "تكرار انقطاع الاتصال",
+   "es": "Conexiones cortadas repetidas",
+   "pt": "Ligações cortadas repetidas",
+   "vi": "Lặp lại kết nối bị ngắt"
+  },
+  "Пустые строки": {
+   "en": "Blank lines",
+   "zh": "空行",
+   "ar": "أسطر فارغة",
+   "es": "Líneas vacías",
+   "pt": "Linhas vazias",
+   "vi": "Dòng trống"
+  },
+  "Консоль пуста: телефон мог быть в DFU, где он ничего не печатает.": {
+   "en": "The console is empty: the phone may have been in DFU, where it prints nothing.",
+   "zh": "控制台为空：手机可能处于 DFU 模式，该模式不输出任何内容。",
+   "ar": "الطرفية فارغة: قد يكون الهاتف في وضع DFU حيث لا يطبع شيئًا.",
+   "es": "La consola está vacía: el teléfono pudo estar en DFU, donde no imprime nada.",
+   "pt": "A consola está vazia: o telefone pode ter estado em DFU, onde não imprime nada.",
+   "vi": "Bảng điều khiển trống: điện thoại có thể đang ở DFU, chế độ không in ra gì."
+  },
+  "Терминал загрузки": {
+   "en": "Boot terminal",
+   "zh": "启动终端",
+   "ar": "طرفية الإقلاع",
+   "es": "Terminal de arranque",
+   "pt": "Terminal de arranque",
+   "vi": "Terminal khởi động"
+  },
+  "Консоль телефона от включения до восстановления": {
+   "en": "The phone console from power-on to restore",
+   "zh": "从开机到恢复的手机控制台",
+   "ar": "طرفية الهاتف من التشغيل حتى الاستعادة",
+   "es": "La consola del teléfono desde el encendido hasta la restauración",
+   "pt": "A consola do telefone desde o arranque até à restauração",
+   "vi": "Bảng điều khiển điện thoại từ lúc bật đến khi khôi phục"
+  },
+  "Строки телефона": {
+   "en": "Lines from the phone",
+   "zh": "手机输出行",
+   "ar": "أسطر الهاتف",
+   "es": "Líneas del teléfono",
+   "pt": "Linhas do telefone",
+   "vi": "Dòng từ điện thoại"
+  },
+  "Телефон печатает свою консоль в последовательный порт. Выберите файл, в который пишет адаптер или программа захвата: терминал читает его по мере роста. На телефон ничего не отправляется.": {
+   "en": "The phone prints its console to a serial port. Choose the file your adapter or capture tool writes to: the terminal reads it as it grows. Nothing is sent to the phone.",
+   "zh": "手机把控制台输出到串口。请选择适配器或捕获工具写入的文件：终端会随着文件增长读取它。不会向手机发送任何内容。",
+   "ar": "يطبع الهاتف طرفيته إلى منفذ تسلسلي. اختر الملف الذي يكتب فيه المحوّل أو أداة الالتقاط: تقرأه الطرفية أثناء نموّه. لا يُرسَل شيء إلى الهاتف.",
+   "es": "El teléfono imprime su consola en un puerto serie. Elija el archivo que escribe el adaptador o la herramienta de captura: el terminal lo lee a medida que crece. No se envía nada al teléfono.",
+   "pt": "O telefone imprime a sua consola numa porta série. Escolha o ficheiro que o adaptador ou a ferramenta de captura escreve: o terminal lê-o à medida que cresce. Nada é enviado para o telefone.",
+   "vi": "Điện thoại in bảng điều khiển ra cổng nối tiếp. Hãy chọn tệp mà bộ chuyển đổi hoặc công cụ thu thập ghi vào: terminal đọc tệp khi nó lớn dần. Không có gì được gửi tới điện thoại."
+  },
+  "В DFU телефон не печатает ничего: пустой экран здесь — норма, а не сбой.": {
+   "en": "In DFU the phone prints nothing: an empty screen here is normal, not a fault.",
+   "zh": "在 DFU 模式下手机不输出任何内容：这里的空屏是正常现象，不是故障。",
+   "ar": "في وضع DFU لا يطبع الهاتف شيئًا: الشاشة الفارغة هنا أمر طبيعي وليست عطلًا.",
+   "es": "En DFU el teléfono no imprime nada: una pantalla vacía aquí es normal, no una avería.",
+   "pt": "Em DFU o telefone não imprime nada: um ecrã vazio aqui é normal, não é uma avaria.",
+   "vi": "Ở DFU điện thoại không in gì: màn hình trống ở đây là bình thường, không phải lỗi."
+  },
+  "Запись не выбрана": {
+   "en": "No capture selected",
+   "zh": "未选择记录",
+   "ar": "لم يتم اختيار تسجيل",
+   "es": "No hay captura seleccionada",
+   "pt": "Nenhuma captura selecionada",
+   "vi": "Chưa chọn bản ghi"
+  },
+  "Выбрать запись консоли": {
+   "en": "Choose a console capture",
+   "zh": "选择控制台记录",
+   "ar": "اختيار تسجيل الطرفية",
+   "es": "Elegir una captura de consola",
+   "pt": "Escolher uma captura de consola",
+   "vi": "Chọn bản ghi bảng điều khiển"
+  },
+  "Следить за файлом": {
+   "en": "Follow the file",
+   "zh": "跟随文件",
+   "ar": "متابعة الملف",
+   "es": "Seguir el archivo",
+   "pt": "Seguir o ficheiro",
+   "vi": "Theo dõi tệp"
+  },
+  "Этап": {
+   "en": "Stage",
+   "zh": "阶段",
+   "ar": "المرحلة",
+   "es": "Etapa",
+   "pt": "Etapa",
+   "vi": "Giai đoạn"
+  },
+  "Устройство из консоли": {
+   "en": "Device from the console",
+   "zh": "控制台中的设备",
+   "ar": "الجهاز من الطرفية",
+   "es": "Dispositivo según la consola",
+   "pt": "Dispositivo segundo a consola",
+   "vi": "Thiết bị theo bảng điều khiển"
+  },
+  "Сбоев загрузки": {
+   "en": "Boot failures",
+   "zh": "启动失败",
+   "ar": "إخفاقات الإقلاع",
+   "es": "Fallos de arranque",
+   "pt": "Falhas de arranque",
+   "vi": "Lỗi khởi động"
+  },
+  "Сбоев паники": {
+   "en": "Panic failures",
+   "zh": "崩溃计数",
+   "ar": "إخفاقات الانهيار",
+   "es": "Fallos de pánico",
+   "pt": "Falhas de pânico",
+   "vi": "Lỗi sập hệ thống"
+  },
+  "Шагов": {
+   "en": "Steps",
+   "zh": "步骤",
+   "ar": "الخطوات",
+   "es": "Pasos",
+   "pt": "Passos",
+   "vi": "Bước"
+  },
+  "Завершено": {
+   "en": "Completed",
+   "zh": "已完成",
+   "ar": "مكتملة",
+   "es": "Completados",
+   "pt": "Concluídos",
+   "vi": "Hoàn tất"
+  },
+  "Сбоев": {
+   "en": "Failures",
+   "zh": "失败",
+   "ar": "إخفاقات",
+   "es": "Fallos",
+   "pt": "Falhas",
+   "vi": "Lỗi"
+  },
+  "Первый сбой": {
+   "en": "First failure",
+   "zh": "首个失败",
+   "ar": "أول إخفاق",
+   "es": "Primer fallo",
+   "pt": "Primeira falha",
+   "vi": "Lỗi đầu tiên"
+  },
+  "Повтор сбоя вышестоящего шага": {
+   "en": "The step above repeats the same failure",
+   "zh": "上层步骤重复同一失败",
+   "ar": "الخطوة الأعلى تكرر الإخفاق نفسه",
+   "es": "El paso superior repite el mismo fallo",
+   "pt": "O passo acima repete a mesma falha",
+   "vi": "Bước bên trên lặp lại cùng lỗi"
+  },
+  "Скрыто как шум": {
+   "en": "Hidden as noise",
+   "zh": "作为噪声隐藏",
+   "ar": "مخفي كضجيج",
+   "es": "Oculto como ruido",
+   "pt": "Oculto como ruído",
+   "vi": "Ẩn như nhiễu"
+  },
+  "Показано строк": {
+   "en": "Lines shown",
+   "zh": "显示的行",
+   "ar": "الأسطر المعروضة",
+   "es": "Líneas mostradas",
+   "pt": "Linhas mostradas",
+   "vi": "Số dòng hiển thị"
+  },
+  "Строк в записи": {
+   "en": "Lines in the capture",
+   "zh": "记录中的行",
+   "ar": "أسطر في التسجيل",
+   "es": "Líneas en la captura",
+   "pt": "Linhas na captura",
+   "vi": "Số dòng trong bản ghi"
+  },
+  "Терминал ждёт строк": {
+   "en": "The terminal is waiting for lines",
+   "zh": "终端正在等待输出",
+   "ar": "الطرفية تنتظر الأسطر",
+   "es": "El terminal espera líneas",
+   "pt": "O terminal espera linhas",
+   "vi": "Terminal đang chờ dòng"
+  },
+  "Файл консоли недоступен: {detail}": {
+   "en": "The console file cannot be read: {detail}",
+   "zh": "无法读取控制台文件：{detail}",
+   "ar": "ملف الطرفية غير متاح: {detail}",
+   "es": "No se puede leer el archivo de consola: {detail}",
+   "pt": "Não é possível ler o ficheiro da consola: {detail}",
+   "vi": "Không đọc được tệp bảng điều khiển: {detail}"
+  },
+  "Ramdisk восстановления": {
+   "en": "Restore ramdisk",
+   "zh": "恢复 ramdisk",
+   "ar": "ramdisk الاستعادة",
+   "es": "Ramdisk de restauración",
+   "pt": "Ramdisk de restauração",
+   "vi": "Ramdisk khôi phục"
+  },
   "Модель не найдена в справочнике: показан только сам код, без детали.": {
    "en": "This model is not in the reference: only the code itself is shown, with no part.",
    "zh": "该机型不在参考资料中：仅显示代码本身，不给部件。",

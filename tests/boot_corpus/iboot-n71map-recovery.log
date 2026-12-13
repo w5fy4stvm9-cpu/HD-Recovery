@@ -1,0 +1,156 @@
+iPhone:~ root# nvram bootdelay=10
+iPhone:~ root# nvram -p
+auto-boot       true
+bootdelay       10
+backlight-level 1507
+restore-step-monitor    {0x11010207:"wifexited"}
+restore-step-warnings   {0x11060100:{0:"NVRAM access is not currently available"}}
+debug-uarts     3
+boot-args       serial=3
+boot-command    fsboot
+com.apple.System.tz0-size       0xC00000
+iPhone:~ root# reboot
+Kext loading now disabled.
+Kext unloading now disabled.
+Kext autounloading now disabled.
+Process launchd.developm [1] disabling system-wide I/O Throttling
+Process launchd.developm [1] disabling system-wide CPU Throttling
+Thu Jan  8 20:13:00 1970 iPhone com.apple.xpc.launchd[1] (com.apple.xpc.launchd.domain.system) <Notice>: System shutdown initiated by: reboot.139<-sh.132<-login.51<-launchd.develop.1
+AppleH6CamInUserClient::clientDied
+AppleH6CamInUserClient::free - Freeing UserClient for process: mediaserverd (pid 32)
+prevent idle sleep list: AppleBasebandPCIQMAP- (1)
+AppleHDQGasGauge::gaugeInterrupts:1209 cannot disable GG interrupt (e00002d6)
+Thu Jan  8 20:13:03 1970 iPhone com.apple.xpc.launchd[1] (com.apple.xpc.launchd.domain.system) <Notice>: Userspace teardown took: 3028 ms
+syncing disks... Killing all processes 
+
+continuing
+hfs: unmount initiated on Logs on device disk0s1s4
+hfs: unmount initiated on Baseband Data on device disk0s1s3
+hfs: unmount initiated on Data on device disk0s1s2
+hfs: unmount initiated on WhitetailSajo14A83432m.H8iPhoneFactoryOS on device b(1, 2)
+done
+MACH Reboot
+virtual IOReturn AppleUSBDeviceMux::message(UInt32, IOService *, void *) - kMessageInterfaceWasDeActivated
+AppleUSBDeviceMux::reportStats: USB mux statistics: 
+USB mux: 369 reads / 0 errors, 458 writes / 0 errors
+USB mux: 0 short packets, 0 dups, 0 missing, 0 resent
+AppleARMPMUCharger: usb stack power 0mA
+000599.537520 wlan0.A[29] handleAudioNotification@149:get Message 0xe3ff8103
+AppleARMPMUCharger: usb stack power 0mA
+AirPort: Disabled AppleBCMWLANCore (link 0, sys 1, user 1)
+prevent idle sleep list: AppleEmbeddedNVMeController- (1)
+AppleMultitouchN1SPI: powering off
+wdog restart
+i2c0 fai?resetIdResponse
+Lo5 PWR
+ID Resp: 75 20 0E 00 00 00 00
+@74 00000000
+pmu: setup reg=7000 val=1d write failed
+gg charger: 0x68=0x8 0x74=0xa2 0x75=0x0 0x76=0x84 0x77=0x0
+power supply type usb host
+DCS Init Lib Built for: iBoot SOC
+DCS Init [iBoot Build] for ChipID==0x8003 chipRev A1 (#DCS==4, #Rank==1) [SoC] using Coldboot
+Memory_size: 2147483648 bytes
+rAMCC_DRAMACCCTRL: 0x0000000f
+nvme: initializing controller 0
+BOOT nvme: max_transfer_blocks 256
+BOOT nvme: num_namespaces 6
+nvme: nsid=7 not present
+image 0x800044340: bdev 0x800038e80 type illb offset 0x0 len 0x39960
+image 0x8000443c0: bdev 0x800038e80 type ibot offset 0x39960 len 0x59960
+image 0x800044440: bdev 0x800038e80 type bat1 offset 0x932c0 len 0x1faa
+image 0x8000444c0: bdev 0x800038e80 type dtre offset 0x9526a len 0x20594
+image 0x800044540: bdev 0x800038e80 type glyP offset 0xb57fe len 0x2bcf
+image 0x8000445c0: bdev 0x800038e80 type chg0 offset 0xb83cd len 0x3da9
+image 0x800044640: bdev 0x800038e80 type bat0 offset 0xbc176 len 0xc210
+image 0x8000446c0: bdev 0x800038e80 type batF offset 0xc8386 len 0x16012
+image 0x800044740: bdev 0x800038e80 type chg1 offset 0xde398 len 0xa06b
+image 0x8000447c0: bdev 0x800038e80 type logo offset 0xe8403 len 0x2e5c
+image 0x800044840: bdev 0x800038e80 type recm offset 0xeb25f len 0x40791
+jumping into image at 0x87ec00000
+battery voltage 4290 mV
+power supply type batt
+nvme: initializing controller 0
+nvme: S3E B0 Sandisk 1z TLC 1D 2 plane 128GB NAND
+nvme: Model Number:  APPLE SSD AP0128K                       
+nvme: Serial Number: 00451C6DF5C301FE0   
+nvme: Firmware Rev:  36.66.01
+nvme: chip hw/rev:   0x00/0x10
+nvme: nand device:   5113
+nvme: FTL ver:       23.1
+nvme: MSP/DM vers:   1/101
+nvme: ASP_BUILD_TRAIN: 7.0.86~1        
+nvme: MSP_BUILD_TRAIN: 45.8.86~1       
+nvme: SQES 102 CQES 68
+nvme: max_transfer_blocks 256
+syscfg: version 0x00020002 with 52 entries using 1064 of 131072 bytes
+image 0x8701c8640: bdev 0x8701d40c0 type illb offset 0x0 len 0x39960
+image 0x8701c86c0: bdev 0x8701d40c0 type ibot offset 0x39960 len 0x59960
+image 0x8701c8740: bdev 0x8701d40c0 type bat1 offset 0x932c0 len 0x1faa
+image 0x8701c87c0: bdev 0x8701d40c0 type dtre offset 0x9526a len 0x20594
+image 0x8701c8840: bdev 0x8701d40c0 type glyP offset 0xb57fe len 0x2bcf
+image 0x8701c88c0: bdev 0x8701d40c0 type chg0 offset 0xb83cd len 0x3da9
+image 0x8701c8940: bdev 0x8701d40c0 type bat0 offset 0xbc176 len 0xc210
+image 0x8701c89c0: bdev 0x8701d40c0 type batF offset 0xc8386 len 0x16012
+image 0x8701c8a40: bdev 0x8701d40c0 type chg1 offset 0xde398 len 0xa06b
+image 0x8701c8ac0: bdev 0x8701d40c0 type logo offset 0xe8403 len 0x2e5c
+image 0x8701c8b40: bdev 0x8701d40c0 type recm offset 0xeb25f len 0x40791
+Display PMU found, 0x0000f375, TI-a0
+pinot_init()
+mipi_dsim_init()
+pll_config 0x300
+pinot_init(): pinot_panel_id:      0xa1d11bd1
+pinot_init(): pinot_default_color: 0x00000000
+pinot_init(): pinot_backlight_cal: 0x00000041
+int_install_gamma_table: Found syscfg gamma table with version 1.0
+
+
+=======================================
+::
+:: iBootStage2 for n71m, Copyright 2007-2016, Apple Inc.
+::
+::	Local boot, Board 0x4 (n71map)/Rev 0x6
+::
+::	BUILD_TAG: iBoot-3406.1.77
+::
+::	BUILD_STYLE: DEVELOPMENT
+::
+::	USB_SERIAL_NUMBER: CPID:8003 CPRV:01 CPFM:03 SCEP:01 BDID:04 ECID:000E7056282B60A6 IBFL:1D SRNM:[FFMW341JGRYG]
+::
+=======================================
+
+Boot Failure Count: 0	Panic Fail Count: 0
+Delaying boot for 10 seconds. Hit enter to break into the command prompt...
+aborting autoboot due to user intervention.
+Entering recovery mode, starting command prompt
+] 
+] 
+] 
+] 
+] help
+command list:
+        bootx            boot a kernel cache at specified address
+        memboot          boot a combo devicetree/ramdisk/kernelcache at specified address
+        fsboot           boot kernelcache from filesystem
+        go               jump directly to address
+        golocal          jump directly to address
+        diags            boot into diagnostics (if present)
+        alamo            boot into alamo diags
+        dump_console     dump console history
+        reboot           reboot the device
+        poweroff         power off the device
+        bgcolor          set the display background color
+        setpicture       set the image on the display
+        crc              POSIX 1003.2 checksum of specified memory address range.
+        devicetree       create a device tree from the specified address
+        fs               file system commands
+        clearenv         clear all environment variables
+        printenv         print one or all environment variables
+        getenv           get environment variable over usb
+        saveenv          save current environment to flash
+        setenv           set an environment variable
+        ramdisk          create a ramdisk from the specified address
+        sha1             SHA-1 hash of specified memory address range.
+        syscfg           flash SysCfg inspection
+        usb              run a USB command
+] 

@@ -1,0 +1,51 @@
+iRecovery - Version: 2.0.5 - For LIBUSB: 1.0
+by westbaer. Thanks to pod2g, tom3q, planetbeing, geohot, posixninja, iH8sn0w.
+Rewrite by GreySyntax.
+Improved by xerub.
+
+[Device] Connected.
+[Program] Attached to Recovery Console.
+
+
+=======================================
+::
+:: iBootStage2 for n61, Copyright 2007-2018, Apple Inc.
+::
+::	Remote boot, Board 0x6 (n61ap)/Rev 0x0
+::
+::	BUILD_TAG: iBoot-4513.200.297
+::
+::	BUILD_STYLE: RELEASE
+::
+::	USB_SERIAL_NUMBER: CPID:7000 CPRV:11 CPFM:03 SCEP:01 BDID:06 ECID:00060D1818D3C026 IBFL:1C SRNM:[F73P106PG5MQ]
+::
+=======================================
+
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+2d2fa2a9625c0de:179
+1766514c6672593:348
+3974bfd3d441da3:822
+Delaying boot for 0 seconds. Hit enter to break into the command prompt...
+3974bfd3d441da3:1004
+Entering recovery mode, starting command prompt
+ea0f64a4253252:252
+ea0f64a4253252:252
+arg[1].u=0x00000005, opr=0, update=1, blank=1, restore=1, flipbook=0, voffset_override=0
+ea0f64a4253252:252
+loaded device tree at <ptr> of size 0x100000, from image at <ptr>
+ea0f64a4253252:252
+loaded ramdisk at <ptr> of size 0x6524c00, from image at <ptr>
+ea0f64a4253252:252
+ea0f64a4253252:252
+Attempting to validate kernelcache @ <ptr>
+dce7b01f6ef60a3:188
+7ab90c923dae682:397
+iRecovery> 

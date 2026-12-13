@@ -20,6 +20,7 @@ This archive contains source and a one-click Windows installer build script, not
 - Overview, device, logs, firmware, settings and original Smart Recovery: find Apple/3uTools logs, validate ECID, build, Update variant, Cryptex evidence, IPSW size and checksum, signing status via IPSW.me, and `--no-action`. Native interactive restore console preserves upstream prompts. No automatic retry or erase flags.
 - Smart Diagnostics: error codes plus actual log evidence; hints are not a hardware diagnosis.
 - Panic Analyzer: local analysis of .ips/.panic/text reports, copy crash reports without removing them from device.
+- Boot terminal: follows a capture of the phone's own console (iBoot and the restore ramdisk) and classifies each line; the noise is counted, not shown. Reads a file only, sends nothing to the phone.
 - Device Toolbox: Normal/Recovery/DFU information when available; Apple USB inspection; targeted enter/exit Recovery and restart. Normal operations require one accessible, trusted iPhone.
 - Firmware Center: local IPSW inventory, catalog, verification, download and resume; supports only compatible formats and workflows. Download requires a matching confirmed Update log for the original Cryptex workflow.
 - Backups: requires previously enabled local encryption in Apple Devices/iTunes, trusted accessible iPhone; validates encrypted Manifest.plist. Does not bypass passcodes, Trust, or encryption. Cannot back up user data from Recovery mode.
