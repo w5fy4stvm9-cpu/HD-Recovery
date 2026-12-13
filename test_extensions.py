@@ -14,6 +14,31 @@ class TestExtensions(unittest.TestCase):
         with patch.object(x,'run',return_value=out):
             info=x.device_info('root')
         self.assertEqual((info['cpfm'],info['fuse'],info['srtg']),('0x01','development','iBoot-7459.202.5'))
+    def test_the_pull_writes_into_the_apps_own_folder_when_none_is_named(self):
+        with tempfile.TemporaryDirectory() as t,patch.object(c,'DATA',Path(t)),patch.object(x,'normal_id',return_value='a'*40),patch.object(x,'run',return_value='') as r:
+            info=x.copy_panics('root')
+        self.assertIn('-k',r.call_args.args[2])
+        self.assertTrue(info['folder'].startswith(str(Path(t))))
+        self.assertEqual(info['panic_files'],0)
+    def test_the_pull_names_a_phone_that_is_in_a_bootloader_mode(self):
+        for mode,named in (('dfu','DFU'),('recovery','Recovery'),('wtf','WTF'),('portdfu','Port DFU')):
+            with patch.object(x,'normal_id',side_effect=ValueError('Подключите ровно один разблокированный iPhone.')),patch.object(c,'attached_mode',return_value=mode):
+                with self.assertRaises(c.ModeError) as error:
+                    x.copy_panics('root')
+            self.assertEqual(error.exception.mode,mode)
+            self.assertIn(named,str(error.exception))
+            self.assertIn('Normal',str(error.exception))
+    def test_a_phone_that_is_not_there_is_named_as_missing(self):
+        with patch.object(x,'normal_id',side_effect=ValueError('Подключите ровно один разблокированный iPhone.')),patch.object(c,'attached_mode',return_value='absent'):
+            with self.assertRaises(c.ModeError) as error:
+                x.copy_panics('root')
+        self.assertEqual(error.exception.mode,'absent')
+    def test_a_booted_phone_keeps_the_unlock_and_trust_message(self):
+        with patch.object(x,'normal_id',side_effect=ValueError('Разблокируйте телефон и доверьте компьютеру.')),patch.object(c,'attached_mode',return_value='booted'):
+            with self.assertRaises(ValueError) as error:
+                x.copy_panics('root')
+        self.assertNotIsInstance(error.exception,c.ModeError)
+        self.assertIn('Разблокируйте',str(error.exception))
     def test_4013_hint_only(self):
         d=x.restore_diagnostics('ERROR: 4013');self.assertEqual(d['hints'][0]['code'],'4013');self.assertIsNone(d['cryptex_mib'])
     def test_old_error_not_current(self):

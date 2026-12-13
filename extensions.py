@@ -1,5 +1,5 @@
 """Independent optional tools; never change the Cryptex plan or invoke erase."""
-import re, json, os, time, subprocess, plistlib, zipfile, shutil, urllib.request
+import re, json, os, time, subprocess, plistlib, zipfile, shutil, tarfile, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 import core as c
@@ -168,13 +168,83 @@ def panic_reports(dest):
     return found
 
 
-def copy_panics(root,dest):
-    u=normal_id(root); dest=Path(dest);dest.mkdir(parents=True,exist_ok=False)
+def copy_panics(root,dest=None):
+    try:
+        u=normal_id(root)
+    except ValueError:
+        # A phone in a bootloader mode is a different answer from a phone that is not there,
+        # and the card has to say which one it found rather than "connect a trusted iPhone".
+        mode=c.attached_mode(root)
+        if mode=='booted':raise
+        raise c.mode_error(mode,'normal')
+    # The card presses one button and gets a folder, so the destination is ours when
+    # the caller does not name one: a fresh folder under the app's own data, never
+    # somebody else's directory and never overwriting an earlier pull.
+    dest=Path(dest) if dest else c.DATA/'panics'/time.strftime('%Y%m%d-%H%M%S')
+    dest.mkdir(parents=True,exist_ok=False)
     # -k keeps the phone's own copies. Without it idevicecrashreport moves the reports
     # off the device, which would make this a write to somebody's phone.
     run(root,'idevicecrashreport',['-u',u,'-k',str(dest)],timeout=180)
     files=panic_reports(dest)
     return {'folder':str(dest),'panic_files':len(files),'files':[p.name for p in files]}
+
+# A sysdiagnose holds the same reports the phone keeps, under one folder. The app
+# promises one order and keeps it here: the Bug Type folder first, then any member
+# whose own name says panic, newest first inside each group.
+SD_PANIC_FOLDER='logs/apple/bug type/'
+
+def _sd_members(path):
+    """(member name, modification time) for every file inside a tar or zip archive."""
+    p=Path(path)
+    rows=[]
+    if zipfile.is_zipfile(p):
+        with zipfile.ZipFile(p) as z:
+            for i in z.infolist():
+                if not i.is_dir():rows.append((i.filename,datetime(*i.date_time).timestamp()))
+    else:
+        with tarfile.open(p,'r:*') as tar:
+            for m in tar.getmembers():
+                if m.isfile():rows.append((m.name,float(m.mtime)))
+    return rows
+
+def pick_panic_member(rows):
+    """The one member the app reads, or None. Order: Bug Type folder, then any panic, newest first."""
+    panic=[r for r in rows if Path(r[0]).name.lower().startswith('panic')]
+    first=[r for r in panic if SD_PANIC_FOLDER in r[0].lower()]
+    for group in (first,panic):
+        if group:return sorted(group,key=lambda r:(r[1],Path(r[0]).name),reverse=True)[0]
+    return None
+
+def _sd_read(path,name):
+    p=Path(path)
+    if zipfile.is_zipfile(p):
+        with zipfile.ZipFile(p) as z:
+            info=z.getinfo(name);c.require(info.file_size<8*1024*1024,t('Отчёт в архиве слишком большой.'))
+            return z.read(name).decode('utf-8','replace')
+    with tarfile.open(p,'r:*') as tar:
+        m=tar.getmember(name);c.require(m.size<8*1024*1024,t('Отчёт в архиве слишком большой.'))
+        return tar.extractfile(m).read().decode('utf-8','replace')
+
+def _sd_root(rows):
+    """The single top folder every member sits under, or '' when they do not share one."""
+    tops={r[0].split('/',1)[0] for r in rows if '/' in r[0]}
+    return tops.pop() if len(tops)==1 else ''
+
+def sysdiagnose_panic(path):
+    """The panic report inside a sysdiagnose, and what the archive held besides it. Read only."""
+    p=Path(path)
+    c.require(p.is_file() and p.stat().st_size<4*1024**3,t('Выберите архив sysdiagnose (.tar.gz или .zip).'))
+    try:
+        rows=_sd_members(p)
+    except (tarfile.TarError,zipfile.BadZipFile,OSError,EOFError):
+        raise ValueError(t('Это не читаемый архив sysdiagnose. Нужен .tar.gz или .zip, который сохранил телефон.'))
+    chosen=pick_panic_member(rows)
+    c.require(chosen is not None,t('В этом архиве нет отчёта panic. Нужен sysdiagnose с аварийной перезагрузкой.'))
+    name=chosen[0]; root=_sd_root(rows)
+    shown=name[len(root)+1:] if root and name.startswith(root+'/') else name
+    others=len([r for r in rows if Path(r[0]).name.lower().startswith('panic')])-1
+    folder=str(Path(shown).parent) if '/' in shown else ''
+    return {'archive':str(p),'member':shown,'folder':'' if folder=='.' else folder,'others':max(others,0),'text':_sd_read(p,name)}
 
 def encrypted_backup(root,dest):
     u=normal_id(root)
