@@ -56,19 +56,29 @@ jobs:
           done
           # The dependency closure, not a guess: every DLL ntldd resolves for these
           # executables, wherever it lives, is copied beside them.
+          # The dependency closure, not a guess: every DLL the loader resolves for these
+          # executables is copied beside them. ntldd searches the process PATH, so the
+          # UCRT64 bin directory is put in front of it; otherwise it reports every
+          # dependency as missing and the payload ships without its libraries.
           command -v ntldd >/dev/null || { echo 'ntldd is missing, so the DLL closure cannot be read'; exit 1; }
-          # ntldd prints Windows paths (C:\msys64\ucrt64\bin\...), so the path is the whole
-          # remainder of the line, cygpath makes it usable here, and anything Windows itself
-          # provides stays out of the payload.
           : > "$ENGINE/ntldd.txt"
-          for t in $tools; do ntldd -R "$ENGINE/deps/bin/$t.exe" >> "$ENGINE/ntldd.txt"; done
-          if grep -q '=> not found' "$ENGINE/ntldd.txt"; then
+          for t in $tools; do
+            PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$ENGINE/deps/bin/$t.exe" >> "$ENGINE/ntldd.txt"
+          done
+          echo "--- first resolved lines:"
+          grep '=> ' "$ENGINE/ntldd.txt" | grep -v 'not found' | head -10
+          # api-ms-win-* and ext-ms-win-* are API sets the Windows loader provides itself;
+          # they have no file and are never shipped. Anything else unresolved is fatal.
+          grep '=> not found' "$ENGINE/ntldd.txt" | sed 's/.*=> not found//' >/dev/null || true
+          unresolved=$(grep '=> not found' "$ENGINE/ntldd.txt" | awk '{print $1}' \
+            | grep -vi '^api-ms-win\|^ext-ms-win' | sort -u || true)
+          if [ -n "$unresolved" ]; then
             echo 'ntldd could not resolve these DLLs:'
-            grep '=> not found' "$ENGINE/ntldd.txt" | sort -u
+            printf '%s\n' "$unresolved"
             exit 1
           fi
-          sed -n 's/.*=> //p' "$ENGINE/ntldd.txt" | sed 's/ *(0x[0-9a-fA-F]*) *$//' \
-            | grep -i '\.dll$' | sort -u > "$ENGINE/dlls.txt"
+          sed -n 's/.*=> //p' "$ENGINE/ntldd.txt" | grep -v 'not found' \
+            | sed 's/ *(0x[0-9a-fA-F]*) *$//' | grep -i '\.dll$' | sort -u > "$ENGINE/dlls.txt"
           copied=0
           while read -r dll; do
             p=$(cygpath -u "$dll" 2>/dev/null || printf '%s' "$dll")
