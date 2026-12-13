@@ -328,6 +328,33 @@ with sync_playwright() as pw:
     p.locator('[data-page=panic]').click()
     p.wait_for_selector('[data-panic-result] .sensor-card')
     leaks=p.evaluate("window.__bidiLeaks('[data-panic-result]')")
+    # The mode read has to reach the card: the action stores its reading under tools.mode,
+    # the pill names the mode, and the pull button is never a dead control that says
+    # nothing. A booted phone is the only kind this card is for, so it is the case tested.
+    pick_language(p, 'en')
+    import tempfile as _tf
+    from unittest.mock import patch as _patch
+    import core as _c
+    _eng = _tf.TemporaryDirectory()
+    _bin = Path(_eng.name) / 'deps' / 'bin'; _bin.mkdir(parents=True)
+    (_bin / 'irecovery.exe').write_bytes(b'')
+    def _fake(args, env=None, timeout=None):
+        a = [str(x) for x in args]
+        if a and a[0].endswith('irecovery.exe'): return 1, 'ERROR: Unable to find device'
+        if a and a[0].endswith('idevice_id.exe'): return 0, 'aabbccdd' * 5
+        return 1, ''
+    with _patch.object(_c, 'command', _fake):
+        s._paths['engine'] = _eng.name
+        s._tools.pop('mode', None)
+        p.locator('[data-page=panic]').click()
+        p.locator('[data-utility=mode_check]').first.click()
+        p.wait_for_function("document.querySelector('[data-pull-pill]').textContent.trim()===" + repr(tr('Режим Normal', 'en')), timeout=10000)
+        assert not p.evaluate("document.querySelector('[data-utility=panic_pull]').disabled"), 'a booted phone must leave the pull button live'
+        assert 'mode_check' not in s._tools, 'the reading must land under tools.mode, not under the action name'
+        s._paths['engine'] = ''
+        s._tools.pop('mode', None)
+    _eng.cleanup()
+
     assert leaks==[], leaks
     for lang in _LANGS:
         pick_language(p, lang)

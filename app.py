@@ -443,14 +443,19 @@ class Studio:
                 # The card asks what the phone is doing right now, so its state line is a
                 # reading and not a sentence remembered from the last press.
                 result=c.mode_payload(root)
-            with self._lock:self._tools[name]=result
+            # The card reads the mode under its own key: the action is called mode_check,
+            # the reading it produces is 'mode', and every reader in the window looks for
+            # tools.mode. Storing it under the action name left the card reading nothing and
+            # the pull button dead, with no error to show for it.
+            key='mode' if name=='mode_check' else name
+            with self._lock:self._tools[key]=result
             # Reading the phone's mode is not an action the technician took, so it does not
             # write a console line: opening the page twice would otherwise fill the log.
             if name!='mode_check':
                 self._write(self._tr('Инструмент: {name} · готово',name=name),'ok')
         with self._lock:
             if self._busy:return {'ok':False}
-            self._clear();self._tools.pop(name,None)
+            self._clear();self._tools.pop('mode' if name=='mode_check' else name,None)
             if name in ('enter_recovery','exit_recovery','restart'):self._device=None
             return self._job('HD Recovery · '+name,task)
     def standard_restore(self,consent,version=None):

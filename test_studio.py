@@ -12,6 +12,28 @@ class TestStudio(unittest.TestCase):
     def test_busy(self):
         self.s._busy=True;self.assertFalse(self.s.action('detect')['ok']);self.assertFalse(self.s._closing())
     def test_unknown_action(self):self.assertFalse(self.s.action('arbitrary shell')['ok'])
+    def test_mode_check_lands_under_mode(self):
+        """The window reads tools.mode. The action is called mode_check, and storing the
+        reading under the action's own name left the card reading nothing, the pull
+        button dead and no error anywhere: the failure this test exists for."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            engine = Path(t) / 'deps' / 'bin'; engine.mkdir(parents=True)
+            (engine / 'irecovery.exe').write_bytes(b'')
+            def fake(args, env=None, timeout=None):
+                a = [str(x) for x in args]
+                if a and a[0].endswith('irecovery.exe'): return 1, 'ERROR: Unable to find device'
+                if a and a[0].endswith('idevice_id.exe'): return 0, 'aabbccdd' * 5
+                return 1, ''
+            self.s._paths['engine'] = t
+            with patch.object(c, 'command', fake):
+                self.assertTrue(self.s.utility('mode_check')['ok'])
+                for _ in range(100):
+                    time.sleep(0.05)
+                    if self.s._tools.get('mode'): break
+            self.assertNotIn('mode_check', self.s._tools)
+            self.assertEqual(self.s._tools['mode']['mode'], 'booted')
+
     def test_log_cursor(self):
         seq=self.s.state()['seq'];self.s._write('new');self.assertEqual(len(self.s.state(seq)['lines']),1)
     def test_detection_failure_blocks_restore(self):
