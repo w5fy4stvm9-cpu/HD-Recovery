@@ -64,8 +64,9 @@ def panic_analysis(text):
         found=re.search(r'(?i)\b([a-z]\d{2}[a-z]?)\.REL\b',panic)
         if found:board=found.group(1).lower()
     device=devicetable.by_product(product) if product else None
+    board_models=devicetable.by_board(board) if board else []
     return {'recognized':True,'headline':headline,'product':product,'version':version,'hints':hints,'sensor_codes':sensors[:5],
-            'soc_id':soc,'board':board,'device':device,
+            'soc_id':soc,'board':board,'device':device,'board_models':board_models,
             'sensors':panic_terms.decorate(panicsensors.analyse(panic,product,soc),get_language()),
             'note':t('Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'),'note_key':'Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'}
 

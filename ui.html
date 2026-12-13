@@ -777,7 +777,7 @@ if(!a)return;
 if(a.series){const line=document.createElement('div');line.className='small';
 line.append(document.createTextNode(T('Серия модели')+': '));line.append(ltrValue(a.series));box.append(line)}
 else if((a.sensor||[]).length)box.append(errorLine(T('Серия модели не определена: показаны все серии'),'notice'));
-const facts=[];if(r.soc_id)facts.push('socId '+r.soc_id);if(r.board)facts.push('board '+r.board);if(r.device)facts.push('Apple '+r.device.chip+' / '+r.device.board);if(facts.length){const line=document.createElement('div');line.className='small';line.append(document.createTextNode(T('В отчёте указано')+': '));line.append(ltrValue(facts.join(' · ')));box.append(line)}
+const facts=[];if(r.soc_id)facts.push('socId '+r.soc_id);if(r.board)facts.push('board '+r.board);if(r.device)facts.push('Apple '+r.device.chip+' / '+r.device.board);if((r.board_models||[]).length)facts.push('Apple board '+r.board+' = '+r.board_models.map(x=>x.product_type).join(', ')+' ('+r.board_models[0].device_class+')');if(facts.length){const line=document.createElement('div');line.className='small';line.append(document.createTextNode(T('В отчёте указано')+': '));line.append(ltrValue(facts.join(' · ')));box.append(line)}
 for(const item of a.sensor||[])box.append(sensorCard(item));
 for(const item of a.iboot||[]){const line=document.createElement('div');line.className='notice';
 line.append(document.createTextNode(T('Номер iBoot panic — другая таблица, к сенсорам не относится')+': '));

@@ -53,3 +53,32 @@ def by_chip(chip):
     if not wanted.startswith('0x'):
         wanted = '0x' + wanted
     return [row for row in rows() if str(row.get('chip', '')).lower() == wanted]
+
+
+def _board_base(name):
+    """The board name without the suffix Apple appends: d73ap and d73map both answer to d73."""
+    raw = str(name or '').strip().lower()
+    for suffix in ('map', 'ap'):
+        if raw.endswith(suffix) and len(raw) > len(suffix):
+            return raw[:-len(suffix)]
+    return raw
+
+
+def by_board(name):
+    """The models whose own Apple file carries this board, and the class that matched.
+
+    A panic string prints target/d73/target.cpp, and Apple's file for iPhone15,2 carries
+    d73ap. Several models can share a family file, so this answers with every model whose
+    file names the board rather than picking one, and each row keeps its IPSW.
+    """
+    wanted = _board_base(name)
+    if not wanted:
+        return []
+    hits = []
+    for row in rows():
+        for cls in row.get('device_class') or []:
+            if _board_base(cls) == wanted:
+                hits.append({'product_type': row['product_type'], 'device_class': cls,
+                             'chip': row['chip'], 'build': row['build'], 'ipsw_url': row['ipsw_url']})
+                break
+    return hits
