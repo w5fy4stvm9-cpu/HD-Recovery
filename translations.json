@@ -52,6 +52,38 @@
     }
   ],
   "strings": {
+    "Строки таблицы ниже — то, что хранит ваша таблица, а не второе прочтение кода": {
+      "en": "The rows below are what your sheet holds, not a second reading of the code",
+      "zh": "下面的行是您的表格所载内容，不是对该代码的第二种解读",
+      "ar": "الصفوف أدناه هي ما تحتفظ به ورقتك، وليست قراءة ثانية للرمز",
+      "es": "Las filas siguientes son lo que guarda su hoja, no una segunda lectura del código",
+      "pt": "As linhas abaixo são o que a sua folha guarda, não uma segunda leitura do código",
+      "vi": "Các dòng dưới đây là những gì bảng của bạn lưu, không phải cách đọc thứ hai của mã"
+    },
+    "Строка исходника, а не код неисправности": {
+      "en": "A source line, not a fault code",
+      "zh": "源代码行号，不是故障码",
+      "ar": "رقم سطر في المصدر وليس رمز عطل",
+      "es": "Un número de línea del código, no un código de fallo",
+      "pt": "Um número de linha do código, não um código de falha",
+      "vi": "Số dòng mã nguồn, không phải mã lỗi"
+    },
+    "Строки ниже — то, что печаталось после этого номера в двух реальных журналах": {
+      "en": "The lines below are what followed that number in two real logs",
+      "zh": "下面两行是两份真实日志中该编号之后打印的内容",
+      "ar": "الأسطر أدناه هي ما طُبع بعد هذا الرقم في سجلّين حقيقيين",
+      "es": "Las líneas siguientes son lo que se imprimió tras ese número en dos registros reales",
+      "pt": "As linhas abaixo são o que se imprimiu após esse número em dois registos reais",
+      "vi": "Các dòng dưới đây là những gì in ra sau số đó trong hai nhật ký thật"
+    },
+    "Таблица этапов загрузки расходилась с файлом Apple и исправлена": {
+      "en": "The boot stage sheet disagreed with Apple and is corrected",
+      "zh": "启动阶段表与 Apple 不符，已更正",
+      "ar": "جدول مراحل الإقلاع خالف ملف Apple وتم تصحيحه",
+      "es": "La hoja de etapas de arranque no coincidía con Apple y queda corregida",
+      "pt": "A folha de etapas de arranque não coincidia com a Apple e fica corrigida",
+      "vi": "Bảng giai đoạn khởi động khác với Apple và đã được sửa"
+    },
     "В отчёте указано": {
       "en": "The report states",
       "zh": "报告中写明",

@@ -447,7 +447,28 @@
      "evidence": "registry"
     }
    ],
-   "conflict": true
+   "conflict": false,
+   "settled": {
+    "answer": "source_line",
+    "statement": "536 is a source line number in that iBoot build, not a fault code. The same message is printed at a different line number on a different build, so the number follows the build and does not describe a fault.",
+    "evidence": [
+     {
+      "device": "iPhone 5S",
+      "ios": "11.2.6",
+      "line": "c8d5b655d2ecb93d:536",
+      "followed_by": "power supply type usb host",
+      "url": "https://github.com/kurtbain250/DCSD-UART/blob/master/iOS%2011.2.6%20iPhone%205S%20Boot%20DCSD"
+     },
+     {
+      "device": "iPhone X",
+      "ios": "11.4.1",
+      "line": "13cf2b5c8b4ce76:179",
+      "followed_by": "power supply type usb host",
+      "url": "https://github.com/kurtbain250/DCSD-UART/blob/master/iOS%2011.4.1%20iPhone%20X%20Boot%20DCSD"
+     }
+    ],
+    "settled_by": "two real UART logs, cited per line"
+   }
   },
   "1064": {
    "code": "1064",

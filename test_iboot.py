@@ -25,7 +25,9 @@ class TestParsing(unittest.TestCase):
 
 class TestTheNine(unittest.TestCase):
     def test_the_conflicts_keep_every_reading(self):
-        for code in ('2321', '206', '109', '226', '190', '224', '536', '79', '258'):
+        # 536 is not in this list: it is settled as a source line number, and a proven answer
+        # replaces the alternatives instead of standing beside them.
+        for code in ('2321', '206', '109', '226', '190', '224', '79', '258'):
             answer = iboot.lookup(code)
             self.assertTrue(answer['known'], code)
             self.assertTrue(answer['conflict'], code)
@@ -87,11 +89,27 @@ class TestTheModelIsPartOfTheKey(unittest.TestCase):
         self.assertEqual(answer['chips'], [])
         self.assertEqual(answer['reason'], 'product_type_not_in_sources')
 
-    def test_a_contested_cpid_shows_both_sheets_and_picks_neither(self):
+    def test_a_cpid_apple_has_read_gets_apple_and_the_sheets_are_corrected(self):
         answer = iboot.resolve_model('0x8020')
-        self.assertTrue(answer['conflict'])
-        self.assertEqual(answer['chips'], ['A12', 'A14'])
-        self.assertEqual({row['source'] for row in answer['readings']}, {'filemap', 'bootstage'})
+        self.assertFalse(answer['conflict'])
+        self.assertEqual(answer['chips'], ['A12'])
+        self.assertEqual([row['product_type'] for row in answer['apple']], ['iPhone11,2'])
+        self.assertEqual(answer['readings'], [])          # not shown beside the answer
+        self.assertTrue(answer['corrected'])              # recorded, not dropped silently
+
+    def test_a_cpid_apple_has_not_read_keeps_its_sheet_reading(self):
+        answer = iboot.resolve_model('0x8025')
+        self.assertFalse(answer.get('apple'))
+        self.assertEqual({row['source'] for row in answer['readings']}, {'bootstage'})
+        self.assertEqual(answer.get('corrected') or [], [])
+
+    def test_536_is_a_source_line_and_not_a_conflict(self):
+        answer = iboot.lookup('536')
+        self.assertFalse(answer['conflict'])
+        self.assertEqual(answer['settled']['answer'], 'source_line')
+        lines = [item['line'] for item in answer['settled']['evidence']]
+        self.assertEqual(lines, ['c8d5b655d2ecb93d:536', '13cf2b5c8b4ce76:179'])
+        self.assertEqual(len(answer['readings']), 2)      # his workbook rows are kept
 
     def test_the_two_sheets_disagree_from_a14_up(self):
         by_sheet = {}

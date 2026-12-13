@@ -739,7 +739,7 @@ box.append(head);
 const mdl=r.model||{};
 if(r.derived_model)notice(T('Модель взята из журнала')+': '+r.derived_model);
 if(mdl.kind==='product_type')notice(T('В ваших таблицах нет номеров моделей (ProductType). Введите чип (A15), номер T (T8110), CPID (0x8110) или семейство (iPhone 13).'));
-else if(mdl.conflict)notice(T('Два источника расходятся по этому CPID: ниже оба, и ни один не выбран.'));
+else if((mdl.apple||[]).length){const line=document.createElement('div');line.className='iboot-field';const lab=document.createElement('span');lab.className='iboot-label';lab.textContent='Apple BuildManifest:';const val=document.createElement('span');val.className='iboot-val';val.dir='ltr';val.textContent=(mdl.apple[0].chip_name?mdl.apple[0].chip_name+' · ':'')+mdl.apple[0].chip+' · '+mdl.apple.map(x=>x.product_type).join(', ')+' · '+mdl.apple[0].build;line.append(lab,val);box.append(line);if((mdl.corrected||[]).length)notice(T('Таблица этапов загрузки расходилась с файлом Apple и исправлена'))}else if(mdl.conflict)notice(T('Два источника расходятся по этому CPID: ниже оба, и ни один не выбран.'));
 else if(mdl.reason==='not_in_sources')notice(T('Этого значения нет в ваших таблицах.'));
 else if(mdl.kind==='none'&&(r.readings||[]).some(item=>item.scope_state==='unknown'))notice(T('Модель не указана: прочтения ниже сгруппированы по своей области, и ни одно не выдаётся за общее'));
 for(const row of mdl.readings||[]){const line=document.createElement('div');line.className='iboot-field';
@@ -748,10 +748,11 @@ for(const row of mdl.readings||[]){const line=document.createElement('div');line
   val.textContent=[row.family,row.chip,row.cpid?('CPID '+row.cpid):'',row.t_number].filter(Boolean).join(' · ');
   line.append(lab,val);box.append(line)}
 if(r.soc&&(r.in_scope||[]).length===0)notice(T('Для этой модели прочтения нет: таблица относится к другой области'));
-if(r.conflict)notice(T('Этот номер имеет несколько значений: ниже все прочтения с источником, и ни одно не выбрано'));
+if(r.conflict&&!r.settled)notice(T('Этот номер имеет несколько значений: ниже все прочтения с источником, и ни одно не выбрано'));
+if(r.settled){const head=document.createElement('div');head.className='notice';head.dir='auto';head.textContent=T('Строка исходника, а не код неисправности');box.append(head);const lead=document.createElement('div');lead.className='small';lead.dir='auto';lead.textContent=T('Строки ниже — то, что печаталось после этого номера в двух реальных журналах');box.append(lead);for(const e of r.settled.evidence||[]){const line=document.createElement('div');line.className='small';line.append(ltrValue(e.device+' · iOS '+e.ios+' · '+e.line+' → '+e.followed_by));box.append(line)}const note=document.createElement('div');note.className='small iboot-settle';note.dir='auto';note.textContent=T('Строки таблицы ниже — то, что хранит ваша таблица, а не второе прочтение кода');box.append(note)}
 const rowsToShow=(r.soc?(r.in_scope||[]).concat(r.out_of_scope||[]):(r.readings||[]));
 for(const item of rowsToShow)box.append(ibootCard(item));
-if(r.settle){const st=document.createElement('div');st.className='small iboot-settle';st.dir='auto';st.textContent=r.settle;box.append(st)}}
+if(r.settle&&!r.settled){const st=document.createElement('div');st.className='small iboot-settle';st.dir='auto';st.textContent=r.settle;box.append(st)}}
 function showPanicCopy(s){const box=document.querySelector('[data-panic-copy]');if(!box)return;
 const r=s.tools&&s.tools.copy_panics;const sig=JSON.stringify(r||null);if(sig===copySignature)return;
 copySignature=sig;box.replaceChildren();if(!r)return;

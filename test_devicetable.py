@@ -72,8 +72,10 @@ class TestIbootAgainstApple(unittest.TestCase):
     def test_8020_is_a12_only_according_to_apple(self):
         resolved = iboot.resolve_model('0x8020')
         self.assertEqual(resolved['apple_models'], ['iPhone11,2'])
-        # the sheets still carry the second reading, and it is shown rather than dropped
-        self.assertIn('A14', resolved['chips'])
+        self.assertEqual(resolved['chips'], ['A12'])
+        # the sheet's contradicting reading is recorded as corrected, not shown as an equal
+        self.assertIn('A14', {row['chip'] for row in resolved['corrected']})
+        self.assertEqual(resolved['readings'], [])
 
     def test_a_capture_states_its_chip_with_soc_id(self):
         self.assertEqual(iboot.derive_model('{"socId":"8120"}'), '0x8120')

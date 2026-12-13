@@ -89,9 +89,21 @@ def resolve_model(text):
         out['readings'] = [row for row in rows if row['cpid'].lower() == cpid.group(1).lower()]
         out['chips'] = sorted({row['chip'] for row in out['readings']})
         out['conflict'] = len(out['chips']) > 1
-        # Apple's own table, beside the sheets: it says which models carry this chip, and it is
-        # the only source here that comes from Apple rather than from a wiki or a workbook.
-        out['apple_models'] = [row['product_type'] for row in devicetable.by_chip(cpid.group(1))]
+        # Apple's own file decides. Where it names this chip for a model, the sheets' numbers
+        # for it are not a second opinion: they are the ones Apple contradicts, so they are
+        # recorded as corrected and not shown beside the answer. Where Apple has never read
+        # this number, the sheets keep their disagreement and both readings stay.
+        apple = devicetable.by_chip(cpid.group(1))
+        out['apple_models'] = [row['product_type'] for row in apple]
+        if apple:
+            out['apple'] = [{'product_type': row['product_type'], 'chip': row['chip'],
+                             'chip_name': row.get('chip_name', ''), 'board': row['board'],
+                             'build': row['build'], 'ipsw_url': row['ipsw_url']} for row in apple]
+            out['corrected'] = [{'source': row['source'], 'chip': row['chip'], 'cpid': row['cpid'],
+                                 'family': row['family']} for row in out['readings']]
+            out['readings'] = []
+            out['chips'] = sorted({row.get('chip_name') or '' for row in apple} - {''})
+            out['conflict'] = False
         if not out['chips']:
             out['reason'] = 'not_in_sources'
         return out
@@ -168,11 +180,12 @@ def lookup(text, model=''):
             label = item['scope'] or ''
             seen.setdefault(label, []).append(item)
         groups = [{'scope': label, 'readings': rows} for label, rows in seen.items()]
-    conflict = bool(entry.get('conflict'))
+    settled = entry.get('settled') or None
+    conflict = False if settled else bool(entry.get('conflict'))
     settle = ('Этот номер имеет несколько значений. Решают полный журнал, слой паники и модель с SoC, а не сам номер.'
               if conflict else
               'Этот код есть только в одном источнике, и он не проверен по снятым журналам.')
-    return {'code': code, 'known': True, 'conflict': conflict, 'readings': readings,
+    return {'code': code, 'known': True, 'conflict': conflict, 'settled': settled, 'readings': readings,
             'groups': groups, 'in_scope': in_scope, 'out_of_scope': out_scope,
             'soc': ' · '.join(chips), 'model': resolved, 'settle': settle}
 
