@@ -1,3 +1,9 @@
+## 1.11.8 - December 13, 2026
+A phone the reference has never seen no longer gets another model's part.
+
+- If the phone's model is not in the workbook, the panic page now says so and shows only what the code itself carries. Before this, an unknown model inherited the rows of a series it did not belong to, with a confidence label, which is the one answer worse than no answer.
+- An unmapped bit keeps the workbook's own guidance for it.
+
 ## 1.11.7 - December 13, 2026
 The English guidance in an unmapped panic card reads in order in Arabic.
 
