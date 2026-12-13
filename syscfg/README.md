@@ -46,8 +46,13 @@ and the build.
 | d101ap | A10 | iPhone9,1, iPhone9,3 | 13.7 | 17H35 | 77 | 63 |
 | d20ap | A11 | iPhone10,1, iPhone10,4 | 13.7 | 17H35 | 79 | 63 |
 | d201ap | A11 | iPhone10,1, iPhone10,4 | 13.7 | 17H35 | 79 | 63 |
+| d22ap | A11 | iPhone10,3, iPhone10,6 | 12.0 | 16A366 | 79 | 68 |
+| d221ap | A11 | iPhone10,3, iPhone10,6 | 12.0 | 16A366 | 79 | 68 |
+| d331ap | A11 | iPhone11,2, iPhone11,4, iPhone11,6 | 12.0 | 16A366 | 78 | 69 |
+| d331pap | A11 | iPhone11,2, iPhone11,4, iPhone11,6 | 12.0 | 16A366 | 78 | 69 |
 | d10ap | A10 | iPhone9,1, iPhone9,3 | 15.8.8 | 19H422 | 86 | 72 |
 | d101ap | A10 | iPhone9,1, iPhone9,3 | 15.8.8 | 19H422 | 86 | 72 |
+| d53gap | A14 | iPhone13,2, iPhone13,3 | 14.1 | 18A8395 | 85 | 70 |
 | d53gap | A14 | iPhone13,2, iPhone13,3 | 15.5 | 19F77 | 86 | 71 |
 | d53gdev | A14 | (dev board, not in `device_ids.json`) | 15.5 | 19F77 | 86 | 71 |
 | d53pap | A14 | iPhone13,2, iPhone13,3 | 15.5 | 19F77 | 86 | 71 |
@@ -63,48 +68,57 @@ path and the moment it was read. `index.json` is the same table in one file.
 
 ## The A14 column was checked against something we did not produce
 
-Every other column in this folder rests on the same parser reading Apple's file, so a fault in
-the parser would be invisible: it would agree with itself in all of them. The A14 row had an
-independent check. A device-tree dump of d53gap on 15.5 19F77, produced by someone else from a
-live device and published as text, lists 71 distinct `syscfg/` paths. Our parser, reading
-Apple's own IPSW for the same build, produces the same 71 paths: nothing in ours that is not in
-that dump, nothing in the dump that is not in ours. That dump resolves to 75 assignments of 71
-distinct paths, because four paths are assigned in two places each, and both sides exclude the
-seven compound values that name a field inside a longer string.
+Every column in this folder rests on the same parser reading Apple's file, so a fault in the
+parser would be invisible: it would agree with itself everywhere. Two rows have an independent
+check, against device-tree dumps of the same boards made from live devices by someone else and
+published as text. Neither dump is in this repository, and neither was used as a source for a row.
 
-That agreement is the reason to trust the rest of the columns, and it is the only cross-check in
-this folder. Nothing from that dump is in this repository: no path list, no URL, no author, no
-fixture. Only path names were compared, no number was read out of it, and it is not a source for
-any row here.
+- **iPhone 12, A14.** The dump is iOS 14.0 (its own time-stamp says Wed Sep 30 02:13:54 PDT 2020),
+  so it is compared with our 14.1 read, not with 15.5. It lists 70 non-MAC paths and our 14.1 row
+  has the same 70. Every one of its 70 is in ours, and ours has nothing it does not.
+- **iPhone XS Max, A11.** iOS 12.0. It lists 69 and our d331ap row for 12.0 has 69: the same 69.
+
+Where the two sides could have diverged and did not: the dumps carry seven MAC paths
+(`syscfg/BMac/6`, `syscfg/EMac/6`, `syscfg/EMc2/6`, `syscfg/WMac/6` and their `,zeroes/6` forms)
+that are not standalone fields in either tree. In the dumps they appear only inside a longer
+value such as `macaddr/wifiaddr,syscfg/WMac/6`, and in Apple's file they are not separate strings
+either, so both sides leave them out of the count. Ten more paths that sit inside longer values in
+the dumps are standalone fields in Apple's iBoot tree, and both counts include them.
+
+Nothing from those dumps is in this repository: no path list, no URL, no author, no fixture. Only
+path names were compared, no number was read out of them, and the tool that made them is not part
+of the program.
 
 ## What the numbers say
 
-- **The iOS era sets the size, and the chip moves it a little.** Grouped by build: 47 to 52 fields
-  on iOS 11 and 12, 63 on 13.7, 71 to 76 on 14.8 and 15, and 78 on 16.7. Inside one era the chips
-  are close together: on iOS 13.7 the A10 and A11 boards both carry 63, and on iOS 15 the A9 has
-  61, the A14 has 71 and the A10 has 72.
-- **So the count does not grow with the chip.** The A14 on 15.5 carries 71 fields, fewer than the
-  A11 on 16.7.16 (78) and one fewer than the A10 on 15.8.8 (72). Any claim that a later chip has
-  more fields is wrong; a later iOS does.
-- **The set is stable inside an era and moves at an iOS transition, not at every build.** n61ap is
-  47 on 11.4.1, on 12.4.1 and on 12.5.8, the same list each time. n71ap and n71map are 52 on
-  11.4.1 and 12.4.1, then 61 on 15.8.8.
+- **The number is a property of the board and the build, and no single rule predicts it.** Within
+  one board, a later iOS adds fields: the X goes 68 on 12.0, 76 on 14.8 and 78 on 16.7.16, and
+  the A10 goes 63 on 13.7 to 72 on 15.8.8. At one era, a newer chip has more: on iOS 12 the 6 has
+  47, the 6s has 52, the X has 68 and the XS Max has 69. But neither rule holds everywhere: the
+  A8 stays at 47 across every build it has, and on iOS 15 the A14 has 71 while the A10 has 72.
+- **So both of the easy sentences are wrong.** "More on a newer chip" fails at iOS 15, and "more
+  on a newer iOS" fails wherever a board never got a later build. What the data supports is the
+  narrow one: a list belongs to one board on one build, and these are the lists for the builds
+  that were read.
+- **The set is stable between builds and moves at an iOS transition, not at every build.** n61ap
+  is 47 on 11.4.1, on 12.4.1 and on 12.5.8, the same list each time. n71ap and n71map are 52 on
+  11.4.1 and 12.4.1, then 61 on 15.8.8. On the A14, 14.1 to 15.5 adds exactly one field, `rpcp`.
 - **The move is the same one on A9 and on A10**, which is what makes it an iOS change rather than
   a chip change: ten fields appear (`ARNC`, `AROC`, `ARXC`, `ARXN`, `GRNC`, `GRXC`, `GRXN`,
   `MdlC`, `rpcp`, and `CFG#/0x40,zeroes/0x40`) and one goes (`CFG#/0x20,zeroes/0x20`), on both
   chips, between the iOS 12/13 builds and the iOS 15 one. The A8 never received it, because the
   A8 stops at iOS 12.
-- **A11 shows the tail of the same story.** On d22ap, 14.8 already carries most of those ten, so
-  14.8 to 16.7.16 adds only `Coor` and `rpcp`.
-- **The boards of one chip carry the same list in every build read.** n71ap and n71map are
-  identical, as are d10ap and d101ap, d22ap and d221ap, and all four A14 boards including the two
-  dev boards. They are still kept as separate files, because a board is a board and the next
-  build may not agree.
+- **Boards of one chip agree, with one exception found so far.** n71ap and n71map are identical,
+  as are d10ap and d101ap, d22ap and d221ap, and all four A14 boards including the two dev boards.
+  The exception is A11: on 12.0 the X (d22ap) has 68 fields and the XS Max (d331ap) has 69, and
+  seven fields are only on one of them (`ATGa`, `OOCl`, `SFCl`, `SIFC`, `SpCl`, `THPC`, `TTCL` on
+  the X; `CLCL`, `CLOC`, `LSPr`, `MiGa`, `PTPM`, `PrAS`, `SpGa`, `SpTS` on the XS Max). Same chip,
+  different board, different set, which is why a board is a board.
 - **One IPSW can carry several boards.** The 4.7-inch restores carry three or four boards each:
   11.4.1 and 12.4.1 carry n61ap, n71ap and n71map; 13.7 carries d10ap, d101ap, d20ap and d201ap;
   15.8.8 carries n71ap, n71map, d10ap and d101ap; 15.5 carries four A14 boards. So the model an
   IPSW is named for is not the model a board belongs to, and every file records both.
-- **30 fields appear on every chip read**, and 124 appear somewhere across them.
+- **30 fields appear on every board read**, and 130 appear somewhere across the 28 lists.
 
 ## What this is not
 
@@ -117,7 +131,8 @@ any row here.
 
 ## Limits
 
-Three builds for A8, three for A9, two for A10, two for A11 and one for A14, one model per chip.
-The A14 read is iOS 15.5, which Apple no longer signs but still serves. A board that was never
-shipped on any of those models is not here at all, and a build older or newer than the ones
-listed may carry a different set, as the 12/13 to 15 comparison shows.
+Three builds for A8, three for A9, two for A10, four for A11 and two for A14, one or two models
+per chip. The A14 read at 15.5 and the iOS 12 reads are builds Apple no longer signs but still
+serves. A board that was never shipped on any of those models is not here at all, and a build
+older or newer than the ones listed may carry a different set, as the 12/13 to 15 comparison
+shows.
