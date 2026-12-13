@@ -2,7 +2,7 @@
   <img src="assets/logo.png" width="120" alt="HD Recovery" />
   <h1>HD Recovery</h1>
   <p><strong>iPhone recovery and diagnostics on Windows</strong></p>
-  <p>Free · Windows 10/11, 64-bit</p>
+  <p>Windows 10/11, 64-bit</p>
 </div>
 
 ## What is HD Recovery?
@@ -50,6 +50,6 @@ It calls `BUILD_EXE.cmd` first, then builds with Inno Setup 6 from `HDRecovery.i
 
 ## License
 
-HD Recovery is released under the MIT licence. The full terms are in [LICENSE](LICENSE).
+HD Recovery is proprietary software, licensed and not sold. The terms are in [LICENSE](LICENSE).
 
 The bundled libraries, patches and firmware keep their own terms, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). The Cryptex method and patch come from [Senne / 3SENN](https://github.com/3SENN/iphone-stuck-in-recovery-full-storage), and the restore engine from [libimobiledevice](https://github.com/libimobiledevice/idevicerestore).

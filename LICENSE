@@ -1,21 +1,47 @@
-MIT License
+PROPRIETARY SOFTWARE LICENCE
+HD Recovery
 
-Copyright (c) 2026 SalmanTSP
+Copyright (c) 2026 Hamedo Dev. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This software, including its source code, its interface, its documentation and any
+installer supplied with it (the "Software"), is proprietary. It is licensed, not sold.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. What you may do
+If the copyright holder gives you a copy of the Software, you may install it and use
+it on your own computers for the repair work you do. You may keep that copy for as
+long as you use it.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. What you may not do
+You may not:
+  a) sell, rent, lease or charge for the Software, or include it in anything you sell;
+  b) give copies to anyone else, publish them, or make them available to download, in
+     whole or in part;
+  c) sublicense the Software or hand this licence to another person;
+  d) modify, translate, reverse engineer, decompile or disassemble it, or build
+     anything else from it;
+  e) remove, hide or change any copyright notice, licence text or attribution in the
+     Software.
+
+3. Third-party components
+The Software includes third-party components that keep their own licences. They are
+listed in THIRD_PARTY_NOTICES.txt and in the third-party-licenses folder supplied with
+the Software. Where those licences conflict with this one, they govern those
+components.
+
+4. No warranty
+The Software is provided "as is", without warranty of any kind, express or implied,
+including any warranty that it is fit for a particular purpose, that it will not
+damage a device, or that it will not lose data. You use it at your own risk. An update
+writes to the device and can cost data; keep a backup.
+
+5. Limitation of liability
+To the extent the law allows, the copyright holder is not liable for any damage, lost
+data, lost income or other loss that comes from the Software or from using it, even if
+the holder was told such loss was possible.
+
+6. Termination
+This licence ends if you break any of its terms. When it ends you must stop using the
+Software and delete every copy you hold.
+
+7. Ownership
+The copyright holder keeps every right not granted here. No ownership passes to you.

@@ -1,5 +1,5 @@
 SRecovery 1.2.1 — Copyright (c) 2026 SalmanTSP (original interface and automation).
-The MIT LICENSE applies only to original SRecovery application code and documentation; no third-party rights are relicensed. Names/logos identify the project.
+The HD Recovery licence in LICENSE applies only to the original HD Recovery application code and documentation; no third-party rights are relicensed. Names/logos identify the project.
 
 Original Cryptex method and patch: Senne / 3SENN
 https://github.com/3SENN/iphone-stuck-in-recovery-full-storage
