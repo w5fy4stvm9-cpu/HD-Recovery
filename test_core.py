@@ -51,7 +51,7 @@ class TestLegacyMigration(unittest.TestCase):
 
     def test_the_old_data_folder_is_moved_into_the_new_one(self):
         with tempfile.TemporaryDirectory() as tmp:
-            local = Path(tmp); old = local / 'SalmanTSPRecovery'
+            local = Path(tmp); old = local / c.LEGACY_NAMES['data']
             (old / 'sessions' / '20261213-041500').mkdir(parents=True)
             (old / 'sessions' / '20261213-041500' / 'restore.log').write_text('restore finished', encoding='utf-8')
             new = local / 'HDRecovery'
@@ -63,7 +63,7 @@ class TestLegacyMigration(unittest.TestCase):
 
     def test_a_new_folder_that_already_has_data_is_never_touched(self):
         with tempfile.TemporaryDirectory() as tmp:
-            local = Path(tmp); old = local / 'SalmanTSPRecovery'; new = local / 'HDRecovery'
+            local = Path(tmp); old = local / c.LEGACY_NAMES['data']; new = local / 'HDRecovery'
             old.mkdir(); (old / 'old.txt').write_text('old', encoding='utf-8')
             new.mkdir(); (new / 'new.txt').write_text('new', encoding='utf-8')
             with patch.dict(os.environ, {'LOCALAPPDATA': str(local)}), patch.object(c, 'DATA', new):
@@ -81,7 +81,7 @@ class TestLegacyMigration(unittest.TestCase):
     def test_the_engine_folder_moves_and_is_then_found(self):
         with tempfile.TemporaryDirectory() as tmp:
             msys = Path(tmp) / 'msys64'; owner = msys / 'home' / 'technician'
-            old = owner / 'salmantsp-recovery-engine-v03'
+            old = owner / c.LEGACY_NAMES['engine']
             (old / 'deps' / 'bin').mkdir(parents=True)
             (old / 'deps' / 'bin' / 'idevicerestore.exe').write_text('', encoding='utf-8')
             with patch.object(c, 'MSYS', msys), patch.dict(os.environ, {'LOCALAPPDATA': str(Path(tmp) / 'nope')}), \
