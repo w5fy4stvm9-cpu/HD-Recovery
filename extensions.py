@@ -3,7 +3,8 @@ import re, json, os, time, subprocess, plistlib, zipfile, shutil, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 import core as c
-import panicsensors, panic_terms
+import panicsensors
+import devicetable, panic_terms
 from i18n import t, get_language
 
 # Diagnostic hints, not a component-level diagnosis.
@@ -50,8 +51,22 @@ def panic_analysis(text):
     # The log's own first line, so a page that cannot answer still says what it read
     # instead of showing an empty card.
     headline=' '.join(str(panic).split())[:180]
+    # What the capture states about its own silicon, taken from the report rather than asked.
+    # A panic-full carries socId beside product, and an SMC panic carries the board name inside
+    # the panic string itself: target/d73/target.cpp, and AppleSMCFirmware-....d73.REL.
+    soc=''
+    found=re.search(r'(?i)"socId"\s*:\s*"?(?:0x)?([0-9a-f]{4,8})"?',text)
+    if found:soc='0x'+found.group(1).lower()
+    board=''
+    found=re.search(r'(?i)\btarget/([a-z0-9]{2,6})/target\.cpp',panic)
+    if found:board=found.group(1).lower()
+    else:
+        found=re.search(r'(?i)\b([a-z]\d{2}[a-z]?)\.REL\b',panic)
+        if found:board=found.group(1).lower()
+    device=devicetable.by_product(product) if product else None
     return {'recognized':True,'headline':headline,'product':product,'version':version,'hints':hints,'sensor_codes':sensors[:5],
-            'sensors':panic_terms.decorate(panicsensors.analyse(panic,product),get_language()),
+            'soc_id':soc,'board':board,'device':device,
+            'sensors':panic_terms.decorate(panicsensors.analyse(panic,product,soc),get_language()),
             'note':t('Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'),'note_key':'Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'}
 
 def tool(root,name):

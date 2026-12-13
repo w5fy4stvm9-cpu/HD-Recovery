@@ -52,6 +52,14 @@
     }
   ],
   "strings": {
+    "В отчёте указано": {
+      "en": "The report states",
+      "zh": "报告中写明",
+      "ar": "مذكور في التقرير",
+      "es": "El informe indica",
+      "pt": "O relatório indica",
+      "vi": "Báo cáo ghi"
+    },
     "Сначала выполните проверку и подтвердите согласие владельца.": {
       "en": "Run the check first, then confirm the owner's consent.",
       "zh": "请先执行检查，再确认设备所有者的同意。",

@@ -44,7 +44,9 @@ def _number(token):
 def route(text):
     """Which layer each number in the log belongs to, kept apart on purpose."""
     found = {'sensor': [], 'iboot': [], 'named': []}
-    for match in re.finditer(r'(?i)sensor\s*array\s*:?\s*((?:0x[0-9a-f]+|\d+)(?:\s+(?:0x[0-9a-f]+|\d+))*)', text or ''):
+    # The key and the value can both arrive quoted: a panicString that is itself JSON carries
+    # "sensor array":"0x400000", and an unquoted pattern matches none of it.
+    for match in re.finditer(r'(?i)sensor\s*array"?\s*:?\s*"?((?:0x[0-9a-f]+|\d+)(?:[\s,]+(?:0x[0-9a-f]+|\d+))*)', text or ''):
         for token in match.group(1).split():
             value = _number(token)
             if value and value not in found['sensor']:
@@ -212,12 +214,17 @@ def contested(name):
     return None
 
 
-def analyse(text, product=''):
-    """Every layer the log carries, each answered by its own table."""
+def analyse(text, product='', chip=''):
+    """Every layer the log carries, each answered by its own table.
+
+    `chip` is what the capture states about its own silicon, when it states it. It is
+    carried beside the answer and never used to pick a series: the sensor table is keyed
+    by model, and a chip is not a model.
+    """
     layers = route(text)
     series = series_for(product) or series_for(text)
     model_known = bool(series) or not str(product or '').strip()
-    answer = {'series': series, 'model_unknown': not model_known,
+    answer = {'series': series, 'model_unknown': not model_known, 'chip': chip,
               'sensor': [], 'iboot': [], 'named': [], 'contested': []}
     for value in layers['sensor']:
         answer['sensor'].append(lookup(value, series, model_known))

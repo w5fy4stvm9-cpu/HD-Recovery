@@ -9,6 +9,8 @@ import json
 import re
 from pathlib import Path
 
+import devicetable
+
 DATA = Path(__file__).resolve().parent / 'iboot_codes.json'
 ORDER = {'numeric': 0, 'master': 1, 'case': 2, 'registry': 3}
 _cache = {}
@@ -87,6 +89,9 @@ def resolve_model(text):
         out['readings'] = [row for row in rows if row['cpid'].lower() == cpid.group(1).lower()]
         out['chips'] = sorted({row['chip'] for row in out['readings']})
         out['conflict'] = len(out['chips']) > 1
+        # Apple's own table, beside the sheets: it says which models carry this chip, and it is
+        # the only source here that comes from Apple rather than from a wiki or a workbook.
+        out['apple_models'] = [row['product_type'] for row in devicetable.by_chip(cpid.group(1))]
         if not out['chips']:
             out['reason'] = 'not_in_sources'
         return out
@@ -103,8 +108,16 @@ def resolve_model(text):
 
 
 def derive_model(text):
-    """The model a capture states about itself: its CPID, else nothing at all."""
-    found = re.search(r'(?i)CPID:([0-9a-f]{4})', str(text or ''))
+    """The model a capture states about itself: its chip, else nothing at all.
+
+    A panic report carries it twice, as CPID:8120 in the panic string and as
+    "socId":"8120" in the metadata line, and both are the same number. Neither is a guess:
+    the capture is saying which silicon it came from.
+    """
+    raw = str(text or '')
+    found = re.search(r'(?i)CPID:(?:0x)?([0-9a-f]{4})', raw)
+    if not found:
+        found = re.search(r'(?i)"socId"\s*:\s*"?(?:0x)?([0-9a-f]{4,8})"?', raw)
     return '0x' + found.group(1).lower() if found else ''
 
 
