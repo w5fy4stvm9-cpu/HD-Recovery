@@ -109,12 +109,47 @@ class TestModes(unittest.TestCase):
 
     def test_the_card_reads_the_mode_from_the_phone(self):
         for mode in ('booted', 'recovery', 'dfu', 'absent'):
-            with patch.object(c, 'attached_mode', return_value=mode):
+            with patch.object(c, 'attached_state', return_value=(mode, '')):
                 payload = c.mode_payload('/tmp')
             self.assertEqual(payload['mode'], mode)
             self.assertTrue(payload['text'])
         self.assertIn('Normal', c.mode_payload_text('booted'))
         self.assertIn('DFU', c.mode_payload_text('dfu'))
+    def _engine(self,directory):
+        (Path(directory)/'deps/bin').mkdir(parents=True)
+        (Path(directory)/'deps/bin/irecovery.exe').write_bytes(b'')
+
+    def test_a_pwned_descriptor_qualifies_dfu(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._engine(d)
+            out='MODE: DFU\nCPID: 0x8015\nECID: 0x123456\nSRTG:[iBoot-7459.202.5]\nPWND: checkm8'
+            with patch.object(c,'command',return_value=(0,out)):
+                payload=c.mode_payload(d)
+        self.assertEqual((payload['mode'],payload['pwnd']),('dfu','checkm8'))
+        self.assertIn('checkm8',payload['text'])
+        self.assertIn('Normal',payload['text'])
+    def test_a_descriptor_the_phone_wrote_itself_is_plain_dfu(self):
+        with tempfile.TemporaryDirectory() as d:
+            self._engine(d)
+            with patch.object(c,'command',return_value=(0,'MODE: DFU\nCPID: 0x8015\nECID: 0x123456')):
+                payload=c.mode_payload(d)
+        self.assertEqual((payload['mode'],payload['pwnd']),('dfu',''))
+        self.assertNotIn('pwned',payload['text'])
+    def test_a_pwned_reading_never_becomes_a_device_or_a_signing_input(self):
+        # parse_device still refuses DFU, so a pwned descriptor cannot produce a Device at all.
+        with self.assertRaises(c.ModeError):
+            c.parse_device('MODE: DFU\nECID: 0x123456\nPRODUCT: iPhone12,1\nMODEL: n104ap\nPWND: checkm8')
+        with tempfile.TemporaryDirectory() as d:
+            self._engine(d)
+            with patch.object(c,'command',return_value=(0,'MODE: DFU\nECID: 0x123456\nPRODUCT: iPhone12,1\nMODEL: n104ap\nPWND: checkm8')):
+                payload=c.mode_payload(d)
+        # Three keys, none of which a model lookup, a build choice or a signing request can use.
+        self.assertEqual(set(payload),{'mode','pwnd','text'})
+    def test_the_pwnd_tag_is_read_in_both_forms(self):
+        self.assertEqual(c.pwnd_tag('MODE: DFU\nPWND: checkm8'),'checkm8')
+        self.assertEqual(c.pwnd_tag('CPID:8015 PWND:[checkm8] SRTG:[iBoot-1]'),'checkm8')
+        self.assertEqual(c.pwnd_tag('MODE: DFU'),'')
+        self.assertEqual(c.pwnd_tag('PWND: <script>'),'script')
     def test_the_pull_asks_for_normal_mode_by_name(self):
         for found, named in (('recovery', 'Recovery'), ('dfu', 'DFU'), ('wtf', 'WTF'), ('absent', 'не найден')):
             with self.assertRaises(c.ModeError) as error:

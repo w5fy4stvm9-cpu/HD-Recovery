@@ -782,7 +782,7 @@ const wrongMode=mode&&!['booted','absent'].includes(mode.mode);
 // so this line talks about the file and never about the phone.
 if(archive&&!archive.error){pill.className='pill';pill.textContent=T('Архив с диска');
   state.replaceChildren(document.createTextNode(T('Архив открыт с диска')+': '),codeMark(archive.archive_name||archive.member||''))}
-else if(wrongMode){pill.className='pill warn';pill.textContent=modeLabel(mode.mode);state.textContent=mode.text}
+else if(wrongMode){pill.className='pill warn';pill.textContent=(mode.mode==='dfu'&&mode.pwnd)?T('pwned DFU'):modeLabel(mode.mode);state.textContent=mode.text}
 else if(pull&&pull.error){pill.className='pill warn';pill.textContent=pull.mode?modeLabel(pull.mode):T('Не удалось');state.textContent=pull.error}
 else if(archive&&archive.error){pill.className='pill warn';pill.textContent=T('Не удалось');state.textContent=archive.error}
 else if(mode&&mode.mode==='booted'){pill.className='pill good';pill.textContent=modeLabel('booted');state.textContent=mode.text}

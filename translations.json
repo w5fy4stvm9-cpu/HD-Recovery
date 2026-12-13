@@ -10955,6 +10955,22 @@
       "es": "El motor no está preparado: sin irecovery no se puede leer el modo del teléfono. Prepare el motor y pulse \"Comprobar de nuevo\".",
       "pt": "O motor não está preparado: sem o irecovery não é possível ler o modo do telefone. Prepare o motor e prima \"Verificar de novo\".",
       "vi": "Bộ máy chưa sẵn sàng: không có irecovery thì không đọc được chế độ điện thoại. Hãy chuẩn bị bộ máy và nhấn \"Kiểm tra lại\"."
+    },
+    "pwned DFU": {
+      "en": "pwned DFU",
+      "zh": "pwned DFU",
+      "ar": "DFU مخترق (pwned)",
+      "es": "DFU pwned",
+      "pt": "DFU pwned",
+      "vi": "DFU pwned"
+    },
+    "Телефон в pwned DFU: описание записал эксплойт ({pwnd}), а не загрузчик телефона, поэтому его поля (CPID, ECID) могут быть не от этого телефона. Не выбирайте по ним модель или сборку и не проверяйте подпись. Для скачивания отчётов нужен режим Normal: выйдите из DFU и включите телефон.": {
+      "en": "The phone is in pwned DFU: the descriptor was written by an exploit ({pwnd}), not by the phone bootrom, so its fields (CPID, ECID) may not be this phone. Do not choose a model or a build from them, and do not check a signature. Downloading reports needs Normal mode: leave DFU and turn the phone on.",
+      "zh": "手机处于 pwned DFU：设备描述由漏洞利用载荷（{pwnd}）写入，而不是手机的 bootrom，因此其中字段（CPID、ECID）可能不属于这部手机。不要用它们选择型号或固件版本，也不要用于校验签名。下载报告需要 Normal 模式：请退出 DFU 并开机。",
+      "ar": "الهاتف في pwned DFU: الوصف كتبه مستغِلّ ({pwnd}) لا الـbootrom، فقد تكون حقوله (CPID، ECID) ليست لهذا الهاتف. لا تبنِ عليها طرازًا ولا إصدارًا ولا تحقق توقيعًا. سحب التقارير يحتاج وضع Normal: اخرج من DFU وشغّل الهاتف.",
+      "es": "El teléfono está en DFU pwned: la descripción la escribió un exploit ({pwnd}), no el bootrom, así que sus campos (CPID, ECID) pueden no ser de este teléfono. No elija modelo ni versión con ellos ni compruebe la firma. Descargar informes necesita el modo Normal: salga de DFU y encienda el teléfono.",
+      "pt": "O telefone está em DFU pwned: a descrição foi escrita por um exploit ({pwnd}), não pelo bootrom, por isso os campos (CPID, ECID) podem não ser deste telefone. Não escolha modelo nem versão com eles nem verifique a assinatura. Baixar relatórios exige o modo Normal: saia do DFU e ligue o telefone.",
+      "vi": "Điện thoại đang ở DFU pwned: phần mô tả do exploit ({pwnd}) ghi, không phải bootrom, nên các trường (CPID, ECID) có thể không phải của điện thoại này. Đừng dùng chúng để chọn kiểu máy hay bản dựng và đừng kiểm tra chữ ký. Tải báo cáo cần chế độ Normal: thoát DFU và bật điện thoại."
     }
   }
 }

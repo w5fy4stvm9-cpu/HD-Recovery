@@ -216,8 +216,13 @@ def mode_refusal(found,needed='recovery'):
     return t('Телефон в режиме {mode}, а не в режиме Recovery. Переведите телефон в режим Recovery и повторите.',mode=mode)
 
 
-def mode_payload_text(mode):
+def mode_payload_text(mode,pwnd=''):
     """The sentence the card shows for one mode. One place, so the card cannot drift."""
+    if mode=='dfu' and pwnd:
+        # The fields in a pwned descriptor were written by the payload, not by the phone's
+        # own bootrom, so nothing in it is a fact about this phone. Saying that is the whole
+        # point of the state: a technician reading CPID or ECID off it would be misled.
+        return t('Телефон в pwned DFU: описание записал эксплойт ({pwnd}), а не загрузчик телефона, поэтому его поля (CPID, ECID) могут быть не от этого телефона. Не выбирайте по ним модель или сборку и не проверяйте подпись. Для скачивания отчётов нужен режим Normal: выйдите из DFU и включите телефон.',pwnd=pwnd)
     if mode=='noengine':
         return t('Движок не подготовлен: без irecovery режим телефона не прочитать. Подготовьте движок и нажмите «Проверить снова».')
     if mode=='booted':
@@ -226,9 +231,13 @@ def mode_payload_text(mode):
 
 
 def mode_payload(root):
-    """What the panic card shows: the mode the phone is in, and the sentence for it."""
-    mode=attached_mode(root)
-    return {'mode':mode,'text':mode_payload_text(mode)}
+    """What the panic card shows: the mode, whether an exploit wrote the descriptor, and the sentence.
+
+    Three keys only: nothing here can be handed to a model lookup, a build choice or a
+    signing request, which is what keeps a pwned reading out of those decisions.
+    """
+    mode,pwnd=attached_state(root)
+    return {'mode':mode,'pwnd':pwnd,'text':mode_payload_text(mode,pwnd)}
 
 
 def mode_error(found,needed='recovery'):
@@ -244,22 +253,42 @@ def booted(root):
     return rc==0 and any(re.fullmatch(r'[0-9a-fA-F-]{20,50}',x.strip()) for x in out.split())
 
 
-def attached_mode(root):
-    """What the phone attached right now is doing: a bootloader mode, booted, absent, or no engine.
+PWND_RE=re.compile(r'PWND:\s*\[?([^\]\r\n]*)')
+
+
+def pwnd_tag(out):
+    """The tag the exploit payload wrote into the descriptor, or '' when the phone wrote it.
+
+    irecovery prints it as its own line (tools/irecovery.c:196-201) when the bootloader's
+    serial string carries PWND:[...], and checkm8 appends " PWND:[checkm8]" there
+    (ipwndfu, src/checkm8_arm64.S:84). A pwned phone is still DFU on the same PID: this is
+    a qualifier, never a mode, and it never becomes a model, a build, or a signing input.
+    """
+    m=PWND_RE.search(out or '')
+    return re.sub(r'[^A-Za-z0-9._-]','',(m.group(1) if m else '').strip())[:40]
+
+
+def attached_state(root):
+    """(mode, pwnd) for the phone attached now.
 
     The engine check comes first: without irecovery nothing was read, and reporting
     "no phone" for a phone nobody looked for is the same mistake as guessing a mode.
     """
     if not (Path(root)/'deps/bin/irecovery.exe').is_file():
-        return 'noengine'
+        return ('noengine','')
     try:
         rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),20)
     except (OSError,ValueError,subprocess.SubprocessError):
         rc,out=1,''
     if rc==0:
         m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out)
-        if m:return mode_name(m.group(1))
-    return 'booted' if booted(root) else 'absent'
+        if m:return (mode_name(m.group(1)),pwnd_tag(out))
+    return ('booted' if booted(root) else 'absent','')
+
+
+def attached_mode(root):
+    """The mode alone, for callers that do not need the qualifier."""
+    return attached_state(root)[0]
 
 
 def parse_device(out):
