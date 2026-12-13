@@ -228,12 +228,13 @@
       "vi": "Phân tích panic"
     },
     "Restore Finished · проверьте загрузку и данные": {
-      "en": "Restore Finished · verify boot and data",
-      "zh": "Restore Finished · 请检查启动及数据",
-      "ar": "Restore Finished · تحقق من الإقلاع والبيانات",
-      "es": "Restore Finished · verifique el arranque y los datos",
-      "pt": "Restore Finished · verifique a inicialização e os dados",
-      "vi": "Restore Finished · kiểm tra khởi động và dữ liệu"
+      "ru": "Restore Finished · проверьте загрузку и данные",
+      "en": "Restore finished · verify boot and data",
+      "zh": "恢复已完成 · 请检查启动及数据",
+      "ar": "اكتملت الاستعادة · تحقق من الإقلاع والبيانات",
+      "es": "Restauración finalizada · verifique el arranque y los datos",
+      "pt": "Restauração concluída · verifique a inicialização e os dados",
+      "vi": "Khôi phục đã hoàn tất · kiểm tra khởi động và dữ liệu"
     },
     "Restore Finished означает завершение прошивки, но не подтверждает сохранность данных.": {
       "en": "Restore Finished confirms firmware completion, not data preservation.",
@@ -10187,7 +10188,7 @@
     "Порт уже был 115200 8-N-1: настройки не записывались": {
       "en": "The port was already 115200 8-N-1: no settings were written",
       "zh": "端口原本就是 115200 8-N-1：未写入任何设置",
-      "ar": "كان المنفذ أصلًا 115200 8-N-1: لم تُكتب أي إعدادات",
+      "ar": "لم تُكتب أي إعدادات، والمنفذ كان أصلًا 115200 8-N-1",
       "es": "El puerto ya estaba a 115200 8-N-1: no se escribió ningún ajuste",
       "pt": "A porta já estava em 115200 8-N-1: nenhuma configuração foi escrita",
       "vi": "Cổng vốn đã là 115200 8-N-1: không ghi cấu hình nào"
