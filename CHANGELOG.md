@@ -1,3 +1,16 @@
+## 1.11.13 - December 13, 2026
+
+- The model field of the panic analyser takes a chip (A15), a T number (T8110), a CPID
+  (0x8110) or a family (iPhone 13). A ProductType says plainly that the sheets carry no
+  ProductType numbers and offers those four forms instead of a guessed chip.
+- The model table is built from both workbooks and stays split by sheet, because they
+  disagree on CPID from A14 up. A contested CPID shows both readings with the sheet each
+  came from, and neither is chosen.
+- With the model field empty, a capture's own CPID is used and the page says which model
+  it took, so the technician can correct it.
+- Arabic: the evidence line for a source with no verification status reads بلا حالة موثّقة.
+
+
 ## 1.11.12 - December 13, 2026
 
 - The panic analyser answers iBoot panic codes from the two workbooks: type a code
