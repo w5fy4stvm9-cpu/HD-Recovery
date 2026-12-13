@@ -9,11 +9,18 @@ This table answers one question and no other: which chip and board Apple ships f
 and which models carry a given chip. It does not carry sensor meanings, and a chip is not a
 model: several ProductTypes share one chip, which is why nothing here is ever turned back into
 a model by guessing.
+
+A chip's *name* does not come from Apple: a BuildManifest carries the numbers and no name. The
+names live in `chip_names.json`, hand-maintained, one entry per CPID with the source each name
+was read from. One rule holds for every row: a name is shown only beside the source it came
+from, a CPID no source names gets no name at all, and a name only the technician's own sheet
+carries is marked unconfirmed instead of being shown as if it were sourced like the rest.
 """
 import json
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / 'device_ids.json'
+NAMES = Path(__file__).resolve().parent / 'chip_names.json'
 _cache = {}
 
 
@@ -26,8 +33,49 @@ def data():
     return _cache['value']
 
 
+def names():
+    """The CPID -> name table, as written. Empty when the file cannot be read."""
+    if 'names' not in _cache:
+        try:
+            _cache['names'] = json.loads(NAMES.read_text(encoding='utf-8')).get('names') or {}
+        except (OSError, ValueError, AttributeError):
+            _cache['names'] = {}
+    return _cache['names']
+
+
+def _key(chip):
+    """0x8120, 8120 and 0X8120 are one CPID. Anything else stays as written and finds nothing."""
+    raw = str(chip or '').strip().lower()
+    if not raw:
+        return ''
+    return raw if raw.startswith('0x') else '0x' + raw
+
+
+def chip_name(chip):
+    """The name a source gives this CPID, with that source, or None when no source names it.
+
+    None is an answer: the interface then shows the number alone. It is never filled in from
+    the nearest name or from the model the chip happens to sit in.
+    """
+    entry = names().get(_key(chip))
+    if not isinstance(entry, dict) or not str(entry.get('name') or '').strip():
+        return None
+    return {'name': str(entry['name']).strip(),
+            'source': str(entry.get('source') or '').strip(),
+            'confirmed': bool(entry.get('confirmed'))}
+
+
 def rows():
-    return list(data().get('rows') or [])
+    """Apple's rows, each carrying the name chip_names.json gives its CPID and where that came from."""
+    out = []
+    for row in data().get('rows') or []:
+        row = dict(row)
+        entry = chip_name(row.get('chip'))
+        row['chip_name'] = entry['name'] if entry else ''
+        row['chip_name_source'] = entry['source'] if entry else ''
+        row['chip_name_confirmed'] = entry['confirmed'] if entry else None
+        out.append(row)
+    return out
 
 
 def generated_at():
@@ -47,11 +95,9 @@ def by_product(product):
 
 def by_chip(chip):
     """Every model Apple gives this chip to, in ProductType order. Empty when it has none."""
-    wanted = str(chip or '').strip().lower()
+    wanted = _key(chip)
     if not wanted:
         return []
-    if not wanted.startswith('0x'):
-        wanted = '0x' + wanted
     return [row for row in rows() if str(row.get('chip', '')).lower() == wanted]
 
 

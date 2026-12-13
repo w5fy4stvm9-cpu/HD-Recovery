@@ -114,5 +114,78 @@ class TestIbootAgainstApple(unittest.TestCase):
         self.assertEqual(iboot.derive_model('nothing here'), '')
 
 
+class TestChipNames(unittest.TestCase):
+    """Every chip name names where it came from, and a name nobody can source stays empty."""
+
+    def test_the_names_the_sheet_and_the_table_agree_on(self):
+        for chip, name in (('0x8000', 'A9'), ('0x8003', 'A9'), ('0x8010', 'A10'),
+                           ('0x8015', 'A11'), ('0x8120', 'A16')):
+            entry = devicetable.chip_name(chip)
+            self.assertIsNotNone(entry, chip)
+            self.assertEqual(entry['name'], name, chip)
+            self.assertTrue(entry['confirmed'], chip)
+
+    def test_a9_is_one_name_for_two_dies_and_each_says_which(self):
+        samsung = devicetable.chip_name('0x8000')
+        tsmc = devicetable.chip_name('0x8003')
+        self.assertEqual(samsung['name'], tsmc['name'])
+        self.assertIn('S8000', samsung['source'])
+        self.assertIn('S8003', tsmc['source'])
+
+    def test_every_name_carries_the_source_it_was_read_from(self):
+        for chip, entry in devicetable.names().items():
+            self.assertRegex(chip, r'^0x[0-9a-f]{4}$')
+            self.assertTrue(entry.get('name'), chip)
+            self.assertTrue(entry.get('source'), chip)
+            # a published name says which public table published it
+            if entry.get('confirmed'):
+                self.assertIn('theapplewiki.com/wiki/CHIP', entry['source'], chip)
+
+    def test_the_one_name_no_public_table_gives_says_so_on_the_line(self):
+        entry = devicetable.chip_name('0x8160')
+        self.assertEqual(entry['name'], 'A20 Pro')
+        self.assertFalse(entry['confirmed'])
+        self.assertIn('working sheet alone', entry['source'])
+        self.assertIn('0x8150', entry['source'])      # where the public table stops
+
+    def test_a_tag_two_chips_share_keeps_both_names(self):
+        self.assertEqual(devicetable.chip_name('0x8140')['name'], 'A18 / A18 Pro')
+        self.assertEqual(devicetable.chip_name('0x8150')['name'], 'A19 / A19 Pro')
+
+    def test_a_tag_no_source_names_stays_empty(self):
+        self.assertIsNone(devicetable.chip_name('0x8999'))
+        self.assertIsNone(devicetable.chip_name(''))
+        self.assertEqual(devicetable.by_chip('0x8999'), [])
+
+    def test_every_row_takes_its_name_from_the_name_file(self):
+        for row in devicetable.rows():
+            entry = devicetable.chip_name(row['chip'])
+            self.assertEqual(row['chip_name'], entry['name'] if entry else '', row['product_type'])
+            self.assertEqual(row['chip_name_source'], entry['source'] if entry else '', row['product_type'])
+            self.assertEqual(row['chip_name_confirmed'], entry['confirmed'] if entry else None,
+                             row['product_type'])
+
+    def test_the_phones_on_his_bench_are_named(self):
+        self.assertEqual(devicetable.by_product('iPhone8,1')['chip_name'], 'A9')
+        self.assertEqual(devicetable.by_product('iPhone9,1')['chip_name'], 'A10')
+        self.assertEqual(devicetable.by_product('iPhone19,2')['chip_name'], 'A20 Pro')
+
+    def test_the_answer_carries_the_source_and_never_a_bare_name(self):
+        resolved = iboot.resolve_model('0x8010')
+        self.assertEqual(resolved['apple'][0]['chip_name'], 'A10')
+        self.assertIn('T8010', resolved['apple'][0]['chip_name_source'])
+        self.assertTrue(resolved['apple'][0]['chip_name_confirmed'])
+        unconfirmed = iboot.resolve_model('0x8160')
+        self.assertEqual(unconfirmed['apple'][0]['chip_name'], 'A20 Pro')
+        self.assertFalse(unconfirmed['apple'][0]['chip_name_confirmed'])
+
+    def test_a_cpid_apple_has_no_model_for_still_carries_its_named_chip(self):
+        resolved = iboot.resolve_model('0x8003')
+        self.assertEqual(resolved['apple_models'], [])
+        self.assertEqual(resolved['chip_name'], 'A9')
+        self.assertIn('S8003', resolved['chip_name_source'])
+        self.assertFalse(resolved.get('reason'))   # the name is an answer, not a gap
+
+
 if __name__ == '__main__':
     unittest.main()
