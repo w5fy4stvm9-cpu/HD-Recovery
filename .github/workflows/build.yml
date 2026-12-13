@@ -148,6 +148,7 @@ jobs:
           - The fuse check now comes before Apple. The program reads the phone's fuse byte, and when the chip is development-fused it stops before the signing request and names the state it read. No request goes to Apple for a phone that cannot accept a signed restore.
           - The panic card names the mode the phone is actually in, in the words the field already uses: DFU, Recovery, Port DFU, WTF, Unknown. It reads the mode when the card opens instead of repeating the last sentence.
           - A pwned phone is not a fourth mode. The PWND tag the exploit writes into the serial string is shown as a qualifier on DFU.
+          - The panic card now reads mode first, then the header block, then the sensors. Nothing was removed; the order changed.
           - Pull panic reports into the program's own folder, or read a sysdiagnose the technician already has. The pull takes only the panic set and leaves the phone's own copies where they are.
           - Apple's panic header is read instead of being treated as text. The card shows how many bytes each part holds (log, stackshot, other log, extended log, initiator), plus the OS version and the boot session the file records. A header version the program does not know is refused by name, and the file is then read as text exactly as before.
           - The log view shows the phone's own record of its last restore: the previous restore exit status and the panic log the phone handed the engine. This is the only panic source that comes from a phone that will not boot. When the phone reported nothing, the card says "not reported", and says in words that this is not the same answer as "no panic".
@@ -159,6 +160,7 @@ jobs:
           - فحص الفيوزات صار قبل الاتصال بـ Apple. يقرأ البرنامج بايت CPFM من الهاتف، وإذا كانت الشريحة development-fused يتوقف قبل طلب التوقيع ويسمّي الحالة التي قرأها. لا يُرسل أي طلب إلى Apple لهاتف لا يستطيع قبول استعادة موقّعة.
           - بطاقة الأعطال تسمّي الوضع الذي يكون فيه الهاتف فعلًا، بالكلمات التي يستخدمها الحقل نفسه: DFU و Recovery و Port DFU و WTF و Unknown. وتقرأ الوضع عند فتح البطاقة بدلًا من تكرار آخر جملة.
           - الهاتف المخترق ليس وضعًا رابعًا. وسم PWND الذي يكتبه الاستغلال في سلسلة الرقم التسلسلي يظهر كوصف على DFU.
+          - ترتيب بطاقة الأعطال صار: الوضع أولًا، ثم كتلة الترويسة، ثم المستشعرات. لم يُحذف شيء، الترتيب فقط تغيّر.
           - سحب تقارير الأعطال إلى مجلد البرنامج، أو قراءة sysdiagnose موجود عند الفني. السحب يأخذ مجموعة الأعطال فقط ويترك نسخ الهاتف في مكانها.
           - تُقرأ ترويسة البانيك التي تكتبها Apple بدلًا من التعامل معها كنص: تعرض البطاقة عدد البايتات في كل جزء (السجل، stackshot، سجل آخر، سجل موسّع، المُطلِق)، وإصدار النظام وجلسة الإقلاع المسجّلين في الملف. وإصدار ترويسة لا يعرفه البرنامج يُرفض بالاسم، ويُقرأ الملف بعدها كنص كما كان تمامًا.
           - صفحة السجل تعرض سجل الهاتف نفسه عن آخر استعادة: حالة خروج الاستعادة السابقة وسجل البانيك الذي سلّمه الهاتف للمحرّك. هذا المصدر الوحيد للبانيك الذي يأتي من هاتف لا يُقلع. وإذا لم يُبلّغ الهاتف عن شيء تقول البطاقة "لم يُبلَّغ عنه"، وتقول بالكلمات إن هذا ليس الجواب نفسه الذي يعنيه "لا يوجد سقوط".
