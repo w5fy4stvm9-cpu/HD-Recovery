@@ -10979,6 +10979,142 @@
       "es": "Descargar informes necesita el modo Normal: salga de DFU y encienda el teléfono.",
       "pt": "Baixar relatórios exige o modo Normal: saia do DFU e ligue o telefone.",
       "vi": "Tải báo cáo cần chế độ Normal: thoát DFU và bật điện thoại."
+    },
+    "Заголовок паники": {
+      "en": "Panic header",
+      "zh": "崩溃头",
+      "ar": "ترويسة البانيك",
+      "es": "Cabecera de pánico",
+      "pt": "Cabeçalho de pânico",
+      "vi": "Phần đầu panic"
+    },
+    "Восстановлено из заголовка": {
+      "en": "Recovered from the header",
+      "zh": "从头中恢复",
+      "ar": "استُخرج من الترويسة",
+      "es": "Recuperado de la cabecera",
+      "pt": "Recuperado do cabeçalho",
+      "vi": "Khôi phục từ phần đầu"
+    },
+    "Версия системы из заголовка": {
+      "en": "System version from the header",
+      "zh": "头中的系统版本",
+      "ar": "إصدار النظام من الترويسة",
+      "es": "Versión del sistema en la cabecera",
+      "pt": "Versão do sistema no cabeçalho",
+      "vi": "Phiên bản hệ thống trong phần đầu"
+    },
+    "Сессия загрузки": {
+      "en": "Boot session",
+      "zh": "启动会话",
+      "ar": "جلسة الإقلاع",
+      "es": "Sesión de arranque",
+      "pt": "Sessão de arranque",
+      "vi": "Phiên khởi động"
+    },
+    "Заголовок паники не прочитан": {
+      "en": "The panic header was not read",
+      "zh": "未读取崩溃头",
+      "ar": "لم تُقرأ ترويسة البانيك",
+      "es": "No se leyó la cabecera de pánico",
+      "pt": "O cabeçalho de pânico não foi lido",
+      "vi": "Chưa đọc được phần đầu panic"
+    },
+    "лог": {
+      "en": "log",
+      "zh": "日志",
+      "ar": "السجل",
+      "es": "registro",
+      "pt": "registo",
+      "vi": "nhật ký"
+    },
+    "стекшот": {
+      "en": "stackshot",
+      "zh": "stackshot",
+      "ar": "stackshot",
+      "es": "stackshot",
+      "pt": "stackshot",
+      "vi": "stackshot"
+    },
+    "другой лог": {
+      "en": "other log",
+      "zh": "其他日志",
+      "ar": "سجل آخر",
+      "es": "otro registro",
+      "pt": "outro registo",
+      "vi": "nhật ký khác"
+    },
+    "расширенный лог": {
+      "en": "extended log",
+      "zh": "扩展日志",
+      "ar": "سجل موسّع",
+      "es": "registro extendido",
+      "pt": "registo estendido",
+      "vi": "nhật ký mở rộng"
+    },
+    "инициатор": {
+      "en": "initiator",
+      "zh": "发起者",
+      "ar": "المُطلِق",
+      "es": "iniciador",
+      "pt": "iniciador",
+      "vi": "bên khởi phát"
+    },
+    "Заголовок паники обрывается до поля версии.": {
+      "en": "The panic header ends before the version field.",
+      "zh": "崩溃头在版本字段之前就结束了。",
+      "ar": "ترويسة البانيك تنتهي قبل حقل الإصدار.",
+      "es": "La cabecera de pánico termina antes del campo de versión.",
+      "pt": "O cabeçalho de pânico termina antes do campo de versão.",
+      "vi": "Phần đầu panic kết thúc trước trường phiên bản."
+    },
+    "Заголовку паники версии {version} нужно минимум {need} байт, а в файле {size}.": {
+      "en": "A panic header of version {version} needs at least {need} bytes and the file has {size}.",
+      "zh": "版本 {version} 的崩溃头至少需要 {need} 字节，而文件只有 {size}。",
+      "ar": "ترويسة البانيك من الإصدار {version} تحتاج {need} بايت على الأقل والملف فيه {size}.",
+      "es": "Una cabecera de versión {version} necesita al menos {need} bytes y el archivo tiene {size}.",
+      "pt": "Um cabeçalho de versão {version} precisa de pelo menos {need} bytes e o ficheiro tem {size}.",
+      "vi": "Phần đầu phiên bản {version} cần ít nhất {need} byte nhưng tệp chỉ có {size}."
+    },
+    "Смещение журнала {offset} указывает внутрь заголовка ({header} байт).": {
+      "en": "The log offset {offset} points inside the {header}-byte header.",
+      "zh": "日志偏移 {offset} 指向 {header} 字节的头内部。",
+      "ar": "إزاحة السجل {offset} تشير إلى داخل الترويسة ({header} بايت).",
+      "es": "El desplazamiento del registro {offset} apunta dentro de la cabecera de {header} bytes.",
+      "pt": "O deslocamento do registo {offset} aponta para dentro do cabeçalho de {header} bytes.",
+      "vi": "Độ lệch nhật ký {offset} trỏ vào bên trong phần đầu ({header} byte)."
+    },
+    "Смещение журнала {offset} за концом файла ({size} байт).": {
+      "en": "The log offset {offset} is past the end of the {size}-byte file.",
+      "zh": "日志偏移 {offset} 超出了 {size} 字节文件的末尾。",
+      "ar": "إزاحة السجل {offset} بعد نهاية الملف ({size} بايت).",
+      "es": "El desplazamiento del registro {offset} está más allá del final del archivo de {size} bytes.",
+      "pt": "O deslocamento do registo {offset} está para lá do fim do ficheiro de {size} bytes.",
+      "vi": "Độ lệch nhật ký {offset} vượt quá cuối tệp ({size} byte)."
+    },
+    "Смещение части «{part}» ({offset}) указывает внутрь заголовка ({header} байт).": {
+      "en": "The {part} offset {offset} points inside the {header}-byte header.",
+      "zh": "“{part}”的偏移 {offset} 指向 {header} 字节的头内部。",
+      "ar": "إزاحة الجزء «{part}» ({offset}) تشير إلى داخل الترويسة ({header} بايت).",
+      "es": "El desplazamiento de «{part}» ({offset}) apunta dentro de la cabecera de {header} bytes.",
+      "pt": "O deslocamento de «{part}» ({offset}) aponta para dentro do cabeçalho de {header} bytes.",
+      "vi": "Độ lệch của «{part}» ({offset}) trỏ vào bên trong phần đầu ({header} byte)."
+    },
+    "Часть «{part}» выходит за конец файла: {offset} + {length} > {size}.": {
+      "en": "The {part} runs past the end of the file: {offset} + {length} > {size}.",
+      "zh": "“{part}”超出了文件末尾：{offset} + {length} > {size}。",
+      "ar": "الجزء «{part}» يتجاوز نهاية الملف: {offset} + {length} > {size}.",
+      "es": "«{part}» se sale del final del archivo: {offset} + {length} > {size}.",
+      "pt": "«{part}» passa do fim do ficheiro: {offset} + {length} > {size}.",
+      "vi": "«{part}» vượt quá cuối tệp: {offset} + {length} > {size}."
+    },
+    "Версия {version}: такой версии нет в исходниках Apple, по которым собрана программа, поэтому поля не читались.": {
+      "en": "Version {version}: no such version exists in the Apple sources this program was built from, so no fields were read.",
+      "zh": "版本 {version}：本程序所用 Apple 源码中没有这个版本，因此未读取任何字段。",
+      "ar": "الإصدار {version}: لا وجود له في مصادر Apple التي بُني عليها البرنامج، لذلك لم تُقرأ أي حقول.",
+      "es": "Versión {version}: esa versión no existe en las fuentes de Apple con las que se compiló el programa, así que no se leyó ningún campo.",
+      "pt": "Versão {version}: não existe essa versão nos fontes da Apple com que o programa foi compilado, por isso não foi lido nenhum campo.",
+      "vi": "Phiên bản {version}: không có phiên bản này trong mã nguồn Apple mà chương trình được dựng từ đó, nên không đọc trường nào."
     }
   }
 }

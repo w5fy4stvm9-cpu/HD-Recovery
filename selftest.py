@@ -80,6 +80,11 @@ def run_selftest(output: Path):
         report['checks']['named_modes']=True
         c.require(c.pwnd_tag('PWND: checkm8')=='checkm8' and c.pwnd_tag('MODE: DFU')=='' and 'checkm8' in c.mode_payload_text('dfu','checkm8'),'PWND is a qualifier on DFU, not a mode')
         report['checks']['pwnd_qualifier']=True
+        import panicheader, struct as _struct
+        _blob=bytearray(177); _struct.pack_into('<IIIQ',_blob,0,panicheader.MAGIC,0,6,0); _struct.pack_into('<II',_blob,20,177,0)
+        _header=panicheader.read(bytes(_blob))
+        c.require(_header and _header['version']==6 and _header['header_len']==177,'Panic header (FUNK) parse')
+        report['checks']['panic_header']=True
         p=c.Plan(d,f,6733,Path('test.ipsw'),Path('test.log'),Path('engine'),'hash',(1,2),'hash')
         a=c.restore_args(p,Path('restore.log'))
         c.require(f.variant in a and not any(q in a for q in ('-e','--erase','-y','--no-input','--ignore-errors')),'Unsafe restore arguments')

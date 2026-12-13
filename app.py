@@ -364,7 +364,7 @@ class Studio:
             if not self._panic_files:return {'ok':False}
             self._panic_index=min(self._panic_index+1,len(self._panic_files)-1)
             path=self._panic_files[self._panic_index]
-            self._tools['panic']=x.panic_analysis(c.read_log(path))
+            self._tools['panic']=x.panic_from_bytes(c.read_bytes(path))
             return {'ok':True,'analyzed':Path(path).name,'others':len(self._panic_files)-self._panic_index-1}
 
     def utility(self,name,path=None):
@@ -384,7 +384,7 @@ class Studio:
         def task():
             root=self._paths['engine']
             if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))
-            elif name=='panic':result=x.panic_analysis(c.read_log(path))
+            elif name=='panic':result=x.panic_from_bytes(c.read_bytes(path))
             elif name=='apps':result=x.app_inventory(root)
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()
@@ -408,19 +408,19 @@ class Studio:
                     if self._panic_files:
                         result['analyzed']=Path(self._panic_files[0]).name
                         result['others']=len(self._panic_files)-1
-                        with self._lock:self._tools['panic']=x.panic_analysis(c.read_log(self._panic_files[0]))
+                        with self._lock:self._tools['panic']=x.panic_from_bytes(c.read_bytes(self._panic_files[0]))
             elif name=='panic_archive':
                 try:
                     info=x.sysdiagnose_panic(self._paths['sysdiagnose'])
                 except ValueError as error:
                     self._write(str(error),'warn');result={'error':str(error)}
                 else:
-                    text=info.pop('text')
+                    data=info.pop('data')
                     with self._lock:
                         # No local folder to walk here, so the pager is cleared: the archive's
                         # own report is what the page below shows.
                         self._panic_files=[];self._panic_index=0
-                        self._tools['panic']=x.panic_analysis(text)
+                        self._tools['panic']=x.panic_from_bytes(data)
                     result=info
             elif name=='backup':result=x.encrypted_backup(root,Path(path)/('HDRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
             elif name=='inventory':result=x.firmware_inventory()

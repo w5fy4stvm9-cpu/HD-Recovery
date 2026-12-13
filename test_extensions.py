@@ -39,6 +39,26 @@ class TestExtensions(unittest.TestCase):
                 x.copy_panics('root')
         self.assertNotIsInstance(error.exception,c.ModeError)
         self.assertIn('Разблокируйте',str(error.exception))
+    def test_a_file_with_no_header_reads_exactly_as_before(self):
+        text=json.dumps({'product':'iPhone13,2','panicString':'userspace watchdog timeout: thermalmonitord'})
+        self.assertEqual(x.panic_from_bytes(text.encode('utf-8')),x.panic_analysis(text))
+    def test_a_header_with_an_unknown_version_falls_back_to_the_text(self):
+        from test_panicheader import build
+        import struct, panicheader
+        blob=bytearray(build())
+        struct.pack_into('<I',blob,panicheader.F_VERSION,9)
+        result=x.panic_from_bytes(bytes(blob))
+        self.assertNotIn('header',result)
+        self.assertIn('9',result.get('header_error',''))
+        # Same answer the app gave before this feature existed: the blob read as text.
+        expected=x.panic_analysis(c.decode_bytes(bytes(blob)))
+        self.assertEqual({k:v for k,v in result.items() if k!='header_error'},expected)
+    def test_a_header_gives_the_log_by_its_own_offset(self):
+        from test_panicheader import build, LOG
+        result=x.panic_from_bytes(build())
+        self.assertEqual(result['header']['version'],6)
+        self.assertEqual(result['header']['bootsession_uuid'],'1B2C3D4E-0000-1111-2222-333344445555')
+        self.assertIn('thermalmonitord',result['headline'])
     def test_4013_hint_only(self):
         d=x.restore_diagnostics('ERROR: 4013');self.assertEqual(d['hints'][0]['code'],'4013');self.assertIsNone(d['cryptex_mib'])
     def test_old_error_not_current(self):

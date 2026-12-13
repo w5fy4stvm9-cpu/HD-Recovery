@@ -116,13 +116,19 @@ def sha(p):
         for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
     return h.hexdigest()
 
-def read_log(path):
+def read_bytes(path):
     p=Path(path); require(p.is_file(),t('Файл журнала не найден.'))
     require(p.stat().st_size<=100*1024*1024,t('Журнал больше 100 МБ; выберите отдельную попытку.'))
-    b=p.read_bytes()
+    return p.read_bytes()
+
+def decode_bytes(b):
+    """The text of a log file, whichever of the encodings these tools write it in."""
     if b.startswith((b'\xff\xfe',b'\xfe\xff')): return b.decode('utf-16',errors='replace')
     if b[:4096].count(b'\x00')>100: return b.decode('utf-16-le',errors='replace')
     return b.decode('utf-8-sig',errors='replace')
+
+def read_log(path):
+    return decode_bytes(read_bytes(path))
 
 def analyse(text):
     # iTunes can append multiple sessions. Restrict to the latest host header.

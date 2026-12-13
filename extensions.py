@@ -3,6 +3,7 @@ import re, json, os, time, subprocess, plistlib, zipfile, shutil, tarfile, urlli
 from pathlib import Path
 from datetime import datetime, timezone
 import core as c
+import panicheader
 import panicsensors
 import devicetable, panic_terms
 from i18n import t, get_language
@@ -69,6 +70,47 @@ def panic_analysis(text):
             'soc_id':soc,'board':board,'device':device,'board_models':board_models,
             'sensors':panic_terms.decorate(panicsensors.analyse(panic,product,soc),get_language()),
             'note':t('Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'),'note_key':'Это только гипотеза. Сравните повторяющиеся panic-журналы и документацию по конкретной модели. Автоматический аппаратный диагноз не ставится.'}
+
+# The header's refusals, in the catalogue's own words. panicheader raises codes and numbers.
+HEADER_ERRORS={
+ 'short_version':'Заголовок паники обрывается до поля версии.',
+ 'unknown_version':'Версия {version}: такой версии нет в исходниках Apple, по которым собрана программа, поэтому поля не читались.',
+ 'short_for_version':'Заголовку паники версии {version} нужно минимум {need} байт, а в файле {size}.',
+ 'log_inside_header':'Смещение журнала {offset} указывает внутрь заголовка ({header} байт).',
+ 'log_past_end':'Смещение журнала {offset} за концом файла ({size} байт).',
+ 'part_inside_header':'Смещение части «{part}» ({offset}) указывает внутрь заголовка ({header} байт).',
+ 'part_past_end':'Часть «{part}» выходит за конец файла: {offset} + {length} > {size}.',
+}
+PART_LABEL={'log':'лог','stackshot':'стекшот','other':'другой лог','extended':'расширенный лог','initiator':'инициатор'}
+
+
+def panic_from_bytes(data):
+    """Read a panic blob: Apple's header when it carries one, and the text either way.
+
+    The text path is unchanged when there is no header or when the header cannot be
+    trusted: the same decode, the same panic_analysis. What the header changes is where
+    the text comes from, the log sliced at its own offset instead of the whole file read
+    as if it were text, and the facts only the header knows, the parts it points at and
+    the boot session UUID.
+    """
+    header=None; refused=''
+    try:
+        header=panicheader.read(data)
+    except panicheader.HeaderError as error:
+        # A header that is present and untrustworthy is reported by name, and the blob is
+        # still read as text: refusing to answer would be worse than answering with a caveat.
+        fields=dict(error.fields)
+        if 'part' in fields: fields['part']=t(PART_LABEL.get(fields['part'],fields['part']))
+        refused=t(HEADER_ERRORS.get(error.code,'Заголовок паники не прочитан.'),**fields)
+    if header:
+        log=header['data'].get('log') or b''
+        result=panic_analysis(c.decode_bytes(log) if log else c.decode_bytes(data))
+        result['header']=panicheader.summary(header)
+    else:
+        result=panic_analysis(c.decode_bytes(data))
+        if refused: result['header_error']=refused
+    return result
+
 
 def tool(root,name):
     p=Path(root)/'deps/bin'/f'{name}.exe'; c.require(p.is_file(),t('Нет инструмента: {name}. Подготовьте движок.',name=name));return p
@@ -216,14 +258,15 @@ def pick_panic_member(rows):
     return None
 
 def _sd_read(path,name):
+    """The member's own bytes: a panic report may carry Apple's binary header."""
     p=Path(path)
     if zipfile.is_zipfile(p):
         with zipfile.ZipFile(p) as z:
             info=z.getinfo(name);c.require(info.file_size<8*1024*1024,t('Отчёт в архиве слишком большой.'))
-            return z.read(name).decode('utf-8','replace')
+            return z.read(name)
     with tarfile.open(p,'r:*') as tar:
         m=tar.getmember(name);c.require(m.size<8*1024*1024,t('Отчёт в архиве слишком большой.'))
-        return tar.extractfile(m).read().decode('utf-8','replace')
+        return tar.extractfile(m).read()
 
 def _sd_root(rows):
     """The single top folder every member sits under, or '' when they do not share one."""
@@ -245,7 +288,7 @@ def sysdiagnose_panic(path):
     others=len([r for r in rows if Path(r[0]).name.lower().startswith('panic')])-1
     folder=str(Path(shown).parent) if '/' in shown else ''
     return {'archive':str(p),'archive_name':p.name,'member':shown,'name':Path(shown).name,
-            'folder':'' if folder=='.' else folder,'others':max(others,0),'text':_sd_read(p,name)}
+            'folder':'' if folder=='.' else folder,'others':max(others,0),'data':_sd_read(p,name)}
 
 def encrypted_backup(root,dest):
     u=normal_id(root)

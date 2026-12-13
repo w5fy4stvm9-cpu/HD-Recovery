@@ -43,7 +43,7 @@ class TestSysdiagnose(unittest.TestCase):
             self.assertEqual(info['member'], 'logs/Apple/Bug Type/panic-full-2026-12-13-041500.ips')
             self.assertEqual(info['folder'], 'logs/Apple/Bug Type')
             self.assertEqual(info['others'], 2)
-            self.assertIn('thermalmonitord', info['text'])
+            self.assertIn(b'thermalmonitord', info['data'])
             self.assertNotIn(ROOT, info['member'])
 
     def test_the_newest_report_wins_inside_the_bug_type_folder(self):
