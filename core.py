@@ -8,12 +8,50 @@ from i18n import t
 VERSION='1.11.13'
 BASE=Path(__file__).resolve().parent
 HOME=Path(os.environ.get('USERPROFILE', Path.home()))
-_OLD_DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/'SalmanTSPRecovery'
 DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/'HDRecovery'
-# An install made before the rename keeps reading the folder it already has, so its
-# history, sessions and reports do not disappear from the window.
-if not DATA.exists() and _OLD_DATA.exists():DATA=_OLD_DATA
+# The names this program used before it was renamed. They appear here and nowhere else:
+# the folders are moved into the current names once, at startup, and after that nothing
+# reads the old ones. Two literals, both in this one function, because one is a folder and
+# the other is a folder inside the MSYS2 home; neither can be derived from the other.
+LEGACY_NAMES={'data':'SalmanTSPRecovery','engine':'salmantsp-recovery-engine-v03'}
+
+
+def _migrate_folder(old,new):
+    """Move one pre-rename folder into its current name, once. Never deletes anything.
+
+    A rename when both are on the same volume, a move when they are not. A failure leaves
+    the old folder exactly where it was, so the data is still there to be found by hand.
+    """
+    try:
+        if new.exists() or not old.exists():return False
+        old.rename(new)
+        return True
+    except OSError:
+        try:
+            shutil.move(str(old),str(new))
+            return True
+        except OSError:
+            return False
+
+
+def migrate_legacy():
+    """Carry an install made before the rename forward, then stop looking at the old names."""
+    moved=[]
+    if _migrate_folder(Path(os.environ.get('LOCALAPPDATA',HOME))/LEGACY_NAMES['data'],DATA):
+        moved.append(str(DATA))
+    home=MSYS/'home'
+    try:
+        for owner in home.iterdir():
+            if _migrate_folder(owner/LEGACY_NAMES['engine'],owner/'hd-recovery-engine'):
+                moved.append(str(owner/'hd-recovery-engine'))
+    except OSError:
+        pass
+    return moved
+
+
 MSYS=Path(r'C:\msys64')
+# Run once at startup, after the folders it moves are named.
+migrate_legacy()
 NO_WINDOW=getattr(subprocess,'CREATE_NO_WINDOW',0)
 NEW_CONSOLE=getattr(subprocess,'CREATE_NEW_CONSOLE',0)
 MARKER=b'IDEVICERESTORE_CRYPTEX_SIZE_MIB'
@@ -160,7 +198,7 @@ def command(args,env=None,timeout=60):
 def default_engine():
     home=MSYS/'home'
     try:
-        candidates=[p/'hd-recovery-engine' for p in home.iterdir()]+[p/'salmantsp-recovery-engine-v03' for p in home.iterdir()]+[p/'iphone-recovery' for p in home.iterdir()]+[p/'pcalman-recovery-engine-v02' for p in home.iterdir()]
+        candidates=[p/'hd-recovery-engine' for p in home.iterdir()]+[p/'iphone-recovery' for p in home.iterdir()]+[p/'pcalman-recovery-engine-v02' for p in home.iterdir()]
         for p in candidates:
             if (p/'deps/bin/idevicerestore.exe').is_file(): return p
     except OSError: pass
