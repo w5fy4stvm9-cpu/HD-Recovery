@@ -368,7 +368,9 @@ with sync_playwright() as pw:
     p.locator('[data-page=dashboard]').click();p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:true,busy:false})");p.wait_for_function("!document.querySelector('[data-restore]').disabled");p.locator('[data-restore]').first.click();p.wait_for_selector('#agreement[open]');assert p.locator('#agreement-accept').is_disabled();p.locator('#agreement-check').check();assert p.locator('#agreement-accept').is_enabled();p.locator('#agreement-close').click();assert not p.locator('#agreement').is_visible()
     # Exercise every tool button through the actual JS dispatch, without any device actions.
     p.evaluate("()=>{window.toolClicks=[];window.pywebview.api.utility=async(name)=>{window.toolClicks.push(name);return {ok:true}}}")
-    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:false,busy:false})")
+    # The pull button is live only when the phone's mode has been read and is Normal, so the
+    # state says so here; every other tool button on the page is live regardless.
+    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:false,busy:false,tools:{mode:{mode:'booted',text:'Normal mode'}}})")
     for key in ['diagnostics','panic','toolbox','apps','backup','center','history','updates','standard']:
         p.locator('[data-page='+key+']').click()
         buttons=p.locator('[data-view='+key+'] [data-utility]')

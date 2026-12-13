@@ -10947,6 +10947,14 @@
       "es": "Archivo abierto del disco",
       "pt": "Arquivo aberto do disco",
       "vi": "Tệp mở từ đĩa"
+    },
+    "Движок не подготовлен: без irecovery режим телефона не прочитать. Подготовьте движок и нажмите «Проверить снова».": {
+      "en": "The engine is not prepared: without irecovery the phone mode cannot be read. Prepare the engine and press \"Check again\".",
+      "zh": "引擎未准备：没有 irecovery 无法读取手机模式。请准备引擎后按“重新检查”。",
+      "ar": "المحرّك غير مُجهّز: بدون irecovery لا يمكن قراءة وضع الهاتف. جهّز المحرّك واضغط «أعد الفحص».",
+      "es": "El motor no está preparado: sin irecovery no se puede leer el modo del teléfono. Prepare el motor y pulse \"Comprobar de nuevo\".",
+      "pt": "O motor não está preparado: sem o irecovery não é possível ler o modo do telefone. Prepare o motor e prima \"Verificar de novo\".",
+      "vi": "Bộ máy chưa sẵn sàng: không có irecovery thì không đọc được chế độ điện thoại. Hãy chuẩn bị bộ máy và nhấn \"Kiểm tra lại\"."
     }
   }
 }

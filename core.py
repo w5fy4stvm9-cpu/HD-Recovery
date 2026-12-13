@@ -218,6 +218,8 @@ def mode_refusal(found,needed='recovery'):
 
 def mode_payload_text(mode):
     """The sentence the card shows for one mode. One place, so the card cannot drift."""
+    if mode=='noengine':
+        return t('Движок не подготовлен: без irecovery режим телефона не прочитать. Подготовьте движок и нажмите «Проверить снова».')
     if mode=='booted':
         return t('Телефон в режиме Normal. Кнопка ниже читает отчёты с него: телефон должен быть разблокирован и доверен этому компьютеру.')
     return mode_refusal(mode,'normal')
@@ -243,7 +245,13 @@ def booted(root):
 
 
 def attached_mode(root):
-    """What the phone attached right now is doing: a bootloader mode, booted, or absent."""
+    """What the phone attached right now is doing: a bootloader mode, booted, absent, or no engine.
+
+    The engine check comes first: without irecovery nothing was read, and reporting
+    "no phone" for a phone nobody looked for is the same mistake as guessing a mode.
+    """
+    if not (Path(root)/'deps/bin/irecovery.exe').is_file():
+        return 'noengine'
     try:
         rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),20)
     except (OSError,ValueError,subprocess.SubprocessError):
