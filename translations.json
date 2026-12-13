@@ -11163,6 +11163,30 @@
       "es": "El motor imprime estas líneas cuando el teléfono entrega su registro SavedDebugInfo al inicio de la restauración. Si faltan, no se informó nada: eso no significa que no hubiera un pánico.",
       "pt": "O motor imprime estas linhas quando o telefone entrega o registo SavedDebugInfo no início do restauro. Se faltarem, nada foi comunicado: isso não significa que não houve um pânico.",
       "vi": "Bộ máy in hai dòng này khi điện thoại gửi bản ghi SavedDebugInfo vào đầu lần khôi phục. Nếu không có, nghĩa là không có gì được báo cáo, không có nghĩa là chưa từng có panic."
+    },
+    "Движок не подготовлен": {
+      "en": "Engine not prepared",
+      "zh": "引擎未准备",
+      "ar": "المحرّك غير مُهيّأ",
+      "es": "Motor no preparado",
+      "pt": "Motor não preparado",
+      "vi": "Bộ máy chưa được chuẩn bị"
+    },
+    "Сначала подготовьте движок": {
+      "en": "Prepare the engine first",
+      "zh": "请先准备引擎",
+      "ar": "هيّئ المحرّك أولًا",
+      "es": "Prepare primero el motor",
+      "pt": "Prepare primeiro o motor",
+      "vi": "Hãy chuẩn bị bộ máy trước"
+    },
+    "iOS загружен": {
+      "en": "iOS is loaded",
+      "zh": "iOS 已启动",
+      "ar": "iOS محمّل",
+      "es": "iOS cargado",
+      "pt": "iOS carregado",
+      "vi": "iOS đã được nạp"
     }
   }
 }

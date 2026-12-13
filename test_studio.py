@@ -12,6 +12,33 @@ class TestStudio(unittest.TestCase):
     def test_busy(self):
         self.s._busy=True;self.assertFalse(self.s.action('detect')['ok']);self.assertFalse(self.s._closing())
     def test_unknown_action(self):self.assertFalse(self.s.action('arbitrary shell')['ok'])
+    def test_the_watcher_names_the_engine_instead_of_the_cable(self):
+        """An unprepared engine must never read as an empty USB bus: that sends the
+        technician to the cable for a program that has not looked."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            self.s._paths['engine'] = t
+            with patch.object(c, 'command') as cmd:
+                self.assertEqual(self.s._watch_tick()['mode'], 'noengine')
+                cmd.assert_not_called()
+            self.assertEqual(self.s.state()['watch']['mode'], 'noengine')
+
+    def test_the_watcher_reads_a_booted_phone(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            b = Path(t) / 'deps' / 'bin'; b.mkdir(parents=True)
+            (b / 'irecovery.exe').write_bytes(b'')
+            def fake(args, env=None, timeout=None):
+                a = [str(x) for x in args]
+                if a and a[0].endswith('irecovery.exe'): return 1, 'ERROR: Unable to find device'
+                if a and a[0].endswith('idevice_id.exe'): return 0, 'aabbccdd' * 5
+                return 1, ''
+            self.s._paths['engine'] = t
+            with patch.object(c, 'command', fake):
+                self.assertEqual(self.s._watch_tick()['mode'], 'booted')
+            self.assertEqual(self.s.state()['watch']['mode'], 'booted')
+            self.s._paths['engine'] = ''
+
     def test_mode_check_lands_under_mode(self):
         """The window reads tools.mode. The action is called mode_check, and storing the
         reading under the action's own name left the card reading nothing, the pull

@@ -349,7 +349,8 @@ with sync_playwright() as pw:
         p.locator('[data-page=panic]').click()
         p.locator('[data-utility=mode_check]').first.click()
         p.wait_for_function("document.querySelector('[data-pull-pill]').textContent.trim()===" + repr(tr('Режим Normal', 'en')), timeout=10000)
-        assert not p.evaluate("document.querySelector('[data-utility=panic_pull]').disabled"), 'a booted phone must leave the pull button live'
+        p.wait_for_function("!document.querySelector('[data-utility=panic_pull]').disabled", timeout=10000)
+        assert p.evaluate("document.querySelector('[data-utility=panic_pull]').getAttribute('aria-disabled')")=='false', 'a booted phone must leave the pull button live'
         assert 'mode_check' not in s._tools, 'the reading must land under tools.mode, not under the action name'
         s._paths['engine'] = ''
         s._tools.pop('mode', None)

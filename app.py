@@ -54,6 +54,10 @@ class Studio:
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
         self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
+        # The device line is a reading, not a memory of a button press. This is the
+        # last answer the watcher got, and it is all state() ever reports about it.
+        self._watch=None;self._watch_stop=False
+        threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
         # The UART source. The same stream the file source fills, so one parser serves both.
@@ -91,7 +95,7 @@ class Studio:
     def state(self,after=0):
         with self._lock:
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -853,6 +857,32 @@ class Studio:
             if webbrowser.open(url):return {'ok':True}
         except (OSError,webbrowser.Error):pass
         return {'ok':False,'error':self._tr('Не удалось открыть браузер.')}
+    # How often the watcher asks the engine what is attached. The probe itself can take
+    # seconds on a machine with no phone, so a slow answer simply means the next tick is
+    # late: the loop never starts a second probe on top of a running one.
+    WATCH_SECONDS=2.5
+
+    def _watch_loop(self):
+        while not self._watch_stop:
+            time.sleep(self.WATCH_SECONDS)
+            try:self._watch_tick()
+            except Exception:pass
+
+    def _watch_tick(self):
+        """One reading of the device line. Never spawns anything without a prepared engine."""
+        with self._lock:
+            if self._busy:return
+            root=self._paths['engine']
+        if not (Path(root)/'deps/bin/irecovery.exe').is_file():
+            # No engine, no reading. Reporting "nothing on the bus" here would blame the
+            # cable for a program that has not looked, which is the mistake this replaces.
+            reading={'mode':'noengine','pwnd':''}
+        else:
+            mode,pwnd=c.attached_state(root)
+            reading={'mode':mode,'pwnd':pwnd}
+        with self._lock:self._watch=reading
+        return reading
+
     def _closing(self):
         with self._lock:return not self._busy
 
