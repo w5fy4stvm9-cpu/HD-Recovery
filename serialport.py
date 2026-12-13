@@ -89,6 +89,7 @@ class Port:
         self.baud = parse_baud(baud) or BAUD_DEFAULT
         self._handle = None
         self._lock = threading.RLock()
+        self.wrote_settings = None  # None until open: False means the DCB was left alone
         self.lines_left = None   # what the DCB said about DTR and RTS when we opened it
 
     def open(self):
@@ -132,6 +133,18 @@ class Port:
             raise PortError('port_failed', self.name, ctypes.get_last_error())
         # Remember what the lines were doing, so the page can say what it found.
         self.lines_left = {'dtr': bool(dcb.flags & (1 << 4)), 'rts': bool(dcb.flags & (1 << 12))}
+        # If the port already carries the format and speed he asked for, do not write the
+        # DCB at all. Most rigs are already at 115200 8-N-1, and then connecting is an open
+        # and nothing else: no write reaches the driver's settings.
+        already = (dcb.BaudRate == self.baud and dcb.ByteSize == BYTESIZE
+                   and dcb.Parity == 0 and dcb.StopBits == 0)
+        if already:
+            self.wrote_settings = False
+        else:
+            self.wrote_settings = True
+        if not self.wrote_settings:
+            self._set_timeouts(kernel, ctypes)
+            return
         dcb.BaudRate = self.baud
         dcb.ByteSize = BYTESIZE
         dcb.Parity = 0      # NOPARITY
@@ -150,7 +163,10 @@ class Port:
         if not kernel.SetCommState(self._handle, ctypes.byref(dcb)):
             raise PortError('port_failed', self.name, ctypes.get_last_error())
         kernel.SetupComm(self._handle, 1 << 16, 1 << 12)
+        self._set_timeouts(kernel, ctypes)
 
+    def _set_timeouts(self, kernel, ctypes):
+        """Read what is there and come back at once: the panel polls, it must never block."""
         class TIMEOUTS(ctypes.Structure):
             _fields_ = [('ReadIntervalTimeout', ctypes.c_ulong),
                         ('ReadTotalTimeoutMultiplier', ctypes.c_ulong),
@@ -158,8 +174,7 @@ class Port:
                         ('WriteTotalTimeoutMultiplier', ctypes.c_ulong),
                         ('WriteTotalTimeoutConstant', ctypes.c_ulong)]
 
-        # Read what is there and come back at once: the panel polls, it must never block
-        # the thread that draws the lines. The write timeouts are set but never used.
+        # The write timeouts are set for symmetry and never used: nothing is written.
         timeouts = TIMEOUTS(0xFFFFFFFF, 0, 0, 0, 0)
         kernel.SetCommTimeouts(self._handle, ctypes.byref(timeouts))
 

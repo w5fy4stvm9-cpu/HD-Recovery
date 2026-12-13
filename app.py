@@ -471,6 +471,7 @@ class Studio:
                 'serial':{'ports':serialport.ports(),'baud':self._serial_baud,'rates':list(serialport.BAUD_RATES),
                           'port':self._serial_port,'state':self._serial_state,'error':self._serial_error,
                           'lines':self._serial_lines,'bytes':self._serial_bytes,
+                          'wrote':getattr(self._serial,'wrote_settings',None),
                           'busy_key':'Порт занят другой программой: закройте её и подключитесь снова.',
                           'missing_key':'Порт не найден. Проверьте кабель и выберите другой порт.',
                           'closed_key':'Порт закрылся: телефон или кабель отключились.'}}

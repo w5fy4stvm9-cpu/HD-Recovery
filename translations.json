@@ -10183,6 +10183,22 @@
    "es": "RTS: estaba inactivo, se dejó igual",
    "pt": "RTS: estava inativo, mantido",
    "vi": "RTS: đang tắt, giữ nguyên"
+  },
+  "Порт уже был 115200 8-N-1: настройки не записывались": {
+   "en": "The port was already 115200 8-N-1: no settings were written",
+   "zh": "端口原本就是 115200 8-N-1：未写入任何设置",
+   "ar": "كان المنفذ أصلًا 115200 8-N-1: لم تُكتب أي إعدادات",
+   "es": "El puerto ya estaba a 115200 8-N-1: no se escribió ningún ajuste",
+   "pt": "A porta já estava em 115200 8-N-1: nenhuma configuração foi escrita",
+   "vi": "Cổng vốn đã là 115200 8-N-1: không ghi cấu hình nào"
+  },
+  "Формат порта изменён под выбранную скорость": {
+   "en": "The port format was changed to the chosen speed",
+   "zh": "端口格式已改为所选速度",
+   "ar": "تم تغيير إعدادات المنفذ إلى السرعة المختارة",
+   "es": "Se cambió el formato del puerto a la velocidad elegida",
+   "pt": "O formato da porta foi alterado para a velocidade escolhida",
+   "vi": "Định dạng cổng đã được đổi theo tốc độ đã chọn"
   }
  }
 }

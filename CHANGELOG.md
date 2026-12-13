@@ -1,5 +1,21 @@
 ## 1.11.9 - December 13, 2026
 
+## 1.11.11
+
+- The boot terminal can now read a UART cable directly: pick the COM port, 115200
+  8-N-1 by default, connect, and the same panic card and sensor table fill in as
+  the lines arrive. The file source stays, and neither one is required.
+- Nothing is sent to the phone. The port is opened for reading and there is no
+  write in the code at all.
+- DTR and RTS are left exactly as they were found, and the panel says what it
+  found. When the port already carries 115200 8-N-1, no settings are written to
+  the port at all: connecting is just an open.
+- A port held by another program, a port that is not there, and a port that closes
+  under the reader each read as one plain line naming the port.
+- The release notes carry an Arabic warning: if the phone reacts when Connect is
+  pressed, that is the thing to report.
+
+
 ## 1.11.10
 
 - The boot terminal names the cause of an iBoot panic: the driver the trace ends in

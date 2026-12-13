@@ -384,7 +384,11 @@ if(state){const kind=serial.state||'off';
     kind==='closed'?(serial.error||T('Порт закрылся: телефон или кабель отключились.')):
     T('Порт не открыт');
   state.className='small '+(kind==='connected'?'good':kind==='off'?'':'warn')}
-if(lines){const found=serial.lines;lines.textContent=found?((found.dtr?T('DTR: был включён, оставлен как был'):T('DTR: был выключен, оставлен как был'))+' · '+(found.rts?T('RTS: был включён, оставлен как был'):T('RTS: был выключен, оставлен как был'))):''}
+if(lines){const found=serial.lines;const parts=[];
+  if(found)parts.push(found.dtr?T('DTR: был включён, оставлен как был'):T('DTR: был выключен, оставлен как был'),
+                      found.rts?T('RTS: был включён, оставлен как был'):T('RTS: был выключен, оставлен как был'));
+  if(serial.state==='connected')parts.push(serial.wrote?T('Формат порта изменён под выбранную скорость'):T('Порт уже был 115200 8-N-1: настройки не записывались'));
+  lines.textContent=parts.join(' · ')}
 const connect=document.querySelector('[data-serial-connect]');const disconnect=document.querySelector('[data-serial-disconnect]');
 if(connect)connect.disabled=serial.state==='connected';if(disconnect)disconnect.disabled=serial.state!=='connected'&&serial.state!=='closed'}
 
