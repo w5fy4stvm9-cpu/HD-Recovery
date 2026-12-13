@@ -188,6 +188,20 @@ html[data-theme=light] .boot-line[data-kind=error][data-sev=warn] .boot-text,htm
 .boot-table tr[data-missing="1"] td{color:#ffc2cb}
 .boot-panic-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;padding:4px 0;border-bottom:1px solid #2b2148}
 .boot-panic-row b{color:#b9a9d1;font-weight:600}
+.iboot-head{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;margin-bottom:3px}
+.iboot-card{display:block;padding:6px 0;border-bottom:1px solid #2b2148}
+.iboot-card[data-out]{opacity:.88}
+.iboot-src{display:block;font-weight:600;color:#b9a9d1;font-size:12px;margin-bottom:3px}
+.iboot-field{display:flex;flex-wrap:nowrap;gap:6px;align-items:baseline;font-size:12px;line-height:1.55}
+.iboot-label{flex:0 0 auto;color:#9b8fb8;white-space:nowrap}
+.iboot-val{flex:0 1 auto;min-width:0;unicode-bidi:isolate;overflow-wrap:anywhere}
+.iboot-field.warn .iboot-label,.iboot-field.warn .iboot-val{color:#ffc07a}
+.iboot-note{margin:5px 0 2px}
+.iboot-note-label{font-size:11px;color:#9b8fb8;margin-bottom:2px}
+.iboot-note-text{direction:ltr;unicode-bidi:isolate;text-align:left;font-size:11px;line-height:1.5;color:#cfc6e2;background:#241b3d;border-radius:6px;padding:5px 7px;overflow-wrap:anywhere}
+.iboot-settle{display:block;margin-top:7px;line-height:1.55}
+html[data-theme=light] .iboot-label{color:#6b6180}
+html[data-theme=light] .iboot-note-text{background:#eee8f7;color:#4a4263}
 .boot-worthy{display:flex;flex-direction:column;gap:6px}
 .boot-worthy button{text-align:start;font:12px ui-monospace,Consolas,monospace;direction:ltr;padding:6px 9px;background:#191331;border:1px solid #3a2f5c;border-radius:8px;overflow-wrap:anywhere;white-space:normal}
 .recovery-layout{display:flex;gap:14px;align-items:flex-start}
@@ -686,39 +700,46 @@ if(reading.action)card.append(sensorLine('Действие',ltrPhrase(reading.ac
 if(reading.action_l10n)card.append(englishLine(reading.action))}
 return card}
 let copySignature=null;
+function ibootText(v){return document.createTextNode(v==null?'':String(v))}
+// Every field is its own row: the label holds the start of the row and its value sits beside it,
+// so a label can never drift to the end of a line. A value that is English is isolated as one
+// left-to-right run and never spliced word by word into an Arabic sentence.
+function ibootField(labelKey,value,cls){const row=document.createElement('div');row.className='iboot-field'+(cls?' '+cls:'');
+const lab=document.createElement('span');lab.className='iboot-label';lab.textContent=T(labelKey)+':';
+const val=document.createElement('span');val.className='iboot-val';val.dir='auto';val.append(value);
+row.append(lab,val);return row}
+function ibootCard(item){const card=document.createElement('div');card.className='iboot-card';
+if(item.scope_state==='out')card.dataset.out='1';
+const src=document.createElement('b');src.className='iboot-src';src.textContent=item.source_label||item.source||'';card.append(src);
+card.append(ibootField('Значение (как в источнике)',ibootText(item.meaning)));
+if(item.device)card.append(ibootField('Устройство',ibootText(item.device)));
+if(item.soc)card.append(ibootField('Модель',ibootText(item.soc)));
+if(item.scope&&item.scope!==item.soc)card.append(ibootField('Область',ibootText(item.scope)));
+if(item.evidence_label)card.append(ibootField('Доказательство',ibootText(item.evidence_label)));
+// A reading written for another SoC keeps its meaning and its scope and loses its repair step:
+// an action written for a different chip is the wrong answer in full.
+if(item.scope_state==='out')card.append(ibootField('Решение',ibootText(T('не для этой модели')),'warn'));
+else if(item.circuit)card.append(ibootField('Цепь',ibootText(item.circuit)));
+if(item.action&&item.scope_state!=='out')card.append(ibootField('Действие',ibootText(item.action)));
+if(item.note){const wrap=document.createElement('div');wrap.className='iboot-note';
+ const nl=document.createElement('div');nl.className='iboot-note-label';nl.textContent=T('Примечание источника (по-английски)')+':';
+ const nt=document.createElement('div');nt.className='iboot-note-text';nt.dir='ltr';nt.textContent=item.note;
+ wrap.append(nl,nt);card.append(wrap)}
+return card}
 function renderIboot(r){const box=document.querySelector('[data-iboot-result]');if(!box)return;
 box.replaceChildren();if(!r)return;
-if(!r.known){const line=document.createElement('div');line.className='notice';
-  line.append(document.createTextNode(T('Этого кода нет ни в одной таблице')+': '));line.append(ltrValue(String(r.code||'')));
-  box.append(line);return}
-const head=document.createElement('div');head.className='small';
-head.append(document.createTextNode(T('Код')+': '));head.append(ltrValue(String(r.code)));
-if(r.soc){head.append(document.createTextNode(' · '+T('Модель')+': '),ltrValue(String(r.soc)))}
-if(r.known&&!r.soc&&(r.readings||[]).some(item=>item.scope_state==='unknown')){const note=document.createElement('div');note.className='notice';note.textContent=T('Модель не указана: прочтения ниже сгруппированы по своей области, и ни одно не выдаётся за общее');box.append(note)}
-if(r.known&&r.soc&&(r.in_scope||[]).length===0){const none=document.createElement('div');none.className='notice';
-  none.textContent=T('Для этой модели прочтения нет: таблица относится к другой области');box.append(none)}
-if(r.conflict){const warn=document.createElement('div');warn.className='notice';warn.textContent=T('Этот номер имеет несколько значений: ниже все прочтения с источником, и ни одно не выбрано');box.append(warn)}
+const notice=t=>{const n=document.createElement('div');n.className='notice';n.dir='auto';n.textContent=t;box.append(n)};
+if(!r.known){box.append(ibootField('Код',ibootText(r.code)));notice(T('Этого кода нет ни в одной таблице'));return}
+const head=document.createElement('div');head.className='iboot-head';
+head.append(ibootField('Код',ibootText(r.code)));
+if(r.soc)head.append(ibootField('Модель',ibootText(r.soc)));
 box.append(head);
+if(!r.soc&&(r.readings||[]).some(item=>item.scope_state==='unknown'))notice(T('Модель не указана: прочтения ниже сгруппированы по своей области, и ни одно не выдаётся за общее'));
+if(r.soc&&(r.in_scope||[]).length===0)notice(T('Для этой модели прочтения нет: таблица относится к другой области'));
+if(r.conflict)notice(T('Этот номер имеет несколько значений: ниже все прочтения с источником, и ни одно не выбрано'));
 const rowsToShow=(r.soc?(r.in_scope||[]).concat(r.out_of_scope||[]):(r.readings||[]));
-for(const item of rowsToShow){const card=document.createElement('div');card.className='boot-panic-row';
-  if(item.scope_state==='out')card.dataset.out='1';
-  const src=document.createElement('b');src.textContent=item.source_label||item.source||'';card.append(src);
-  const text=document.createElement('span');text.textContent=item.meaning||'';card.append(text);
-  if(item.device||item.soc){const meta=document.createElement('span');meta.className='small';
-    meta.textContent=[item.device,item.soc].filter(Boolean).join(' · ');card.append(meta)}
-  if(item.evidence_label){const ev=document.createElement('span');ev.className='small';ev.textContent=item.evidence_label;card.append(ev)}
-  if(item.scope){const sc=document.createElement('span');sc.className='small';sc.textContent=T('Область')+': '+item.scope;card.append(sc)}
-  if(item.scope_state==='out'){const out=document.createElement('span');out.className='small warn';out.textContent=T('не для этой модели');card.append(out)}
-  box.append(card);
-  // A reading written for another SoC keeps its meaning and its scope, and loses its repair
-  // step: handing a technician an action for a different chip is the wrong answer in full.
-  if((item.circuit||item.action)&&item.scope_state!=='out'){const more=document.createElement('div');more.className='small';
-    if(item.circuit)more.append(document.createTextNode(T('Цепь')+': '+item.circuit+' '));
-    if(item.action)more.append(document.createTextNode('· '+T('Действие')+': '+item.action));
-    box.append(more)}
-  if(item.note){const note=document.createElement('div');note.className='small';note.append(ltrText(item.note));box.append(note)}}
-if(r.settle){const settle=document.createElement('div');settle.className='small';settle.textContent=r.settle;box.append(settle)}}
-
+for(const item of rowsToShow)box.append(ibootCard(item));
+if(r.settle){const st=document.createElement('div');st.className='small iboot-settle';st.dir='auto';st.textContent=r.settle;box.append(st)}}
 function showPanicCopy(s){const box=document.querySelector('[data-panic-copy]');if(!box)return;
 const r=s.tools&&s.tools.copy_panics;const sig=JSON.stringify(r||null);if(sig===copySignature)return;
 copySignature=sig;box.replaceChildren();if(!r)return;
