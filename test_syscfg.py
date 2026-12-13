@@ -77,6 +77,9 @@ class TestSyscfgLists(unittest.TestCase):
         self.assertEqual(counts[('d10ap', '15.8.8')], 72)
         self.assertEqual(counts[('d22ap', '16.7.16')], 78)
         self.assertEqual(counts[('d53gap', '15.5')], 71)
+        self.assertEqual(counts[('d53gap', '14.1')], 70)
+        self.assertEqual(counts[('d331ap', '12.0')], 69)
+        self.assertEqual(counts[('d22ap', '12.0')], 68)
         # stable inside an era: the A8 list does not move across the builds it has
         self.assertEqual(lists[('n61ap', '11.4.1')], lists[('n61ap', '12.4.1')])
         self.assertEqual(lists[('n61ap', '12.4.1')], lists[('n61ap', '12.5.8')])
@@ -84,24 +87,34 @@ class TestSyscfgLists(unittest.TestCase):
         self.assertNotEqual(counts[('d10ap', '13.7')], counts[('d10ap', '15.8.8')])
         added = set(lists[('d10ap', '15.8.8')]) - set(lists[('d10ap', '13.7')])
         self.assertEqual(added, set(lists[('n71ap', '15.8.8')]) - set(lists[('n71ap', '12.4.1')]))
-        # every board of one chip agrees in every build read, dev boards included
+        # boards of one chip agree where they were read on the same build (A11 on 12.0 is the exception)
         for group in (('n71ap', 'n71map'), ('d10ap', 'd101ap'), ('d22ap', 'd221ap'),
                       ('d53gap', 'd53gdev', 'd53pap', 'd53pdev')):
-            for ios in {key[1] for key in lists if key[0] == group[0]}:
+            shared = None
+            for board in group:
+                ios_seen = {key[1] for key in lists if key[0] == board}
+                shared = ios_seen if shared is None else (shared & ios_seen)
+            for ios in shared or set():
                 first = lists[(group[0], ios)]
                 for board in group[1:]:
                     self.assertEqual(first, lists[(board, ios)], (group[0], board, ios))
+        # except A11, where two boards on the same build do not agree
+        self.assertNotEqual(lists[('d22ap', '12.0')], lists[('d331ap', '12.0')])
 
     def test_a_later_chip_does_not_mean_more_fields(self):
-        """The era sets the size, not the chip: the A14 on 15.5 has fewer fields than the A10 on 15.8.8."""
+        """No single rule predicts the count: the chip moves it a lot at one era and the wrong way at another."""
         counts = {}
         for path in files():
             data = json.loads(path.read_text(encoding='utf-8'))
             counts[(data['board'], data['ios'])] = data['syscfg_fields']
+        # a later chip with fewer fields than an earlier one on a later iOS
         self.assertLess(counts[('d53gap', '15.5')], counts[('d10ap', '15.8.8')])
         self.assertLess(counts[('d53gap', '15.5')], counts[('d22ap', '16.7.16')])
-        # and inside one era the chips sit close together
-        self.assertEqual(counts[('d10ap', '13.7')], counts[('d20ap', '13.7')])
+        # and at one era the chip moves it a long way: iOS 12 runs from the 6 to the XS Max
+        self.assertEqual(counts[('n61ap', '12.4.1')], 47)
+        self.assertGreater(counts[('d331ap', '12.0')] - counts[('n61ap', '12.4.1')], 20)
+        # the same chip on two boards is not the same list
+        self.assertNotEqual(counts[('d22ap', '12.0')], counts[('d331ap', '12.0')])
 
 
 if __name__ == '__main__':

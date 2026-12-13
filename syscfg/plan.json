@@ -52,5 +52,23 @@
   "ios": "15.5",
   "build": "19F77",
   "ipsw": "https://updates.cdn-apple.com/2022SpringFCS/fullrestores/012-07664/B0D7CE83-36E4-445E-817E-1ED2B8C96DBF/iPhone13,2,iPhone13,3_15.5_19F77_Restore.ipsw"
+ },
+ {
+  "model": "iPhone13,2",
+  "ios": "14.1",
+  "build": "18A8395",
+  "ipsw": "https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-56403/D82AFEB7-AC7F-4491-95D0-1E39BCFBE25C/iPhone13,2_14.1_18A8395_Restore.ipsw"
+ },
+ {
+  "model": "iPhone11,4",
+  "ios": "12.0",
+  "build": "16A366",
+  "ipsw": "https://updates.cdn-apple.com/2018FallFCS/fullrestores/091-65188/11BE19F6-AC8E-11E8-A312-F5CEDE149863/iPhone11,4,iPhone11,6_12.0_16A366_Restore.ipsw"
+ },
+ {
+  "model": "iPhone10,3",
+  "ios": "12.0",
+  "build": "16A366",
+  "ipsw": "https://updates.cdn-apple.com/2018FallFCS/fullrestores/091-63369/11933E2A-AC8E-11E8-9CF3-C6BCB65C09D5/iPhone10,3,iPhone10,6_12.0_16A366_Restore.ipsw"
  }
 ]
