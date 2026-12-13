@@ -1,3 +1,23 @@
+## 1.11.12 - December 13, 2026
+
+- The panic analyser answers iBoot panic codes from the two workbooks: type a code
+  and a model, and every reading is shown with its source and its evidence status.
+  None of them is chosen for the technician.
+- The model is part of the key, not a filter applied afterwards. A reading written
+  for A16 / A17 Pro / A18-A19 is not given as an answer for an A15: it keeps its
+  meaning and its scope, is marked not for this model, and loses its circuit and
+  its repair step, because an action written for another chip is a wrong answer.
+- With no model given, the readings are grouped by the scope each one carries and
+  none is presented as general.
+- Nine codes the two files disagree on are marked as conflicts, and the real device
+  cases are shown beside the table rows instead of being folded into them.
+- The 76 UART panic phrases and the A11-A19 boot-stage file:line map are carried as
+  their own tables, not as device cases.
+- Arabic: every field on its own row with its label holding the start of the row,
+  English source notes isolated in their own left-to-right block, and the first log
+  line and the status bar note are translated instead of staying English.
+
+
 ## 1.11.9 - December 13, 2026
 
 ## 1.11.11

@@ -10164,7 +10164,7 @@
     "DTR: был выключен, оставлен как был": {
       "en": "DTR: found disabled, kept",
       "zh": "DTR：原本已停用，保持不变",
-      "ar": "DTR: كان معطّلًا وأُبقي كما هو",
+      "ar": "DTR: كان غير مُفعّل وأُبقي كما هو",
       "es": "DTR: estaba inactivo, se dejó igual",
       "pt": "DTR: estava inativo, mantido",
       "vi": "DTR: đang tắt, giữ nguyên"
@@ -10180,7 +10180,7 @@
     "RTS: был выключен, оставлен как был": {
       "en": "RTS: found disabled, kept",
       "zh": "RTS：原本已停用，保持不变",
-      "ar": "RTS: كان معطّلًا وأُبقي كما هو",
+      "ar": "RTS: كان غير مُفعّل وأُبقي كما هو",
       "es": "RTS: estaba inactivo, se dejó igual",
       "pt": "RTS: estava inativo, mantido",
       "vi": "RTS: đang tắt, giữ nguyên"
