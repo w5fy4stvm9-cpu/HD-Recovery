@@ -1,0 +1,237 @@
+{
+ "note": "Which SysCfg fields Apple's device tree carries, per board. Regenerate with tools/syscfg_fields.py.",
+ "reads": [
+  {
+   "board": "n61ap",
+   "ipsw_model": "iPhone7,2",
+   "models": [],
+   "ios": "12.5.8",
+   "build": "16H88",
+   "property_keys": 56,
+   "syscfg_fields": 47,
+   "member": "Firmware/all_flash/DeviceTree.n61ap.im4p"
+  },
+  {
+   "board": "n61ap",
+   "ipsw_model": "iPhone7,2",
+   "models": [],
+   "ios": "11.4.1",
+   "build": "15G77",
+   "property_keys": 55,
+   "syscfg_fields": 47,
+   "member": "Firmware/all_flash/DeviceTree.n61ap.im4p"
+  },
+  {
+   "board": "n71ap",
+   "ipsw_model": "iPhone7,2",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "11.4.1",
+   "build": "15G77",
+   "property_keys": 60,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71ap.im4p"
+  },
+  {
+   "board": "n71map",
+   "ipsw_model": "iPhone7,2",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "11.4.1",
+   "build": "15G77",
+   "property_keys": 60,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71map.im4p"
+  },
+  {
+   "board": "n71ap",
+   "ipsw_model": "iPhone8,1",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "15.8.8",
+   "build": "19H422",
+   "property_keys": 70,
+   "syscfg_fields": 61,
+   "member": "Firmware/all_flash/DeviceTree.n71ap.im4p"
+  },
+  {
+   "board": "n71map",
+   "ipsw_model": "iPhone8,1",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "15.8.8",
+   "build": "19H422",
+   "property_keys": 70,
+   "syscfg_fields": 61,
+   "member": "Firmware/all_flash/DeviceTree.n71map.im4p"
+  },
+  {
+   "board": "n71map",
+   "ipsw_model": "iPhone8,1",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "12.4.1",
+   "build": "16G102",
+   "property_keys": 61,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71map.im4p"
+  },
+  {
+   "board": "n61ap",
+   "ipsw_model": "iPhone8,1",
+   "models": [],
+   "ios": "12.4.1",
+   "build": "16G102",
+   "property_keys": 56,
+   "syscfg_fields": 47,
+   "member": "Firmware/all_flash/DeviceTree.n61ap.im4p"
+  },
+  {
+   "board": "n71ap",
+   "ipsw_model": "iPhone8,1",
+   "models": [
+    "iPhone8,1"
+   ],
+   "ios": "12.4.1",
+   "build": "16G102",
+   "property_keys": 61,
+   "syscfg_fields": 52,
+   "member": "Firmware/all_flash/DeviceTree.n71ap.im4p"
+  },
+  {
+   "board": "d101ap",
+   "ipsw_model": "iPhone9,1",
+   "models": [
+    "iPhone9,1",
+    "iPhone9,3"
+   ],
+   "ios": "15.8.8",
+   "build": "19H422",
+   "property_keys": 86,
+   "syscfg_fields": 72,
+   "member": "Firmware/all_flash/DeviceTree.d101ap.im4p"
+  },
+  {
+   "board": "d10ap",
+   "ipsw_model": "iPhone9,1",
+   "models": [
+    "iPhone9,1",
+    "iPhone9,3"
+   ],
+   "ios": "15.8.8",
+   "build": "19H422",
+   "property_keys": 86,
+   "syscfg_fields": 72,
+   "member": "Firmware/all_flash/DeviceTree.d10ap.im4p"
+  },
+  {
+   "board": "d101ap",
+   "ipsw_model": "iPhone9,1",
+   "models": [
+    "iPhone9,1",
+    "iPhone9,3"
+   ],
+   "ios": "13.7",
+   "build": "17H35",
+   "property_keys": 77,
+   "syscfg_fields": 63,
+   "member": "Firmware/all_flash/DeviceTree.d101ap.im4p"
+  },
+  {
+   "board": "d10ap",
+   "ipsw_model": "iPhone9,1",
+   "models": [
+    "iPhone9,1",
+    "iPhone9,3"
+   ],
+   "ios": "13.7",
+   "build": "17H35",
+   "property_keys": 77,
+   "syscfg_fields": 63,
+   "member": "Firmware/all_flash/DeviceTree.d10ap.im4p"
+  },
+  {
+   "board": "d201ap",
+   "ipsw_model": "iPhone9,1",
+   "models": [
+    "iPhone10,1",
+    "iPhone10,4"
+   ],
+   "ios": "13.7",
+   "build": "17H35",
+   "property_keys": 79,
+   "syscfg_fields": 63,
+   "member": "Firmware/all_flash/DeviceTree.d201ap.im4p"
+  },
+  {
+   "board": "d20ap",
+   "ipsw_model": "iPhone9,1",
+   "models": [
+    "iPhone10,1",
+    "iPhone10,4"
+   ],
+   "ios": "13.7",
+   "build": "17H35",
+   "property_keys": 79,
+   "syscfg_fields": 63,
+   "member": "Firmware/all_flash/DeviceTree.d20ap.im4p"
+  },
+  {
+   "board": "d221ap",
+   "ipsw_model": "iPhone10,3",
+   "models": [
+    "iPhone10,3",
+    "iPhone10,6"
+   ],
+   "ios": "16.7.16",
+   "build": "20H392",
+   "property_keys": 90,
+   "syscfg_fields": 78,
+   "member": "Firmware/all_flash/DeviceTree.d221ap.im4p"
+  },
+  {
+   "board": "d22ap",
+   "ipsw_model": "iPhone10,3",
+   "models": [
+    "iPhone10,3",
+    "iPhone10,6"
+   ],
+   "ios": "16.7.16",
+   "build": "20H392",
+   "property_keys": 90,
+   "syscfg_fields": 78,
+   "member": "Firmware/all_flash/DeviceTree.d22ap.im4p"
+  },
+  {
+   "board": "d221ap",
+   "ipsw_model": "iPhone10,3",
+   "models": [
+    "iPhone10,3",
+    "iPhone10,6"
+   ],
+   "ios": "14.8",
+   "build": "18H17",
+   "property_keys": 88,
+   "syscfg_fields": 76,
+   "member": "Firmware/all_flash/DeviceTree.d221ap.im4p"
+  },
+  {
+   "board": "d22ap",
+   "ipsw_model": "iPhone10,3",
+   "models": [
+    "iPhone10,3",
+    "iPhone10,6"
+   ],
+   "ios": "14.8",
+   "build": "18H17",
+   "property_keys": 88,
+   "syscfg_fields": 76,
+   "member": "Firmware/all_flash/DeviceTree.d22ap.im4p"
+  }
+ ]
+}
