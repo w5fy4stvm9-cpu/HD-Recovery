@@ -198,7 +198,7 @@ class Studio:
                 self._write(self._tr('Готовый движок скачать не удалось: {error}. Собираем из исходников.',error=str(error)[:200]),'warn')
         if topup:
             c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
-            bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='MINGW64',CHERE_INVOKING='1')
+            bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='UCRT64',CHERE_INVOKING='1')
             def stream(args,environment=None):
                 p=subprocess.Popen(list(map(str,args)),env=environment,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=c.NO_WINDOW)
                 for line in iter(p.stdout.readline,b''):self._write(line.decode('utf-8',errors='replace'))

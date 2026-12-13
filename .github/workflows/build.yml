@@ -25,7 +25,7 @@ jobs:
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
           if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
-          & $bash -lc "uname -a; pacman -Sy --noconfirm; echo '--- how the database spells these names:'; pacman -Ss mingw-w64-x86_64-libimobiledevice-glue; pacman -Ss mingw-w64-x86_64-libusbmuxd; pacman -Ss mingw-w64-x86_64-libusb; pacman -Ss mingw-w64-x86_64-libplist | head -2; echo '--- installed:'; pacman -Q | wc -l"
+          & $bash -lc "uname -a; pacman -Sy --noconfirm; echo '--- the packages the engine needs, as ucrt64 spells them:'; pacman -Ss mingw-w64-ucrt-x86_64-libimobiledevice-glue; pacman -Ss mingw-w64-ucrt-x86_64-libusbmuxd; pacman -Ss mingw-w64-ucrt-x86_64-libusb; pacman -Ss mingw-w64-ucrt-x86_64-libplist | head -2; echo '--- installed:'; pacman -Q | wc -l"
 
       - name: Build the engine at the pinned revisions
         shell: pwsh
@@ -33,27 +33,82 @@ jobs:
           $bash = 'C:\msys64\usr\bin\bash.exe'
           if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
           $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
-          & $bash -lc "cd '$repo' && MSYSTEM=MINGW64 bash build_engine.sh"
+          & $bash -lc "cd '$repo' && MSYSTEM=UCRT64 bash build_engine.sh"
           if ($LASTEXITCODE -ne 0) { throw "build_engine.sh failed with $LASTEXITCODE" }
 
-      - name: Package only what the app spawns
+      - name: Package only what the app spawns, with the DLLs it really needs
         shell: pwsh
         run: |
-          $bin = Join-Path $env:USERPROFILE 'hd-recovery-engine\deps\bin'
-          if (-not (Test-Path $bin)) { throw "engine bin folder not found: $bin" }
-          $tools = 'idevicerestore','irecovery','ideviceinfo','idevice_id','idevicecrashreport','idevicediagnostics','ideviceenterrecovery','idevicebackup2'
-          $stage = Join-Path $env:RUNNER_TEMP 'engine-payload\deps\bin'
-          New-Item -ItemType Directory -Force -Path $stage | Out-Null
-          foreach ($t in $tools) {
-            $exe = Join-Path $bin "$t.exe"
-            if (-not (Test-Path $exe)) { throw "the build did not produce $t.exe" }
-            Copy-Item $exe $stage
-          }
-          Get-ChildItem $bin -Filter *.dll | Copy-Item -Destination $stage
-          Write-Host '===== payload contents ====='
-          Get-ChildItem $stage | Sort-Object Name | ForEach-Object { '{0,10}  {1}' -f $_.Length, $_.Name }
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
+          $script = @'
+          set -euo pipefail
+          ENGINE="$HOME/hd-recovery-engine"
+          STAGE="$ENGINE/payload/deps/bin"
+          rm -rf "$ENGINE/payload"; mkdir -p "$STAGE"
+          tools="idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2"
+          for t in $tools; do
+            [ -f "$ENGINE/deps/bin/$t.exe" ] || { echo "missing $t.exe"; exit 1; }
+            cp "$ENGINE/deps/bin/$t.exe" "$STAGE/"
+          done
+          # The dependency closure, not a guess: every DLL ntldd resolves for these
+          # executables, wherever it lives, is copied beside them.
+          for t in $tools; do ntldd -R "$ENGINE/deps/bin/$t.exe" 2>/dev/null || true; done \
+            | awk '/=> \//{print $3}' | sort -u | while read -r dll; do
+                [ -f "$dll" ] && cp "$dll" "$STAGE/"
+              done
+          # Bill of materials: the pinned commits and the exact package versions.
+          {
+            echo "HD Recovery engine payload"
+            echo "idevicerestore 60192e97f87d1bbab5c493684e0a245b0966363f LGPL-3.0 patched with the 3SENN Cryptex patch (LGPL-2.1-or-later)"
+            echo "libirecovery d767ca577ad4bc365570a7ef079c8d9a8ab03baa LGPL-2.1"
+            echo "libimobiledevice a7c6a134fec64be56bf689032d0487f728e22d84 LGPL-2.1 (COPYING.LESSER)"
+            echo "--- packages on the build machine:"
+            pacman -Q | grep -E 'libplist|libusbmuxd|libusb|libimobiledevice-glue|openssl|curl|zlib|libzip|gcc-libs|libwinpthread' || true
+            echo "--- files:"
+            ls -l "$STAGE"
+          } > "$ENGINE/payload/deps/ENGINE-VERSIONS.txt"
+          echo '===== payload contents ====='
+          cat "$ENGINE/payload/deps/ENGINE-VERSIONS.txt"
+          '@
+          $tmp = Join-Path $env:RUNNER_TEMP 'engine-pkg.sh'
+          Set-Content -Path $tmp -Value $script -Encoding utf8
+          & $bash -lc "cd '$repo' && MSYSTEM=UCRT64 bash '$($tmp -replace '\\','/')'"
+          if ($LASTEXITCODE -ne 0) { throw "packaging failed with $LASTEXITCODE" }
+
+      - name: Prove the payload runs with no MSYS2 on the path
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
+          # A customer machine has no MSYS2, so the payload is copied somewhere neutral and
+          # run with a PATH that cannot reach C:\msys64. Every tool must still answer.
+          $script = @'
+          set -euo pipefail
+          CLEAN="$HOME/engine-clean"
+          rm -rf "$CLEAN"; mkdir -p "$CLEAN"
+          cp -r "$HOME/hd-recovery-engine/payload/deps" "$CLEAN/"
+          cd "$CLEAN/deps/bin"
+          for t in idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2; do
+            out=$(PATH=/c/Windows/System32:/c/Windows ./$t.exe --version 2>&1 || true)
+            echo "$t: $out"
+            case "$out" in *"not found"*|*"cannot"*|*"error while loading"*) echo "FAILED: $t could not run without MSYS2"; exit 1;; esac
+            [ -n "$out" ] || { echo "FAILED: $t printed nothing"; exit 1; }
+          done
+          echo CLEAN_RUN_OK
+          '@
+          $tmp = Join-Path $env:RUNNER_TEMP 'engine-proof.sh'
+          Set-Content -Path $tmp -Value $script -Encoding utf8
+          & $bash -lc "MSYSTEM=UCRT64 bash '$($tmp -replace '\\','/')'"
+          if ($LASTEXITCODE -ne 0) { throw "the payload does not run without MSYS2 (exit $LASTEXITCODE)" }
+
+      - name: Zip the payload and hash it
+        shell: pwsh
+        run: |
+          $deps = Join-Path $env:USERPROFILE 'hd-recovery-engine\payload\deps'
+          if (-not (Test-Path $deps)) { throw "nothing was staged at $deps" }
           New-Item -ItemType Directory -Force -Path release | Out-Null
-          Compress-Archive -Path (Join-Path $env:RUNNER_TEMP 'engine-payload\deps') -DestinationPath release/HDRecovery-engine.zip -Force
+          Compress-Archive -Path $deps -DestinationPath release/HDRecovery-engine.zip -Force
           $zip = Get-Item release/HDRecovery-engine.zip
           $h = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
           "ENGINE_ZIP_BYTES=$($zip.Length)" >> $env:GITHUB_ENV
