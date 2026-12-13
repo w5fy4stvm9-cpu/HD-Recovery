@@ -25,6 +25,14 @@ class TestCore(unittest.TestCase):
     def test_dfu(self):
         with self.assertRaises(ValueError):c.parse_device('MODE: DFU\nECID: 0x123456\nPRODUCT: iPhone12,1\nMODEL: n104ap')
     def test_recovery(self):self.assertEqual(c.parse_device('MODE: Recovery\nECID: 0x123456\nPRODUCT: iPhone12,1\nMODEL: n104ap\nNAME: iPhone 11'),self.d)
+    def test_the_fuse_byte_and_the_bootloader_tag_are_kept(self):
+        out='\n'.join(['CPID: 0x8030','CPRV: 0x11','CPFM: 0x03','SCEP: 0x01','BDID: 0x0C','ECID: 0x123456',
+                       'IBFL: 0x3C','SRTG: iBoot-7459.202.5','MODE: Recovery','PRODUCT: iPhone12,1','MODEL: n104ap','NAME: iPhone 11'])
+        d=c.parse_device(out)
+        self.assertEqual((d.cpfm,d.srtg,d.fuse),(3,'iBoot-7459.202.5','production'))
+        self.assertEqual(c.parse_device(out.replace('CPFM: 0x03','CPFM: 0x01')).fuse,'development')
+        self.assertEqual(c.parse_device(out.replace('CPFM: 0x03\n','')).cpfm,None)
+        self.assertEqual(c.parse_device(out.replace('SRTG: iBoot-7459.202.5','SRTG: N/A')).srtg,'')
     def test_manifest(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'test.ipsw';m={'SupportedProductTypes':['iPhone12,1'],'ProductVersion':'27.2.1','ProductBuildVersion':'24B156','BuildIdentities':[{'Info':{'DeviceClass':'n104ap','RestoreBehavior':'Update','Variant':self.f.variant,'Cryptex1,SystemOSSize':5892}}]}

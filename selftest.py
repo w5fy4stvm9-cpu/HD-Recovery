@@ -68,6 +68,13 @@ def run_selftest(output: Path):
         r=tss.request(tss.identity(m,'n104ap'),0x123456,b'n'*32,b's'*20)
         c.require(r['@ApImg4Ticket'] is True and r['ApECID']==0x123456 and 'Cryptex1,SystemOS' not in r and r['LLB'].get('ESEC') is True,'TSS signing request shape')
         report['checks']['tss_request']=True
+        c.require(tss.fuse_kind(0x03)=='production' and tss.fuse_kind(0x01)=='development' and tss.fuse_kind(None)=='unknown','CPFM fuse state')
+        try:
+            tss.check(m,c.Device(0x123456,'iPhone12,1','n104ap','iPhone 11',0x01));refused=False
+        except ValueError as error:
+            refused='CPFM' in str(error)
+        c.require(refused,'A development fused chip is refused before any request')
+        report['checks']['cpfm_fuse']=True
         p=c.Plan(d,f,6733,Path('test.ipsw'),Path('test.log'),Path('engine'),'hash',(1,2),'hash')
         a=c.restore_args(p,Path('restore.log'))
         c.require(f.variant in a and not any(q in a for q in ('-e','--erase','-y','--no-input','--ignore-errors')),'Unsafe restore arguments')

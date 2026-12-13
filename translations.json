@@ -10571,6 +10571,14 @@
       "es": "El nombre del chip procede de la hoja de trabajo y no está confirmado públicamente.",
       "pt": "O nome do chip vem da planilha de trabalho e não está confirmado publicamente.",
       "vi": "Tên chip lấy từ bảng tính làm việc và chưa được xác nhận công khai."
+    },
+    "Плата сообщает CPFM: {cpfm}, то есть бит production не установлен и чип development-фузированный. Apple сверяет подпись с состоянием предохранителей, и объявлять производственный режим для такого чипа нельзя. Запрос к Apple не отправлен.": {
+      "en": "The board reports CPFM: {cpfm}, so the production bit is not set and the chip is development fused. Apple matches the signature to the fuse state, and this program will not declare production mode for that chip. No request was sent to Apple.",
+      "zh": "主板报告的 CPFM 为 {cpfm}，即 production 位未置位，该芯片为 development 熔断。Apple 按熔断状态核对签名，本程序不会为这种芯片声明生产模式。未向 Apple 发送请求。",
+      "ar": "اللوحة تُبلّغ عن CPFM: {cpfm}، أي أن بِت production غير مضبوط والشريحة مدموجة بوضع التطوير. تطابق Apple التوقيع مع حالة الفيوزات، ولا يعلن هذا البرنامج وضع الإنتاج لشريحة كهذه. لم يُرسل أي طلب إلى Apple.",
+      "es": "La placa informa CPFM: {cpfm}, es decir, el bit production no está puesto y el chip tiene fusibles de desarrollo. Apple contrasta la firma con el estado de los fusibles, y este programa no va a declarar modo de producción para ese chip. No se envió ninguna solicitud a Apple.",
+      "pt": "A placa informa CPFM: {cpfm}, ou seja, o bit production não está definido e o chip tem fusíveis de desenvolvimento. A Apple confere a assinatura com o estado dos fusíveis, e este programa não vai declarar modo de produção para esse chip. Nenhuma solicitação foi enviada à Apple.",
+      "vi": "Bo mạch báo CPFM: {cpfm}, nghĩa là bit production không được bật và chip được đốt cầu chì ở chế độ phát triển. Apple đối chiếu chữ ký với trạng thái cầu chì, và chương trình này sẽ không khai báo chế độ sản xuất cho chip đó. Không có yêu cầu nào được gửi tới Apple."
     }
   }
 }

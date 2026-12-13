@@ -19,6 +19,21 @@ from datetime import datetime, timezone
 
 TSS_URL = 'https://gs.apple.com/TSS/controller?action=2'
 CLIENT_VERSION = 'libauthinstall-1104.0.9'
+# The fuse byte the phone prints in its own descriptor (irecovery -q, CPFM).
+# The two bits are named the way pymobiledevice3 names them (irecv.py:49-50):
+# bit 0 is the security fuse, bit 1 the production fuse. A retail phone reports
+# 0x03. Only the production bit drives anything here, and it drives one thing:
+# a chip without it is development fused, which a production signing request
+# does not describe. The security bit is left alone, because no source says
+# what a production-fused, insecure chip would need, and guessing there would
+# be guessing inside the signing gate.
+CPFM_PRODUCTION = 1 << 1
+
+def fuse_kind(cpfm):
+    """production, development, or unknown when the phone reported no fuse byte."""
+    if not isinstance(cpfm, int):
+        return 'unknown'
+    return 'production' if cpfm & CPFM_PRODUCTION else 'development'
 # Components that belong to the baseband, Secure Enclave or Cryptex1 tickets.
 # Sending them in the AP ticket request makes Apple reject the whole request.
 SKIP_COMPONENTS = ('BasebandFirmware', 'SE,UpdatePayload', 'BaseSystem', 'Diags', 'Ap,ExclaveOS')
@@ -39,6 +54,7 @@ class Signing:
     board: str
     ticket_bytes: int = 0
     checked_at: str = ''
+    fuse: str = ''
 
     @property
     def label(self):
@@ -94,10 +110,10 @@ def _apply_rules(entry, parameters, rules):
     return entry
 
 
-def request(ident, ecid, apnonce, sepnonce, request_id=None):
+def request(ident, ecid, apnonce, sepnonce, request_id=None, production=True, security=True):
     """Build the TSS request dictionary for one build identity."""
     parameters = {'ApECID': int(ecid), 'ApNonce': apnonce, 'ApSepNonce': sepnonce,
-                  'ApProductionMode': True, 'ApSecurityMode': True, 'ApSupportsImg4': True}
+                  'ApProductionMode': bool(production), 'ApSecurityMode': bool(security), 'ApSupportsImg4': True}
     for key, value in ident.items():
         if key != 'Info':
             parameters[key] = _number(value)
@@ -163,12 +179,22 @@ def parse_response(text):
 
 def check(manifest, device, timeout=45, opener=None, apnonce=None, sepnonce=None, request_id=None):
     """Ask Apple whether it signs this build for this device. Never touches the device."""
+    fuse = fuse_kind(getattr(device, 'cpfm', None))
+    if fuse == 'development':
+        # Stopped here, before any request is built or sent: the phone's own
+        # descriptor says the production fuse is not set, and Apple checks the
+        # fuse state before it signs (theapplewiki.com/wiki/Security_Fusings).
+        # Declaring production mode for that chip would be a claim we cannot
+        # support, so the answer is a named state with the byte that produced it.
+        raise ValueError(t('Плата сообщает CPFM: {cpfm}, то есть бит production не установлен и чип development-фузированный. Apple сверяет подпись с состоянием предохранителей, и объявлять производственный режим для такого чипа нельзя. Запрос к Apple не отправлен.',
+                           cpfm='0x%02x' % getattr(device, 'cpfm')))
     ident = identity(manifest, getattr(device, 'board', ''))
     body = request(ident,
                    getattr(device, 'ecid', 0),
                    apnonce if apnonce is not None else _random(32),
                    sepnonce if sepnonce is not None else _random(20),
-                   request_id)
+                   request_id,
+                   production=True, security=True)
     payload = plistlib.dumps(body, fmt=plistlib.FMT_XML)
     req = urllib.request.Request(TSS_URL, data=payload, headers={
         'Content-Type': 'text/xml; charset="utf-8"', 'User-Agent': 'InetURL/1.0', 'Cache-Control': 'no-cache'})
@@ -182,7 +208,8 @@ def check(manifest, device, timeout=45, opener=None, apnonce=None, sepnonce=None
     return Signing(signed=bool(status == 0 and ticket), status=status, message=message or t('без сообщения'),
                    version=str(manifest.get('ProductVersion', '')), build=str(manifest.get('ProductBuildVersion', '')),
                    product=str(getattr(device, 'product', '')), board=str(getattr(device, 'board', '')),
-                   ticket_bytes=len(ticket), checked_at=datetime.now(timezone.utc).isoformat(timespec='seconds'))
+                   ticket_bytes=len(ticket), checked_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+                   fuse=fuse)
 
 
 def require(manifest, device, timeout=45, opener=None):

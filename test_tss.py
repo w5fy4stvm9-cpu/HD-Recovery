@@ -174,5 +174,55 @@ class TestCheck(unittest.TestCase):
             self.assertNotIn(forbidden, sent)
 
 
+class TestFuseState(unittest.TestCase):
+    """CPFM is the one descriptor field that changes a decision, and only to refuse."""
+
+    def setUp(self):
+        import i18n
+        self._language = i18n.get_language()
+        i18n.set_language(i18n.catalog().source)
+
+    def tearDown(self):
+        import i18n
+        i18n.set_language(self._language)
+
+    def test_the_bits_are_read_the_way_pymobiledevice3_names_them(self):
+        self.assertEqual(tss.fuse_kind(0x03), 'production')
+        self.assertEqual(tss.fuse_kind(0x02), 'production')
+        self.assertEqual(tss.fuse_kind(0x01), 'development')
+        self.assertEqual(tss.fuse_kind(0x00), 'development')
+        self.assertEqual(tss.fuse_kind(None), 'unknown')
+        self.assertEqual(tss.fuse_kind('0x03'), 'unknown')
+
+    def test_a_development_fused_chip_is_named_and_nothing_is_sent(self):
+        device = c.Device(0x1A2B3C4D5E, 'iPhone12,1', 'n104ap', 'iPhone 11', 0x01)
+        with patch('urllib.request.urlopen') as opener:
+            with self.assertRaises(ValueError) as error:
+                tss.check(manifest(), device)
+        self.assertEqual(opener.call_count, 0)
+        self.assertIn('CPFM', str(error.exception))
+        self.assertIn('0x01', str(error.exception))
+
+    def test_require_refuses_the_same_way(self):
+        device = c.Device(0x1A2B3C4D5E, 'iPhone12,1', 'n104ap', 'iPhone 11', 0x00)
+        with patch('urllib.request.urlopen') as opener:
+            with self.assertRaises(ValueError):
+                tss.require(manifest(), device)
+        self.assertEqual(opener.call_count, 0)
+
+    def test_a_production_fused_chip_sends_exactly_what_it_sent_before(self):
+        fixed = dict(apnonce=b'\x01' * 32, sepnonce=b'\x02' * 20, request_id='abcdef')
+        with patch('urllib.request.urlopen', return_value=success()) as req:
+            result = tss.check(manifest(), c.Device(0x1A2B3C4D5E, 'iPhone12,1', 'n104ap', 'iPhone 11', 0x03), **fixed)
+        self.assertEqual(result.fuse, 'production')
+        sent = plistlib.loads(req.call_args.args[0].data)
+        self.assertIs(sent['ApProductionMode'], True)
+        self.assertIs(sent['ApSecurityMode'], True)
+        # Byte for byte the same request a phone that reported no fuse byte gets.
+        with patch('urllib.request.urlopen', return_value=success()) as silent:
+            self.assertEqual(tss.check(manifest(), DEVICE, **fixed).fuse, 'unknown')
+        self.assertEqual(req.call_args.args[0].data, silent.call_args.args[0].data)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

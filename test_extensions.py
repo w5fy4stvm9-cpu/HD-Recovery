@@ -9,6 +9,11 @@ class TestExtensions(unittest.TestCase):
     def test_cryptex_regression(self):
         text=(c.BASE/'tests/sample_log.txt').read_text();d=x.restore_diagnostics(text)
         self.assertEqual(d['state'],'confirmed');self.assertEqual(d['cryptex_mib'],6733)
+    def test_device_info_keeps_the_fuse_byte_and_the_bootloader_tag(self):
+        out='MODE: Recovery\nPRODUCT: iPhone12,1\nMODEL: n104ap\nNAME: iPhone 11\nCPFM: 0x01\nSRTG: iBoot-7459.202.5'
+        with patch.object(x,'run',return_value=out):
+            info=x.device_info('root')
+        self.assertEqual((info['cpfm'],info['fuse'],info['srtg']),('0x01','development','iBoot-7459.202.5'))
     def test_4013_hint_only(self):
         d=x.restore_diagnostics('ERROR: 4013');self.assertEqual(d['hints'][0]['code'],'4013');self.assertIsNone(d['cryptex_mib'])
     def test_old_error_not_current(self):

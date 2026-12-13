@@ -137,7 +137,10 @@ def app_inventory(root):
 def device_info(root):
     try:
         out=run(root,'irecovery',['-q']); fields=dict(re.findall(r'(?m)^([A-Z]+):\s*([^\r\n]+)',out)); mode=fields.get('MODE','')
-        if mode:return {'mode':mode,'product':fields.get('PRODUCT',t('Недоступно')),'board':fields.get('MODEL',t('Недоступно')),'name':fields.get('NAME',t('Недоступно'))}
+        if mode:
+            cpfm=c.cpfm_value(fields.get('CPFM',''))
+            return {'mode':mode,'product':fields.get('PRODUCT',t('Недоступно')),'board':fields.get('MODEL',t('Недоступно')),'name':fields.get('NAME',t('Недоступно')),
+                    'cpfm':fields.get('CPFM','').strip(),'fuse':c.tss.fuse_kind(cpfm),'srtg':c.srtg_value(fields.get('SRTG',''))}
     except (ValueError,OSError,subprocess.SubprocessError):pass
     return normal_info(root)
 

@@ -63,6 +63,15 @@ class Device:
     product:str
     board:str
     name:str='iPhone'
+    # The two descriptor fields the phone prints itself and nothing used to read.
+    # CPFM is the fuse byte; None means the phone did not report one, which is
+    # what a booted phone looks like. SRTG is the running bootloader's version tag.
+    cpfm:int|None=None
+    srtg:str=''
+
+    @property
+    def fuse(self):
+        return tss.fuse_kind(self.cpfm)
 
 @dataclass(frozen=True)
 class Evidence:
@@ -152,11 +161,25 @@ def analyse(text):
         return Evidence('suspected','Сбой установки обнаружен, но доказательств и чисел для безопасного расчёта недостаточно.',build,tuple(sorted(ids)))
     return Evidence('unknown','Подтверждённая ошибка Cryptex в последней попытке не найдена.',build,tuple(sorted(ids)))
 
+def cpfm_value(value):
+    """The fuse byte irecovery prints as 0x03, or None when it printed nothing usable."""
+    m=re.fullmatch(r'(?:0x)?([0-9a-fA-F]{1,2})',(value or '').strip())
+    return int(m.group(1),16) if m else None
+
+
+def srtg_value(value):
+    """The bootloader version tag irecovery printed, or '' when it printed N/A."""
+    s=(value or '').strip()
+    return '' if s.upper()=='N/A' else s
+
+
 def parse_device(out):
     d={k:v.strip() for k,v in re.findall(r'(?m)^([A-Z]+):\s*([^\r\n]+)',out)}
     require(d.get('MODE','').lower()=='recovery',t('Нужен iPhone в Recovery Mode. Не переводите исправный телефон в Recovery для теста.'))
     require(re.fullmatch(r'0x[0-9a-fA-F]+',d.get('ECID','')) and re.fullmatch(r'iPhone\d+,\d+',d.get('PRODUCT','')) and re.fullmatch(r'[A-Za-z0-9]+',d.get('MODEL','')),t('Не удалось однозначно определить iPhone.'))
-    return Device(int(d['ECID'],16),d['PRODUCT'],d['MODEL'],d.get('NAME','iPhone'))
+    srtg=d.get('SRTG','').strip()
+    return Device(int(d['ECID'],16),d['PRODUCT'],d['MODEL'],d.get('NAME','iPhone'),
+                  cpfm_value(d.get('CPFM','')),srtg_value(srtg))
 
 def read_manifest(path):
     p=Path(path); require(p.is_file() and p.suffix.lower()=='.ipsw',t('Выберите оригинальный файл IPSW.'))
