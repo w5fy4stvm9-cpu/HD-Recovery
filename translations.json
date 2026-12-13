@@ -10555,6 +10555,22 @@
       "es": "Matriz de etapas de arranque",
       "pt": "Matriz de estágios de boot",
       "vi": "Ma trận giai đoạn khởi động"
+    },
+    "Источник имени чипа": {
+      "en": "Chip name source",
+      "zh": "芯片名称来源",
+      "ar": "مصدر اسم الشريحة",
+      "es": "Origen del nombre del chip",
+      "pt": "Origem do nome do chip",
+      "vi": "Nguồn của tên chip"
+    },
+    "Имя чипа взято из рабочей таблицы и публично не подтверждено.": {
+      "en": "The chip name comes from the working sheet and is not publicly confirmed.",
+      "zh": "芯片名称来自工作表，未经公开确认。",
+      "ar": "اسم الشريحة مأخوذ من جدول العمل وغير مؤكد علنًا.",
+      "es": "El nombre del chip procede de la hoja de trabajo y no está confirmado públicamente.",
+      "pt": "O nome do chip vem da planilha de trabalho e não está confirmado publicamente.",
+      "vi": "Tên chip lấy từ bảng tính làm việc và chưa được xác nhận công khai."
     }
   }
 }

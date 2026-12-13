@@ -102,14 +102,28 @@ def resolve_model(text):
         out['apple_models'] = [row['product_type'] for row in apple]
         if apple:
             out['apple'] = [{'product_type': row['product_type'], 'chip': row['chip'],
-                             'chip_name': row.get('chip_name', ''), 'board': row['board'],
+                             'chip_name': row.get('chip_name', ''),
+                             'chip_name_source': row.get('chip_name_source', ''),
+                             'chip_name_confirmed': row.get('chip_name_confirmed'),
+                             'board': row['board'],
                              'build': row['build'], 'ipsw_url': row['ipsw_url']} for row in apple]
             out['corrected'] = [{'source': row['source'], 'chip': row['chip'], 'cpid': row['cpid'],
                                  'family': row['family']} for row in out['readings']]
             out['readings'] = []
             out['chips'] = sorted({row.get('chip_name') or '' for row in apple} - {''})
             out['conflict'] = False
-        if not out['chips']:
+        else:
+            # Apple's file has no model for this number, so there is no Apple line to carry a
+            # name. The name a source gives the number is still worth showing, with its source,
+            # because the technician typed the number and this is what is known about it.
+            named = devicetable.chip_name(cpid.group(1))
+            if named:
+                out['chip_name'] = named['name']
+                out['chip_name_source'] = named['source']
+                out['chip_name_confirmed'] = named['confirmed']
+                # the number he typed, so the line reads on its own without the Apple row
+                out['chip_name_chip'] = '0x' + cpid.group(1).lower()
+        if not out['chips'] and not out.get('chip_name'):
             out['reason'] = 'not_in_sources'
         return out
     needle = re.sub(r'(?i)\bfamily\b', '', raw).strip().lower()

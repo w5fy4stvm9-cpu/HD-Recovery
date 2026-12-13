@@ -1,0 +1,72 @@
+{
+ "_note": "Chip names by CPID, each with the source it was read from and the value it was read for. This file is hand-maintained: the numbers come from Apple (device_ids.json), the names come from here, and the two are never mixed.",
+ "rule": "One rule for every row: a name is shown only with the source it came from. A CPID no source names gets no entry here, and the interface shows the number alone rather than a guessed name. Where a source gives two names for one tag, both are shown and neither is chosen. A name only his own sheet carries is marked confirmed: false, and the interface says so on the line.",
+ "source_url": "https://theapplewiki.com/wiki/CHIP",
+ "names": {
+  "0x8000": {
+   "name": "A9",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): S8000 (A9, Samsung)",
+   "confirmed": true
+  },
+  "0x8003": {
+   "name": "A9",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): S8003 (A9, TSMC)",
+   "confirmed": true
+  },
+  "0x8010": {
+   "name": "A10",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8010 (A10 Fusion)",
+   "confirmed": true
+  },
+  "0x8015": {
+   "name": "A11",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8015 (A11 Bionic)",
+   "confirmed": true
+  },
+  "0x8020": {
+   "name": "A12",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8020 (A12 Bionic)",
+   "confirmed": true
+  },
+  "0x8030": {
+   "name": "A13",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8030 (A13 Bionic)",
+   "confirmed": true
+  },
+  "0x8101": {
+   "name": "A14",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8101 (A14 Bionic)",
+   "confirmed": true
+  },
+  "0x8110": {
+   "name": "A15",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8110 (A15 Bionic)",
+   "confirmed": true
+  },
+  "0x8120": {
+   "name": "A16",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8120 (A16 Bionic)",
+   "confirmed": true
+  },
+  "0x8130": {
+   "name": "A17 Pro",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8130 (A17 Pro)",
+   "confirmed": true
+  },
+  "0x8140": {
+   "name": "A18 / A18 Pro",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T8140a (A18) and T8140 (A18 Pro) are both 0x8140",
+   "confirmed": true
+  },
+  "0x8150": {
+   "name": "A19 / A19 Pro",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): A19 and T8150 (A19 Pro) are both 0x8150",
+   "confirmed": true
+  },
+  "0x8160": {
+   "name": "A20 Pro",
+   "source": "His working sheet alone names this chip. The public CHIP tag table (theapplewiki.com/wiki/CHIP) stops at 0x8150 and does not list 0x8160, so this name is not publicly confirmed.",
+   "confirmed": false
+  }
+ }
+}

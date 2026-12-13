@@ -1,7 +1,7 @@
 {
  "_note": "Chip, board and board-class identifiers as Apple states them in each IPSW BuildManifest.plist, read with range requests out of the IPSW tail. Generated, never hand-edited. Each row carries the IPSW it came from and the moment it was read, so any reading can be re-checked against Apple instead of trusted.",
  "source": "Apple BuildManifest.plist, per model, from the signed IPSW listed in each row",
- "chip_names_note": "chip_name comes from the libirecovery device table, which the review cited; the chip and board numbers in each row come from that model's own Apple BuildManifest. A model whose chip that table does not name keeps an empty chip_name rather than a guess.",
+ "chip_names_note": "chip_name in these rows is superseded at read time by chip_names.json, which carries one name per CPID with the source it came from. The numbers in each row come from that model's own Apple BuildManifest; the names do not come from Apple and are never presented as if they did. A CPID no source names keeps an empty name rather than a guess.",
  "device_class_note": "device_class is Info.DeviceClass from the same identities, which is the board name a panic string prints: target/d73/target.cpp belongs to d73ap. Several boards can appear in one model's file when the family shares an IPSW, and the list is kept whole rather than trimmed to one.",
  "generated_at": "2026-12-13T03:22:46+00:00",
  "rows": [
