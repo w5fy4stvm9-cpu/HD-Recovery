@@ -54,6 +54,67 @@ class TestCore(unittest.TestCase):
             with self.assertRaises(ValueError):c.sign_info('iPhone12,1','24B156')
     def test_excess(self):
         with self.assertRaises(ValueError):c.calculate(replace(self.e,free=20000),self.d,self.f)
+class TestModes(unittest.TestCase):
+    """Every refusal names the mode the phone is in and the mode the action needed."""
+
+    def setUp(self):
+        import i18n
+        self._language = i18n.get_language()
+        i18n.set_language(i18n.catalog().source)
+        self.body = 'ECID: 0x123456\nPRODUCT: iPhone12,1\nMODEL: n104ap\nNAME: iPhone 11'
+
+    def tearDown(self):
+        import i18n
+        i18n.set_language(self._language)
+
+    def test_the_names_are_the_ones_the_field_uses(self):
+        # idevicerestore's own table: Unknown, WTF, DFU, Recovery, Restore, Normal, Port DFU.
+        self.assertEqual([c.mode_name(w) for w in ('Recovery', 'DFU', 'Port DFU', 'WTF', 'Restore', 'Unknown', '')],
+                         ['recovery', 'dfu', 'portdfu', 'wtf', 'restore', 'unknown', 'unknown'])
+        self.assertEqual(c.mode_name('DFU via Debug USB (KIS)'), 'portdfu')
+
+    def test_a_bootloader_mode_is_named_and_recovery_is_named_as_what_is_needed(self):
+        for word, mode in (('DFU', 'dfu'), ('WTF', 'wtf'), ('Port DFU', 'portdfu'), ('Restore', 'restore')):
+            with self.assertRaises(c.ModeError) as error:
+                c.parse_device(f'MODE: {word}\n{self.body}')
+            self.assertEqual(error.exception.mode, mode)
+            self.assertIn(c.MODE_NAMES[mode], str(error.exception))
+            self.assertIn('Recovery', str(error.exception))
+
+    def test_dfu_gets_its_own_sentence(self):
+        with self.assertRaises(c.ModeError) as error:
+            c.parse_device(f'MODE: DFU\n{self.body}')
+        self.assertIn('чёрный экран', str(error.exception))
+
+    def test_a_mode_nobody_knows_is_named_unknown(self):
+        for out in (f'MODE: Banana\n{self.body}', self.body):
+            with self.assertRaises(c.ModeError) as error:
+                c.parse_device(out)
+            self.assertEqual(error.exception.mode, 'unknown')
+            self.assertIn('Unknown', str(error.exception))
+
+    def test_a_booted_phone_is_named_normal(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(c, 'command', return_value=(1, '')), patch.object(c, 'booted', return_value=True):
+            with self.assertRaises(c.ModeError) as error:
+                c.get_device(d)
+        self.assertEqual(error.exception.mode, 'booted')
+        self.assertIn('Normal', str(error.exception))
+
+    def test_no_phone_at_all_is_named_absent(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(c, 'command', return_value=(1, '')), patch.object(c, 'booted', return_value=False):
+            with self.assertRaises(c.ModeError) as error:
+                c.get_device(d)
+        self.assertEqual(error.exception.mode, 'absent')
+        self.assertIn('не найден', str(error.exception))
+
+    def test_the_pull_asks_for_normal_mode_by_name(self):
+        for found, named in (('recovery', 'Recovery'), ('dfu', 'DFU'), ('wtf', 'WTF'), ('absent', 'не найден')):
+            with self.assertRaises(c.ModeError) as error:
+                raise c.mode_error(found, 'normal')
+            self.assertIn(named, str(error.exception))
+            self.assertIn('Normal', str(error.exception)) if found != 'absent' else None
+
+
 class TestLegacyMigration(unittest.TestCase):
     """An install made before the rename keeps its data, and the old name is never read again."""
 

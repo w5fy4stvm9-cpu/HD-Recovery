@@ -173,9 +173,78 @@ def srtg_value(value):
     return '' if s.upper()=='N/A' else s
 
 
+# The MODE words irecovery's own tool can print (tools/irecovery.c, mode_to_str):
+# Recovery, DFU, Port DFU, WTF, and the KIS debug line. It has no Restore word, so
+# the app names the modes it can actually receive rather than a mode nobody sends.
+# Nothing here reads a USB PID: the mode comes from the word the bootloader prints.
+# The mode vocabulary is the one the field already uses. idevicerestore's own table
+# (src/common.c, idevicerestore_modes) is: Unknown, WTF, DFU, Recovery, Restore, Normal,
+# Port DFU, and it prints "Found device in %s mode". irecovery's tool prints the same
+# words for the modes it can see (tools/irecovery.c, mode_to_str). The app keeps those
+# words and localises only the word "mode" around them, so a technician reads the same
+# names here as in the tools he already runs. Nothing here reads a USB PID.
+MODE_NAMES={'recovery':'Recovery','dfu':'DFU','portdfu':'Port DFU','wtf':'WTF','restore':'Restore','booted':'Normal','unknown':'Unknown','absent':''}
+MODE_ALIASES={'recovery':'recovery','dfu':'dfu','port dfu':'portdfu','dfu via debug usb (kis)':'portdfu','wtf':'wtf','restore':'restore','normal':'booted','unknown':'unknown'}
+
+
+def mode_name(raw):
+    """irecovery's MODE word, as one of the names idevicerestore's table uses."""
+    return MODE_ALIASES.get(' '.join(str(raw or '').split()).lower(),'unknown')
+
+
+class ModeError(ValueError):
+    """A refusal that names the mode the phone is in and the mode the action needed."""
+    def __init__(self,message,mode):
+        super().__init__(message); self.mode=mode
+
+
+def mode_refusal(found,needed='recovery'):
+    """The sentence for a phone in the wrong mode. `found` is a mode_name value."""
+    found=found if found in MODE_NAMES else 'unknown'
+    mode=MODE_NAMES[found]
+    if needed=='normal':
+        if found=='recovery':return t('Телефон в режиме Recovery. Для скачивания отчётов нужен режим Normal (iOS загружен): выйдите из Recovery и включите телефон.')
+        if found=='dfu':return t('Телефон в режиме DFU. Для скачивания отчётов нужен режим Normal (iOS загружен): выйдите из DFU и включите телефон.')
+        if found=='absent':return t('Телефон не найден: не подключён, выключен или не отвечает. Для скачивания отчётов нужен включённый телефон.')
+        if found=='unknown':return t('Режим телефона: Unknown. Для скачивания отчётов нужен режим Normal (iOS загружен).')
+        return t('Телефон в режиме {mode}. Для скачивания отчётов нужен режим Normal (iOS загружен).',mode=mode)
+    if found=='dfu':return t('Телефон в режиме DFU, а не в режиме Recovery. DFU — это чёрный экран и ожидание прошивки. Выйдите из DFU и подключите телефон в режиме Recovery.')
+    if found=='portdfu':return t('Телефон в режиме Port DFU, а не в режиме Recovery. Выйдите из Port DFU и подключите телефон в режиме Recovery.')
+    if found=='booted':return t('Телефон в режиме Normal (iOS загружен). Выключите его и включите в режиме Recovery.')
+    if found=='absent':return t('Телефон не найден: не подключён, выключен или не отвечает. Проверьте Recovery, кабель, USB и драйверы Apple, но не меняйте драйверы вслепую. Нужен режим Recovery.')
+    if found=='unknown':return t('Режим телефона: Unknown. Переведите телефон в режим Recovery и повторите.')
+    return t('Телефон в режиме {mode}, а не в режиме Recovery. Переведите телефон в режим Recovery и повторите.',mode=mode)
+
+
+def mode_error(found,needed='recovery'):
+    return ModeError(mode_refusal(found,needed),found)
+
+
+def booted(root):
+    """True when a booted phone answers on usbmux. Only asked after irecovery found nothing."""
+    try:
+        rc,out=command([Path(root)/'deps/bin/idevice_id.exe','-l'],env_for(root),20)
+    except (OSError,ValueError,subprocess.SubprocessError):
+        return False
+    return rc==0 and any(re.fullmatch(r'[0-9a-fA-F-]{20,50}',x.strip()) for x in out.split())
+
+
+def attached_mode(root):
+    """What the phone attached right now is doing: a bootloader mode, booted, or absent."""
+    try:
+        rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),20)
+    except (OSError,ValueError,subprocess.SubprocessError):
+        rc,out=1,''
+    if rc==0:
+        m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out)
+        if m:return mode_name(m.group(1))
+    return 'booted' if booted(root) else 'absent'
+
+
 def parse_device(out):
     d={k:v.strip() for k,v in re.findall(r'(?m)^([A-Z]+):\s*([^\r\n]+)',out)}
-    require(d.get('MODE','').lower()=='recovery',t('Нужен iPhone в Recovery Mode. Не переводите исправный телефон в Recovery для теста.'))
+    mode=mode_name(d.get('MODE',''))
+    if mode!='recovery':raise mode_error(mode,'recovery')
     require(re.fullmatch(r'0x[0-9a-fA-F]+',d.get('ECID','')) and re.fullmatch(r'iPhone\d+,\d+',d.get('PRODUCT','')) and re.fullmatch(r'[A-Za-z0-9]+',d.get('MODEL','')),t('Не удалось однозначно определить iPhone.'))
     srtg=d.get('SRTG','').strip()
     return Device(int(d['ECID'],16),d['PRODUCT'],d['MODEL'],d.get('NAME','iPhone'),
@@ -246,7 +315,11 @@ def missing_tools(root):
 
 def get_device(root):
     rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),30)
-    require(rc==0,t('iPhone не обнаружен. Проверьте Recovery, кабель, USB и драйверы Apple. Не заменяйте драйверы вслепую.'))
+    if rc!=0:
+        # No bootloader mode answered. A phone that answers on usbmux instead is booted, and
+        # saying so is the difference between "wrong mode" and "nothing plugged in".
+        if booted(root):raise mode_error('booted','recovery')
+        raise mode_error('absent','recovery')
     return parse_device(out)
 
 def get_fingerprint(p):

@@ -50,7 +50,7 @@ class Studio:
     def __init__(self):
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
-        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
+        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
         self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
@@ -115,18 +115,26 @@ class Studio:
         if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
         if kind=='package':kw['file_types']=('Installer (*.exe)', 'All files (*.*)')
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
+        if kind=='sysdiagnose':kw['file_types']=('Sysdiagnose (*.tar.gz;*.tgz;*.tar;*.zip)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
         if kind=='capture':kw['file_types']=('Console capture (*.log;*.txt;*.uart)', 'All files (*.*)')
         if save:kw.update(save_filename='HD-Recovery-summary.txt',file_types=('Text (*.txt)',))
         r=self._window.create_file_dialog(mode,**kw)
         return (r[0] if isinstance(r,(tuple,list)) else r) if r else None
     def browse(self,kind):
-        if kind not in ('engine','log','ipsw','folder','backupfolder','capture'):return {'ok':False}
+        if kind not in ('engine','log','ipsw','folder','backupfolder','capture','sysdiagnose'):return {'ok':False}
         if kind=='capture':return self.boot_attach()
         with self._lock:
             if self._busy:return {'ok':False}
         p=self._dialog(kind)
         if not p:return {'ok':False}
+        if kind=='sysdiagnose':
+            # Picking the archive is the whole action: the report inside it is read at once,
+            # so a technician holding a sysdiagnose with no phone attached gets an answer.
+            with self._lock:
+                if self._busy:return {'ok':False}
+                self._paths['sysdiagnose']=p
+            return self.utility('panic_archive')
         with self._lock:
             if self._busy:return {'ok':False}
             self._clear()
@@ -360,7 +368,7 @@ class Studio:
             return {'ok':True,'analyzed':Path(path).name,'others':len(self._panic_files)-self._panic_index-1}
 
     def utility(self,name,path=None):
-        names={'diagnostics','panic','copy_panics','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
+        names={'diagnostics','panic','copy_panics','panic_pull','panic_archive','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
         if name not in names:return {'ok':False,'error':self._tr('Неизвестный инструмент.')}
         if name=='updates':return self.check_updates()
         with self._lock:
@@ -371,7 +379,7 @@ class Studio:
         if name in ('backup','copy_panics'):
             path=path or self._dialog('folder')
             if not path:return {'ok':False}
-        if name in ('enter_recovery','exit_recovery','restart','backup','copy_panics','resume_ipsw'):
+        if name in ('enter_recovery','exit_recovery','restart','backup','copy_panics','panic_pull','resume_ipsw'):
             if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr('Подтвердите согласие владельца устройства. Продолжить операцию?')):return {'ok':False}
         def task():
             root=self._paths['engine']
@@ -381,17 +389,39 @@ class Studio:
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()
             elif name in ('enter_recovery','exit_recovery','restart'):result=x.change_mode(root,name)
-            elif name=='copy_panics':
-                result=x.copy_panics(root,Path(path)/('HDRecovery-panics-'+time.strftime('%Y%m%d-%H%M%S')))
-                # The copy is only half the job: he pressed one button to get the fault and
-                # the fix, so the newest report is analyzed straight away, on the same page.
-                with self._lock:
-                    self._panic_files=[str(f) for f in x.panic_reports(result['folder'])]
-                    self._panic_index=0
-                if self._panic_files:
-                    result['analyzed']=Path(self._panic_files[0]).name
-                    result['others']=len(self._panic_files)-1
-                    with self._lock:self._tools['panic']=x.panic_analysis(c.read_log(self._panic_files[0]))
+            elif name in ('copy_panics','panic_pull'):
+                # panic_pull is the card's one button: our own folder, no dialog in the way.
+                try:
+                    result=x.copy_panics(root,Path(path)/('HDRecovery-panics-'+time.strftime('%Y%m%d-%H%M%S')) if name=='copy_panics' else None)
+                except ValueError as error:
+                    # The card names the state (locked, untrusted, DFU, absent) instead of leaving
+                    # an empty page, so the message is kept as the answer as well as logged.
+                    if name=='copy_panics':raise
+                    self._write(str(error),'warn');result={'error':str(error)}
+                    if isinstance(error,c.ModeError):result['mode']=error.mode
+                else:
+                    # The copy is only half the job: he pressed one button to get the fault and
+                    # the fix, so the newest report is analyzed straight away, on the same page.
+                    with self._lock:
+                        self._panic_files=[str(f) for f in x.panic_reports(result['folder'])]
+                        self._panic_index=0
+                    if self._panic_files:
+                        result['analyzed']=Path(self._panic_files[0]).name
+                        result['others']=len(self._panic_files)-1
+                        with self._lock:self._tools['panic']=x.panic_analysis(c.read_log(self._panic_files[0]))
+            elif name=='panic_archive':
+                try:
+                    info=x.sysdiagnose_panic(self._paths['sysdiagnose'])
+                except ValueError as error:
+                    self._write(str(error),'warn');result={'error':str(error)}
+                else:
+                    text=info.pop('text')
+                    with self._lock:
+                        # No local folder to walk here, so the pager is cleared: the archive's
+                        # own report is what the page below shows.
+                        self._panic_files=[];self._panic_index=0
+                        self._tools['panic']=x.panic_analysis(text)
+                    result=info
             elif name=='backup':result=x.encrypted_backup(root,Path(path)/('HDRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
             elif name=='inventory':result=x.firmware_inventory()
             elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])

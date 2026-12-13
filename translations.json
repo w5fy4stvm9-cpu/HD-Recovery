@@ -441,14 +441,6 @@
       "pt": "RECUPERAÇÃO iOS / FERRAMENTAS PROFISSIONAIS",
       "vi": "KHÔI PHỤC iOS / CÔNG CỤ CHUYÊN NGHIỆP"
     },
-    "iPhone не обнаружен. Проверьте Recovery, кабель, USB и драйверы Apple. Не заменяйте драйверы вслепую.": {
-      "en": "No iPhone found. Check Recovery mode, cable, USB port and Apple drivers. Do not replace drivers blindly.",
-      "zh": "未检测到 iPhone。请检查恢复模式、数据线、USB 接口和 Apple 驱动。请勿盲目更换驱动。",
-      "ar": "لم يُعثر على iPhone. تحقق من وضع الاسترداد والكابل ومنفذ USB وتعريفات Apple. لا تستبدل التعريفات عشوائيًا.",
-      "es": "No se encontró ningún iPhone. Compruebe el modo Recovery, el cable, el puerto USB y los controladores de Apple. No cambie controladores a ciegas.",
-      "pt": "Nenhum iPhone encontrado. Verifique o modo Recovery, o cabo, a porta USB e os drivers da Apple. Não troque drivers às cegas.",
-      "vi": "Không tìm thấy iPhone. Kiểm tra chế độ Recovery, cáp, cổng USB và trình điều khiển Apple. Đừng thay trình điều khiển một cách mù quáng."
-    },
     "panicString не найден. Выберите отчёт panic-full .ips или текстовый файл.": {
       "en": "No panicString found. Select a panic-full .ips report or a text file.",
       "zh": "未找到 panicString。请选择 panic-full .ips 报告或文本文件。",
@@ -10579,6 +10571,318 @@
       "es": "La placa informa CPFM: {cpfm}, es decir, el bit production no está puesto y el chip tiene fusibles de desarrollo. Apple contrasta la firma con el estado de los fusibles, y este programa no va a declarar modo de producción para ese chip. No se envió ninguna solicitud a Apple.",
       "pt": "A placa informa CPFM: {cpfm}, ou seja, o bit production não está definido e o chip tem fusíveis de desenvolvimento. A Apple confere a assinatura com o estado dos fusíveis, e este programa não vai declarar modo de produção para esse chip. Nenhuma solicitação foi enviada à Apple.",
       "vi": "Bo mạch báo CPFM: {cpfm}, nghĩa là bit production không được bật và chip được đốt cầu chì ở chế độ phát triển. Apple đối chiếu chữ ký với trạng thái cầu chì, và chương trình này sẽ không khai báo chế độ sản xuất cho chip đó. Không có yêu cầu nào được gửi tới Apple."
+    },
+    "Не удалось": {
+      "en": "Failed",
+      "zh": "失败",
+      "ar": "تعذّر",
+      "es": "No se pudo",
+      "pt": "Falhou",
+      "vi": "Không được"
+    },
+    "Скачать отчёты об аварийных перезагрузках": {
+      "en": "Download the crash reports from the phone",
+      "zh": "从手机下载崩溃报告",
+      "ar": "سحب تقارير الأعطال من الجهاز",
+      "es": "Descargar los informes de fallo del teléfono",
+      "pt": "Baixar os relatórios de falha do telefone",
+      "vi": "Tải báo cáo sự cố từ điện thoại"
+    },
+    "Скачать отчёты с телефона": {
+      "en": "Download the reports from the phone",
+      "zh": "从手机下载报告",
+      "ar": "اسحب تقارير الأعطال",
+      "es": "Descargar los informes del teléfono",
+      "pt": "Baixar os relatórios do telefone",
+      "vi": "Tải báo cáo từ điện thoại"
+    },
+    "Открыть архив sysdiagnose": {
+      "en": "Open a sysdiagnose archive",
+      "zh": "打开 sysdiagnose 压缩包",
+      "ar": "افتح أرشيف sysdiagnose",
+      "es": "Abrir un archivo sysdiagnose",
+      "pt": "Abrir um arquivo sysdiagnose",
+      "vi": "Mở tệp sysdiagnose"
+    },
+    "Связь по сеансу, а не по ECID. Файлы не удаляются с телефона.": {
+      "en": "The link is the session, not the ECID. Files are not deleted from the phone.",
+      "zh": "关联依据是本次会话，不是 ECID。文件不会从手机删除。",
+      "ar": "الربط بالجلسة لا بالـECID، والملفات لا تُحذف من الهاتف.",
+      "es": "El vínculo es la sesión, no el ECID. Los archivos no se borran del teléfono.",
+      "pt": "A ligação é a sessão, não o ECID. Os arquivos não são apagados do telefone.",
+      "vi": "Liên kết là phiên làm việc, không phải ECID. Tệp không bị xóa khỏi điện thoại."
+    },
+    "Других отчётов в архиве нет": {
+      "en": "No other reports in the archive",
+      "zh": "压缩包中没有其他报告",
+      "ar": "لا تقارير أخرى في الأرشيف",
+      "es": "No hay otros informes en el archivo",
+      "pt": "Não há outros relatórios no arquivo",
+      "vi": "Không có báo cáo nào khác trong tệp"
+    },
+    "В архиве ещё один отчёт": {
+      "en": "One more report in the archive",
+      "zh": "压缩包中还有一个报告",
+      "ar": "وتقرير آخر في الأرشيف",
+      "es": "Hay un informe más en el archivo",
+      "pt": "Há mais um relatório no arquivo",
+      "vi": "Còn một báo cáo nữa trong tệp"
+    },
+    "В архиве ещё два отчёта": {
+      "en": "Two more reports in the archive",
+      "zh": "压缩包中还有两个报告",
+      "ar": "وتقريران آخران في الأرشيف",
+      "es": "Hay dos informes más en el archivo",
+      "pt": "Há mais dois relatórios no arquivo",
+      "vi": "Còn hai báo cáo nữa trong tệp"
+    },
+    "В архиве ещё: {n}": {
+      "en": "{n} more reports in the archive",
+      "zh": "压缩包中还有 {n} 个报告",
+      "ar": "و{n} تقارير أخرى في الأرشيف",
+      "es": "Hay {n} informes más en el archivo",
+      "pt": "Há mais {n} relatórios no arquivo",
+      "vi": "Còn {n} báo cáo nữa trong tệp"
+    },
+    "На телефоне нет отчётов panic.": {
+      "en": "The phone has no panic reports.",
+      "zh": "手机上没有 panic 报告。",
+      "ar": "لا توجد تقارير panic على الهاتف.",
+      "es": "El teléfono no tiene informes panic.",
+      "pt": "O telefone não tem relatórios panic.",
+      "vi": "Điện thoại không có báo cáo panic."
+    },
+    "Выбран отчёт": {
+      "en": "Selected report",
+      "zh": "已选择报告",
+      "ar": "اختير التقرير",
+      "es": "Informe elegido",
+      "pt": "Relatório escolhido",
+      "vi": "Báo cáo được chọn"
+    },
+    "Из папки": {
+      "en": "From",
+      "zh": "来自",
+      "ar": "من",
+      "es": "De",
+      "pt": "De",
+      "vi": "Từ"
+    },
+    "Архив говорит о себе": {
+      "en": "The archive says about itself",
+      "zh": "压缩包自述",
+      "ar": "الأرشيف يقول عن نفسه",
+      "es": "El archivo dice de sí mismo",
+      "pt": "O arquivo diz de si mesmo",
+      "vi": "Tệp tự nói về mình"
+    },
+    "Отчёт в архиве слишком большой.": {
+      "en": "The report in the archive is too large.",
+      "zh": "压缩包中的报告过大。",
+      "ar": "التقرير داخل الأرشيف كبير جدًا.",
+      "es": "El informe del archivo es demasiado grande.",
+      "pt": "O relatório no arquivo é grande demais.",
+      "vi": "Báo cáo trong tệp quá lớn."
+    },
+    "Выберите архив sysdiagnose (.tar.gz или .zip).": {
+      "en": "Choose a sysdiagnose archive (.tar.gz or .zip).",
+      "zh": "请选择 sysdiagnose 压缩包（.tar.gz 或 .zip）。",
+      "ar": "اختر أرشيف sysdiagnose ‏(.tar.gz أو .zip).",
+      "es": "Elija un archivo sysdiagnose (.tar.gz o .zip).",
+      "pt": "Escolha um arquivo sysdiagnose (.tar.gz ou .zip).",
+      "vi": "Chọn tệp sysdiagnose (.tar.gz hoặc .zip)."
+    },
+    "В этом архиве нет отчёта panic. Нужен sysdiagnose с аварийной перезагрузкой.": {
+      "en": "This archive holds no panic report. A sysdiagnose with a crash is needed.",
+      "zh": "该压缩包中没有 panic 报告。需要一个含崩溃的 sysdiagnose。",
+      "ar": "لا يوجد تقرير panic في هذا الأرشيف. المطلوب sysdiagnose فيه إعادة تشغيل بفشل.",
+      "es": "Este archivo no contiene ningún informe panic. Hace falta un sysdiagnose con un fallo.",
+      "pt": "Este arquivo não tem nenhum relatório panic. É preciso um sysdiagnose com uma falha.",
+      "vi": "Tệp này không có báo cáo panic. Cần sysdiagnose có một lần sập."
+    },
+    "Это не читаемый архив sysdiagnose. Нужен .tar.gz или .zip, который сохранил телефон.": {
+      "en": "This is not a readable sysdiagnose archive. A .tar.gz or .zip the phone saved is needed.",
+      "zh": "这不是可读取的 sysdiagnose 压缩包。需要手机保存的 .tar.gz 或 .zip。",
+      "ar": "هذا ليس أرشيف sysdiagnose مقروءًا. المطلوب ملف ‏.tar.gz أو .zip حفظه الهاتف.",
+      "es": "No es un archivo sysdiagnose legible. Hace falta un .tar.gz o .zip guardado por el teléfono.",
+      "pt": "Este não é um arquivo sysdiagnose legível. É preciso um .tar.gz ou .zip salvo pelo telefone.",
+      "vi": "Đây không phải tệp sysdiagnose đọc được. Cần .tar.gz hoặc .zip do điện thoại lưu."
+    },
+    "Телефон в режиме DFU, а не в режиме Recovery. DFU — это чёрный экран и ожидание прошивки. Выйдите из DFU и подключите телефон в режиме Recovery.": {
+      "en": "The phone is in DFU mode, not in Recovery mode. DFU means a black screen and a bootloader waiting for firmware. Leave DFU and connect the phone in Recovery mode.",
+      "zh": "手机处于 DFU 模式，而不是 Recovery 模式。DFU 是黑屏并等待固件。请退出 DFU 并以 Recovery 模式连接手机。",
+      "ar": "الهاتف في وضع DFU لا في وضع Recovery. وضع DFU يعني شاشة سوداء وموجّلًا ينتظر البرنامج. اخرج من DFU ووصّل الهاتف في وضع Recovery.",
+      "es": "El teléfono está en modo DFU, no en modo Recovery. DFU es pantalla negra y un cargador esperando firmware. Salga de DFU y conecte el teléfono en modo Recovery.",
+      "pt": "O telefone está em modo DFU, não em modo Recovery. DFU é ecrã preto e um carregador à espera de firmware. Saia do DFU e ligue o telefone em modo Recovery.",
+      "vi": "Điện thoại đang ở chế độ DFU, không phải chế độ Recovery. DFU là màn hình đen và bộ nạp chờ firmware. Thoát DFU và kết nối điện thoại ở chế độ Recovery."
+    },
+    "Телефон в режиме Port DFU, а не в режиме Recovery. Выйдите из Port DFU и подключите телефон в режиме Recovery.": {
+      "en": "The phone is in Port DFU mode, not in Recovery mode. Leave Port DFU and connect the phone in Recovery mode.",
+      "zh": "手机处于 Port DFU 模式，而不是 Recovery 模式。请退出 Port DFU 并以 Recovery 模式连接手机。",
+      "ar": "الهاتف في وضع Port DFU لا في وضع Recovery. اخرج من Port DFU ووصّل الهاتف في وضع Recovery.",
+      "es": "El teléfono está en modo Port DFU, no en modo Recovery. Salga de Port DFU y conecte el teléfono en modo Recovery.",
+      "pt": "O telefone está em modo Port DFU, não em modo Recovery. Saia do Port DFU e ligue o telefone em modo Recovery.",
+      "vi": "Điện thoại đang ở chế độ Port DFU, không phải chế độ Recovery. Thoát Port DFU và kết nối điện thoại ở chế độ Recovery."
+    },
+    "Телефон в режиме {mode}, а не в режиме Recovery. Переведите телефон в режим Recovery и повторите.": {
+      "en": "The phone is in {mode} mode, not in Recovery mode. Put the phone in Recovery mode and try again.",
+      "zh": "手机处于 {mode} 模式，而不是 Recovery 模式。请将手机进入 Recovery 模式后重试。",
+      "ar": "الهاتف في وضع {mode} لا في وضع Recovery. أدخل الهاتف في وضع Recovery وأعد المحاولة.",
+      "es": "El teléfono está en modo {mode}, no en modo Recovery. Ponga el teléfono en modo Recovery y repita.",
+      "pt": "O telefone está em modo {mode}, não em modo Recovery. Coloque o telefone em modo Recovery e repita.",
+      "vi": "Điện thoại đang ở chế độ {mode}, không phải chế độ Recovery. Đưa điện thoại vào chế độ Recovery rồi thử lại."
+    },
+    "Телефон в режиме Normal (iOS загружен). Выключите его и включите в режиме Recovery.": {
+      "en": "The phone is in Normal mode (iOS is running). Turn it off and start it in Recovery mode.",
+      "zh": "手机处于 Normal 模式（iOS 已启动）。请关机后以 Recovery 模式启动。",
+      "ar": "الهاتف في وضع Normal (نظام iOS يعمل). أطفئه ثم شغّله في وضع Recovery.",
+      "es": "El teléfono está en modo Normal (iOS en marcha). Apáguelo y enciéndalo en modo Recovery.",
+      "pt": "O telefone está em modo Normal (o iOS está a correr). Desligue-o e ligue-o em modo Recovery.",
+      "vi": "Điện thoại đang ở chế độ Normal (iOS đang chạy). Tắt rồi bật ở chế độ Recovery."
+    },
+    "Режим телефона: Unknown. Переведите телефон в режим Recovery и повторите.": {
+      "en": "The phone mode is Unknown. Put the phone in Recovery mode and try again.",
+      "zh": "手机模式为 Unknown。请将手机进入 Recovery 模式后重试。",
+      "ar": "وضع الهاتف: Unknown. أدخل الهاتف في وضع Recovery وأعد المحاولة.",
+      "es": "El modo del teléfono es Unknown. Ponga el teléfono en modo Recovery y repita.",
+      "pt": "O modo do telefone é Unknown. Coloque o telefone em modo Recovery e repita.",
+      "vi": "Chế độ điện thoại là Unknown. Đưa điện thoại vào chế độ Recovery rồi thử lại."
+    },
+    "Телефон не найден: не подключён, выключен или не отвечает. Проверьте Recovery, кабель, USB и драйверы Apple, но не меняйте драйверы вслепую. Нужен режим Recovery.": {
+      "en": "The phone was not found: not connected, switched off, or not answering. Check Recovery, the cable, USB and the Apple drivers, but do not replace drivers blindly. Recovery mode is needed.",
+      "zh": "未找到手机：未连接、已关机或没有响应。请检查 Recovery、数据线、USB 和 Apple 驱动，但不要盲目更换驱动。需要 Recovery 模式。",
+      "ar": "لم يُعثر على الهاتف: غير موصول أو مغلق أو لا يستجيب. تحقق من وضع Recovery والكابل وUSB وتعريفات Apple، ولا تستبدل التعريفات عشوائيًا. المطلوب وضع Recovery.",
+      "es": "No se encontró el teléfono: no está conectado, está apagado o no responde. Revise Recovery, el cable, el USB y los controladores de Apple, pero no cambie controladores a ciegas. Hace falta el modo Recovery.",
+      "pt": "O telefone não foi encontrado: não está ligado, está desligado ou não responde. Verifique o Recovery, o cabo, o USB e os controladores da Apple, mas não troque controladores às cegas. É preciso o modo Recovery.",
+      "vi": "Không thấy điện thoại: chưa kết nối, đã tắt hoặc không phản hồi. Kiểm tra Recovery, cáp, USB và trình điều khiển Apple, nhưng đừng thay trình điều khiển một cách mù quáng. Cần chế độ Recovery."
+    },
+    "Телефон в режиме Recovery. Для скачивания отчётов нужен режим Normal (iOS загружен): выйдите из Recovery и включите телефон.": {
+      "en": "The phone is in Recovery mode. Downloading reports needs Normal mode (iOS running): leave Recovery and turn the phone on.",
+      "zh": "手机处于 Recovery 模式。下载报告需要 Normal 模式（iOS 已启动）：请退出 Recovery 并开机。",
+      "ar": "الهاتف في وضع Recovery. سحب التقارير يحتاج وضع Normal (نظام iOS يعمل): اخرج من Recovery وشغّل الهاتف.",
+      "es": "El teléfono está en modo Recovery. Descargar informes necesita el modo Normal (iOS en marcha): salga de Recovery y encienda el teléfono.",
+      "pt": "O telefone está em modo Recovery. Baixar relatórios exige o modo Normal (iOS a correr): saia do Recovery e ligue o telefone.",
+      "vi": "Điện thoại đang ở chế độ Recovery. Tải báo cáo cần chế độ Normal (iOS đang chạy): thoát Recovery và bật điện thoại."
+    },
+    "Телефон в режиме DFU. Для скачивания отчётов нужен режим Normal (iOS загружен): выйдите из DFU и включите телефон.": {
+      "en": "The phone is in DFU mode. Downloading reports needs Normal mode (iOS running): leave DFU and turn the phone on.",
+      "zh": "手机处于 DFU 模式。下载报告需要 Normal 模式（iOS 已启动）：请退出 DFU 并开机。",
+      "ar": "الهاتف في وضع DFU. سحب التقارير يحتاج وضع Normal (نظام iOS يعمل): اخرج من DFU وشغّل الهاتف.",
+      "es": "El teléfono está en modo DFU. Descargar informes necesita el modo Normal (iOS en marcha): salga de DFU y encienda el teléfono.",
+      "pt": "O telefone está em modo DFU. Baixar relatórios exige o modo Normal (iOS a correr): saia do DFU e ligue o telefone.",
+      "vi": "Điện thoại đang ở chế độ DFU. Tải báo cáo cần chế độ Normal (iOS đang chạy): thoát DFU và bật điện thoại."
+    },
+    "Телефон в режиме {mode}. Для скачивания отчётов нужен режим Normal (iOS загружен).": {
+      "en": "The phone is in {mode} mode. Downloading reports needs Normal mode (iOS running).",
+      "zh": "手机处于 {mode} 模式。下载报告需要 Normal 模式（iOS 已启动）。",
+      "ar": "الهاتف في وضع {mode}. سحب التقارير يحتاج وضع Normal (نظام iOS يعمل).",
+      "es": "El teléfono está en modo {mode}. Descargar informes necesita el modo Normal (iOS en marcha).",
+      "pt": "O telefone está em modo {mode}. Baixar relatórios exige o modo Normal (iOS a correr).",
+      "vi": "Điện thoại đang ở chế độ {mode}. Tải báo cáo cần chế độ Normal (iOS đang chạy)."
+    },
+    "Режим телефона: Unknown. Для скачивания отчётов нужен режим Normal (iOS загружен).": {
+      "en": "The phone mode is Unknown. Downloading reports needs Normal mode (iOS running).",
+      "zh": "手机模式为 Unknown。下载报告需要 Normal 模式（iOS 已启动）。",
+      "ar": "وضع الهاتف: Unknown. سحب التقارير يحتاج وضع Normal (نظام iOS يعمل).",
+      "es": "El modo del teléfono es Unknown. Descargar informes necesita el modo Normal (iOS en marcha).",
+      "pt": "O modo do telefone é Unknown. Baixar relatórios exige o modo Normal (iOS a correr).",
+      "vi": "Chế độ điện thoại là Unknown. Tải báo cáo cần chế độ Normal (iOS đang chạy)."
+    },
+    "Телефон не найден: не подключён, выключен или не отвечает. Для скачивания отчётов нужен включённый телефон.": {
+      "en": "The phone was not found: not connected, switched off, or not answering. Downloading reports needs the phone turned on.",
+      "zh": "未找到手机：未连接、已关机或没有响应。下载报告需要开机的手机。",
+      "ar": "لم يُعثر على الهاتف: غير موصول أو مغلق أو لا يستجيب. سحب التقارير يحتاج هاتفًا مشغّلًا.",
+      "es": "No se encontró el teléfono: no está conectado, está apagado o no responde. Descargar informes necesita el teléfono encendido.",
+      "pt": "O telefone não foi encontrado: não está ligado, está desligado ou não responde. Baixar relatórios exige o telefone ligado.",
+      "vi": "Không thấy điện thoại: chưa kết nối, đã tắt hoặc không phản hồi. Tải báo cáo cần điện thoại đang bật."
+    },
+    "Режим Recovery": {
+      "en": "Recovery mode",
+      "zh": "Recovery 模式",
+      "ar": "وضع Recovery",
+      "es": "Modo Recovery",
+      "pt": "Modo Recovery",
+      "vi": "Chế độ Recovery"
+    },
+    "Режим DFU": {
+      "en": "DFU mode",
+      "zh": "DFU 模式",
+      "ar": "وضع DFU",
+      "es": "Modo DFU",
+      "pt": "Modo DFU",
+      "vi": "Chế độ DFU"
+    },
+    "Режим Port DFU": {
+      "en": "Port DFU mode",
+      "zh": "Port DFU 模式",
+      "ar": "وضع Port DFU",
+      "es": "Modo Port DFU",
+      "pt": "Modo Port DFU",
+      "vi": "Chế độ Port DFU"
+    },
+    "Режим WTF": {
+      "en": "WTF mode",
+      "zh": "WTF 模式",
+      "ar": "وضع WTF",
+      "es": "Modo WTF",
+      "pt": "Modo WTF",
+      "vi": "Chế độ WTF"
+    },
+    "Режим Restore": {
+      "en": "Restore mode",
+      "zh": "Restore 模式",
+      "ar": "وضع Restore",
+      "es": "Modo Restore",
+      "pt": "Modo Restore",
+      "vi": "Chế độ Restore"
+    },
+    "Режим Normal": {
+      "en": "Normal mode",
+      "zh": "Normal 模式",
+      "ar": "وضع Normal",
+      "es": "Modo Normal",
+      "pt": "Modo Normal",
+      "vi": "Chế độ Normal"
+    },
+    "Режим Unknown": {
+      "en": "Unknown mode",
+      "zh": "Unknown 模式",
+      "ar": "وضع Unknown",
+      "es": "Modo Unknown",
+      "pt": "Modo Unknown",
+      "vi": "Chế độ Unknown"
+    },
+    "Нужен режим Normal": {
+      "en": "Normal mode is needed",
+      "zh": "需要 Normal 模式",
+      "ar": "يحتاج وضع Normal",
+      "es": "Hace falta el modo Normal",
+      "pt": "É preciso o modo Normal",
+      "vi": "Cần chế độ Normal"
+    },
+    "Телефон не найден": {
+      "en": "The phone was not found",
+      "zh": "未找到手机",
+      "ar": "لم يُعثر على الهاتف",
+      "es": "No se encontró el teléfono",
+      "pt": "O telefone não foi encontrado",
+      "vi": "Không thấy điện thoại"
+    },
+    "Скачивание не работает в режиме Recovery: включите телефон и разблокируйте его.": {
+      "en": "Downloading does not work in Recovery mode: turn the phone on and unlock it.",
+      "zh": "Recovery 模式下无法下载：请开机并解锁手机。",
+      "ar": "السحب لا يعمل في وضع Recovery: شغّل الهاتف وافتح القفل.",
+      "es": "La descarga no funciona en modo Recovery: encienda el teléfono y desbloquéelo.",
+      "pt": "O download não funciona em modo Recovery: ligue o telefone e desbloqueie-o.",
+      "vi": "Tải xuống không chạy ở chế độ Recovery: bật điện thoại và mở khóa."
+    },
+    "Телефон включён, разблокирован и доверен этому компьютеру. В режиме Recovery скачивание не работает.": {
+      "en": "The phone is booted, unlocked and trusted by this computer. Downloading does not work in Recovery mode.",
+      "zh": "手机已开机、已解锁并已信任此电脑。Recovery 模式下无法下载。",
+      "ar": "الهاتف مُقلع ومفتوح القفل وموثوق بهذا الحاسوب. السحب لا يعمل في وضع Recovery.",
+      "es": "El teléfono está encendido, desbloqueado y confiado a este equipo. La descarga no funciona en modo Recovery.",
+      "pt": "O telefone está ligado, desbloqueado e confiado a este computador. O download não funciona em modo Recovery.",
+      "vi": "Điện thoại đã khởi động, đã mở khóa và đã tin cậy máy tính này. Tải xuống không chạy ở chế độ Recovery."
     }
   }
 }
