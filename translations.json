@@ -10852,14 +10852,6 @@
       "pt": "Modo Unknown",
       "vi": "Chế độ Unknown"
     },
-    "Нужен режим Normal": {
-      "en": "Normal mode is needed",
-      "zh": "需要 Normal 模式",
-      "ar": "يحتاج وضع Normal",
-      "es": "Hace falta el modo Normal",
-      "pt": "É preciso o modo Normal",
-      "vi": "Cần chế độ Normal"
-    },
     "Телефон не найден": {
       "en": "The phone was not found",
       "zh": "未找到手机",
@@ -10868,21 +10860,93 @@
       "pt": "O telefone não foi encontrado",
       "vi": "Không thấy điện thoại"
     },
-    "Скачивание не работает в режиме Recovery: включите телефон и разблокируйте его.": {
-      "en": "Downloading does not work in Recovery mode: turn the phone on and unlock it.",
-      "zh": "Recovery 模式下无法下载：请开机并解锁手机。",
-      "ar": "السحب لا يعمل في وضع Recovery: شغّل الهاتف وافتح القفل.",
-      "es": "La descarga no funciona en modo Recovery: encienda el teléfono y desbloquéelo.",
-      "pt": "O download não funciona em modo Recovery: ligue o telefone e desbloqueie-o.",
-      "vi": "Tải xuống không chạy ở chế độ Recovery: bật điện thoại và mở khóa."
+    "Телефон в режиме Normal. Кнопка ниже читает отчёты с него: телефон должен быть разблокирован и доверен этому компьютеру.": {
+      "en": "The phone is in Normal mode. The button below reads the reports from it: the phone must be unlocked and trusted by this computer.",
+      "zh": "手机处于 Normal 模式。下面的按钮从手机读取报告：手机必须已解锁并信任此电脑。",
+      "ar": "الهاتف في وضع Normal. الزر أدناه يقرأ التقارير منه: يجب أن يكون الهاتف مفتوح القفل وموثوقًا بهذا الحاسوب.",
+      "es": "El teléfono está en modo Normal. El botón de abajo lee los informes del teléfono: debe estar desbloqueado y confiado a este equipo.",
+      "pt": "O telefone está em modo Normal. O botão abaixo lê os relatórios dele: o telefone tem de estar desbloqueado e confiado a este computador.",
+      "vi": "Điện thoại đang ở chế độ Normal. Nút bên dưới đọc báo cáo từ điện thoại: điện thoại phải được mở khóa và tin cậy máy tính này."
     },
-    "Телефон включён, разблокирован и доверен этому компьютеру. В режиме Recovery скачивание не работает.": {
-      "en": "The phone is booted, unlocked and trusted by this computer. Downloading does not work in Recovery mode.",
-      "zh": "手机已开机、已解锁并已信任此电脑。Recovery 模式下无法下载。",
-      "ar": "الهاتف مُقلع ومفتوح القفل وموثوق بهذا الحاسوب. السحب لا يعمل في وضع Recovery.",
-      "es": "El teléfono está encendido, desbloqueado y confiado a este equipo. La descarga no funciona en modo Recovery.",
-      "pt": "O telefone está ligado, desbloqueado e confiado a este computador. O download não funciona em modo Recovery.",
-      "vi": "Điện thoại đã khởi động, đã mở khóa và đã tin cậy máy tính này. Tải xuống không chạy ở chế độ Recovery."
+    "Режим не проверен": {
+      "en": "Mode not checked",
+      "zh": "模式未检查",
+      "ar": "لم يُفحص الوضع",
+      "es": "Modo sin comprobar",
+      "pt": "Modo não verificado",
+      "vi": "Chưa kiểm tra chế độ"
+    },
+    "Нажмите «Проверить снова», чтобы прочитать режим телефона.": {
+      "en": "Press \"Check again\" to read the phone mode.",
+      "zh": "按“重新检查”读取手机模式。",
+      "ar": "اضغط «أعد الفحص» لقراءة وضع الهاتف.",
+      "es": "Pulse \"Comprobar de nuevo\" para leer el modo del teléfono.",
+      "pt": "Prima \"Verificar de novo\" para ler o modo do telefone.",
+      "vi": "Nhấn \"Kiểm tra lại\" để đọc chế độ của điện thoại."
+    },
+    "Проверить снова": {
+      "en": "Check again",
+      "zh": "重新检查",
+      "ar": "أعد الفحص",
+      "es": "Comprobar de nuevo",
+      "pt": "Verificar de novo",
+      "vi": "Kiểm tra lại"
+    },
+    "Скачан один отчёт": {
+      "en": "One report pulled",
+      "zh": "已拉取一个报告",
+      "ar": "سُحب تقرير واحد",
+      "es": "Se descargó un informe",
+      "pt": "Foi baixado um relatório",
+      "vi": "Đã tải một báo cáo"
+    },
+    "Скачано два отчёта": {
+      "en": "Two reports pulled",
+      "zh": "已拉取两个报告",
+      "ar": "سُحب تقريران",
+      "es": "Se descargaron dos informes",
+      "pt": "Foram baixados dois relatórios",
+      "vi": "Đã tải hai báo cáo"
+    },
+    "Скачано отчётов: {n}": {
+      "en": "Reports pulled: {n}",
+      "zh": "已拉取报告：{n}",
+      "ar": "سُحبت {n} تقارير",
+      "es": "Informes descargados: {n}",
+      "pt": "Relatórios baixados: {n}",
+      "vi": "Đã tải báo cáo: {n}"
+    },
+    "Новейший": {
+      "en": "Newest",
+      "zh": "最新",
+      "ar": "الأحدث",
+      "es": "El más reciente",
+      "pt": "O mais recente",
+      "vi": "Mới nhất"
+    },
+    "Файл взят с диска: ничто не подтверждает, с какого телефона он снят.": {
+      "en": "The file came from disk: nothing proves which phone it was taken from.",
+      "zh": "文件来自磁盘：无法证明它来自哪部手机。",
+      "ar": "الملف مأخوذ من القرص: لا شيء يثبت من أي هاتف سُحب.",
+      "es": "El archivo vino del disco: nada demuestra de qué teléfono se tomó.",
+      "pt": "O arquivo veio do disco: nada prova de que telefone foi retirado.",
+      "vi": "Tệp lấy từ đĩa: không có gì chứng minh nó được lấy từ điện thoại nào."
+    },
+    "Архив с диска": {
+      "en": "Archive from disk",
+      "zh": "来自磁盘的压缩包",
+      "ar": "أرشيف من القرص",
+      "es": "Archivo del disco",
+      "pt": "Arquivo do disco",
+      "vi": "Tệp từ đĩa"
+    },
+    "Архив открыт с диска": {
+      "en": "Archive opened from disk",
+      "zh": "已从磁盘打开压缩包",
+      "ar": "الأرشيف مفتوح من القرص",
+      "es": "Archivo abierto del disco",
+      "pt": "Arquivo aberto do disco",
+      "vi": "Tệp mở từ đĩa"
     }
   }
 }

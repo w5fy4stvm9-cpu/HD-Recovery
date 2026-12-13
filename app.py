@@ -368,7 +368,7 @@ class Studio:
             return {'ok':True,'analyzed':Path(path).name,'others':len(self._panic_files)-self._panic_index-1}
 
     def utility(self,name,path=None):
-        names={'diagnostics','panic','copy_panics','panic_pull','panic_archive','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
+        names={'diagnostics','panic','copy_panics','panic_pull','panic_archive','mode_check','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
         if name not in names:return {'ok':False,'error':self._tr('Неизвестный инструмент.')}
         if name=='updates':return self.check_updates()
         with self._lock:
@@ -439,8 +439,15 @@ class Studio:
             elif name=='catalog':
                 d=x.device_info(root);result=x.catalog(d.get('product') or d.get('ProductType',''))
             elif name=='history':result=x.session_history()
+            elif name=='mode_check':
+                # The card asks what the phone is doing right now, so its state line is a
+                # reading and not a sentence remembered from the last press.
+                result=c.mode_payload(root)
             with self._lock:self._tools[name]=result
-            self._write(self._tr('Инструмент: {name} · готово',name=name),'ok')
+            # Reading the phone's mode is not an action the technician took, so it does not
+            # write a console line: opening the page twice would otherwise fill the log.
+            if name!='mode_check':
+                self._write(self._tr('Инструмент: {name} · готово',name=name),'ok')
         with self._lock:
             if self._busy:return {'ok':False}
             self._clear();self._tools.pop(name,None)

@@ -107,6 +107,14 @@ class TestModes(unittest.TestCase):
         self.assertEqual(error.exception.mode, 'absent')
         self.assertIn('не найден', str(error.exception))
 
+    def test_the_card_reads_the_mode_from_the_phone(self):
+        for mode in ('booted', 'recovery', 'dfu', 'absent'):
+            with patch.object(c, 'attached_mode', return_value=mode):
+                payload = c.mode_payload('/tmp')
+            self.assertEqual(payload['mode'], mode)
+            self.assertTrue(payload['text'])
+        self.assertIn('Normal', c.mode_payload_text('booted'))
+        self.assertIn('DFU', c.mode_payload_text('dfu'))
     def test_the_pull_asks_for_normal_mode_by_name(self):
         for found, named in (('recovery', 'Recovery'), ('dfu', 'DFU'), ('wtf', 'WTF'), ('absent', 'не найден')):
             with self.assertRaises(c.ModeError) as error:

@@ -244,7 +244,8 @@ def sysdiagnose_panic(path):
     shown=name[len(root)+1:] if root and name.startswith(root+'/') else name
     others=len([r for r in rows if Path(r[0]).name.lower().startswith('panic')])-1
     folder=str(Path(shown).parent) if '/' in shown else ''
-    return {'archive':str(p),'member':shown,'folder':'' if folder=='.' else folder,'others':max(others,0),'text':_sd_read(p,name)}
+    return {'archive':str(p),'archive_name':p.name,'member':shown,'name':Path(shown).name,
+            'folder':'' if folder=='.' else folder,'others':max(others,0),'text':_sd_read(p,name)}
 
 def encrypted_backup(root,dest):
     u=normal_id(root)

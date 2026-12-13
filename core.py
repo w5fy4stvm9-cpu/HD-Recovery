@@ -216,6 +216,19 @@ def mode_refusal(found,needed='recovery'):
     return t('Телефон в режиме {mode}, а не в режиме Recovery. Переведите телефон в режим Recovery и повторите.',mode=mode)
 
 
+def mode_payload_text(mode):
+    """The sentence the card shows for one mode. One place, so the card cannot drift."""
+    if mode=='booted':
+        return t('Телефон в режиме Normal. Кнопка ниже читает отчёты с него: телефон должен быть разблокирован и доверен этому компьютеру.')
+    return mode_refusal(mode,'normal')
+
+
+def mode_payload(root):
+    """What the panic card shows: the mode the phone is in, and the sentence for it."""
+    mode=attached_mode(root)
+    return {'mode':mode,'text':mode_payload_text(mode)}
+
+
 def mode_error(found,needed='recovery'):
     return ModeError(mode_refusal(found,needed),found)
 
