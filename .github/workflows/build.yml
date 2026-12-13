@@ -20,6 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Show the MSYS2 image and refresh its package database
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          & $bash -lc "uname -a; pacman -Sy --noconfirm; echo '--- how the database spells these names:'; pacman -Ss mingw-w64-x86_64-libimobiledevice-glue; pacman -Ss mingw-w64-x86_64-libusbmuxd; pacman -Ss mingw-w64-x86_64-libusb; pacman -Ss mingw-w64-x86_64-libplist | head -2; echo '--- installed:'; pacman -Q | wc -l"
+
       - name: Build the engine at the pinned revisions
         shell: pwsh
         run: |
@@ -34,7 +41,7 @@ jobs:
         run: |
           $bin = Join-Path $env:USERPROFILE 'hd-recovery-engine\deps\bin'
           if (-not (Test-Path $bin)) { throw "engine bin folder not found: $bin" }
-          $tools = 'idevicerestore','irecovery','ideviceinfo','idevice_id','idevicecrashreport','idevicediagnostics','ideviceenterrecovery','ideviceinstaller','idevicebackup2'
+          $tools = 'idevicerestore','irecovery','ideviceinfo','idevice_id','idevicecrashreport','idevicediagnostics','ideviceenterrecovery','idevicebackup2'
           $stage = Join-Path $env:RUNNER_TEMP 'engine-payload\deps\bin'
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           foreach ($t in $tools) {
