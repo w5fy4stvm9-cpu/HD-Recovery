@@ -444,7 +444,7 @@
     "panicString не найден. Выберите отчёт panic-full .ips или текстовый файл.": {
       "en": "No panicString found. Select a panic-full .ips report or a text file.",
       "zh": "未找到 panicString。请选择 panic-full .ips 报告或文本文件。",
-      "ar": "لم يُعثر على panicString. اختر تقرير panic-full .ips أو ملفًا نصيًا.",
+      "ar": "لم يُعثر على panicString في النص. اختر تقرير panic-full .ips أو ملف نصي.",
       "es": "No se encontró panicString. Seleccione un informe panic-full .ips o un archivo de texto.",
       "pt": "panicString não encontrado. Selecione um relatório panic-full .ips ou um arquivo de texto.",
       "vi": "Không tìm thấy panicString. Chọn báo cáo panic-full .ips hoặc tệp văn bản."
@@ -11115,6 +11115,14 @@
       "es": "Versión {version}: esa versión no existe en las fuentes de Apple con las que se compiló el programa, así que no se leyó ningún campo.",
       "pt": "Versão {version}: não existe essa versão nos fontes da Apple com que o programa foi compilado, por isso não foi lido nenhum campo.",
       "vi": "Phiên bản {version}: không có phiên bản này trong mã nguồn Apple mà chương trình được dựng từ đó, nên không đọc trường nào."
+    },
+    "Поэтому файл прочитан как текст, как и раньше.": {
+      "en": "So the file was read as text, as it always was.",
+      "zh": "因此按文本读取文件，和以前一样。",
+      "ar": "لذلك قُرئ الملف كنص كما كان من قبل.",
+      "es": "Por eso el archivo se leyó como texto, como siempre.",
+      "pt": "Por isso o ficheiro foi lido como texto, como sempre.",
+      "vi": "Vì vậy tệp được đọc như văn bản, như trước đây."
     }
   }
 }
