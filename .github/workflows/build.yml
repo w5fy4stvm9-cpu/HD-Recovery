@@ -12,6 +12,53 @@ permissions:
   contents: write
 
 jobs:
+  engine:
+    # The engine is what makes the app able to see a phone at all, and building it on
+    # the customer's machine needs MSYS2, a toolchain and patience nobody has. This job
+    # builds it once at the same pinned revisions and packages only what the app spawns.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the engine at the pinned revisions
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
+          & $bash -lc "cd '$repo' && MSYSTEM=MINGW64 bash build_engine.sh"
+          if ($LASTEXITCODE -ne 0) { throw "build_engine.sh failed with $LASTEXITCODE" }
+
+      - name: Package only what the app spawns
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:USERPROFILE 'hd-recovery-engine\deps\bin'
+          if (-not (Test-Path $bin)) { throw "engine bin folder not found: $bin" }
+          $tools = 'idevicerestore','irecovery','ideviceinfo','idevice_id','idevicecrashreport','idevicediagnostics','ideviceenterrecovery','ideviceinstaller','idevicebackup2'
+          $stage = Join-Path $env:RUNNER_TEMP 'engine-payload\deps\bin'
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          foreach ($t in $tools) {
+            $exe = Join-Path $bin "$t.exe"
+            if (-not (Test-Path $exe)) { throw "the build did not produce $t.exe" }
+            Copy-Item $exe $stage
+          }
+          Get-ChildItem $bin -Filter *.dll | Copy-Item -Destination $stage
+          Write-Host '===== payload contents ====='
+          Get-ChildItem $stage | Sort-Object Name | ForEach-Object { '{0,10}  {1}' -f $_.Length, $_.Name }
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          Compress-Archive -Path (Join-Path $env:RUNNER_TEMP 'engine-payload\deps') -DestinationPath release/HDRecovery-engine.zip -Force
+          $zip = Get-Item release/HDRecovery-engine.zip
+          $h = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
+          "ENGINE_ZIP_BYTES=$($zip.Length)" >> $env:GITHUB_ENV
+          "ENGINE_ZIP_SHA256=$h" >> $env:GITHUB_ENV
+          Write-Host "engine zip: $($zip.Length) bytes, sha256 $h"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-recovery-engine
+          if-no-files-found: error
+          path: release/HDRecovery-engine.zip
+
   build:
     runs-on: windows-latest
     steps:
