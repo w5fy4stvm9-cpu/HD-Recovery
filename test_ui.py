@@ -453,13 +453,27 @@ with sync_playwright() as pw:
     p.evaluate("()=>{window.toolClicks=[];window.pywebview.api.utility=async(name)=>{window.toolClicks.push(name);return {ok:true}}}")
     # The pull button is live only when the phone's mode has been read and is Normal, so the
     # state says so here; every other tool button on the page is live regardless.
-    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:false,busy:false,tools:{mode:{mode:'booted',text:'Normal mode'}}})")
+    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:false,busy:false,watch:{mode:'booted',pwnd:''},tools:{mode:{mode:'booted',text:'Normal mode'}}})")
+    # The window polls state twice a second and re-renders the gates, so wait for the fake
+    # normal-mode reading to land before clicking anything: a click that races the render
+    # waits on a button that is about to be enabled and times out.
+    p.wait_for_function("document.querySelector('[data-utility=enter_recovery]')&&!document.querySelector('[data-utility=enter_recovery]').disabled")
+    skipped=[]
     for key in ['diagnostics','panic','toolbox','apps','backup','center','history','updates','standard']:
         p.locator('[data-page='+key+']').click()
         buttons=p.locator('[data-view='+key+'] [data-utility]')
         for i in range(buttons.count()):
-            b=buttons.nth(i);name=b.get_attribute('data-utility');b.click();p.wait_for_function("window.toolClicks.includes("+repr(name)+")")
-    expected=set(p.locator('[data-utility]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.utility)'));assert set(p.evaluate('window.toolClicks'))==expected,(expected,p.evaluate('window.toolClicks'))
+            b=buttons.nth(i);name=b.get_attribute('data-utility')
+            if not b.is_enabled():
+                # A button the app refuses in this state must say why in its own words, and
+                # clicking it would only hang: the gate is the behaviour, not an accident.
+                assert b.get_attribute('title'),name+' is disabled with no reason given'
+                skipped.append(name);continue
+            b.click();p.wait_for_function("window.toolClicks.includes("+repr(name)+")")
+    # With a phone in Normal mode every tool button is live, so nothing may have been skipped.
+    assert not skipped,skipped
+    expected=set(p.locator('[data-utility]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.utility)'))
+    assert set(p.evaluate('window.toolClicks'))==expected,(expected,p.evaluate('window.toolClicks'))
     p.locator('[data-page=updates]').click()
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
     p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
