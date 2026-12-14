@@ -38,8 +38,30 @@ class Sending(unittest.TestCase):
         self.assertEqual(out['rc'], 1)
         self.assertEqual(out['reply'], 'ERROR: Unknown command')
 
-    def test_the_command_list_is_the_recovery_set(self):
-        self.assertEqual(x.IBOOT_COMMANDS, ('bgcolor', 'bootx', 'devicetree', 'ramdisk', 'setpicture', 'reboot', 'reset'))
+    def test_the_command_list_is_the_set_that_works_on_an_ordinary_device(self):
+        # the four libirecovery itself sends in recovery, and nothing that needs a pwned phone
+        self.assertEqual(x.IBOOT_COMMANDS, ('setenv', 'getenv', 'saveenv', 'reboot'))
+        for pwned in ('bootx', 'devicetree', 'ramdisk', 'go', 'memboot', 'setpicture', 'bgcolor'):
+            self.assertNotIn(pwned, x.IBOOT_COMMANDS)
+
+    def test_dfu_is_refused_because_it_has_no_iboot_prompt(self):
+        for mode in ('dfu', 'portdfu'):
+            with patch.object(x.c, 'attached_state', lambda root, timeout=20: mode):
+                with self.assertRaises(ValueError) as caught:
+                    x.iboot_send('/engine', 'setenv auto-boot true')
+            self.assertIn('Recovery', str(caught.exception))
+
+    def test_an_empty_answer_is_not_reported_as_accepted(self):
+        with patch.object(x.c, 'attached_state', lambda root, timeout=20: 'recovery'), \
+             patch.object(x.c, 'command', lambda args, env=None, timeout=60: (0, '   ')):
+            out = x.iboot_send('/engine', 'setenv auto-boot true')
+        self.assertEqual(out['outcome'], 'no_reply')
+
+    def test_a_failed_call_is_not_reported_as_accepted(self):
+        with patch.object(x.c, 'attached_state', lambda root, timeout=20: 'recovery'), \
+             patch.object(x.c, 'command', lambda args, env=None, timeout=60: (1, '')):
+            out = x.iboot_send('/engine', 'setenv auto-boot true')
+        self.assertEqual(out['outcome'], 'error')
 
 
 class ThePanel(unittest.TestCase):

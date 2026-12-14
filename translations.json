@@ -11540,7 +11540,7 @@
       "pt": "Modo da consola: {mode}. Envie um comando de cada vez e leia a resposta abaixo.",
       "vi": "Chế độ bảng điều khiển: {mode}. Gửi từng lệnh một và đọc trả lời bên dưới."
     },
-    "Консоли сейчас некуда отправлять: нужен режим Recovery или DFU. Сейчас: {mode}.": {
+    "Консоли сейчас некуда отправлять: нужен режим Recovery. Сейчас: {mode}.": {
       "en": "There is nowhere to send a command: the phone must be in Recovery or DFU. Now: {mode}.",
       "zh": "当前无处可发送：手机需处于 Recovery 或 DFU。当前：{mode}。",
       "ar": "لا مكان لإرسال أمر الآن: يلزم وضع Recovery أو DFU. الآن: {mode}.",
@@ -11580,13 +11580,13 @@
       "pt": "Ainda não foi enviado nada.",
       "vi": "Chưa gửi gì."
     },
-    "Консоль iBoot работает по USB только в режимах Recovery и DFU. Сейчас режим: {mode}.": {
-      "en": "The iBoot console works over USB only in Recovery and DFU. The phone is in {mode} now.",
-      "zh": "iBoot 控制台仅通过 USB 在 Recovery 和 DFU 下工作。手机当前处于 {mode}。",
-      "ar": "كونسول iBoot يعمل عبر USB في وضعي Recovery و DFU فقط. الهاتف الآن في {mode}.",
-      "es": "La consola iBoot funciona por USB solo en Recovery y DFU. El teléfono está ahora en {mode}.",
-      "pt": "A consola iBoot funciona por USB apenas em Recovery e DFU. O telefone está agora em {mode}.",
-      "vi": "Bảng điều khiển iBoot chỉ hoạt động qua USB ở Recovery và DFU. Điện thoại hiện ở {mode}."
+    "Консоль iBoot работает по USB только в режиме Recovery. Сейчас режим: {mode}.": {
+      "en": "The iBoot console works over USB in Recovery only. The phone is in {mode} now.",
+      "zh": "iBoot 控制台仅通过 USB 在 Recovery 下工作。手机当前处于 {mode}。",
+      "ar": "كونسول iBoot يعمل عبر USB في وضع Recovery فقط. الهاتف الآن في {mode}.",
+      "es": "La consola iBoot funciona por USB solo en Recovery. El teléfono está ahora en {mode}.",
+      "pt": "A consola iBoot funciona por USB apenas em Recovery. O telefone está agora em {mode}.",
+      "vi": "Bảng điều khiển iBoot chỉ hoạt động qua USB ở Recovery. Điện thoại hiện ở {mode}."
     },
     "Консоль работает по USB только в режимах Recovery и DFU. Команды, которых iBoot в этом режиме не знает, он отвергает сам, и его ответ показывается как есть. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.": {
       "en": "This console works over USB only in Recovery and DFU. A command iBoot does not know in that mode is rejected by the phone itself, and its answer is shown as it came. This is not UART and not syscfg: the phone's serial console is not reachable from here.",

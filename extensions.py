@@ -137,8 +137,18 @@ def normal_info(root):
 
 APP_ATTRIBUTES=('CFBundleIdentifier','CFBundleDisplayName','CFBundleName','CFBundleShortVersionString','StaticDiskUsage','DynamicDiskUsage','ApplicationType')
 
-IBOOT_COMMANDS=('bgcolor','bootx','devicetree','ramdisk','setpicture','reboot','reset')
-IBOOT_MODES=('recovery','dfu','portdfu','wtf')
+# What a device accepts from its iBoot prompt in plain recovery, and why only these.
+# libirecovery's own helpers in recovery mode send exactly these four strings:
+# irecv_setenv -> "setenv <variable> <value>" (src/libirecovery.c:5822), irecv_getenv ->
+# "getenv <variable>" (:5598), irecv_saveenv -> "saveenv" (:5808), irecv_reboot ->
+# "reboot" (:5872), at commit d767ca5. bootx, devicetree, ramdisk, go and memboot belong
+# to a pwned or legacy device: they boot an image that has to pass iBoot's signature
+# check, which an unsigned payload cannot, so this console does not offer them.
+IBOOT_COMMANDS=('setenv','getenv','saveenv','reboot')
+# Recovery only. In DFU the phone runs the DFU image and answers DFU class requests, not
+# the iBoot command prompt: libirecovery sends commands with the recovery-mode vendor
+# request (src/libirecovery.c:5065) and uses a different transfer for DFU uploads.
+IBOOT_MODES=('recovery',)
 
 def iboot_send(root,line):
     """Send one line to iBoot over USB and return what the phone answered.
@@ -151,10 +161,13 @@ def iboot_send(root,line):
     c.require(bool(text),t('Введите команду.'))
     c.require(len(text)<=200,t('Команда слишком длинная.'))
     mode=c.attached_state(root,20)
-    c.require(mode in IBOOT_MODES,t('Консоль iBoot работает по USB только в режимах Recovery и DFU. Сейчас режим: {mode}.',mode=mode))
+    c.require(mode in IBOOT_MODES,t('Консоль iBoot работает по USB только в режиме Recovery. Сейчас режим: {mode}.',mode=mode))
     rc,out=c.command([Path(root)/'deps/bin/irecovery.exe','-c',text],c.env_for(root),30)
     reply=(out or '').strip()[:4000]
-    return {'sent':text,'mode':mode,'rc':rc,'reply':reply or t('Ответа нет.')}
+    # Three outcomes, kept apart: the phone answered, the phone answered nothing, or the
+    # call itself failed. An empty answer is not proof that the phone accepted anything.
+    outcome='reply' if reply else ('no_reply' if rc==0 else 'error')
+    return {'sent':text,'mode':mode,'rc':rc,'outcome':outcome,'reply':reply or t('Ответа нет.')}
 
 TRUST_WORDS=re.compile(r'trust|lockdownd|pair|denied|not paired',re.I)
 
