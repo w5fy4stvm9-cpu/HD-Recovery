@@ -356,25 +356,27 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - This replaces 1.12.6, which is withdrawn. That build was packaged without four of the tables the program reads, so the device card could never fill and the device names and iBoot codes had nothing to look in. The four tables ship in this one, and the self-test now names every table by the module that opens it, so a table cannot be left out of the package quietly again.
-          - The device card says why it has nothing to show, instead of staying empty: the engine is not prepared, no phone is seen, the phone is in Normal mode and the read has not landed, or the phone refused the read. Each has its own sentence, and the rows stay on the card as dashes.
-          - A phone that was locked, or had not trusted this computer yet, is read again on its own, every ten seconds. The failure used to be remembered as the answer, so unlocking the phone made no difference until the mode changed.
-          - A locked screen and a refused pairing are told apart from the code the tool prints, and each says what to do on the phone. Any other failure keeps the tool's own words and the code, rather than being reported as a trust problem.
-          - A failed engine download now ends as a failure instead of reporting that the operation completed, and it is tried three times, because the download server can serve a stale answer for a few minutes after an update.
-          - The phone's identity is read in one call instead of one call per field, and the battery cycle row says why it is a dash.
-          - A phone in Normal mode can be sent to Recovery Mode from the card. The button is enabled only when a phone is actually in Normal mode, asks first, and reports the reason it failed.
-          - The mode is named once, under the drawing of the phone, in English: "Waiting Phone", "Connecting", "Recovery Mode", "DFU Mode", "Normal Mode". The headline carries the phone's own name, and the pill beside it is a connection indicator with a USB mark.
+          - The five states are drawn as what the phone actually shows: a home screen with wallpaper, a status bar, a grid of app icons and a dock for Normal mode; the iTunes note and a Lightning cable for Recovery mode; a plain black screen for DFU, because that is what DFU looks like. Waiting Phone keeps the dashed outline and the wrench.
+          - The state is named once, in English, under the drawing, in this order: Waiting Phone, Connecting, Recovery Mode, DFU Mode, Normal Mode. "No device" is now "Waiting Phone". The headline above carries the phone's own name when it has been read.
+          - The pill beside the drawing is a connection indicator: a USB mark and USB, or a port mark and the port (COM3, for example) when the phone is on the box's serial line. It no longer repeats the mode.
+          - The card says why its rows are dashes: the engine is not prepared, no phone is seen, the phone is in normal mode and the read has not landed, or the phone is in another mode, where its details are not read at all.
+          - The program and the installer are published under Hamedo dev, in the file properties and the setup's publisher field.
+          - The window's security policy no longer allows eval: nothing in the interface used it, and the integration test now proves the interface runs without it.
+          - The engine archive is unpacked only into its own folder, checked by path rather than by matching the start of a string.
+
+          Hamedo dev · حميدو ديف
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - هذه النسخة تحلّ محل 1.12.6 المسحوبة. تلك النسخة حُزمت دون أربعة جداول يقرأها البرنامج، فلم تكن بطاقة الجهاز تمتلئ أبدًا، ولم يكن لدى أسماء الأجهزة وأكواد iBoot ما تبحث فيه. الجداول الأربعة موجودة في هذه النسخة، والفحص الذاتي صار يسمّي كل جدول من الوحدة التي تفتحه، فلا يُترك جدول خارج الحزمة بصمت مرة أخرى.
-          - بطاقة الجهاز تقول لماذا لا تُظهر شيئًا بدل أن تبقى فارغة: المحرّك غير مُهيّأ، أو لا يُرى هاتف، أو الهاتف في الوضع العادي ولم تُقرأ بياناته بعد، أو رفض الهاتف القراءة. لكل سبب جملته، وتبقى الصفوف على البطاقة بشرطة.
-          - الهاتف الذي كان مقفلًا أو لم يثق بهذا الكمبيوتر بعد يُقرأ من جديد تلقائيًا كل عشر ثوانٍ. كان الفشل يُحفظ كأنه الجواب، فلم يكن إزالة القفل يُغيّر شيئًا حتى يتغيّر الوضع.
-          - يُفرَّق بين الشاشة المقفلة والاقتران المرفوض من الرمز الذي تطبعه الأداة، ويقول كل منهما ما يجب فعله على الهاتف. وأي فشل آخر يحتفظ بكلمات الأداة نفسها وبالرمز، بدل أن يُبلَّغ عنه كمشكلة ثقة.
-          - تنزيل المحرّك الذي فشل ينتهي الآن كفشل بدل أن يُبلَّغ عن العملية بأنها تمّت، ويُعاد ثلاث مرات، لأن خادم التنزيل قد يعطي جوابًا قديمًا لدقائق بعد التحديث.
-          - تُقرأ هوية الهاتف بنداء واحد بدل نداء لكل حقل، وصف دورات البطارية يقول لماذا هو شرطة.
-          - يمكن إرسال هاتف في الوضع العادي إلى Recovery Mode من البطاقة. الزر مُتاح فقط عندما يكون هناك هاتف فعلًا في الوضع العادي، ويسأل أولًا، ويذكر سبب الفشل.
-          - اسم الوضع يُذكر مرة واحدة، تحت رسم الهاتف، بالإنجليزية: "Waiting Phone" و"Connecting" و"Recovery Mode" و"DFU Mode" و"Normal Mode". والعنوان أعلاه يحمل اسم الهاتف نفسه، والشارة بجانبه مؤشر اتصال بعلامة USB.
+          - الحالات الخمس مرسومة كما يُظهرها الهاتف فعلًا: شاشة رئيسية بخلفية وشريط حالة وشبكة أيقونات وشريط سفلي في الوضع العادي؛ وشعار iTunes وكابل Lightning في وضع Recovery؛ وشاشة سوداء بلا شيء في DFU، لأن هذا هو شكل DFU. و«Waiting Phone» يبقى بإطاره المتقطّع ومفتاح الربط.
+          - اسم الوضع يُذكر مرة واحدة، بالإنجليزية، تحت الرسم، وبهذا الترتيب: Waiting Phone ثم Connecting ثم Recovery Mode ثم DFU Mode ثم Normal Mode. و«No device» صار «Waiting Phone». والعنوان أعلاه يحمل اسم الهاتف نفسه بعد قراءته.
+          - الشارة بجانب الرسم مؤشر اتصال: علامة USB وكلمة USB، أو علامة منفذ واسم المنفذ (COM3 مثلًا) عندما يكون الهاتف على خط البوكس التسلسلي. ولم تعد تكرّر اسم الوضع.
+          - البطاقة تقول لماذا صفوفها شرطات: المحرّك غير مُهيّأ، أو لا يُرى هاتف، أو الهاتف في الوضع العادي ولم تُقرأ بياناته بعد، أو الهاتف في وضع آخر لا تُقرأ فيه بياناته أصلًا.
+          - يُنشر البرنامج والمثبّت باسم Hamedo dev، في خصائص الملف وحقل الناشر في المثبّت.
+          - سياسة أمان النافذة لم تعد تسمح بـ eval: لم يستخدمها شيء في الواجهة، واختبار التكامل يثبت الآن أن الواجهة تعمل دونها.
+          - يُفكّ أرشيف المحرّك داخل مجلده فقط، ويُتحقّق من ذلك بالمسار لا بمطابقة بداية النص.
+
+          Hamedo dev · حميدو ديف
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
           # A release cut by hand is a prerelease unless the caller says otherwise: a

@@ -11763,6 +11763,14 @@
       "es": "ideviceinfo no leyó el teléfono: código de salida {rc}{lockdown}. {out}",
       "pt": "ideviceinfo não leu o telefone: código de saída {rc}{lockdown}. {out}",
       "vi": "ideviceinfo không đọc được điện thoại: mã thoát {rc}{lockdown}. {out}"
+    },
+    "Данные телефона читаются в обычном режиме, а телефон сейчас не в нём: строки останутся прочерками, пока он не загрузится.": {
+      "en": "The phone's details are read in normal mode, and the phone is not in it now: the rows stay dashes until it boots.",
+      "zh": "手机数据在正常模式下读取，而手机现在不在该模式：在它启动之前，各行将保持破折号。",
+      "ar": "بيانات الهاتف تُقرأ في الوضع العادي، والهاتف ليس فيه الآن: تبقى الصفوف شرطات حتى يُقلع.",
+      "es": "Los datos del teléfono se leen en modo normal, y el teléfono no está en él ahora: las filas seguirán con rayas hasta que arranque.",
+      "pt": "Os dados do telefone são lidos em modo normal, e o telefone não está nele agora: as linhas ficam com traços até ele arrancar.",
+      "vi": "Dữ liệu điện thoại được đọc ở chế độ bình thường, mà máy hiện không ở chế độ đó: các dòng sẽ là dấu gạch cho tới khi máy khởi động."
     }
   }
 }

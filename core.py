@@ -5,7 +5,11 @@ from dataclasses import dataclass
 import tss
 from i18n import t
 
-VERSION='1.12.7'
+VERSION='1.12.8'
+# The one place the official release repository is written down. Everything that builds a
+# release URL or checks a checksum file reads it from here, so a second copy cannot drift.
+OFFICIAL_REPO='w5fy4stvm9-cpu/HD-Recovery'
+USER_AGENT='HDRecovery/'+VERSION
 BASE=Path(__file__).resolve().parent
 HOME=Path(os.environ.get('USERPROFILE', Path.home()))
 DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/'HDRecovery'
@@ -409,7 +413,7 @@ def get_fingerprint(p):
 def sign_info(product,build):
     # Public third-party catalog; no ECID, serial, or logs are sent.
     require(re.fullmatch(r'iPhone\d+,\d+',product),t('Неверная модель.'))
-    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':'HDRecovery/0.2'})
+    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':USER_AGENT})
     with urllib.request.urlopen(req,timeout=18) as res: data=json.loads(res.read(4*1024*1024))
     rows=[f for f in data.get('firmwares',[]) if str(f.get('buildid','')).lower()==build.lower()]
     require(len(rows)==1 and rows[0].get('signed') is True,t('Каталог IPSW.me не подтверждает, что эта сборка подписывается. Запуск заблокирован.'))
@@ -517,7 +521,7 @@ def download_firmware(device,build,notify=lambda x:None):
     opener=urllib.request.build_opener(Redirect()); h=hashlib.new(algorithm); total=0; last=0
     fd,tmp=tempfile.mkstemp(prefix='download-',suffix='.partial',dir=dest)
     try:
-        with os.fdopen(fd,'wb') as f, opener.open(urllib.request.Request(url,headers={'User-Agent':'HDRecovery/0.2'}),timeout=60) as res:
+        with os.fdopen(fd,'wb') as f, opener.open(urllib.request.Request(url,headers={'User-Agent':USER_AGENT}),timeout=60) as res:
             apple_url(res.geturl())
             while True:
                 b=res.read(1024*1024)

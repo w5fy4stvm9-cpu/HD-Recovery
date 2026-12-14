@@ -415,7 +415,7 @@ def encrypted_backup(root,dest):
 
 def catalog(product):
     c.require(re.fullmatch(r'iPhone\d+,\d+',product),t('Нужен идентификатор модели iPhone.'))
-    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':'HDRecovery'})
+    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':c.USER_AGENT})
     with urllib.request.urlopen(req,timeout=20) as r:obj=json.loads(r.read(4*1024*1024))
     return [{'version':str(x.get('version','')),'build':str(x.get('buildid','')),'signed':x.get('signed') is True,'size':x.get('filesize')} for x in obj.get('firmwares',[])][:150]
 
@@ -447,8 +447,8 @@ def release_check(repo):
     Never trust external download URLs or automatically install software.
     Only releases with both installer and checksum assets are eligible.
     """
-    c.require(isinstance(repo,str) and repo.casefold()=='w5fy4stvm9-cpu/hd-recovery',t('Официальный репозиторий релизов не настроен.'))
-    repo='w5fy4stvm9-cpu/HD-Recovery'
+    c.require(isinstance(repo,str) and repo.casefold()==c.OFFICIAL_REPO.casefold(),t('Официальный репозиторий релизов не настроен.'))
+    repo=c.OFFICIAL_REPO
     current=tuple(map(int,c.VERSION.split('.')))
     candidates=[]
     for page in range(1,11):
@@ -527,7 +527,9 @@ def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             for member in z.infolist():
                 target=(staging/member.filename).resolve()
-                c.require(str(target).startswith(str(staging.resolve())),t('Архив движка указывает за пределы папки.'))
+                # Path.is_relative_to, not a string prefix: a sibling directory whose name
+                # starts with the staging path would pass a startswith test.
+                c.require(target.is_relative_to(staging.resolve()),t('Архив движка указывает за пределы папки.'))
             z.extractall(staging)
         c.require((staging/'deps/bin/idevicerestore.exe').is_file(),t('В архиве движка нет idevicerestore.'))
         if dest.exists():shutil.rmtree(dest)
@@ -539,7 +541,7 @@ def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
 def release_sums(tag):
     """The published checksums for one release tag. Small, read-only, no installer download."""
     c.require(isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag),t('Неожиданный номер версии.'))
-    url='https://github.com/w5fy4stvm9-cpu/HD-Recovery/releases/download/'+tag+'/SHA256SUMS.txt'
+    url='https://github.com/'+repo+'/releases/download/'+tag+'/SHA256SUMS.txt'
     req=urllib.request.Request(url,headers={'User-Agent':'HDRecovery/'+c.VERSION})
     with urllib.request.urlopen(req,timeout=20) as response:
         raw=response.read(64*1024+1)
