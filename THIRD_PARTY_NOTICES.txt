@@ -55,3 +55,18 @@ no third-party code is bundled. The signing server itself is Apple's and is used
 Firmware catalog: IPSW.me (https://ipsw.me/); Apple firmware remains subject to Apple's terms and is not distributed in this repository. Apple and iPhone are trademarks of their respective owner. No affiliation or endorsement.
 
 Application runtime dependencies include Python, pywebview, pythonnet, clr-loader, PyInstaller bootloader and their dependencies. Build script collects installed dependency license files separately in dist/third-party-licenses; review this inventory against the actual bundled binary, including Python runtime and PyInstaller bootloader terms, before distribution. Microsoft WebView2 is an external runtime. Inno Setup is the installer compiler; review the terms of the version actually used. This notice is not a substitute for the applicable license texts. No blanket third-party license is granted.
+
+idevicesyslog (libimobiledevice)
+--------------------------------
+The system log pane runs idevicesyslog.exe from the engine folder. It starts
+com.apple.os_trace_relay on a booted, paired phone and decodes the binary packet
+stream that service sends. That decoder is upstream's (ostrace_syslog_callback in
+tools/idevicesyslog.c, libimobiledevice a7c6a134fec64be56bf689032d0487f728e22d84)
+and is shipped as-is: it walks a packet header and slices the payload into
+process, image and message with strstr/strcmp.
+
+This is the one place in the shipped binaries where bytes controlled by the phone
+reach string functions. It is the same trust we already place in libimobiledevice,
+and it is recorded here so that whoever maintains this next knows the log pane is
+that boundary rather than assuming the pane is ours to rewrite casually. The
+licence is the LGPL-2.1 text in the libimobiledevice COPYING.LESSER, unchanged.
