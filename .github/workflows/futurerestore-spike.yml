@@ -1,0 +1,91 @@
+# A bounded spike, not a release path: can futurerestore be built for Windows from
+# source against our own MSYS2 tree? It produces no artifact and publishes nothing.
+# Its whole job is to answer with a binary or with the file and symbol that blocks it.
+name: futurerestore Windows spike
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spike:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+
+      # Pinned: v189, 3786d4cd230b. A moving master would make the answer expire.
+      - name: Fetch futurerestore with its submodules
+        shell: pwsh
+        run: |
+          git clone --filter=blob:none https://github.com/futurerestore/futurerestore.git frs
+          cd frs
+          git checkout 3786d4cd230b
+          git submodule update --init --recursive
+          Write-Host "futurerestore $(git rev-parse HEAD)"
+          Write-Host "idevicerestore $((git -C external/idevicerestore rev-parse HEAD))"
+          Write-Host "tsschecker $((git -C external/tsschecker rev-parse HEAD))"
+
+      # The top-level CMakeLists passes -arch on every host, and -arch is an Apple
+      # clang flag. This is the only edit the spike makes, and it is recorded here
+      # rather than hidden: it is a build-system fix, not a port.
+      - name: Drop the Apple-only flag on the MSYS branch
+        shell: pwsh
+        run: |
+          $p = 'frs/CMakeLists.txt'
+          $s = Get-Content $p -Raw
+          $before = $s
+          $s = $s -replace '(?m)^(\s*set\(PROJECT_C_FLAGS ")-arch \$\{ARCH\} ', '$1'
+          if ($s -eq $before) { throw "the MSYS branch no longer starts with -arch; re-read the file before patching" }
+          Set-Content -Path $p -Value $s -Encoding utf8
+          Select-String -Path $p -Pattern 'PROJECT_C_FLAGS "' | ForEach-Object { $_.Line.Trim() }
+
+      - name: What the clang64 tree already provides
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $env:MSYSTEM = 'CLANG64'
+          & $bash -lc @'
+          set -uo pipefail
+          pacman -Sy --noconfirm --needed --quiet clang cmake make pkgconf git >/dev/null 2>&1 || true
+          for p in libplist libimobiledevice libirecovery libusbmuxd libimobiledevice-glue libusb curl openssl zlib bzip2 xz; do
+            if pacman -Q "mingw-w64-clang-x86_64-$p" >/dev/null 2>&1; then
+              echo "present  $p"
+            else
+              pacman -S --noconfirm --needed --quiet "mingw-w64-clang-x86_64-$p" >/dev/null 2>&1 && echo "installed $p" || echo "MISSING  $p"
+            fi
+          done
+          for l in fragmentzip img4tool img3tool jssy tatsu libgeneral libinsn patchfinder libipatcher lzfse; do
+            echo "tihmstar-chain $l: $(pacman -Ss "mingw-w64-clang-x86_64-$l" | head -1)"
+          done
+          '@
+
+      - name: Configure, and let it tell us what it cannot find
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'CLANG64'
+          & $bash -lc @'
+          set -uo pipefail
+          cd frs
+          mkdir -p build && cd build
+          cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release 2>&1 | tail -40
+          echo "configure_rc=$?"
+          '@
+
+      - name: Build, keeping going so every failure is named
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'CLANG64'
+          & $bash -lc @'
+          set -uo pipefail
+          cd frs/build
+          make -k -j4 2>&1 | tee /tmp/build.log | tail -60
+          echo "--- first errors ---"
+          grep -n -i -m 20 "error:\|undefined reference\|cannot find -l" /tmp/build.log || echo "no error line matched"
+          echo "--- binary? ---"
+          find . -name 'futurerestore.exe' -o -name 'futurerestore' -type f | head
+          '@
