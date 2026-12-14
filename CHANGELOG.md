@@ -1,3 +1,23 @@
+## 1.15.0 - December 14, 2026
+
+The update badge now has to earn itself: a release can only advertise to a
+technician when its checksums are signed by a key this build ships.
+
+- Before the app says a newer version exists, it fetches that release's
+  SHA256SUMS.txt and SHA256SUMS.txt.minisig and verifies them against the embedded
+  primary and standby keys, the same check the installer hash comparison uses. An
+  unsigned release, a wrongly signed one, or tampered checksums produce no badge
+  and no message at launch.
+- The badge names the version it found. The release address is in its tooltip and
+  on the Updates page, which keeps the button that opens the release page.
+- The Updates page says which key signed the release it is offering, so a release
+  signed by the standby key during a rotation is visible as such.
+- A newer release that fails the signature check is named as such on the Updates
+  page rather than being reported as "up to date", which is what the app would have
+  said before.
+- The app still never downloads and never installs anything. The check is one
+  listing, and when a release is actually newer, two small files.
+
 ## 1.14.0 - December 14, 2026
 
 The phone's own system log, read over USB while it is running, and a serial panel

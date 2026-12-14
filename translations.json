@@ -11995,6 +11995,60 @@
       "es": "Las líneas en hex son lo esperado desde iOS 9: un nombre de archivo y un número de línea, no un cable roto.",
       "pt": "As linhas em hex são o esperado desde o iOS 9: um nome de ficheiro e um número de linha, não um cabo avariado.",
       "vi": "Các dòng hex là bình thường từ iOS 9: tên tệp và số dòng, không phải cáp hỏng."
+    },
+    "Проверено по подписи выпуска. Приложение ничего не скачивает и не устанавливает.": {
+      "ru": "Проверено по подписи выпуска. Приложение ничего не скачивает и не устанавливает.",
+      "en": "Checked against the release signature. The app downloads and installs nothing.",
+      "zh": "已按发布签名校验。程序不会下载或安装任何内容。",
+      "ar": "تم التحقّق من توقيع الإصدار. البرنامج لا ينزّل ولا يثبّت شيئًا.",
+      "es": "Verificado con la firma de la versión. La aplicación no descarga ni instala nada.",
+      "pt": "Verificado com a assinatura da versão. A aplicação não descarrega nem instala nada.",
+      "vi": "Đã kiểm tra theo chữ ký của bản phát hành. Ứng dụng không tải và không cài đặt gì."
+    },
+    "Подпись: {key}": {
+      "ru": "Подпись: {key}",
+      "en": "Signed by: {key}",
+      "zh": "签名：{key}",
+      "ar": "التوقيع: {key}",
+      "es": "Firma: {key}",
+      "pt": "Assinatura: {key}",
+      "vi": "Chữ ký: {key}"
+    },
+    "основной ключ": {
+      "ru": "основной ключ",
+      "en": "the primary key",
+      "zh": "主密钥",
+      "ar": "المفتاح الأساسي",
+      "es": "la clave principal",
+      "pt": "a chave principal",
+      "vi": "khoá chính"
+    },
+    "запасной ключ": {
+      "ru": "запасной ключ",
+      "en": "the standby key",
+      "zh": "备用密钥",
+      "ar": "المفتاح الاحتياطي",
+      "es": "la clave de reserva",
+      "pt": "a chave de reserva",
+      "vi": "khoá dự phòng"
+    },
+    "Последний выпуск не прошёл проверку подписи, поэтому обновление не предлагается.": {
+      "ru": "Последний выпуск не прошёл проверку подписи, поэтому обновление не предлагается.",
+      "en": "The newest release did not pass the signature check, so no update is offered.",
+      "zh": "最新版本未通过签名校验，因此不提供更新。",
+      "ar": "أحدث إصدار لم يجتز فحص التوقيع، لذلك لا يُعرض تحديث.",
+      "es": "La última versión no pasó la comprobación de firma, así que no se ofrece actualización.",
+      "pt": "A versão mais recente não passou na verificação de assinatura, por isso não é oferecida atualização.",
+      "vi": "Bản mới nhất không qua được kiểm tra chữ ký nên không có cập nhật nào được mời."
+    },
+    "Новее выпуск есть, но он не подтверждён подписью": {
+      "ru": "Новее выпуск есть, но он не подтверждён подписью",
+      "en": "A newer release exists, but its signature did not check out",
+      "zh": "有更新的版本，但其签名未通过校验",
+      "ar": "يوجد إصدار أحدث لكن توقيعه لم يتحقّق",
+      "es": "Existe una versión más nueva, pero su firma no se pudo verificar",
+      "pt": "Existe uma versão mais recente, mas a assinatura não foi confirmada",
+      "vi": "Có bản mới hơn nhưng chữ ký không kiểm tra được"
     }
   }
 }

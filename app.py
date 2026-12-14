@@ -425,7 +425,7 @@ class Studio:
         def task():
             try:
                 cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
-                result=x.release_check(cfg.get('github_repository',''))
+                result=x.update_check(cfg.get('github_repository',''))
             except Exception as exc:
                 result={'status':'check_failed','newer':False,'current':c.VERSION,'error':str(exc)[:300]}
             with self._lock:

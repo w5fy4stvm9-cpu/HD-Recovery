@@ -159,13 +159,13 @@ class UpdateChecks(unittest.TestCase):
         self.assertEqual(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))['github_repository'],self.REPO)
     def test_background_update_does_not_change_recovery_state(self):
         s=Studio();p=Mock();s._plan=p;s._busy=True
-        with patch.object(x,'release_check',return_value={'status':'update_available','newer':True,'latest':'v1.2.3'}):
+        with patch.object(x,'update_check',return_value={'status':'update_available','newer':True,'verified':True,'signed_by':'primary','latest':'v1.2.3'}):
             self.assertTrue(s.check_updates()['ok'])
             for _ in range(100):
                 if not s._update_checking:break
                 time.sleep(.01)
             self.assertIs(s._plan,p);self.assertTrue(s._busy);self.assertTrue(s.state()['tools']['updates']['newer'])
-        with patch.object(x,'release_check',side_effect=OSError('offline')):
+        with patch.object(x,'update_check',side_effect=OSError('offline')):
             self.assertTrue(s.check_updates()['ok'])
             for _ in range(100):
                 if not s._update_checking:break

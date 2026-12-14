@@ -489,6 +489,27 @@ def release_check(repo):
     version,stable,tag=max(candidates)
     return {'latest':tag,'current':c.VERSION,'newer':version>current,'prerelease':not stable,'status':'update_available' if version>current else 'up_to_date','page':base+'/tag/'+tag,'note':t('Обновление только вручную. Перед установкой проверьте подпись издателя и контрольную сумму.')}
 
+def update_check(repo,key_set_path=None):
+    """The listing, then the release signature, then the answer the badge may use.
+
+    A release can only advertise itself when its checksums are signed by a key this
+    build ships. Anything else is reported as unverified and not as newer, so an
+    unsigned or wrongly signed release cannot put a badge on a technician's screen.
+    The failure is returned, never raised: a failed update check is not something a
+    technician needs to see at launch.
+    """
+    result=release_check(repo)
+    if not result.get('newer'):return result
+    try:
+        _text,role=verified_release_sums(result['latest'],key_set_path)
+    except Exception as exc:  # noqa: BLE001 - the caller shows silence, not a traceback
+        result.update({'newer':False,'verified':False,'signed_by':None,
+                       'status':'unverified_release','verify_error':str(exc)[:200],
+                       'note':t('Последний выпуск не прошёл проверку подписи, поэтому обновление не предлагается.')})
+        return result
+    result.update({'verified':True,'signed_by':role})
+    return result
+
 ENGINE_ASSET='HDRecovery-engine.zip'
 
 def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):

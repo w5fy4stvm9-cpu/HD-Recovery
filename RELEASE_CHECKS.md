@@ -1,6 +1,6 @@
-# HD Recovery 1.14.0 — validation
+# HD Recovery 1.15.0 — validation
 
-## 1.14.0 — a system log you can read while the phone runs, and a serial panel that explains its silence
+## 1.15.0 — an update badge that a forged release cannot earn
 
 - 352 source unittest tests passed on Linux: the 1.11.13 set plus the checks that keep
   every returned sentence in the catalogue, the errors page answering a query that matches
