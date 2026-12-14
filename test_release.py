@@ -213,9 +213,12 @@ class TestEnginePayloadConfig(unittest.TestCase):
     to pass without one, and without the hash the release is expected to carry.
     """
 
-    def test_the_payload_size_and_hash_are_recorded(self):
+    def test_the_payload_size_is_recorded(self):
+        # Only the size lives here: the Settings sentence needs it before any download.
+        # The hash is not duplicated into the repo, because a second copy of a hash that
+        # the release itself publishes can only rot. SHA256SUMS.txt is the source of truth.
         import json
         cfg = json.loads((c.BASE / 'release_config.json').read_text(encoding='utf-8'))
         self.assertIsInstance(cfg.get('engine_bytes'), int)
         self.assertGreater(cfg['engine_bytes'], 1_000_000)
-        self.assertRegex(cfg.get('engine_sha256', ''), r'^[0-9a-f]{64}$')
+        self.assertNotIn('engine_sha256', cfg)
