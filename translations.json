@@ -11395,6 +11395,38 @@
       "es": "Se detuvo en la etapa «{phase}»: {error}. Pulse «Preparar / comprobar» otra vez o revise la conexión.",
       "pt": "Parou na etapa «{phase}»: {error}. Pressione «Preparar / verificar» novamente ou verifique a ligação.",
       "vi": "Dừng ở bước «{phase}»: {error}. Hãy nhấn «Chuẩn bị / kiểm tra» lần nữa hoặc kiểm tra kết nối."
+    },
+    "Собрать движок из исходников": {
+      "en": "Build the engine from source",
+      "zh": "从源码构建引擎",
+      "ar": "بناء المحرّك من المصدر",
+      "es": "Compilar el motor desde el código fuente",
+      "pt": "Compilar o motor a partir do código-fonte",
+      "vi": "Biên dịch bộ máy từ mã nguồn"
+    },
+    "Собрать движок из исходников? Приложение установит MSYS2 через winget, скачает исходники и соберёт движок. Это около часа и нужен интернет. Отключите телефон на время сборки.": {
+      "en": "Build the engine from source? The app installs MSYS2 through winget, downloads the source and compiles the engine. That takes about an hour and needs internet. Disconnect the phone while it builds.",
+      "zh": "从源码构建引擎？应用会通过 winget 安装 MSYS2，下载源码并编译引擎。这大约需要一小时，并且需要联网。构建期间请断开手机。",
+      "ar": "بناء المحرّك من المصدر؟ سيثبّت التطبيق MSYS2 عبر winget، وينزّل المصدر ويجمّع المحرّك. يستغرق ذلك نحو ساعة ويلزم الإنترنت. افصل الهاتف أثناء البناء.",
+      "es": "¿Compilar el motor desde el código fuente? La aplicación instala MSYS2 mediante winget, descarga el código y compila el motor. Eso tarda aproximadamente una hora y necesita internet. Desconecte el teléfono durante la compilación.",
+      "pt": "Compilar o motor a partir do código-fonte? A aplicação instala o MSYS2 através do winget, transfere o código e compila o motor. Isso demora cerca de uma hora e precisa de internet. Desligue o telefone durante a compilação.",
+      "vi": "Biên dịch bộ máy từ mã nguồn? Ứng dụng sẽ cài MSYS2 qua winget, tải mã nguồn và biên dịch bộ máy. Việc này mất khoảng một giờ và cần internet. Hãy ngắt kết nối điện thoại trong lúc biên dịch."
+    },
+    "Готовый движок скачать не удалось: {error}. Сборку из исходников можно запустить отдельно.": {
+      "en": "The prepared engine could not be downloaded: {error}. The build from source can be started separately.",
+      "zh": "无法下载已准备好的引擎：{error}。可以从源码构建单独启动。",
+      "ar": "تعذّر تنزيل المحرّك الجاهز: {error}. يمكن بدء البناء من المصدر على حدة.",
+      "es": "No se pudo descargar el motor preparado: {error}. La compilación desde el código fuente puede iniciarse por separado.",
+      "pt": "Não foi possível transferir o motor preparado: {error}. A compilação a partir do código-fonte pode ser iniciada em separado.",
+      "vi": "Không tải được bộ máy đã chuẩn bị: {error}. Có thể khởi động việc biên dịch từ mã nguồn riêng."
+    },
+    "Сборка движка из исходников": {
+      "en": "Building the engine from source",
+      "zh": "正在从源码构建引擎",
+      "ar": "بناء المحرّك من المصدر",
+      "es": "Compilando el motor desde el código fuente",
+      "pt": "A compilar o motor a partir do código-fonte",
+      "vi": "Đang biên dịch bộ máy từ mã nguồn"
     }
   }
 }

@@ -182,3 +182,29 @@ class TestDownloadProgress(unittest.TestCase):
         downloads = [s for s in seen if s['phase'] == 'download']
         self.assertTrue(downloads)
         self.assertTrue(all(s['total'] is None for s in downloads), downloads)
+
+
+class TestTheBuildIsNeverEnteredByItself(SetupBase):
+    def test_a_failed_download_offers_the_build_and_starts_nothing(self):
+        import extensions as x
+        self.studio._paths['engine'] = str(self.msys / 'home' / 'nothing-here')
+        with patch.object(x, 'engine_payload', side_effect=OSError('no network')):
+            self.studio._setup()
+        state = self.studio.state()
+        self.assertTrue(state['build_offered'])
+        names = [Path(s).name for s in self.spawns]
+        self.assertNotIn('winget', names)
+        self.assertNotIn('bash.exe', names)
+        self.assertFalse(self.studio._engine_ready)
+
+    def test_the_offer_clears_when_the_download_works(self):
+        make_engine(c.payload_engine())
+        self.studio._paths['engine'] = str(self.msys / 'home' / 'nothing-here')
+        self.studio._setup()
+        self.assertFalse(self.studio.state()['build_offered'])
+
+    def test_the_build_job_cannot_run_without_a_confirmation(self):
+        before = len(self.spawns)
+        result = self.studio.action('build_engine')
+        self.assertEqual(result, {'ok': False})
+        self.assertEqual(len(self.spawns), before)

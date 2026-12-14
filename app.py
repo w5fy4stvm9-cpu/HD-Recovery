@@ -70,7 +70,7 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
-        self._engine_progress=None
+        self._engine_progress=None;self._build_offered=False
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
@@ -110,7 +110,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -173,7 +173,18 @@ class Studio:
             self._clear();self._paths['log']=self._logs[index]['path'];self._evidence=None
         return self.action('analyse')
     def action(self,name):
-        jobs={'setup':('Подготовка движка',self._setup),'detect':('Проверка USB',self._detect),'logs':('Поиск журналов',self._find_logs),'analyse':('Анализ журнала',self._analyse),'find_ipsw':('Поиск IPSW',self._find_ipsw),'download':('Загрузка IPSW',self._download),'check':('Предварительная проверка',self._check),'auto':('Автоматическая диагностика',self._auto)}
+        jobs={'setup':('Подготовка движка',self._setup),'build_engine':('Сборка движка из исходников',self._build_engine),'detect':('Проверка USB',self._detect),'logs':('Поиск журналов',self._find_logs),'analyse':('Анализ журнала',self._analyse),'find_ipsw':('Поиск IPSW',self._find_ipsw),'download':('Загрузка IPSW',self._download),'check':('Предварительная проверка',self._check),'auto':('Автоматическая диагностика',self._auto)}
+        if name=='build_engine':
+            # Entered only by the technician's yes. What it installs, what it downloads and
+            # how long it takes come before anything starts, and a headless call is refused
+            # rather than quietly compiling.
+            if self._window is None:return {'ok':False}
+            prompt='Собрать движок из исходников? Приложение установит MSYS2 через winget, скачает исходники и соберёт движок. Это около часа и нужен интернет. Отключите телефон на время сборки.'
+            if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt)):return {'ok':False}
+            with self._lock:
+                if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+                self._clear()
+            return self._job('Сборка движка из исходников',self._build_engine)
         if name in ('setup','download') and self._window is not None:
             if name=='setup':
                 # Two sentences, one per thing: what will happen, and what it costs. The old
@@ -220,16 +231,19 @@ class Studio:
                 with self._lock:self._engine_progress={'phase':'done','state':'ok','files':count}
                 root=c.payload_engine()
                 detail=c.check_engine(root)
-                with self._lock:self._paths['engine']=str(root);self._engine_ready=True
+                with self._lock:self._paths['engine']=str(root);self._engine_ready=True;self._build_offered=False
                 self._write(self._tr('Готовый движок на месте: файлов {n}.',n=count),'ok')
                 ok=True
             except Exception as error:
                 with self._lock:
                     phase=(self._engine_progress or {}).get('phase','download')
                     self._engine_progress={**(self._engine_progress or {}),'phase':phase,'state':'failed','error':str(error)[:200]}
-                self._write(self._tr('Готовый движок скачать не удалось: {error}. Собираем из исходников.',error=str(error)[:200]),'warn')
+                    # The build is never entered by itself. A download that could not happen
+                    # only makes the offer, and the technician decides.
+                    self._build_offered=True
+                self._write(self._tr('Готовый движок скачать не удалось: {error}. Сборку из исходников можно запустить отдельно.',error=str(error)[:200]),'warn')
+                return
         if not ok:
-            self._build_engine()
             root=Path(self._paths['engine'])
             ok,detail=self._engine_ok(root)
             c.require(ok,detail or self._tr('Движок не готов. Нажмите «Подготовить движок».'))
