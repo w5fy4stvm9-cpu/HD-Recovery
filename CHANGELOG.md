@@ -1,3 +1,26 @@
+## 1.16.0 - December 14, 2026
+
+A page that shows the part serial numbers the phone itself reports, on the iOS versions
+that still report them, and says plainly where it stops.
+
+- New Parts page: one row per part the phone names, with the serial exactly as the phone
+  reported it. It never says a part is original or replaced: that verdict needs the
+  manufacturer's factory archive, which this program does not have and cannot build from
+  the phone, so the words do not appear anywhere in the page or the notes.
+- iOS 17.4 and later return nothing for this request: the phone answers
+  MobileGestaltDeprecated, and the page says that in those words instead of showing an
+  empty table. The request itself is one diagnostics_relay query, and nothing is written
+  to the phone.
+- A part the phone does not name is stated in one sentence under the table, and a phone
+  that answers nothing at all gets one line saying so, rather than a row of empty cells
+  for every part.
+- The first visit to a phone is remembered locally, keyed to its UDID, so a later visit
+  can say a serial is not the one seen before and print the old serial with the date it
+  was read. Nothing about a part leaves the computer.
+- The identity card on the overview points at Settings, General, About, Parts and Service
+  History, where iOS shows its own verdict, and says that this program does not read that
+  screen.
+
 ## 1.15.0 - December 14, 2026
 
 The update badge now has to earn itself: a release can only advertise to a
