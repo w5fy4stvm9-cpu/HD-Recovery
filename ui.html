@@ -1041,9 +1041,9 @@ function partsRowState(r,part){
   const c=(r&&r.compare&&r.compare[part])||null;
   if(!c)return {text:T('Телефон не сообщил'),tone:''};
   if(c.state==='not_reported')return {text:T('Телефон не сообщил'),tone:''};
-  if(c.state==='first')return {text:T('Первый раз на этом стенде'),tone:''};
+  if(c.state==='first')return {text:T('Впервые'),tone:''};
   if(c.state==='same')return {text:T('Не изменился'),tone:'good'};
-  return {text:T('Не совпадает с тем, что видели {date}').replace('{date}',(c.seen||'').slice(0,10)),tone:'warn'};
+  return {text:T('Не совпадает: было {serial} ({date})').replace('{serial}',c.before||'—').replace('{date}',(c.when||c.seen||'').slice(0,10)),tone:'warn'};
 }
 function renderParts(r){
   const state=document.querySelector('[data-parts-state]');const box=document.querySelector('[data-parts-rows]');

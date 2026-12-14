@@ -12160,14 +12160,23 @@
       "pt": "Sem alterações",
       "vi": "Không đổi"
     },
-    "Не совпадает с тем, что видели {date}": {
-      "ru": "Не совпадает с тем, что видели {date}",
-      "en": "Not the serial we saw on {date}",
-      "zh": "与 {date} 看到的序列号不同",
-      "ar": "ليس الرقم التسلسلي الذي رأيناه في {date}",
-      "es": "No es el número que vimos el {date}",
-      "pt": "Não é o número que vimos em {date}",
-      "vi": "Không phải số đã thấy ngày {date}"
+    "Не совпадает: было {serial} ({date})": {
+      "ru": "Не совпадает: было {serial} ({date})",
+      "en": "Not the serial we saw: it was {serial} ({date})",
+      "zh": "不一致：当时为 {serial}（{date}）",
+      "ar": "ليس الرقم التسلسلي الذي رأيناه: كان {serial} ({date})",
+      "es": "No es el número que vimos: era {serial} ({date})",
+      "pt": "Não é o número que vimos: era {serial} ({date})",
+      "vi": "Không phải số đã thấy: trước đó là {serial} ({date})"
+    },
+    "Впервые": {
+      "ru": "Впервые",
+      "en": "First seen",
+      "zh": "首次",
+      "ar": "أول مرة",
+      "es": "Primera vez",
+      "pt": "Primeira vez",
+      "vi": "Lần đầu"
     },
     "Заключение «оригинальная» или «заменённая» требует заводского архива производителя: этой программе он недоступен.": {
       "ru": "Заключение «оригинальная» или «заменённая» требует заводского архива производителя: этой программе он недоступен.",

@@ -98,24 +98,30 @@ def rows(values):
 def compare(current, previous):
     """Per part: first sighting, unchanged, changed since a date, or not reported now.
 
-    `previous` is {'seen': iso date, 'serials': {part: serial}}. A part with no earlier
-    record is 'first'. A part the phone did not report now is 'not_reported' and its
-    earlier serial is kept, so a later visit can still compare against it.
+    `previous` is {'seen': first iso date, 'last': last iso date, 'serials': {part: serial}}.
+    A part with no earlier record is 'first'. A part the phone did not report now is
+    'not_reported' and its earlier serial is kept, so a later visit can still compare
+    against it. 'when' is the date of the visit whose serials were compared, and
+    'before' is that serial, so the page can print what it changed from.
     """
     seen = (previous or {}).get('seen') or ''
+    # The serials below are the ones the last visit wrote, so the date that goes with
+    # them is that visit's, not the first one. Showing the first date next to a serial
+    # read later would date a value that was never seen then.
+    when = (previous or {}).get('last') or seen
     before = (previous or {}).get('serials') or {}
     out = {}
     for part, key in PARTS:
         now = (current or {}).get(key, '')
         then = before.get(part, '')
         if not now:
-            out[part] = {'state': 'not_reported', 'seen': seen, 'before': then or None}
+            out[part] = {'state': 'not_reported', 'seen': seen, 'when': when, 'before': then or None}
         elif not then:
-            out[part] = {'state': 'first', 'seen': seen, 'before': None}
+            out[part] = {'state': 'first', 'seen': seen, 'when': when, 'before': None}
         elif now == then:
-            out[part] = {'state': 'same', 'seen': seen, 'before': then}
+            out[part] = {'state': 'same', 'seen': seen, 'when': when, 'before': then}
         else:
-            out[part] = {'state': 'changed', 'seen': seen, 'before': then}
+            out[part] = {'state': 'changed', 'seen': seen, 'when': when, 'before': then}
     return out
 
 
