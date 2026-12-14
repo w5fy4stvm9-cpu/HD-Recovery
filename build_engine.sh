@@ -69,7 +69,9 @@ if git apply --check "$PATCH"; then git apply "$PATCH"; else git apply --reverse
 # line. Proven here by turning restore.c into CRLF and watching the plain apply fail with the
 # same message the Windows run produced, then pass with this flag.
 if git apply --ignore-whitespace --check "$OURS"; then git apply --ignore-whitespace "$OURS"; else git apply --reverse --ignore-whitespace --check "$OURS"; fi
-git diff --check
+# cr-at-eol: the runner checks the tree out with CRLF, so every added line ends in a
+# carriage return and the default rule would call the whole patch trailing whitespace.
+git -c core.whitespace=cr-at-eol diff --check
 ./autogen.sh --prefix="$PREFIX"
 make -j4 && make install
 "$PREFIX/bin/idevicerestore.exe" --version
