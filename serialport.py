@@ -134,7 +134,11 @@ class Port:
         dcb = DCB()
         dcb.DCBlength = ctypes.sizeof(DCB)
         if not kernel.GetCommState(self._handle, ctypes.byref(dcb)):
-            raise PortError('port_failed', self.name, ctypes.get_last_error())
+            # A COM name that no driver answers can get this far: CreateFile succeeds and
+            # the handle is refused here with ERROR_INVALID_HANDLE. Found by the Windows
+            # smoke path, which is the only place this call has ever run.
+            code = ctypes.get_last_error()
+            raise PortError(describe_error(code), self.name, code)
         # Remember what the lines were doing, so the page can say what it found.
         self.lines_left = {'dtr': bool(dcb.flags & (1 << 4)), 'rts': bool(dcb.flags & (1 << 12))}
         # If the port already carries the format and speed he asked for, do not write the
@@ -165,7 +169,8 @@ class Port:
         # fDtrControl (bits 4-5) and fRtsControl (bits 12-13) are deliberately untouched.
         dcb.flags = flags
         if not kernel.SetCommState(self._handle, ctypes.byref(dcb)):
-            raise PortError('port_failed', self.name, ctypes.get_last_error())
+            code = ctypes.get_last_error()
+            raise PortError(describe_error(code), self.name, code)
         kernel.SetupComm(self._handle, 1 << 16, 1 << 12)
         self._set_timeouts(kernel, ctypes)
 
