@@ -1,4 +1,48 @@
-# HD Recovery 1.15.0 — validation
+# HD Recovery 1.16.0 — validation
+
+## 1.16.0 — the parts page, and a read that parses what the tool prints
+
+- New Parts page: the serial numbers the phone reports for its own parts, one row per part
+  it names, and one sentence naming the parts it did not. No verdict of original or
+  replaced appears in the page, the catalogue or the release notes: that verdict needs the
+  manufacturer's factory archive and this program does not have one.
+- Two defects in that read were found and fixed before the release. The tool prints an XML
+  property list, and the parser read one "Key: value" per line, so on a phone that had
+  answered perfectly the page would have said the phone reported nothing; the parser now
+  reads the plist and a test pins the deprecated plist, a numeric value under one of our
+  keys, and output that is not a plist. The telephoto and ultra-wide keys were spelled the
+  wrong way round, which the phone does not answer, so those two serials could never have
+  appeared; both now use the published spelling and a test pins it.
+- 566 source unittest tests passed on Linux, including 20 for the parts read.
+- PARTS_VERSIONS.md carries the per-version table with a source on every row: 17.4 and
+  later return MobileGestaltDeprecated and nothing else; 17.0 to 17.3 and earlier answer
+  with the keys the phone has; the older IORegistry routes closed at iOS 9.1 and later. It
+  also records what no source tells us: which parts answer on which model is unpublished,
+  so the page reports what came back instead of predicting it.
+- Reproducibility proved before publishing, on the branch, run 49375550621: "IDENTICAL:
+  the two builds produced the same bytes" (8,472,409 bytes each, digests 0abbd97f… and
+  8f553eed…). The exe is still not claimed reproducible; its integrity is the signed
+  checksums.
+- Release run 49377493759 on main built the engine, the exe and the setup, ran the
+  Windows smoke path (ports: COM2, adapters: none on this runner, windows smoke: ok), and
+  passed acceptance: packaged self-test ok/frozen/nt/1.16.0, every file in SHA256SUMS.txt
+  present and hashing correctly, 20 pages and no support page, every declared language
+  carrying every string, 16 checks left for a person in the order of WINDOWS_VALIDATION.md.
+  minisign verified the checksums twice in the run: once before publishing, once after by
+  downloading the published files.
+- Verified again from outside after publishing: HDRecovery.exe 15,601,801 bytes sha256
+  bc769e8bb86e629149b7773da85a6118acea6251be1ae421ece8995b9e637533; HDRecovery_Setup.exe
+  17,503,800 bytes sha256 47fb2f9a845477ca1ce3e0d71f61e4f033e6926d19611649463301b3edeab6be;
+  HDRecovery-engine.zip 8,503,795 bytes sha256
+  1348c9000414496548113886901f0bf0299cae5c9fb4e1da5cabdb8a5a88626d. minisign 2.0.1
+  printed "Signature and comment signature verified", trusted comment "hd-recovery v1.16.0
+  2026-12-14T20:00:30Z", against the published key RWQZy+InLR6ew8bFltFpxeTip7TAShHDAcy5IeoHlnJtR3S+BC+N3gcS.
+- Published as a prerelease by the workflow and promoted to latest by hand after those
+  files were downloaded and checked, which is the order build.yml requires.
+- Still not validated here: the parts read against a real iPhone (no phone on the bench and
+  a phone cannot be simulated for this), a real iPhone restore, Apple USB, a native WebView2
+  window on Windows, and clean install/uninstall on a technician's PC.
+
 
 ## 1.15.0 — an update badge that a forged release cannot earn
 
