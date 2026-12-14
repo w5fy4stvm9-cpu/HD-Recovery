@@ -34,7 +34,13 @@ def run_selftest(output: Path):
                    ('error_codes.json',errorcodes.DATA),('checkpoints.json',logcheck.DATA),
                    ('panic_sensors.json',panicsensors.DATA),('panic_sensors_i18n.json',panic_terms.TERMS)]
         for name,path in resources:
-            c.require(Path(path).stat().st_size>0,'Missing resource: '+name)
+            # A missing file must read as a sentence in the report, not as a traceback from
+            # stat(): this is the check that exists to say a table did not ship.
+            try:
+                size=Path(path).stat().st_size
+            except OSError:
+                size=0
+            c.require(size>0,'Missing resource: '+name)
         report['checks']['resources']=True
         import errorcodes, logcheck
         c.require(bool(errorcodes.lookup('4013','en')['codes']),'Error code data does not answer')

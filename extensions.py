@@ -173,6 +173,10 @@ class DeviceReadError(ValueError):
 TRUST_WORDS=re.compile(r'has not trusted|invalidhostid|userdeniedpairing|denied pairing|not paired',re.I)
 LOCK_WORDS=re.compile(r'please unlock|unlock your device|passcode|password protected',re.I)
 LOCKDOWN_CODE=re.compile(r'lockdownd, error code (-?\d+)')
+# Read from libimobiledevice's own lockdown.h at a7c6a13, not guessed: these are the
+# constants the tool prints as a number. A locked screen and a refused pairing are two
+# different things to tell a technician, so they are two different sentences.
+LOCKDOWN_STATES={-17:'locked',-18:'untrusted',-19:'untrusted',-20:'untrusted',-21:'untrusted',-4:'untrusted'}
 
 DETAIL_KEYS=(('name','DeviceName'),('product','ProductType'),('version','ProductVersion'),
              ('build','BuildVersion'),('serial','SerialNumber'))
@@ -190,6 +194,12 @@ def device_details(root):
     rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid],c.env_for(root),30)
     text=(out or '').strip()
     if rc!=0:
+        found=LOCKDOWN_CODE.search(text)
+        by_code=LOCKDOWN_STATES.get(int(found.group(1))) if found else None
+        if by_code=='locked':
+            raise DeviceReadError(t('Телефон заблокирован: разблокируйте экран и повторите. Пока экран заблокирован, телефон не отдаёт свои данные.'),'locked')
+        if by_code=='untrusted':
+            raise DeviceReadError(t('Телефон не доверяет этому компьютеру. Разблокируйте его и нажмите «Доверять» в запросе на экране.'),'untrusted')
         if LOCK_WORDS.search(text):
             raise DeviceReadError(t('Телефон заблокирован: разблокируйте экран и повторите. Пока экран заблокирован, телефон не отдаёт свои данные.'),'locked')
         if TRUST_WORDS.search(text):

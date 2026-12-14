@@ -60,6 +60,26 @@ class Details(unittest.TestCase):
         self.assertIn('заблокирован', str(caught.exception))
         self.assertEqual(getattr(caught.exception, 'code', ''), 'locked')
 
+    def test_a_locked_screen_is_recognised_from_the_lockdown_code(self):
+        # -17 is LOCKDOWN_E_PASSWORD_PROTECTED in libimobiledevice's lockdown.h.
+        with self.assertRaises(ValueError) as caught:
+            self.read('ERROR: Could not connect to lockdownd, error code -17', rc=1)
+        self.assertEqual(getattr(caught.exception, 'code', ''), 'locked')
+
+    def test_a_refused_pairing_is_recognised_from_its_code(self):
+        # -18 is LOCKDOWN_E_USER_DENIED_PAIRING, -21 LOCKDOWN_E_INVALID_HOST_ID.
+        for code in ('-18', '-21'):
+            with self.assertRaises(ValueError) as caught:
+                self.read('ERROR: Could not connect to lockdownd, error code '+code, rc=1)
+            self.assertEqual(getattr(caught.exception, 'code', ''), 'untrusted')
+
+    def test_a_bare_lockdown_error_is_not_called_a_trust_problem(self):
+        # -8 is LOCKDOWN_E_MUX_ERROR: a cable, not a pairing. The words and the code are kept.
+        with self.assertRaises(ValueError) as caught:
+            self.read('ERROR: Could not connect to lockdownd, error code -8', rc=1)
+        self.assertEqual(getattr(caught.exception, 'code', ''), 'unavailable')
+        self.assertIn('-8', str(caught.exception))
+
     def test_any_other_refusal_keeps_the_phones_own_words(self):
         with self.assertRaises(ValueError) as caught:
             self.read('ERROR: something the phone said', rc=1)

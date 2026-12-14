@@ -356,21 +356,25 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - The device card says why it has nothing to show, instead of staying empty. Four different things used to look identical: the engine is not prepared, no phone is seen, the phone is in Normal mode and the read has not landed yet, and the phone refused the read. Each has its own sentence now, and the rows stay on the card as dashes.
-          - A phone that was locked, or had not trusted this computer yet, is read again on its own. The failure used to be remembered as the answer, so unlocking the phone made no difference until the mode changed. It is now retried, at most every ten seconds, and the card fills without pressing anything.
-          - The refusal is taken from the phone's own words rather than from our own translated text, so a locked phone and an untrusted one are named correctly in every language. Before this, only the Russian build could tell them apart.
-          - The phone's identity is read in one call instead of one call per field.
-          - A phone in Normal mode can be sent to Recovery Mode from the card. The button is enabled only when a phone is actually in Normal mode, asks first and says what will happen, and reports the reason it failed: no phone, more than one phone, not trusted, or the tool's own answer.
-          - The mode is named once. It sits under the drawing of the phone in English ("Waiting Phone", "Connecting", "Recovery Mode", "DFU Mode", "Normal Mode"); the headline above it carries the phone's own name, or says the phone is connected. The pill beside it is a connection indicator with a USB mark, not a second copy of the mode.
+          - This replaces 1.12.6, which is withdrawn. That build was packaged without four of the tables the program reads, so the device card could never fill and the device names and iBoot codes had nothing to look in. The four tables ship in this one, and the self-test now names every table by the module that opens it, so a table cannot be left out of the package quietly again.
+          - The device card says why it has nothing to show, instead of staying empty: the engine is not prepared, no phone is seen, the phone is in Normal mode and the read has not landed, or the phone refused the read. Each has its own sentence, and the rows stay on the card as dashes.
+          - A phone that was locked, or had not trusted this computer yet, is read again on its own, every ten seconds. The failure used to be remembered as the answer, so unlocking the phone made no difference until the mode changed.
+          - A locked screen and a refused pairing are told apart from the code the tool prints, and each says what to do on the phone. Any other failure keeps the tool's own words and the code, rather than being reported as a trust problem.
+          - A failed engine download now ends as a failure instead of reporting that the operation completed, and it is tried three times, because the download server can serve a stale answer for a few minutes after an update.
+          - The phone's identity is read in one call instead of one call per field, and the battery cycle row says why it is a dash.
+          - A phone in Normal mode can be sent to Recovery Mode from the card. The button is enabled only when a phone is actually in Normal mode, asks first, and reports the reason it failed.
+          - The mode is named once, under the drawing of the phone, in English: "Waiting Phone", "Connecting", "Recovery Mode", "DFU Mode", "Normal Mode". The headline carries the phone's own name, and the pill beside it is a connection indicator with a USB mark.
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - بطاقة الجهاز تقول لماذا لا تُظهر شيئًا بدل أن تبقى فارغة. أربعة أسباب مختلفة كانت تبدو واحدة: المحرّك غير مُهيّأ، أو لا يُرى هاتف، أو الهاتف في الوضع العادي ولم تُقرأ بياناته بعد، أو رفض الهاتف القراءة. لكل سبب جملته الآن، وتبقى الصفوف على البطاقة بشرطة.
-          - الهاتف الذي كان مقفلًا أو لم يثق بهذا الكمبيوتر بعد يُقرأ من جديد تلقائيًا. كان الفشل يُحفظ كأنه الجواب، فلم يكن إزالة القفل تُغيّر شيئًا حتى يتغيّر الوضع. الآن تُعاد المحاولة، كل عشر ثوانٍ على الأكثر، وتمتلئ البطاقة دون الضغط على شيء.
-          - يُؤخذ الرفض من كلمات الهاتف نفسه لا من نصّنا المترجم، فيُسمّى الهاتف المقفل وغير الموثوق بشكل صحيح في كل لغة. قبل ذلك لم تكن تفرّق بينهما إلا النسخة الروسية.
-          - تُقرأ هوية الهاتف بنداء واحد بدل نداء لكل حقل.
-          - يمكن إرسال هاتف في الوضع العادي إلى Recovery Mode من البطاقة. الزر مُتاح فقط عندما يكون هناك هاتف فعلًا في الوضع العادي، ويسأل أولًا ويقول ما سيحدث، ويذكر سبب الفشل: لا هاتف، أو أكثر من هاتف، أو لا ثقة، أو جواب الأداة نفسه.
-          - اسم الوضع يُذكر مرة واحدة. هو تحت رسم الهاتف بالإنجليزية ("Waiting Phone" و"Connecting" و"Recovery Mode" و"DFU Mode" و"Normal Mode")، والعنوان أعلاه يحمل اسم الهاتف نفسه أو يقول إن الهاتف موصول. والشارة بجانبه مؤشر اتصال بعلامة USB، وليست نسخة ثانية من اسم الوضع.
+          - هذه النسخة تحلّ محل 1.12.6 المسحوبة. تلك النسخة حُزمت دون أربعة جداول يقرأها البرنامج، فلم تكن بطاقة الجهاز تمتلئ أبدًا، ولم يكن لدى أسماء الأجهزة وأكواد iBoot ما تبحث فيه. الجداول الأربعة موجودة في هذه النسخة، والفحص الذاتي صار يسمّي كل جدول من الوحدة التي تفتحه، فلا يُترك جدول خارج الحزمة بصمت مرة أخرى.
+          - بطاقة الجهاز تقول لماذا لا تُظهر شيئًا بدل أن تبقى فارغة: المحرّك غير مُهيّأ، أو لا يُرى هاتف، أو الهاتف في الوضع العادي ولم تُقرأ بياناته بعد، أو رفض الهاتف القراءة. لكل سبب جملته، وتبقى الصفوف على البطاقة بشرطة.
+          - الهاتف الذي كان مقفلًا أو لم يثق بهذا الكمبيوتر بعد يُقرأ من جديد تلقائيًا كل عشر ثوانٍ. كان الفشل يُحفظ كأنه الجواب، فلم يكن إزالة القفل يُغيّر شيئًا حتى يتغيّر الوضع.
+          - يُفرَّق بين الشاشة المقفلة والاقتران المرفوض من الرمز الذي تطبعه الأداة، ويقول كل منهما ما يجب فعله على الهاتف. وأي فشل آخر يحتفظ بكلمات الأداة نفسها وبالرمز، بدل أن يُبلَّغ عنه كمشكلة ثقة.
+          - تنزيل المحرّك الذي فشل ينتهي الآن كفشل بدل أن يُبلَّغ عن العملية بأنها تمّت، ويُعاد ثلاث مرات، لأن خادم التنزيل قد يعطي جوابًا قديمًا لدقائق بعد التحديث.
+          - تُقرأ هوية الهاتف بنداء واحد بدل نداء لكل حقل، وصف دورات البطارية يقول لماذا هو شرطة.
+          - يمكن إرسال هاتف في الوضع العادي إلى Recovery Mode من البطاقة. الزر مُتاح فقط عندما يكون هناك هاتف فعلًا في الوضع العادي، ويسأل أولًا، ويذكر سبب الفشل.
+          - اسم الوضع يُذكر مرة واحدة، تحت رسم الهاتف، بالإنجليزية: "Waiting Phone" و"Connecting" و"Recovery Mode" و"DFU Mode" و"Normal Mode". والعنوان أعلاه يحمل اسم الهاتف نفسه، والشارة بجانبه مؤشر اتصال بعلامة USB.
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
           # A release cut by hand is a prerelease unless the caller says otherwise: a
