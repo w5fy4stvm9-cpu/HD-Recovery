@@ -79,25 +79,36 @@ jobs:
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
           $env:MSYSTEM = 'CLANG64'
-          & $bash -lc @'
+          $repo = ($env:GITHUB_WORKSPACE -replace '\\','/')
+          & $bash -lc @"
           set -uo pipefail
-          cd frs
-          mkdir -p build && cd build
-          cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release 2>&1 | tail -40
-          echo "configure_rc=$?"
-          '@
+          # A login shell starts in HOME, not in the workspace, and the first run of
+          # this spike proved it: cmake was run against /home/runneradmin, found no
+          # CMakeLists.txt, and the step still reported success because its output
+          # went through a pipe. The path is explicit now and the exit code decides.
+          cd '$repo/frs' || { echo "FAILED: cannot enter the futurerestore tree"; exit 1; }
+          mkdir -p build && cd build || exit 1
+          if cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release > /tmp/configure.log 2>&1; then
+            echo "configure OK"
+          else
+            echo "configure FAILED, last 40 lines:"; tail -40 /tmp/configure.log; exit 1
+          fi
+          "@
 
       - name: Build, keeping going so every failure is named
         shell: pwsh
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
           $env:MSYSTEM = 'CLANG64'
-          & $bash -lc @'
+          $repo = ($env:GITHUB_WORKSPACE -replace '\\','/')
+          & $bash -lc @"
           set -uo pipefail
-          cd frs/build
-          make -k -j4 2>&1 | tee /tmp/build.log | tail -60
-          echo "--- first errors ---"
-          grep -n -i -m 20 "error:\|undefined reference\|cannot find -l" /tmp/build.log || echo "no error line matched"
+          cd '$repo/frs/build' || { echo "FAILED: no build directory, configure did not run"; exit 1; }
+          make -k -j4 > /tmp/build.log 2>&1
+          echo "make exit: $?"
+          echo "--- errors ---"
+          grep -n -i -m 30 "error:\|undefined reference\|cannot find -l" /tmp/build.log || echo "no error line matched"
           echo "--- binary? ---"
-          find . -name 'futurerestore.exe' -o -name 'futurerestore' -type f | head
-          '@
+          found=\$(find . -name 'futurerestore.exe' -type f | head -1)
+          if [ -n "\$found" ]; then echo "BINARY $found"; ls -l "\$found"; else echo "NO BINARY"; tail -40 /tmp/build.log; exit 1; fi
+          "@
