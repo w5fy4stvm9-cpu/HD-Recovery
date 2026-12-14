@@ -126,3 +126,59 @@ class TestNoRawSpawnErrors(unittest.TestCase):
         text = str(caught.exception)
         self.assertIn('not-a-tool.exe', text)
         self.assertNotIn('WinError', text)
+
+
+class TestDownloadProgress(unittest.TestCase):
+    """The bar may only show what the server actually said."""
+
+    class Response:
+        def __init__(self, payload, length=True):
+            self.payload = payload
+            self.offset = 0
+            self.headers = {'Content-Length': str(len(payload))} if length else {}
+
+        def read(self, size=-1):
+            chunk = self.payload[self.offset:self.offset + (size if size > 0 else len(self.payload))]
+            self.offset += len(chunk)
+            return chunk
+
+        def __enter__(self): return self
+
+        def __exit__(self, *exc): return False
+
+    def run_with(self, length):
+        import extensions as x
+        payload = b'PK\x05\x06' + b'\x00' * 18
+        seen = []
+        import hashlib
+        digest = hashlib.sha256(payload).hexdigest()
+        sums = f'{digest}  {x.ENGINE_ASSET}\n'
+        responses = [self.Response(sums.encode()), self.Response(payload, length)]
+        def opener(req, timeout=None):
+            return responses.pop(0)
+        import tempfile
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        dest = Path(tmp.name) / 'engine'
+        (dest / 'deps/bin').mkdir(parents=True)
+        (dest / 'deps/bin/idevicerestore.exe').write_bytes(b'MZ')
+        with patch.object(x.zipfile, 'ZipFile', side_effect=ValueError('not a zip')):
+            with self.assertRaises(ValueError):
+                x.engine_payload('owner/repo', dest, opener=opener, progress=seen.append)
+        return seen
+
+    def test_the_phases_are_reported_with_bytes_and_a_total(self):
+        seen = self.run_with(True)
+        phases = [s['phase'] for s in seen]
+        self.assertIn('download', phases)
+        self.assertIn('verify', phases)
+        downloads = [s for s in seen if s['phase'] == 'download']
+        self.assertTrue(downloads[-1]['done'] > 0)
+        self.assertGreater(downloads[-1]['total'], 0)
+        self.assertEqual(downloads[-1]['done'], downloads[-1]['total'])
+
+    def test_no_stated_length_means_no_percentage(self):
+        seen = self.run_with(False)
+        downloads = [s for s in seen if s['phase'] == 'download']
+        self.assertTrue(downloads)
+        self.assertTrue(all(s['total'] is None for s in downloads), downloads)

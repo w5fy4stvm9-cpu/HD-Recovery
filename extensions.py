@@ -372,26 +372,48 @@ def release_check(repo):
 
 ENGINE_ASSET='HDRecovery-engine.zip'
 
-def engine_payload(repo,dest,opener=None,sums_text=None):
+def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
     """Download the prepared engine, check it against the release checksums, unpack it.
 
     Nothing is unpacked before the digest matches, and nothing is put in place until the
     unpack succeeded, so a dropped download can never leave a half engine that later
     looks prepared. Returns the number of files written.
+
+    `progress` is called with a dict as the work moves: the phase it is in, the bytes read
+    and the total when the server states one. A server that sends no length leaves the
+    total as None, and the caller must show bytes rather than invent a percentage.
     """
     c.require(bool(re.fullmatch(r'[\w.-]+/[\w.-]+',repo or '')),t('Не настроен репозиторий выпусков.'))
     base='https://github.com/'+repo+'/releases/latest/download/'
-    def fetch(url,limit):
+    def report(phase,done=0,total=None,**extra):
+        if progress:
+            progress({'phase':phase,'done':done,'total':total,**extra})
+    def fetch(url,limit,phase=None):
         req=urllib.request.Request(url,headers={'User-Agent':'HDRecovery/'+c.VERSION})
         with (opener or urllib.request.urlopen)(req,timeout=180) as response:
-            raw=response.read(limit+1)
-        c.require(len(raw)<=limit,t('Файл больше, чем выпуск может весить.'))
+            total=None
+            try:
+                length=response.headers.get('Content-Length')
+                total=int(length) if length and str(length).isdigit() else None
+            except (AttributeError,TypeError,ValueError): total=None
+            if phase: report(phase,0,total)
+            chunks=[];done=0
+            while True:
+                chunk=response.read(64*1024)
+                if not chunk: break
+                chunks.append(chunk);done+=len(chunk)
+                c.require(done<=limit,t('Файл больше, чем выпуск может весить.'))
+                if phase: report(phase,done,total)
+            raw=b''.join(chunks)
         return raw
+    report('sums')
     text=sums_text if isinstance(sums_text,str) else fetch(base+'SHA256SUMS.txt',64*1024).decode('utf-8','replace')
     want=sums_entry(text,ENGINE_ASSET)
     c.require(bool(want),t('В выпуске нет подготовленного движка.'))
-    raw=fetch(base+ENGINE_ASSET,512*1024*1024)
+    raw=fetch(base+ENGINE_ASSET,512*1024*1024,'download')
+    report('verify',len(raw),len(raw))
     c.require(hashlib.sha256(raw).hexdigest()==want,t('Контрольная сумма движка не совпала. Ничего не распаковано.'))
+    report('unpack',len(raw),len(raw))
     dest=Path(dest); staging=dest.parent/(dest.name+'.unpacking')
     if staging.exists():shutil.rmtree(staging)
     staging.mkdir(parents=True)

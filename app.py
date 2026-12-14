@@ -70,6 +70,7 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
+        self._engine_progress=None
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
@@ -109,7 +110,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -212,13 +213,20 @@ class Studio:
             try:
                 cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
                 self._write(self._tr('Скачиваем готовый движок.'))
-                count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine())
+                with self._lock:self._engine_progress={'phase':'download','done':0,'total':None,'state':'running'}
+                def progress(info):
+                    with self._lock:self._engine_progress={**info,'state':'running'}
+                count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress)
+                with self._lock:self._engine_progress={'phase':'done','state':'ok','files':count}
                 root=c.payload_engine()
                 detail=c.check_engine(root)
                 with self._lock:self._paths['engine']=str(root);self._engine_ready=True
                 self._write(self._tr('Готовый движок на месте: файлов {n}.',n=count),'ok')
                 ok=True
             except Exception as error:
+                with self._lock:
+                    phase=(self._engine_progress or {}).get('phase','download')
+                    self._engine_progress={**(self._engine_progress or {}),'phase':phase,'state':'failed','error':str(error)[:200]}
                 self._write(self._tr('Готовый движок скачать не удалось: {error}. Собираем из исходников.',error=str(error)[:200]),'warn')
         if not ok:
             self._build_engine()

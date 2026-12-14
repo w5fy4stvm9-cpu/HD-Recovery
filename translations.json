@@ -11347,6 +11347,54 @@
       "es": "La lista de aplicaciones no está disponible: ideviceinstaller no forma parte de esta compilación (GPL-2.0). El motor sí está listo, no hace falta prepararlo otra vez.",
       "pt": "A lista de aplicações não está disponível: o ideviceinstaller não faz parte desta compilação (GPL-2.0). O motor está pronto, não é preciso prepará-lo de novo.",
       "vi": "Danh sách ứng dụng không khả dụng: ideviceinstaller không thuộc bản dựng này (GPL-2.0). Bộ máy đã sẵn sàng, không cần chuẩn bị lại."
+    },
+    "Проверяем контрольную сумму.": {
+      "en": "Checking the checksum.",
+      "zh": "正在校验校验和。",
+      "ar": "جارٍ التحقق من البصمة.",
+      "es": "Comprobando la suma de verificación.",
+      "pt": "A verificar a soma de verificação.",
+      "vi": "Đang kiểm tra mã băm."
+    },
+    "Распаковываем.": {
+      "en": "Unpacking.",
+      "zh": "正在解压。",
+      "ar": "جارٍ فكّ الضغط.",
+      "es": "Descomprimiendo.",
+      "pt": "A descomprimir.",
+      "vi": "Đang giải nén."
+    },
+    "{done} из {total} МБ · {percent}%": {
+      "en": "{done} of {total} MB · {percent}%",
+      "zh": "{done} / {total} MB · {percent}%",
+      "ar": "{done} من {total} ميغابايت · {percent}%",
+      "es": "{done} de {total} MB · {percent}%",
+      "pt": "{done} de {total} MB · {percent}%",
+      "vi": "{done} trên {total} MB · {percent}%"
+    },
+    "Сервер не сообщил размер: {done} МБ": {
+      "en": "The server did not state a size: {done} MB so far",
+      "zh": "服务器未告知大小：已下载 {done} MB",
+      "ar": "لم يذكر الخادم حجمًا: {done} ميغابايت حتى الآن",
+      "es": "El servidor no indicó un tamaño: {done} MB hasta ahora",
+      "pt": "O servidor não indicou um tamanho: {done} MB até agora",
+      "vi": "Máy chủ không cho biết dung lượng: đã tải {done} MB"
+    },
+    "Готово: движок на месте, файлов {n}.": {
+      "en": "Done: the engine is in place, {n} files.",
+      "zh": "完成：引擎已就位，{n} 个文件。",
+      "ar": "تم: المحرّك في مكانه، {n} ملفًا.",
+      "es": "Listo: el motor está en su sitio, {n} archivos.",
+      "pt": "Concluído: o motor está no lugar, {n} ficheiros.",
+      "vi": "Xong: bộ máy đã sẵn sàng, {n} tệp."
+    },
+    "Остановилось на этапе «{phase}»: {error}. Нажмите «Подготовить / проверить» ещё раз или проверьте интернет.": {
+      "en": "It stopped at the \"{phase}\" stage: {error}. Press \"Prepare / check\" again, or check the connection.",
+      "zh": "在“{phase}”阶段停止：{error}。请再次按“准备 / 检查”，或检查网络连接。",
+      "ar": "توقف عند مرحلة «{phase}»: {error}. اضغط «تهيئة / تحقّق» مرة أخرى أو تحقّق من الاتصال.",
+      "es": "Se detuvo en la etapa «{phase}»: {error}. Pulse «Preparar / comprobar» otra vez o revise la conexión.",
+      "pt": "Parou na etapa «{phase}»: {error}. Pressione «Preparar / verificar» novamente ou verifique a ligação.",
+      "vi": "Dừng ở bước «{phase}»: {error}. Hãy nhấn «Chuẩn bị / kiểm tra» lần nữa hoặc kiểm tra kết nối."
     }
   }
 }
