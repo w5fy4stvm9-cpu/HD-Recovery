@@ -1,6 +1,6 @@
-# HD Recovery 1.12.9 — validation
+# HD Recovery 1.13.0 — validation
 
-## 1.12.9 — the card that says why, the tables that ship, and the hardened download path
+## 1.13.0 — signed releases, a reproducible engine, and a console an ordinary phone answers
 
 - 352 source unittest tests passed on Linux: the 1.11.13 set plus the checks that keep
   every returned sentence in the catalogue, the errors page answering a query that matches

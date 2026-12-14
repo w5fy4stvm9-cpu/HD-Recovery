@@ -1,3 +1,26 @@
+## 1.13.0 - December 14, 2026
+
+Signed releases, an engine archive that two builds reproduce byte for byte, and
+an iBoot console that only offers what an ordinary recovery device accepts.
+
+- Every release publishes SHA256SUMS.txt.minisig and hd-recovery.pub. The app
+  verifies that signature before it trusts any hash from the checksums, both
+  when it checks an installer and when it downloads the engine.
+- The app carries a primary and a standby release key. A release signed by the
+  standby must carry a new key set signed by that standby, and the app replaces
+  the whole set; a release signed by the primary changes nothing, so an old
+  release replayed later cannot hand out new keys. The standby private key is
+  deliberately not in CI, so rotating needs the owner's approval.
+- The engine archive is reproducible: two builds of one commit produce the same
+  bytes. SOURCE_DATE_EPOCH pins the build clock and the engine version listing no
+  longer prints file times.
+- The iBoot console offers setenv, getenv, saveenv and reboot, the four commands
+  libirecovery itself sends in recovery, and only in Recovery mode. Commands that
+  need a pwned device are gone from the panel.
+- Fixed: the installer check could never have succeeded. release_sums() raised
+  NameError on every call, so "verify installer" always ended in the checksums
+  error whatever file was chosen.
+
 ## 1.12.9 - December 14, 2026
 
 - The engine payload streams to a temporary file and is hashed as it arrives, instead of
