@@ -1,3 +1,17 @@
+## 1.17.1 - December 15, 2026
+
+Fixes to the panic page after the first real reports were read with it.
+
+- Long values in the report panel wrap instead of running off the right edge. The cause line
+  of a watchdog report is the case that showed it.
+- A row called Code printed the caller address a second time. The address now keeps its own
+  row, and no error code is claimed: these reports do not carry one.
+- Above the fields, a verdict in plain words, taken from the panic signature the log itself
+  states, with the matched part of the log quoted beside it. A watchdog report reads as the
+  system stopping responding and the phone shutting itself down, which is a software hang
+  and not a failed part. A report that fits no known pattern says there is no known match
+  rather than borrowing a sentence. No reading names a part or suggests replacing one.
+
 ## 1.17.0 - December 15, 2026
 
 The panic page now lists the reports and opens one, instead of sending a technician to a
