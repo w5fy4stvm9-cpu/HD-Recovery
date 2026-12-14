@@ -11588,13 +11588,13 @@
       "pt": "A consola iBoot funciona por USB apenas em Recovery. O telefone está agora em {mode}.",
       "vi": "Bảng điều khiển iBoot chỉ hoạt động qua USB ở Recovery. Điện thoại hiện ở {mode}."
     },
-    "Консоль работает по USB только в режимах Recovery и DFU. Команды, которых iBoot в этом режиме не знает, он отвергает сам, и его ответ показывается как есть. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.": {
-      "en": "This console works over USB only in Recovery and DFU. A command iBoot does not know in that mode is rejected by the phone itself, and its answer is shown as it came. This is not UART and not syscfg: the phone's serial console is not reachable from here.",
-      "zh": "此控制台仅通过 USB 在 Recovery 和 DFU 下工作。iBoot 在该模式下不认识的命令由手机本身拒绝，其回复原样显示。这不是 UART，也不是 syscfg：无法从这里访问手机的串口控制台。",
-      "ar": "هذا الكونسول يعمل عبر USB في وضعي Recovery و DFU فقط. الأمر الذي لا يعرفه iBoot في ذلك الوضع يرفضه الهاتف نفسه، ويُعرض رده كما جاء. هذا ليس UART وليس syscfg: لا يمكن الوصول إلى كونسول الهاتف التسلسلي من هنا.",
-      "es": "Esta consola funciona por USB solo en Recovery y DFU. Un comando que iBoot no conoce en ese modo lo rechaza el propio teléfono, y su respuesta se muestra tal como llegó. Esto no es UART ni syscfg: la consola serie del teléfono no es accesible desde aquí.",
-      "pt": "Esta consola funciona por USB apenas em Recovery e DFU. Um comando que o iBoot não conhece nesse modo é recusado pelo próprio telefone, e a resposta é mostrada como chegou. Isto não é UART nem syscfg: a consola série do telefone não é acessível daqui.",
-      "vi": "Bảng điều khiển này chỉ hoạt động qua USB ở Recovery và DFU. Lệnh mà iBoot không biết trong chế độ đó do chính điện thoại từ chối, và câu trả lời được hiển thị nguyên văn. Đây không phải UART và không phải syscfg: không thể truy cập bảng điều khiển nối tiếp của điện thoại từ đây."
+    "Консоль работает по USB только в режиме Recovery. Команды, которых iBoot в этом режиме не знает, он отвергает сам, и его ответ показывается как есть. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.": {
+      "en": "This console works over USB in Recovery only. A command iBoot does not know in that mode is rejected by the phone itself, and its answer is shown as it came. This is not UART and not syscfg: the phone's serial console is not reachable from here.",
+      "zh": "此控制台仅通过 USB 在 Recovery 下工作。iBoot 在该模式下不认识的命令由手机本身拒绝，其回复原样显示。这不是 UART，也不是 syscfg：无法从这里访问手机的串口控制台。",
+      "ar": "هذا الكونسول يعمل عبر USB في وضع Recovery فقط. الأمر الذي لا يعرفه iBoot في ذلك الوضع يرفضه الهاتف نفسه، ويُعرض رده كما جاء. هذا ليس UART وليس syscfg: لا يمكن الوصول إلى كونسول الهاتف التسلسلي من هنا.",
+      "es": "Esta consola funciona por USB solo en Recovery. Un comando que iBoot no conoce en ese modo lo rechaza el propio teléfono, y su respuesta se muestra tal como llegó. Esto no es UART ni syscfg: la consola serie del teléfono no es accesible desde aquí.",
+      "pt": "Esta consola funciona por USB apenas em Recovery. Um comando que o iBoot não conhece nesse modo é recusado pelo próprio telefone, e a resposta é mostrada como chegou. Isto não é UART nem syscfg: a consola série do telefone não é acessível daqui.",
+      "vi": "Bảng điều khiển này chỉ hoạt động qua USB ở Recovery. Lệnh mà iBoot không biết trong chế độ đó do chính điện thoại từ chối, và câu trả lời được hiển thị nguyên văn. Đây không phải UART và không phải syscfg: không thể truy cập bảng điều khiển nối tiếp của điện thoại từ đây."
     },
     "Ожидание телефона": {
       "en": "Waiting for a phone",
