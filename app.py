@@ -72,7 +72,7 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._details_for=None;self._iboot_history=[]
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._iboot_history=[]
         self._details_retry_at=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
@@ -113,7 +113,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'iboot_history':list(self._iboot_history),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'iboot_history':list(self._iboot_history),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -1087,9 +1087,24 @@ class Studio:
         The read is a spawned process, so it only happens when the phone or the mode it is in
         has changed, and never while a job owns the device.
         """
+        if mode in ('recovery','wtf','dfu','portdfu'):
+            # Recovery and DFU answer through libirecovery, not through lockdown: the phone
+            # is not booted, so nothing that needs iOS is available here, and the card says
+            # which rows those are instead of dropping them.
+            with self._lock:
+                if self._busy:return
+                if self._details_for==(str(root),mode):return
+            try:
+                details=x.recovery_details(root)
+            except Exception as error:  # noqa: BLE001 - the card names the fault
+                details={'state':'failed','message':str(error)[:300],'fields':{}}
+            with self._lock:
+                self._recovery_details=details;self._device_details=None
+                self._details_for=(str(root),mode)
+            return
         if mode!='booted':
             with self._lock:
-                if self._details_for is not None:self._details_for=None;self._device_details=None
+                if self._details_for is not None:self._details_for=None;self._device_details=None;self._recovery_details=None
             return
         with self._lock:
             if self._busy:return
@@ -1102,7 +1117,11 @@ class Studio:
             details=x.device_details(root)
             fields=details['fields']
             row=devicetable.by_product(fields.get('product',''))
-            chip=(devicetable.chip_name(row.get('chip','')) if row else '') or ''
+            # chip_name() answers with the name, its source and whether the source confirms it;
+            # the card shows the name. Assigning the dictionary itself printed "[object Object]"
+            # in the chip row, which is what a technician saw on 1.16.0.
+            named=(devicetable.chip_name(row.get('chip','')) if row else None) or {}
+            chip=named.get('name','') or ''
             # The cycle count is not a field the engine reports at all, so it can never be
             # filled: counting it as a field the phone withheld made every read look partial.
             reportable={key:value for key,value in fields.items() if key!='cycles'}
@@ -1124,6 +1143,7 @@ class Studio:
                 self._write(message,'warn')
             return
         with self._lock:
+            self._recovery_details=None
             # Only now is the read recorded as done: a fault while the card was being built
             # used to leave the phone marked as already read, so it was never read again.
             self._device_details=card

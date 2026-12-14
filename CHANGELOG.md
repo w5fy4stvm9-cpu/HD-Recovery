@@ -1,3 +1,23 @@
+## 1.16.1 - December 14, 2026
+
+The device card now reads the phone in Recovery and DFU, and a defect in the previous
+build's chip row is fixed.
+
+- In Recovery and DFU the card shows what the phone itself prints through libirecovery:
+  mode, model, product type, chip from CPID, board class and BDID, ECID, bootloader tag,
+  and the chip parameters the phone reports. Rows that need a booted phone, such as iOS
+  version, build, storage, battery, cycles and UDID, stay on the card and say they are not
+  available in this mode instead of disappearing.
+- Values the card derives say so on the row: the chip is marked as coming from CPID, and
+  the model name is the phone's own name first, with the name table only as a fallback and
+  marked when it was used. Nothing is filled in for a field the phone did not print.
+- Fixed a defect that was in 1.16.0: the chip row on the normal card printed
+  "[object Object]" instead of the chip name, because the chip lookup had started returning
+  the name with its source and the card assigned the whole answer to the row. It now shows
+  the name, and a test pins the row to a string.
+- A read that fails says why on the card, in the tool's own words, rather than showing an
+  empty card.
+
 ## 1.16.0 - December 14, 2026
 
 A page that shows the part serial numbers the phone itself reports, on the iOS versions
