@@ -11723,6 +11723,14 @@
       "es": "No se pudieron leer los datos del teléfono: {error}",
       "pt": "Não foi possível ler os dados do telefone: {error}",
       "vi": "Không đọc được dữ liệu điện thoại: {error}"
+    },
+    "Телефон подключён": {
+      "en": "Phone connected",
+      "zh": "手机已连接",
+      "ar": "الهاتف موصول",
+      "es": "Teléfono conectado",
+      "pt": "Telefone ligado",
+      "vi": "Điện thoại đã kết nối"
     }
   }
 }

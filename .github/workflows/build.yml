@@ -356,19 +356,21 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - An iBoot console over USB. A phone in Recovery or DFU can be given one command at a time and the phone's own answer is printed under it, word for word. bgcolor, bootx, devicetree, ramdisk, setpicture, reboot and reset are offered as buttons that fill the field; any other line can be typed. The phone decides what it accepts in the mode it is in, so a refusal appears as the phone wrote it instead of being hidden.
-          - The console says when there is nothing to send to. With no phone found, or a phone that is not in Recovery or DFU, the panel names the mode it sees and Send stays disabled, so no command is held for a phone that may not be there. What was sent and answered stays on screen, the last forty exchanges of it, until Clear empties it.
-          - This is the USB console only. It is not the box's UART or syscfg path, and the panel says so in one sentence instead of implying more.
-          - The device card carries a drawing of the phone that follows the state the program actually observes: no device, connecting, recovery, DFU, normal. The drawings are ours, drawn for this app.
-          - The state label under the drawing stays in English in every language build: "No device", "Connecting", "Recovery Mode", "DFU Mode", "Normal Mode". It is the name of the mode, so it is not translated. The rest of the interface is translated as before, Arabic and Russian included, with the same right-to-left handling.
+          - The device card says why it has nothing to show, instead of staying empty. Four different things used to look identical: the engine is not prepared, no phone is seen, the phone is in Normal mode and the read has not landed yet, and the phone refused the read. Each has its own sentence now, and the rows stay on the card as dashes.
+          - A phone that was locked, or had not trusted this computer yet, is read again on its own. The failure used to be remembered as the answer, so unlocking the phone made no difference until the mode changed. It is now retried, at most every ten seconds, and the card fills without pressing anything.
+          - The refusal is taken from the phone's own words rather than from our own translated text, so a locked phone and an untrusted one are named correctly in every language. Before this, only the Russian build could tell them apart.
+          - The phone's identity is read in one call instead of one call per field.
+          - A phone in Normal mode can be sent to Recovery Mode from the card. The button is enabled only when a phone is actually in Normal mode, asks first and says what will happen, and reports the reason it failed: no phone, more than one phone, not trusted, or the tool's own answer.
+          - The mode is named once. It sits under the drawing of the phone in English ("Waiting Phone", "Connecting", "Recovery Mode", "DFU Mode", "Normal Mode"); the headline above it carries the phone's own name, or says the phone is connected. The pill beside it is a connection indicator with a USB mark, not a second copy of the mode.
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - كونسول iBoot عبر USB. الهاتف في وضع Recovery أو DFU يمكن إرسال أمر واحد إليه في كل مرة، ويُطبع جواب الهاتف نفسه تحته كما كتبه. والأوامر bgcolor وbootx وdevicetree وramdisk وsetpicture وreboot وreset معروضة كأزرار تملأ الحقل، ويمكن كتابة أي سطر آخر. والهاتف هو الذي يقرّر ما يقبله في وضعه، لذلك يظهر الرفض كما كتبه الهاتف ولا يُخفى.
-          - الكونسول يقول عندما لا يكون هناك ما يُرسل إليه. إذا لم يُعثر على هاتف، أو كان الهاتف ليس في وضع Recovery أو DFU، يذكر اللوح الوضع الذي يراه ويبقى زر الإرسال معطّلًا، فلا يُحفظ أمر لهاتف قد لا يكون موجودًا. ويبقى ما أُرسل وما أُجيب به على الشاشة، آخر أربعين تبادلًا، حتى يفرّغه زر المسح.
-          - هذا كونسول USB فقط. وليس مسار UART أو syscfg الخاص بالبوكس، واللوح يقول ذلك في جملة واحدة بدل أن يوحي بأكثر.
-          - بطاقة الجهاز تحمل رسمًا للهاتف يتبع الحالة التي يراها البرنامج فعلًا: لا جهاز، جارٍ الاتصال، Recovery، DFU، عادي. والرسوم لنا، مرسومة لهذا التطبيق.
-          - اسم الحالة تحت الرسم يبقى بالإنجليزية في كل نسخة لغوية: "No device" و"Connecting" و"Recovery Mode" و"DFU Mode" و"Normal Mode". فهو اسم الوضع ولا يُترجم. وبقية الواجهة تُترجم كما قبل، بالعربية والروسية، مع المعالجة نفسها لاتجاه الكتابة من اليمين إلى اليسار.
+          - بطاقة الجهاز تقول لماذا لا تُظهر شيئًا بدل أن تبقى فارغة. أربعة أسباب مختلفة كانت تبدو واحدة: المحرّك غير مُهيّأ، أو لا يُرى هاتف، أو الهاتف في الوضع العادي ولم تُقرأ بياناته بعد، أو رفض الهاتف القراءة. لكل سبب جملته الآن، وتبقى الصفوف على البطاقة بشرطة.
+          - الهاتف الذي كان مقفلًا أو لم يثق بهذا الكمبيوتر بعد يُقرأ من جديد تلقائيًا. كان الفشل يُحفظ كأنه الجواب، فلم يكن إزالة القفل تُغيّر شيئًا حتى يتغيّر الوضع. الآن تُعاد المحاولة، كل عشر ثوانٍ على الأكثر، وتمتلئ البطاقة دون الضغط على شيء.
+          - يُؤخذ الرفض من كلمات الهاتف نفسه لا من نصّنا المترجم، فيُسمّى الهاتف المقفل وغير الموثوق بشكل صحيح في كل لغة. قبل ذلك لم تكن تفرّق بينهما إلا النسخة الروسية.
+          - تُقرأ هوية الهاتف بنداء واحد بدل نداء لكل حقل.
+          - يمكن إرسال هاتف في الوضع العادي إلى Recovery Mode من البطاقة. الزر مُتاح فقط عندما يكون هناك هاتف فعلًا في الوضع العادي، ويسأل أولًا ويقول ما سيحدث، ويذكر سبب الفشل: لا هاتف، أو أكثر من هاتف، أو لا ثقة، أو جواب الأداة نفسه.
+          - اسم الوضع يُذكر مرة واحدة. هو تحت رسم الهاتف بالإنجليزية ("Waiting Phone" و"Connecting" و"Recovery Mode" و"DFU Mode" و"Normal Mode")، والعنوان أعلاه يحمل اسم الهاتف نفسه أو يقول إن الهاتف موصول. والشارة بجانبه مؤشر اتصال بعلامة USB، وليست نسخة ثانية من اسم الوضع.
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
           # A release cut by hand is a prerelease unless the caller says otherwise: a
