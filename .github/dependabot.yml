@@ -1,0 +1,10 @@
+# The workflow pins each action to a commit SHA, which is what makes a moved tag harmless.
+# A pin nobody updates is its own risk, so Dependabot proposes the new SHA and its version
+# comment as a pull request instead of leaving the pin to age quietly.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
