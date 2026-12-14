@@ -12058,6 +12058,15 @@
       "es": "El puente {name} está presente y no ha llegado nada en {s} s. En DFU el teléfono no imprime nada; iBoot solo imprime con debug-uarts=3.",
       "pt": "A ponte {name} está presente e nada chegou em {s} s. Em DFU o telefone não imprime nada; o iBoot só imprime com debug-uarts=3.",
       "vi": "Cầu {name} đã có và không có dữ liệu trong {s} giây. Ở DFU máy không in gì; iBoot chỉ in khi đặt debug-uarts=3."
+    },
+    "Идёт операция: дождитесь её завершения.": {
+      "ru": "Идёт операция: дождитесь её завершения.",
+      "en": "An operation is running: wait for it to finish.",
+      "zh": "正在执行操作：请等待完成。",
+      "ar": "هناك عملية جارية: انتظر انتهاءها.",
+      "es": "Hay una operación en curso: espere a que termine.",
+      "pt": "Há uma operação em curso: aguarde que termine.",
+      "vi": "Đang có thao tác chạy: hãy đợi hoàn tất."
     }
   }
 }
