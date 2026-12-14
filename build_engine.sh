@@ -10,6 +10,9 @@ require_nonempty() {
   echo "--- $what: $value"
 }
 set -euo pipefail
+# Where this script lives, captured before anything moves: the steps below cd into clones
+# and stay there, so a later dirname "$0" would resolve against whichever clone was last.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Dedicated workspace; never remove existing data or overwrite the user's old workspace.
 # UCRT64, not MINGW64: libusb, libusbmuxd and libimobiledevice-glue are published for
 # ucrt64/clang64 only (packages.msys2.org), so a MINGW64 tree cannot install them and
@@ -56,8 +59,7 @@ fi
 fetch iphone-stuck-in-recovery-full-storage https://github.com/3SENN/iphone-stuck-in-recovery-full-storage.git
 PATCH="$ROOT/iphone-stuck-in-recovery-full-storage/patches/0001-restore-Allow-overriding-the-declared-Cryptex1-SystemOSSize.patch"
 # Our own patch lives in this repository, next to the script that applies it.
-HERE="$(cd "$(dirname "$0")" && pwd)"
-OURS="$HERE/patches/0002-restore-bound-the-signed-baseband-file-list.patch"
+OURS="$SCRIPT_DIR/patches/0002-restore-bound-the-signed-baseband-file-list.patch"
 fetch idevicerestore https://github.com/libimobiledevice/idevicerestore.git 60192e97f87d1bbab5c493684e0a245b0966363f
 if git apply --check "$PATCH"; then git apply "$PATCH"; else git apply --reverse --check "$PATCH"; fi
 # Bounds check on the signed baseband file list, plus two string guards beside it. Applied
