@@ -64,7 +64,11 @@ fetch idevicerestore https://github.com/libimobiledevice/idevicerestore.git 6019
 if git apply --check "$PATCH"; then git apply "$PATCH"; else git apply --reverse --check "$PATCH"; fi
 # Bounds check on the signed baseband file list, plus two string guards beside it. Applied
 # with the same idempotent test: a second run must not fail on an already-patched tree.
-if git apply --check "$OURS"; then git apply "$OURS"; else git apply --reverse --check "$OURS"; fi
+# --ignore-whitespace is required, not tidiness: this patch was written with LF endings and
+# the runner checks the tree out with CRLF, which makes the context mismatch by one byte per
+# line. Proven here by turning restore.c into CRLF and watching the plain apply fail with the
+# same message the Windows run produced, then pass with this flag.
+if git apply --ignore-whitespace --check "$OURS"; then git apply --ignore-whitespace "$OURS"; else git apply --reverse --ignore-whitespace --check "$OURS"; fi
 git diff --check
 ./autogen.sh --prefix="$PREFIX"
 make -j4 && make install
