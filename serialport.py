@@ -22,6 +22,11 @@ BYTESIZE, PARITY, STOPBITS = 8, 'N', 1
 
 ERROR_ACCESS_DENIED = 5
 ERROR_FILE_NOT_FOUND = 2
+# Windows answers CreateFile on a COM name that does not exist with ERROR_INVALID_HANDLE
+# (6), not with ERROR_FILE_NOT_FOUND (2). Found by running the smoke path on a real
+# Windows runner: COM250 returned 6, and the pane would have told a technician the port
+# failed instead of telling him it is not there. Both codes mean the same thing here.
+ERROR_INVALID_HANDLE = 6
 
 
 def port_number(name):
@@ -43,7 +48,7 @@ def describe_error(code):
     """What a failed open means, as a key the page turns into the technician's language."""
     if code == ERROR_ACCESS_DENIED:
         return 'port_busy'
-    if code == ERROR_FILE_NOT_FOUND:
+    if code in (ERROR_FILE_NOT_FOUND, ERROR_INVALID_HANDLE):
         return 'port_missing'
     return 'port_failed'
 

@@ -61,3 +61,11 @@ class TestWhatThePageAsks(unittest.TestCase):
 
     def test_no_adapter_list_on_a_machine_without_them(self):
         self.assertEqual(serialport.adapters(), {})
+
+    def test_a_com_name_that_does_not_exist_reads_as_missing(self):
+        # Windows returns 6 for this, not 2, and the technician's sentence must be the
+        # one about the port not being there.
+        self.assertEqual(serialport.describe_error(serialport.ERROR_INVALID_HANDLE), 'port_missing')
+        self.assertEqual(serialport.describe_error(serialport.ERROR_FILE_NOT_FOUND), 'port_missing')
+        self.assertEqual(serialport.describe_error(serialport.ERROR_ACCESS_DENIED), 'port_busy')
+        self.assertEqual(serialport.describe_error(1234), 'port_failed')
