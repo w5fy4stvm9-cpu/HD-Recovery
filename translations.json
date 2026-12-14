@@ -52,6 +52,15 @@
     }
   ],
   "strings": {
+    "Оригинальность деталей показывает сам iOS: «Настройки» → «Основные» → «Об этом устройстве» → «История деталей и обслуживания»; эта программа тот экран не читает.": {
+      "ru": "Оригинальность деталей показывает сам iOS: «Настройки» → «Основные» → «Об этом устройстве» → «История деталей и обслуживания»; эта программа тот экран не читает.",
+      "en": "iOS itself shows whether the parts are original: Settings → General → About → Parts and Service History; this program does not read that screen.",
+      "zh": "零件是否为原装由 iOS 自己显示：设置 → 通用 → 关于本机 → 零件与服务历史；本程序不读取该界面。",
+      "ar": "يعرض iOS نفسه ما إذا كانت القطع أصلية: الإعدادات ← عام ← حول ← تاريخ القطع والخدمة؛ وهذا البرنامج لا يقرأ تلك الشاشة.",
+      "es": "El propio iOS muestra si las piezas son originales: Ajustes → General → Información → Historial de piezas y servicio; este programa no lee esa pantalla.",
+      "pt": "O próprio iOS mostra se as peças são originais: Ajustes → Geral → Sobre → Histórico de peças e serviços; este programa não lê essa tela.",
+      "vi": "Chính iOS hiển thị linh kiện có phải hàng zin hay không: Cài đặt → Cài đặt chung → Giới thiệu → Lịch sử linh kiện và dịch vụ; chương trình này không đọc màn hình đó."
+    },
     "Код iBoot: 224": {
       "en": "iBoot code: 224",
       "zh": "iBoot 代码：224",
