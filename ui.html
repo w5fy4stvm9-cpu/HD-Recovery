@@ -856,17 +856,16 @@ else if((mdl.apple||[]).length){const line=document.createElement('div');line.cl
 else if(mdl.reason==='not_in_sources')notice(T('Этого значения нет в ваших таблицах.'));
 else if(mdl.kind==='none'&&(r.readings||[]).some(item=>item.scope_state==='unknown'))notice(T('Модель не указана: прочтения ниже сгруппированы по своей области, и ни одно не выдаётся за общее'));
 // A chip name is shown only with the source it came from, and a name no source gives is not
-// shown at all. A name only the technician's own sheet carries says so on the line instead of
-// being dressed up as sourced like the rest.
+// shown at all. A name that only the technician's own sheet carries is not in the name file,
+// so it never reaches this line: the sheet may corroborate a public name, never be the only
+// source of one.
 const nameRow=(mdl.apple&&mdl.apple[0])||null;
 const chipName=nameRow?nameRow.chip_name:(mdl.chip_name||'');
 const chipSource=nameRow?nameRow.chip_name_source:(mdl.chip_name_source||'');
-const chipConfirmed=nameRow?nameRow.chip_name_confirmed:mdl.chip_name_confirmed;
 if(chipName&&chipSource){const wrap=document.createElement('div');wrap.className='iboot-note';
  const nl=document.createElement('div');nl.className='iboot-note-label';nl.textContent=T('Источник имени чипа')+':';
  const nt=document.createElement('div');nt.className='iboot-note-text';nt.dir='ltr';nt.textContent=chipName+' · '+(nameRow?'':((mdl.chip_name_chip||'')?(mdl.chip_name_chip+' · '):''))+chipSource;
  wrap.append(nl,nt);box.append(wrap)}
-if(chipName&&chipConfirmed===false)notice(T('Имя чипа взято из рабочей таблицы и публично не подтверждено.'));
 for(const row of mdl.readings||[]){const line=document.createElement('div');line.className='iboot-field';
   const lab=document.createElement('span');lab.className='iboot-label';lab.textContent=(row.source_label||'')+':';
   const val=document.createElement('span');val.className='iboot-val';val.dir='auto';
