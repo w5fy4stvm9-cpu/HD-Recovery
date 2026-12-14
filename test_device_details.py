@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 import core as c
 import extensions as x
+import i18n
 import app as A
 
 FIELDS = {'DeviceName': 'Hamedo iPhone', 'ProductType': 'iPhone13,2', 'ProductVersion': '17.5.1',
@@ -12,6 +13,7 @@ FIELDS = {'DeviceName': 'Hamedo iPhone', 'ProductType': 'iPhone13,2', 'ProductVe
 
 class Details(unittest.TestCase):
     def setUp(self):
+        i18n.set_language('ru')
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.calls = []

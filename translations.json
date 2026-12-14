@@ -11507,6 +11507,118 @@
       "es": "El teléfono no confía en este ordenador. Desbloquéelo y pulse «Confiar» en el aviso de su pantalla.",
       "pt": "O telefone não confia neste computador. Desbloqueie-o e pressione «Confiar» no aviso no ecrã.",
       "vi": "Điện thoại chưa tin cậy máy tính này. Hãy mở khóa và nhấn «Tin cậy» trong hộp thoại trên màn hình."
+    },
+    "Консоль iBoot по USB": {
+      "en": "iBoot console over USB",
+      "zh": "通过 USB 的 iBoot 控制台",
+      "ar": "كونسول iBoot عبر USB",
+      "es": "Consola iBoot por USB",
+      "pt": "Consola iBoot por USB",
+      "vi": "Bảng điều khiển iBoot qua USB"
+    },
+    "Команда iBoot": {
+      "en": "iBoot command",
+      "zh": "iBoot 命令",
+      "ar": "أمر iBoot",
+      "es": "Comando de iBoot",
+      "pt": "Comando do iBoot",
+      "vi": "Lệnh iBoot"
+    },
+    "Отправить": {
+      "en": "Send",
+      "zh": "发送",
+      "ar": "إرسال",
+      "es": "Enviar",
+      "pt": "Enviar",
+      "vi": "Gửi"
+    },
+    "Режим для консоли: {mode}. Отправляйте по одной команде и читайте ответ ниже.": {
+      "en": "Console mode: {mode}. Send one command at a time and read the answer below.",
+      "zh": "控制台模式：{mode}。每次发送一条命令，并在下方读取回复。",
+      "ar": "وضع الكونسول: {mode}. أرسل أمرًا واحدًا في كل مرة واقرأ الرد أدناه.",
+      "es": "Modo de la consola: {mode}. Envíe un comando cada vez y lea la respuesta abajo.",
+      "pt": "Modo da consola: {mode}. Envie um comando de cada vez e leia a resposta abaixo.",
+      "vi": "Chế độ bảng điều khiển: {mode}. Gửi từng lệnh một và đọc trả lời bên dưới."
+    },
+    "Консоли сейчас некуда отправлять: нужен режим Recovery или DFU. Сейчас: {mode}.": {
+      "en": "There is nowhere to send a command: the phone must be in Recovery or DFU. Now: {mode}.",
+      "zh": "当前无处可发送：手机需处于 Recovery 或 DFU。当前：{mode}。",
+      "ar": "لا مكان لإرسال أمر الآن: يلزم وضع Recovery أو DFU. الآن: {mode}.",
+      "es": "No hay dónde enviar: el teléfono debe estar en Recovery o DFU. Ahora: {mode}.",
+      "pt": "Não há para onde enviar: o telefone tem de estar em Recovery ou DFU. Agora: {mode}.",
+      "vi": "Hiện không có nơi để gửi: điện thoại phải ở Recovery hoặc DFU. Hiện tại: {mode}."
+    },
+    "Введите команду.": {
+      "en": "Enter a command.",
+      "zh": "请输入命令。",
+      "ar": "أدخل أمرًا.",
+      "es": "Escriba un comando.",
+      "pt": "Introduza um comando.",
+      "vi": "Hãy nhập một lệnh."
+    },
+    "Команда слишком длинная.": {
+      "en": "The command is too long.",
+      "zh": "命令过长。",
+      "ar": "الأمر طويل جدًا.",
+      "es": "El comando es demasiado largo.",
+      "pt": "O comando é demasiado longo.",
+      "vi": "Lệnh quá dài."
+    },
+    "Ответа нет.": {
+      "en": "No answer.",
+      "zh": "没有回复。",
+      "ar": "لا رد.",
+      "es": "Sin respuesta.",
+      "pt": "Sem resposta.",
+      "vi": "Không có trả lời."
+    },
+    "Пока ничего не отправлено.": {
+      "en": "Nothing has been sent yet.",
+      "zh": "尚未发送任何内容。",
+      "ar": "لم يُرسل شيء بعد.",
+      "es": "Todavía no se ha enviado nada.",
+      "pt": "Ainda não foi enviado nada.",
+      "vi": "Chưa gửi gì."
+    },
+    "Консоль iBoot работает по USB только в режимах Recovery и DFU. Сейчас режим: {mode}.": {
+      "en": "The iBoot console works over USB only in Recovery and DFU. The phone is in {mode} now.",
+      "zh": "iBoot 控制台仅通过 USB 在 Recovery 和 DFU 下工作。手机当前处于 {mode}。",
+      "ar": "كونسول iBoot يعمل عبر USB في وضعي Recovery و DFU فقط. الهاتف الآن في {mode}.",
+      "es": "La consola iBoot funciona por USB solo en Recovery y DFU. El teléfono está ahora en {mode}.",
+      "pt": "A consola iBoot funciona por USB apenas em Recovery e DFU. O telefone está agora em {mode}.",
+      "vi": "Bảng điều khiển iBoot chỉ hoạt động qua USB ở Recovery và DFU. Điện thoại hiện ở {mode}."
+    },
+    "Консоль работает по USB только в режимах Recovery и DFU. Команды, которых iBoot в этом режиме не знает, он отвергает сам, и его ответ показывается как есть. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.": {
+      "en": "This console works over USB only in Recovery and DFU. A command iBoot does not know in that mode is rejected by the phone itself, and its answer is shown as it came. This is not UART and not syscfg: the phone's serial console is not reachable from here.",
+      "zh": "此控制台仅通过 USB 在 Recovery 和 DFU 下工作。iBoot 在该模式下不认识的命令由手机本身拒绝，其回复原样显示。这不是 UART，也不是 syscfg：无法从这里访问手机的串口控制台。",
+      "ar": "هذا الكونسول يعمل عبر USB في وضعي Recovery و DFU فقط. الأمر الذي لا يعرفه iBoot في ذلك الوضع يرفضه الهاتف نفسه، ويُعرض رده كما جاء. هذا ليس UART وليس syscfg: لا يمكن الوصول إلى كونسول الهاتف التسلسلي من هنا.",
+      "es": "Esta consola funciona por USB solo en Recovery y DFU. Un comando que iBoot no conoce en ese modo lo rechaza el propio teléfono, y su respuesta se muestra tal como llegó. Esto no es UART ni syscfg: la consola serie del teléfono no es accesible desde aquí.",
+      "pt": "Esta consola funciona por USB apenas em Recovery e DFU. Um comando que o iBoot não conhece nesse modo é recusado pelo próprio telefone, e a resposta é mostrada como chegou. Isto não é UART nem syscfg: a consola série do telefone não é acessível daqui.",
+      "vi": "Bảng điều khiển này chỉ hoạt động qua USB ở Recovery và DFU. Lệnh mà iBoot không biết trong chế độ đó do chính điện thoại từ chối, và câu trả lời được hiển thị nguyên văn. Đây không phải UART và không phải syscfg: không thể truy cập bảng điều khiển nối tiếp của điện thoại từ đây."
+    },
+    "Ожидание телефона": {
+      "en": "Waiting for a phone",
+      "zh": "等待手机",
+      "ar": "في انتظار الهاتف",
+      "es": "Esperando un teléfono",
+      "pt": "À espera de um telefone",
+      "vi": "Đang chờ điện thoại"
+    },
+    "Подключение": {
+      "en": "Connecting",
+      "zh": "连接中",
+      "ar": "جارٍ الاتصال",
+      "es": "Conectando",
+      "pt": "A ligar",
+      "vi": "Đang kết nối"
+    },
+    "Обычный режим": {
+      "en": "Normal mode",
+      "zh": "普通模式",
+      "ar": "الوضع العادي",
+      "es": "Modo normal",
+      "pt": "Modo normal",
+      "vi": "Chế độ thường"
     }
   }
 }

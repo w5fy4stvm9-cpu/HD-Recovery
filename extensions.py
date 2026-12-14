@@ -137,6 +137,25 @@ def normal_info(root):
 
 APP_ATTRIBUTES=('CFBundleIdentifier','CFBundleDisplayName','CFBundleName','CFBundleShortVersionString','StaticDiskUsage','DynamicDiskUsage','ApplicationType')
 
+IBOOT_COMMANDS=('bgcolor','bootx','devicetree','ramdisk','setpicture','reboot','reset')
+IBOOT_MODES=('recovery','dfu','portdfu','wtf')
+
+def iboot_send(root,line):
+    """Send one line to iBoot over USB and return what the phone answered.
+
+    This is the USB console only: it exists in Recovery, DFU, Port DFU and WTF, and nowhere
+    else. The phone decides which commands it accepts in the mode it is in, so its reply is
+    returned verbatim and a rejection is shown rather than swallowed.
+    """
+    text=str(line or '').strip()
+    c.require(bool(text),t('Введите команду.'))
+    c.require(len(text)<=200,t('Команда слишком длинная.'))
+    mode=c.attached_state(root,20)
+    c.require(mode in IBOOT_MODES,t('Консоль iBoot работает по USB только в режимах Recovery и DFU. Сейчас режим: {mode}.',mode=mode))
+    rc,out=c.command([Path(root)/'deps/bin/irecovery.exe','-c',text],c.env_for(root),30)
+    reply=(out or '').strip()[:4000]
+    return {'sent':text,'mode':mode,'rc':rc,'reply':reply or t('Ответа нет.')}
+
 TRUST_WORDS=re.compile(r'trust|lockdownd|pair|denied|not paired',re.I)
 
 DETAIL_KEYS=(('name','DeviceName'),('product','ProductType'),('version','ProductVersion'),
