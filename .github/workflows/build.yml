@@ -306,6 +306,7 @@ jobs:
         run: |
           # One source of truth: the tag comes from core.py, not from a second copy here.
           $line = (Select-String -Path core.py -Pattern '^VERSION=' | Select-Object -First 1).Line
+          if (-not $line) { throw "core.py has no VERSION= line, so there is no version to publish" }
           if (-not $line) { throw "core.py has no VERSION line" }
           $version = ($line -split '=', 2)[1].Trim().Trim("'").Trim('"')
           if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw "core.py VERSION is not x.y.z: $version" }
@@ -357,6 +358,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
         run: |
+          # A cmdlet error (Copy-Item, Get-FileHash, Select-String) is non-terminating by
+          # default, so without this a failed copy or an unreadable file would leave the
+          # script running and the step green. Every claim below has to be able to fail.
+          $ErrorActionPreference = 'Stop'
           $tag = '${{ steps.version.outputs.tag }}'
           # The engine payload ships with the release: the app downloads it by that exact
           # name from releases/latest, and looks its hash up in this same sums file.
@@ -372,6 +377,11 @@ jobs:
           # Only the builds are listed: the signature and the public key are not
           # inputs to the checksums they travel with.
           $checked = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip')
+          foreach ($a in $checked) {
+            if (-not (Test-Path $a)) { throw "missing build output: $a" }
+            if ((Get-Item $a).Length -le 0) { throw "empty build output: $a" }
+            if ((Get-FileHash $a -Algorithm SHA256).Hash -notmatch '^[0-9A-Fa-f]{64}$') { throw "no usable SHA-256 for $a" }
+          }
           $lines = foreach ($a in $checked) { "$((Get-FileHash $a -Algorithm SHA256).Hash.ToLower())  $(Split-Path $a -Leaf)" }
           # LF endings: a checksum file with CRLF fails sha256sum -c on Linux and in WSL.
           Set-Content -Path $sums -Value (($lines -join "`n") + "`n") -NoNewline -Encoding ascii
@@ -392,8 +402,12 @@ jobs:
             if (Test-Path $key) { Remove-Item $key -Force }
           }
           if (-not (Test-Path "$sums.minisig")) { throw "no signature was written" }
+          if (-not (Test-Path 'hd-recovery.pub')) { throw "hd-recovery.pub is missing from the repository" }
           Copy-Item hd-recovery.pub release/hd-recovery.pub
-          & $env:MINISIGN_EXE -V -m $sums -p hd-recovery.pub
+          if (-not (Test-Path 'release/hd-recovery.pub')) { throw "the public key was not staged for the release" }
+          # Checked against the copy that ships, not the repository copy: those are two
+          # files, and a failed copy would otherwise publish a release with no key.
+          & $env:MINISIGN_EXE -V -m $sums -p release/hd-recovery.pub
           if ($LASTEXITCODE -ne 0) { throw "the official tool rejected the signature" }
           .\.build-venv\Scripts\python.exe verify_release.py $sums
           if ($LASTEXITCODE -ne 0) { throw "this project's verifier rejected the signature" }
@@ -468,3 +482,37 @@ jobs:
             gh release create $tag @assets --title $title --prerelease --notes-file release/notes.md
           }
           if ($LASTEXITCODE -ne 0) { throw "release step failed" }
+
+      # The publish step proves what it signed, not what GitHub stored. This downloads
+      # the published files and checks them against the signed list with the published
+      # public key, so a release that is not verifiable by a stranger fails the run.
+      - name: Check the published release the way a stranger would
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ steps.version.outputs.tag }}'
+          $base = "https://github.com/${{ github.repository }}/releases/download/$tag"
+          $dir = Join-Path $env:RUNNER_TEMP 'published'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          foreach ($n in 'HDRecovery.exe','HDRecovery_Setup.exe','HDRecovery-engine.zip','SHA256SUMS.txt','SHA256SUMS.txt.minisig','hd-recovery.pub') {
+            Invoke-WebRequest -Uri "$base/$n" -OutFile (Join-Path $dir $n)
+          }
+          Push-Location $dir
+          try {
+            $checked = 0
+            foreach ($line in Get-Content 'SHA256SUMS.txt') {
+              if ($line -notmatch '^([0-9a-f]{64})  (.+)$') { throw "malformed line in the published sums: $line" }
+              $want = $Matches[1]; $name = $Matches[2]
+              if (-not (Test-Path $name)) { throw "the published sums name $name, which is not in the release" }
+              $got = (Get-FileHash $name -Algorithm SHA256).Hash.ToLower()
+              if ($got -ne $want) { throw "published $name hashes to $got, the signed list says $want" }
+              $checked++
+            }
+            if ($checked -lt 3) { throw "only $checked files were checked; the release should carry three" }
+            & $env:MINISIGN_EXE -V -m 'SHA256SUMS.txt' -p 'hd-recovery.pub'
+            if ($LASTEXITCODE -ne 0) { throw "the published signature does not verify with the published key" }
+            Write-Host "published release verified from outside: $checked files, signature and key"
+          } finally {
+            Pop-Location
+          }
