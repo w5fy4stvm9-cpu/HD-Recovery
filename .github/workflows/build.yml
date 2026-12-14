@@ -124,6 +124,7 @@ jobs:
             echo "--- files:"
             ls -l "$STAGE"
           } > "$ENGINE/payload/deps/ENGINE-VERSIONS.txt"
+          echo "ENGINE_PAYLOAD_DIR=$(cygpath -w "$ENGINE/payload/deps")" >> "$GITHUB_ENV"
           echo '===== payload contents ====='
           cat "$ENGINE/payload/deps/ENGINE-VERSIONS.txt"
           '@
@@ -162,7 +163,10 @@ jobs:
       - name: Zip the payload and hash it
         shell: pwsh
         run: |
-          $deps = Join-Path $env:USERPROFILE 'hd-recovery-engine\payload\deps'
+          # The MSYS2 shell stages under its own HOME (C:\msys64\home\...), which is not
+          # USERPROFILE, so the packaging step hands the real path over instead of a guess.
+          $deps = $env:ENGINE_PAYLOAD_DIR
+          if (-not $deps) { throw 'the packaging step did not report where it staged the payload' }
           if (-not (Test-Path $deps)) { throw "nothing was staged at $deps" }
           New-Item -ItemType Directory -Force -Path release | Out-Null
           Compress-Archive -Path $deps -DestinationPath release/HDRecovery-engine.zip -Force
