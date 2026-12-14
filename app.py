@@ -5,6 +5,7 @@ from pathlib import Path
 from dataclasses import asdict
 import core as c
 import extensions as x
+import devicenames, devicetable
 import i18n
 import backupdata
 import backupdata_types
@@ -70,7 +71,7 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
-        self._engine_progress=None;self._build_offered=False
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._details_for=None
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
@@ -110,7 +111,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -978,7 +979,37 @@ class Studio:
             mode,pwnd=c.attached_state(root,self.WATCH_PROBE_TIMEOUT)
             reading={'mode':mode,'pwnd':pwnd}
         with self._lock:self._watch=reading
+        self._read_details(root,reading['mode'])
         return reading
+
+    def _read_details(self,root,mode):
+        """Read the phone's identity once per phone and mode, never on every tick.
+
+        The read is a spawned process, so it only happens when the phone or the mode it is in
+        has changed, and never while a job owns the device.
+        """
+        if mode!='booted':
+            with self._lock:
+                if self._details_for is not None:self._details_for=None;self._device_details=None
+            return
+        with self._lock:
+            if self._busy:return
+            if self._details_for==(str(root),mode):return
+        try:
+            details=x.device_details(root)
+        except (ValueError,OSError,subprocess.SubprocessError) as error:
+            with self._lock:
+                self._details_for=(str(root),mode)
+                self._device_details={'state':'untrusted' if 'доверя' in str(error) or 'trust' in str(error).lower() else 'unavailable','message':str(error)[:200],'fields':{}}
+            return
+        with self._lock:
+            self._details_for=(str(root),mode)
+            filled=sum(1 for value in details['fields'].values() if value)
+            fields=details['fields']
+            row=devicetable.by_product(fields.get('product',''))
+            chip=(devicetable.chip_name(row.get('chip','')) if row else '') or ''
+            self._device_details={'state':'ok' if filled==len(fields) else 'partial','message':'','fields':fields,
+                                  'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip}
 
     def _closing(self):
         with self._lock:return not self._busy

@@ -11451,6 +11451,62 @@
       "es": "Se detuvo al descomprimir: {error}. Descárguelo otra vez y, si se repite, el archivo del release está dañado.",
       "pt": "Parou a descomprimir: {error}. Transfira-o de novo e, se se repetir, o arquivo do lançamento está danificado.",
       "vi": "Dừng khi giải nén: {error}. Hãy tải lại; nếu vẫn lặp lại thì tệp nén trong bản phát hành bị hỏng."
+    },
+    "Идентификатор": {
+      "en": "Identifier",
+      "zh": "标识符",
+      "ar": "المعرّف",
+      "es": "Identificador",
+      "pt": "Identificador",
+      "vi": "Mã định danh"
+    },
+    "Серийный номер": {
+      "en": "Serial number",
+      "zh": "序列号",
+      "ar": "الرقم التسلسلي",
+      "es": "Número de serie",
+      "pt": "Número de série",
+      "vi": "Số sê-ri"
+    },
+    "Накопитель": {
+      "en": "Storage",
+      "zh": "存储",
+      "ar": "السعة",
+      "es": "Almacenamiento",
+      "pt": "Armazenamento",
+      "vi": "Bộ nhớ"
+    },
+    "Аккумулятор": {
+      "en": "Battery",
+      "zh": "电池",
+      "ar": "البطارية",
+      "es": "Batería",
+      "pt": "Bateria",
+      "vi": "Pin"
+    },
+    "Циклы аккумулятора": {
+      "en": "Battery cycles",
+      "zh": "电池循环次数",
+      "ar": "دورات البطارية",
+      "es": "Ciclos de batería",
+      "pt": "Ciclos da bateria",
+      "vi": "Số chu kỳ pin"
+    },
+    "Часть полей телефон не сообщил: они показаны прочерком.": {
+      "en": "The phone did not report some fields: they are shown as a dash.",
+      "zh": "手机未报告部分字段：以短横线显示。",
+      "ar": "لم يبلّغ الهاتف عن بعض الحقول: تُعرض بشرطة.",
+      "es": "El teléfono no informó algunos campos: se muestran con una raya.",
+      "pt": "O telefone não comunicou alguns campos: são mostrados com um traço.",
+      "vi": "Điện thoại không báo một số trường: chúng được hiển thị bằng dấu gạch."
+    },
+    "Телефон не доверяет этому компьютеру. Разблокируйте его и нажмите «Доверять» в запросе на экране.": {
+      "en": "The phone has not trusted this computer. Unlock it and press \"Trust\" in the prompt on its screen.",
+      "zh": "手机尚未信任此电脑。请解锁手机，并在屏幕上的提示中点击“信任”。",
+      "ar": "الهاتف لا يثق بهذا الكمبيوتر. أزل قفل الشاشة واضغط «الثقة» في الطلب الظاهر عليها.",
+      "es": "El teléfono no confía en este ordenador. Desbloquéelo y pulse «Confiar» en el aviso de su pantalla.",
+      "pt": "O telefone não confia neste computador. Desbloqueie-o e pressione «Confiar» no aviso no ecrã.",
+      "vi": "Điện thoại chưa tin cậy máy tính này. Hãy mở khóa và nhấn «Tin cậy» trong hộp thoại trên màn hình."
     }
   }
 }

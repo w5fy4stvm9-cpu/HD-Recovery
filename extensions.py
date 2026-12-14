@@ -137,6 +137,39 @@ def normal_info(root):
 
 APP_ATTRIBUTES=('CFBundleIdentifier','CFBundleDisplayName','CFBundleName','CFBundleShortVersionString','StaticDiskUsage','DynamicDiskUsage','ApplicationType')
 
+TRUST_WORDS=re.compile(r'trust|lockdownd|pair|denied|not paired',re.I)
+
+DETAIL_KEYS=(('name','DeviceName'),('product','ProductType'),('version','ProductVersion'),
+             ('build','BuildVersion'),('serial','SerialNumber'))
+
+def device_details(root):
+    """The phone's own identity, read through ideviceinfo. Read only, nothing written.
+
+    A booted phone answers these only after it has trusted this computer, so the first read
+    on a fresh pairing fails. That failure is reported as its own state rather than as an
+    empty card: the technician is told the phone has not trusted the computer, and every row
+    stays on the page with a dash. A field the phone does not report stays a dash too.
+    """
+    udid=normal_id(root)
+    out={'udid':udid,'fields':{},'untrusted':False}
+    for field,key in DETAIL_KEYS:
+        try:
+            out['fields'][field]=run(root,'ideviceinfo',['-u',udid,'-k',key])[:120]
+        except (OSError,ValueError,subprocess.SubprocessError) as error:
+            if TRUST_WORDS.search(str(error)):
+                out['untrusted']=True
+                raise ValueError(t('Телефон не доверяет этому компьютеру. Разблокируйте его и нажмите «Доверять» в запросе на экране.'))
+            out['fields'][field]=''
+    for field,domain,key in (('storage_total','com.apple.disk_usage','TotalDiskCapacity'),
+                             ('storage_free','com.apple.disk_usage','TotalDataAvailable'),
+                             ('battery','com.apple.mobile.battery','BatteryCurrentCapacity')):
+        try: out['fields'][field]=run(root,'ideviceinfo',['-u',udid,'-q',domain,'-k',key])[:40]
+        except (OSError,ValueError,subprocess.SubprocessError): out['fields'][field]=''
+    # ideviceinfo does not report the battery cycle count at all, so the row says so instead
+    # of borrowing a number from somewhere else.
+    out['fields']['cycles']=''
+    return out
+
 def app_usage(value):
     """A usage figure the phone did not report is zero, never a guess."""
     try:return max(0,int(value))

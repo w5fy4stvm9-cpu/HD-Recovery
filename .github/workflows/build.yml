@@ -356,19 +356,19 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - Preparing the engine now shows what it is doing: bytes downloaded of the total, a percentage when the server states a size, and the phase it is in, downloading, checking the checksum or unpacking. A server that sends no size gets bytes and no invented percentage. The line stays on the page after it finishes.
-          - A failed download is drawn in red, names the phase it stopped in, and gives advice that matches that phase: a connection check for a download that never started, a repeat download for a checksum that does not match.
-          - A folder that holds engine files but does not verify is downloaded over, not compiled. The app repairs its own payload.
-          - The build from source is never entered by itself. It appears as a button only when the download could not happen, and pressing it first asks: it installs MSYS2 through winget, downloads the source, takes about an hour, and the phone should be disconnected while it builds. Nothing starts until the technician says yes.
-          - The Settings paragraph follows the progress line, so the card cannot say there is no engine under a bar that has just finished.
+          - A phone in Normal mode is now read, not just named. The device card shows the model, the identifier Apple uses, the chip, the iOS version and build, the serial number, the storage, the battery level and the UDID, read from the phone through the engine that ships with the app.
+          - The name comes from a table with a source you can check: ipsw.me's device list, read on 14 December 2026, cross-checked against Apple's own identify page for iPhone 8, X, XR, 12, 13, 15 and 16e. Names are kept as the source writes them, so a row can read "iPhone X (Global)", which is a parts distinction and not noise. A model the table does not carry shows its identifier and chip with no name at all, never a name guessed from the pattern.
+          - The read happens once, when the phone or the mode it is in changes, and never while a restore or another job is running.
+          - An untrusted phone gets its own sentence: unlock it and press Trust in the prompt on its screen. Every row stays on the card with a dash, so the card says what it is waiting for instead of showing an empty panel. A field the phone does not report is a dash as well, and the card says that some fields were not reported.
+          - The battery cycle count is shown as a dash because the engine does not report it; it is not taken from anywhere else.
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - تجهيز المحرّك صار يُظهر ما يفعله: البايتات المنزّلة من الإجمالي، ونسبة مئوية عندما يذكر الخادم الحجم، والمرحلة التي هو فيها: التنزيل أو التحقق من البصمة أو فكّ الضغط. وإذا لم يذكر الخادم حجمًا تُعرض البايتات دون نسبة مُختلقة. ويبقى السطر على الصفحة بعد الانتهاء.
-          - التنزيل الفاشل يُرسم بالأحمر، ويسمّي المرحلة التي توقف فيها، ويعطي نصيحة تناسب تلك المرحلة: فحص الاتصال إذا لم يبدأ التنزيل، وإعادة التنزيل إذا لم تطابق البصمة.
-          - المجلد الذي يحتوي ملفات محرّك لكنه لا يجتاز التحقق يُنزَّل من جديد بدل أن يُبنى. التطبيق يصلح حمولته بنفسه.
-          - البناء من المصدر لا يبدأ من تلقاء نفسه أبدًا. يظهر كزر فقط عندما يتعذّر التنزيل، والضغط عليه يسأل أولًا: يثبّت MSYS2 عبر winget، وينزّل المصدر، ويستغرق نحو ساعة، ويُفضّل فصل الهاتف أثناء البناء. لا شيء يبدأ قبل موافقة الفني.
-          - فقرة صفحة الإعدادات تتبع سطر التقدّم، فلا يمكن أن تقول البطاقة إنه لا يوجد محرّك تحت شريط انتهى للتو.
+          - الهاتف في الوضع العادي صار يُقرأ لا يُسمّى فقط. تعرض بطاقة الجهاز الطراز، والمعرّف الذي تستخدمه Apple، والشريحة، وإصدار iOS والبنية، والرقم التسلسلي، والسعة، ومستوى البطارية، وUDID، مقروءة من الهاتف عبر المحرّك الذي يأتي مع التطبيق.
+          - الاسم يأتي من جدول له مصدر يمكن التحقق منه: قائمة أجهزة ipsw.me، مقروءة في 14 ديسمبر 2026، ومقارَنة مع صفحة Apple الرسمية للتعريف عن iPhone 8 وX وXR و12 و13 و15 و16e. الأسماء تُترك كما يكتبها المصدر، لذلك قد يظهر صف مثل "iPhone X (Global)"، وهو تمييز يخصّ قطع الغيار وليس حشوًا. والطراز غير الموجود في الجدول يظهر بمعرّفه وشريحته دون اسم، ولا يُخمَّن الاسم من النمط أبدًا.
+          - القراءة تحدث مرة واحدة، عندما يتغير الهاتف أو الوضع الذي هو فيه، ولا تحدث أبدًا أثناء استعادة أو عملية أخرى.
+          - الهاتف غير الموثوق له جملة خاصة: أزل قفل الشاشة واضغط «الثقة» في الطلب الظاهر عليها. وتبقى كل الصفوف على البطاقة بشرطة، فتقول البطاقة ما تنتظره بدل أن تظهر فارغة. وأي حقل لا يبلّغ عنه الهاتف يظهر بشرطة أيضًا، وتقول البطاقة إن بعض الحقول لم تُبلَّغ.
+          - دورات البطارية تظهر بشرطة لأن المحرّك لا يبلّغ عنها؛ ولا تُؤخذ من أي مكان آخر.
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
           # A release cut by hand is a prerelease unless the caller says otherwise: a
