@@ -22,6 +22,9 @@ pacman -Sy --noconfirm
 pacman -S --needed --noconfirm ntldd base-devel git make autoconf automake-wrapper libtool mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-curl mingw-w64-ucrt-x86_64-libzip mingw-w64-ucrt-x86_64-libplist mingw-w64-ucrt-x86_64-libimobiledevice-glue mingw-w64-ucrt-x86_64-libusbmuxd mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-libusb
 PREFIX="$ROOT/deps"
 mkdir -p "$PREFIX"
+# A reproducible archive: pin the clock every tool that honours it will use, so two
+# builds of the same commit stamp the same time into the binaries.
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1700000000}"
 export PATH="$PREFIX/bin:$PATH"
 export PKG_CONFIG_PATH="$(cygpath -m "$PREFIX/lib/pkgconfig")"
 fetch() {

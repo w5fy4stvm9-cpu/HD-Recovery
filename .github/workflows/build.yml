@@ -37,6 +37,13 @@ jobs:
 
       - name: Build the engine at the pinned revisions
         shell: pwsh
+        # Two builds of one commit must produce the same archive. The build clock was
+        # the only input that differed between them: the version listing carried it,
+        # and the linker stamped it into every PE header. SOURCE_DATE_EPOCH pins the
+        # clock for every tool that honours it; the listing below no longer prints a
+        # time at all.
+        env:
+          SOURCE_DATE_EPOCH: '1700000000'
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
           if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
@@ -128,8 +135,9 @@ jobs:
             echo "libimobiledevice a7c6a134fec64be56bf689032d0487f728e22d84 LGPL-2.1 (COPYING.LESSER)"
             echo "--- packages on the build machine:"
             pacman -Q | grep -E 'libplist|libusbmuxd|libusb|libimobiledevice-glue|openssl|curl|zlib|libzip|gcc-libs|libwinpthread' || true
-            echo "--- files:"
-            ls -l "$STAGE"
+            echo "--- files (permissions, size, name; no time, so the listing is a
+            function of the build and not of when it ran):"
+            find "$STAGE" -maxdepth 1 -type f -printf '%M %s %f\n' | sort
           } > "$ENGINE/payload/deps/ENGINE-VERSIONS.txt"
           echo "ENGINE_PAYLOAD_DIR=$(cygpath -w "$ENGINE/payload/deps")" >> "$GITHUB_ENV"
           echo '===== payload contents ====='
