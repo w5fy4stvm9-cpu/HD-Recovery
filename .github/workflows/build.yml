@@ -238,25 +238,23 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. SHA256SUMS.txt is signed: verify it with minisign -Vm SHA256SUMS.txt -p hd-recovery.pub.
 
-          - New: the system log pane reads the phone's own log over USB while iOS is running, through idevicesyslog and os_trace_relay. It needs a booted, unlocked phone that trusts this computer, and it needs no exploit and no extra cable.
-          - The log pane always shows how many lines have arrived and how long ago the last one was, so a phone that is connected and quiet reads as connected and quiet instead of as a blank window.
-          - The log pane names its own failures in six separate sentences: a locked phone, a phone asking whether to trust this computer, no phone on USB, a phone older than iOS 9, a refused log service, and log data this build could not decode.
-          - New: the serial panel names the USB-UART bridge behind each COM port (FTDI, Silicon Labs, WCH, Prolific), and refuses to call anything a bridge that is not one, so a virtual port cannot pass as a cable.
-          - The serial panel says what each silence means: no COM port at all, a port that is not a bridge, a bridge with nothing received, and the hexadecimal output iBoot has produced since iOS 9 by design. A phone does not print to a COM port without a DCSD-class cable, and the panel says so instead of waiting.
-          - Fixed in the engine: idevicerestore's baseband signing loop kept the signed file indices in a fixed array of sixteen with no bound check, and read a dictionary key five bytes from the end before checking its length. Neither is reachable with today's element table; both are closed now.
-          - The engine payload now carries idevicesyslog.exe.
+          - The update badge now has to be earned. Before the app says a newer version exists, it fetches that release's SHA256SUMS.txt and its signature and checks them against the keys built into the program. An unsigned release, a wrongly signed one, or tampered checksums produce no badge and no message at launch.
+          - The badge names the version it found, and nothing else. The release address is in its tooltip and on the Updates page, which keeps the button that opens the release page.
+          - The Updates page says which key signed the release it is offering, so a release signed by the standby key during a rotation is visible as such.
+          - A newer release that fails the signature check is named as such on the Updates page instead of being reported as "up to date".
+          - The check itself is one listing, and only when a release is actually newer, two small files. The app still never downloads and never installs anything.
+          - The checkbox for turning the check off now sits on its own line, instead of sharing a row with a button.
 
           Hamedo dev · حميدو ديف
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt، وهي موقّعة: تحقّق منها بـ minisign -Vm SHA256SUMS.txt -p hd-recovery.pub.
 
-          - جديد: لوحة سجل النظام تقرأ سجل الهاتف نفسه عبر USB أثناء عمل iOS، من خلال idevicesyslog وos_trace_relay. تحتاج هاتفًا يعمل ومفتوحًا وواثقًا بهذا الحاسوب، ولا تحتاج أي استغلال ولا كابلًا إضافيًا.
-          - تعرض لوحة السجل دائمًا عدد الأسطر التي وصلت ومضى كم من الوقت على آخر سطر، فالهاتف المتصل الصامت يُقرأ على أنه متصل وصامت، لا كنافذة فارغة.
-          - تسمّي لوحة السجل أعطالها في ست جمل منفصلة: هاتف مقفل، هاتف يسأل هل يثق بهذا الحاسوب، لا هاتف على USB، هاتف أقدم من iOS 9، خدمة سجل رفضت، وبيانات سجل لم تستطع هذه النسخة فكّها.
-          - جديد: لوحة المنفذ التسلسلي تسمّي جسر USB-UART خلف كل منفذ COM (FTDI، Silicon Labs، WCH، Prolific)، وترفض تسمية أي شيء جسرًا إن لم يكن جسرًا، فلا يمرّ منفذ وهمي كأنه كابل.
-          - تقول لوحة المنفذ التسلسلي ماذا يعني كل صمت: لا منفذ COM إطلاقًا، منفذ ليس جسرًا، جسر لم يصل منه شيء، والمخرجات السداسية عشرية التي ينتجها iBoot منذ iOS 9 بالتصميم. الهاتف لا يطبع على منفذ COM دون كابل من فئة DCSD، واللوحة تقول ذلك بدل أن تنتظر.
-          - إصلاح في المحرّك: كانت حلقة توقيع النطاق الأساسي في idevicerestore تحفظ مؤشرات الملفات الموقّعة في مصفوفة ثابتة من ستة عشر دون فحص للحد، وتقرأ مفتاحًا من القاموس من خمسة بايتات قبل نهايته قبل فحص طوله. لا يمكن الوصول إلى أي منهما بجدول العناصر الحالي؛ وقد أُغلقا الآن.
-          - يحمل أرشيف المحرّك الآن idevicesyslog.exe.
+          - شارة التحديث يجب أن تُستحقّ الآن. قبل أن يقول البرنامج إن هناك إصدارًا أحدث، ينزّل ملف SHA256SUMS.txt لذلك الإصدار وتوقيعه ويتحقّق منهما بالمفاتيح المضمّنة في البرنامج. الإصدار غير الموقّع، أو الموقّع بمفتاح غريب، أو بملف مجموعات مُعدَّل، لا يُنتج شارة ولا رسالة عند التشغيل.
+          - الشارة تذكر رقم الإصدار الذي وجدته ولا شيء غيره. عنوان صفحة الإصدار في التلميح وعلى صفحة التحديثات، التي تحتفظ بزر فتح صفحة الإصدار.
+          - صفحة التحديثات تقول أي مفتاح وقّع الإصدار المعروض، فيظهر الإصدار الموقّع بالمفتاح الاحتياطي أثناء تدوير المفاتيح على أنه كذلك.
+          - الإصدار الأحدث الذي يفشل في فحص التوقيع يُذكر بذلك على صفحة التحديثات، بدل أن يُقال إن النسخة محدّثة.
+          - الفحص نفسه طلب واحد لقائمة الإصدارات، وملفّان صغيران فقط عندما يكون الإصدار أحدث فعلًا. والبرنامج ما زال لا ينزّل ولا يثبّت شيئًا.
+          - مربّع تعطيل الفحص أصبح في سطر مستقل بدل أن يشارك سطرًا مع زر.
 
           Hamedo dev · حميدو ديف
           '@

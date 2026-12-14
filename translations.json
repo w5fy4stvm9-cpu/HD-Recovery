@@ -11960,15 +11960,6 @@
       "pt": "ponte USB-UART",
       "vi": "cầu USB-UART"
     },
-    "Ни одного COM-порта нет. Телефон не печатает в COM-порт без кабеля DCSD-класса: UART на разъём выводит сам кабель.": {
-      "ru": "Ни одного COM-порта нет. Телефон не печатает в COM-порт без кабеля DCSD-класса: UART на разъём выводит сам кабель.",
-      "en": "There is no COM port at all. A phone does not print to a COM port without a DCSD-class cable: the cable itself is what puts the UART on the connector.",
-      "zh": "没有任何 COM 端口。没有 DCSD 类线缆时手机不会输出到 COM 端口：把 UART 引到接口上的是线缆本身。",
-      "ar": "لا يوجد أي منفذ COM. الهاتف لا يطبع على منفذ COM دون كابل من فئة DCSD: الكابل نفسه هو ما يوصل UART بالمنفذ.",
-      "es": "No hay ningún puerto COM. Un teléfono no imprime en un puerto COM sin un cable de clase DCSD: es el propio cable el que lleva el UART al conector.",
-      "pt": "Não há nenhuma porta COM. Um telefone não imprime numa porta COM sem um cabo de classe DCSD: é o próprio cabo que leva o UART ao conector.",
-      "vi": "Không có cổng COM nào. Máy không in ra cổng COM nếu không có cáp loại DCSD: chính sợi cáp đưa UART ra đầu nối."
-    },
     "Этот порт не мост USB-UART: консоли телефона на нём не будет.": {
       "ru": "Этот порт не мост USB-UART: консоли телефона на нём не будет.",
       "en": "This port is not a USB-UART bridge, so the phone console will not appear on it.",
@@ -11977,15 +11968,6 @@
       "es": "Este puerto no es un puente USB-UART, así que la consola del teléfono no aparecerá en él.",
       "pt": "Esta porta não é uma ponte USB-UART, por isso a consola do telefone não aparece nela.",
       "vi": "Cổng này không phải cầu USB-UART nên sẽ không có bảng điều khiển của máy."
-    },
-    "Мост {name} есть, данных нет за {s} с. В DFU телефон не печатает ничего; iBoot печатает только с debug-uarts=3.": {
-      "ru": "Мост {name} есть, данных нет за {s} с. В DFU телефон не печатает ничего; iBoot печатает только с debug-uarts=3.",
-      "en": "The {name} bridge is there and nothing has arrived in {s} s. A phone in DFU prints nothing; iBoot prints only with debug-uarts=3.",
-      "zh": "{name} 桥已连接，{s} 秒内没有数据。DFU 下手机不输出任何内容；iBoot 只有在 debug-uarts=3 时才输出。",
-      "ar": "جسر {name} موجود ولم تصل بيانات خلال {s} ث. الهاتف في DFU لا يطبع شيئاً؛ وiBoot يطبع فقط عند ضبط debug-uarts=3.",
-      "es": "El puente {name} está presente y no ha llegado nada en {s} s. En DFU el teléfono no imprime nada; iBoot solo imprime con debug-uarts=3.",
-      "pt": "A ponte {name} está presente e nada chegou em {s} s. Em DFU o telefone não imprime nada; o iBoot só imprime com debug-uarts=3.",
-      "vi": "Cầu {name} đã có và không có dữ liệu trong {s} giây. Ở DFU máy không in gì; iBoot chỉ in khi đặt debug-uarts=3."
     },
     "Строки в hex — это ожидаемо с iOS 9: имя файла и номер строки, а не сбой кабеля.": {
       "ru": "Строки в hex — это ожидаемо с iOS 9: имя файла и номер строки, а не сбой кабеля.",
@@ -12041,15 +12023,6 @@
       "pt": "A versão mais recente não passou na verificação de assinatura, por isso não é oferecida atualização.",
       "vi": "Bản mới nhất không qua được kiểm tra chữ ký nên không có cập nhật nào được mời."
     },
-    "Новее выпуск есть, но он не подтверждён подписью": {
-      "ru": "Новее выпуск есть, но он не подтверждён подписью",
-      "en": "A newer release exists, but its signature did not check out",
-      "zh": "有更新的版本，但其签名未通过校验",
-      "ar": "يوجد إصدار أحدث لكن توقيعه لم يتحقّق",
-      "es": "Existe una versión más nueva, pero su firma no se pudo verificar",
-      "pt": "Existe uma versão mais recente, mas a assinatura não foi confirmada",
-      "vi": "Có bản mới hơn nhưng chữ ký không kiểm tra được"
-    },
     "Обновление {version}": {
       "ru": "Обновление {version}",
       "en": "Update {version}",
@@ -12058,6 +12031,33 @@
       "es": "Actualización {version}",
       "pt": "Atualização {version}",
       "vi": "Cập nhật {version}"
+    },
+    "Есть более новый выпуск, но он не подтверждён подписью": {
+      "ru": "Есть более новый выпуск, но он не подтверждён подписью",
+      "en": "A newer release exists, but its signature did not check out",
+      "zh": "有更新的版本，但其签名未通过校验",
+      "ar": "يوجد إصدار أحدث لكن توقيعه لم يتحقّق",
+      "es": "Existe una versión más nueva, pero su firma no se pudo verificar",
+      "pt": "Existe uma versão mais recente, mas a assinatura não foi confirmada",
+      "vi": "Có bản mới hơn nhưng chữ ký không kiểm tra được"
+    },
+    "Нет ни одного COM-порта. Телефон не печатает в COM-порт без кабеля DCSD-класса: UART на разъём выводит сам кабель.": {
+      "ru": "Нет ни одного COM-порта. Телефон не печатает в COM-порт без кабеля DCSD-класса: UART на разъём выводит сам кабель.",
+      "en": "There is no COM port at all. A phone does not print to a COM port without a DCSD-class cable: the cable itself is what puts the UART on the connector.",
+      "zh": "没有任何 COM 端口。没有 DCSD 类线缆时手机不会输出到 COM 端口：把 UART 引到接口上的是线缆本身。",
+      "ar": "لا يوجد أي منفذ COM. الهاتف لا يطبع على منفذ COM دون كابل من فئة DCSD: الكابل نفسه هو ما يوصل UART بالمنفذ.",
+      "es": "No hay ningún puerto COM. Un teléfono no imprime en un puerto COM sin un cable de clase DCSD: es el propio cable el que lleva el UART al conector.",
+      "pt": "Não há nenhuma porta COM. Um telefone não imprime numa porta COM sem um cabo de classe DCSD: é o próprio cabo que leva o UART ao conector.",
+      "vi": "Không có cổng COM nào. Máy không in ra cổng COM nếu không có cáp loại DCSD: chính sợi cáp đưa UART ra đầu nối."
+    },
+    "Мост {name} есть, данных нет уже {s} с. В DFU телефон не печатает ничего; iBoot печатает только с debug-uarts=3.": {
+      "ru": "Мост {name} есть, данных нет уже {s} с. В DFU телефон не печатает ничего; iBoot печатает только с debug-uarts=3.",
+      "en": "The {name} bridge is there and nothing has arrived in {s} s. A phone in DFU prints nothing; iBoot prints only with debug-uarts=3.",
+      "zh": "{name} 桥已连接，{s} 秒内没有数据。DFU 下手机不输出任何内容；iBoot 只有在 debug-uarts=3 时才输出。",
+      "ar": "جسر {name} موجود ولم تصل بيانات خلال {s} ث. الهاتف في DFU لا يطبع شيئاً؛ وiBoot يطبع فقط عند ضبط debug-uarts=3.",
+      "es": "El puente {name} está presente y no ha llegado nada en {s} s. En DFU el teléfono no imprime nada; iBoot solo imprime con debug-uarts=3.",
+      "pt": "A ponte {name} está presente e nada chegou em {s} s. Em DFU o telefone não imprime nada; o iBoot só imprime com debug-uarts=3.",
+      "vi": "Cầu {name} đã có và không có dữ liệu trong {s} giây. Ở DFU máy không in gì; iBoot chỉ in khi đặt debug-uarts=3."
     }
   }
 }
