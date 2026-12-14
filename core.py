@@ -391,7 +391,7 @@ def check_engine(root):
     require(rc==0 and COMMIT in out,t('Версия движка отличается от проверенной сборки или не запускается.'))
     return out.strip()
 
-OPTIONAL_TOOLS=('ideviceinstaller',)
+OPTIONAL_TOOLS=('ideviceinstaller','idevicesyslog')
 
 def missing_tools(root):
     """Optional tools the Apps page needs. The restore engine works without them,

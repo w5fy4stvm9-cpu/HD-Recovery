@@ -64,7 +64,7 @@ jobs:
           ENGINE="$HOME/hd-recovery-engine"
           STAGE="$ENGINE/payload/deps/bin"
           rm -rf "$ENGINE/payload"; mkdir -p "$STAGE"
-          tools="idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2"
+          tools="idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2 idevicesyslog"
           # Every step whose output is a list or a count calls this before it goes on.
           # Three times tonight a step produced an empty result and the job carried on:
           # a pacman transaction that aborted, an ntldd that was never installed, and a
@@ -203,7 +203,7 @@ jobs:
           set -euo pipefail
           CLEAN=$(cygpath -u "$CLEAN_ZIP_DIR")
           cd "$CLEAN/deps/bin"
-          for t in idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2; do
+          for t in idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2 idevicesyslog; do
             out=$(PATH=/c/Windows/System32:/c/Windows ./$t.exe --version 2>&1 || true)
             echo "$t: $out"
             case "$out" in *"not found"*|*"cannot"*|*"error while loading"*) echo "FAILED: $t could not run without MSYS2"; exit 1;; esac

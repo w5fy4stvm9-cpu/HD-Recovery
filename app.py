@@ -15,6 +15,7 @@ import logcheck
 import bootlog
 import serialport
 import iboot
+import syslogrelay
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -78,7 +79,7 @@ class Studio:
         self._panic_files=[];self._panic_index=0
         # The UART source. The same stream the file source fills, so one parser serves both.
         self._serial=None;self._serial_thread=None;self._serial_state='off'
-        self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT
+        self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT;self._syslog=None
         self._serial_error='';self._serial_lines=None;self._serial_bytes=0
         self._stage_key=None;self._stage_fields={}
         self._write(None,key='HD Recovery · локальная диагностика. Начните с проверки движка.')
@@ -675,6 +676,7 @@ class Studio:
                 # answer about a file that was read, so it only appears once one was.
                 'notes':[self._tr(k) for k in s['note_keys']] if self._boot_path else [],
                 'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()},
+                'syslog':self._syslog_state(),
                 'source':'port' if self._serial_state in ('connected','closed','error') else 'file',
                 'serial':{'ports':serialport.ports(),'baud':self._serial_baud,'rates':list(serialport.BAUD_RATES),
                           'port':self._serial_port,'state':self._serial_state,'error':self._serial_error,
@@ -683,6 +685,18 @@ class Studio:
                           'busy_key':'Порт занят другой программой: закройте её и подключитесь снова.',
                           'missing_key':'Порт не найден. Проверьте кабель и выберите другой порт.',
                           'closed_key':'Порт закрылся: телефон или кабель отключились.'}}
+    def _syslog_state(self):
+        """The log pane's whole account of itself: state, sentence, count, age.
+
+        The count and the age of the last line are always present, because a pane
+        with no lines has to be able to say that it has no lines rather than look
+        like a healthy silence.
+        """
+        relay=self._syslog_relay()
+        snap=relay.snapshot()
+        snap['available']=relay.available()
+        return snap
+
     def capture_hint(self):
         """The one place a capture path can come from without a dialog.
 
@@ -764,6 +778,21 @@ class Studio:
             self._serial_stop()
             self._serial_state='off';self._serial_error=''
         return {'ok':True}
+
+    # -- the phone's own system log -----------------------------------------
+    def _syslog_relay(self):
+        """One relay per engine folder. Created on first use, not at start-up."""
+        root=str(self._paths.get('engine') or '')
+        if self._syslog is None or str(getattr(self._syslog,'_root',''))!=root:
+            self._syslog=syslogrelay.Relay(root)
+        return self._syslog
+
+    def syslog_start(self):
+        """Ask a booted, paired phone for its log. Read only: nothing is written to it."""
+        return self._syslog_relay().start()
+
+    def syslog_stop(self):
+        return self._syslog_relay().stop()
 
     def _boot_open(self,path):
         """A fresh stream on a capture, from its first byte."""
