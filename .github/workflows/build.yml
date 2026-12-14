@@ -266,62 +266,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "hash_release failed" }
           Copy-Item dist\self-test.json release\self-test.json
 
-      # The checksums are what name the hash of every asset, so they are signed before
-      # anything is published, and the signature is checked by both the official tool
-      # and this project's own verifier before the release goes out.
-      - name: Install the official minisign, pinned and hash-checked
-        shell: pwsh
-        run: |
-          $zip = 'minisign-2.0.1-win64.zip'
-          $want = 'c96dba875b7b8ad9c0e5f1341182ee1854f03f8b0315dfd7faa39a9770297bf9'
-          Invoke-WebRequest -Uri "https://github.com/jedisct1/minisign/releases/download/2.0.1/$zip" -OutFile $zip
-          $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-          if ($got -ne $want) { throw "minisign zip is $got, expected $want" }
-          Expand-Archive $zip -DestinationPath tools-minisign -Force
-          $exe = Join-Path (Resolve-Path 'tools-minisign/minisign-win64/x86_64') 'minisign.exe'
-          if (-not (Test-Path $exe)) { throw "minisign.exe missing from the archive" }
-          & $exe -v
-          if ($LASTEXITCODE -ne 0) { throw "minisign -v failed" }
-          "MINISIGN_EXE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-
-      - name: Sign the checksums with the release key
-        shell: pwsh
-        env:
-          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
-        run: |
-          if (-not $env:MINISIGN_SECRET_KEY) { throw "MINISIGN_SECRET_KEY is not set" }
-          $version = (Select-String -Path core.py -Pattern '^VERSION=' | Select-Object -First 1).Line -replace '^VERSION=',''
-          $stamp = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-          $comment = "hd-recovery $version $stamp"
-          $key = Join-Path $env:RUNNER_TEMP 'release.key'
-          try {
-            Set-Content -Path $key -Value ($env:MINISIGN_SECRET_KEY + "`n") -NoNewline -Encoding ascii
-            & $env:MINISIGN_EXE -S -s $key -m release/SHA256SUMS.txt -t $comment
-            if ($LASTEXITCODE -ne 0) { throw "minisign -S failed" }
-          } finally {
-            if (Test-Path $key) { Remove-Item $key -Force }
-          }
-          if (-not (Test-Path 'release/SHA256SUMS.txt.minisig')) { throw "no signature was written" }
-          Copy-Item hd-recovery.pub release/hd-recovery.pub
-          Get-Content release/SHA256SUMS.txt.minisig | Select-Object -First 1
-
-      - name: Verify the signature with the official tool and with ours
-        shell: pwsh
-        run: |
-          & $env:MINISIGN_EXE -V -m release/SHA256SUMS.txt -p hd-recovery.pub
-          if ($LASTEXITCODE -ne 0) { throw "the official tool rejected the signature" }
-          .\.build-venv\Scripts\python.exe verify_release.py release/SHA256SUMS.txt
-          if ($LASTEXITCODE -ne 0) { throw "this project's verifier rejected the signature" }
-
-      # A signed release is supposed to carry a primary and a standby key so that a
-      # rotation is possible without trusting a release that changes the keys. Until
-      # the standby pair exists this fails on purpose rather than shipping a half set.
-      - name: Refuse to publish a signed release without a standby key
-        shell: pwsh
-        run: |
-          .\.build-venv\Scripts\python.exe verify_release.py release/SHA256SUMS.txt --require-key-set
-          if ($LASTEXITCODE -ne 0) { throw "the embedded key set has no standby key" }
-
       - name: Show build logs when something failed
         if: failure()
         shell: pwsh
@@ -379,16 +323,37 @@ jobs:
           name: hd-recovery-engine
           path: release
 
+      # The checksums are what name the hash of every asset, so they are signed before
+      # anything is published, and the signature is checked by both the official tool
+      # and this project's own verifier before the release goes out.
+      - name: Install the official minisign, pinned and hash-checked
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
+        shell: pwsh
+        run: |
+          $zip = 'minisign-2.0.1-win64.zip'
+          $want = 'c96dba875b7b8ad9c0e5f1341182ee1854f03f8b0315dfd7faa39a9770297bf9'
+          Invoke-WebRequest -Uri "https://github.com/jedisct1/minisign/releases/download/2.0.1/$zip" -OutFile $zip
+          $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "minisign zip is $got, expected $want" }
+          Expand-Archive $zip -DestinationPath tools-minisign -Force
+          $exe = Join-Path (Resolve-Path 'tools-minisign/minisign-win64/x86_64') 'minisign.exe'
+          if (-not (Test-Path $exe)) { throw "minisign.exe missing from the archive" }
+          & $exe -v
+          if ($LASTEXITCODE -ne 0) { throw "minisign -v failed" }
+          "MINISIGN_EXE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - name: Publish the release
         if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
         shell: pwsh
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $tag = '${{ steps.version.outputs.tag }}'
           # The engine payload ships with the release: the app downloads it by that exact
           # name from releases/latest, and looks its hash up in this same sums file.
-          $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip','release/SHA256SUMS.txt.minisig','release/hd-recovery.pub')
+          $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip')
           # A rotation release also carries the new key set; nothing else does.
           if (Test-Path 'release/hd-recovery-keys.txt') {
             $assets += @('release/hd-recovery-keys.txt','release/hd-recovery-keys.txt.minisig')
@@ -397,13 +362,40 @@ jobs:
           # so it can never list a subset of them. BUILD_SETUP.cmd writes the same two
           # lines for a local build; this step is the published copy.
           $sums = 'release/SHA256SUMS.txt'
-          $lines = foreach ($a in $assets) { "$((Get-FileHash $a -Algorithm SHA256).Hash.ToLower())  $(Split-Path $a -Leaf)" }
+          # Only the builds are listed: the signature and the public key are not
+          # inputs to the checksums they travel with.
+          $checked = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip')
+          $lines = foreach ($a in $checked) { "$((Get-FileHash $a -Algorithm SHA256).Hash.ToLower())  $(Split-Path $a -Leaf)" }
           # LF endings: a checksum file with CRLF fails sha256sum -c on Linux and in WSL.
           Set-Content -Path $sums -Value (($lines -join "`n") + "`n") -NoNewline -Encoding ascii
-          foreach ($a in $assets) {
+          foreach ($a in $checked) {
             if (-not (Select-String -Path $sums -SimpleMatch (Split-Path $a -Leaf) -Quiet)) { throw "checksum file is missing $(Split-Path $a -Leaf)" }
           }
-          $assets += $sums
+          # The checksums name the hash of every asset, so they are signed now that
+          # they are final, and the signature is checked by the official minisign tool
+          # and by this project's own verifier before anything is published.
+          if (-not $env:MINISIGN_SECRET_KEY) { throw "MINISIGN_SECRET_KEY is not set" }
+          $comment = "hd-recovery $tag $((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))"
+          $key = Join-Path $env:RUNNER_TEMP 'release.key'
+          try {
+            Set-Content -Path $key -Value ($env:MINISIGN_SECRET_KEY + "`n") -NoNewline -Encoding ascii
+            & $env:MINISIGN_EXE -S -s $key -m $sums -t $comment
+            if ($LASTEXITCODE -ne 0) { throw "minisign -S failed" }
+          } finally {
+            if (Test-Path $key) { Remove-Item $key -Force }
+          }
+          if (-not (Test-Path "$sums.minisig")) { throw "no signature was written" }
+          Copy-Item hd-recovery.pub release/hd-recovery.pub
+          & $env:MINISIGN_EXE -V -m $sums -p hd-recovery.pub
+          if ($LASTEXITCODE -ne 0) { throw "the official tool rejected the signature" }
+          .\.build-venv\Scripts\python.exe verify_release.py $sums
+          if ($LASTEXITCODE -ne 0) { throw "this project's verifier rejected the signature" }
+          # A signed release carries a primary and a standby key, so that a rotation
+          # never needs a release that changes the keys it is trusted by. Until the
+          # standby pair exists this stops the publish instead of shipping half a set.
+          .\.build-venv\Scripts\python.exe verify_release.py $sums --require-key-set
+          if ($LASTEXITCODE -ne 0) { throw "the embedded key set has no standby key" }
+          $assets += @($sums,'release/SHA256SUMS.txt.minisig','release/hd-recovery.pub')
           # A published version is never overwritten. Two different binaries under
           # one version number would both look current to the update checker, so a
           # run that finds its tag already there stops instead of publishing.
