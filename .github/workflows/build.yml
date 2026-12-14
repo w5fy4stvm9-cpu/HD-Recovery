@@ -358,11 +358,15 @@ jobs:
           # A release cut by hand is a prerelease unless the caller says otherwise: a
           # release missing its engine payload looks normal until a technician presses
           # Prepare, so the public "latest" is only set after the assets are checked.
+          # Default is a prerelease, including a run started by a push: a release missing
+          # its engine payload looks normal until a technician presses Prepare, so the
+          # public "latest" is set deliberately after the assets have been downloaded and
+          # checked, never as a side effect of merging.
           $pre = '${{ inputs.prerelease }}'
           $title = "HD Recovery $($tag -replace '^v','')"
-          if ($pre -eq 'true') {
-            gh release create $tag @assets --title $title --prerelease --notes-file release/notes.md
-          } else {
+          if ($pre -eq 'false') {
             gh release create $tag @assets --title $title --latest --notes-file release/notes.md
+          } else {
+            gh release create $tag @assets --title $title --prerelease --notes-file release/notes.md
           }
           if ($LASTEXITCODE -ne 0) { throw "release step failed" }
