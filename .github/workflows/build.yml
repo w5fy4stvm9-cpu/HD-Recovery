@@ -2,6 +2,11 @@ name: Build Windows installer
 
 on:
   workflow_dispatch:
+    inputs:
+      prerelease:
+        description: 'Cut the release as a prerelease (it is not marked latest)'
+        type: boolean
+        default: true
   push:
     branches: [main]
     paths-ignore:
@@ -328,6 +333,7 @@ jobs:
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
           - The recovery engine is no longer built on the technician's machine. HDRecovery-engine.zip (8.1 MB) ships with this release: the app downloads it, checks it against SHA256SUMS.txt, and unpacks it into its own folder. Nothing compiles, and MSYS2, a compiler and an hour of waiting are no longer part of preparing a phone.
+          - The download happens once. After it, the app works without a connection.
           - Preparing the engine says what it is about to do before it does it: it names the download and its size, and says plainly that nothing is compiled. The build from source is still there as a fallback, and it is asked about separately.
           - The Settings page describes what will happen instead of what used to happen. With an engine in place it says the app checks the files and compiles nothing; without one it says the app will download a ready engine, with the size, and names the source build only as the fallback.
           - The device card reads the phone instead of waiting for a button. A check runs every 2.5 seconds and reports three separate states: no engine prepared, a phone in Normal, and nothing on the bus. A phone in Normal is named on that check.
@@ -339,6 +345,7 @@ jobs:
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
           - لم يبقَ محرّك الاستعادة يُبنى على جهاز الفني. يأتي HDRecovery-engine.zip (8.1 ميغابايت) مع هذا الإصدار: ينزّله التطبيق ويتحقق منه مقابل SHA256SUMS.txt ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء، ولم يبقَ MSYS2 ولا المترجم ولا ساعة انتظار جزءًا من تجهيز الهاتف.
+          - التنزيل يحدث مرة واحدة. وبعد ذلك يعمل التطبيق دون اتصال بالإنترنت.
           - تجهيز المحرّك يقول ما سيفعله قبل أن يفعله: يسمّي التنزيل وحجمه، ويقول صراحة إنه لا يُجمَّع شيء. والبناء من المصدر ما زال موجودًا كبديل، ويُسأل عنه منفصلًا.
           - صفحة الإعدادات تصف ما سيحدث بدلًا مما كان يحدث. إذا كان المحرّك موجودًا تقول إن التطبيق يفحص الملفات ولا يجمّع شيئًا؛ وإذا لم يكن موجودًا تقول إن التطبيق سينزّل محرّكًا جاهزًا مع حجمه، وتذكر البناء من المصدر كبديل فقط.
           - بطاقة الجهاز تقرأ الهاتف بدلًا من انتظار زر. يجري فحص كل 2.5 ثانية ويبلّغ عن ثلاث حالات منفصلة: لا محرّك مُجهّز، وهاتف في الوضع العادي، ولا شيء على الناقل. والهاتف في الوضع العادي يُسمّى في ذلك الفحص.
@@ -348,5 +355,14 @@ jobs:
           - المحرّك الذي ينزّله التطبيق مبنيّ على المراجعات المثبّتة نفسها: idevicerestore 60192e9 مع رقعة 3SENN Cryptex، و libirecovery d767ca5، و libimobiledevice a7c6a13. ويحمل الحمولة قائمة مكوّناتها في deps\ENGINE-VERSIONS.txt.
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
-          gh release create $tag @assets --title "HD Recovery $($tag -replace '^v','')" --latest --notes-file release/notes.md
+          # A release cut by hand is a prerelease unless the caller says otherwise: a
+          # release missing its engine payload looks normal until a technician presses
+          # Prepare, so the public "latest" is only set after the assets are checked.
+          $pre = '${{ inputs.prerelease }}'
+          $title = "HD Recovery $($tag -replace '^v','')"
+          if ($pre -eq 'true') {
+            gh release create $tag @assets --title $title --prerelease --notes-file release/notes.md
+          } else {
+            gh release create $tag @assets --title $title --latest --notes-file release/notes.md
+          }
           if ($LASTEXITCODE -ne 0) { throw "release step failed" }
