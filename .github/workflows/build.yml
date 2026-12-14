@@ -236,37 +236,27 @@ jobs:
           }
           # The notes live in a file so the Arabic needs no escaping in PowerShell.
           $notes = @'
-          Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. SHA256SUMS.txt is signed: verify it with minisign -Vm SHA256SUMS.txt -p hd-recovery.pub, then check the downloads with sha256sum -c SHA256SUMS.txt. The installer carries no certificate-authority signature, so Windows SmartScreen may warn on first run.
+          Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. SHA256SUMS.txt is signed: verify it with minisign -Vm SHA256SUMS.txt -p hd-recovery.pub.
 
-          - The five states are drawn as what the phone actually shows: a home screen with wallpaper, a status bar, a grid of app icons and a dock for Normal mode; the iTunes note and a Lightning cable for Recovery mode; a plain black screen for DFU. The state is named once, in English, under the drawing: Waiting Phone, Connecting, Recovery Mode, DFU Mode, Normal Mode.
-          - The pill beside the drawing is a connection indicator: a USB mark and USB, or a port mark and the port when the phone is on the box's serial line. It no longer repeats the mode.
-          - The device card says why its rows are dashes, instead of staying empty.
-          - The program and the installer are published under Hamedo dev, in the file properties and the setup's publisher field.
-          - The engine payload is downloaded to a temporary file and hashed as it arrives, instead of being held whole in memory, so a large download no longer costs a gigabyte of memory.
-          - Firmware downloads and every redirect they follow are checked against the Apple CDN, and that check has its own tests now.
-          - The engine archive is unpacked only into its own folder, checked by path rather than by matching the start of a string.
-          - The window's security policy no longer allows eval, and the integration test fails if it comes back.
-          - The build workflow may write to the repository only in the job that publishes the release.
-          - The User-Agent carries the real version everywhere, and the official repository is written down in one place.
-
-          The download, the Apple CDN check, the streaming and the CI permissions came from a second, independent review of this repository, and were taken as its own change with the tests it brought.
+          - New: the system log pane reads the phone's own log over USB while iOS is running, through idevicesyslog and os_trace_relay. It needs a booted, unlocked phone that trusts this computer, and it needs no exploit and no extra cable.
+          - The log pane always shows how many lines have arrived and how long ago the last one was, so a phone that is connected and quiet reads as connected and quiet instead of as a blank window.
+          - The log pane names its own failures in six separate sentences: a locked phone, a phone asking whether to trust this computer, no phone on USB, a phone older than iOS 9, a refused log service, and log data this build could not decode.
+          - New: the serial panel names the USB-UART bridge behind each COM port (FTDI, Silicon Labs, WCH, Prolific), and refuses to call anything a bridge that is not one, so a virtual port cannot pass as a cable.
+          - The serial panel says what each silence means: no COM port at all, a port that is not a bridge, a bridge with nothing received, and the hexadecimal output iBoot has produced since iOS 9 by design. A phone does not print to a COM port without a DCSD-class cable, and the panel says so instead of waiting.
+          - Fixed in the engine: idevicerestore's baseband signing loop kept the signed file indices in a fixed array of sixteen with no bound check, and read a dictionary key five bytes from the end before checking its length. Neither is reachable with today's element table; both are closed now.
+          - The engine payload now carries idevicesyslog.exe.
 
           Hamedo dev · حميدو ديف
 
-          هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
+          هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt، وهي موقّعة: تحقّق منها بـ minisign -Vm SHA256SUMS.txt -p hd-recovery.pub.
 
-          - الحالات الخمس مرسومة كما يُظهرها الهاتف فعلًا: شاشة رئيسية بخلفية وشريط حالة وشبكة أيقونات وشريط سفلي في الوضع العادي؛ وشعار iTunes وكابل Lightning في وضع Recovery؛ وشاشة سوداء في DFU. واسم الوضع يُذكر مرة واحدة، بالإنجليزية، تحت الرسم: Waiting Phone ثم Connecting ثم Recovery Mode ثم DFU Mode ثم Normal Mode.
-          - الشارة بجانب الرسم مؤشر اتصال: علامة USB وكلمة USB، أو علامة منفذ واسم المنفذ عندما يكون الهاتف على خط البوكس التسلسلي. ولم تعد تكرّر اسم الوضع.
-          - بطاقة الجهاز تقول لماذا صفوفها شرطات بدل أن تبقى فارغة.
-          - يُنشر البرنامج والمثبّت باسم Hamedo dev، في خصائص الملف وحقل الناشر في المثبّت.
-          - يُنزّل محرّك التشغيل إلى ملف مؤقت ويُحسب بصمته أثناء وصوله، بدل أن يُحفظ كاملًا في الذاكرة، فلم يبقَ للتنزيل الكبير كلفة غيغابايت من الذاكرة.
-          - تُفحص تنزيلات البرامج الثابتة وكل إعادة توجيه تتبعها مقابل CDN الخاص بـ Apple، ولهذا الفحص اختباراته الآن.
-          - يُفكّ أرشيف المحرّك داخل مجلده فقط، ويُتحقّق من ذلك بالمسار لا بمطابقة بداية النص.
-          - سياسة أمان النافذة لم تعد تسمح بـ eval، ويفشل اختبار التكامل إذا عادت.
-          - لا يكتب سير عمل البناء إلى المستودع إلا في المهمة التي تنشر الإصدار.
-          - يحمل User-Agent الإصدار الحقيقي في كل مكان، والمستودع الرسمي مكتوب في مكان واحد.
-
-          التنزيل، وفحص CDN الخاص بـ Apple، والتنزيل المتدفّق، وصلاحيات سير العمل جاءت من مراجعة ثانية مستقلة لهذا المستودع، وأُخذت كتغيير مستقل مع اختباراته.
+          - جديد: لوحة سجل النظام تقرأ سجل الهاتف نفسه عبر USB أثناء عمل iOS، من خلال idevicesyslog وos_trace_relay. تحتاج هاتفًا يعمل ومفتوحًا وواثقًا بهذا الحاسوب، ولا تحتاج أي استغلال ولا كابلًا إضافيًا.
+          - تعرض لوحة السجل دائمًا عدد الأسطر التي وصلت ومضى كم من الوقت على آخر سطر، فالهاتف المتصل الصامت يُقرأ على أنه متصل وصامت، لا كنافذة فارغة.
+          - تسمّي لوحة السجل أعطالها في ست جمل منفصلة: هاتف مقفل، هاتف يسأل هل يثق بهذا الحاسوب، لا هاتف على USB، هاتف أقدم من iOS 9، خدمة سجل رفضت، وبيانات سجل لم تستطع هذه النسخة فكّها.
+          - جديد: لوحة المنفذ التسلسلي تسمّي جسر USB-UART خلف كل منفذ COM (FTDI، Silicon Labs، WCH، Prolific)، وترفض تسمية أي شيء جسرًا إن لم يكن جسرًا، فلا يمرّ منفذ وهمي كأنه كابل.
+          - تقول لوحة المنفذ التسلسلي ماذا يعني كل صمت: لا منفذ COM إطلاقًا، منفذ ليس جسرًا، جسر لم يصل منه شيء، والمخرجات السداسية عشرية التي ينتجها iBoot منذ iOS 9 بالتصميم. الهاتف لا يطبع على منفذ COM دون كابل من فئة DCSD، واللوحة تقول ذلك بدل أن تنتظر.
+          - إصلاح في المحرّك: كانت حلقة توقيع النطاق الأساسي في idevicerestore تحفظ مؤشرات الملفات الموقّعة في مصفوفة ثابتة من ستة عشر دون فحص للحد، وتقرأ مفتاحًا من القاموس من خمسة بايتات قبل نهايته قبل فحص طوله. لا يمكن الوصول إلى أي منهما بجدول العناصر الحالي؛ وقد أُغلقا الآن.
+          - يحمل أرشيف المحرّك الآن idevicesyslog.exe.
 
           Hamedo dev · حميدو ديف
           '@
