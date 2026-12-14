@@ -90,7 +90,7 @@ with sync_playwright() as pw:
     # change the phone, nothing for the ones that only read.
     expected_risk={'recovery':'wipe','dashboard':'wipe','console':'change','toolbox':'change','standard':'change'}
     for key in ['dashboard','device','firmware','logs','recovery','settings','diagnostics','panic','errors',
-                'logcheck','boot','console','toolbox','apps','backup','center','history','updates','standard']:
+                'logcheck','boot','console','toolbox','apps','backup','parts','center','history','updates','standard']:
         want=expected_risk.get(key,'read')
         got=p.evaluate("(k)=>{const n=document.querySelector('.nav[data-page='+k+']');const cs=getComputedStyle(n,'::before');"
                        "return {risk:n.dataset.risk, drawn:cs.content!=='none'&&cs.content!=='normal', shape:'polygon'===cs.clipPath.slice(0,7)?'triangle':(cs.borderRadius==='1px'?'square':'other')}}", key)
@@ -459,7 +459,7 @@ with sync_playwright() as pw:
     # waits on a button that is about to be enabled and times out.
     p.wait_for_function("document.querySelector('[data-utility=enter_recovery]')&&!document.querySelector('[data-utility=enter_recovery]').disabled")
     skipped=[]
-    for key in ['diagnostics','panic','toolbox','apps','backup','center','history','updates','standard']:
+    for key in ['diagnostics','panic','toolbox','apps','backup','parts','center','history','updates','standard']:
         p.locator('[data-page='+key+']').click()
         buttons=p.locator('[data-view='+key+'] [data-utility]')
         for i in range(buttons.count()):

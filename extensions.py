@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import datetime
 import core as c
 import minisign, signing
+import parts
 import panicheader
 import panicsensors
 import devicetable, panic_terms
@@ -320,6 +321,17 @@ def change_mode(root,action):
     u=normal_id(root);run(root,'ideviceinfo',['-u',u,'-k','ProductType'])
     if action=='restart':return run(root,'idevicediagnostics',['-u',u,'restart']) or t('Перезагрузка запрошена.')
     raise ValueError(t('Неизвестная операция.'))
+
+def part_serials(root):
+    """One read of the part serials the phone reports, and which phone it was.
+
+    The read is a diagnostics_relay query for the MobileGestalt keys the research
+    established. A phone that refuses (iOS 17.4 and newer answers
+    MobileGestaltDeprecated) is a state of the phone, not an empty table.
+    """
+    u=normal_id(root)
+    rc,out=c.command([tool(root,'idevicediagnostics'),'-u',u,'mobilegestalt',*parts.KEYS],c.env_for(root),60)
+    return u,parts.classify(out,rc)
 
 def panic_reports(dest):
     """The panic reports a copy left behind, newest first. Read only, no device."""
