@@ -52,6 +52,186 @@
     }
   ],
   "strings": {
+    "Отчёт об аварийной перезагрузке": {
+      "ru": "Отчёт об аварийной перезагрузке",
+      "en": "Panic report",
+      "zh": "崩溃报告",
+      "ar": "تقرير الانهيار",
+      "es": "Informe de pánico",
+      "pt": "Relatório de pânico",
+      "vi": "Báo cáo panic"
+    },
+    "Открывает файл отчёта на этом компьютере: ничего не читается с телефона и ничего не отправляется.": {
+      "ru": "Открывает файл отчёта на этом компьютере: ничего не читается с телефона и ничего не отправляется.",
+      "en": "Opens a report file on this computer: nothing is read from the phone and nothing is sent anywhere.",
+      "zh": "在本机打开报告文件：不从手机读取任何内容，也不发送任何内容。",
+      "ar": "يفتح ملف تقرير على هذا الحاسوب: لا يُقرأ شيء من الهاتف ولا يُرسل شيء إلى أي مكان.",
+      "es": "Abre un archivo de informe en este ordenador: no se lee nada del teléfono y no se envía nada a ningún sitio.",
+      "pt": "Abre um ficheiro de relatório neste computador: nada é lido do telefone e nada é enviado para fora.",
+      "vi": "Mở tệp báo cáo trên máy này: không đọc gì từ điện thoại và không gửi gì đi đâu."
+    },
+    "Открыть отчёт": {
+      "ru": "Открыть отчёт",
+      "en": "Open report",
+      "zh": "打开报告",
+      "ar": "فتح التقرير",
+      "es": "Abrir informe",
+      "pt": "Abrir relatório",
+      "vi": "Mở báo cáo"
+    },
+    "Отчёт не выбран.": {
+      "ru": "Отчёт не выбран.",
+      "en": "No report opened.",
+      "zh": "未选择报告。",
+      "ar": "لم يُفتح أي تقرير.",
+      "es": "Ningún informe abierto.",
+      "pt": "Nenhum relatório aberto.",
+      "vi": "Chưa mở báo cáo."
+    },
+    "Не удалось прочитать отчёт.": {
+      "ru": "Не удалось прочитать отчёт.",
+      "en": "The report could not be read.",
+      "zh": "无法读取报告。",
+      "ar": "تعذّرت قراءة التقرير.",
+      "es": "No se pudo leer el informe.",
+      "pt": "Não foi possível ler o relatório.",
+      "vi": "Không đọc được báo cáo."
+    },
+    "Файл": {
+      "ru": "Файл",
+      "en": "File",
+      "zh": "文件",
+      "ar": "الملف",
+      "es": "Archivo",
+      "pt": "Ficheiro",
+      "vi": "Tệp"
+    },
+    "Время паники": {
+      "ru": "Время паники",
+      "en": "Time of the panic",
+      "zh": "崩溃时间",
+      "ar": "وقت الانهيار",
+      "es": "Hora del pánico",
+      "pt": "Hora do pânico",
+      "vi": "Thời điểm panic"
+    },
+    "Сообщение отладчика": {
+      "ru": "Сообщение отладчика",
+      "en": "Debugger message",
+      "zh": "调试器消息",
+      "ar": "رسالة المنقّح",
+      "es": "Mensaje del depurador",
+      "pt": "Mensagem do depurador",
+      "vi": "Thông điệp trình gỡ lỗi"
+    },
+    "Вызывающий": {
+      "ru": "Вызывающий",
+      "en": "Caller",
+      "zh": "调用者",
+      "ar": "المستدعي",
+      "es": "Llamador",
+      "pt": "Chamador",
+      "vi": "Bên gọi"
+    },
+    "Kernel slide": {
+      "ru": "Kernel slide",
+      "en": "Kernel slide",
+      "zh": "内核偏移",
+      "ar": "إزاحة النواة",
+      "es": "Desplazamiento del kernel",
+      "pt": "Deslocamento do kernel",
+      "vi": "Độ lệch kernel"
+    },
+    "Kernel text base": {
+      "ru": "Kernel text base",
+      "en": "Kernel text base",
+      "zh": "内核代码基址",
+      "ar": "قاعدة نص النواة",
+      "es": "Base del texto del kernel",
+      "pt": "Base do texto do kernel",
+      "vi": "Địa chỉ gốc văn bản kernel"
+    },
+    "KernelCache UUID": {
+      "ru": "KernelCache UUID",
+      "en": "KernelCache UUID",
+      "zh": "KernelCache UUID",
+      "ar": "KernelCache UUID",
+      "es": "KernelCache UUID",
+      "pt": "KernelCache UUID",
+      "vi": "KernelCache UUID"
+    },
+    "Ядро": {
+      "ru": "Ядро",
+      "en": "Kernel",
+      "zh": "内核",
+      "ar": "النواة",
+      "es": "Kernel",
+      "pt": "Kernel",
+      "vi": "Kernel"
+    },
+    "iBoot": {
+      "ru": "iBoot",
+      "en": "iBoot",
+      "zh": "iBoot",
+      "ar": "iBoot",
+      "es": "iBoot",
+      "pt": "iBoot",
+      "vi": "iBoot"
+    },
+    "Паниковавший процесс": {
+      "ru": "Паниковавший процесс",
+      "en": "Panicked process",
+      "zh": "崩溃的进程",
+      "ar": "العملية المنهارة",
+      "es": "Proceso que entró en pánico",
+      "pt": "Processo em pânico",
+      "vi": "Tiến trình panic"
+    },
+    "Паниковавший поток": {
+      "ru": "Паниковавший поток",
+      "en": "Panicked thread",
+      "zh": "崩溃的线程",
+      "ar": "الخيط المنهار",
+      "es": "Hilo que entró en pánico",
+      "pt": "Thread em pânico",
+      "vi": "Luồng panic"
+    },
+    "Расширения ядра": {
+      "ru": "Расширения ядра",
+      "en": "Kernel extensions",
+      "zh": "内核扩展",
+      "ar": "ملحقات النواة",
+      "es": "Extensiones del kernel",
+      "pt": "Extensões do kernel",
+      "vi": "Phần mở rộng kernel"
+    },
+    "В файле этого нет": {
+      "ru": "В файле этого нет",
+      "en": "Not in this file",
+      "zh": "文件中没有此项",
+      "ar": "غير موجود في هذا الملف",
+      "es": "No está en este archivo",
+      "pt": "Não está neste ficheiro",
+      "vi": "Không có trong tệp này"
+    },
+    "В файле этого нет: {fields}.": {
+      "ru": "В файле этого нет: {fields}.",
+      "en": "Not in this file: {fields}.",
+      "zh": "文件中没有：{fields}。",
+      "ar": "غير موجود في هذا الملف: {fields}.",
+      "es": "No está en este archivo: {fields}.",
+      "pt": "Não está neste ficheiro: {fields}.",
+      "vi": "Không có trong tệp này: {fields}."
+    },
+    "Текст отчёта как есть": {
+      "ru": "Текст отчёта как есть",
+      "en": "The report text as written",
+      "zh": "报告原文",
+      "ar": "نص التقرير كما هو",
+      "es": "El texto del informe tal como está",
+      "pt": "O texto do relatório tal como está",
+      "vi": "Nội dung báo cáo nguyên văn"
+    },
     "irecovery не прочитал телефон: код выхода {rc}. {detail}": {
       "ru": "irecovery не прочитал телефон: код выхода {rc}. {detail}",
       "en": "irecovery did not read the phone: exit code {rc}. {detail}",
