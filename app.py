@@ -79,7 +79,7 @@ class Studio:
         self._panic_files=[];self._panic_index=0
         # The UART source. The same stream the file source fills, so one parser serves both.
         self._serial=None;self._serial_thread=None;self._serial_state='off'
-        self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT;self._syslog=None
+        self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT;self._syslog=None;self._serial_since=None
         self._serial_error='';self._serial_lines=None;self._serial_bytes=0
         self._stage_key=None;self._stage_fields={}
         self._write(None,key='HD Recovery · локальная диагностика. Начните с проверки движка.')
@@ -678,7 +678,8 @@ class Studio:
                 'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()},
                 'syslog':self._syslog_state(),
                 'source':'port' if self._serial_state in ('connected','closed','error') else 'file',
-                'serial':{'ports':serialport.ports(),'baud':self._serial_baud,'rates':list(serialport.BAUD_RATES),
+                'serial':{'ports':serialport.ports(),'adapters':serialport.adapters(),'baud':self._serial_baud,'rates':list(serialport.BAUD_RATES),
+                          'seconds':(round(time.monotonic()-self._serial_since,1) if self._serial_since else None),
                           'port':self._serial_port,'state':self._serial_state,'error':self._serial_error,
                           'lines':self._serial_lines,'bytes':self._serial_bytes,
                           'wrote':getattr(self._serial,'wrote_settings',None),
@@ -732,7 +733,7 @@ class Studio:
             except OSError as error:
                 self._serial_state='error';self._serial_port=name;self._serial_error=str(error)[:160]
                 return {'ok':False,'error':self._serial_error}
-            self._serial=port_obj;self._serial_port=name;self._serial_baud=rate
+            self._serial=port_obj;self._serial_port=name;self._serial_baud=rate;self._serial_since=time.monotonic()
             self._serial_lines=port_obj.lines_left;self._serial_bytes=0
             self._serial_state='connected';self._serial_error=''
             self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0
@@ -766,6 +767,7 @@ class Studio:
 
     def _serial_stop(self):
         thread=self._serial_thread;self._serial_thread=None
+        self._serial_since=None
         port=self._serial;self._serial=None
         if port is not None:
             try:port.close()

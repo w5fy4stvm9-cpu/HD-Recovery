@@ -30,3 +30,34 @@ class TestWhatThePageAsks(unittest.TestCase):
 
     def test_no_ports_on_a_machine_without_them(self):
         self.assertEqual(serialport.ports(), [])
+
+    def test_a_bridge_is_named_by_its_vendor(self):
+        info = serialport.describe('0403', '6001')
+        self.assertTrue(info['bridge'])
+        self.assertEqual(info['vendor'], 'FTDI')
+
+    def test_every_vendor_we_name_is_a_bridge_and_nothing_else_is(self):
+        for vid in serialport.VENDORS:
+            if vid == serialport.APPLE_VID:
+                continue
+            self.assertTrue(serialport.describe(vid, '0001')['bridge'], vid)
+        self.assertFalse(serialport.describe('ffff', '0001')['bridge'])
+
+    def test_an_apple_device_on_a_com_port_is_not_a_bridge(self):
+        # A phone never presents itself as a COM port, so this must never read as a cable.
+        info = serialport.describe(serialport.APPLE_VID, '12a8')
+        self.assertFalse(info['bridge'])
+        self.assertEqual(info['label'], 'Apple')
+
+    def test_an_unknown_port_says_it_is_not_a_bridge(self):
+        info = serialport.port_info('COM99', table={})
+        self.assertFalse(info['bridge'])
+        self.assertEqual(info['label'], '')
+
+    def test_a_known_port_is_answered_from_the_table(self):
+        table = {'COM7': serialport.describe('0403', '6001')}
+        self.assertTrue(serialport.port_info('COM7', table=table)['bridge'])
+        self.assertFalse(serialport.port_info('COM8', table=table)['bridge'])
+
+    def test_no_adapter_list_on_a_machine_without_them(self):
+        self.assertEqual(serialport.adapters(), {})

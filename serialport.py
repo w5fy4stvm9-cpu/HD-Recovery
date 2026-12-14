@@ -211,3 +211,138 @@ class PortError(Exception):
         self.key = key
         self.port = port
         self.code = code
+
+
+# A phone never presents itself as a COM port. When a COM port exists and carries a
+# phone's console, the thing on the wire is a USB-to-UART bridge inside a cable, and the
+# bridge has a vendor ID. Naming it is the difference between "wrong port" and "there is
+# no cable here at all", which is the only question a technician actually has.
+VENDORS = {
+    '0403': 'FTDI',
+    '10c4': 'Silicon Labs',
+    '1a86': 'WCH',
+    '067b': 'Prolific',
+    '2341': 'Arduino',
+}
+
+# Apple's own vendor ID is here on purpose: if a COM port claims it, that port is still not
+# a UART bridge, and the page must not let it look like one.
+APPLE_VID = '05ac'
+
+
+def describe(vid, pid, friendly=''):
+    """What one USB device behind a COM port is, in the terms the page needs."""
+    vid = str(vid or '').lower()
+    pid = str(pid or '').lower()
+    vendor = VENDORS.get(vid, '')
+    bridge = bool(vendor) and vid != APPLE_VID
+    if friendly:
+        label = friendly
+    elif bridge:
+        label = vendor + ' ' + pid.upper() if pid else vendor
+    elif vid == APPLE_VID:
+        label = 'Apple'
+    elif vid:
+        label = vid.upper() + ':' + pid.upper()
+    else:
+        label = ''
+    return {'vid': vid, 'pid': pid, 'vendor': vendor, 'bridge': bridge, 'label': label}
+
+
+_ADAPTERS = {'at': -100.0, 'table': {}}
+
+
+def adapters(max_age=2.0):
+    """{port: what is behind it} for every COM port Windows enumerates over USB.
+
+    Read from the registry rather than by opening anything: the Enum key holds the vendor
+    and product IDs, and the driver's own PortName value is under Device Parameters. A port
+    that is not on USB at all (a legacy port, a virtual port) simply is not in this map, and
+    the page says so rather than pretending it is a cable.
+    """
+    if os.name != 'nt':
+        return {}
+    import time
+    if max_age and time.monotonic() - _ADAPTERS['at'] < max_age:
+        return dict(_ADAPTERS['table'])
+    try:
+        import winreg
+    except ImportError:
+        return {}
+    found = {}
+    try:
+        usb = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'SYSTEM\CurrentControlSet\Enum\USB')
+    except OSError:
+        return {}
+    try:
+        index = 0
+        while True:
+            try:
+                keyname = winreg.EnumKey(usb, index)
+            except OSError:
+                break
+            index += 1
+            if not keyname.upper().startswith('VID_') or '&PID_' not in keyname.upper():
+                continue
+            head = keyname.split('&')
+            vid = head[0][4:]
+            pid = head[1][4:]
+            try:
+                instance_key = winreg.OpenKey(usb, keyname)
+            except OSError:
+                continue
+            try:
+                instance = 0
+                while True:
+                    try:
+                        name = winreg.EnumKey(instance_key, instance)
+                    except OSError:
+                        break
+                    instance += 1
+                    port = _port_name(winreg, instance_key, name)
+                    if not port:
+                        continue
+                    friendly = _value(winreg, instance_key, name, 'FriendlyName')
+                    found[port] = describe(vid, pid, friendly)
+            finally:
+                winreg.CloseKey(instance_key)
+    finally:
+        winreg.CloseKey(usb)
+    _ADAPTERS['at'] = time.monotonic()
+    _ADAPTERS['table'] = dict(found)
+    return found
+
+
+def _value(winreg, parent, instance, name):
+    try:
+        key = winreg.OpenKey(parent, instance)
+    except OSError:
+        return ''
+    try:
+        value, _kind = winreg.QueryValueEx(key, name)
+        return str(value or '')
+    except OSError:
+        return ''
+    finally:
+        winreg.CloseKey(key)
+
+
+def _port_name(winreg, parent, instance):
+    """The COMn a driver assigned to this device, or '' when it assigned none."""
+    try:
+        params = winreg.OpenKey(parent, instance + r'\Device Parameters')
+    except OSError:
+        return ''
+    try:
+        value, _kind = winreg.QueryValueEx(params, 'PortName')
+        return str(value or '')
+    except OSError:
+        return ''
+    finally:
+        winreg.CloseKey(params)
+
+
+def port_info(port, table=None):
+    """What is behind one port. Unknown ports answer honestly: not a known bridge."""
+    known = adapters() if table is None else table
+    return known.get(str(port or ''), describe('', '', ''))

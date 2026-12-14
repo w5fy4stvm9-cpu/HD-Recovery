@@ -55,8 +55,14 @@ else
 fi
 fetch iphone-stuck-in-recovery-full-storage https://github.com/3SENN/iphone-stuck-in-recovery-full-storage.git
 PATCH="$ROOT/iphone-stuck-in-recovery-full-storage/patches/0001-restore-Allow-overriding-the-declared-Cryptex1-SystemOSSize.patch"
+# Our own patch lives in this repository, next to the script that applies it.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+OURS="$HERE/patches/0002-restore-bound-the-signed-baseband-file-list.patch"
 fetch idevicerestore https://github.com/libimobiledevice/idevicerestore.git 60192e97f87d1bbab5c493684e0a245b0966363f
 if git apply --check "$PATCH"; then git apply "$PATCH"; else git apply --reverse --check "$PATCH"; fi
+# Bounds check on the signed baseband file list, plus two string guards beside it. Applied
+# with the same idempotent test: a second run must not fail on an already-patched tree.
+if git apply --check "$OURS"; then git apply "$OURS"; else git apply --reverse --check "$OURS"; fi
 git diff --check
 ./autogen.sh --prefix="$PREFIX"
 make -j4 && make install
