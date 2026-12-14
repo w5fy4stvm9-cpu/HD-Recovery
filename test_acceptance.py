@@ -32,7 +32,8 @@ class Release(unittest.TestCase):
             sums += digest + '  ' + name + '\n'
         write(self.folder, 'SHA256SUMS.txt', sums)
         write(self.folder, 'self-test.json',
-              json.dumps({'ok': True, 'frozen': True, 'platform': 'nt', 'version': version, 'cryptex_mib': 6733}))
+              json.dumps({'ok': True, 'frozen': True, 'platform': 'nt', 'version': version,
+                          'checks': {'cryptex_mib': 6733}}))
         return sums
 
     def test_a_good_release_passes_every_automatic_check(self):
@@ -77,7 +78,8 @@ class Release(unittest.TestCase):
     def test_an_unfrozen_self_test_fails(self):
         self.good_release()
         write(self.folder, 'self-test.json',
-              json.dumps({'ok': True, 'frozen': False, 'platform': 'nt', 'version': core.VERSION, 'cryptex_mib': 6733}))
+              json.dumps({'ok': True, 'frozen': False, 'platform': 'nt', 'version': core.VERSION,
+                          'checks': {'cryptex_mib': 6733}}))
         name, ok, detail = a.check_self_test(self.folder, core.VERSION)
         self.assertFalse(ok)
         self.assertIn('frozen', detail)

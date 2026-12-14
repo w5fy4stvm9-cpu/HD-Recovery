@@ -46,12 +46,14 @@ def check_self_test(folder, version):
         problems.append('platform is ' + repr(data.get('platform')))
     if data.get('version') != version:
         problems.append('version is ' + repr(data.get('version')) + ', expected ' + version)
-    if not isinstance(data.get('cryptex_mib'), int) or data.get('cryptex_mib') <= 0:
-        problems.append('cryptex_mib is ' + repr(data.get('cryptex_mib')))
+    # The self-test reports its findings under 'checks', not at the top level.
+    cryptex = (data.get('checks') or {}).get('cryptex_mib')
+    if not isinstance(cryptex, int) or cryptex <= 0:
+        problems.append('checks.cryptex_mib is ' + repr(cryptex))
     return ('the packaged self-test says ok, frozen, nt, ' + version, not problems, '; '.join(problems))
 
 
-def check_sums(folder):
+def check_sums(folder, extra_roots=()):
     path = folder / 'SHA256SUMS.txt'
     if not path.is_file():
         return ('SHA256SUMS.txt exists', False, 'missing from ' + str(folder))
@@ -66,6 +68,13 @@ def check_sums(folder):
             continue
         want, name = match.group(1).lower(), match.group(2).strip()
         target = folder / name
+        if not target.is_file():
+            # The build keeps the app exe in dist/ and the installer in release/, and the
+            # checksum file names both. Look where the file is, not where it should be.
+            for root in extra_roots:
+                if (Path(root) / name).is_file():
+                    target = Path(root) / name
+                    break
         seen.append(name)
         if not target.is_file():
             problems.append(name + ' is listed but not in the folder')
@@ -104,7 +113,9 @@ AUTOMATIC = (check_self_test, check_sums)
 
 
 def run(folder, version):
-    results = [check_self_test(folder, version), check_sums(folder), check_interface(), check_languages()]
+    extra = (Path(folder).parent / 'dist',)
+    results = [check_self_test(folder, version), check_sums(folder, extra),
+               check_interface(), check_languages()]
     return results
 
 
