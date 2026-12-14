@@ -5,6 +5,11 @@ name: futurerestore Windows spike
 
 on:
   workflow_dispatch:
+  # A workflow_dispatch trigger only exists once the file is on the default branch,
+  # so the spike is also reachable by pushing its own branch.
+  push:
+    branches:
+      - 'spike/futurerestore-windows'
 
 permissions:
   contents: read
