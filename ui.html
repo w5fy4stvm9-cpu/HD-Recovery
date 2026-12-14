@@ -1038,9 +1038,10 @@ function partsStateLine(r){
   return T('Серийные номера прочитаны с телефона.')+seen;
 }
 function partsRowState(r,part){
+  /* Only parts the phone reported reach this: the silent ones are named in one line under
+     the table rather than printed as a row of empty cells. */
   const c=(r&&r.compare&&r.compare[part])||null;
-  if(!c)return {text:T('Телефон не сообщил'),tone:''};
-  if(c.state==='not_reported')return {text:T('Телефон не сообщил'),tone:''};
+  if(!c)return {text:'',tone:''};
   if(c.state==='first')return {text:T('Впервые'),tone:''};
   if(c.state==='same')return {text:T('Не изменился'),tone:'good'};
   return {text:T('Не совпадает: было {serial} ({date})').replace('{serial}',c.before||'—').replace('{date}',(c.when||c.seen||'').slice(0,10)),tone:'warn'};
@@ -1050,8 +1051,11 @@ function renderParts(r){
   if(state){state.textContent=partsStateLine(r);state.className='small '+(r&&r.ok&&r.state==='reported'?'good':'')}
   if(!box)return;box.replaceChildren();
   if(!r||!r.ok||r.state!=='reported')return;
+  const rows=r.rows||[];
+  const shown=rows.filter(x=>x.serial);
+  const silent=rows.filter(x=>!x.serial);
   const table=document.createElement('div');table.className='parts-table';
-  for(const row of r.rows||[]){
+  for(const row of shown){
     const line=document.createElement('div');line.className='parts-row';
     const name=document.createElement('span');name.className='parts-name';name.textContent=T(PARTS_LABEL[row.part]||row.part);
     const serial=document.createElement('bdi');serial.dir='ltr';serial.className='parts-serial';serial.textContent=row.serial||'—';
@@ -1059,7 +1063,13 @@ function renderParts(r){
     const pill=document.createElement('span');pill.className='parts-state'+(st.tone?' '+st.tone:'');pill.textContent=st.text;
     line.append(name,serial,pill);table.append(line);
   }
-  box.append(table);
+  if(shown.length)box.append(table);
+  if(silent.length){
+    const note=document.createElement('p');note.className='small';note.style.margin='10px 0 0';
+    note.textContent=T('Телефон не сообщил серийные номера этих деталей: {parts}.')
+      .replace('{parts}',silent.map(x=>T(PARTS_LABEL[x.part]||x.part)).join(' · '));
+    box.append(note);
+  }
 }
 document.getElementById('update-alert').onclick=()=>page('updates');document.getElementById('update-pref').onchange=e=>call('set_update_check',e.target.checked);document.querySelector('[data-verify-installer]').onclick=async()=>{const out=document.getElementById('installer-summary');if(!api()||working)return;out.hidden=false;out.textContent=T('Проверка обновлений…');try{const r=await api().verify_installer();out.textContent=r?.ok?(r.match?T('Хэш совпадает с опубликованным')+' · '+String(r.actual).slice(0,16):(r.note||T('Хэш не совпадает'))):(r?.error||T('Не выбран'))}catch(e){out.textContent=String(e)}};document.querySelector('[data-release-page]').onclick=()=>call('open_release_page');window.addEventListener('pywebviewready',tick);setInterval(tick,500);setTimeout(()=>{if(!api()){document.getElementById('top-label').textContent=T('Нет связи с движком');log({text:T('Не удалось подключить интерфейс к Python. Запускайте START.cmd, а не ui.html.'),level:'warn'})}},5000);(function(){const root=document.documentElement;const btn=document.getElementById('theme-toggle');const apply=(t)=>{root.dataset.theme=t;if(btn)btn.textContent=t==='light'?'☾':'☀';try{localStorage.setItem('hd-theme',t)}catch(e){}};let saved='dark';try{saved=localStorage.getItem('hd-theme')||'dark'}catch(e){}apply(saved);if(btn)btn.onclick=()=>apply(root.dataset.theme==='light'?'dark':'light');const mb=document.getElementById('motion-toggle');const applyMotion=(off)=>{root.dataset.motion=off?'off':'on';if(mb){mb.textContent=off?'▶':'⏸';mb.title=T('Движение')}try{localStorage.setItem('hd-motion',off?'off':'on')}catch(e){}};let motionOff=false;try{motionOff=localStorage.getItem('hd-motion')==='off'||(!localStorage.getItem('hd-motion')&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}applyMotion(motionOff);if(mb)mb.onclick=()=>applyMotion(root.dataset.motion!=='off')})();setLanguage(LANGUAGES.some(l=>l.code==='en')?'en':(LANGUAGES[0]?.code||'en'));updateButtons();
 </script></body></html>

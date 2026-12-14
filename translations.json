@@ -52,6 +52,15 @@
     }
   ],
   "strings": {
+    "Телефон не сообщил серийные номера этих деталей: {parts}.": {
+      "ru": "Телефон не сообщил серийные номера этих деталей: {parts}.",
+      "en": "The phone did not report serial numbers for these parts: {parts}.",
+      "zh": "手机没有提供这些零件的序列号：{parts}。",
+      "ar": "لم يذكر الهاتف أرقاماً تسلسلية لهذه القطع: {parts}.",
+      "es": "El teléfono no informó números de serie de estas piezas: {parts}.",
+      "pt": "O telefone não informou números de série destas peças: {parts}.",
+      "vi": "Điện thoại không cho biết số sê-ri của các linh kiện này: {parts}."
+    },
     "Код iBoot: 224": {
       "en": "iBoot code: 224",
       "zh": "iBoot 代码：224",

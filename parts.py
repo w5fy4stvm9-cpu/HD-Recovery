@@ -24,7 +24,7 @@ state of the phone, and the page says so instead of showing an empty table.
 
 import json
 import os
-import re
+import plistlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -53,22 +53,36 @@ PART_OF = dict(PARTS)
 # What the relay says when the phone will not answer this question at all.
 DEPRECATED = 'MobileGestaltDeprecated'
 
-_LINE = re.compile(r'^\s*([A-Za-z][A-Za-z0-9_]*)\s*:\s*(.*?)\s*$')
+
+def _answer(text):
+    """The dictionary the relay answered with, or {} when the output is not one.
+
+    idevicediagnostics prints an XML property list, not one key per line: the values sit
+    under a "MobileGestalt" dictionary. Reading it as lines of "Key: value" found nothing
+    on a phone that had answered perfectly, and the page called that phone silent.
+    """
+    try:
+        data = plistlib.loads((text or '').encode('utf-8'))
+    except Exception:  # noqa: BLE001 - anything unreadable is "no answer", not a crash
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    inner = data.get('MobileGestalt')
+    return inner if isinstance(inner, dict) else data
 
 
 def parse(output):
-    """{key: value} for the keys we asked for, with empty values dropped.
+    """{key: value} for the keys we asked for, with empty and non-text values dropped.
 
-    Only a key in PARTS counts: the tool also prints error lines such as
-    "ERROR: Could not start diagnostics service", and reading one of those as a
-    reported part would turn a failure into a value.
+    Only a key in PARTS counts, and only a text value is a value: the relay also answers
+    with Status, and a dictionary or a number under one of our keys is not a serial.
     """
-    wanted = set(KEYS)
+    answer = _answer(output)
     values = {}
-    for line in (output or '').splitlines():
-        match = _LINE.match(line)
-        if match and match.group(1) in wanted and match.group(2):
-            values[match.group(1)] = match.group(2)
+    for _part, key in PARTS:
+        value = answer.get(key)
+        if isinstance(value, str) and value.strip():
+            values[key] = value.strip()
     return values
 
 

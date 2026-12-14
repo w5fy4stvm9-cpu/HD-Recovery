@@ -1,6 +1,7 @@
 """The parts page may only say what the phone said and what we saw before."""
 
 import json
+import plistlib
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -8,20 +9,36 @@ from pathlib import Path
 
 import parts
 
-SERIALS = """BatterySerialNumber: F5D1234567890
-PanelSerialNumber: GH7ABCDEF
-RawPanelSerialNumber: GH7ABCDEF
-FrontFacingCameraModuleSerialNumber: DX4CAM01
-RearFacingCameraModuleSerialNumber: DX4CAM02
-MLBSerialNumber: C02999999
-"""
+def answer(**pairs):
+    """What idevicediagnostics prints: an XML plist with the values under MobileGestalt."""
+    return plistlib.dumps({'MobileGestalt': dict(pairs)}).decode('utf-8')
+
+
+SERIALS = answer(BatterySerialNumber='F5D1234567890', PanelSerialNumber='GH7ABCDEF',
+                 RawPanelSerialNumber='GH7ABCDEF',
+                 FrontFacingCameraModuleSerialNumber='DX4CAM01',
+                 RearFacingCameraModuleSerialNumber='DX4CAM02', MLBSerialNumber='C02999999')
 
 
 class Reading(unittest.TestCase):
-    def test_the_tool_lines_become_values(self):
+    def test_the_plist_the_tool_prints_becomes_values(self):
         values = parts.parse(SERIALS)
         self.assertEqual(values['BatterySerialNumber'], 'F5D1234567890')
         self.assertEqual(len(values), 6)
+
+    def test_a_deprecated_plist_is_read_as_refused_not_as_a_value(self):
+        """The relay answers {"MobileGestalt": {"Status": "MobileGestaltDeprecated"}}."""
+        text = plistlib.dumps({'MobileGestalt': {'Status': 'MobileGestaltDeprecated'}}).decode('utf-8')
+        result = parts.classify(text, 0)
+        self.assertEqual(result['state'], 'refused')
+        self.assertEqual(result['values'], {})
+
+    def test_a_key_that_answers_with_a_number_is_not_a_serial(self):
+        text = answer(BatterySerialNumber=12345, MLBSerialNumber='C02999999')
+        self.assertEqual(parts.parse(text), {'MLBSerialNumber': 'C02999999'})
+
+    def test_output_that_is_not_a_plist_is_no_answer(self):
+        self.assertEqual(parts.parse('ERROR: Could not start diagnostics service'), {})
 
     def test_a_reported_read_is_reported(self):
         result = parts.classify(SERIALS, 0)
