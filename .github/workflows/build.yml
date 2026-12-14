@@ -420,39 +420,34 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. SHA256SUMS.txt is signed: verify it with minisign -Vm SHA256SUMS.txt -p hd-recovery.pub, then check the downloads with sha256sum -c SHA256SUMS.txt. The installer carries no certificate-authority signature, so Windows SmartScreen may warn on first run.
 
-          - The five states are drawn as what the phone actually shows: a home screen with wallpaper, a status bar, a grid of app icons and a dock for Normal mode; the iTunes note and a Lightning cable for Recovery mode; a plain black screen for DFU. The state is named once, in English, under the drawing: Waiting Phone, Connecting, Recovery Mode, DFU Mode, Normal Mode.
-          - The pill beside the drawing is a connection indicator: a USB mark and USB, or a port mark and the port when the phone is on the box's serial line. It no longer repeats the mode.
-          - The device card says why its rows are dashes, instead of staying empty.
-          - The program and the installer are published under Hamedo dev, in the file properties and the setup's publisher field.
-          - The engine payload is downloaded to a temporary file and hashed as it arrives, instead of being held whole in memory, so a large download no longer costs a gigabyte of memory.
-          - Firmware downloads and every redirect they follow are checked against the Apple CDN, and that check has its own tests now.
-          - The engine archive is unpacked only into its own folder, checked by path rather than by matching the start of a string.
-          - The window's security policy no longer allows eval, and the integration test fails if it comes back.
-          - The build workflow may write to the repository only in the job that publishes the release.
-          - The User-Agent carries the real version everywhere, and the official repository is written down in one place.
-
-          The download, the Apple CDN check, the streaming and the CI permissions came from a second, independent review of this repository, and were taken as its own change with the tests it brought.
+          - Every release now publishes its checksum list with a minisign signature, and the app checks that signature before it trusts any hash from the list, both when it verifies an installer you saved and when it downloads the engine.
+          - The app carries two release keys, a primary and a standby. A release signed by the standby has to bring a new key set signed by that same standby, and the app replaces the whole set. A release signed by the primary changes no keys, so an old release cannot hand out new ones.
+          - The engine archive is now reproducible: two builds of the same commit produce the same bytes. The build clock is pinned and the engine version listing no longer prints file times.
+          - The iBoot console offers setenv, getenv, saveenv and reboot, the four commands that work on an ordinary phone in Recovery, and it is offered only in Recovery mode. Commands that need a pwned device are gone from the panel.
+          - A console send now tells three cases apart: the phone answered and its words are shown as they came, the phone answered nothing, or the call itself failed. An empty answer no longer looks like success.
+          - Fixed: the installer check could never have succeeded. The checksum lookup raised an error on every call, so "verify installer" always ended in the checksums error whatever file was chosen.
 
           Hamedo dev · حميدو ديف
 
-          هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
+          هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. ملف SHA256SUMS.txt موقّع: تحقّق منه بـ minisign -Vm SHA256SUMS.txt -p hd-recovery.pub، ثم افحص التنزيلات بـ sha256sum -c SHA256SUMS.txt. المثبّت غير موقّع بشهادة جهة إصدار، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - الحالات الخمس مرسومة كما يُظهرها الهاتف فعلًا: شاشة رئيسية بخلفية وشريط حالة وشبكة أيقونات وشريط سفلي في الوضع العادي؛ وشعار iTunes وكابل Lightning في وضع Recovery؛ وشاشة سوداء في DFU. واسم الوضع يُذكر مرة واحدة، بالإنجليزية، تحت الرسم: Waiting Phone ثم Connecting ثم Recovery Mode ثم DFU Mode ثم Normal Mode.
-          - الشارة بجانب الرسم مؤشر اتصال: علامة USB وكلمة USB، أو علامة منفذ واسم المنفذ عندما يكون الهاتف على خط البوكس التسلسلي. ولم تعد تكرّر اسم الوضع.
-          - بطاقة الجهاز تقول لماذا صفوفها شرطات بدل أن تبقى فارغة.
-          - يُنشر البرنامج والمثبّت باسم Hamedo dev، في خصائص الملف وحقل الناشر في المثبّت.
-          - يُنزّل محرّك التشغيل إلى ملف مؤقت ويُحسب بصمته أثناء وصوله، بدل أن يُحفظ كاملًا في الذاكرة، فلم يبقَ للتنزيل الكبير كلفة غيغابايت من الذاكرة.
-          - تُفحص تنزيلات البرامج الثابتة وكل إعادة توجيه تتبعها مقابل CDN الخاص بـ Apple، ولهذا الفحص اختباراته الآن.
-          - يُفكّ أرشيف المحرّك داخل مجلده فقط، ويُتحقّق من ذلك بالمسار لا بمطابقة بداية النص.
-          - سياسة أمان النافذة لم تعد تسمح بـ eval، ويفشل اختبار التكامل إذا عادت.
-          - لا يكتب سير عمل البناء إلى المستودع إلا في المهمة التي تنشر الإصدار.
-          - يحمل User-Agent الإصدار الحقيقي في كل مكان، والمستودع الرسمي مكتوب في مكان واحد.
-
-          التنزيل، وفحص CDN الخاص بـ Apple، والتنزيل المتدفّق، وصلاحيات سير العمل جاءت من مراجعة ثانية مستقلة لهذا المستودع، وأُخذت كتغيير مستقل مع اختباراته.
+          - كل إصدار ينشر الآن قائمة التحقق الخاصة به مع توقيع minisign، والتطبيق يتحقق من هذا التوقيع قبل أن يثق بأي بصمة من القائمة، سواء عند فحص مثبّت حفظته أنت أو عند تنزيل المحرّك.
+          - يحمل التطبيق مفتاحين للإصدار: أساسي واحتياطي. الإصدار الموقّع بالمفتاح الاحتياطي يجب أن يجلب معه مجموعة مفاتيح جديدة موقّعة بالمفتاح الاحتياطي نفسه، والتطبيق يستبدل المجموعة كاملة. أما الإصدار الموقّع بالمفتاح الأساسي فلا يغيّر أي مفتاح، فلا يمكن لإصدار قديم أن يمنح مفاتيح جديدة.
+          - أرشيف المحرّك أصبح قابلًا لإعادة الإنتاج: بناءان لنفس الالتزام ينتجان البايتات نفسها. ساعة البناء مثبّتة، وقائمة إصدارات المحرّك لم تعد تطبع أوقات الملفات.
+          - كونسول iBoot يعرض setenv وgetenv وsaveenv وreboot، وهي الأوامر الأربعة التي تعمل على هاتف عادي في وضع Recovery، ولا يُعرض إلا في وضع Recovery. والأوامر التي تحتاج جهازًا مفتوحًا أُزيلت من اللوحة.
+          - إرسال أمر في الكونسول يميّز الآن ثلاث حالات: الهاتف ردّ وتُعرض كلماته كما جاءت، أو لم يردّ شيئًا، أو فشل الاتصال نفسه. الرد الفارغ لم يعد يبدو نجاحًا.
+          - إصلاح: فحص المثبّت لم يكن ليكتمل أبدًا. كان البحث عن البصمة يفشل في كل مرة، فكان «تحقّق من المثبّت» ينتهي دائمًا بخطأ قائمة التحقق أيًّا كان الملف المختار.
 
           Hamedo dev · حميدو ديف
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
+          # The notes are a second copy of the changelog inside this file, and a copy
+          # goes stale: 1.13.0 went out describing 1.12.9 because this text was not
+          # updated with the version. A release whose notes do not name its own tag
+          # stops here instead.
+          if ($notes -notmatch [regex]::Escape($tag)) {
+            throw "the release notes in this workflow do not name $tag; update them before publishing"
+          }
           # A release cut by hand is a prerelease unless the caller says otherwise: a
           # release missing its engine payload looks normal until a technician presses
           # Prepare, so the public "latest" is only set after the assets are checked.
