@@ -167,8 +167,12 @@ class DeviceReadError(ValueError):
     def __init__(self,message,code='unavailable'):
         super().__init__(message); self.code=code
 
-TRUST_WORDS=re.compile(r'trust|pair|lockdownd|invalidhostid|denied|not paired',re.I)
-LOCK_WORDS=re.compile(r'unlock|passcode|password protected',re.I)
+# Only phrases the phone itself prints decide the state. A bare "Could not connect to
+# lockdownd" is not evidence of anything: it is printed for a locked screen, a denied
+# pairing and a broken cable alike, so it stays 'unavailable' with its own words.
+TRUST_WORDS=re.compile(r'has not trusted|invalidhostid|userdeniedpairing|denied pairing|not paired',re.I)
+LOCK_WORDS=re.compile(r'please unlock|unlock your device|passcode|password protected',re.I)
+LOCKDOWN_CODE=re.compile(r'lockdownd, error code (-?\d+)')
 
 DETAIL_KEYS=(('name','DeviceName'),('product','ProductType'),('version','ProductVersion'),
              ('build','BuildVersion'),('serial','SerialNumber'))
@@ -190,7 +194,11 @@ def device_details(root):
             raise DeviceReadError(t('Телефон заблокирован: разблокируйте экран и повторите. Пока экран заблокирован, телефон не отдаёт свои данные.'),'locked')
         if TRUST_WORDS.search(text):
             raise DeviceReadError(t('Телефон не доверяет этому компьютеру. Разблокируйте его и нажмите «Доверять» в запросе на экране.'),'untrusted')
-        raise DeviceReadError(t('ideviceinfo не прочитал телефон: код выхода {rc}. {out}',rc=rc,out=text[:200]),'unavailable')
+        # The numeric code goes into the sentence: it is the one part of a lockdownd failure
+        # that is the same in every language, and it is what a report needs.
+        code=LOCKDOWN_CODE.search(text)
+        raise DeviceReadError(t('ideviceinfo не прочитал телефон: код выхода {rc}{lockdown}. {out}',
+                                rc=rc,lockdown=(' · lockdownd '+code.group(1)) if code else '',out=text[:200]),'unavailable')
     lines=dict(re.findall(r'(?m)^([A-Za-z0-9_]+):[ \t]*(.*)$',text))
     result={'udid':udid,'fields':{},'untrusted':False}
     for field,key in DETAIL_KEYS: result['fields'][field]=lines.get(key,'')[:120]

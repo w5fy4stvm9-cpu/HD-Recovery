@@ -19,8 +19,22 @@ def run_selftest(output: Path):
     try:
         from app import Studio, LANGUAGES, AGREEMENT_VERSION
         s=Studio()
-        for name in ('ui.html','translations.json','release_config.json','build_engine.sh','README.md','agreement.txt','agreement.en.txt','agreement.zh.txt','agreement.ar.txt','error_codes.json','checkpoints.json','panic_sensors_i18n.json'):
-            c.require((c.BASE/name).stat().st_size>0,'Missing resource: '+name)
+        # Every table is named by the module that opens it, so a new one cannot be left out
+        # of the packaged exe: a hand-written list is exactly how device_names.json,
+        # device_ids.json, chip_names.json and iboot_codes.json came to be missing while the
+        # self-test stayed green, and every name and iBoot code answered "not in any table".
+        import devicenames, devicetable, iboot, errorcodes, logcheck, panicsensors, panic_terms, i18n
+        resources=[('ui.html',c.BASE/'ui.html'),('translations.json',i18n.CATALOG),
+                   ('release_config.json',c.BASE/'release_config.json'),('build_engine.sh',c.BASE/'build_engine.sh'),
+                   ('README.md',c.BASE/'README.md'),('agreement.txt',c.BASE/'agreement.txt'),
+                   ('agreement.en.txt',c.BASE/'agreement.en.txt'),('agreement.zh.txt',c.BASE/'agreement.zh.txt'),
+                   ('agreement.ar.txt',c.BASE/'agreement.ar.txt'),
+                   ('device_names.json',devicenames.TABLE),('device_ids.json',devicetable.DATA),
+                   ('chip_names.json',devicetable.NAMES),('iboot_codes.json',iboot.DATA),
+                   ('error_codes.json',errorcodes.DATA),('checkpoints.json',logcheck.DATA),
+                   ('panic_sensors.json',panicsensors.DATA),('panic_sensors_i18n.json',panic_terms.TERMS)]
+        for name,path in resources:
+            c.require(Path(path).stat().st_size>0,'Missing resource: '+name)
         report['checks']['resources']=True
         import errorcodes, logcheck
         c.require(bool(errorcodes.lookup('4013','en')['codes']),'Error code data does not answer')

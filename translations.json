@@ -11731,6 +11731,38 @@
       "es": "Teléfono conectado",
       "pt": "Telefone ligado",
       "vi": "Điện thoại đã kết nối"
+    },
+    "Телефон в обычном режиме, но данные ещё не прочитаны. Приложение повторяет чтение само, раз в десять секунд.": {
+      "en": "The phone is in normal mode but its data has not been read yet. The app retries the read by itself, every ten seconds.",
+      "zh": "手机处于正常模式，但尚未读取数据。应用每十秒自动重试一次。",
+      "ar": "الهاتف في الوضع العادي لكن بياناته لم تُقرأ بعد. يعيد التطبيق القراءة تلقائيًا كل عشر ثوانٍ.",
+      "es": "El teléfono está en modo normal pero sus datos aún no se han leído. La aplicación reintenta la lectura sola, cada diez segundos.",
+      "pt": "O telefone está em modo normal mas os dados ainda não foram lidos. A aplicação repete a leitura sozinha, a cada dez segundos.",
+      "vi": "Điện thoại ở chế độ bình thường nhưng chưa đọc được dữ liệu. Ứng dụng tự đọc lại mỗi mười giây."
+    },
+    "Циклы аккумулятора движок не сообщает: прочерк, а не ноль.": {
+      "en": "The engine does not report battery cycles: a dash, not a zero.",
+      "zh": "引擎不提供电池循环次数：显示破折号，而不是零。",
+      "ar": "المحرّك لا يبلّغ عن دورات البطارية: شرطة وليست صفرًا.",
+      "es": "El motor no informa los ciclos de la batería: una raya, no un cero.",
+      "pt": "O motor não informa os ciclos da bateria: um traço, não um zero.",
+      "vi": "Engine không báo số chu kỳ pin: là dấu gạch, không phải số 0."
+    },
+    "Загрузка не удалась ({error}). Повтор {n} из {total}.": {
+      "en": "The download failed ({error}). Retry {n} of {total}.",
+      "zh": "下载失败（{error}）。第 {n} 次重试，共 {total} 次。",
+      "ar": "فشل التنزيل ({error}). إعادة المحاولة {n} من {total}.",
+      "es": "La descarga falló ({error}). Reintento {n} de {total}.",
+      "pt": "O download falhou ({error}). Nova tentativa {n} de {total}.",
+      "vi": "Tải xuống thất bại ({error}). Thử lại lần {n}/{total}."
+    },
+    "ideviceinfo не прочитал телефон: код выхода {rc}{lockdown}. {out}": {
+      "en": "ideviceinfo did not read the phone: exit code {rc}{lockdown}. {out}",
+      "zh": "ideviceinfo 未能读取手机：退出码 {rc}{lockdown}。{out}",
+      "ar": "لم يقرأ ideviceinfo الهاتف: رمز الخروج {rc}{lockdown}. {out}",
+      "es": "ideviceinfo no leyó el teléfono: código de salida {rc}{lockdown}. {out}",
+      "pt": "ideviceinfo não leu o telefone: código de saída {rc}{lockdown}. {out}",
+      "vi": "ideviceinfo không đọc được điện thoại: mã thoát {rc}{lockdown}. {out}"
     }
   }
 }

@@ -107,6 +107,8 @@ class TheWatcher(unittest.TestCase):
             self.studio._read_details('/engine', 'booted')  # inside the retry delay
         self.assertEqual(len(calls), 1)
         self.assertEqual(self.studio.state()['device_details']['state'], 'untrusted')
+        # A failed read is not recorded as done: otherwise unlocking the phone changed nothing.
+        self.assertIsNone(self.studio._details_for)
         with patch.object(x, 'device_details', lambda root: {'fields': {'name': 'x'}, 'udid': 'u'}):
             self.studio._details_retry_at = 0.0
             self.studio._read_details('/engine', 'booted')

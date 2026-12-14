@@ -229,7 +229,16 @@ class Studio:
                 with self._lock:self._engine_progress={'phase':'download','done':0,'total':None,'state':'running'}
                 def progress(info):
                     with self._lock:self._engine_progress={**info,'state':'running'}
-                count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress)
+                count=None
+                for attempt in (1,2,3):
+                    try:
+                        count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress);break
+                    except Exception as error:
+                        if attempt==3:raise
+                        # GitHub serves a cached 404 at releases/latest for a few minutes after
+                        # a promotion, so the first run after an update can miss the payload.
+                        self._write(self._tr('Загрузка не удалась ({error}). Повтор {n} из {total}.',error=str(error)[:160],n=attempt,total=3),'warn')
+                        time.sleep(3*attempt)
                 with self._lock:self._engine_progress={'phase':'done','state':'ok','files':count}
                 root=c.payload_engine()
                 detail=c.check_engine(root)
@@ -243,8 +252,9 @@ class Studio:
                     # The build is never entered by itself. A download that could not happen
                     # only makes the offer, and the technician decides.
                     self._build_offered=True
-                self._write(self._tr('Готовый движок скачать не удалось: {error}. Сборку из исходников можно запустить отдельно.',error=str(error)[:200]),'warn')
-                return
+                # Returning here left the job to stamp "Operation complete" over a run that
+                # produced no engine at all. The job ends as a failure now, with the reason.
+                c.require(False,self._tr('Готовый движок скачать не удалось: {error}. Сборку из исходников можно запустить отдельно.',error=str(error)[:200]))
         if not ok:
             root=Path(self._paths['engine'])
             ok,detail=self._engine_ok(root)
@@ -1033,30 +1043,35 @@ class Studio:
             if time.time()<self._details_retry_at:return
         try:
             details=x.device_details(root)
+            fields=details['fields']
+            row=devicetable.by_product(fields.get('product',''))
+            chip=(devicetable.chip_name(row.get('chip','')) if row else '') or ''
+            # The cycle count is not a field the engine reports at all, so it can never be
+            # filled: counting it as a field the phone withheld made every read look partial.
+            reportable={key:value for key,value in fields.items() if key!='cycles'}
+            filled=sum(1 for value in reportable.values() if value)
+            card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
+                  'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip}
         except Exception as error:  # noqa: BLE001 - see below
             # Anything at all, not only the errors the read is expected to raise: a fault
             # after the mode was read used to escape here, die in the watcher's own catch,
             # and leave the card empty with no line anywhere saying why. The card now names
             # the fault instead, and the console keeps the text for a report.
             with self._lock:
-                self._details_for=None
-                self._details_retry_at=time.time()+self.DETAILS_RETRY_SECONDS
                 code=getattr(error,'code','')
                 message=str(error)[:300] or type(error).__name__
                 if not code:
                     message=self._tr('Не удалось прочитать данные телефона: {error}',error=message)
+                self._details_retry_at=time.time()+self.DETAILS_RETRY_SECONDS
                 self._device_details={'state':'untrusted' if code in ('untrusted','locked') else 'unavailable','message':message,'fields':{}}
                 self._write(message,'warn')
             return
         with self._lock:
+            # Only now is the read recorded as done: a fault while the card was being built
+            # used to leave the phone marked as already read, so it was never read again.
+            self._device_details=card
             self._details_for=(str(root),mode)
             self._details_retry_at=0.0
-            filled=sum(1 for value in details['fields'].values() if value)
-            fields=details['fields']
-            row=devicetable.by_product(fields.get('product',''))
-            chip=(devicetable.chip_name(row.get('chip','')) if row else '') or ''
-            self._device_details={'state':'ok' if filled==len(fields) else 'partial','message':'','fields':fields,
-                                  'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip}
 
     def _closing(self):
         with self._lock:return not self._busy

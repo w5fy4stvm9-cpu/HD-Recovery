@@ -185,11 +185,19 @@ class TestDownloadProgress(unittest.TestCase):
 
 
 class TestTheBuildIsNeverEnteredByItself(SetupBase):
-    def test_a_failed_download_offers_the_build_and_starts_nothing(self):
+    def test_a_failed_download_offers_the_build_and_ends_as_a_failure(self):
         import extensions as x
         self.studio._paths['engine'] = str(self.msys / 'home' / 'nothing-here')
-        with patch.object(x, 'engine_payload', side_effect=OSError('no network')):
-            self.studio._setup()
+        # The download is tried three times before it is called a failure, so the waits are
+        # taken out here: the test is about the ending, not about waiting nine seconds.
+        with patch.object(x, 'engine_payload', side_effect=OSError('no network')) as payload, \
+             patch.object(A.time, 'sleep', lambda seconds: None):
+            with self.assertRaises(ValueError) as caught:
+                self.studio._setup()
+        # A job that produced no engine must not end as "Operation complete", and the build
+        # is still only offered: nothing compiles without the technician's yes.
+        self.assertIn('no network', str(caught.exception))
+        self.assertEqual(payload.call_count, 3)
         state = self.studio.state()
         self.assertTrue(state['build_offered'])
         names = [Path(s).name for s in self.spawns]

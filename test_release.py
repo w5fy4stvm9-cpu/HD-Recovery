@@ -41,6 +41,20 @@ class ReleaseChecks(unittest.TestCase):
             return {'ProductType':'iPhone12,1','ProductVersion':'27.2.1','BatteryCurrentCapacity':'81','TotalDataAvailable':'1000','TotalDiskCapacity':'2000'}.get(args[-1],'Unavailable')
         with patch.object(x,'run',side_effect=output):
             result=x.normal_info('engine');self.assertEqual(result['ProductType'],'iPhone12,1');self.assertEqual(result['BatteryCurrentCapacity'],81)
+    def test_every_table_the_code_opens_is_in_the_packaged_exe(self):
+        # The four tables below were left out of the PyInstaller --add-data list while every
+        # name and iBoot code answered "not in any table" and the self-test stayed green,
+        # because the self-test checked a hand-written list instead of what the code opens.
+        import devicenames, devicetable, iboot, errorcodes, logcheck, panicsensors, panic_terms, i18n
+        tables={'device_names.json':devicenames.TABLE,'device_ids.json':devicetable.DATA,
+                'chip_names.json':devicetable.NAMES,'iboot_codes.json':iboot.DATA,
+                'error_codes.json':errorcodes.DATA,'checkpoints.json':logcheck.DATA,
+                'panic_sensors.json':panicsensors.DATA,'panic_sensors_i18n.json':panic_terms.TERMS,
+                'translations.json':i18n.CATALOG}
+        script=(c.BASE/'BUILD_EXE.cmd').read_text(encoding='utf-8')
+        for name,path in tables.items():
+            self.assertIn('--add-data "%s;."'%Path(path).name,script,name)
+
     def test_mode_commands_target_single_device(self):
         def listing(root,name,args=(),timeout=30):
             return 'a'*40 if name=='idevice_id' else 'OK'
