@@ -12763,14 +12763,6 @@
       "pt": "Este botão funciona no modo Normal: coloque o telefone em Normal e pressione de novo.",
       "vi": "Nút này chỉ chạy ở chế độ Normal: đưa điện thoại về Normal rồi nhấn lại."
     },
-    "Система перестала отвечать: сторожевой таймер не получил ни одного отчёта за {seconds} с, и телефон выключился сам. Это зависание программы, а не отказ детали.": {
-      "en": "The system stopped responding: the watchdog received no check-in for {seconds} s, so the phone shut itself down. That is a software hang, not a failed part.",
-      "zh": "系统停止响应：看门狗在 {seconds} 秒内没有收到任何上报，手机自行关机。这是软件挂起，不是部件损坏。",
-      "ar": "توقف النظام عن الاستجابة: لم يتلقَّ حارس النظام أي تقرير خلال {seconds} ثانية، فأُغلق الهاتف نفسه. هذا تعليق برمجي وليس عطل قطعة.",
-      "es": "El sistema dejó de responder: el watchdog no recibió ningún aviso durante {seconds} s y el teléfono se apagó solo. Es un bloqueo del software, no una pieza averiada.",
-      "pt": "O sistema parou de responder: o watchdog não recebeu nenhum aviso durante {seconds} s e o telefone desligou-se sozinho. É um bloqueio de software, não uma peça avariada.",
-      "vi": "Hệ thống ngừng phản hồi: watchdog không nhận được báo cáo nào trong {seconds} giây nên điện thoại tự tắt. Đây là treo phần mềm, không phải hỏng linh kiện."
-    },
     "Совпадений с известными образцами нет: отчёт показан как есть, без вывода.": {
       "en": "No match with the known patterns: the report is shown as it is, with no reading.",
       "zh": "与已知模式不符：报告按原样显示，不作推断。",
@@ -12786,6 +12778,14 @@
       "es": "Del informe",
       "pt": "Do relatório",
       "vi": "Từ báo cáo"
+    },
+    "Система перестала отвечать: сторожевой таймер не получил ни одного отчёта за {seconds} с, и телефон выключился сам. Службу, которая перестала отвечать, журнал не называет. Первым делом это сбой программы; отказ детали этим отчётом не исключается.": {
+      "en": "The system stopped responding: the watchdog received no check-in for {seconds} s, so the phone shut itself down. The log does not name the service that stopped answering. Software is the first thing to look at; this report does not rule out a failed part.",
+      "zh": "系统停止响应：看门狗在 {seconds} 秒内没有收到任何上报，手机自行关机。日志没有说明是哪个服务停止响应。首先应考虑软件；这份报告不能排除部件故障。",
+      "ar": "توقف النظام عن الاستجابة: لم يتلقَّ حارس النظام أي تقرير خلال {seconds} ثانية، فأُغلق الهاتف نفسه. لا يذكر السجل أي خدمة توقفت عن الاستجابة. البرمجيات هي أول ما يُنظر إليه، وهذا التقرير لا ينفي عطل قطعة.",
+      "es": "El sistema dejó de responder: el watchdog no recibió ningún aviso durante {seconds} s y el teléfono se apagó solo. El registro no dice qué servicio dejó de responder. Lo primero que hay que mirar es el software; este informe no descarta una pieza averiada.",
+      "pt": "O sistema parou de responder: o watchdog não recebeu nenhum aviso durante {seconds} s e o telefone desligou-se sozinho. O registo não diz qual serviço deixou de responder. O software é o primeiro a verificar; este relatório não exclui uma peça avariada.",
+      "vi": "Hệ thống ngừng phản hồi: watchdog không nhận được báo cáo nào trong {seconds} giây nên điện thoại tự tắt. Nhật ký không nêu dịch vụ nào ngừng phản hồi. Phần mềm là thứ cần xem trước; báo cáo này không loại trừ hỏng linh kiện."
     }
   }
 }

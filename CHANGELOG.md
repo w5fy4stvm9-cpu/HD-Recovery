@@ -8,9 +8,10 @@ Fixes to the panic page after the first real reports were read with it.
   row, and no error code is claimed: these reports do not carry one.
 - Above the fields, a verdict in plain words, taken from the panic signature the log itself
   states, with the matched part of the log quoted beside it. A watchdog report reads as the
-  system stopping responding and the phone shutting itself down, which is a software hang
-  and not a failed part. A report that fits no known pattern says there is no known match
-  rather than borrowing a sentence. No reading names a part or suggests replacing one.
+  system stopping responding and the phone shutting itself down, with the log naming no
+  service, software first, and no part ruled out. A report that fits no known pattern says
+  there is no known match rather than borrowing a sentence. No reading names a part or
+  suggests replacing one.
 
 ## 1.17.0 - December 15, 2026
 

@@ -1028,7 +1028,7 @@ function renderPanicReader(s){
   if(v){const d=document.createElement('div');d.className='verdict';
     const line=document.createElement('div');
     line.textContent=v.kind==='watchdog_timeout'
-      ? T('Система перестала отвечать: сторожевой таймер не получил ни одного отчёта за {seconds} с, и телефон выключился сам. Это зависание программы, а не отказ детали.').replace('{seconds}',String(v.seconds))
+      ? T('Система перестала отвечать: сторожевой таймер не получил ни одного отчёта за {seconds} с, и телефон выключился сам. Службу, которая перестала отвечать, журнал не называет. Первым делом это сбой программы; отказ детали этим отчётом не исключается.').replace('{seconds}',String(v.seconds))
       : T('Совпадений с известными образцами нет: отчёт показан как есть, без вывода.');
     d.append(line);
     if(v.evidence){const q=document.createElement('div');q.className='v-ev';q.dir='ltr';q.textContent=T('Из отчёта')+': '+v.evidence;d.append(q)}
