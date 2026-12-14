@@ -1,31 +1,19 @@
 """Chromium integration test of real JS/Python bridge behavior; no USB or writes."""
+if __name__ != '__main__':
+    # A browser test that runs on import; CI runs it as `python test_ui.py`. Keep it out of unittest discovery.
+    import unittest
+    raise unittest.SkipTest('run directly: python test_ui.py')
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from app import Studio, ui_html
 from test_backupdata import build_backup
 from test_backup_types import add_rows, make_sms, make_calls
 import json as _json
-import time
 from extensions import panic_analysis
 import os
 import tempfile
 _tmp=tempfile.TemporaryDirectory()
 import core as c
-
-def wait_for(p, expression, timeout=30000):
-    """Poll an expression from the driver side.
-
-    wait_for_function compiles its predicate with eval inside the page, and the page's own
-    Content-Security-Policy forbids eval: that is the product working as intended, so the
-    wait moves out of the page instead of the policy being loosened for a test.
-    """
-    deadline = time.time() + timeout / 1000
-    while time.time() < deadline:
-        if p.evaluate(expression):
-            return
-        p.wait_for_timeout(50)
-    raise AssertionError('timed out waiting for: ' + expression)
-
 
 def pick_language(p, code):
     """One button, then the list: the top bar no longer carries seven segments.
@@ -41,7 +29,7 @@ def pick_language(p, code):
             # A bounded click: the menu can close between the visibility check and the
             # click when a render lands, and the default 30 s wait turns that into a hang.
             item.click(timeout=2000)
-            wait_for(p, "document.documentElement.lang.toLowerCase().startsWith("+repr(code)+")",timeout=5000)
+            p.wait_for_function("document.documentElement.lang.toLowerCase().startsWith("+repr(code)+")",timeout=5000)
             return
         except Exception:
             p.wait_for_timeout(200)
@@ -73,14 +61,26 @@ with sync_playwright() as pw:
         browser=pw.chromium.launch(**launch)
     except Exception as exc:
         raise SystemExit('test_ui: could not start Chromium. Run: python -m playwright install chromium\n'+str(exc).splitlines()[0])
-    p=browser.new_page(viewport={'width':1400,'height':900}); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+    # The shipped CSP forbids eval. Playwright evaluates every string expression with eval, so the
+    # harness context bypasses CSP; the policy itself is checked below on a context that does not.
+    import re as _re
+    _csp=_re.search(r'Content-Security-Policy"\s+content="([^"]*)"',ui_html()).group(1)
+    assert "'unsafe-eval'" not in _csp, 'the page must not need unsafe-eval'
+    assert "connect-src 'none'" in _csp and "default-src 'none'" in _csp, _csp
+    _strict=browser.new_context(viewport={'width':1400,'height':900}).new_page(); _violations=[]
+    _strict.on('console',lambda m:_violations.append(m.text) if 'Content Security Policy' in m.text else None)
+    _strict.on('pageerror',lambda e:_violations.append(str(e)) if 'Content Security Policy' in str(e) else None)
+    _strict.set_content(ui_html()); _strict.wait_for_timeout(800)
+    assert not _violations, 'CSP violations while the page loads: '+repr(_violations[:3])
+    _strict.context.close()
+    p=browser.new_context(viewport={'width':1400,'height':900},bypass_csp=True).new_page(); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
     methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export,'browse':s.browse,'boot_attach':s.boot_attach,'boot_state':s.boot_state,'boot_clear':s.boot_clear,'boot_watch':s.boot_watch,'serial_connect':s.serial_connect,'serial_disconnect':s.serial_disconnect}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
     p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export','browse','boot_attach','boot_state','boot_clear','boot_watch','serial_connect','serial_disconnect'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     # With no prepared engine the device line names the engine, not the cable, so the idle
     # text is one of two honest sentences and never a claim about USB on its own.
-    wait_for(p, "['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
+    p.wait_for_function("['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
     for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','boot','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
@@ -108,7 +108,7 @@ with sync_playwright() as pw:
     assert '4013' in p.locator('[data-errors-result]').inner_text()
     assert p.locator('.error-card').first.locator('.error-domain').count()>=3
     p.fill('#error-input','9999'); p.locator('[data-errors-check]').click()
-    wait_for(p, "document.querySelector('[data-errors-result]').textContent.includes('9999')")
+    p.wait_for_function("document.querySelector('[data-errors-result]').textContent.includes('9999')")
     assert p.locator('[data-restore]').first.is_disabled(), 'a lookup must not unlock a restore'
     # Log check view: a pasted log is walked in order, and the restore stays gated by the plan only.
     p.locator('[data-page=logcheck]').click()
@@ -138,11 +138,11 @@ with sync_playwright() as pw:
     assert tr('Не сообщено','en') not in card
     p.fill('#log-input','Product BuildVersion: 21C62\n')
     p.locator('[data-log-check]').click()
-    wait_for(p, "document.querySelector('[data-log-result] .debug-card')")
+    p.wait_for_function("document.querySelector('[data-log-result] .debug-card')")
     assert p.locator('[data-log-result] .debug-card').inner_text().count(tr('Не сообщено','en'))==2
     assert tr('В журнале нет строк шагов','en') in p.locator('[data-log-result]').inner_text()
     p.locator('[data-log-clear]').click()
-    p.locator('[data-log-check]').click(); wait_for(p, "document.querySelector('[data-log-result]').textContent.includes('The log is empty')")
+    p.locator('[data-log-check]').click(); p.wait_for_function("document.querySelector('[data-log-result]').textContent.includes('The log is empty')")
     # Console view: the app's verbs, typed, and a refused word answers instead of running.
     p.locator('[data-page=console]').click()
     assert p.locator('[data-view=console]').is_visible()
@@ -150,12 +150,12 @@ with sync_playwright() as pw:
     p.wait_for_selector('.console-entry')
     assert 'accounts' in p.locator('[data-console-out]').inner_text()
     p.fill('#console-input','errors 4013');p.locator('[data-console-run]').click()
-    wait_for(p, "document.querySelector('[data-console-out]').textContent.includes('4013')")
+    p.wait_for_function("document.querySelector('[data-console-out]').textContent.includes('4013')")
     p.fill('#console-input','nonsense');p.locator('[data-console-run]').click()
     p.wait_for_selector('.console-entry.bad')
     assert p.locator('.console-entry').count()==3
     assert p.locator('[data-restore]').first.is_disabled(), 'a console command must not unlock a restore'
-    p.locator('[data-console-clear]').click();wait_for(p, "document.querySelectorAll('.console-entry').length===0")
+    p.locator('[data-console-clear]').click();p.wait_for_function("document.querySelectorAll('.console-entry').length===0")
     # Accounts and contacts: read out of a local backup the way the button reads them.
     backup=build_backup(Path(_tmp.name)/'backup', encrypted=False)
     add_rows(backup,'HomeDomain','Library/SMS/sms.db',[('sms.db',make_sms)])
@@ -163,7 +163,7 @@ with sync_playwright() as pw:
     p.evaluate("window.__backup="+repr(str(backup)))
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),paths:{...(await window.bridge('state',[0])).paths,backup:window.__backup},busy:false})")
     p.locator('[data-page=backup]').click()
-    wait_for(p, "document.querySelector('[data-path=backup]').textContent===window.__backup")
+    p.wait_for_function("document.querySelector('[data-path=backup]').textContent===window.__backup")
     p.locator('[data-accounts-read]').click()
     p.wait_for_selector('.account-row')
     accounts=p.locator('[data-accounts-result]').inner_text()
@@ -181,7 +181,7 @@ with sync_playwright() as pw:
     assert 'High' in panel
     iboot_payload=panic_analysis(_json.dumps({'product':'iPhone18,1','panicString':'iBoot Panic :190'}))
     p.evaluate("(payload)=>{const prev=window.pywebview.api.state;window.pywebview.api.state=async()=>{const s=await prev();return {...s,tools:{...s.tools,panic:payload},busy:false}}}",iboot_payload)
-    wait_for(p, "document.querySelector('[data-panic-result]').textContent.includes('190')")
+    p.wait_for_function("document.querySelector('[data-panic-result]').textContent.includes('190')")
     assert p.locator('[data-panic-result] .sensor-card').count()==0, 'an iBoot number must not render a sensor card'
     assert 'iBoot panic number' in p.locator('[data-panic-result]').inner_text()
     # The expanded reader: one checkbox per type, the size and count before anything is written,
@@ -201,7 +201,7 @@ with sync_playwright() as pw:
     assert 'only an estimate' in estimate
     assert list(Path(_tmp.name).glob('backup-*'))==[], 'an estimate must not write a job folder'
     p.locator('[data-backup-export]').click()
-    wait_for(p, "document.querySelector('[data-backup-export-result]').textContent.includes('Export folder')")
+    p.wait_for_function("document.querySelector('[data-backup-export-result]').textContent.includes('Export folder')")
     exported=p.locator('[data-backup-export-result]').inner_text()
     assert 'Exported' in exported and 'Call history' in exported, exported
     assert list(Path(_tmp.name).glob('backup-*/sms/sms.json')) and list(Path(_tmp.name).glob('backup-*/calls/calls.json'))
@@ -246,9 +246,9 @@ with sync_playwright() as pw:
     assert '0x0634' in verdict, verdict
     with capture.open('a',encoding='utf-8') as handle:
         handle.write('Entering recovery mode, starting command prompt\n')
-    wait_for(p, "document.querySelector('[data-view=boot] [data-boot-out]').textContent.includes('Entering recovery mode, starting command prompt')",timeout=8000)
+    p.wait_for_function("document.querySelector('[data-view=boot] [data-boot-out]').textContent.includes('Entering recovery mode, starting command prompt')",timeout=8000)
     p.locator('[data-boot-clear]').click()
-    wait_for(p, "document.querySelectorAll('[data-view=boot] .boot-line').length===0")
+    p.wait_for_function("document.querySelectorAll('[data-view=boot] .boot-line').length===0")
     # His two real inputs: an iBoot panic with a stacktrace, and a sensor listing.
     real=Path(_tmp.name)/'real.log'
     real.write_text('\n'.join([
@@ -273,7 +273,7 @@ with sync_playwright() as pw:
     ]),encoding='utf-8')
     p.evaluate("window.pywebview.api.browse=async()=>window.bridge('boot_attach',["+repr(str(real))+"]);")
     p.locator('[data-browse=capture]').click()
-    wait_for(p, "document.querySelector('[data-view=boot] [data-boot-verdict]').textContent.includes('als_gen_eeprom')",timeout=8000)
+    p.wait_for_function("document.querySelector('[data-view=boot] [data-boot-verdict]').textContent.includes('als_gen_eeprom')",timeout=8000)
     verdict=p.locator('[data-view=boot] [data-boot-verdict]').inner_text()
     # Both frames he arrowed are named: the driver the trace ends in, and the panic site.
     assert 'als_gen_eeprom.c:168' in verdict and 'iic.c:245' in verdict, verdict
@@ -315,12 +315,12 @@ with sync_playwright() as pw:
     assert p.locator('[data-restore]').first.is_disabled(), 'the terminal must not unlock a restore'
     # Arabic: the panel pins its own direction, so a Latin console line stays in order.
     pick_language(p, 'ar')
-    wait_for(p, "document.documentElement.dir==='rtl'")
+    p.wait_for_function("document.documentElement.dir==='rtl'")
     p.locator('[data-page=boot]').click(); p.wait_for_timeout(400)
     direction=p.evaluate("(()=>{const c=document.querySelector('[data-view=boot] [data-boot-out]');return c?getComputedStyle(c).direction:null})()")
     assert direction=='ltr', direction
     pick_language(p, 'en')
-    wait_for(p, "document.documentElement.dir==='ltr'")
+    p.wait_for_function("document.documentElement.dir==='ltr'")
     # Arabic: every run of digits and Latin identifiers must sit in its own LTR isolation,
     # or the bidi algorithm reorders a phone number and the technician reads it wrong.
     p.evaluate("window.__bidiLeaks=(sel)=>{const root=document.querySelector(sel);if(!root)return ['no such element: '+sel];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
@@ -333,7 +333,7 @@ with sync_playwright() as pw:
                "const re=ranges[lang];if(!re)return ['no range'];const bad=[];const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);"
                "while(w.nextNode()){const text=w.currentNode.textContent;const m=text.match(re);if(m)bad.push(text.trim().slice(0,50))}return bad}")
     pick_language(p, 'ar')
-    wait_for(p, "document.documentElement.dir==='rtl'")
+    p.wait_for_function("document.documentElement.dir==='rtl'")
     p.locator('[data-page=backup]').click()
     p.wait_for_selector('.contact-row')
     leaks=p.evaluate("window.__bidiLeaks('[data-accounts-result]')")
@@ -387,8 +387,8 @@ with sync_playwright() as pw:
         s._tools.pop('mode', None)
         p.locator('[data-page=panic]').click()
         p.locator('[data-utility=mode_check]').first.click()
-        wait_for(p, "document.querySelector('[data-pull-pill]').textContent.trim()===" + repr(tr('Режим Normal', 'en')), timeout=10000)
-        wait_for(p, "!document.querySelector('[data-utility=panic_pull]').disabled", timeout=10000)
+        p.wait_for_function("document.querySelector('[data-pull-pill]').textContent.trim()===" + repr(tr('Режим Normal', 'en')), timeout=10000)
+        p.wait_for_function("!document.querySelector('[data-utility=panic_pull]').disabled", timeout=10000)
         assert p.evaluate("document.querySelector('[data-utility=panic_pull]').getAttribute('aria-disabled')")=='false', 'a booted phone must leave the pull button live'
         assert 'mode_check' not in s._tools, 'the reading must land under tools.mode, not under the action name'
         s._paths['engine'] = ''
@@ -398,7 +398,7 @@ with sync_playwright() as pw:
     assert leaks==[], leaks
     for lang in _LANGS:
         pick_language(p, lang)
-        wait_for(p, "document.documentElement.lang.startsWith("+repr(lang)+")")
+        p.wait_for_function("document.documentElement.lang.startsWith("+repr(lang)+")")
         p.wait_for_timeout(300)
         leaks=p.evaluate("window.__scriptLeaks('[data-view=panic]',"+repr(lang)+")")
         assert leaks==[], (lang, leaks)
@@ -418,9 +418,9 @@ with sync_playwright() as pw:
             assert card['text'].startswith('HD Recovery'), card
             p.locator('[data-page=panic]').click()
     pick_language(p, 'ar')
-    wait_for(p, "document.documentElement.dir==='rtl'")
+    p.wait_for_function("document.documentElement.dir==='rtl'")
     photos=tr('Фото и видео','ar')
-    wait_for(p, "document.querySelector('[data-backup-types]').textContent.includes("+repr(photos)+")")
+    p.wait_for_function("document.querySelector('[data-backup-types]').textContent.includes("+repr(photos)+")")
     assert photos in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
     p.locator('[data-page=logcheck]').click()
@@ -429,43 +429,57 @@ with sync_playwright() as pw:
     leaks=p.evaluate("window.__bidiLeaks('[data-log-result]')")
     assert leaks==[], leaks
     pick_language(p, 'en')
-    wait_for(p, "document.documentElement.dir==='ltr'")
+    p.wait_for_function("document.documentElement.dir==='ltr'")
     p.locator('[data-page=settings]').click();p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]')
     assert agreement_text('en')[:120] in ' '.join(p.locator('#agreement-copy').inner_text().split()), 'the dialog shows the agreement file, word for word'
     assert not p.locator('#agreement-accept').is_visible()
     p.locator('#agreement-close').click()
     for lang,dirn in [('en','ltr'),('zh','ltr'),('ar','rtl'),('ru','ltr')]:
         pick_language(p, lang)
-        wait_for(p, "document.documentElement.dir === "+repr(dirn))
+        p.wait_for_function("document.documentElement.dir === "+repr(dirn))
         assert tr('Настройки',lang) in p.locator('[data-page=settings]').inner_text()
         p.locator('[data-agreement]').click();p.wait_for_selector('#agreement[open]')
         assert agreement_text(lang)[:120] in ' '.join(p.locator('#agreement-copy').inner_text().split()), lang
         p.locator('#agreement-close').click()
     # The history page answers in lines a technician can read, never as a JSON dump.
     p.locator('[data-page=history]').click();p.locator('[data-utility=history]').click()
-    wait_for(p, "document.querySelector('[data-tool-output=history]').textContent.trim()!=='—'")
+    p.wait_for_function("document.querySelector('[data-tool-output=history]').textContent.trim()!=='—'")
     hist=p.locator('[data-tool-output=history]').inner_text()
     assert not hist.strip().startswith('{') and '"sessions"' not in hist, hist[:120]
     assert p.locator('[data-standard-restore]').is_disabled()
     # Simulate a ready plan without performing any USB or write operation.
-    p.locator('[data-page=dashboard]').click();p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:true,busy:false})");wait_for(p, "!document.querySelector('[data-restore]').disabled");p.locator('[data-restore]').first.click();p.wait_for_selector('#agreement[open]');assert p.locator('#agreement-accept').is_disabled();p.locator('#agreement-check').check();assert p.locator('#agreement-accept').is_enabled();p.locator('#agreement-close').click();assert not p.locator('#agreement').is_visible()
+    p.locator('[data-page=dashboard]').click();p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:true,busy:false})");p.wait_for_function("!document.querySelector('[data-restore]').disabled");p.locator('[data-restore]').first.click();p.wait_for_selector('#agreement[open]');assert p.locator('#agreement-accept').is_disabled();p.locator('#agreement-check').check();assert p.locator('#agreement-accept').is_enabled();p.locator('#agreement-close').click();assert not p.locator('#agreement').is_visible()
     # Exercise every tool button through the actual JS dispatch, without any device actions.
     p.evaluate("()=>{window.toolClicks=[];window.pywebview.api.utility=async(name)=>{window.toolClicks.push(name);return {ok:true}}}")
     # The pull button is live only when the phone's mode has been read and is Normal, so the
     # state says so here; every other tool button on the page is live regardless.
-    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:false,busy:false,tools:{mode:{mode:'booted',text:'Normal mode'}}})")
+    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),ready:false,busy:false,watch:{mode:'booted',pwnd:''},tools:{mode:{mode:'booted',text:'Normal mode'}}})")
+    # The window polls state twice a second and re-renders the gates, so wait for the fake
+    # normal-mode reading to land before clicking anything: a click that races the render
+    # waits on a button that is about to be enabled and times out.
+    p.wait_for_function("document.querySelector('[data-utility=enter_recovery]')&&!document.querySelector('[data-utility=enter_recovery]').disabled")
+    skipped=[]
     for key in ['diagnostics','panic','toolbox','apps','backup','center','history','updates','standard']:
         p.locator('[data-page='+key+']').click()
         buttons=p.locator('[data-view='+key+'] [data-utility]')
         for i in range(buttons.count()):
-            b=buttons.nth(i);name=b.get_attribute('data-utility');b.click();wait_for(p, "window.toolClicks.includes("+repr(name)+")")
-    expected=set(p.locator('[data-utility]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.utility)'));assert set(p.evaluate('window.toolClicks'))==expected,(expected,p.evaluate('window.toolClicks'))
+            b=buttons.nth(i);name=b.get_attribute('data-utility')
+            if not b.is_enabled():
+                # A button the app refuses in this state must say why in its own words, and
+                # clicking it would only hang: the gate is the behaviour, not an accident.
+                assert b.get_attribute('title'),name+' is disabled with no reason given'
+                skipped.append(name);continue
+            b.click();p.wait_for_function("window.toolClicks.includes("+repr(name)+")")
+    # With a phone in Normal mode every tool button is live, so nothing may have been skipped.
+    assert not skipped,skipped
+    expected=set(p.locator('[data-utility]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.utility)'))
+    assert set(p.evaluate('window.toolClicks'))==expected,(expected,p.evaluate('window.toolClicks'))
     p.locator('[data-page=updates]').click()
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
-    wait_for(p, "document.getElementById('update-summary').textContent.includes('v1.2.3')")
+    p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
     for lang in ('en','zh','ar','ru'):
         label=tr('Доступно обновление',lang)
-        pick_language(p, lang);wait_for(p, "document.getElementById('update-summary').textContent.includes("+repr(label)+")")
+        pick_language(p, lang);p.wait_for_function("document.getElementById('update-summary').textContent.includes("+repr(label)+")")
     # A found log keeps each run in its own direction, so a date stays day before time
     # and a path keeps its leading slash in Arabic.
     p.evaluate("""()=>{const real=window.pywebview.api.state;window.pywebview.api.state=async()=>{const s0=await real();
@@ -482,9 +496,9 @@ with sync_playwright() as pw:
     # put the update state back: the log override above replaced it
     p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
     p.locator('[data-page=updates]').click()
-    wait_for(p, "document.getElementById('update-summary').textContent.includes('v1.2.3')")
+    p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
     p.evaluate("window.releaseOpened=false;window.pywebview.api.open_release_page=async()=>{window.releaseOpened=true;return {ok:true}}")
-    p.locator('[data-release-page]').click();wait_for(p, 'window.releaseOpened===true')
+    p.locator('[data-release-page]').click();p.wait_for_function('window.releaseOpened===true')
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()

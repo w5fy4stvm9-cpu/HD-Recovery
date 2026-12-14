@@ -133,6 +133,16 @@ class TestExtensions(unittest.TestCase):
             sums3 = hashlib.sha256(raw).hexdigest() + '  HDRecovery-engine.zip\n'
             with self.assertRaises(ValueError):
                 x.engine_payload('owner/repo', Path(t) / 'engine3', opener=lambda *a, **k: Reply(raw), sums_text=sums3)
+            # A sibling folder that only shares the staging name as a prefix is refused too.
+            sib = io.BytesIO()
+            with _zip.ZipFile(sib, 'w') as z:
+                z.writestr('deps/bin/idevicerestore.exe', b'MZ')
+                z.writestr('../engine4.unpacking2/evil.exe', b'MZ')
+            raw4 = sib.getvalue()
+            sums4 = hashlib.sha256(raw4).hexdigest() + '  HDRecovery-engine.zip\n'
+            with self.assertRaises(ValueError):
+                x.engine_payload('owner/repo', Path(t) / 'engine4', opener=lambda *a, **k: Reply(raw4), sums_text=sums4)
+            self.assertFalse((Path(t) / 'engine4.unpacking2').exists())
 
     def test_a_downloaded_engine_is_found_before_the_msys_tree(self):
         import tempfile as _tf

@@ -209,4 +209,17 @@ class TestLegacyMigration(unittest.TestCase):
             self.assertFalse(old.exists())
 
 
+class TestAppleCdn(unittest.TestCase):
+    """The one gate every firmware download and every redirect passes through."""
+    def test_accepts_only_https_apple_cdn_hosts(self):
+        for ok in ('https://updates.cdn-apple.com/x/a.ipsw','https://secure-appldnld.apple.com/a.ipsw'):
+            self.assertEqual(c.apple_url(ok).scheme,'https')
+        for bad in ('http://updates.cdn-apple.com/a.ipsw','https://evil-apple.com/a.ipsw','https://apple.com.evil.net/a.ipsw',
+                    'https://user:pw@updates.cdn-apple.com/a.ipsw','ftp://updates.cdn-apple.com/a.ipsw','https:///a.ipsw'):
+            with self.assertRaises(ValueError,msg=bad):c.apple_url(bad)
+    def test_the_opener_refuses_a_redirect_that_leaves_the_cdn(self):
+        handler=next(h for h in c.apple_opener().handlers if isinstance(h,c._AppleRedirect))
+        req=c.urllib.request.Request('https://updates.cdn-apple.com/a.ipsw')
+        with self.assertRaises(ValueError):handler.redirect_request(req,None,302,'Found',{},'https://evil.example/a.ipsw')
+
 if __name__=='__main__':unittest.main(verbosity=2)

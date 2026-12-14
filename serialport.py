@@ -12,7 +12,6 @@ it for SetCommState, not because a byte is sent.
 """
 import os
 import re
-import sys
 import threading
 
 BAUD_DEFAULT = 115200

@@ -1,11 +1,11 @@
 """HD Recovery — local Windows workflow; no erase or automatic retries."""
 from pathlib import Path
-import os, re, sys, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time
+import os, re, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time
 from dataclasses import dataclass
 import tss
 from i18n import t
 
-VERSION='1.12.8'
+VERSION='1.12.9'
 # The one place the official release repository is written down. Everything that builds a
 # release URL or checks a checksum file reads it from here, so a second copy cannot drift.
 OFFICIAL_REPO='w5fy4stvm9-cpu/HD-Recovery'
@@ -410,11 +410,15 @@ def get_device(root):
 def get_fingerprint(p):
     s=Path(p).stat(); return (s.st_size,s.st_mtime_ns)
 
+def ipsw_catalog(product,timeout=18):
+    """The public IPSW.me catalog for one model. Nothing about the device is sent."""
+    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':USER_AGENT})
+    with urllib.request.urlopen(req,timeout=timeout) as res:return json.loads(res.read(4*1024*1024))
+
 def sign_info(product,build):
     # Public third-party catalog; no ECID, serial, or logs are sent.
     require(re.fullmatch(r'iPhone\d+,\d+',product),t('Неверная модель.'))
-    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':USER_AGENT})
-    with urllib.request.urlopen(req,timeout=18) as res: data=json.loads(res.read(4*1024*1024))
+    data=ipsw_catalog(product)
     rows=[f for f in data.get('firmwares',[]) if str(f.get('buildid','')).lower()==build.lower()]
     require(len(rows)==1 and rows[0].get('signed') is True,t('Каталог IPSW.me не подтверждает, что эта сборка подписывается. Запуск заблокирован.'))
     return rows[0]
@@ -498,14 +502,24 @@ def discover_ipsw(product='',build=''):
             found.extend(p for p in root.glob('*.ipsw') if (not product or product.lower() in p.name.lower()) and (not build or build.lower() in p.name.lower()))
     return sorted(set(found),key=lambda p:p.stat().st_mtime,reverse=True)
 
-def download_firmware(device,build,notify=lambda x:None):
+def apple_url(value):
+    """The parsed URL when it is an https Apple CDN address without credentials; a refusal otherwise."""
     from urllib.parse import urlparse
+    u=urlparse(value); host=(u.hostname or '').lower()
+    require(u.scheme=='https' and (host.endswith('.apple.com') or host.endswith('.cdn-apple.com')) and not u.username and not u.password,t('URL прошивки не относится к HTTPS CDN Apple.'))
+    return u
+
+class _AppleRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        apple_url(newurl);return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+def apple_opener():
+    """An opener that refuses any redirect leaving the Apple CDN."""
+    return urllib.request.build_opener(_AppleRedirect())
+
+def download_firmware(device,build,notify=lambda x:None):
     import tempfile
     row=sign_info(device.product,build)
-    def apple_url(url):
-        u=urlparse(url); host=(u.hostname or '').lower()
-        require(u.scheme=='https' and (host.endswith('.apple.com') or host.endswith('.cdn-apple.com')) and not u.username and not u.password,t('URL прошивки не относится к HTTPS CDN Apple.'))
-        return u
     url=row.get('url',''); u=apple_url(url)
     filename=u.path.rsplit('/',1)[-1]; require(re.fullmatch(r'[A-Za-z0-9_,.\-]+\.ipsw',filename,re.I),t('Неожиданное имя IPSW.'))
     size=int(row.get('filesize',0)); require(0<size<40*1024**3,t('Неизвестный или необычный размер IPSW.'))
@@ -515,10 +529,7 @@ def download_firmware(device,build,notify=lambda x:None):
     dest=DATA/'firmware'; dest.mkdir(parents=True,exist_ok=True); final=dest/filename
     require(not final.exists(),t('Файл уже существует. Выберите его через «…»; перезапись запрещена.'))
     require(shutil.disk_usage(dest).free>=size*3,t('Недостаточно места для скачивания и последующей работы.'))
-    class Redirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self,req,fp,code,msg,headers,newurl):
-            apple_url(newurl);return super().redirect_request(req,fp,code,msg,headers,newurl)
-    opener=urllib.request.build_opener(Redirect()); h=hashlib.new(algorithm); total=0; last=0
+    opener=apple_opener(); h=hashlib.new(algorithm); total=0; last=0
     fd,tmp=tempfile.mkstemp(prefix='download-',suffix='.partial',dir=dest)
     try:
         with os.fdopen(fd,'wb') as f, opener.open(urllib.request.Request(url,headers={'User-Agent':USER_AGENT}),timeout=60) as res:
