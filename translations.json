@@ -12049,6 +12049,15 @@
       "es": "Existe una versión más nueva, pero su firma no se pudo verificar",
       "pt": "Existe uma versão mais recente, mas a assinatura não foi confirmada",
       "vi": "Có bản mới hơn nhưng chữ ký không kiểm tra được"
+    },
+    "Обновление {version}": {
+      "ru": "Обновление {version}",
+      "en": "Update {version}",
+      "zh": "更新 {version}",
+      "ar": "تحديث {version}",
+      "es": "Actualización {version}",
+      "pt": "Atualização {version}",
+      "vi": "Cập nhật {version}"
     }
   }
 }
