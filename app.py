@@ -13,6 +13,7 @@ import commands
 import errorcodes
 import logcheck
 import bootlog
+import panicread
 import serialport
 import iboot
 import syslogrelay
@@ -72,7 +73,7 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._iboot_history=[]
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._iboot_history=[]
         self._details_retry_at=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
@@ -113,7 +114,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'iboot_history':list(self._iboot_history),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'iboot_history':list(self._iboot_history),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -131,12 +132,24 @@ class Studio:
     def _dialog(self,kind):
         import webview
         D=getattr(webview,'FileDialog',None)
-        folder=kind in ('engine','folder','backupfolder'); save=kind=='report'
+        folder=kind in ('engine','folder','backupfolder'); save=kind in ('report','panic_text')
         mode=(D.FOLDER if folder else D.SAVE if save else D.OPEN) if D else (webview.FOLDER_DIALOG if folder else webview.SAVE_DIALOG if save else webview.OPEN_DIALOG)
         kw={}
         if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
         if kind=='package':kw['file_types']=('Installer (*.exe)', 'All files (*.*)')
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
+        if kind=='panic_text':kw.update(save_filename='panic-report.txt',file_types=('Text (*.txt)',))
+        if kind=='panic':
+            # Opening the report is the whole action: the file is read and shown, and a file
+            # with fields missing says which ones rather than showing a blank card.
+            try:
+                reader=panicread.read(p)
+            except OSError as error:
+                with self._lock:self._panic_reader={'state':'failed','message':str(error)[:300]}
+                return {'ok':True}
+            reader['state']='ok'
+            with self._lock:self._panic_reader=reader
+            return {'ok':True}
         if kind=='sysdiagnose':kw['file_types']=('Sysdiagnose (*.tar.gz;*.tgz;*.tar;*.zip)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
         if kind=='capture':kw['file_types']=('Console capture (*.log;*.txt;*.uart)', 'All files (*.*)')
@@ -144,7 +157,7 @@ class Studio:
         r=self._window.create_file_dialog(mode,**kw)
         return (r[0] if isinstance(r,(tuple,list)) else r) if r else None
     def browse(self,kind):
-        if kind not in ('engine','log','ipsw','folder','backupfolder','capture','sysdiagnose'):return {'ok':False}
+        if kind not in ('engine','log','ipsw','folder','backupfolder','capture','sysdiagnose','panic'):return {'ok':False}
         if kind=='capture':return self.boot_attach()
         with self._lock:
             if self._busy:return {'ok':False}
@@ -523,6 +536,7 @@ class Studio:
                     if self._panic_files:
                         result['analyzed']=Path(self._panic_files[0]).name
                         result['others']=len(self._panic_files)-1
+                        with self._lock:self._panic_list=self._build_panic_list(self._panic_files)
                         with self._lock:self._tools['panic']=x.panic_from_bytes(c.read_bytes(self._panic_files[0]))
             elif name=='panic_archive':
                 try:
@@ -782,6 +796,62 @@ class Studio:
         return {'ok':True}
 
     # -- what the phone says about its own parts ----------------------------
+    def _build_panic_list(self, files):
+        """Every report in the folder as one row, with identical panics counted."""
+        reports = []
+        for path in files:
+            try:
+                reports.append(panicread.read(path))
+            except (OSError, ValueError) as error:
+                self._write(str(error), 'warn')
+        rows = panicread.listing(reports)
+        return {'rows': rows, 'count': len(reports), 'folder': str(Path(files[0]).parent) if files else ''}
+
+    def panic_refresh(self):
+        """Read the phone's crash folder now, and rebuild the list from what came back.
+
+        The list is built from files already on this machine, so it is cheap and safe to
+        render on every tick. This is the one call that touches the phone, and it only runs
+        when the technician presses the button.
+        """
+        root = self._paths['engine']
+        with self._lock:
+            if self._busy:
+                return {'ok': False}
+        try:
+            result = x.copy_panics(root)
+        except Exception as error:  # noqa: BLE001 - the card says what the phone answered
+            return {'ok': False, 'error': str(error)[:300]}
+        files = [str(f) for f in x.panic_reports(result['folder'])]
+        listing = self._build_panic_list(files)
+        with self._lock:
+            self._panic_files = files
+            self._panic_list = listing
+        return {'ok': True, 'count': listing['count'], 'rows': len(listing['rows']), 'folder': listing['folder']}
+
+    def panic_open(self, name):
+        """Open one report from the pulled folder by its file name."""
+        for path in self._panic_files:
+            if Path(path).name == name:
+                reader = panicread.read(path)
+                reader['state'] = 'ok'
+                with self._lock:
+                    self._panic_reader = reader
+                return {'ok': True}
+        return {'ok': False, 'error': self._tr('Этого отчёта нет в папке. Обновите список.')}
+
+    def panic_save(self):
+        """Write the open report's text where the technician chooses."""
+        with self._lock:
+            reader = self._panic_reader
+        if not reader or reader.get('state') != 'ok':
+            return {'ok': False, 'error': self._tr('Сначала откройте отчёт.')}
+        path = self._dialog('panic_text')
+        if not path:
+            return {'ok': False}
+        Path(path).write_text(reader.get('blob') or '', encoding='utf-8')
+        return {'ok': True, 'path': str(path)}
+
     def parts_read(self):
         """Read the part serials, compare them with what this machine saw before.
 

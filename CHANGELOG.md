@@ -1,3 +1,23 @@
+## 1.17.0 - December 15, 2026
+
+The panic page now lists the reports and opens one, instead of sending a technician to a
+file.
+
+- A list of every report already copied from the phone, each row with the date and time as
+  the report prints it, the crash type the log states, and how many times an identical
+  panic appeared. Two reports count as the same only when the log's own type and reason
+  match, so nothing is merged that the reports do not say is the same.
+- "Refresh from the phone" reads the phone's report folder when it is pressed and rebuilds
+  the list; while it runs the list says it is reading. Nothing is deleted from the phone.
+- Opening a row shows the crash time, the type, the reason, the code, and the panic text
+  exactly as written, with buttons to copy or save it.
+- The reason is the log's own words: a panic() line carries its message, a Debugger message
+  is the reason when it is more than the bare word "panic", and otherwise the first line
+  that is not one of the header's labelled fields is taken verbatim. No phrase of ours is
+  used, and no diagnosis of a part is offered. A field the report does not carry is named
+  as absent instead of being blanked or guessed.
+- A report opened from disk still works through the same reader and shows the same fields.
+
 ## 1.16.1 - December 14, 2026
 
 The device card now reads the phone in Recovery and DFU, and a defect in the previous

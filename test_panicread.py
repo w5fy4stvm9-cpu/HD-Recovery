@@ -1,0 +1,132 @@
+"""The panic reader may only repeat what the report says."""
+import unittest
+from pathlib import Path
+
+import panicread
+
+BASE = Path(__file__).resolve().parent
+REAL = BASE / 'tests/panic-full-ios11.ips'      # a real .ips report, bug_type 210
+# A real panic() line quoted inside a published write-up about a jailbreak-era crash, kept
+# because it is the only real sample to hand with the panic(cpu N caller 0x...) shape. It
+# exercises that path and the absent-OS-fields case; it is not shown in the interface.
+REAL2 = BASE / 'tests/panic-cpu-caller.txt'
+
+
+class TestRealReport(unittest.TestCase):
+    def test_the_ips_header_and_body_are_read(self):
+        report = panicread.read(REAL)
+        self.assertEqual(report['bug_type'], '210')
+        self.assertEqual(report['product'], 'iPhone9,2')
+        self.assertEqual(report['build'], 'iPhone OS 11.3.1 (15E302)')
+        self.assertEqual(report['incident'], '0EA4A6C2-8B1D-44BB-A779-CCF1ADA35AF1')
+
+    def test_the_labelled_lines_are_the_phones_own(self):
+        report = panicread.read(REAL)
+        self.assertEqual(report['fields']['os_version'], '15E302')
+        self.assertEqual(report['fields']['iboot_version'], 'iBoot-4076.50.126')
+        self.assertEqual(report['fields']['kernelcache_uuid'], '4F985BD3AA3B730083D7D4041C591CBE')
+        self.assertTrue(report['fields']['kernel_version'].startswith('Darwin Kernel Version 17.5.0'))
+
+    def test_a_watchdog_report_has_no_cpu_and_no_caller_and_the_reader_says_so(self):
+        report = panicread.read(REAL)
+        self.assertIsNone(report['cpu'])
+        self.assertIsNone(report['caller'])
+        self.assertEqual(report['debugger_message'], 'WDT timeout')
+
+    def test_the_panicked_process_and_thread_are_read(self):
+        report = panicread.read(REAL)
+        self.assertEqual(report['panicked_task']['pid'], '0')
+        self.assertEqual(report['panicked_task']['name'], 'kernel_task')
+        self.assertEqual(report['panicked_thread']['tid'], '102')
+
+    def test_the_raw_text_is_the_panic_string_itself(self):
+        report = panicread.read(REAL)
+        self.assertIn('Debugger message: WDT timeout', report['blob'])
+        self.assertTrue(report['blob'].startswith('Debugger message:'))
+        # The whole file is not shipped to the page: the panic text is.
+        self.assertGreater(len(report['raw']), len(report['blob']))
+
+
+class TestPanicLine(unittest.TestCase):
+    def test_a_panic_line_carries_the_cpu_the_caller_and_the_message(self):
+        report = panicread.read(REAL2)
+        self.assertEqual(report['cpu'], '0')
+        self.assertEqual(report['caller'], '0xfffffff0168b7404')
+        self.assertIn('vm_map_delete', report['panic_message'])
+
+    def test_fields_the_file_does_not_carry_are_none_not_empty_strings(self):
+        report = panicread.read(REAL2)
+        for name in ('os_version', 'kernel_version', 'iboot_version', 'kernelcache_uuid'):
+            self.assertIsNone(report['fields'][name], name)
+        self.assertIsNone(report['panicked_task'])
+        self.assertEqual(report['kexts'], [])
+
+    def test_a_plain_text_report_is_read_without_a_json_header(self):
+        text = 'panic(cpu 2 caller 0xdeadbeef): "test message"\nOS version: 21A123\n'
+        report = panicread.read_text(text)
+        self.assertIsNone(report['bug_type'])
+        self.assertEqual(report['cpu'], '2')
+        self.assertEqual(report['fields']['os_version'], '21A123')
+
+
+# His own report, quoted in the message that asked for this: iPhone13,2, iOS 27.2,
+# bug_type 210, a watchdog timeout with no checkins from watchdogd.
+HIS = (
+    '{"bug_type":"210","timestamp":"2026-12-14 22:10:00.00 +0200",'
+    '"os_version":"iPhone OS 27.2 (24C101)","incident_id":"11111111-2222-3333-4444-555555555555"}\n'
+    '{\n'
+    ' "build" : "iPhone OS 27.2 (24C101)",\n'
+    ' "product" : "iPhone13,2",\n'
+    ' "kernel" : "Darwin Kernel Version 25.0.0",\n'
+    ' "date" : "2026-12-14 22:09:12.00 +0200",\n'
+    ' "panicString" : "Debugger message: panic\\nMemory ID: 0x6\\nOS version: 24C101\\n'
+    'Kernel version: Darwin Kernel Version 25.0.0\\niBoot version: iBoot-18000.0.0.0\\n'
+    'secure boot?: YES\\nPaniclog version: 16\\nsocRevision: 11\\n'
+    'Panicked task 0xffffffe1a1b2c3d4: 1234 pages, 12 threads: pid 0: kernel_task\\n'
+    'Panicked thread: 0xffffffe1a1b2c3d5, backtrace: 0xffffffe1a1b2c3d6, tid: 99\\n'
+    'watchdog timeout: no checkins from watchdogd in 133 seconds (122 totalcheckins since '
+    'monitoring last enabled), shutdown in progress, vfs shutdown in progress, last vfs '
+    'completion time: 124 seconds ago\\n",\n'
+    ' "panicFlags" : "0x2"\n'
+    '}\n'
+)
+
+
+class TestHisReport(unittest.TestCase):
+    """The report he sent is the case that has to be right."""
+
+    def setUp(self):
+        self.report = panicread.read_text(HIS)
+
+    def test_the_type_and_reason_come_from_the_log(self):
+        self.assertEqual(panicread.crash_type(self.report), 'panic')
+        reason = panicread.reason(self.report)
+        self.assertTrue(reason.startswith('watchdog timeout: no checkins from watchdogd in 133 seconds'), reason)
+        self.assertIn('last vfs completion time: 124 seconds ago', reason)
+
+    def test_the_fields_the_log_carries_are_read(self):
+        self.assertEqual(self.report['product'], 'iPhone13,2')
+        self.assertEqual(self.report['build'], 'iPhone OS 27.2 (24C101)')
+        self.assertEqual(self.report['fields']['paniclog_version'], '16')
+        self.assertIn('socRevision: 11', self.report['blob'])
+
+    def test_there_is_no_caller_in_a_debugger_report_and_the_code_stays_absent(self):
+        self.assertIsNone(panicread.code(self.report))
+
+
+class TestListing(unittest.TestCase):
+    def test_identical_panics_are_counted_and_different_ones_are_not_merged(self):
+        one = panicread.read(REAL)
+        two = dict(one); two['name'] = 'panic-full-copy.ips'
+        other = panicread.read(REAL2)
+        rows = panicread.listing([one, two, other])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['count'], 2)
+        self.assertEqual(rows[0]['names'], ['panic-full-ios11.ips', 'panic-full-copy.ips'])
+        self.assertEqual(rows[1]['count'], 1)
+
+    def test_a_row_carries_the_time_the_type_and_the_reason(self):
+        rows = panicread.listing([panicread.read(REAL)])
+        self.assertEqual(rows[0]['date'], '2019-01-13 16:41:45.65 -0500')
+        self.assertEqual(rows[0]['type'], 'WDT timeout')
+        self.assertTrue(rows[0]['reason'])

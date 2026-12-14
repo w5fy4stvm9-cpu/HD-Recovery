@@ -52,6 +52,330 @@
     }
   ],
   "strings": {
+    "Отчёты об аварийных перезагрузках": {
+      "ru": "Отчёты об аварийных перезагрузках",
+      "en": "Panic reports",
+      "zh": "崩溃报告",
+      "ar": "تقارير الانهيار",
+      "es": "Informes de pánico",
+      "pt": "Relatórios de pânico",
+      "vi": "Báo cáo panic"
+    },
+    "Список показывает отчёты, уже скопированные на этот компьютер. Кнопка «Обновить с телефона» читает папку отчётов на телефоне и обновляет список. Ничего не удаляется с телефона.": {
+      "ru": "Список показывает отчёты, уже скопированные на этот компьютер. Кнопка «Обновить с телефона» читает папку отчётов на телефоне и обновляет список. Ничего не удаляется с телефона.",
+      "en": "The list shows the reports already copied to this computer. \"Refresh from the phone\" reads the phone's report folder and updates the list. Nothing is deleted from the phone.",
+      "zh": "列表显示已复制到本机的报告。按「从手机更新」会读取手机上的报告文件夹并更新列表。不会从手机删除任何内容。",
+      "ar": "تعرض القائمة التقارير المنسوخة إلى هذا الحاسوب. زر «تحديث من الهاتف» يقرأ مجلد التقارير على الهاتف ويحدّث القائمة. لا يُحذف شيء من الهاتف.",
+      "es": "La lista muestra los informes ya copiados a este ordenador. \"Actualizar desde el teléfono\" lee la carpeta de informes del teléfono y actualiza la lista. No se borra nada del teléfono.",
+      "pt": "A lista mostra os relatórios já copiados para este computador. \"Atualizar do telefone\" lê a pasta de relatórios do telefone e atualiza a lista. Nada é apagado do telefone.",
+      "vi": "Danh sách hiển thị các báo cáo đã được sao chép về máy này. Nút \"Cập nhật từ điện thoại\" đọc thư mục báo cáo trên điện thoại và cập nhật danh sách. Không xoá gì trên điện thoại."
+    },
+    "Обновить с телефона": {
+      "ru": "Обновить с телефона",
+      "en": "Refresh from the phone",
+      "zh": "从手机更新",
+      "ar": "تحديث من الهاتف",
+      "es": "Actualizar desde el teléfono",
+      "pt": "Atualizar do telefone",
+      "vi": "Cập nhật từ điện thoại"
+    },
+    "Читаю отчёты с телефона…": {
+      "ru": "Читаю отчёты с телефона…",
+      "en": "Reading reports from the phone…",
+      "zh": "正在从手机读取报告…",
+      "ar": "أقرأ التقارير من الهاتف…",
+      "es": "Leyendo informes del teléfono…",
+      "pt": "A ler relatórios do telefone…",
+      "vi": "Đang đọc báo cáo từ điện thoại…"
+    },
+    "Прочитано с телефона: отчётов {count}.": {
+      "ru": "Прочитано с телефона: отчётов {count}.",
+      "en": "Read from the phone: {count} reports.",
+      "zh": "已从手机读取：{count} 份报告。",
+      "ar": "قُرئ من الهاتف: {count} تقريرًا.",
+      "es": "Leídos del teléfono: {count} informes.",
+      "pt": "Lidos do telefone: {count} relatórios.",
+      "vi": "Đã đọc từ điện thoại: {count} báo cáo."
+    },
+    "Не удалось прочитать отчёты с телефона.": {
+      "ru": "Не удалось прочитать отчёты с телефона.",
+      "en": "The reports could not be read from the phone.",
+      "zh": "无法从手机读取报告。",
+      "ar": "تعذّرت قراءة التقارير من الهاتف.",
+      "es": "No se pudieron leer los informes del teléfono.",
+      "pt": "Não foi possível ler os relatórios do telefone.",
+      "vi": "Không đọc được báo cáo từ điện thoại."
+    },
+    "Тип сбоя": {
+      "ru": "Тип сбоя",
+      "en": "Crash type",
+      "zh": "崩溃类型",
+      "ar": "نوع الانهيار",
+      "es": "Tipo de fallo",
+      "pt": "Tipo de falha",
+      "vi": "Loại sự cố"
+    },
+    "Список собран из отчётов, которые программа уже скопировала с телефона. Ничего не удаляется с телефона.": {
+      "ru": "Список собран из отчётов, которые программа уже скопировала с телефона. Ничего не удаляется с телефона.",
+      "en": "The list is built from the reports this program has already copied from the phone. Nothing is deleted from the phone.",
+      "zh": "列表由本程序已从手机复制的报告组成。不会从手机删除任何内容。",
+      "ar": "القائمة مبنية من التقارير التي نسخها البرنامج من الهاتف. لا يُحذف شيء من الهاتف.",
+      "es": "La lista se construye con los informes que el programa ya copió del teléfono. No se borra nada del teléfono.",
+      "pt": "A lista é feita com os relatórios que o programa já copiou do telefone. Nada é apagado do telefone.",
+      "vi": "Danh sách được dựng từ các báo cáo mà chương trình đã sao chép từ điện thoại. Không xoá gì trên điện thoại."
+    },
+    "Этого отчёта нет в папке. Обновите список.": {
+      "ru": "Этого отчёта нет в папке. Обновите список.",
+      "en": "That report is not in the folder. Refresh the list.",
+      "zh": "该报告不在文件夹中。请刷新列表。",
+      "ar": "هذا التقرير غير موجود في المجلد. حدّث القائمة.",
+      "es": "Ese informe no está en la carpeta. Actualice la lista.",
+      "pt": "Esse relatório não está na pasta. Atualize a lista.",
+      "vi": "Báo cáo đó không có trong thư mục. Hãy làm mới danh sách."
+    },
+    "Сначала откройте отчёт.": {
+      "ru": "Сначала откройте отчёт.",
+      "en": "Open a report first.",
+      "zh": "请先打开报告。",
+      "ar": "افتح تقريرًا أولًا.",
+      "es": "Abra primero un informe.",
+      "pt": "Abra primeiro um relatório.",
+      "vi": "Hãy mở báo cáo trước."
+    },
+    "Отчёты на телефоне": {
+      "ru": "Отчёты на телефоне",
+      "en": "Reports on the phone",
+      "zh": "手机上的报告",
+      "ar": "التقارير على الهاتف",
+      "es": "Informes en el teléfono",
+      "pt": "Relatórios no telefone",
+      "vi": "Báo cáo trên điện thoại"
+    },
+    "Отчётов пока нет: нажмите «Скачать отчёты с телефона».": {
+      "ru": "Отчётов пока нет: нажмите «Скачать отчёты с телефона».",
+      "en": "No reports yet: press \"Download reports from the phone\".",
+      "zh": "还没有报告：请按「从手机下载报告」。",
+      "ar": "لا توجد تقارير بعد: اضغط «تنزيل التقارير من الهاتف».",
+      "es": "Todavía no hay informes: pulse \"Descargar informes del teléfono\".",
+      "pt": "Ainda não há relatórios: prima \"Transferir relatórios do telefone\".",
+      "vi": "Chưa có báo cáo: hãy bấm \"Tải báo cáo từ điện thoại\"."
+    },
+    "повторов: {count}": {
+      "ru": "повторов: {count}",
+      "en": "crashed {count} times",
+      "zh": "共 {count} 次",
+      "ar": "تكرّر {count} مرة",
+      "es": "repetido {count} veces",
+      "pt": "repetido {count} vezes",
+      "vi": "lặp {count} lần"
+    },
+    "Копировать текст": {
+      "ru": "Копировать текст",
+      "en": "Copy text",
+      "zh": "复制文本",
+      "ar": "نسخ النص",
+      "es": "Copiar texto",
+      "pt": "Copiar texto",
+      "vi": "Sao chép nội dung"
+    },
+    "Скопировано": {
+      "ru": "Скопировано",
+      "en": "Copied",
+      "zh": "已复制",
+      "ar": "تم النسخ",
+      "es": "Copiado",
+      "pt": "Copiado",
+      "vi": "Đã sao chép"
+    },
+    "Сохранить текст": {
+      "ru": "Сохранить текст",
+      "en": "Save text",
+      "zh": "保存文本",
+      "ar": "حفظ النص",
+      "es": "Guardar texto",
+      "pt": "Guardar texto",
+      "vi": "Lưu nội dung"
+    },
+    "Отчёт об аварийной перезагрузке": {
+      "ru": "Отчёт об аварийной перезагрузке",
+      "en": "Panic report",
+      "zh": "崩溃报告",
+      "ar": "تقرير الانهيار",
+      "es": "Informe de pánico",
+      "pt": "Relatório de pânico",
+      "vi": "Báo cáo panic"
+    },
+    "Открывает файл отчёта на этом компьютере: ничего не читается с телефона и ничего не отправляется.": {
+      "ru": "Открывает файл отчёта на этом компьютере: ничего не читается с телефона и ничего не отправляется.",
+      "en": "Opens a report file on this computer: nothing is read from the phone and nothing is sent anywhere.",
+      "zh": "在本机打开报告文件：不从手机读取任何内容，也不发送任何内容。",
+      "ar": "يفتح ملف تقرير على هذا الحاسوب: لا يُقرأ شيء من الهاتف ولا يُرسل شيء إلى أي مكان.",
+      "es": "Abre un archivo de informe en este ordenador: no se lee nada del teléfono y no se envía nada a ningún sitio.",
+      "pt": "Abre um ficheiro de relatório neste computador: nada é lido do telefone e nada é enviado para fora.",
+      "vi": "Mở tệp báo cáo trên máy này: không đọc gì từ điện thoại và không gửi gì đi đâu."
+    },
+    "Открыть отчёт": {
+      "ru": "Открыть отчёт",
+      "en": "Open report",
+      "zh": "打开报告",
+      "ar": "فتح التقرير",
+      "es": "Abrir informe",
+      "pt": "Abrir relatório",
+      "vi": "Mở báo cáo"
+    },
+    "Отчёт не выбран.": {
+      "ru": "Отчёт не выбран.",
+      "en": "No report opened.",
+      "zh": "未选择报告。",
+      "ar": "لم يُفتح أي تقرير.",
+      "es": "Ningún informe abierto.",
+      "pt": "Nenhum relatório aberto.",
+      "vi": "Chưa mở báo cáo."
+    },
+    "Не удалось прочитать отчёт.": {
+      "ru": "Не удалось прочитать отчёт.",
+      "en": "The report could not be read.",
+      "zh": "无法读取报告。",
+      "ar": "تعذّرت قراءة التقرير.",
+      "es": "No se pudo leer el informe.",
+      "pt": "Não foi possível ler o relatório.",
+      "vi": "Không đọc được báo cáo."
+    },
+    "Файл": {
+      "ru": "Файл",
+      "en": "File",
+      "zh": "文件",
+      "ar": "الملف",
+      "es": "Archivo",
+      "pt": "Ficheiro",
+      "vi": "Tệp"
+    },
+    "Время паники": {
+      "ru": "Время паники",
+      "en": "Time of the panic",
+      "zh": "崩溃时间",
+      "ar": "وقت الانهيار",
+      "es": "Hora del pánico",
+      "pt": "Hora do pânico",
+      "vi": "Thời điểm panic"
+    },
+    "Сообщение отладчика": {
+      "ru": "Сообщение отладчика",
+      "en": "Debugger message",
+      "zh": "调试器消息",
+      "ar": "رسالة المنقّح",
+      "es": "Mensaje del depurador",
+      "pt": "Mensagem do depurador",
+      "vi": "Thông điệp trình gỡ lỗi"
+    },
+    "Вызывающий": {
+      "ru": "Вызывающий",
+      "en": "Caller",
+      "zh": "调用者",
+      "ar": "المستدعي",
+      "es": "Llamador",
+      "pt": "Chamador",
+      "vi": "Bên gọi"
+    },
+    "Kernel slide": {
+      "ru": "Kernel slide",
+      "en": "Kernel slide",
+      "zh": "内核偏移",
+      "ar": "إزاحة النواة",
+      "es": "Desplazamiento del kernel",
+      "pt": "Deslocamento do kernel",
+      "vi": "Độ lệch kernel"
+    },
+    "Kernel text base": {
+      "ru": "Kernel text base",
+      "en": "Kernel text base",
+      "zh": "内核代码基址",
+      "ar": "قاعدة نص النواة",
+      "es": "Base del texto del kernel",
+      "pt": "Base do texto do kernel",
+      "vi": "Địa chỉ gốc văn bản kernel"
+    },
+    "KernelCache UUID": {
+      "ru": "KernelCache UUID",
+      "en": "KernelCache UUID",
+      "zh": "KernelCache UUID",
+      "ar": "KernelCache UUID",
+      "es": "KernelCache UUID",
+      "pt": "KernelCache UUID",
+      "vi": "KernelCache UUID"
+    },
+    "Ядро": {
+      "ru": "Ядро",
+      "en": "Kernel",
+      "zh": "内核",
+      "ar": "النواة",
+      "es": "Kernel",
+      "pt": "Kernel",
+      "vi": "Kernel"
+    },
+    "iBoot": {
+      "ru": "iBoot",
+      "en": "iBoot",
+      "zh": "iBoot",
+      "ar": "iBoot",
+      "es": "iBoot",
+      "pt": "iBoot",
+      "vi": "iBoot"
+    },
+    "Паниковавший процесс": {
+      "ru": "Паниковавший процесс",
+      "en": "Panicked process",
+      "zh": "崩溃的进程",
+      "ar": "العملية المنهارة",
+      "es": "Proceso que entró en pánico",
+      "pt": "Processo em pânico",
+      "vi": "Tiến trình panic"
+    },
+    "Паниковавший поток": {
+      "ru": "Паниковавший поток",
+      "en": "Panicked thread",
+      "zh": "崩溃的线程",
+      "ar": "الخيط المنهار",
+      "es": "Hilo que entró en pánico",
+      "pt": "Thread em pânico",
+      "vi": "Luồng panic"
+    },
+    "Расширения ядра": {
+      "ru": "Расширения ядра",
+      "en": "Kernel extensions",
+      "zh": "内核扩展",
+      "ar": "ملحقات النواة",
+      "es": "Extensiones del kernel",
+      "pt": "Extensões do kernel",
+      "vi": "Phần mở rộng kernel"
+    },
+    "В файле этого нет": {
+      "ru": "В файле этого нет",
+      "en": "Not in this file",
+      "zh": "文件中没有此项",
+      "ar": "غير موجود في هذا الملف",
+      "es": "No está en este archivo",
+      "pt": "Não está neste ficheiro",
+      "vi": "Không có trong tệp này"
+    },
+    "В файле этого нет: {fields}.": {
+      "ru": "В файле этого нет: {fields}.",
+      "en": "Not in this file: {fields}.",
+      "zh": "文件中没有：{fields}。",
+      "ar": "غير موجود في هذا الملف: {fields}.",
+      "es": "No está en este archivo: {fields}.",
+      "pt": "Não está neste ficheiro: {fields}.",
+      "vi": "Không có trong tệp này: {fields}."
+    },
+    "Текст отчёта как есть": {
+      "ru": "Текст отчёта как есть",
+      "en": "The report text as written",
+      "zh": "报告原文",
+      "ar": "نص التقرير كما هو",
+      "es": "El texto del informe tal como está",
+      "pt": "O texto do relatório tal como está",
+      "vi": "Nội dung báo cáo nguyên văn"
+    },
     "irecovery не прочитал телефон: код выхода {rc}. {detail}": {
       "ru": "irecovery не прочитал телефон: код выхода {rc}. {detail}",
       "en": "irecovery did not read the phone: exit code {rc}. {detail}",
