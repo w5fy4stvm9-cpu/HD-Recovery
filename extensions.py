@@ -7,7 +7,7 @@ import minisign, signing
 import parts
 import panicheader
 import panicsensors
-import devicetable, panic_terms
+import devicetable, devicenames, panic_terms
 from i18n import t, get_language
 
 # Diagnostic hints, not a component-level diagnosis.
@@ -275,6 +275,55 @@ def app_inventory(root):
     return {'apps':apps,'count':len(apps),'user_count':len(user),'system_count':len(apps)-len(user),
             'total':sum(app['total'] for app in apps),'user_total':sum(app['total'] for app in user),
             'note':t('Список прочитан с телефона. Ничего не установлено, не удалено и не изменено.')}
+
+# The keys irecovery -q prints, in the order tools/irecovery.c prints them
+# (print_device_info): CPID, CPRV, BDID, ECID, CPFM, SCEP, IBFL, SRTG, then the serial,
+# IMEI and nonces when that libirecovery knows them, then MODE, and PRODUCT / MODEL / NAME
+# when the phone matches a device record. Anything absent from the output is absent from
+# the card: the read is the answer, never a filled-in template.
+RECOVERY_KEYS = ('CPID', 'CPRV', 'BDID', 'ECID', 'CPFM', 'SCEP', 'IBFL', 'SRTG',
+                 'SRNM', 'IMEI', 'MODE', 'PRODUCT', 'MODEL', 'NAME')
+
+
+def recovery_fields(output):
+    """The key: value lines irecovery -q prints, uppercase keys only."""
+    return {key: value.strip() for key, value in
+            re.findall(r'(?m)^([A-Z]+):[ \t]*([^\r\n]*)$', output or '')}
+
+
+def recovery_details(root):
+    """What the phone says about itself in Recovery or DFU, read with irecovery -q.
+
+    Read only, no jailbreak, nothing written to the phone. The chip name is looked up from
+    CPID in chip_names.json and says where that name came from; the board class is MODEL as
+    the phone prints it. A field the phone does not print stays out of the answer rather
+    than being filled from the model, and a failed read says so instead of returning blanks.
+    """
+    try:
+        rc, out = c.command([tool(root, 'irecovery'), '-q'], c.env_for(root), 30)
+    except ValueError as error:  # c.require: the engine folder has no irecovery
+        return {'state': 'failed', 'message': str(error)[:300], 'fields': {}}
+    except (OSError, subprocess.SubprocessError) as error:
+        return {'state': 'failed', 'message': str(error)[:300], 'fields': {}}
+    fields = recovery_fields(out)
+    if not fields:
+        detail = (out or '').strip()[:300]
+        message = t('irecovery не прочитал телефон: код выхода {rc}. {detail}', rc=rc, detail=detail) if rc else t('irecovery ничего не ответил: телефон не в Recovery и не в DFU.')
+        return {'state': 'failed', 'message': message, 'fields': {}}
+    product = fields.get('PRODUCT', '')
+    row = devicetable.by_product(product) if product else {}
+    chip = devicetable.chip_name(fields.get('CPID', ''))
+    # The phone's own NAME wins: it is what the phone calls itself. The name table is the
+    # fallback, and it keeps the source's regional qualifier ("iPhone 8 (Global)"), so the
+    # card marks which of the two it used rather than passing one off as the other.
+    name = fields.get('NAME', '')
+    source = 'phone' if name else 'table'
+    return {'state': 'ok', 'message': '', 'fields': fields,
+            'product': product, 'name': name or devicenames.marketing_name(product),
+            'name_source': source,
+            'board_class': fields.get('MODEL', ''), 'chip': chip or {},
+            'boards': row.get('board_all') or []}
+
 
 def device_info(root):
     try:

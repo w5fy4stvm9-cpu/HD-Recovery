@@ -52,6 +52,69 @@
     }
   ],
   "strings": {
+    "irecovery не прочитал телефон: код выхода {rc}. {detail}": {
+      "ru": "irecovery не прочитал телефон: код выхода {rc}. {detail}",
+      "en": "irecovery did not read the phone: exit code {rc}. {detail}",
+      "zh": "irecovery 无法读取手机：退出码 {rc}。{detail}",
+      "ar": "لم يقرأ irecovery الهاتف: رمز الخروج {rc}. {detail}",
+      "es": "irecovery no pudo leer el teléfono: código de salida {rc}. {detail}",
+      "pt": "irecovery não leu o telefone: código de saída {rc}. {detail}",
+      "vi": "irecovery không đọc được điện thoại: mã thoát {rc}. {detail}"
+    },
+    "irecovery ничего не ответил: телефон не в Recovery и не в DFU.": {
+      "ru": "irecovery ничего не ответил: телефон не в Recovery и не в DFU.",
+      "en": "irecovery answered nothing: the phone is not in Recovery or DFU.",
+      "zh": "irecovery 没有回应：手机不在 Recovery 或 DFU 模式。",
+      "ar": "لم يجب irecovery بشيء: الهاتف ليس في وضع Recovery أو DFU.",
+      "es": "irecovery no respondió nada: el teléfono no está en Recovery ni en DFU.",
+      "pt": "irecovery não respondeu nada: o telefone não está em Recovery nem em DFU.",
+      "vi": "irecovery không trả lời gì: điện thoại không ở Recovery hay DFU."
+    },
+    "Загрузчик": {
+      "ru": "Загрузчик",
+      "en": "Bootloader",
+      "zh": "引导程序",
+      "ar": "محمّل الإقلاع",
+      "es": "Gestor de arranque",
+      "pt": "Carregador de arranque",
+      "vi": "Bộ nạp khởi động"
+    },
+    "Недоступно в этом режиме": {
+      "ru": "Недоступно в этом режиме",
+      "en": "Not available in this mode",
+      "zh": "此模式下不可用",
+      "ar": "غير متاح في هذا الوضع",
+      "es": "No disponible en este modo",
+      "pt": "Indisponível neste modo",
+      "vi": "Không có ở chế độ này"
+    },
+    "по CPID": {
+      "ru": "по CPID",
+      "en": "from CPID",
+      "zh": "由 CPID 得出",
+      "ar": "من CPID",
+      "es": "por CPID",
+      "pt": "por CPID",
+      "vi": "từ CPID"
+    },
+    "по PRODUCT": {
+      "ru": "по PRODUCT",
+      "en": "from PRODUCT",
+      "zh": "由 PRODUCT 得出",
+      "ar": "من PRODUCT",
+      "es": "por PRODUCT",
+      "pt": "por PRODUCT",
+      "vi": "từ PRODUCT"
+    },
+    "BDID": {
+      "ru": "BDID",
+      "en": "BDID",
+      "zh": "BDID",
+      "ar": "BDID",
+      "es": "BDID",
+      "pt": "BDID",
+      "vi": "BDID"
+    },
     "Оригинальность деталей показывает сам iOS: «Настройки» → «Основные» → «Об этом устройстве» → «История деталей и обслуживания»; эта программа тот экран не читает.": {
       "ru": "Оригинальность деталей показывает сам iOS: «Настройки» → «Основные» → «Об этом устройстве» → «История деталей и обслуживания»; эта программа тот экран не читает.",
       "en": "iOS itself shows whether the parts are original: Settings → General → About → Parts and Service History; this program does not read that screen.",

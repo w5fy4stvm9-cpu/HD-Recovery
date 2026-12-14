@@ -224,3 +224,65 @@ class TestThePanicCopy(unittest.TestCase):
         os.utime(newer, (2, 2))
         found = x.panic_reports(folder)
         self.assertEqual([p.name for p in found], ['panic-full-2026-02-02.ips', 'panic-full-2026-01-01.ips'])
+
+RECOVERY_SAMPLE = """CPID: 0x8015
+CPRV: 0x11
+BDID: 0x0C
+ECID: 0x000A1B2C3D4E5F60
+CPFM: 0x03
+SCEP: 0x01
+IBFL: 0x00
+SRTG: [iBoot-6723.0.0.0.0]
+SRNM: N/A
+IMEI: N/A
+MODE: Recovery Mode
+PRODUCT: iPhone10,1
+MODEL: d20ap
+NAME: iPhone 8
+"""
+
+
+class TestRecoveryRead(unittest.TestCase):
+    """The recovery card shows what irecovery -q prints, and invents no row."""
+
+    def test_the_fields_are_the_lines_the_tool_prints(self):
+        fields = x.recovery_fields(RECOVERY_SAMPLE)
+        self.assertEqual(fields['CPID'], '0x8015')
+        self.assertEqual(fields['ECID'], '0x000A1B2C3D4E5F60')
+        self.assertEqual(fields['MODE'], 'Recovery Mode')
+        self.assertEqual(fields['PRODUCT'], 'iPhone10,1')
+        self.assertEqual(fields['MODEL'], 'd20ap')
+        self.assertEqual(fields['NAME'], 'iPhone 8')
+
+    def test_the_chip_name_is_derived_from_cpid_and_the_board_class_is_what_the_phone_says(self):
+        with patch.object(x.c, 'command', return_value=(0, RECOVERY_SAMPLE)), patch.object(x, 'tool', return_value=Path('irecovery')):
+            details = x.recovery_details('/engine')
+        self.assertEqual(details['state'], 'ok')
+        self.assertEqual(details['chip']['name'], 'A11')
+        self.assertIn('theapplewiki.com/wiki/CHIP', details['chip']['source'])
+        self.assertEqual(details['product'], 'iPhone10,1')
+        self.assertEqual(details['name'], 'iPhone 8')      # the phone's own NAME, not the table
+        self.assertEqual(details['name_source'], 'phone')
+        self.assertEqual(details['board_class'], 'd20ap')
+
+    def test_a_phone_that_answers_nothing_says_so_instead_of_showing_blanks(self):
+        with patch.object(x.c, 'command', return_value=(1, '')), patch.object(x, 'tool', return_value=Path('irecovery')):
+            details = x.recovery_details('/engine')
+        self.assertEqual(details['state'], 'failed')
+        self.assertIn('irecovery', details['message'])
+        self.assertEqual(details['fields'], {})
+
+class TestNormalCardChip(unittest.TestCase):
+    def test_the_chip_row_is_a_name_and_not_the_whole_answer(self):
+        """chip_name() returns a dictionary; the card printed it as [object Object] in 1.16.0."""
+        normal = "DeviceName: iPhone 12\nProductType: iPhone13,2\nProductVersion: 27.2\nBuildVersion: 24C101\nSerialNumber: F17ABCDEFGHI\n"
+        engine = Path(tempfile.mkdtemp()); (engine / 'deps' / 'bin').mkdir(parents=True)
+        for name in ('ideviceinfo', 'idevice_id'):
+            (engine / 'deps' / 'bin' / (name + '.exe')).write_text('')
+        studio = Studio(); studio._paths['engine'] = str(engine)
+        with patch.object(x, 'run', lambda root, name, args=(), timeout=30: '00008101-000a1b2c3d4e5f6'), \
+             patch.object(c, 'command', lambda argv, env=None, timeout=None: (0, normal.strip())):
+            studio._read_details(str(engine), 'booted')
+        details = studio.state()['device_details']
+        self.assertEqual(details['chip'], 'A14')
+        self.assertIsInstance(details['chip'], str)
