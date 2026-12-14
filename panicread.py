@@ -92,7 +92,32 @@ def with_summary(report):
     report['crash_type'] = crash_type(report)
     report['reason'] = reason(report)
     report['code'] = code(report)
+    report['verdict'] = verdict(report)
     return report
+
+
+# Signatures we can name from the log's own words. A pattern is matched against the reason
+# the log states, and the matched text travels with the sentence as its evidence, so the two
+# cannot drift apart. Nothing here names a part or suggests replacing one: the same sentence
+# has to be true of a healthy phone that hung, which is the whole point of a software reading.
+SIGNATURES = (
+    ('watchdog_timeout', re.compile(r'watchdog timeout: no checkins from watchdogd in (\d+) seconds')),
+)
+
+
+def verdict(report):
+    """A plain reading of the panic signature, or an explicit no-match.
+
+    A report that fits none of the patterns returns kind None so the interface can say there
+    is no known match, rather than stretching the nearest sentence over a report it does not
+    describe.
+    """
+    text = report.get('reason') or ''
+    for kind, pattern in SIGNATURES:
+        found = pattern.search(text)
+        if found:
+            return {'kind': kind, 'seconds': int(found.group(1)), 'evidence': found.group(0)}
+    return {'kind': None, 'seconds': None, 'evidence': None}
 
 
 def read(path):

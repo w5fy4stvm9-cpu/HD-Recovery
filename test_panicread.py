@@ -130,3 +130,25 @@ class TestListing(unittest.TestCase):
         self.assertEqual(rows[0]['date'], '2019-01-13 16:41:45.65 -0500')
         self.assertEqual(rows[0]['type'], 'WDT timeout')
         self.assertTrue(rows[0]['reason'])
+
+
+class Verdict(unittest.TestCase):
+    def test_a_watchdog_report_is_named_with_the_seconds_the_log_states(self):
+        v = panicread.verdict({'reason': 'watchdog timeout: no checkins from watchdogd in 133 seconds (122 totalcheckins since monitoring last enabled), shutdown in progress'})
+        self.assertEqual(v['kind'], 'watchdog_timeout')
+        self.assertEqual(v['seconds'], 133)
+        self.assertEqual(v['evidence'], 'watchdog timeout: no checkins from watchdogd in 133 seconds')
+
+    def test_a_report_that_fits_nothing_says_so_instead_of_borrowing_a_verdict(self):
+        v = panicread.verdict({'reason': 'panic(cpu 0 caller 0xfffffff03b5cb28): something else entirely'})
+        self.assertIsNone(v['kind'])
+        self.assertIsNone(v['evidence'])
+
+    def test_the_reading_never_names_a_part_or_asks_for_a_replacement(self):
+        v = panicread.verdict({'reason': 'watchdog timeout: no checkins from watchdogd in 132 seconds'})
+        for word in ('replace', 'battery', 'board', 'screen', 'part'):
+            self.assertNotIn(word, (v['kind'] or '') + (v['evidence'] or ''))
+
+    def test_the_summary_carries_the_verdict(self):
+        report = panicread.with_summary({'blob': 'Debugger message: panic', 'reason': None})
+        self.assertIn('verdict', report)
