@@ -1,6 +1,6 @@
-# HD Recovery 1.11.14 — validation
+# HD Recovery 1.12.9 — validation
 
-## 1.11.14 — the sentences on screen, the facts out of the report, and the folder that keeps its history
+## 1.12.9 — the card that says why, the tables that ship, and the hardened download path
 
 - 352 source unittest tests passed on Linux: the 1.11.13 set plus the checks that keep
   every returned sentence in the catalogue, the errors page answering a query that matches

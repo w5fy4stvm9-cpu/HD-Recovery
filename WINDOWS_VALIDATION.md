@@ -1,15 +1,15 @@
-# Windows acceptance checklist — HD Recovery 1.11.14
+# Windows acceptance checklist — HD Recovery 1.12.9
 
 This checklist is for the author. Do not use the recovered customer's working iPhone.
 
 ## Build and installation (without phone)
 
 - [ ] Extract the archive, run BUILD_SETUP.cmd, confirm SETUP BUILD SUCCESS.
-- [ ] Check release/self-test.json: ok=true, frozen=true, platform=nt, version=1.11.14, cryptex_mib=6733.
+- [ ] Check release/self-test.json: ok=true, frozen=true, platform=nt, version=1.12.9, cryptex_mib=6733.
 - [ ] Verify SHA256SUMS.txt against actual Setup and app. Keep build-exe.log and build-setup.log.
 - [ ] Install on clean Windows 10/11 x64, verify WebView2 detection, launch and optional desktop shortcut.
 - [ ] Navigate 14 sections, test all 4 languages; close and reopen to verify persistence. Verify Arabic RTL and agreement.
-- [ ] Open Support; check Sberbank clipboard and Boosty default-browser link. Test foreign donation independently if available.
+- [ ] The Support page was removed; check that no navigation entry, link or dialog still points at it.
 - [ ] Launch second app instance; it must not open another operative window. Try updating/uninstalling while app is open; installer should ask to close it.
 - [ ] Test upgrade from earlier version, uninstall; ensure personal logs, firmware and backups are not deleted.
 

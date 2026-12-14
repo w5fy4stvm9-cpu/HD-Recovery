@@ -1,3 +1,106 @@
+## 1.12.9 - December 14, 2026
+
+- The engine payload streams to a temporary file and is hashed as it arrives, instead of
+  being held whole in memory: a 512 MB download no longer costs a gigabyte of memory.
+- Firmware downloads and every redirect they follow pass one gate, checked against the
+  Apple CDN, and that gate has tests now: only https Apple hosts, no credentials in the
+  URL, no redirect leaving the CDN.
+- The engine archive is unpacked only into its own folder, checked by path rather than by
+  matching the start of a string, with a test for the sibling folder that a prefix check
+  let through.
+- The build workflow may write to the repository only in the job that publishes, and every
+  action it uses is pinned by commit SHA with the tag in a comment.
+- The window's security policy no longer allows eval, and the integration test fails if it
+  returns and loads the page once on a context that does not bypass the policy.
+- The User-Agent carries the real version everywhere, the official repository is written
+  down once in core.py, and the ipsw.me catalogue is one helper instead of two copies.
+
+## 1.12.8 - December 14, 2026
+
+- The five states are drawn as the phone actually shows them: a home screen with wallpaper,
+  status bar, app icons and a dock for Normal mode; the iTunes note and a Lightning cable
+  for Recovery; a black screen for DFU. The state is named once, in English, under the
+  drawing, in the order Waiting Phone, Connecting, Recovery Mode, DFU Mode, Normal Mode.
+- "No device" is now "Waiting Phone", which is the wording he chose.
+- The pill beside the drawing is a connection indicator: a USB mark and USB, or a port mark
+  and the port name when the phone is on the box's serial line. It never repeats the mode.
+- The card says why its rows are dashes, and tells a phone in another mode, where its
+  details are not read at all, from a normal-mode read that has not landed.
+- The program and the installer are published under Hamedo dev.
+
+## 1.12.7 - December 14, 2026
+
+- Replaces 1.12.6, which is withdrawn: that build was packaged without four of the tables
+  the program reads, so the device card could never fill and the device names and iBoot
+  codes had nothing to look in. The four tables ship here, and the self-test now names every
+  table by the module that opens it instead of a hand-written list.
+- A locked screen and a refused pairing are told apart from the code the tool prints, read
+  from libimobiledevice's lockdown.h rather than guessed, and each says what to do on the
+  phone. Any other failure keeps the tool's own words and the code.
+- A failed engine download ends as a failure instead of reporting that the operation
+  completed, and it is tried three times.
+
+## 1.12.6 - withdrawn
+
+- Published, then withdrawn the same morning: the packaged exe was missing device_names.json,
+  device_ids.json, chip_names.json and iboot_codes.json. Nothing was left downloadable under
+  this number.
+
+## 1.12.5 - December 14, 2026
+
+- An iBoot console over USB: one command at a time to a phone in Recovery or DFU, with the
+  phone's own answer under it, including a rejection. The panel says plainly when there is
+  nothing to send to, and that this is the USB console and not the box's UART or syscfg path.
+- The device card draws the phone in five states, and names the state under the drawing in
+  English in every build.
+- libirecovery needs no new notice entry: the payload already carried irecovery.exe and
+  libirecovery-1.0.dll built from source at d767ca5, which is what the console starts.
+
+## 1.12.4 - December 14, 2026
+
+- A phone in Normal mode is read, not just named: model, identifier, chip, iOS version and
+  build, serial, storage, battery and UDID, from the phone through the engine that ships.
+- The name comes from a table with a source you can check: ipsw.me's device list, read on
+  14 December 2026 and cross-checked against Apple's own identify page. A model the table
+  does not carry shows its identifier and chip with no name at all, never a guessed one.
+- An untrusted phone gets its own sentence, every row stays on the card with a dash, and the
+  card says when some fields were not reported. The battery cycle count is a dash because
+  the engine does not report it.
+
+## 1.12.3 - December 14, 2026
+
+- Preparing the engine shows bytes of the total, a percentage only when the server states a
+  size, and the phase it is in: downloading, checking the checksum, unpacking. The line stays
+  on the page after it finishes.
+- A failed download is drawn in red, names the phase it stopped in, and gives advice that
+  matches that phase.
+- A folder that holds engine files but does not verify is downloaded over, not compiled.
+
+## 1.12.2 - December 14, 2026
+
+- Preparing the engine twice no longer tries to compile anything: a ready engine is never
+  rebuilt, and the source build is only offered when the engine itself is unusable.
+- A configured engine folder that no longer holds an engine gives way to the engine the app
+  downloaded, which it adopts and says so in one line.
+
+## 1.12.1 - December 14, 2026
+
+- The recovery engine is no longer built on the technician's machine: HDRecovery-engine.zip
+  ships with the release, the app downloads it, checks it against SHA256SUMS.txt and unpacks
+  it into its own folder. MSYS2, a compiler and an hour of waiting are no longer part of
+  preparing a phone.
+- The download happens once; after it the app works without a connection.
+- Preparing the engine says what it is about to do, and the source build stays as a separate,
+  separately asked fallback.
+
+## 1.12.0 - December 13, 2026
+
+- The fuse check comes before Apple: a development-fused chip stops the run before the
+  signing request and the card names the state it read.
+- The panic card names the mode the phone is actually in, reading it when the card opens,
+  and a pwned phone is shown as a qualifier on DFU rather than a fourth mode.
+
+
 ## 1.11.14 - December 13, 2026
 
 - Eight sentences the program handed back to the window were literals, five Russian and
