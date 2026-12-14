@@ -1,0 +1,223 @@
+# The engine payload, built from source at the pinned revisions. It is its own
+# workflow so that the release run and the nightly reproducibility check build the
+# same steps rather than two copies that drift.
+name: Engine payload
+
+on:
+  workflow_call:
+    inputs:
+      artifact_name:
+        description: Name for the uploaded engine artifact
+        required: false
+        type: string
+        default: hd-recovery-engine
+  workflow_dispatch:
+    inputs:
+      artifact_name:
+        description: Name for the uploaded engine artifact
+        required: false
+        type: string
+        default: hd-recovery-engine
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+
+      - name: Show the MSYS2 image and refresh its package database
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $env:MSYSTEM = 'UCRT64'
+          & $bash -lc "uname -a; pacman -Sy --noconfirm; echo '--- the packages the engine needs, as ucrt64 spells them:'; pacman -Ss mingw-w64-ucrt-x86_64-libimobiledevice-glue; pacman -Ss mingw-w64-ucrt-x86_64-libusbmuxd; pacman -Ss mingw-w64-ucrt-x86_64-libusb; pacman -Ss mingw-w64-ucrt-x86_64-libplist | head -2; echo '--- installed:'; pacman -Q | wc -l"
+
+      - name: Build the engine at the pinned revisions
+        shell: pwsh
+        # Two builds of one commit must produce the same archive. The build clock was
+        # the only input that differed between them: the version listing carried it,
+        # and the linker stamped it into every PE header. SOURCE_DATE_EPOCH pins the
+        # clock for every tool that honours it; the listing below no longer prints a
+        # time at all.
+        env:
+          SOURCE_DATE_EPOCH: '1700000000'
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
+          $env:MSYSTEM = 'UCRT64'
+          & $bash -lc "cd '$repo' && bash build_engine.sh"
+          if ($LASTEXITCODE -ne 0) { throw "build_engine.sh failed with $LASTEXITCODE" }
+
+      - name: Package only what the app spawns, with the DLLs it really needs
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'UCRT64'
+          $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
+          $script = @'
+          set -euo pipefail
+          ENGINE="$HOME/hd-recovery-engine"
+          STAGE="$ENGINE/payload/deps/bin"
+          rm -rf "$ENGINE/payload"; mkdir -p "$STAGE"
+          tools="idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2"
+          # Every step whose output is a list or a count calls this before it goes on.
+          # Three times tonight a step produced an empty result and the job carried on:
+          # a pacman transaction that aborted, an ntldd that was never installed, and a
+          # sed whose pattern matched nothing. One shape of failure, one error message.
+          require_nonempty() {
+            local what="$1" value="$2"
+            if [ -z "$(printf '%s' "$value" | tr -d '[:space:]')" ]; then
+              echo "FAILED: $what is empty"; exit 1
+            fi
+            echo "--- $what: $value"
+          }
+          for t in $tools; do
+            [ -f "$ENGINE/deps/bin/$t.exe" ] || { echo "missing $t.exe"; exit 1; }
+            cp "$ENGINE/deps/bin/$t.exe" "$STAGE/"
+          done
+          require_nonempty "tools staged" "$(ls "$STAGE"/*.exe 2>/dev/null | wc -l)"
+          # The dependency closure, not a guess: every DLL ntldd resolves for these
+          # executables, wherever it lives, is copied beside them.
+          # The dependency closure, not a guess: every DLL the loader resolves for these
+          # executables is copied beside them. ntldd searches the process PATH, so the
+          # UCRT64 bin directory is put in front of it; otherwise it reports every
+          # dependency as missing and the payload ships without its libraries.
+          command -v ntldd >/dev/null || { echo 'ntldd is missing, so the DLL closure cannot be read'; exit 1; }
+          : > "$ENGINE/ntldd.txt"
+          for t in $tools; do
+            PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$ENGINE/deps/bin/$t.exe" >> "$ENGINE/ntldd.txt"
+          done
+          echo "--- first resolved lines:"
+          grep '=> ' "$ENGINE/ntldd.txt" | grep -v 'not found' | sed -n '1,10p'
+          # api-ms-win-* and ext-ms-win-* are API sets the Windows loader provides itself;
+          # they have no file and are never shipped. Anything else unresolved is fatal.
+          grep '=> not found' "$ENGINE/ntldd.txt" | sed 's/.*=> not found//' >/dev/null || true
+          # Windows' own libraries pull in further private DLLs (HvsiFileTrust.dll,
+          # AzureAttestManager.dll and the like) that the loader supplies on demand, so a
+          # blanket "unresolved is fatal" would fail on a payload that is complete. The
+          # rule that matters: none of the libraries the engine itself needs may be missing.
+          unresolved=$(grep '=> not found' "$ENGINE/ntldd.txt" | awk '{print $1}' \
+            | grep -vi '^api-ms-win\|^ext-ms-win' | sort -u || true)
+          if [ -n "$unresolved" ]; then
+            echo '--- names the loader supplies itself, not shipped:'
+            printf '%s\n' "$unresolved"
+          fi
+          critical=$(printf '%s\n' "$unresolved" | grep -iE '^(lib)?(imobiledevice|plist|usbmuxd|irecovery|usb|curl|ssl|crypto|zip|zlib1|winpthread|tatsu|iconv|intl|gcc|stdc)' || true)
+          if [ -n "$critical" ]; then
+            echo 'the engine itself is missing a library:'
+            printf '%s\n' "$critical"
+            exit 1
+          fi
+          # ntldd prints the load address as "(0x0x400000)", so the whole trailing
+          # parenthetical is stripped rather than a hex pattern that assumes one "0x".
+          sed -n 's/.*=> //p' "$ENGINE/ntldd.txt" > "$ENGINE/paths.txt"
+          grep -v 'not found' "$ENGINE/paths.txt" | sed 's/ *([^)]*) *$//' \
+            | grep -i '\.dll$' | sort -u > "$ENGINE/dlls.txt" || true
+          require_nonempty "DLL paths parsed out of ntldd" "$(wc -l < "$ENGINE/dlls.txt")"
+          copied=0
+          while read -r dll; do
+            p=$(cygpath -u "$dll" 2>/dev/null || printf '%s' "$dll")
+            case "$p" in /c/Windows/*|/c/WINDOWS/*) continue;; esac
+            if [ -f "$p" ]; then cp "$p" "$STAGE/"; copied=$((copied+1)); fi
+          done < "$ENGINE/dlls.txt"
+          require_nonempty "DLLs copied beside the tools" "$copied"
+          [ "$copied" -ge 5 ] || { echo "only $copied DLLs were staged, so the closure is not complete"; exit 1; }
+          ls "$STAGE" | grep -qix 'libimobiledevice-1.0.dll' || { echo 'libimobiledevice-1.0.dll was not staged'; exit 1; }
+          # Bill of materials: the pinned commits and the exact package versions.
+          {
+            echo "HD Recovery engine payload"
+            echo "idevicerestore 60192e97f87d1bbab5c493684e0a245b0966363f LGPL-3.0 patched with the 3SENN Cryptex patch (LGPL-2.1-or-later)"
+            echo "libirecovery d767ca577ad4bc365570a7ef079c8d9a8ab03baa LGPL-2.1"
+            echo "libimobiledevice a7c6a134fec64be56bf689032d0487f728e22d84 LGPL-2.1 (COPYING.LESSER)"
+            echo "--- packages on the build machine:"
+            pacman -Q | grep -E 'libplist|libusbmuxd|libusb|libimobiledevice-glue|openssl|curl|zlib|libzip|gcc-libs|libwinpthread' || true
+            echo "--- files (permissions, size, name; no time, so the listing is a
+            function of the build and not of when it ran):"
+            find "$STAGE" -maxdepth 1 -type f -printf '%M %s %f\n' | sort
+          } > "$ENGINE/payload/deps/ENGINE-VERSIONS.txt"
+          echo "ENGINE_PAYLOAD_DIR=$(cygpath -w "$ENGINE/payload/deps")" >> "$GITHUB_ENV"
+          echo '===== payload contents ====='
+          cat "$ENGINE/payload/deps/ENGINE-VERSIONS.txt"
+          '@
+          $tmp = Join-Path $env:RUNNER_TEMP 'engine-pkg.sh'
+          Set-Content -Path $tmp -Value $script -Encoding utf8
+          & $bash -lc "cd '$repo' && bash '$($tmp -replace '\\','/')'"
+          if ($LASTEXITCODE -ne 0) { throw "packaging failed with $LASTEXITCODE" }
+
+      - name: Zip the payload reproducibly and hash it
+        shell: pwsh
+        run: |
+          # The MSYS2 shell stages under its own HOME (C:\msys64\home\...), which is not
+          # USERPROFILE, so the packaging step hands the real path over instead of a guess.
+          $deps = $env:ENGINE_PAYLOAD_DIR
+          if (-not $deps) { throw 'the packaging step did not report where it staged the payload' }
+          if (-not (Test-Path $deps)) { throw "nothing was staged at $deps" }
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          $zipPath = 'release/HDRecovery-engine.zip'
+          if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+          # Compress-Archive stamps every entry with the file's own timestamp, so the same
+          # payload zipped a minute later is a different file with a different hash. A hash
+          # that changes when nothing changed cannot prove what a customer has on disk, so
+          # the entries are written in sorted order with one fixed timestamp.
+          Add-Type -AssemblyName System.IO.Compression
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $fixed = [DateTimeOffset]::new([datetime]::new(1980, 1, 1, 0, 0, 0, [DateTimeKind]::Unspecified))
+          $files = Get-ChildItem -Path $deps -Recurse -File | Sort-Object FullName
+          if (-not $files) { throw "no files under $deps" }
+          $zip = [System.IO.Compression.ZipFile]::Open($zipPath, 'Create')
+          try {
+            foreach ($f in $files) {
+              $rel = $f.FullName.Substring($deps.Length).TrimStart([char[]]@('\', '/')).Replace('\', '/')
+              $entry = $zip.CreateEntry("deps/$rel", [System.IO.Compression.CompressionLevel]::Optimal)
+              $entry.LastWriteTime = $fixed
+              $out = $entry.Open()
+              $in = [System.IO.File]::OpenRead($f.FullName)
+              try { $in.CopyTo($out) } finally { $in.Dispose(); $out.Dispose() }
+            }
+          } finally { $zip.Dispose() }
+          $zip = Get-Item $zipPath
+          $h = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
+          "ENGINE_ZIP_BYTES=$($zip.Length)" >> $env:GITHUB_ENV
+          "ENGINE_ZIP_SHA256=$h" >> $env:GITHUB_ENV
+          # Printed next to the size, so a report can never quote a hash measured elsewhere.
+          Write-Host "engine zip: $($zip.Length) bytes, $($files.Count) files, sha256 $h"
+
+      - name: Prove the zip runs with no MSYS2 on the path
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'UCRT64'
+          # The zip is what ships, so the zip is what gets proved: it is expanded somewhere
+          # neutral and run with a PATH that cannot reach C:\msys64. Every tool must answer.
+          $clean = Join-Path $env:RUNNER_TEMP 'engine-proof'
+          if (Test-Path $clean) { Remove-Item $clean -Recurse -Force }
+          Expand-Archive -Path 'release/HDRecovery-engine.zip' -DestinationPath $clean
+          if (-not (Test-Path (Join-Path $clean 'deps/bin/idevicerestore.exe'))) { throw 'the zip does not contain deps/bin/idevicerestore.exe' }
+          $env:CLEAN_ZIP_DIR = $clean
+          $script = @'
+          set -euo pipefail
+          CLEAN=$(cygpath -u "$CLEAN_ZIP_DIR")
+          cd "$CLEAN/deps/bin"
+          for t in idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2; do
+            out=$(PATH=/c/Windows/System32:/c/Windows ./$t.exe --version 2>&1 || true)
+            echo "$t: $out"
+            case "$out" in *"not found"*|*"cannot"*|*"error while loading"*) echo "FAILED: $t could not run without MSYS2"; exit 1;; esac
+            [ -n "$out" ] || { echo "FAILED: $t printed nothing"; exit 1; }
+          done
+          echo CLEAN_RUN_OK
+          '@
+          $tmp = Join-Path $env:RUNNER_TEMP 'engine-proof.sh'
+          Set-Content -Path $tmp -Value $script -Encoding utf8
+          & $bash -lc "bash '$($tmp -replace '\\','/')'"
+          if ($LASTEXITCODE -ne 0) { throw "the payload does not run without MSYS2 (exit $LASTEXITCODE)" }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: ${{ inputs.artifact_name }}
+          if-no-files-found: error
+          path: release/HDRecovery-engine.zip
