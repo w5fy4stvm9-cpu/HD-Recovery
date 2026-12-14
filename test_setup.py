@@ -190,7 +190,11 @@ class TestTheBuildIsNeverEnteredByItself(SetupBase):
         self.studio._paths['engine'] = str(self.msys / 'home' / 'nothing-here')
         # The download is tried three times before it is called a failure, so the waits are
         # taken out here: the test is about the ending, not about waiting nine seconds.
-        with patch.object(x, 'engine_payload', side_effect=OSError('no network')) as payload, \
+        # The app now checks the release signature before it downloads, so the signed
+        # checksums are supplied here; the test is about the download failing.
+        with patch.object(x, 'verified_latest_sums',
+                          return_value=('deadbeef  HDRecovery-engine.zip\n', 'primary')), \
+             patch.object(x, 'engine_payload', side_effect=OSError('no network')) as payload, \
              patch.object(A.time, 'sleep', lambda seconds: None):
             with self.assertRaises(ValueError) as caught:
                 self.studio._setup()
