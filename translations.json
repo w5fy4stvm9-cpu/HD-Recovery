@@ -52,6 +52,96 @@
     }
   ],
   "strings": {
+    "Тип сбоя": {
+      "ru": "Тип сбоя",
+      "en": "Crash type",
+      "zh": "崩溃类型",
+      "ar": "نوع الانهيار",
+      "es": "Tipo de fallo",
+      "pt": "Tipo de falha",
+      "vi": "Loại sự cố"
+    },
+    "Список собран из отчётов, которые программа уже скопировала с телефона. Ничего не удаляется с телефона.": {
+      "ru": "Список собран из отчётов, которые программа уже скопировала с телефона. Ничего не удаляется с телефона.",
+      "en": "The list is built from the reports this program has already copied from the phone. Nothing is deleted from the phone.",
+      "zh": "列表由本程序已从手机复制的报告组成。不会从手机删除任何内容。",
+      "ar": "القائمة مبنية من التقارير التي نسخها البرنامج من الهاتف. لا يُحذف شيء من الهاتف.",
+      "es": "La lista se construye con los informes que el programa ya copió del teléfono. No se borra nada del teléfono.",
+      "pt": "A lista é feita com os relatórios que o programa já copiou do telefone. Nada é apagado do telefone.",
+      "vi": "Danh sách được dựng từ các báo cáo mà chương trình đã sao chép từ điện thoại. Không xoá gì trên điện thoại."
+    },
+    "Этого отчёта нет в папке. Обновите список.": {
+      "ru": "Этого отчёта нет в папке. Обновите список.",
+      "en": "That report is not in the folder. Refresh the list.",
+      "zh": "该报告不在文件夹中。请刷新列表。",
+      "ar": "هذا التقرير غير موجود في المجلد. حدّث القائمة.",
+      "es": "Ese informe no está en la carpeta. Actualice la lista.",
+      "pt": "Esse relatório não está na pasta. Atualize a lista.",
+      "vi": "Báo cáo đó không có trong thư mục. Hãy làm mới danh sách."
+    },
+    "Сначала откройте отчёт.": {
+      "ru": "Сначала откройте отчёт.",
+      "en": "Open a report first.",
+      "zh": "请先打开报告。",
+      "ar": "افتح تقريرًا أولًا.",
+      "es": "Abra primero un informe.",
+      "pt": "Abra primeiro um relatório.",
+      "vi": "Hãy mở báo cáo trước."
+    },
+    "Отчёты на телефоне": {
+      "ru": "Отчёты на телефоне",
+      "en": "Reports on the phone",
+      "zh": "手机上的报告",
+      "ar": "التقارير على الهاتف",
+      "es": "Informes en el teléfono",
+      "pt": "Relatórios no telefone",
+      "vi": "Báo cáo trên điện thoại"
+    },
+    "Отчётов пока нет: нажмите «Скачать отчёты с телефона».": {
+      "ru": "Отчётов пока нет: нажмите «Скачать отчёты с телефона».",
+      "en": "No reports yet: press \"Download reports from the phone\".",
+      "zh": "还没有报告：请按「从手机下载报告」。",
+      "ar": "لا توجد تقارير بعد: اضغط «تنزيل التقارير من الهاتف».",
+      "es": "Todavía no hay informes: pulse \"Descargar informes del teléfono\".",
+      "pt": "Ainda não há relatórios: prima \"Transferir relatórios do telefone\".",
+      "vi": "Chưa có báo cáo: hãy bấm \"Tải báo cáo từ điện thoại\"."
+    },
+    "повторов: {count}": {
+      "ru": "повторов: {count}",
+      "en": "crashed {count} times",
+      "zh": "共 {count} 次",
+      "ar": "تكرّر {count} مرة",
+      "es": "repetido {count} veces",
+      "pt": "repetido {count} vezes",
+      "vi": "lặp {count} lần"
+    },
+    "Копировать текст": {
+      "ru": "Копировать текст",
+      "en": "Copy text",
+      "zh": "复制文本",
+      "ar": "نسخ النص",
+      "es": "Copiar texto",
+      "pt": "Copiar texto",
+      "vi": "Sao chép nội dung"
+    },
+    "Скопировано": {
+      "ru": "Скопировано",
+      "en": "Copied",
+      "zh": "已复制",
+      "ar": "تم النسخ",
+      "es": "Copiado",
+      "pt": "Copiado",
+      "vi": "Đã sao chép"
+    },
+    "Сохранить текст": {
+      "ru": "Сохранить текст",
+      "en": "Save text",
+      "zh": "保存文本",
+      "ar": "حفظ النص",
+      "es": "Guardar texto",
+      "pt": "Guardar texto",
+      "vi": "Lưu nội dung"
+    },
     "Отчёт об аварийной перезагрузке": {
       "ru": "Отчёт об аварийной перезагрузке",
       "en": "Panic report",

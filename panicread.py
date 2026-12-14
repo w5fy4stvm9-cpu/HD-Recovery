@@ -86,10 +86,100 @@ def read_text(text):
     }
 
 
+def with_summary(report):
+    """The same report with the type, reason and code its own text states."""
+    report = dict(report)
+    report['crash_type'] = crash_type(report)
+    report['reason'] = reason(report)
+    report['code'] = code(report)
+    return report
+
+
 def read(path):
     """Read one panic report from disk. Read only; nothing is written anywhere."""
     text = Path(path).read_text(encoding='utf-8', errors='replace')
-    result = read_text(text)
+    result = with_summary(read_text(text))
     result['path'] = str(path)
     result['name'] = Path(path).name
     return result
+
+# The crash type is the kernel's own first line, not a name of our choosing: a panic() line
+# is a kernel panic, and a Debugger message is whatever the kernel wrote after that label.
+def crash_type(report):
+    """What kind of crash the report itself says this was, or None when it says nothing."""
+    message = (report.get('panic_message') or '').strip()
+    if report.get('caller'):
+        return 'panic'
+    debugger = (report.get('debugger_message') or '').strip()
+    if debugger:
+        return debugger
+    if message.startswith('"') and message.endswith('"'):
+        return 'panic'
+    return message.split(':')[0].strip() if message else None
+
+
+LABEL_LINE = re.compile(
+    r'^(Debugger message|Memory ID|OS version|Kernel version|KernelCache UUID|iBoot version|'
+    r'secure boot\?|Paniclog version|Kernel slide|Kernel text base|Epoch Time|Total cpu_usage|'
+    r'Thread task|Panicked task|Panicked thread|socRevision)\b')
+
+
+def reason(report):
+    """The fault the log states, in the log's own words.
+
+    A panic() line carries its message directly. A Debugger message is sometimes the whole
+    reason ("WDT timeout") and sometimes only the word "panic", with the real reason on a
+    later line; in that case the first line that is not one of the header's own labelled
+    fields is the reason, taken verbatim and nothing else.
+    """
+    def bare(text):
+        text = (text or '').strip()
+        if len(text) >= 2 and text.startswith('"') and text.endswith('"'):
+            text = text[1:-1].strip()
+        return text
+
+    for candidate in (report.get('panic_message'), report.get('debugger_message')):
+        text = bare(candidate)
+        if text and text.lower() != 'panic':
+            return text
+    for line in (report.get('blob') or '').splitlines():
+        text = line.strip()
+        if not text or LABEL_LINE.match(text) or text.startswith('\t') or text.startswith('lr:'):
+            continue
+        if len(text.split()) >= 4:
+            return text
+    return None
+
+
+def code(report):
+    """The caller address the panic line carries. Absent for a watchdog report."""
+    return report.get('caller')
+
+
+def summarise(report):
+    """One row of the list: when, what kind, and the reason the log states."""
+    return {'name': report.get('name'), 'date': report.get('date'), 'timestamp': report.get('timestamp'),
+            'type': crash_type(report), 'reason': reason(report), 'code': code(report),
+            'product': report.get('product'), 'build': report.get('build')}
+
+
+def listing(reports):
+    """Rows grouped the way a technician counts them: identical panics say how many times.
+
+    Two reports are the same when the log's own type and reason match. The first one keeps
+    its place in the list and carries the count, so nothing is merged that the logs do not
+    say is the same.
+    """
+    rows, seen = [], {}
+    for report in reports:
+        row = summarise(report)
+        key = (row['type'], row['reason'])
+        if key in seen:
+            seen[key]['count'] += 1
+            seen[key]['names'].append(row['name'])
+            continue
+        row['count'] = 1
+        row['names'] = [row['name']]
+        seen[key] = row
+        rows.append(row)
+    return rows
