@@ -52,6 +52,60 @@
     }
   ],
   "strings": {
+    "Отчёты об аварийных перезагрузках": {
+      "ru": "Отчёты об аварийных перезагрузках",
+      "en": "Panic reports",
+      "zh": "崩溃报告",
+      "ar": "تقارير الانهيار",
+      "es": "Informes de pánico",
+      "pt": "Relatórios de pânico",
+      "vi": "Báo cáo panic"
+    },
+    "Список показывает отчёты, уже скопированные на этот компьютер. Кнопка «Обновить с телефона» читает папку отчётов на телефоне и обновляет список. Ничего не удаляется с телефона.": {
+      "ru": "Список показывает отчёты, уже скопированные на этот компьютер. Кнопка «Обновить с телефона» читает папку отчётов на телефоне и обновляет список. Ничего не удаляется с телефона.",
+      "en": "The list shows the reports already copied to this computer. \"Refresh from the phone\" reads the phone's report folder and updates the list. Nothing is deleted from the phone.",
+      "zh": "列表显示已复制到本机的报告。按「从手机更新」会读取手机上的报告文件夹并更新列表。不会从手机删除任何内容。",
+      "ar": "تعرض القائمة التقارير المنسوخة إلى هذا الحاسوب. زر «تحديث من الهاتف» يقرأ مجلد التقارير على الهاتف ويحدّث القائمة. لا يُحذف شيء من الهاتف.",
+      "es": "La lista muestra los informes ya copiados a este ordenador. \"Actualizar desde el teléfono\" lee la carpeta de informes del teléfono y actualiza la lista. No se borra nada del teléfono.",
+      "pt": "A lista mostra os relatórios já copiados para este computador. \"Atualizar do telefone\" lê a pasta de relatórios do telefone e atualiza a lista. Nada é apagado do telefone.",
+      "vi": "Danh sách hiển thị các báo cáo đã được sao chép về máy này. Nút \"Cập nhật từ điện thoại\" đọc thư mục báo cáo trên điện thoại và cập nhật danh sách. Không xoá gì trên điện thoại."
+    },
+    "Обновить с телефона": {
+      "ru": "Обновить с телефона",
+      "en": "Refresh from the phone",
+      "zh": "从手机更新",
+      "ar": "تحديث من الهاتف",
+      "es": "Actualizar desde el teléfono",
+      "pt": "Atualizar do telefone",
+      "vi": "Cập nhật từ điện thoại"
+    },
+    "Читаю отчёты с телефона…": {
+      "ru": "Читаю отчёты с телефона…",
+      "en": "Reading reports from the phone…",
+      "zh": "正在从手机读取报告…",
+      "ar": "أقرأ التقارير من الهاتف…",
+      "es": "Leyendo informes del teléfono…",
+      "pt": "A ler relatórios do telefone…",
+      "vi": "Đang đọc báo cáo từ điện thoại…"
+    },
+    "Прочитано с телефона: отчётов {count}.": {
+      "ru": "Прочитано с телефона: отчётов {count}.",
+      "en": "Read from the phone: {count} reports.",
+      "zh": "已从手机读取：{count} 份报告。",
+      "ar": "قُرئ من الهاتف: {count} تقريرًا.",
+      "es": "Leídos del teléfono: {count} informes.",
+      "pt": "Lidos do telefone: {count} relatórios.",
+      "vi": "Đã đọc từ điện thoại: {count} báo cáo."
+    },
+    "Не удалось прочитать отчёты с телефона.": {
+      "ru": "Не удалось прочитать отчёты с телефона.",
+      "en": "The reports could not be read from the phone.",
+      "zh": "无法从手机读取报告。",
+      "ar": "تعذّرت قراءة التقارير من الهاتف.",
+      "es": "No se pudieron leer los informes del teléfono.",
+      "pt": "Não foi possível ler os relatórios do telefone.",
+      "vi": "Không đọc được báo cáo từ điện thoại."
+    },
     "Тип сбоя": {
       "ru": "Тип сбоя",
       "en": "Crash type",

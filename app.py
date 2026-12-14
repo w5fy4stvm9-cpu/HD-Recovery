@@ -807,6 +807,28 @@ class Studio:
         rows = panicread.listing(reports)
         return {'rows': rows, 'count': len(reports), 'folder': str(Path(files[0]).parent) if files else ''}
 
+    def panic_refresh(self):
+        """Read the phone's crash folder now, and rebuild the list from what came back.
+
+        The list is built from files already on this machine, so it is cheap and safe to
+        render on every tick. This is the one call that touches the phone, and it only runs
+        when the technician presses the button.
+        """
+        root = self._paths['engine']
+        with self._lock:
+            if self._busy:
+                return {'ok': False}
+        try:
+            result = x.copy_panics(root)
+        except Exception as error:  # noqa: BLE001 - the card says what the phone answered
+            return {'ok': False, 'error': str(error)[:300]}
+        files = [str(f) for f in x.panic_reports(result['folder'])]
+        listing = self._build_panic_list(files)
+        with self._lock:
+            self._panic_files = files
+            self._panic_list = listing
+        return {'ok': True, 'count': listing['count'], 'rows': len(listing['rows']), 'folder': listing['folder']}
+
     def panic_open(self, name):
         """Open one report from the pulled folder by its file name."""
         for path in self._panic_files:
