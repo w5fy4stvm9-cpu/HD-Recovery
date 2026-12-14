@@ -12762,6 +12762,30 @@
       "es": "Este botón funciona en modo Normal: pon el teléfono en Normal y vuelve a pulsarlo.",
       "pt": "Este botão funciona no modo Normal: coloque o telefone em Normal e pressione de novo.",
       "vi": "Nút này chỉ chạy ở chế độ Normal: đưa điện thoại về Normal rồi nhấn lại."
+    },
+    "Система перестала отвечать: сторожевой таймер не получил ни одного отчёта за {seconds} с, и телефон выключился сам. Это зависание программы, а не отказ детали.": {
+      "en": "The system stopped responding: the watchdog received no check-in for {seconds} s, so the phone shut itself down. That is a software hang, not a failed part.",
+      "zh": "系统停止响应：看门狗在 {seconds} 秒内没有收到任何上报，手机自行关机。这是软件挂起，不是部件损坏。",
+      "ar": "توقف النظام عن الاستجابة: لم يتلقَّ حارس النظام أي تقرير خلال {seconds} ثانية، فأُغلق الهاتف نفسه. هذا تعليق برمجي وليس عطل قطعة.",
+      "es": "El sistema dejó de responder: el watchdog no recibió ningún aviso durante {seconds} s y el teléfono se apagó solo. Es un bloqueo del software, no una pieza averiada.",
+      "pt": "O sistema parou de responder: o watchdog não recebeu nenhum aviso durante {seconds} s e o telefone desligou-se sozinho. É um bloqueio de software, não uma peça avariada.",
+      "vi": "Hệ thống ngừng phản hồi: watchdog không nhận được báo cáo nào trong {seconds} giây nên điện thoại tự tắt. Đây là treo phần mềm, không phải hỏng linh kiện."
+    },
+    "Совпадений с известными образцами нет: отчёт показан как есть, без вывода.": {
+      "en": "No match with the known patterns: the report is shown as it is, with no reading.",
+      "zh": "与已知模式不符：报告按原样显示，不作推断。",
+      "ar": "لا تطابق مع الأنماط المعروفة: يُعرض التقرير كما هو دون استنتاج.",
+      "es": "Sin coincidencia con los patrones conocidos: el informe se muestra tal cual, sin conclusión.",
+      "pt": "Sem correspondência com os padrões conhecidos: o relatório é mostrado como está, sem conclusão.",
+      "vi": "Không khớp với mẫu đã biết: báo cáo được hiển thị nguyên văn, không suy luận."
+    },
+    "Из отчёта": {
+      "en": "From the report",
+      "zh": "来自报告",
+      "ar": "من التقرير",
+      "es": "Del informe",
+      "pt": "Do relatório",
+      "vi": "Từ báo cáo"
     }
   }
 }
