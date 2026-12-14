@@ -156,7 +156,19 @@ def iboot_send(root,line):
     reply=(out or '').strip()[:4000]
     return {'sent':text,'mode':mode,'rc':rc,'reply':reply or t('Ответа нет.')}
 
-TRUST_WORDS=re.compile(r'trust|lockdownd|pair|denied|not paired',re.I)
+# The phone's own words, in English, are the only reliable signal: our own refusal text
+# is translated, so matching it would only ever work in one language.
+class DeviceReadError(ValueError):
+    """A read that failed for a reason the card can name, with an untranslated code.
+
+    The message is what the technician reads and is translated; the code is what the
+    window switches on, so a state is never decided by matching translated words.
+    """
+    def __init__(self,message,code='unavailable'):
+        super().__init__(message); self.code=code
+
+TRUST_WORDS=re.compile(r'trust|pair|lockdownd|invalidhostid|denied|not paired',re.I)
+LOCK_WORDS=re.compile(r'unlock|passcode|password protected',re.I)
 
 DETAIL_KEYS=(('name','DeviceName'),('product','ProductType'),('version','ProductVersion'),
              ('build','BuildVersion'),('serial','SerialNumber'))
@@ -164,30 +176,33 @@ DETAIL_KEYS=(('name','DeviceName'),('product','ProductType'),('version','Product
 def device_details(root):
     """The phone's own identity, read through ideviceinfo. Read only, nothing written.
 
-    A booted phone answers these only after it has trusted this computer, so the first read
-    on a fresh pairing fails. That failure is reported as its own state rather than as an
-    empty card: the technician is told the phone has not trusted the computer, and every row
-    stays on the page with a dash. A field the phone does not report stays a dash too.
+    One call, not one per field: the phone prints every key it has in a single answer, and
+    the same answer carries the reason when it refuses. A refusal is reported as its own
+    state with the phone's own words, because "empty card" tells a technician nothing: a
+    locked phone, a phone that has not trusted this computer and a broken engine all looked
+    the same before this. A field the phone does not report stays a dash.
     """
     udid=normal_id(root)
-    out={'udid':udid,'fields':{},'untrusted':False}
-    for field,key in DETAIL_KEYS:
-        try:
-            out['fields'][field]=run(root,'ideviceinfo',['-u',udid,'-k',key])[:120]
-        except (OSError,ValueError,subprocess.SubprocessError) as error:
-            if TRUST_WORDS.search(str(error)):
-                out['untrusted']=True
-                raise ValueError(t('Телефон не доверяет этому компьютеру. Разблокируйте его и нажмите «Доверять» в запросе на экране.'))
-            out['fields'][field]=''
+    rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid],c.env_for(root),30)
+    text=(out or '').strip()
+    if rc!=0:
+        if LOCK_WORDS.search(text):
+            raise DeviceReadError(t('Телефон заблокирован: разблокируйте экран и повторите. Пока экран заблокирован, телефон не отдаёт свои данные.'),'locked')
+        if TRUST_WORDS.search(text):
+            raise DeviceReadError(t('Телефон не доверяет этому компьютеру. Разблокируйте его и нажмите «Доверять» в запросе на экране.'),'untrusted')
+        raise DeviceReadError(t('ideviceinfo не прочитал телефон: код выхода {rc}. {out}',rc=rc,out=text[:200]),'unavailable')
+    lines=dict(re.findall(r'(?m)^([A-Za-z0-9_]+):[ \t]*(.*)$',text))
+    result={'udid':udid,'fields':{},'untrusted':False}
+    for field,key in DETAIL_KEYS: result['fields'][field]=lines.get(key,'')[:120]
     for field,domain,key in (('storage_total','com.apple.disk_usage','TotalDiskCapacity'),
                              ('storage_free','com.apple.disk_usage','TotalDataAvailable'),
                              ('battery','com.apple.mobile.battery','BatteryCurrentCapacity')):
-        try: out['fields'][field]=run(root,'ideviceinfo',['-u',udid,'-q',domain,'-k',key])[:40]
-        except (OSError,ValueError,subprocess.SubprocessError): out['fields'][field]=''
+        rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid,'-q',domain,'-k',key],c.env_for(root),20)
+        result['fields'][field]=out.strip()[:40] if rc==0 else ''
     # ideviceinfo does not report the battery cycle count at all, so the row says so instead
     # of borrowing a number from somewhere else.
-    out['fields']['cycles']=''
-    return out
+    result['fields']['cycles']=''
+    return result
 
 def app_usage(value):
     """A usage figure the phone did not report is zero, never a guess."""
@@ -245,11 +260,32 @@ def usb_check():
     rc,out=c.command(['powershell.exe','-NoProfile','-NonInteractive','-Command',cmd],timeout=30);c.require(rc==0,t('Не удалось проверить USB.'))
     return json.loads(out) if out.strip() else []
 
+def enter_recovery(root):
+    """Ask a phone that is running to restart into Recovery Mode.
+
+    The request goes over usbmux to a running, unlocked, paired phone, so this reaches
+    Normal mode only: a phone already in DFU cannot be reached this way, and nothing here
+    pretends it can. Each way it can fail is named, because "failed" tells a technician
+    nothing to do next.
+    """
+    out=run(root,'idevice_id',['-l'])
+    ids=[x.strip() for x in out.splitlines() if re.fullmatch(r'[0-9a-fA-F-]{20,50}',x.strip())]
+    c.require(ids,t('Телефон не найден: ideviceenterrecovery не нашёл подключённого телефона. Проверьте кабель и порт USB.'))
+    c.require(len(ids)==1,t('Подключено больше одного телефона ({n}). Оставьте один и повторите.',n=len(ids)))
+    u=ids[0]
+    # Read one field first: a phone that answers here is unlocked and paired, and one that
+    # does not is neither, so the refusal names the thing to fix on the phone.
+    rc,_=c.command([tool(root,'ideviceinfo'),'-u',u,'-k','ProductType'],c.env_for(root),30)
+    c.require(rc==0,t('Телефон не отвечает как доверенный: разблокируйте экран и нажмите «Доверить» в запросе на телефоне, затем повторите.'))
+    rc,out=c.command([tool(root,'ideviceenterrecovery'),u],c.env_for(root),60)
+    c.require(rc==0,t('ideviceenterrecovery: код выхода {rc}. {out}',rc=rc,out=(out or '').strip()[:300]))
+    return (out or '').strip() or t('Вход в Recovery запрошен. Телефон перезагрузится в Recovery Mode.')
+
 def change_mode(root,action):
     if action=='exit_recovery':
         d=c.get_device(root); return run(root,'irecovery',['-i',hex(d.ecid),'-n']) or t('Выход из Recovery запрошен. Проверьте экран телефона.')
+    if action=='enter_recovery': return enter_recovery(root)
     u=normal_id(root);run(root,'ideviceinfo',['-u',u,'-k','ProductType'])
-    if action=='enter_recovery': return run(root,'ideviceenterrecovery',[u]) or t('Вход в Recovery запрошен.')
     if action=='restart':return run(root,'idevicediagnostics',['-u',u,'restart']) or t('Перезагрузка запрошена.')
     raise ValueError(t('Неизвестная операция.'))
 

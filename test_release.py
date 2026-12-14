@@ -42,8 +42,18 @@ class ReleaseChecks(unittest.TestCase):
         with patch.object(x,'run',side_effect=output):
             result=x.normal_info('engine');self.assertEqual(result['ProductType'],'iPhone12,1');self.assertEqual(result['BatteryCurrentCapacity'],81)
     def test_mode_commands_target_single_device(self):
+        def listing(root,name,args=(),timeout=30):
+            return 'a'*40 if name=='idevice_id' else 'OK'
+        calls=[]
+        def fake_command(args,env=None,timeout=60):
+            calls.append([str(a) for a in args]);return 0,'OK'
+        with patch.object(x,'run',side_effect=listing),patch.object(x.c,'command',side_effect=fake_command), \
+             patch.object(x,'tool',side_effect=lambda root,name: Path(name+'.exe')):
+            x.change_mode('engine','enter_recovery')
+        # The single device id the listing found is the one handed to ideviceenterrecovery.
+        self.assertEqual(Path(calls[-1][0]).name,'ideviceenterrecovery.exe')
+        self.assertEqual(calls[-1][1],'a'*40)
         with patch.object(x,'normal_id',return_value='a'*40),patch.object(x,'run',return_value='OK') as r:
-            x.change_mode('engine','enter_recovery');self.assertEqual(r.call_args.args[1:3],('ideviceenterrecovery',['a'*40]))
             x.change_mode('engine','restart');self.assertEqual(r.call_args.args[1:3],('idevicediagnostics',['-u','a'*40,'restart']))
     def test_backup_manifest_verification(self):
         with tempfile.TemporaryDirectory() as t,patch.object(x,'normal_id',return_value='a'*40),patch.object(x,'run',return_value='true'),patch.object(x,'tool',return_value=Path('idevicebackup2.exe')):

@@ -72,6 +72,7 @@ class Studio:
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
         self._engine_progress=None;self._build_offered=False;self._device_details=None;self._details_for=None;self._iboot_history=[]
+        self._details_retry_at=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
@@ -468,7 +469,11 @@ class Studio:
             path=path or self._dialog('folder')
             if not path:return {'ok':False}
         if name in ('enter_recovery','exit_recovery','restart','backup','copy_panics','panic_pull','resume_ipsw'):
-            if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr('Подтвердите согласие владельца устройства. Продолжить операцию?')):return {'ok':False}
+            # The question says what the phone will do, not only that a human agreed: this
+            # button takes a customer's phone out of normal mode.
+            question=('Поставить телефон в Recovery Mode? Он перезагрузится и выйдет из обычного режима.'
+                      if name=='enter_recovery' else 'Подтвердите согласие владельца устройства. Продолжить операцию?')
+            if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr(question)):return {'ok':False}
         def task():
             root=self._paths['engine']
             if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))
@@ -478,7 +483,13 @@ class Studio:
                 result=x.app_inventory(root)
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()
-            elif name in ('enter_recovery','exit_recovery','restart'):result=x.change_mode(root,name)
+            elif name in ('enter_recovery','exit_recovery','restart'):
+                try:result=x.change_mode(root,name)
+                except ValueError as error:
+                    # The card's button reports on the card, so the refusal is kept as the
+                    # answer there as well as written to the console.
+                    if name!='enter_recovery':raise
+                    self._write(str(error),'warn');result={'error':str(error)}
             elif name in ('copy_panics','panic_pull'):
                 # panic_pull is the card's one button: our own folder, no dialog in the way.
                 try:
@@ -546,7 +557,11 @@ class Studio:
         with self._lock:
             if self._busy:return {'ok':False}
             self._clear();self._tools.pop('mode' if name=='mode_check' else name,None)
-            if name in ('enter_recovery','exit_recovery','restart'):self._device=None
+            if name in ('enter_recovery','exit_recovery','restart'):
+                self._device=None
+                # The phone leaves the bus and comes back in the new mode, so the next
+                # reading is taken at once instead of on the next slow tick.
+                self._watch_last_state=0.0
             return self._job('HD Recovery · '+name,task)
     def iboot(self,line):
         """One line to iBoot over USB, with the phone's own answer kept in the panel."""
@@ -966,6 +981,7 @@ class Studio:
     WATCH_MAX_SECONDS=10   # a machine with nothing plugged in must not pay for that
     WATCH_PROBE_TIMEOUT=4  # hard stop per probe: command() kills the child on expiry
     WATCH_IDLE_POLLS=6     # no state() for this many seconds means the window is hidden
+    DETAILS_RETRY_SECONDS=10  # a failed identity read is retried this often, never cached
 
     def _watch_loop(self):
         misses=0
@@ -1011,15 +1027,30 @@ class Studio:
         with self._lock:
             if self._busy:return
             if self._details_for==(str(root),mode):return
+            # A failure is not cached as an answer. A phone that was locked or had not
+            # trusted this computer a minute ago will answer once it is unlocked, and the
+            # card has to pick that up on its own; the delay only stops a spawn every tick.
+            if time.time()<self._details_retry_at:return
         try:
             details=x.device_details(root)
-        except (ValueError,OSError,subprocess.SubprocessError) as error:
+        except Exception as error:  # noqa: BLE001 - see below
+            # Anything at all, not only the errors the read is expected to raise: a fault
+            # after the mode was read used to escape here, die in the watcher's own catch,
+            # and leave the card empty with no line anywhere saying why. The card now names
+            # the fault instead, and the console keeps the text for a report.
             with self._lock:
-                self._details_for=(str(root),mode)
-                self._device_details={'state':'untrusted' if 'доверя' in str(error) or 'trust' in str(error).lower() else 'unavailable','message':str(error)[:200],'fields':{}}
+                self._details_for=None
+                self._details_retry_at=time.time()+self.DETAILS_RETRY_SECONDS
+                code=getattr(error,'code','')
+                message=str(error)[:300] or type(error).__name__
+                if not code:
+                    message=self._tr('Не удалось прочитать данные телефона: {error}',error=message)
+                self._device_details={'state':'untrusted' if code in ('untrusted','locked') else 'unavailable','message':message,'fields':{}}
+                self._write(message,'warn')
             return
         with self._lock:
             self._details_for=(str(root),mode)
+            self._details_retry_at=0.0
             filled=sum(1 for value in details['fields'].values() if value)
             fields=details['fields']
             row=devicetable.by_product(fields.get('product',''))

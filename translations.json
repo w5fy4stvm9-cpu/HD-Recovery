@@ -604,9 +604,9 @@
     "Войти в Recovery": {
       "en": "Enter Recovery",
       "zh": "进入恢复模式",
-      "ar": "الدخول إلى وضع الاستعادة",
+      "ar": "الدخول إلى Recovery",
       "es": "Entrar en Recovery",
-      "pt": "Entrar no Recovery",
+      "pt": "Entrar em Recovery",
       "vi": "Vào Recovery"
     },
     "Восстановление": {
@@ -11619,6 +11619,110 @@
       "es": "Modo normal",
       "pt": "Modo normal",
       "vi": "Chế độ thường"
+    },
+    "Телефон не найден: ideviceenterrecovery не нашёл подключённого телефона. Проверьте кабель и порт USB.": {
+      "en": "No phone found: ideviceenterrecovery saw no connected phone. Check the cable and the USB port.",
+      "zh": "未找到手机：ideviceenterrecovery 没有检测到已连接的手机。请检查数据线和 USB 端口。",
+      "ar": "لم يُعثر على هاتف: لم يرَ ideviceenterrecovery أي هاتف موصول. تحقق من الكابل ومنفذ USB.",
+      "es": "No se encontró ningún teléfono: ideviceenterrecovery no vio ningún teléfono conectado. Revise el cable y el puerto USB.",
+      "pt": "Nenhum telefone encontrado: o ideviceenterrecovery não viu nenhum telefone ligado. Verifique o cabo e a porta USB.",
+      "vi": "Không tìm thấy điện thoại: ideviceenterrecovery không thấy điện thoại nào được kết nối. Kiểm tra cáp và cổng USB."
+    },
+    "Подключено больше одного телефона ({n}). Оставьте один и повторите.": {
+      "en": "More than one phone is connected ({n}). Leave one connected and try again.",
+      "zh": "已连接多台手机（{n}）。请只保留一台后重试。",
+      "ar": "هناك أكثر من هاتف موصول ({n}). اترك هاتفًا واحدًا وأعد المحاولة.",
+      "es": "Hay más de un teléfono conectado ({n}). Deje uno y vuelva a intentarlo.",
+      "pt": "Há mais de um telefone ligado ({n}). Deixe apenas um e tente novamente.",
+      "vi": "Có nhiều hơn một điện thoại được kết nối ({n}). Hãy để lại một máy và thử lại."
+    },
+    "Телефон не отвечает как доверенный: разблокируйте экран и нажмите «Доверить» в запросе на телефоне, затем повторите.": {
+      "en": "The phone does not answer as a trusted device: unlock the screen, tap Trust in the prompt on the phone, then try again.",
+      "zh": "手机未以受信任设备身份响应：请解锁屏幕，在手机上的提示中点击“信任”，然后重试。",
+      "ar": "الهاتف لا يستجيب كجهاز موثوق: أزل قفل الشاشة واضغط «الثقة» في الطلب الظاهر على الهاتف، ثم أعد المحاولة.",
+      "es": "El teléfono no responde como dispositivo de confianza: desbloquee la pantalla, pulse Confiar en el aviso del teléfono y vuelva a intentarlo.",
+      "pt": "O telefone não responde como dispositivo de confiança: desbloqueie o ecrã, toque em Confiar no aviso do telefone e tente novamente.",
+      "vi": "Điện thoại không phản hồi như thiết bị tin cậy: mở khóa màn hình, nhấn Tin cậy trong hộp thoại trên máy rồi thử lại."
+    },
+    "ideviceenterrecovery: код выхода {rc}. {out}": {
+      "en": "ideviceenterrecovery: exit code {rc}. {out}",
+      "zh": "ideviceenterrecovery：退出码 {rc}。{out}",
+      "ar": "ideviceenterrecovery: رمز الخروج {rc}. {out}",
+      "es": "ideviceenterrecovery: código de salida {rc}. {out}",
+      "pt": "ideviceenterrecovery: código de saída {rc}. {out}",
+      "vi": "ideviceenterrecovery: mã thoát {rc}. {out}"
+    },
+    "Вход в Recovery запрошен. Телефон перезагрузится в Recovery Mode.": {
+      "en": "Recovery Mode requested. The phone will restart into Recovery Mode.",
+      "zh": "已请求进入恢复模式。手机会重启进入恢复模式。",
+      "ar": "تم طلب الدخول إلى Recovery Mode. سيعيد الهاتف التشغيل إلى Recovery Mode.",
+      "es": "Se solicitó el modo Recovery. El teléfono se reiniciará en modo Recovery.",
+      "pt": "Recovery Mode solicitado. O telefone vai reiniciar em Recovery Mode.",
+      "vi": "Đã yêu cầu Recovery Mode. Điện thoại sẽ khởi động lại vào Recovery Mode."
+    },
+    "Телефон заблокирован: разблокируйте экран и повторите. Пока экран заблокирован, телефон не отдаёт свои данные.": {
+      "en": "The phone is locked: unlock the screen and try again. While the screen is locked the phone does not hand over its data.",
+      "zh": "手机已锁定：请解锁屏幕后重试。屏幕锁定时，手机不会提供数据。",
+      "ar": "الهاتف مقفل: أزل قفل الشاشة وأعد المحاولة. ما دامت الشاشة مقفلة لا يعطي الهاتف بياناته.",
+      "es": "El teléfono está bloqueado: desbloquee la pantalla y vuelva a intentarlo. Con la pantalla bloqueada el teléfono no entrega sus datos.",
+      "pt": "O telefone está bloqueado: desbloqueie o ecrã e tente novamente. Com o ecrã bloqueado o telefone não entrega os seus dados.",
+      "vi": "Điện thoại đang khóa: mở khóa màn hình và thử lại. Khi màn hình khóa, điện thoại không cung cấp dữ liệu."
+    },
+    "ideviceinfo не прочитал телефон: код выхода {rc}. {out}": {
+      "en": "ideviceinfo did not read the phone: exit code {rc}. {out}",
+      "zh": "ideviceinfo 未能读取手机：退出码 {rc}。{out}",
+      "ar": "لم يقرأ ideviceinfo الهاتف: رمز الخروج {rc}. {out}",
+      "es": "ideviceinfo no leyó el teléfono: código de salida {rc}. {out}",
+      "pt": "ideviceinfo não leu o telefone: código de saída {rc}. {out}",
+      "vi": "ideviceinfo không đọc được điện thoại: mã thoát {rc}. {out}"
+    },
+    "Поставить телефон в Recovery Mode? Он перезагрузится и выйдет из обычного режима.": {
+      "en": "Put the phone into Recovery Mode? It will restart and leave normal mode.",
+      "zh": "将手机切换到恢复模式？手机会重启并退出正常模式。",
+      "ar": "ضع الهاتف في Recovery Mode؟ سيعيد التشغيل ويخرج من الوضع العادي.",
+      "es": "¿Poner el teléfono en modo Recovery? Se reiniciará y saldrá del modo normal.",
+      "pt": "Colocar o telefone em Recovery Mode? Vai reiniciar e sair do modo normal.",
+      "vi": "Đưa điện thoại vào Recovery Mode? Máy sẽ khởi động lại và thoát chế độ bình thường."
+    },
+    "Нужен телефон в обычном режиме: разблокированный и с доверием этому компьютеру.": {
+      "en": "Needs a phone in normal mode, unlocked and trusting this computer.",
+      "zh": "需要处于正常模式、已解锁并信任此电脑的手机。",
+      "ar": "يلزم هاتف في الوضع العادي، مفتوح ومُوثِق لهذا الكمبيوتر.",
+      "es": "Hace falta un teléfono en modo normal, desbloqueado y con confianza en este equipo.",
+      "pt": "É preciso um telefone em modo normal, desbloqueado e com confiança neste computador.",
+      "vi": "Cần điện thoại ở chế độ bình thường, đã mở khóa và tin cậy máy tính này."
+    },
+    "Движок не подготовлен, поэтому телефон ещё не читался. Подготовьте движок на этой странице.": {
+      "en": "The engine is not prepared, so the phone has not been read yet. Prepare the engine on this page.",
+      "zh": "引擎尚未准备好，因此还没有读取手机。请在本页准备引擎。",
+      "ar": "المحرّك غير مُهيّأ، لذلك لم يُقرأ الهاتف بعد. هيّئ المحرّك في هذه الصفحة.",
+      "es": "El motor no está preparado, así que el teléfono aún no se ha leído. Prepare el motor en esta página.",
+      "pt": "O motor não está preparado, por isso o telefone ainda não foi lido. Prepare o motor nesta página.",
+      "vi": "Engine chưa được chuẩn bị nên điện thoại chưa được đọc. Hãy chuẩn bị engine trên trang này."
+    },
+    "Телефон не найден. Подключите его кабелем и разблокируйте: карточка читает телефон в обычном режиме.": {
+      "en": "No phone found. Connect it with a cable and unlock it: the card reads a phone in normal mode.",
+      "zh": "未找到手机。请用数据线连接并解锁：卡片读取处于正常模式的手机。",
+      "ar": "لم يُعثر على هاتف. صله بكابل وأزل قفل الشاشة: البطاقة تقرأ الهاتف في الوضع العادي.",
+      "es": "No se encontró ningún teléfono. Conéctelo con un cable y desbloquéelo: la tarjeta lee un teléfono en modo normal.",
+      "pt": "Nenhum telefone encontrado. Ligue-o com um cabo e desbloqueie-o: o cartão lê um telefone em modo normal.",
+      "vi": "Không tìm thấy điện thoại. Hãy kết nối bằng cáp và mở khóa: thẻ đọc điện thoại ở chế độ bình thường."
+    },
+    "Телефон в обычном режиме, но данные ещё не прочитаны. Нажмите «Определить iPhone», если это не меняется.": {
+      "en": "The phone is in normal mode but its data has not been read yet. Press \"Detect iPhone\" if this does not change.",
+      "zh": "手机处于正常模式，但尚未读取数据。若一直没有变化，请点击“检测 iPhone”。",
+      "ar": "الهاتف في الوضع العادي لكن بياناته لم تُقرأ بعد. اضغط «اكتشاف iPhone» إذا لم يتغير ذلك.",
+      "es": "El teléfono está en modo normal pero sus datos aún no se han leído. Pulse \"Detectar iPhone\" si esto no cambia.",
+      "pt": "O telefone está em modo normal mas os dados ainda não foram lidos. Prima \"Detetar iPhone\" se isto não mudar.",
+      "vi": "Điện thoại ở chế độ bình thường nhưng chưa đọc được dữ liệu. Nhấn \"Phát hiện iPhone\" nếu tình trạng này không đổi."
+    },
+    "Не удалось прочитать данные телефона: {error}": {
+      "en": "Could not read the phone's details: {error}",
+      "zh": "无法读取手机数据：{error}",
+      "ar": "لم تُقرأ بيانات الهاتف: {error}",
+      "es": "No se pudieron leer los datos del teléfono: {error}",
+      "pt": "Não foi possível ler os dados do telefone: {error}",
+      "vi": "Không đọc được dữ liệu điện thoại: {error}"
     }
   }
 }
