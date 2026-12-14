@@ -70,9 +70,11 @@ part and withholds another.
   rather than predicting a list from the model.
 - **No public source says when a given part went silent within the working range.** The
   only dated boundary the sources agree on is 17.4, where the whole relay stops.
-- **Two key names in the shipped code do not match any source.** The page asks for
+- **Two key names were corrected on 2026-12-14.** The code used to ask for
   `RearFacingCameraSuperWideSerialNumber` and `RearFacingCameraTelephotoSerialNumber`.
-  Both public lists spell them the other way round: `RearFacingSuperWideCameraModuleSerialNumber`
-  and `RearFacingTelephotoCameraModuleSerialNumber`. Until that is decided, a telephoto or
-  ultra-wide serial cannot appear on the page even on a phone that would report one, and
-  the table above carries the names the sources use rather than the names the code asks.
+  Both public lists spell them the other way round, and the phone answers to the
+  published spelling only, so a telephoto or ultra-wide serial could never have appeared
+  even on a phone that reports one. The code now asks for
+  `RearFacingSuperWideCameraModuleSerialNumber` and
+  `RearFacingTelephotoCameraModuleSerialNumber`, and a test pins both spellings so the
+  next edit cannot quietly drift back.

@@ -68,6 +68,15 @@ class Reading(unittest.TestCase):
         self.assertIsNone(by_part['jasper']['serial'])
 
 
+class Keys(unittest.TestCase):
+    def test_the_telephoto_and_ultra_wide_keys_use_the_published_spelling(self):
+        """The phone answers the published name only; a reversed name reads as silence."""
+        self.assertIn(('rear_superwide', 'RearFacingSuperWideCameraModuleSerialNumber'), parts.PARTS)
+        self.assertIn(('rear_telephoto', 'RearFacingTelephotoCameraModuleSerialNumber'), parts.PARTS)
+        # The plain rear camera keeps its own published name, which does start that way.
+        self.assertIn(('rear_camera', 'RearFacingCameraModuleSerialNumber'), parts.PARTS)
+
+
 class Comparing(unittest.TestCase):
     def test_a_first_visit_marks_every_reported_part_first(self):
         result = parts.compare(parts.parse(SERIALS), {})
