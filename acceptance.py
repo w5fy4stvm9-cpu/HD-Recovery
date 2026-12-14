@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SECTIONS_EXPECTED = 19
+SECTIONS_EXPECTED = 20
 
 
 def _hash(path):

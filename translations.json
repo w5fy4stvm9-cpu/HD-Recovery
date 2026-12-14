@@ -11461,6 +11461,7 @@
       "vi": "Mã định danh"
     },
     "Серийный номер": {
+      "ru": "Серийный номер",
       "en": "Serial number",
       "zh": "序列号",
       "ar": "الرقم التسلسلي",
@@ -11477,6 +11478,7 @@
       "vi": "Bộ nhớ"
     },
     "Аккумулятор": {
+      "ru": "Аккумулятор",
       "en": "Battery",
       "zh": "电池",
       "ar": "البطارية",
@@ -12067,6 +12069,285 @@
       "es": "Hay una operación en curso: espere a que termine.",
       "pt": "Há uma operação em curso: aguarde que termine.",
       "vi": "Đang có thao tác chạy: hãy đợi hoàn tất."
+    },
+    "Детали": {
+      "ru": "Детали",
+      "en": "Parts",
+      "zh": "部件",
+      "ar": "القطع",
+      "es": "Piezas",
+      "pt": "Peças",
+      "vi": "Linh kiện"
+    },
+    "Детали и серийные номера": {
+      "ru": "Детали и серийные номера",
+      "en": "Parts and serial numbers",
+      "zh": "部件与序列号",
+      "ar": "القطع والأرقام التسلسلية",
+      "es": "Piezas y números de serie",
+      "pt": "Peças e números de série",
+      "vi": "Linh kiện và số sê-ri"
+    },
+    "Что телефон сообщает о своих деталях. Это серийные номера, которые сообщает сам телефон, а не заключение о том, оригинальна ли деталь.": {
+      "ru": "Что телефон сообщает о своих деталях. Это серийные номера, которые сообщает сам телефон, а не заключение о том, оригинальна ли деталь.",
+      "en": "What the phone reports about its own parts. These are the serial numbers the phone itself reports, not a verdict on whether a part is original.",
+      "zh": "手机报告的自身部件信息。这些是手机自己报告的序列号，而不是部件是否为原装的结论。",
+      "ar": "ما يخبر به الهاتف عن قطعه. هذه أرقام تسلسلية يبلّغ بها الهاتف نفسه، وليست حكمًا بأن القطعة أصلية.",
+      "es": "Lo que el teléfono informa sobre sus piezas. Son los números de serie que informa el propio teléfono, no un veredicto sobre si una pieza es original.",
+      "pt": "O que o telefone informa sobre as suas peças. São os números de série que o próprio telefone informa, não um veredicto sobre se a peça é original.",
+      "vi": "Những gì máy báo về linh kiện của nó. Đây là số sê-ri do chính máy báo, không phải kết luận linh kiện có phải hàng zin hay không."
+    },
+    "Прочитать серийные номера": {
+      "ru": "Прочитать серийные номера",
+      "en": "Read the serial numbers",
+      "zh": "读取序列号",
+      "ar": "اقرأ الأرقام التسلسلية",
+      "es": "Leer los números de serie",
+      "pt": "Ler os números de série",
+      "vi": "Đọc số sê-ri"
+    },
+    "Деталь": {
+      "ru": "Деталь",
+      "en": "Part",
+      "zh": "部件",
+      "ar": "القطعة",
+      "es": "Pieza",
+      "pt": "Peça",
+      "vi": "Linh kiện"
+    },
+    "Состояние": {
+      "ru": "Состояние",
+      "en": "State",
+      "zh": "状态",
+      "ar": "الحالة",
+      "es": "Estado",
+      "pt": "Estado",
+      "vi": "Trạng thái"
+    },
+    "Сообщён телефоном": {
+      "ru": "Сообщён телефоном",
+      "en": "Reported by the phone",
+      "zh": "手机已报告",
+      "ar": "أبلغ عنه الهاتف",
+      "es": "Informado por el teléfono",
+      "pt": "Informado pelo telefone",
+      "vi": "Máy đã báo"
+    },
+    "Телефон не сообщил": {
+      "ru": "Телефон не сообщил",
+      "en": "The phone did not report it",
+      "zh": "手机未报告",
+      "ar": "لم يبلّغ عنه الهاتف",
+      "es": "El teléfono no lo informó",
+      "pt": "O telefone não informou",
+      "vi": "Máy không báo"
+    },
+    "Первый раз на этом стенде": {
+      "ru": "Первый раз на этом стенде",
+      "en": "First time on this bench",
+      "zh": "本机首次记录",
+      "ar": "أول مرة على هذا المنضدة",
+      "es": "Primera vez en esta mesa",
+      "pt": "Primeira vez nesta bancada",
+      "vi": "Lần đầu trên bàn này"
+    },
+    "Не изменился": {
+      "ru": "Не изменился",
+      "en": "Unchanged",
+      "zh": "未改变",
+      "ar": "لم يتغيّر",
+      "es": "Sin cambios",
+      "pt": "Sem alterações",
+      "vi": "Không đổi"
+    },
+    "Не совпадает с тем, что видели {date}": {
+      "ru": "Не совпадает с тем, что видели {date}",
+      "en": "Not the serial we saw on {date}",
+      "zh": "与 {date} 看到的序列号不同",
+      "ar": "ليس الرقم التسلسلي الذي رأيناه في {date}",
+      "es": "No es el número que vimos el {date}",
+      "pt": "Não é o número que vimos em {date}",
+      "vi": "Không phải số đã thấy ngày {date}"
+    },
+    "Заключение «оригинальная» или «заменённая» требует заводского архива производителя: этой программе он недоступен.": {
+      "ru": "Заключение «оригинальная» или «заменённая» требует заводского архива производителя: этой программе он недоступен.",
+      "en": "A verdict of original or replaced needs the manufacturer's own factory archive, and this program does not have it.",
+      "zh": "要判定“原装”或“已更换”，需要厂商自己的出厂档案，本程序没有该档案。",
+      "ar": "الحكم بأن القطعة أصلية أو مستبدلة يحتاج أرشيف المصنع الخاص بالشركة، وهذا البرنامج لا يملكه.",
+      "es": "Un veredicto de original o sustituida requiere el archivo de fábrica del fabricante, y este programa no lo tiene.",
+      "pt": "Um veredicto de original ou substituída exige o arquivo de fábrica do fabricante, e este programa não o tem.",
+      "vi": "Kết luận zin hay đã thay cần kho lưu trữ xuất xưởng của nhà sản xuất, và chương trình này không có."
+    },
+    "Телефон не отдаёт эти данные: MobileGestalt отключён в iOS 17.4 и новее.": {
+      "ru": "Телефон не отдаёт эти данные: MobileGestalt отключён в iOS 17.4 и новее.",
+      "en": "The phone does not give out this data: MobileGestalt is switched off in iOS 17.4 and newer.",
+      "zh": "手机不提供这些数据：iOS 17.4 及更新版本已关闭 MobileGestalt。",
+      "ar": "الهاتف لا يعطي هذه البيانات: MobileGestalt مُعطّل في iOS 17.4 وأحدث.",
+      "es": "El teléfono no entrega estos datos: MobileGestalt está desactivado en iOS 17.4 y posteriores.",
+      "pt": "O telefone não fornece estes dados: o MobileGestalt está desativado no iOS 17.4 e seguintes.",
+      "vi": "Máy không cung cấp dữ liệu này: MobileGestalt đã bị tắt từ iOS 17.4 trở đi."
+    },
+    "История этих телефонов хранится только на этом компьютере и никуда не отправляется.": {
+      "ru": "История этих телефонов хранится только на этом компьютере и никуда не отправляется.",
+      "en": "The history of these phones is kept on this computer only and is never sent anywhere.",
+      "zh": "这些手机的历史只保存在本机，不会发送到任何地方。",
+      "ar": "يُحفظ سجل هذه الهواتف على هذا الحاسوب فقط ولا يُرسل إلى أي مكان.",
+      "es": "El historial de estos teléfonos se guarda solo en este ordenador y no se envía a ninguna parte.",
+      "pt": "O histórico destes telefones fica apenas neste computador e nunca é enviado para lado nenhum.",
+      "vi": "Lịch sử các máy này chỉ lưu trên máy tính này và không gửi đi đâu."
+    },
+    "Экран": {
+      "ru": "Экран",
+      "en": "Display",
+      "zh": "屏幕",
+      "ar": "الشاشة",
+      "es": "Pantalla",
+      "pt": "Ecrã",
+      "vi": "Màn hình"
+    },
+    "Экран, сырой номер": {
+      "ru": "Экран, сырой номер",
+      "en": "Display, raw serial",
+      "zh": "屏幕原始序列号",
+      "ar": "الشاشة، الرقم الخام",
+      "es": "Pantalla, número en bruto",
+      "pt": "Ecrã, número em bruto",
+      "vi": "Màn hình, số thô"
+    },
+    "Экран, серийный номер": {
+      "ru": "Экран, серийный номер",
+      "en": "Display, serial number",
+      "zh": "屏幕序列号",
+      "ar": "الشاشة، الرقم التسلسلي",
+      "es": "Pantalla, número de serie",
+      "pt": "Ecrã, número de série",
+      "vi": "Màn hình, số sê-ri"
+    },
+    "Стекло": {
+      "ru": "Стекло",
+      "en": "Cover glass",
+      "zh": "玻璃",
+      "ar": "الزجاج",
+      "es": "Cristal",
+      "pt": "Vidro",
+      "vi": "Kính"
+    },
+    "Фронтальная камера": {
+      "ru": "Фронтальная камера",
+      "en": "Front camera",
+      "zh": "前置摄像头",
+      "ar": "الكاميرا الأمامية",
+      "es": "Cámara frontal",
+      "pt": "Câmara frontal",
+      "vi": "Camera trước"
+    },
+    "Основная камера": {
+      "ru": "Основная камера",
+      "en": "Rear camera",
+      "zh": "后置摄像头",
+      "ar": "الكاميرا الخلفية",
+      "es": "Cámara trasera",
+      "pt": "Câmara traseira",
+      "vi": "Camera sau"
+    },
+    "Сверхширокоугольная камера": {
+      "ru": "Сверхширокоугольная камера",
+      "en": "Ultra wide camera",
+      "zh": "超广角摄像头",
+      "ar": "الكاميرا فائقة الاتساع",
+      "es": "Cámara ultra angular",
+      "pt": "Câmara ultra grande angular",
+      "vi": "Camera siêu rộng"
+    },
+    "Телекамера": {
+      "ru": "Телекамера",
+      "en": "Telephoto camera",
+      "zh": "长焦摄像头",
+      "ar": "كاميرا التقريب",
+      "es": "Cámara teleobjetivo",
+      "pt": "Câmara teleobjetiva",
+      "vi": "Camera tele"
+    },
+    "ИК-камера Face ID": {
+      "ru": "ИК-камера Face ID",
+      "en": "Face ID IR camera",
+      "zh": "面容 ID 红外相机",
+      "ar": "كاميرا Face ID بالأشعة تحت الحمراء",
+      "es": "Cámara IR de Face ID",
+      "pt": "Câmara IR do Face ID",
+      "vi": "Camera hồng ngoại Face ID"
+    },
+    "Проектор Face ID": {
+      "ru": "Проектор Face ID",
+      "en": "Face ID projector",
+      "zh": "面容 ID 投射器",
+      "ar": "مسقط Face ID",
+      "es": "Proyector de Face ID",
+      "pt": "Projetor do Face ID",
+      "vi": "Máy chiếu Face ID"
+    },
+    "Плата (MLB)": {
+      "ru": "Плата (MLB)",
+      "en": "Logic board (MLB)",
+      "zh": "主板（MLB）",
+      "ar": "اللوحة الأم (MLB)",
+      "es": "Placa base (MLB)",
+      "pt": "Placa principal (MLB)",
+      "vi": "Bo mạch chủ (MLB)"
+    },
+    "Данные ещё не читались.": {
+      "ru": "Данные ещё не читались.",
+      "en": "Nothing has been read yet.",
+      "zh": "尚未读取。",
+      "ar": "لم تُقرأ أي بيانات بعد.",
+      "es": "Todavía no se ha leído nada.",
+      "pt": "Ainda não foi lido nada.",
+      "vi": "Chưa đọc gì."
+    },
+    "Не удалось прочитать.": {
+      "ru": "Не удалось прочитать.",
+      "en": "The read failed.",
+      "zh": "读取失败。",
+      "ar": "فشلت القراءة.",
+      "es": "La lectura falló.",
+      "pt": "A leitura falhou.",
+      "vi": "Đọc không thành công."
+    },
+    "Чтение не удалось: {reason}": {
+      "ru": "Чтение не удалось: {reason}",
+      "en": "The read failed: {reason}",
+      "zh": "读取失败：{reason}",
+      "ar": "فشلت القراءة: {reason}",
+      "es": "La lectura falló: {reason}",
+      "pt": "A leitura falhou: {reason}",
+      "vi": "Đọc không thành công: {reason}"
+    },
+    "Телефон ответил, но ни одного серийного номера не сообщил.": {
+      "ru": "Телефон ответил, но ни одного серийного номера не сообщил.",
+      "en": "The phone answered, but reported no serial number at all.",
+      "zh": "手机已应答，但没有报告任何序列号。",
+      "ar": "أجاب الهاتف لكنه لم يبلّغ بأي رقم تسلسلي.",
+      "es": "El teléfono respondió, pero no informó de ningún número de serie.",
+      "pt": "O telefone respondeu, mas não informou nenhum número de série.",
+      "vi": "Máy đã trả lời nhưng không báo số sê-ri nào."
+    },
+    "Серийные номера прочитаны с телефона.": {
+      "ru": "Серийные номера прочитаны с телефона.",
+      "en": "The serial numbers were read from the phone.",
+      "zh": "已从手机读取序列号。",
+      "ar": "قُرئت الأرقام التسلسلية من الهاتف.",
+      "es": "Los números de serie se leyeron del teléfono.",
+      "pt": "Os números de série foram lidos do telefone.",
+      "vi": "Đã đọc số sê-ri từ máy."
+    },
+    "Серийные номера деталей, которые сообщает сам телефон": {
+      "ru": "Серийные номера деталей, которые сообщает сам телефон",
+      "en": "The part serial numbers the phone itself reports",
+      "zh": "手机自己报告的部件序列号",
+      "ar": "أرقام القطع التسلسلية التي يبلّغ بها الهاتف نفسه",
+      "es": "Los números de serie de las piezas que informa el propio teléfono",
+      "pt": "Os números de série das peças que o próprio telefone informa",
+      "vi": "Số sê-ri linh kiện do chính máy báo"
     }
   }
 }

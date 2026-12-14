@@ -781,6 +781,29 @@ class Studio:
             self._serial_state='off';self._serial_error=''
         return {'ok':True}
 
+    # -- what the phone says about its own parts ----------------------------
+    def parts_read(self):
+        """Read the part serials, compare them with what this machine saw before.
+
+        Read only. The archive is one local file, keyed by UDID; nothing about a part is
+        sent anywhere, and no verdict of original or replaced is made or implied.
+        """
+        root=self._paths['engine']
+        try:
+            udid,result=x.part_serials(root)
+        except Exception as exc:  # noqa: BLE001 - the page shows the sentence, not a trace
+            return {'ok':False,'error':str(exc)[:300]}
+        rows=x.parts.rows(result['values'])
+        history=x.parts.History(c.DATA/'parts-history.json')
+        if result['state']=='reported':
+            saved=history.record(udid,result['values'])
+            compare,first,seen=saved['compare'],saved['first_visit'],saved['entry'].get('seen','')
+        else:
+            entry=history.get(udid)
+            compare,first,seen={},False,entry.get('seen','')
+        return {'ok':True,'state':result['state'],'reason':result['reason'],'udid':udid,
+                'rows':rows,'compare':compare,'first_visit':first,'seen':seen}
+
     # -- the phone's own system log -----------------------------------------
     def _syslog_relay(self):
         """One relay per engine folder. Created on first use, not at start-up."""

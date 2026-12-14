@@ -1,0 +1,124 @@
+"""The parts page may only say what the phone said and what we saw before."""
+
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+import parts
+
+SERIALS = """BatterySerialNumber: F5D1234567890
+PanelSerialNumber: GH7ABCDEF
+RawPanelSerialNumber: GH7ABCDEF
+FrontFacingCameraModuleSerialNumber: DX4CAM01
+RearFacingCameraModuleSerialNumber: DX4CAM02
+MLBSerialNumber: C02999999
+"""
+
+
+class Reading(unittest.TestCase):
+    def test_the_tool_lines_become_values(self):
+        values = parts.parse(SERIALS)
+        self.assertEqual(values['BatterySerialNumber'], 'F5D1234567890')
+        self.assertEqual(len(values), 6)
+
+    def test_a_reported_read_is_reported(self):
+        result = parts.classify(SERIALS, 0)
+        self.assertEqual(result['state'], 'reported')
+        self.assertEqual(result['values']['MLBSerialNumber'], 'C02999999')
+
+    def test_a_phone_that_switched_mobilegestalt_off_is_refused_not_empty(self):
+        result = parts.classify('MobileGestaltDeprecated', 0)
+        self.assertEqual(result['state'], 'refused')
+        self.assertEqual(result['reason'], 'MobileGestaltDeprecated')
+        self.assertEqual(result['values'], {})
+
+    def test_a_failed_read_keeps_the_reason(self):
+        result = parts.classify('ERROR: Could not start diagnostics service', 1)
+        self.assertEqual(result['state'], 'failed')
+        self.assertIn('diagnostics service', result['reason'])
+
+    def test_no_values_at_all_is_its_own_state(self):
+        self.assertEqual(parts.classify('', 0)['state'], 'empty')
+
+    def test_every_part_gets_a_row_even_when_the_phone_was_silent(self):
+        rows = parts.rows(parts.parse(SERIALS))
+        self.assertEqual(len(rows), len(parts.PARTS))
+        by_part = {row['part']: row for row in rows}
+        self.assertTrue(by_part['battery']['reported'])
+        self.assertFalse(by_part['jasper']['reported'])
+        self.assertIsNone(by_part['jasper']['serial'])
+
+
+class Comparing(unittest.TestCase):
+    def test_a_first_visit_marks_every_reported_part_first(self):
+        result = parts.compare(parts.parse(SERIALS), {})
+        self.assertEqual(result['battery']['state'], 'first')
+        self.assertEqual(result['jasper']['state'], 'not_reported')
+
+    def test_an_unchanged_part_says_same(self):
+        values = parts.parse(SERIALS)
+        previous = {'seen': '2026-12-01T10:00:00+02:00',
+                    'serials': {part: values.get(key) for part, key in parts.PARTS}}
+        result = parts.compare(values, previous)
+        self.assertEqual(result['battery']['state'], 'same')
+
+    def test_a_changed_part_names_the_date_it_was_first_seen(self):
+        values = parts.parse(SERIALS)
+        previous = {'seen': '2026-12-01T10:00:00+02:00',
+                    'serials': {part: values.get(key) for part, key in parts.PARTS}}
+        values['BatterySerialNumber'] = 'F5D9999999999'
+        result = parts.compare(values, previous)
+        self.assertEqual(result['battery']['state'], 'changed')
+        self.assertEqual(result['battery']['seen'], '2026-12-01T10:00:00+02:00')
+        self.assertEqual(result['battery']['before'], 'F5D1234567890')
+        self.assertEqual(result['screen']['state'], 'same')
+
+    def test_a_part_the_phone_stopped_reporting_keeps_what_we_saw(self):
+        previous = {'seen': '2026-12-01T10:00:00+02:00', 'serials': {'battery': 'F5D1'}}
+        result = parts.compare({}, previous)
+        self.assertEqual(result['battery']['state'], 'not_reported')
+        self.assertEqual(result['battery']['before'], 'F5D1')
+
+
+class Archive(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.path = Path(self.dir.name) / 'parts-history.json'
+
+    def test_the_first_visit_sets_the_date_and_later_visits_keep_it(self):
+        history = parts.History(self.path)
+        first = history.record('abc123', parts.parse(SERIALS),
+                               now=datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc))
+        self.assertTrue(first['first_visit'])
+        self.assertEqual(datetime.fromisoformat(first['entry']['seen']),
+                         datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc))
+        later_values = parts.parse(SERIALS)
+        later_values['BatterySerialNumber'] = 'F5D0000000000'
+        second = history.record('abc123', later_values,
+                                now=datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc))
+        self.assertFalse(second['first_visit'])
+        self.assertEqual(datetime.fromisoformat(second['entry']['seen']),
+                         datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc))
+        self.assertEqual(second['compare']['battery']['state'], 'changed')
+        self.assertEqual(second['entry']['serials']['battery'], 'F5D0000000000')
+
+    def test_two_phones_do_not_share_a_record(self):
+        history = parts.History(self.path)
+        history.record('aaa', parts.parse(SERIALS))
+        self.assertEqual(history.get('bbb'), {})
+        self.assertTrue(history.get('aaa'))
+
+    def test_the_file_is_json_and_readable(self):
+        history = parts.History(self.path)
+        history.record('abc123', parts.parse(SERIALS))
+        data = json.loads(self.path.read_text(encoding='utf-8'))
+        self.assertIn('abc123', data)
+        self.assertIn('serials', data['abc123'])
+
+    def test_a_corrupt_file_does_not_raise(self):
+        self.path.write_text('not json', encoding='utf-8')
+        self.assertEqual(parts.History(self.path).get('abc'), {})
+        self.assertTrue(parts.History(self.path).record('abc', parts.parse(SERIALS)))
