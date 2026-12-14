@@ -14,7 +14,7 @@ on:
       - '**.md'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   engine:
@@ -216,6 +216,9 @@ jobs:
     # downloads, so the build waits for the job that produces it.
     needs: engine
     runs-on: windows-latest
+    # Only this job publishes the release, so only it may write.
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -356,25 +359,35 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - The five states are drawn as what the phone actually shows: a home screen with wallpaper, a status bar, a grid of app icons and a dock for Normal mode; the iTunes note and a Lightning cable for Recovery mode; a plain black screen for DFU, because that is what DFU looks like. Waiting Phone keeps the dashed outline and the wrench.
-          - The state is named once, in English, under the drawing, in this order: Waiting Phone, Connecting, Recovery Mode, DFU Mode, Normal Mode. "No device" is now "Waiting Phone". The headline above carries the phone's own name when it has been read.
-          - The pill beside the drawing is a connection indicator: a USB mark and USB, or a port mark and the port (COM3, for example) when the phone is on the box's serial line. It no longer repeats the mode.
-          - The card says why its rows are dashes: the engine is not prepared, no phone is seen, the phone is in normal mode and the read has not landed, or the phone is in another mode, where its details are not read at all.
+          - The five states are drawn as what the phone actually shows: a home screen with wallpaper, a status bar, a grid of app icons and a dock for Normal mode; the iTunes note and a Lightning cable for Recovery mode; a plain black screen for DFU. The state is named once, in English, under the drawing: Waiting Phone, Connecting, Recovery Mode, DFU Mode, Normal Mode.
+          - The pill beside the drawing is a connection indicator: a USB mark and USB, or a port mark and the port when the phone is on the box's serial line. It no longer repeats the mode.
+          - The device card says why its rows are dashes, instead of staying empty.
           - The program and the installer are published under Hamedo dev, in the file properties and the setup's publisher field.
-          - The window's security policy no longer allows eval: nothing in the interface used it, and the integration test now proves the interface runs without it.
+          - The engine payload is downloaded to a temporary file and hashed as it arrives, instead of being held whole in memory, so a large download no longer costs a gigabyte of memory.
+          - Firmware downloads and every redirect they follow are checked against the Apple CDN, and that check has its own tests now.
           - The engine archive is unpacked only into its own folder, checked by path rather than by matching the start of a string.
+          - The window's security policy no longer allows eval, and the integration test fails if it comes back.
+          - The build workflow may write to the repository only in the job that publishes the release.
+          - The User-Agent carries the real version everywhere, and the official repository is written down in one place.
+
+          The download, the Apple CDN check, the streaming and the CI permissions came from a second, independent review of this repository, and were taken as its own change with the tests it brought.
 
           Hamedo dev · حميدو ديف
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - الحالات الخمس مرسومة كما يُظهرها الهاتف فعلًا: شاشة رئيسية بخلفية وشريط حالة وشبكة أيقونات وشريط سفلي في الوضع العادي؛ وشعار iTunes وكابل Lightning في وضع Recovery؛ وشاشة سوداء بلا شيء في DFU، لأن هذا هو شكل DFU. و«Waiting Phone» يبقى بإطاره المتقطّع ومفتاح الربط.
-          - اسم الوضع يُذكر مرة واحدة، بالإنجليزية، تحت الرسم، وبهذا الترتيب: Waiting Phone ثم Connecting ثم Recovery Mode ثم DFU Mode ثم Normal Mode. و«No device» صار «Waiting Phone». والعنوان أعلاه يحمل اسم الهاتف نفسه بعد قراءته.
-          - الشارة بجانب الرسم مؤشر اتصال: علامة USB وكلمة USB، أو علامة منفذ واسم المنفذ (COM3 مثلًا) عندما يكون الهاتف على خط البوكس التسلسلي. ولم تعد تكرّر اسم الوضع.
-          - البطاقة تقول لماذا صفوفها شرطات: المحرّك غير مُهيّأ، أو لا يُرى هاتف، أو الهاتف في الوضع العادي ولم تُقرأ بياناته بعد، أو الهاتف في وضع آخر لا تُقرأ فيه بياناته أصلًا.
+          - الحالات الخمس مرسومة كما يُظهرها الهاتف فعلًا: شاشة رئيسية بخلفية وشريط حالة وشبكة أيقونات وشريط سفلي في الوضع العادي؛ وشعار iTunes وكابل Lightning في وضع Recovery؛ وشاشة سوداء في DFU. واسم الوضع يُذكر مرة واحدة، بالإنجليزية، تحت الرسم: Waiting Phone ثم Connecting ثم Recovery Mode ثم DFU Mode ثم Normal Mode.
+          - الشارة بجانب الرسم مؤشر اتصال: علامة USB وكلمة USB، أو علامة منفذ واسم المنفذ عندما يكون الهاتف على خط البوكس التسلسلي. ولم تعد تكرّر اسم الوضع.
+          - بطاقة الجهاز تقول لماذا صفوفها شرطات بدل أن تبقى فارغة.
           - يُنشر البرنامج والمثبّت باسم Hamedo dev، في خصائص الملف وحقل الناشر في المثبّت.
-          - سياسة أمان النافذة لم تعد تسمح بـ eval: لم يستخدمها شيء في الواجهة، واختبار التكامل يثبت الآن أن الواجهة تعمل دونها.
+          - يُنزّل محرّك التشغيل إلى ملف مؤقت ويُحسب بصمته أثناء وصوله، بدل أن يُحفظ كاملًا في الذاكرة، فلم يبقَ للتنزيل الكبير كلفة غيغابايت من الذاكرة.
+          - تُفحص تنزيلات البرامج الثابتة وكل إعادة توجيه تتبعها مقابل CDN الخاص بـ Apple، ولهذا الفحص اختباراته الآن.
           - يُفكّ أرشيف المحرّك داخل مجلده فقط، ويُتحقّق من ذلك بالمسار لا بمطابقة بداية النص.
+          - سياسة أمان النافذة لم تعد تسمح بـ eval، ويفشل اختبار التكامل إذا عادت.
+          - لا يكتب سير عمل البناء إلى المستودع إلا في المهمة التي تنشر الإصدار.
+          - يحمل User-Agent الإصدار الحقيقي في كل مكان، والمستودع الرسمي مكتوب في مكان واحد.
+
+          التنزيل، وفحص CDN الخاص بـ Apple، والتنزيل المتدفّق، وصلاحيات سير العمل جاءت من مراجعة ثانية مستقلة لهذا المستودع، وأُخذت كتغيير مستقل مع اختباراته.
 
           Hamedo dev · حميدو ديف
           '@

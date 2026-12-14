@@ -21,10 +21,7 @@ missing rather than returning an empty list that would read as "this phone has
 nothing".
 """
 import json
-import plistlib
-import re
 import sqlite3
-import struct
 import tempfile
 import zlib
 from pathlib import Path

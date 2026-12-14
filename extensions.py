@@ -1,7 +1,7 @@
 """Independent optional tools; never change the Cryptex plan or invoke erase."""
-import re, json, os, io, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfile, urllib.request
+import re, json, os, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfile, tempfile, urllib.request
 from pathlib import Path
-from datetime import datetime, timezone
+from datetime import datetime
 import core as c
 import panicheader
 import panicsensors
@@ -415,8 +415,7 @@ def encrypted_backup(root,dest):
 
 def catalog(product):
     c.require(re.fullmatch(r'iPhone\d+,\d+',product),t('Нужен идентификатор модели iPhone.'))
-    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':c.USER_AGENT})
-    with urllib.request.urlopen(req,timeout=20) as r:obj=json.loads(r.read(4*1024*1024))
+    obj=c.ipsw_catalog(product,timeout=20)
     return [{'version':str(x.get('version','')),'build':str(x.get('buildid','')),'signed':x.get('signed') is True,'size':x.get('filesize')} for x in obj.get('firmwares',[])][:150]
 
 def firmware_inventory():
@@ -494,55 +493,64 @@ def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
     def report(phase,done=0,total=None,**extra):
         if progress:
             progress({'phase':phase,'done':done,'total':total,**extra})
-    def fetch(url,limit,phase=None):
-        req=urllib.request.Request(url,headers={'User-Agent':'HDRecovery/'+c.VERSION})
-        with (opener or urllib.request.urlopen)(req,timeout=180) as response:
-            total=None
-            try:
-                length=response.headers.get('Content-Length')
-                total=int(length) if length and str(length).isdigit() else None
-            except (AttributeError,TypeError,ValueError): total=None
-            if phase: report(phase,0,total)
-            chunks=[];done=0
-            while True:
-                chunk=response.read(64*1024)
-                if not chunk: break
-                chunks.append(chunk);done+=len(chunk)
-                c.require(done<=limit,t('Файл больше, чем выпуск может весить.'))
-                if phase: report(phase,done,total)
-            raw=b''.join(chunks)
-        return raw
+    def fetch_spool(url,limit,phase=None):
+        # Streams to a temp file and hashes on the way, so a large engine never sits whole in memory.
+        req=urllib.request.Request(url,headers={'User-Agent':c.USER_AGENT})
+        spool=tempfile.TemporaryFile();h=hashlib.sha256();done=0
+        try:
+            with (opener or urllib.request.urlopen)(req,timeout=180) as response:
+                total=None
+                try:
+                    length=response.headers.get('Content-Length')
+                    total=int(length) if length and str(length).isdigit() else None
+                except (AttributeError,TypeError,ValueError): total=None
+                if phase: report(phase,0,total)
+                while True:
+                    chunk=response.read(64*1024)
+                    if not chunk: break
+                    done+=len(chunk)
+                    c.require(done<=limit,t('Файл больше, чем выпуск может весить.'))
+                    spool.write(chunk);h.update(chunk)
+                    if phase: report(phase,done,total)
+        except BaseException:
+            spool.close();raise
+        spool.seek(0)
+        return spool,h.hexdigest(),done
+    def fetch_bytes(url,limit,phase=None):
+        spool,_,_=fetch_spool(url,limit,phase)
+        with spool:return spool.read()
     report('sums')
-    text=sums_text if isinstance(sums_text,str) else fetch(base+'SHA256SUMS.txt',64*1024).decode('utf-8','replace')
+    text=sums_text if isinstance(sums_text,str) else fetch_bytes(base+'SHA256SUMS.txt',64*1024).decode('utf-8','replace')
     want=sums_entry(text,ENGINE_ASSET)
     c.require(bool(want),t('В выпуске нет подготовленного движка.'))
-    raw=fetch(base+ENGINE_ASSET,512*1024*1024,'download')
-    report('verify',len(raw),len(raw))
-    c.require(hashlib.sha256(raw).hexdigest()==want,t('Контрольная сумма движка не совпала. Ничего не распаковано.'))
-    report('unpack',len(raw),len(raw))
-    dest=Path(dest); staging=dest.parent/(dest.name+'.unpacking')
-    if staging.exists():shutil.rmtree(staging)
-    staging.mkdir(parents=True)
+    spool,digest,size=fetch_spool(base+ENGINE_ASSET,512*1024*1024,'download')
     try:
-        with zipfile.ZipFile(io.BytesIO(raw)) as z:
-            for member in z.infolist():
-                target=(staging/member.filename).resolve()
-                # Path.is_relative_to, not a string prefix: a sibling directory whose name
-                # starts with the staging path would pass a startswith test.
-                c.require(target.is_relative_to(staging.resolve()),t('Архив движка указывает за пределы папки.'))
-            z.extractall(staging)
-        c.require((staging/'deps/bin/idevicerestore.exe').is_file(),t('В архиве движка нет idevicerestore.'))
-        if dest.exists():shutil.rmtree(dest)
-        staging.replace(dest)
+        report('verify',size,size)
+        c.require(digest==want,t('Контрольная сумма движка не совпала. Ничего не распаковано.'))
+        report('unpack',size,size)
+        dest=Path(dest); staging=dest.parent/(dest.name+'.unpacking')
+        if staging.exists():shutil.rmtree(staging)
+        staging.mkdir(parents=True)
+        try:
+            with zipfile.ZipFile(spool) as z:
+                for member in z.infolist():
+                    target=(staging/member.filename).resolve()
+                    c.require(target.is_relative_to(staging.resolve()),t('Архив движка указывает за пределы папки.'))
+                z.extractall(staging)
+            c.require((staging/'deps/bin/idevicerestore.exe').is_file(),t('В архиве движка нет idevicerestore.'))
+            if dest.exists():shutil.rmtree(dest)
+            staging.replace(dest)
+        finally:
+            if staging.exists():shutil.rmtree(staging,ignore_errors=True)
+        return sum(1 for _ in dest.rglob('*') if _.is_file())
     finally:
-        if staging.exists():shutil.rmtree(staging,ignore_errors=True)
-    return sum(1 for _ in dest.rglob('*') if _.is_file())
+        spool.close()
 
 def release_sums(tag):
     """The published checksums for one release tag. Small, read-only, no installer download."""
     c.require(isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag),t('Неожиданный номер версии.'))
     url='https://github.com/'+repo+'/releases/download/'+tag+'/SHA256SUMS.txt'
-    req=urllib.request.Request(url,headers={'User-Agent':'HDRecovery/'+c.VERSION})
+    req=urllib.request.Request(url,headers={'User-Agent':c.USER_AGENT})
     with urllib.request.urlopen(req,timeout=20) as response:
         raw=response.read(64*1024+1)
     c.require(len(raw)<=64*1024,t('Файл контрольных сумм слишком большой.'))
@@ -590,13 +598,9 @@ def verify_firmware(root,path):
 
 def resumable_download(device,build,notify=lambda _:None):
     """Resume only a known signed catalog asset; never promote partial/unverified data."""
-    from urllib.parse import urlparse
     import hashlib
     row=c.sign_info(device.product,build);url=row.get('url','');size=int(row.get('filesize',0))
-    def apple_url(value):
-        u=urlparse(value);h=(u.hostname or '').lower()
-        c.require(u.scheme=='https' and (h.endswith('.apple.com') or h.endswith('.cdn-apple.com')) and not u.username and not u.password,t('Ссылка на CDN Apple некорректна.'));return u
-    filename=apple_url(url).path.rsplit('/',1)[-1];c.require(re.fullmatch(r'[A-Za-z0-9_,.\-]+\.ipsw',filename,re.I) and 0<size<40*1024**3,t('Некорректные метаданные прошивки.'))
+    filename=c.apple_url(url).path.rsplit('/',1)[-1];c.require(re.fullmatch(r'[A-Za-z0-9_,.\-]+\.ipsw',filename,re.I) and 0<size<40*1024**3,t('Некорректные метаданные прошивки.'))
     digest=str(row.get('sha256sum','')).lower();algo='sha256'
     if not re.fullmatch(r'[a-f0-9]{64}',digest):digest=str(row.get('sha1sum','')).lower();algo='sha1'
     c.require(re.fullmatch(r'[a-f0-9]{64}' if algo=='sha256' else r'[a-f0-9]{40}',digest),t('В каталоге нет контрольной суммы.'))
@@ -605,15 +609,12 @@ def resumable_download(device,build,notify=lambda _:None):
     partial=dest/(filename+'.'+digest+'.partial');offset=partial.stat().st_size if partial.exists() else 0
     c.require(not partial.is_symlink() and 0<=offset<=size,t('Некорректный частично загруженный файл.'))
     c.require(shutil.disk_usage(dest).free>=size*3-offset,t('Недостаточно места на диске.'))
-    class Redirect(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self,req,fp,code,msg,headers,newurl):
-            apple_url(newurl);return super().redirect_request(req,fp,code,msg,headers,newurl)
-    opener=urllib.request.build_opener(Redirect())
+    opener=c.apple_opener()
     if offset<size:
-        headers={'User-Agent':'HDRecovery','Accept-Encoding':'identity'}
+        headers={'User-Agent':'HDRecovery/'+c.VERSION,'Accept-Encoding':'identity'}
         if offset:headers['Range']=f'bytes={offset}-'
         with opener.open(urllib.request.Request(url,headers=headers),timeout=60) as res:
-            apple_url(res.geturl());status=res.getcode()
+            c.apple_url(res.geturl());status=res.getcode()
             if offset and status==206:
                 c.require(res.headers.get('Content-Range')==f'bytes {offset}-{size-1}/{size}',t('Неожиданный Content-Range. Частичный файл сохранён.'))
             elif status==200:offset=0
