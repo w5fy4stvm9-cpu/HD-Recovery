@@ -356,27 +356,17 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - The recovery engine is no longer built on the technician's machine. HDRecovery-engine.zip (8.1 MB) ships with this release: the app downloads it, checks it against SHA256SUMS.txt, and unpacks it into its own folder. Nothing compiles, and MSYS2, a compiler and an hour of waiting are no longer part of preparing a phone.
-          - The download happens once. After it, the app works without a connection.
-          - Preparing the engine says what it is about to do before it does it: it names the download and its size, and says plainly that nothing is compiled. The build from source is still there as a fallback, and it is asked about separately.
-          - The Settings page describes what will happen instead of what used to happen. With an engine in place it says the app checks the files and compiles nothing; without one it says the app will download a ready engine, with the size, and names the source build only as the fallback.
-          - The device card reads the phone instead of waiting for a button. A check runs every 2.5 seconds and reports three separate states: no engine prepared, a phone in Normal, and nothing on the bus. A phone in Normal is named on that check.
-          - "Check again" is a button, not a phrase inside a sentence. In Arabic especially, a control buried mid-sentence in right-to-left text is invisible.
-          - The mode reading lands where the window reads it, the pull button is never dead, and the new surfaces have light-theme rules.
-          - The panel says scope, not mode, where it means what the restore will touch.
-          - The engine the app downloads is built at the same pinned revisions as before: idevicerestore 60192e9 with the 3SENN Cryptex patch, libirecovery d767ca5, libimobiledevice a7c6a13. The payload carries its own bill of materials in deps\ENGINE-VERSIONS.txt.
+          - Preparing the engine twice no longer tries to compile anything. The first press downloaded and unpacked the ready engine; the second press read a missing optional tool as a reason to start a source build, and on a machine without the toolchain it ended in a raw Windows error. The engine's own state now decides: a ready engine is never rebuilt, and the download is only followed by the source build when the engine itself is unusable.
+          - A configured engine folder that no longer holds an engine gives way to the engine the app downloaded. The app adopts its own verified folder, says so in one line, and every later step runs from there, so an old path from an earlier install cannot hide a good engine.
+          - A program that cannot be started is named in a sentence, in the technician's language, instead of a [WinError 2] line in the log.
+          - The Apps page says why it cannot list apps: ideviceinstaller is GPL-2.0 while the engine is LGPL, so this build does not ship it, and the page says the engine itself is ready.
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - لم يبقَ محرّك الاستعادة يُبنى على جهاز الفني. يأتي HDRecovery-engine.zip (8.1 ميغابايت) مع هذا الإصدار: ينزّله التطبيق ويتحقق منه مقابل SHA256SUMS.txt ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء، ولم يبقَ MSYS2 ولا المترجم ولا ساعة انتظار جزءًا من تجهيز الهاتف.
-          - التنزيل يحدث مرة واحدة. وبعد ذلك يعمل التطبيق دون اتصال بالإنترنت.
-          - تجهيز المحرّك يقول ما سيفعله قبل أن يفعله: يسمّي التنزيل وحجمه، ويقول صراحة إنه لا يُجمَّع شيء. والبناء من المصدر ما زال موجودًا كبديل، ويُسأل عنه منفصلًا.
-          - صفحة الإعدادات تصف ما سيحدث بدلًا مما كان يحدث. إذا كان المحرّك موجودًا تقول إن التطبيق يفحص الملفات ولا يجمّع شيئًا؛ وإذا لم يكن موجودًا تقول إن التطبيق سينزّل محرّكًا جاهزًا مع حجمه، وتذكر البناء من المصدر كبديل فقط.
-          - بطاقة الجهاز تقرأ الهاتف بدلًا من انتظار زر. يجري فحص كل 2.5 ثانية ويبلّغ عن ثلاث حالات منفصلة: لا محرّك مُجهّز، وهاتف في الوضع العادي، ولا شيء على الناقل. والهاتف في الوضع العادي يُسمّى في ذلك الفحص.
-          - «تحقّق مرة أخرى» زر، لا عبارة داخل جملة. في العربية خصوصًا، الضابط المدفون وسط جملة من اليمين إلى اليسار غير مرئي.
-          - قراءة الوضع تصل إلى حيث تقرأها النافذة، وزر السحب لا يكون معطّلًا أبدًا، والأسطح الجديدة لها قواعد في السمة الفاتحة.
-          - اللوحة تقول «النطاق» لا «الوضع» حيث تعني ما ستلمسه الاستعادة.
-          - المحرّك الذي ينزّله التطبيق مبنيّ على المراجعات المثبّتة نفسها: idevicerestore 60192e9 مع رقعة 3SENN Cryptex، و libirecovery d767ca5، و libimobiledevice a7c6a13. ويحمل الحمولة قائمة مكوّناتها في deps\ENGINE-VERSIONS.txt.
+          - تجهيز المحرّك مرتين لم يبقَ يحاول تجميع أي شيء. الضغطة الأولى نزّلت المحرّك الجاهز وفكّت ضغطه؛ والضغطة الثانية قرأت غياب أداة اختيارية كسبب لبدء بناء من المصدر، وانتهت على جهاز بلا أدوات البناء بخطأ Windows خام. الآن حالة المحرّك نفسه هي التي تقرّر: المحرّك الجاهز لا يُعاد بناؤه أبدًا، والبناء من المصدر لا يأتي بعد التنزيل إلا إذا كان المحرّك نفسه غير صالح.
+          - مجلد المحرّك المضبوط الذي لم يبقَ فيه محرّك يفسح المجال للمحرّك الذي نزّله التطبيق. يتبنّى التطبيق مجلده المتحقَّق منه، ويقول ذلك في سطر واحد، وكل خطوة بعده تعمل منه، فلا يخفي مسار قديم من تثبيت سابق محرّكًا سليمًا.
+          - البرنامج الذي لا يمكن تشغيله يُسمّى في جملة بلغة الفني، لا في سطر [WinError 2] داخل السجل.
+          - صفحة التطبيقات تقول لماذا لا تستطيع سرد التطبيقات: ideviceinstaller تحت GPL-2.0 بينما المحرّك تحت LGPL، لذلك لا يتضمنه هذا الإصدار، وتقول الصفحة إن المحرّك نفسه جاهز.
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
           # A release cut by hand is a prerelease unless the caller says otherwise: a

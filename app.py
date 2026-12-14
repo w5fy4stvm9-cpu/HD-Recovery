@@ -109,7 +109,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -189,44 +189,70 @@ class Studio:
             if name in ('detect','auto','setup'): self._device=None
             if name in ('analyse','auto'):self._evidence=None
             title,fn=jobs[name];return self._job(title,fn)
+    def _engine_ok(self,root):
+        """(True, version line) for a usable engine, (False, reason) for anything else."""
+        try: return True,c.check_engine(root)
+        except (ValueError,OSError,subprocess.SubprocessError) as error: return False,str(error)[:200]
     def _setup(self):
         root=Path(self._paths['engine'])
-        try: v=c.check_engine(root)
-        except (ValueError,OSError,subprocess.SubprocessError): topup=True
-        else: topup=bool(c.missing_tools(root))
-        if topup and not (root/'deps/bin/idevicerestore.exe').is_file():
-            # A prepared engine is downloaded first. A technician on a fresh Windows
-            # install has no MSYS2 and no toolchain, so the build is the long road and
-            # only taken when the download itself fails.
+        ok,detail=self._engine_ok(root)
+        if not ok:
+            # A configured path that no longer holds an engine must not hide the payload the
+            # app itself downloaded. The payload is ours and it was checksum-verified, so it
+            # is adopted and every spawn after this uses it, with no folder picker involved.
+            payload=c.payload_engine()
+            if str(payload)!=str(root) and self._engine_ok(payload)[0]:
+                root=payload;ok=True;detail=self._engine_ok(payload)[1]
+                with self._lock:self._paths['engine']=str(root)
+                self._write(self._tr('Движок взят из папки приложения: {path}.',path=str(root)))
+        if not ok:
+            # The download is tried first, and the source build only when the engine itself
+            # is still unusable. An optional tool that this build does not ship is not a
+            # reason to compile anything.
             try:
                 cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
                 self._write(self._tr('Скачиваем готовый движок.'))
                 count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine())
                 root=c.payload_engine()
-                c.check_engine(root)
+                detail=c.check_engine(root)
                 with self._lock:self._paths['engine']=str(root);self._engine_ready=True
                 self._write(self._tr('Готовый движок на месте: файлов {n}.',n=count),'ok')
-                return
+                ok=True
             except Exception as error:
                 self._write(self._tr('Готовый движок скачать не удалось: {error}. Собираем из исходников.',error=str(error)[:200]),'warn')
-        if topup:
-            c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
-            bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='UCRT64',CHERE_INVOKING='1')
-            def stream(args,environment=None):
-                p=subprocess.Popen(list(map(str,args)),env=environment,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=c.NO_WINDOW)
-                for line in iter(p.stdout.readline,b''):self._write(line.decode('utf-8',errors='replace'))
-                c.require(p.wait()==0,self._tr('Сборка прервана. Проверьте журнал, интернет и обновление MSYS2.'))
-            if not bash.is_file():
-                stream(['winget','install','--id','MSYS2.MSYS2','--exact','--accept-package-agreements','--accept-source-agreements'])
-                c.require(bash.is_file(),self._tr('MSYS2 не найден в C:\\msys64.'))
-                try:stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
-                except ValueError:self._write(self._tr('Повторная проверка обновлений MSYS2.'),'warn')
-                stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
-            stream([bash,'--login','-c','bash "$(cygpath -u "$1")"','hdrecovery',c.BASE/'build_engine.sh'],env)
-            rc,out=c.command([bash,'--login','-c','cygpath -w "$HOME/hd-recovery-engine"'],env)
-            c.require(rc==0 and out.strip(),self._tr('Не найден каталог движка.'));root=Path(out.strip().splitlines()[-1]);v=c.check_engine(root)
+        if not ok:
+            self._build_engine()
+            root=Path(self._paths['engine'])
+            ok,detail=self._engine_ok(root)
+            c.require(ok,detail or self._tr('Движок не готов. Нажмите «Подготовить движок».'))
         with self._lock:self._paths['engine']=str(root);self._engine_ready=True
-        self._write(v,'ok')
+        self._write(detail,'ok')
+        for name in c.missing_tools(root):
+            self._write(self._tr('Нет инструмента: {name}. Эта сборка его не поставляет, список приложений недоступен.',name=name),'warn')
+    def _build_engine(self):
+        """The long road, taken only when no usable engine can be had any other way."""
+        c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
+        bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='UCRT64',CHERE_INVOKING='1')
+        def stream(args,environment=None):
+            argv=list(map(str,args))
+            try:
+                p=subprocess.Popen(argv,env=environment,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=c.NO_WINDOW)
+            except OSError as error:
+                # A program that cannot be started is a sentence naming it, never a raw
+                # [WinError 2] in the technician's log pane.
+                raise RuntimeError(self._tr('Не удалось запустить {name}: {error}',name=Path(argv[0]).name,error=str(error)[:120])) from None
+            for line in iter(p.stdout.readline,b''):self._write(line.decode('utf-8',errors='replace'))
+            c.require(p.wait()==0,self._tr('Сборка прервана. Проверьте журнал, интернет и обновление MSYS2.'))
+        if not bash.is_file():
+            stream(['winget','install','--id','MSYS2.MSYS2','--exact','--accept-package-agreements','--accept-source-agreements'])
+            c.require(bash.is_file(),self._tr('MSYS2 не найден в C:\\msys64.'))
+            try:stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
+            except ValueError:self._write(self._tr('Повторная проверка обновлений MSYS2.'),'warn')
+            stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
+        stream([bash,'--login','-c','bash "$(cygpath -u "$1")"','hdrecovery',c.BASE/'build_engine.sh'],env)
+        rc,out=c.command([bash,'--login','-c','cygpath -w "$HOME/hd-recovery-engine"'],env)
+        c.require(rc==0 and out.strip(),self._tr('Не найден каталог движка.'))
+        with self._lock:self._paths['engine']=out.strip().splitlines()[-1]
     def _detect(self):
         root=self._paths['engine'];c.check_engine(root)
         with self._lock:self._engine_ready=True
@@ -424,7 +450,9 @@ class Studio:
             root=self._paths['engine']
             if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))
             elif name=='panic':result=x.panic_from_bytes(c.read_bytes(path))
-            elif name=='apps':result=x.app_inventory(root)
+            elif name=='apps':
+                c.require(not c.missing_tools(root),self._tr('Список приложений недоступен: ideviceinstaller не входит в эту сборку (GPL-2.0). Движок при этом готов, готовить его заново не нужно.'))
+                result=x.app_inventory(root)
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()
             elif name in ('enter_recovery','exit_recovery','restart'):result=x.change_mode(root,name)

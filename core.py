@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import tss
 from i18n import t
 
-VERSION='1.12.1'
+VERSION='1.12.2'
 BASE=Path(__file__).resolve().parent
 HOME=Path(os.environ.get('USERPROFILE', Path.home()))
 DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/'HDRecovery'
@@ -349,7 +349,13 @@ def env_for(root):
     env['PATH']=os.pathsep.join([str(Path(root)/'deps/bin'),str(msys/'mingw64/bin'),env.get('PATH','')]); return env
 
 def command(args,env=None,timeout=60):
-    p=subprocess.run([str(x) for x in args],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout,creationflags=NO_WINDOW)
+    argv=[str(x) for x in args]
+    try:
+        p=subprocess.run(argv,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout,creationflags=NO_WINDOW)
+    except FileNotFoundError:
+        # One place for every spawn: a missing program becomes a sentence naming it, so
+        # no page can ever print a raw [WinError 2] to a technician.
+        raise ValueError(t('Не удалось запустить {name}: файл не найден.',name=Path(argv[0]).name)) from None
     return p.returncode,p.stdout.decode('utf-8',errors='replace')
 
 def payload_engine():

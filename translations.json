@@ -11299,6 +11299,54 @@
       "es": "¿Preparar el motor? La aplicación descarga un motor preparado ({size} MB) y lo descomprime en su propia carpeta. No se compila nada. Hace falta internet.",
       "pt": "Preparar o motor? A aplicação transfere um motor preparado ({size} MB) e descomprime-o na sua própria pasta. Nada é compilado. É preciso internet.",
       "vi": "Chuẩn bị bộ máy? Ứng dụng sẽ tải bộ máy đã chuẩn bị ({size} MB) và giải nén vào thư mục riêng của nó. Không biên dịch gì. Cần internet."
+    },
+    "Движок взят из папки приложения: {path}.": {
+      "en": "The engine was taken from the app folder: {path}.",
+      "zh": "已从应用文件夹取用引擎：{path}。",
+      "ar": "أُخذ المحرّك من مجلد التطبيق: {path}.",
+      "es": "Se tomó el motor de la carpeta de la aplicación: {path}.",
+      "pt": "O motor foi retirado da pasta da aplicação: {path}.",
+      "vi": "Đã lấy bộ máy từ thư mục ứng dụng: {path}."
+    },
+    "Нет инструмента: {name}. Эта сборка его не поставляет, список приложений недоступен.": {
+      "en": "Missing tool: {name}. This build does not ship it, so the app list is unavailable.",
+      "zh": "缺少工具：{name}。此构建不附带它，因此应用列表不可用。",
+      "ar": "الأداة مفقودة: {name}. هذا الإصدار لا يتضمنها، لذلك قائمة التطبيقات غير متاحة.",
+      "es": "Falta la herramienta: {name}. Esta compilación no la incluye, así que la lista de aplicaciones no está disponible.",
+      "pt": "Ferramenta ausente: {name}. Esta compilação não a inclui, por isso a lista de aplicações não está disponível.",
+      "vi": "Thiếu công cụ: {name}. Bản dựng này không kèm nó, nên danh sách ứng dụng không khả dụng."
+    },
+    "Не удалось запустить {name}: {error}": {
+      "en": "Could not start {name}: {error}",
+      "zh": "无法启动 {name}：{error}",
+      "ar": "تعذّر تشغيل {name}: {error}",
+      "es": "No se pudo iniciar {name}: {error}",
+      "pt": "Não foi possível iniciar {name}: {error}",
+      "vi": "Không thể khởi chạy {name}: {error}"
+    },
+    "Не удалось запустить {name}: файл не найден.": {
+      "en": "Could not start {name}: the file is not there.",
+      "zh": "无法启动 {name}：找不到该文件。",
+      "ar": "تعذّر تشغيل {name}: الملف غير موجود.",
+      "es": "No se pudo iniciar {name}: el archivo no está.",
+      "pt": "Não foi possível iniciar {name}: o ficheiro não está lá.",
+      "vi": "Không thể khởi chạy {name}: không có tệp đó."
+    },
+    "Список приложений читает ideviceinstaller. В этой сборке его нет: он под GPL-2.0, а движок под LGPL-2.1 и LGPL-3.0, поэтому в один архив он не входит. Движок при этом готов.": {
+      "en": "The app list is read by ideviceinstaller. This build does not include it: it is under GPL-2.0 while the engine is under LGPL-2.1 and LGPL-3.0, so it is not part of the same archive. The engine itself is ready.",
+      "zh": "应用列表由 ideviceinstaller 读取。此构建不包含它：它采用 GPL-2.0，而引擎采用 LGPL-2.1 和 LGPL-3.0，因此不放在同一压缩包中。引擎本身已就绪。",
+      "ar": "قائمة التطبيقات يقرأها ideviceinstaller. هذا الإصدار لا يتضمنه: فهو تحت GPL-2.0 بينما المحرّك تحت LGPL-2.1 و LGPL-3.0، لذلك لا يدخل في الأرشيف نفسه. والمحرّك جاهز.",
+      "es": "La lista de aplicaciones la lee ideviceinstaller. Esta compilación no lo incluye: está bajo GPL-2.0 mientras que el motor está bajo LGPL-2.1 y LGPL-3.0, así que no forma parte del mismo archivo. El motor sí está listo.",
+      "pt": "A lista de aplicações é lida pelo ideviceinstaller. Esta compilação não o inclui: está sob GPL-2.0 enquanto o motor está sob LGPL-2.1 e LGPL-3.0, por isso não faz parte do mesmo arquivo. O motor está pronto.",
+      "vi": "Danh sách ứng dụng do ideviceinstaller đọc. Bản dựng này không kèm nó: nó theo GPL-2.0 còn bộ máy theo LGPL-2.1 và LGPL-3.0, nên không nằm trong cùng một tệp nén. Bộ máy thì đã sẵn sàng."
+    },
+    "Список приложений недоступен: ideviceinstaller не входит в эту сборку (GPL-2.0). Движок при этом готов, готовить его заново не нужно.": {
+      "en": "The app list is unavailable: ideviceinstaller is not part of this build (GPL-2.0). The engine itself is ready, so there is no need to prepare it again.",
+      "zh": "应用列表不可用：ideviceinstaller 不在本次构建中（GPL-2.0）。引擎本身已就绪，无需重新准备。",
+      "ar": "قائمة التطبيقات غير متاحة: ideviceinstaller ليس جزءًا من هذا الإصدار (GPL-2.0). المحرّك جاهز، ولا حاجة إلى تهيئته من جديد.",
+      "es": "La lista de aplicaciones no está disponible: ideviceinstaller no forma parte de esta compilación (GPL-2.0). El motor sí está listo, no hace falta prepararlo otra vez.",
+      "pt": "A lista de aplicações não está disponível: o ideviceinstaller não faz parte desta compilação (GPL-2.0). O motor está pronto, não é preciso prepará-lo de novo.",
+      "vi": "Danh sách ứng dụng không khả dụng: ideviceinstaller không thuộc bản dựng này (GPL-2.0). Bộ máy đã sẵn sàng, không cần chuẩn bị lại."
     }
   }
 }
