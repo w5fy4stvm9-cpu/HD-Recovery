@@ -10565,14 +10565,6 @@
       "pt": "Origem do nome do chip",
       "vi": "Nguồn của tên chip"
     },
-    "Имя чипа взято из рабочей таблицы и публично не подтверждено.": {
-      "en": "The chip name comes from the working sheet and is not publicly confirmed.",
-      "zh": "芯片名称来自工作表，未经公开确认。",
-      "ar": "اسم الشريحة مأخوذ من جدول العمل وغير مؤكد علنًا.",
-      "es": "El nombre del chip procede de la hoja de trabajo y no está confirmado públicamente.",
-      "pt": "O nome do chip vem da planilha de trabalho e não está confirmado publicamente.",
-      "vi": "Tên chip lấy từ bảng tính làm việc và chưa được xác nhận công khai."
-    },
     "Плата сообщает CPFM: {cpfm}, то есть бит production не установлен и чип development-фузированный. Apple сверяет подпись с состоянием предохранителей, и объявлять производственный режим для такого чипа нельзя. Запрос к Apple не отправлен.": {
       "en": "The board reports CPFM: {cpfm}, so the production bit is not set and the chip is development fused. Apple matches the signature to the fuse state, and this program will not declare production mode for that chip. No request was sent to Apple.",
       "zh": "主板报告的 CPFM 为 {cpfm}，即 production 位未置位，该芯片为 development 熔断。Apple 按熔断状态核对签名，本程序不会为这种芯片声明生产模式。未向 Apple 发送请求。",
