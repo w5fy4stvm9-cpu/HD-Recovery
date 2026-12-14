@@ -1,3 +1,30 @@
+## 1.14.0 - December 14, 2026
+
+The phone's own system log, read over USB while it is running, and a serial panel
+that says why it is silent instead of going quiet.
+
+- New: the system log pane reads the phone's log through idevicesyslog and
+  os_trace_relay. It needs a booted, unlocked phone that trusts this computer, and
+  it needs no exploit and no extra cable. The pane always shows how many lines have
+  arrived and how long ago the last one was, so a phone that is connected and quiet
+  reads as connected and quiet rather than as a blank window.
+- The log pane names its own failures: a locked phone, a phone asking whether to
+  trust this computer, no phone on USB, a phone older than iOS 9, a refused log
+  service, and log data this build could not decode are six different sentences.
+- New: the serial panel names the USB-UART bridge behind each COM port (FTDI,
+  Silicon Labs, WCH, Prolific) and refuses to call anything a bridge that is not
+  one, so a virtual port cannot pass as a cable.
+- The serial panel says what each silence means: no COM port at all, a port that is
+  not a bridge, a bridge with nothing received, and the hexadecimal output that
+  iBoot has produced since iOS 9 by design. A phone does not print to a COM port
+  without a DCSD-class cable, and the panel says so instead of waiting.
+- Fixed in the shipped engine: idevicerestore's baseband signing loop kept the
+  signed file indices in a fixed array of sixteen with no bound check, and read a
+  dictionary key five bytes from the end before checking its length. Neither is
+  reachable with today's element table, and both are closed now: the loop stops with
+  a readable error instead of running past the array, and a short key is skipped.
+- The engine payload now carries idevicesyslog.exe.
+
 ## 1.13.0 - December 14, 2026
 
 Signed releases, an engine archive that two builds reproduce byte for byte, and

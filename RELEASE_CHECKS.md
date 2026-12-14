@@ -1,6 +1,6 @@
-# HD Recovery 1.13.0 — validation
+# HD Recovery 1.14.0 — validation
 
-## 1.13.0 — signed releases, a reproducible engine, and a console an ordinary phone answers
+## 1.14.0 — a system log you can read while the phone runs, and a serial panel that explains its silence
 
 - 352 source unittest tests passed on Linux: the 1.11.13 set plus the checks that keep
   every returned sentence in the catalogue, the errors page answering a query that matches
