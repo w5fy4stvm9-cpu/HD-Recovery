@@ -354,9 +354,8 @@ jobs:
         if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
         shell: pwsh
         env:
-          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
-        env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
         run: |
           $tag = '${{ steps.version.outputs.tag }}'
           # The engine payload ships with the release: the app downloads it by that exact
