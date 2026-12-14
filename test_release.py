@@ -204,3 +204,18 @@ class ReleaseChecksums(unittest.TestCase):
             with patch.object(hash_release,'__file__',str(root/'hash_release.py')),patch.object(sys,'argv',['hash_release.py']):
                 with self.assertRaises(SystemExit):hash_release.main()
             self.assertFalse((root/'release'/'SHA256SUMS.txt').exists())
+
+
+class TestEnginePayloadConfig(unittest.TestCase):
+    """The size in the Settings paragraph and the confirmation comes from this file.
+
+    A missing number would reach a technician as "({size} MB)", so the build refuses
+    to pass without one, and without the hash the release is expected to carry.
+    """
+
+    def test_the_payload_size_and_hash_are_recorded(self):
+        import json
+        cfg = json.loads((c.BASE / 'release_config.json').read_text(encoding='utf-8'))
+        self.assertIsInstance(cfg.get('engine_bytes'), int)
+        self.assertGreater(cfg['engine_bytes'], 1_000_000)
+        self.assertRegex(cfg.get('engine_sha256', ''), r'^[0-9a-f]{64}$')

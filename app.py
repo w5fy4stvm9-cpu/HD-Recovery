@@ -46,6 +46,19 @@ def ui_html():
     return page.replace('/*__I18N__*/','window.__i18n='+data+';',1)
 
 
+def engine_mb():
+    """The measured size of the prepared engine asset, read from the release config.
+
+    The confirmation and the Settings paragraph both say how big the download is, and
+    neither may invent a number: it comes from the same file the download reads.
+    """
+    try:
+        cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
+        size=float(cfg.get('engine_bytes') or 0)
+    except (OSError,ValueError,TypeError): size=0.0
+    return round(size/1048576,1) if size>0 else ''
+
+
 class Studio:
     def __init__(self):
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
@@ -96,7 +109,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -165,10 +178,10 @@ class Studio:
                 # Two sentences, one per thing: what will happen, and what it costs. The old
                 # line glued an internet warning and an iPhone line together and read as
                 # though the phone needed the internet.
-                prompt='Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.'
+                prompt='Подготовить движок? Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет.'
             else:
                 prompt='Загрузить оригинальную IPSW? Размер может превышать 10 ГБ.'
-            if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt)):return {'ok':False}
+            if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt,size=engine_mb())):return {'ok':False}
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
             if name not in jobs:return {'ok':False,'error':'Неизвестная операция.'}

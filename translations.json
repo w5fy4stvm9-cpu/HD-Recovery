@@ -11275,6 +11275,30 @@
       "es": "No se pudo descargar el motor preparado: {error}. Compilando desde el código fuente.",
       "pt": "Não foi possível transferir o motor preparado: {error}. A compilar a partir do código-fonte.",
       "vi": "Không tải được bộ máy chuẩn bị sẵn: {error}. Đang biên dịch từ mã nguồn."
+    },
+    "Движок на месте. Приложение проверяет файлы в этой папке и ничего не собирает.": {
+      "en": "The engine is in place. The app checks the files in this folder and compiles nothing.",
+      "zh": "引擎已就位。应用只检查此文件夹中的文件，不编译任何内容。",
+      "ar": "المحرّك موجود. يفحص التطبيق الملفات في هذا المجلد ولا يجمّع أي شيء.",
+      "es": "El motor está en su sitio. La aplicación revisa los archivos de esta carpeta y no compila nada.",
+      "pt": "O motor está no lugar. A aplicação verifica os ficheiros desta pasta e não compila nada.",
+      "vi": "Bộ máy đã sẵn sàng. Ứng dụng chỉ kiểm tra các tệp trong thư mục này và không biên dịch gì."
+    },
+    "Движка нет. Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет. Если загрузка не удастся, приложение отдельно спросит о сборке из исходников: это установка MSYS2 и компиляция примерно на час.": {
+      "en": "There is no engine. The app downloads a ready engine ({size} MB) and unpacks it into its own folder. Nothing is compiled. Internet is needed. If the download fails, the app asks separately about building from source: that installs MSYS2 and compiles for about an hour.",
+      "zh": "没有引擎。应用会下载已准备好的引擎（{size} MB）并解压到自己的文件夹。不会编译任何内容。需要联网。如果下载失败，应用会单独询问是否从源码构建：那将安装 MSYS2 并编译约一小时。",
+      "ar": "لا يوجد محرّك. سينزّل التطبيق محرّكًا جاهزًا ({size} ميغابايت) ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء. يلزم الإنترنت. إذا فشل التنزيل، يسأل التطبيق منفصلًا عن البناء من المصدر: ذلك يثبّت MSYS2 ويجمّع نحو ساعة.",
+      "es": "No hay motor. La aplicación descarga un motor preparado ({size} MB) y lo descomprime en su propia carpeta. No se compila nada. Hace falta internet. Si la descarga falla, la aplicación pregunta por separado si compilar desde el código fuente: eso instala MSYS2 y compila durante aproximadamente una hora.",
+      "pt": "Não há motor. A aplicação transfere um motor preparado ({size} MB) e descomprime-o na sua própria pasta. Nada é compilado. É preciso internet. Se a transferência falhar, a aplicação pergunta em separado sobre compilar a partir do código-fonte: isso instala o MSYS2 e compila durante cerca de uma hora.",
+      "vi": "Chưa có bộ máy. Ứng dụng sẽ tải bộ máy đã chuẩn bị ({size} MB) và giải nén vào thư mục riêng của nó. Không biên dịch gì. Cần internet. Nếu tải thất bại, ứng dụng sẽ hỏi riêng về việc biên dịch từ mã nguồn: việc đó cài MSYS2 và biên dịch khoảng một giờ."
+    },
+    "Подготовить движок? Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет.": {
+      "en": "Prepare the engine? The app downloads a ready engine ({size} MB) and unpacks it into its own folder. Nothing is compiled. Internet is needed.",
+      "zh": "准备引擎？应用会下载已准备好的引擎（{size} MB）并解压到自己的文件夹。不会编译任何内容。需要联网。",
+      "ar": "تهيئة المحرّك؟ سينزّل التطبيق محرّكًا جاهزًا ({size} ميغابايت) ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء. يلزم الإنترنت.",
+      "es": "¿Preparar el motor? La aplicación descarga un motor preparado ({size} MB) y lo descomprime en su propia carpeta. No se compila nada. Hace falta internet.",
+      "pt": "Preparar o motor? A aplicação transfere um motor preparado ({size} MB) e descomprime-o na sua própria pasta. Nada é compilado. É preciso internet.",
+      "vi": "Chuẩn bị bộ máy? Ứng dụng sẽ tải bộ máy đã chuẩn bị ({size} MB) và giải nén vào thư mục riêng của nó. Không biên dịch gì. Cần internet."
     }
   }
 }
