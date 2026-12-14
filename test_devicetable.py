@@ -118,7 +118,7 @@ class TestChipNames(unittest.TestCase):
     """Every chip name names where it came from, and a name nobody can source stays empty."""
 
     def test_the_names_the_sheet_and_the_table_agree_on(self):
-        for chip, name in (('0x8000', 'A9'), ('0x8003', 'A9'), ('0x8010', 'A10'),
+        for chip, name in (('0x8000', 'A9'), ('0x8003', 'A9'), ('0x8010', 'A10 Fusion'),
                            ('0x8015', 'A11'), ('0x8120', 'A16')):
             entry = devicetable.chip_name(chip)
             self.assertIsNotNone(entry, chip)
@@ -141,12 +141,11 @@ class TestChipNames(unittest.TestCase):
             if entry.get('confirmed'):
                 self.assertIn('theapplewiki.com/wiki/CHIP', entry['source'], chip)
 
-    def test_the_one_name_no_public_table_gives_says_so_on_the_line(self):
-        entry = devicetable.chip_name('0x8160')
-        self.assertEqual(entry['name'], 'A20 Pro')
-        self.assertFalse(entry['confirmed'])
-        self.assertIn('working sheet alone', entry['source'])
-        self.assertIn('0x8150', entry['source'])      # where the public table stops
+    def test_a_name_only_his_sheet_gives_is_not_entered_at_all(self):
+        """His sheet calls 0x8160 'A20 Pro' and marks it Future; no public table names it."""
+        self.assertIsNone(devicetable.chip_name('0x8160'))
+        self.assertEqual(devicetable.by_product('iPhone19,2')['chip_name'], '')
+        self.assertIsNone(devicetable.by_product('iPhone19,2')['chip_name_confirmed'])
 
     def test_a_tag_two_chips_share_keeps_both_names(self):
         self.assertEqual(devicetable.chip_name('0x8140')['name'], 'A18 / A18 Pro')
@@ -167,17 +166,17 @@ class TestChipNames(unittest.TestCase):
 
     def test_the_phones_on_his_bench_are_named(self):
         self.assertEqual(devicetable.by_product('iPhone8,1')['chip_name'], 'A9')
-        self.assertEqual(devicetable.by_product('iPhone9,1')['chip_name'], 'A10')
-        self.assertEqual(devicetable.by_product('iPhone19,2')['chip_name'], 'A20 Pro')
+        self.assertEqual(devicetable.by_product('iPhone9,1')['chip_name'], 'A10 Fusion')
+        self.assertEqual(devicetable.by_product('iPhone19,2')['chip_name'], '')
 
     def test_the_answer_carries_the_source_and_never_a_bare_name(self):
         resolved = iboot.resolve_model('0x8010')
-        self.assertEqual(resolved['apple'][0]['chip_name'], 'A10')
+        self.assertEqual(resolved['apple'][0]['chip_name'], 'A10 Fusion')
         self.assertIn('T8010', resolved['apple'][0]['chip_name_source'])
         self.assertTrue(resolved['apple'][0]['chip_name_confirmed'])
-        unconfirmed = iboot.resolve_model('0x8160')
-        self.assertEqual(unconfirmed['apple'][0]['chip_name'], 'A20 Pro')
-        self.assertFalse(unconfirmed['apple'][0]['chip_name_confirmed'])
+        unnamed = iboot.resolve_model('0x8160')
+        self.assertEqual(unnamed['apple'][0]['chip_name'], '')
+        self.assertIsNone(unnamed['apple'][0]['chip_name_confirmed'])
 
     def test_a_cpid_apple_has_no_model_for_still_carries_its_named_chip(self):
         resolved = iboot.resolve_model('0x8003')
