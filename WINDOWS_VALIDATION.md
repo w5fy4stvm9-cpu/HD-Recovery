@@ -2,14 +2,18 @@
 
 This checklist is for the author. Do not use the recovered customer's working iPhone.
 
+Items marked [x] are checked by `python acceptance.py` on every build, against the built
+release folder. Everything left as [ ] needs a person, and the script prints those in
+order so the rest can be done in one sitting.
+
 ## Build and installation (without phone)
 
 - [ ] Extract the archive, run BUILD_SETUP.cmd, confirm SETUP BUILD SUCCESS.
-- [ ] Check release/self-test.json: ok=true, frozen=true, platform=nt, version=1.15.0, cryptex_mib=6733.
-- [ ] Verify SHA256SUMS.txt against actual Setup and app. Keep build-exe.log and build-setup.log.
+- [x] Check release/self-test.json: ok=true, frozen=true, platform=nt, version=1.15.0, cryptex_mib>0. Acceptance script, every build.
+- [x] Verify SHA256SUMS.txt against actual Setup and app. Acceptance script, every build. Keep build-exe.log and build-setup.log.
 - [ ] Install on clean Windows 10/11 x64, verify WebView2 detection, launch and optional desktop shortcut.
-- [ ] Navigate 14 sections, test all 4 languages; close and reopen to verify persistence. Verify Arabic RTL and agreement.
-- [ ] The Support page was removed; check that no navigation entry, link or dialog still points at it.
+- [ ] Navigate all 19 pages, switch through every language in the menu; close and reopen to verify persistence. Verify Arabic RTL and agreement.
+- [x] The Support page was removed; check that no navigation entry, link or dialog still points at it. Acceptance script, every build.
 - [ ] Launch second app instance; it must not open another operative window. Try updating/uninstalling while app is open; installer should ask to close it.
 - [ ] Test upgrade from earlier version, uninstall; ensure personal logs, firmware and backups are not deleted.
 

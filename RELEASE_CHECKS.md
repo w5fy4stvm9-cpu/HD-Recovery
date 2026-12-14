@@ -2,6 +2,10 @@
 
 ## 1.15.0 — an update badge that a forged release cannot earn
 
+- The engine archive is reproducible byte for byte and two builds are compared on every
+  nightly. The application exe is not claimed to be reproducible: PyInstaller output
+  embeds a build stamp, so two builds of the same source differ in bytes. Its integrity
+  is covered by the signed checksums, not by a reproduction claim.
 - 352 source unittest tests passed on Linux: the 1.11.13 set plus the checks that keep
   every returned sentence in the catalogue, the errors page answering a query that matches
   nothing, an iBoot code read as decimal with a 0x value refused, the Apple table carrying

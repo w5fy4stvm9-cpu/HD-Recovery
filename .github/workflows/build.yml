@@ -63,6 +63,15 @@ jobs:
           .\.build-venv\Scripts\python.exe test_ui.py
           if ($LASTEXITCODE -ne 0) { throw "test_ui failed" }
 
+      # The Windows-only calls the Linux suite cannot make: the COM port list from the
+      # registry, the USB walk that names the adapter behind each port, and a port open
+      # that must fail with the honest reason. No phone and no adapter needed.
+      - name: Windows-only smoke path
+        shell: pwsh
+        run: |
+          .\.build-venv\Scripts\python.exe smoke_windows.py
+          if ($LASTEXITCODE -ne 0) { throw "the Windows-only smoke path failed" }
+
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
 
@@ -128,6 +137,19 @@ jobs:
             "exists=false" >> $env:GITHUB_OUTPUT
           }
           "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      # The half of the Windows acceptance checklist that a machine can answer, run
+      # against the folder that is about to be published: the packaged self-test, the
+      # checksums against the real files, the interface and the language catalogue.
+      # The rest of the checklist needs a person and the script prints it in order.
+      - name: Acceptance checks on the built release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python acceptance.py release
+          if ($LASTEXITCODE -ne 0) { throw "an automatic acceptance check failed" }
 
       - name: Fetch the engine payload this run built
         if: github.ref == 'refs/heads/main'
@@ -234,31 +256,13 @@ jobs:
             Write-Error "Release $tag exists without its tag. Nothing was published; look at the release by hand before retrying."
             exit 1
           }
-          # The notes live in a file so the Arabic needs no escaping in PowerShell.
-          $notes = @'
-          Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. SHA256SUMS.txt is signed: verify it with minisign -Vm SHA256SUMS.txt -p hd-recovery.pub.
-
-          - The update badge now has to be earned. Before the app says a newer version exists, it fetches that release's SHA256SUMS.txt and its signature and checks them against the keys built into the program. An unsigned release, a wrongly signed one, or tampered checksums produce no badge and no message at launch.
-          - The badge names the version it found, and nothing else. The release address is in its tooltip and on the Updates page, which keeps the button that opens the release page.
-          - The Updates page says which key signed the release it is offering, so a release signed by the standby key during a rotation is visible as such.
-          - A newer release that fails the signature check is named as such on the Updates page instead of being reported as "up to date".
-          - The check itself is one listing, and only when a release is actually newer, two small files. The app still never downloads and never installs anything.
-          - The checkbox for turning the check off now sits on its own line, instead of sharing a row with a button.
-
-          Hamedo dev · حميدو ديف
-
-          هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt، وهي موقّعة: تحقّق منها بـ minisign -Vm SHA256SUMS.txt -p hd-recovery.pub.
-
-          - شارة التحديث يجب أن تُستحقّ الآن. قبل أن يقول البرنامج إن هناك إصدارًا أحدث، ينزّل ملف SHA256SUMS.txt لذلك الإصدار وتوقيعه ويتحقّق منهما بالمفاتيح المضمّنة في البرنامج. الإصدار غير الموقّع، أو الموقّع بمفتاح غريب، أو بملف مجموعات مُعدَّل، لا يُنتج شارة ولا رسالة عند التشغيل.
-          - الشارة تذكر رقم الإصدار الذي وجدته ولا شيء غيره. عنوان صفحة الإصدار في التلميح وعلى صفحة التحديثات، التي تحتفظ بزر فتح صفحة الإصدار.
-          - صفحة التحديثات تقول أي مفتاح وقّع الإصدار المعروض، فيظهر الإصدار الموقّع بالمفتاح الاحتياطي أثناء تدوير المفاتيح على أنه كذلك.
-          - الإصدار الأحدث الذي يفشل في فحص التوقيع يُذكر بذلك على صفحة التحديثات، بدل أن يُقال إن النسخة محدّثة.
-          - الفحص نفسه طلب واحد لقائمة الإصدارات، وملفّان صغيران فقط عندما يكون الإصدار أحدث فعلًا. والبرنامج ما زال لا ينزّل ولا يثبّت شيئًا.
-          - مربّع تعطيل الفحص أصبح في سطر مستقل بدل أن يشارك سطرًا مع زر.
-
-          Hamedo dev · حميدو ديف
-          '@
-          Set-Content -Path release/notes.md -Value $notes -Encoding utf8
+          # The notes are composed, not written here: the English bullets come from
+          # CHANGELOG.md for this exact version, the Arabic from release-notes.ar.md, and
+          # release_notes.py refuses to produce anything when the changelog has no entry
+          # for the version being cut. That is what stops a release shipping the previous
+          # version's notes, which happened once and would have happened again.
+          python release_notes.py '${{ steps.version.outputs.version }}' CHANGELOG.md release/notes.md
+          if ($LASTEXITCODE -ne 0) { throw "the release notes could not be composed" }
           # A release cut by hand is a prerelease unless the caller says otherwise: a
           # release missing its engine payload looks normal until a technician presses
           # Prepare, so the public "latest" is only set after the assets are checked.
