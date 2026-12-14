@@ -40,9 +40,13 @@ jobs:
         run: |
           $p = 'frs/CMakeLists.txt'
           $s = Get-Content $p -Raw
-          $before = $s
-          $s = $s -replace '(?m)^(\s*set\(PROJECT_C_FLAGS ")-arch \$\{ARCH\} ', '$1'
-          if ($s -eq $before) { throw "the MSYS branch no longer starts with -arch; re-read the file before patching" }
+          # The MSYS line is the only one that carries -fPIC, so this replaces exactly
+          # that line and leaves the Darwin and Linux branches alone.
+          $before = 'set(PROJECT_C_FLAGS "-arch ${ARCH} -Wl,--allow-multiple-definition -pthread -fPIC'
+          $after  = 'set(PROJECT_C_FLAGS "-Wl,--allow-multiple-definition -pthread -fPIC'
+          if (-not $s.Contains($before)) { throw "the MSYS flags line is not the one this spike expects; re-read CMakeLists.txt before patching" }
+          $s = $s.Replace($before, $after)
+          Set-Content -Path $p -Value $s -Encoding utf8
           Set-Content -Path $p -Value $s -Encoding utf8
           Select-String -Path $p -Pattern 'PROJECT_C_FLAGS "' | ForEach-Object { $_.Line.Trim() }
 
