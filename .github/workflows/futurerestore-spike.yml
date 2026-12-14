@@ -20,13 +20,16 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
 
-      # Pinned: v189, 3786d4cd230b. A moving master would make the answer expire.
+      # Pinned: main at 22a5d89bdec6e1c441012d63822184c93530b7e5. The newest tag,
+      # v189, is from 2021 and is an autotools tree with no CMakeLists.txt at all;
+      # the CMake build lives on main, so the first spike run pinned the wrong tree
+      # and stopped before it built anything.
       - name: Fetch futurerestore with its submodules
         shell: pwsh
         run: |
           git clone --filter=blob:none https://github.com/futurerestore/futurerestore.git frs
           cd frs
-          git checkout 3786d4cd230b
+          git checkout 22a5d89bdec6e1c441012d63822184c93530b7e5
           git submodule update --init --recursive
           Write-Host "futurerestore $(git rev-parse HEAD)"
           Write-Host "idevicerestore $((git -C external/idevicerestore rev-parse HEAD))"
