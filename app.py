@@ -230,9 +230,12 @@ class Studio:
                 def progress(info):
                     with self._lock:self._engine_progress={**info,'state':'running'}
                 count=None
+                # The checksums name the engine's hash, so they are checked against the
+                # release signature before the download is measured against them.
+                signed_sums,_role=x.verified_latest_sums()
                 for attempt in (1,2,3):
                     try:
-                        count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress);break
+                        count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress,sums_text=signed_sums);break
                     except Exception as error:
                         if attempt==3:raise
                         # GitHub serves a cached 404 at releases/latest for a few minutes after
@@ -451,12 +454,12 @@ class Studio:
         p=Path(path);name=p.name
         with self._lock:tag=(self._tools.get('updates') or {}).get('latest')
         if not isinstance(tag,str) or not re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag):tag='v'+c.VERSION
-        try:text=x.release_sums(tag)
+        try:text,signed_by=x.verified_release_sums(tag)
         except Exception as exc:return {'ok':False,'error':self._tr('Не удалось получить список контрольных сумм')+': '+str(exc)[:200]}
         expected=x.sums_entry(text,name);actual=c.sha(p)
-        if not expected:return {'ok':True,'match':False,'listed':False,'file':name,'actual':actual,'note':self._tr('Файл не указан в списке контрольных сумм')}
+        if not expected:return {'ok':True,'match':False,'listed':False,'file':name,'actual':actual,'signed_by':signed_by,'note':self._tr('Файл не указан в списке контрольных сумм')}
         match=expected==actual
-        return {'ok':True,'match':match,'listed':True,'file':name,'expected':expected,'actual':actual,'note':self._tr('Хэш совпадает с опубликованным' if match else 'Хэш не совпадает')}
+        return {'ok':True,'match':match,'listed':True,'file':name,'expected':expected,'actual':actual,'signed_by':signed_by,'note':self._tr('Хэш совпадает с опубликованным' if match else 'Хэш не совпадает')}
     def panic_previous(self):
         """The next older report from the last copy, analyzed the same way. Read only."""
         with self._lock:

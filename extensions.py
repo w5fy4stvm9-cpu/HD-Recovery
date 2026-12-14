@@ -3,6 +3,7 @@ import re, json, os, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfi
 from pathlib import Path
 from datetime import datetime
 import core as c
+import minisign, signing
 import panicheader
 import panicsensors
 import devicetable, panic_terms
@@ -489,7 +490,7 @@ def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
     total as None, and the caller must show bytes rather than invent a percentage.
     """
     c.require(bool(re.fullmatch(r'[\w.-]+/[\w.-]+',repo or '')),t('Не настроен репозиторий выпусков.'))
-    base='https://github.com/'+repo+'/releases/latest/download/'
+    base='https://github.com/'+c.OFFICIAL_REPO+'/releases/latest/download/'
     def report(phase,done=0,total=None,**extra):
         if progress:
             progress({'phase':phase,'done':done,'total':total,**extra})
@@ -549,12 +550,54 @@ def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
 def release_sums(tag):
     """The published checksums for one release tag. Small, read-only, no installer download."""
     c.require(isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag),t('Неожиданный номер версии.'))
-    url='https://github.com/'+repo+'/releases/download/'+tag+'/SHA256SUMS.txt'
+    url='https://github.com/'+c.OFFICIAL_REPO+'/releases/download/'+tag+'/SHA256SUMS.txt'
     req=urllib.request.Request(url,headers={'User-Agent':c.USER_AGENT})
     with urllib.request.urlopen(req,timeout=20) as response:
         raw=response.read(64*1024+1)
     c.require(len(raw)<=64*1024,t('Файл контрольных сумм слишком большой.'))
     return raw.decode('utf-8','replace')
+
+SUMS_SIGNATURE_ASSET='SHA256SUMS.txt.minisig'
+PUBLIC_KEY_ASSET='hd-recovery.pub'
+
+def _fetch_small(url,limit):
+    req=urllib.request.Request(url,headers={'User-Agent':c.USER_AGENT})
+    with urllib.request.urlopen(req,timeout=20) as response:
+        raw=response.read(limit+1)
+    c.require(len(raw)<=limit,t('Файл контрольных сумм слишком большой.'))
+    return raw
+
+def release_sums_signature(tag):
+    """The published minisign signature for the checksums of one release tag."""
+    c.require(isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag),t('Неожиданный номер версии.'))
+    url='https://github.com/'+c.OFFICIAL_REPO+'/releases/download/'+tag+'/'+SUMS_SIGNATURE_ASSET
+    return _fetch_small(url,8*1024).decode('utf-8','replace')
+
+def verified_sums(text,signature_text,key_set_path=None):
+    """Check the release signature over a checksums file.
+
+    Returns (text, role) where role says which embedded or adopted key signed it.
+    The checksums are what name the hash of every asset, so nothing that comes
+    out of them is trusted until this passes.
+    """
+    key_set=signing.load_key_set(key_set_path or (c.DATA/'release-keys.json'))
+    try:
+        signature=minisign.Signature.from_text(signature_text,'signature of SHA256SUMS.txt')
+        role,key=signing.verify_manifest(text.encode('utf-8'),signature,key_set)
+    except (minisign.MinisignError,signing.SigningError) as exc:
+        c.require(False,t('Не удалось получить список контрольных сумм')+': '+str(exc)[:200])
+    return text,role
+
+def verified_release_sums(tag,key_set_path=None):
+    """The published checksums for one tag, after the release signature checks out."""
+    return verified_sums(release_sums(tag),release_sums_signature(tag),key_set_path)
+
+def verified_latest_sums(key_set_path=None):
+    """The same check against releases/latest, for the engine the app downloads."""
+    base='https://github.com/'+repo+'/releases/latest/download/'
+    text=_fetch_small(base+'SHA256SUMS.txt',64*1024).decode('utf-8','replace')
+    signature_text=_fetch_small(base+SUMS_SIGNATURE_ASSET,8*1024).decode('utf-8','replace')
+    return verified_sums(text,signature_text,key_set_path)
 
 def sums_entry(text,name):
     """The published digest for one file name, or None. sha256sum output: <hex> <name>, star form allowed."""
