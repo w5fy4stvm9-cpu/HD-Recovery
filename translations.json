@@ -448,7 +448,6 @@
       "pt": "O próprio iOS mostra se as peças são originais: Ajustes → Geral → Sobre → Histórico de peças e serviços; este programa não lê essa tela.",
       "vi": "Chính iOS hiển thị linh kiện có phải hàng zin hay không: Cài đặt → Cài đặt chung → Giới thiệu → Lịch sử linh kiện và dịch vụ; chương trình này không đọc màn hình đó."
     },
-
     "Телефон не сообщил серийные номера этих деталей: {parts}.": {
       "ru": "Телефон не сообщил серийные номера этих деталей: {parts}.",
       "en": "The phone did not report serial numbers for these parts: {parts}.",
@@ -12755,6 +12754,14 @@
       "es": "Los números de serie de las piezas que informa el propio teléfono",
       "pt": "Os números de série das peças que o próprio telefone informa",
       "vi": "Số sê-ri linh kiện do chính máy báo"
+    },
+    "Кнопка работает в обычном режиме: переведите телефон в Normal и нажмите снова.": {
+      "en": "This button works in Normal mode: put the phone in Normal and press it again.",
+      "zh": "此按钮在正常模式下工作：请将手机切换到正常模式后再次按下。",
+      "ar": "هذا الزر يعمل في الوضع العادي: انقل الهاتف إلى الوضع العادي ثم اضغطه مرة أخرى.",
+      "es": "Este botón funciona en modo Normal: pon el teléfono en Normal y vuelve a pulsarlo.",
+      "pt": "Este botão funciona no modo Normal: coloque o telefone em Normal e pressione de novo.",
+      "vi": "Nút này chỉ chạy ở chế độ Normal: đưa điện thoại về Normal rồi nhấn lại."
     }
   }
 }
