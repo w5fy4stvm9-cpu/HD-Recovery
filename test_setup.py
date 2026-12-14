@@ -223,8 +223,9 @@ class TestTheAdviceMatchesTheFailure(unittest.TestCase):
                     'и нажмите «Подготовить / проверить» ещё раз.')
         self.assertIn(verify, cat.strings)
         self.assertIn(download, cat.strings)
-        self.assertNotIn('подключение', cat.strings[verify]['ru'])
-        self.assertNotIn('сумм', cat.strings[download]['ru'])
+        # The source text is the key, so the Russian wording is the key itself.
+        self.assertNotIn('подключение', verify)
+        self.assertIn('подключение', download)
         for key in (verify, download):
             for code in ('en', 'zh', 'ar', 'es', 'pt', 'vi'):
                 self.assertTrue(cat.strings[key].get(code), (key[:40], code))
