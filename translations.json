@@ -11427,6 +11427,30 @@
       "es": "Compilando el motor desde el código fuente",
       "pt": "A compilar o motor a partir do código-fonte",
       "vi": "Đang biên dịch bộ máy từ mã nguồn"
+    },
+    "Остановилось на этапе «Скачиваем готовый движок»: {error}. Проверьте подключение и нажмите «Подготовить / проверить» ещё раз.": {
+      "en": "It stopped while downloading the engine: {error}. Check the connection, then press \"Prepare / check\" again.",
+      "zh": "在下载引擎时停止：{error}。请检查网络连接，然后再次按“准备 / 检查”。",
+      "ar": "توقف أثناء تنزيل المحرّك: {error}. تحقّق من الاتصال ثم اضغط «تهيئة / تحقّق» مرة أخرى.",
+      "es": "Se detuvo al descargar el motor: {error}. Revise la conexión y pulse «Preparar / comprobar» otra vez.",
+      "pt": "Parou a transferir o motor: {error}. Verifique a ligação e pressione «Preparar / verificar» novamente.",
+      "vi": "Dừng khi tải bộ máy: {error}. Hãy kiểm tra kết nối rồi nhấn «Chuẩn bị / kiểm tra» lần nữa."
+    },
+    "Остановилось на этапе «Проверяем контрольную сумму»: {error}. Скачанный файл не совпал с опубликованной суммой. Повторите загрузку, а если это повторяется, файл в выпуске не тот, что обещан, и его нельзя использовать.": {
+      "en": "It stopped while checking the checksum: {error}. The downloaded file does not match the published checksum. Download it again, and if that keeps happening the file in the release is not the one that was promised and must not be used.",
+      "zh": "在校验校验和时停止：{error}。下载的文件与公布的校验和不一致。请重新下载；如果反复出现，则发布中的文件并非所承诺的文件，不可使用。",
+      "ar": "توقف عند التحقق من البصمة: {error}. الملف المنزّل لا يطابق البصمة المنشورة. أعد التنزيل، وإذا تكرر ذلك فالملف في الإصدار ليس الموعود به ولا يجوز استخدامه.",
+      "es": "Se detuvo al comprobar la suma: {error}. El archivo descargado no coincide con la suma publicada. Descárguelo otra vez y, si se repite, el archivo del release no es el prometido y no debe usarse.",
+      "pt": "Parou ao verificar a soma: {error}. O ficheiro transferido não corresponde à soma publicada. Transfira-o de novo e, se se repetir, o ficheiro do lançamento não é o prometido e não deve ser usado.",
+      "vi": "Dừng khi kiểm tra mã băm: {error}. Tệp đã tải không khớp với mã băm công bố. Hãy tải lại; nếu vẫn lặp lại thì tệp trong bản phát hành không phải tệp đã cam kết và không được dùng."
+    },
+    "Остановилось на этапе «Распаковка»: {error}. Повторите загрузку, а если это повторяется, архив в выпуске повреждён.": {
+      "en": "It stopped while unpacking: {error}. Download it again, and if that keeps happening the archive in the release is damaged.",
+      "zh": "在解压时停止：{error}。请重新下载；如果反复出现，则发布中的压缩包已损坏。",
+      "ar": "توقف عند فكّ الضغط: {error}. أعد التنزيل، وإذا تكرر ذلك فأرشيف الإصدار تالف.",
+      "es": "Se detuvo al descomprimir: {error}. Descárguelo otra vez y, si se repite, el archivo del release está dañado.",
+      "pt": "Parou a descomprimir: {error}. Transfira-o de novo e, se se repetir, o arquivo do lançamento está danificado.",
+      "vi": "Dừng khi giải nén: {error}. Hãy tải lại; nếu vẫn lặp lại thì tệp nén trong bản phát hành bị hỏng."
     }
   }
 }

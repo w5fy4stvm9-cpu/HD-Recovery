@@ -208,3 +208,23 @@ class TestTheBuildIsNeverEnteredByItself(SetupBase):
         result = self.studio.action('build_engine')
         self.assertEqual(result, {'ok': False})
         self.assertEqual(len(self.spawns), before)
+
+
+class TestTheAdviceMatchesTheFailure(unittest.TestCase):
+    """A checksum mismatch must not send a technician to test a cable."""
+
+    def test_each_phase_has_its_own_advice(self):
+        import i18n
+        cat = i18n.catalog()
+        verify = ('Остановилось на этапе «Проверяем контрольную сумму»: {error}. Скачанный файл не совпал '
+                  'с опубликованной суммой. Повторите загрузку, а если это повторяется, файл в выпуске '
+                  'не тот, что обещан, и его нельзя использовать.')
+        download = ('Остановилось на этапе «Скачиваем готовый движок»: {error}. Проверьте подключение '
+                    'и нажмите «Подготовить / проверить» ещё раз.')
+        self.assertIn(verify, cat.strings)
+        self.assertIn(download, cat.strings)
+        self.assertNotIn('подключение', cat.strings[verify]['ru'])
+        self.assertNotIn('сумм', cat.strings[download]['ru'])
+        for key in (verify, download):
+            for code in ('en', 'zh', 'ar', 'es', 'pt', 'vi'):
+                self.assertTrue(cat.strings[key].get(code), (key[:40], code))

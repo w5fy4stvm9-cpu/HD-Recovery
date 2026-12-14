@@ -356,17 +356,19 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - Preparing the engine twice no longer tries to compile anything. The first press downloaded and unpacked the ready engine; the second press read a missing optional tool as a reason to start a source build, and on a machine without the toolchain it ended in a raw Windows error. The engine's own state now decides: a ready engine is never rebuilt, and the download is only followed by the source build when the engine itself is unusable.
-          - A configured engine folder that no longer holds an engine gives way to the engine the app downloaded. The app adopts its own verified folder, says so in one line, and every later step runs from there, so an old path from an earlier install cannot hide a good engine.
-          - A program that cannot be started is named in a sentence, in the technician's language, instead of a [WinError 2] line in the log.
-          - The Apps page says why it cannot list apps: ideviceinstaller is GPL-2.0 while the engine is LGPL, so this build does not ship it, and the page says the engine itself is ready.
+          - Preparing the engine now shows what it is doing: bytes downloaded of the total, a percentage when the server states a size, and the phase it is in, downloading, checking the checksum or unpacking. A server that sends no size gets bytes and no invented percentage. The line stays on the page after it finishes.
+          - A failed download is drawn in red, names the phase it stopped in, and gives advice that matches that phase: a connection check for a download that never started, a repeat download for a checksum that does not match.
+          - A folder that holds engine files but does not verify is downloaded over, not compiled. The app repairs its own payload.
+          - The build from source is never entered by itself. It appears as a button only when the download could not happen, and pressing it first asks: it installs MSYS2 through winget, downloads the source, takes about an hour, and the phone should be disconnected while it builds. Nothing starts until the technician says yes.
+          - The Settings paragraph follows the progress line, so the card cannot say there is no engine under a bar that has just finished.
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - تجهيز المحرّك مرتين لم يبقَ يحاول تجميع أي شيء. الضغطة الأولى نزّلت المحرّك الجاهز وفكّت ضغطه؛ والضغطة الثانية قرأت غياب أداة اختيارية كسبب لبدء بناء من المصدر، وانتهت على جهاز بلا أدوات البناء بخطأ Windows خام. الآن حالة المحرّك نفسه هي التي تقرّر: المحرّك الجاهز لا يُعاد بناؤه أبدًا، والبناء من المصدر لا يأتي بعد التنزيل إلا إذا كان المحرّك نفسه غير صالح.
-          - مجلد المحرّك المضبوط الذي لم يبقَ فيه محرّك يفسح المجال للمحرّك الذي نزّله التطبيق. يتبنّى التطبيق مجلده المتحقَّق منه، ويقول ذلك في سطر واحد، وكل خطوة بعده تعمل منه، فلا يخفي مسار قديم من تثبيت سابق محرّكًا سليمًا.
-          - البرنامج الذي لا يمكن تشغيله يُسمّى في جملة بلغة الفني، لا في سطر [WinError 2] داخل السجل.
-          - صفحة التطبيقات تقول لماذا لا تستطيع سرد التطبيقات: ideviceinstaller تحت GPL-2.0 بينما المحرّك تحت LGPL، لذلك لا يتضمنه هذا الإصدار، وتقول الصفحة إن المحرّك نفسه جاهز.
+          - تجهيز المحرّك صار يُظهر ما يفعله: البايتات المنزّلة من الإجمالي، ونسبة مئوية عندما يذكر الخادم الحجم، والمرحلة التي هو فيها: التنزيل أو التحقق من البصمة أو فكّ الضغط. وإذا لم يذكر الخادم حجمًا تُعرض البايتات دون نسبة مُختلقة. ويبقى السطر على الصفحة بعد الانتهاء.
+          - التنزيل الفاشل يُرسم بالأحمر، ويسمّي المرحلة التي توقف فيها، ويعطي نصيحة تناسب تلك المرحلة: فحص الاتصال إذا لم يبدأ التنزيل، وإعادة التنزيل إذا لم تطابق البصمة.
+          - المجلد الذي يحتوي ملفات محرّك لكنه لا يجتاز التحقق يُنزَّل من جديد بدل أن يُبنى. التطبيق يصلح حمولته بنفسه.
+          - البناء من المصدر لا يبدأ من تلقاء نفسه أبدًا. يظهر كزر فقط عندما يتعذّر التنزيل، والضغط عليه يسأل أولًا: يثبّت MSYS2 عبر winget، وينزّل المصدر، ويستغرق نحو ساعة، ويُفضّل فصل الهاتف أثناء البناء. لا شيء يبدأ قبل موافقة الفني.
+          - فقرة صفحة الإعدادات تتبع سطر التقدّم، فلا يمكن أن تقول البطاقة إنه لا يوجد محرّك تحت شريط انتهى للتو.
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
           # A release cut by hand is a prerelease unless the caller says otherwise: a
