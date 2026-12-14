@@ -75,6 +75,25 @@ class Comparing(unittest.TestCase):
         self.assertEqual(result['battery']['before'], 'F5D1234567890')
         self.assertEqual(result['screen']['state'], 'same')
 
+    def test_a_changed_part_carries_the_serial_it_changed_from(self):
+        """The row prints the old serial, so a change is visible without a second visit."""
+        values = parts.parse(SERIALS)
+        previous = {'seen': '2026-12-01T10:00:00+02:00',
+                    'last': '2026-12-10T18:30:00+02:00',
+                    'serials': {part: values.get(key) for part, key in parts.PARTS}}
+        values['BatterySerialNumber'] = 'F5D9999999999'
+        result = parts.compare(values, previous)
+        self.assertEqual(result['battery']['state'], 'changed')
+        self.assertEqual(result['battery']['before'], 'F5D1234567890')
+        # The serials compared are the last visit's, so the date printed beside the old
+        # serial has to be that visit's, not the first time this phone was on the bench.
+        self.assertEqual(result['battery']['when'], '2026-12-10T18:30:00+02:00')
+
+    def test_a_record_without_a_last_visit_falls_back_to_the_first_date(self):
+        previous = {'seen': '2026-12-01T10:00:00+02:00', 'serials': {'battery': 'F5D1'}}
+        result = parts.compare({'BatterySerialNumber': 'F5D2'}, previous)
+        self.assertEqual(result['battery']['when'], '2026-12-01T10:00:00+02:00')
+
     def test_a_part_the_phone_stopped_reporting_keeps_what_we_saw(self):
         previous = {'seen': '2026-12-01T10:00:00+02:00', 'serials': {'battery': 'F5D1'}}
         result = parts.compare({}, previous)
