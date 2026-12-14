@@ -29,12 +29,24 @@ installer on its own.
 | role | key id | state |
 | --- | --- | --- |
 | primary | `C39E1E2D27E2CB19` | in use since 2026-12-14 |
-| standby | none | not generated yet |
+| standby | `5F7ED70D472ED3C0` | in use since 2026-12-14, signs nothing yet |
 
-The private half of the release key exists in exactly one place: the encrypted
-`MINISIGN_SECRET_KEY` Actions secret of this repository, which only the publish
-job can read. It is not in this repository, not in any branch, and not in any
-build output. A second encrypted copy is kept in the owner's Drive.
+Neither private key is in this repository, in any branch, in any build output,
+or in any log.
+
+The primary private key exists as the encrypted `MINISIGN_SECRET_KEY` Actions
+secret of this repository, which only the publish job can read, plus one
+encrypted archive in the owner's Drive.
+
+The standby private key is deliberately **not** in CI. It exists in two places
+only: the owner's password vault and one encrypted archive in the same Drive
+folder as the primary backup. If it were also an Actions secret, a compromise
+of the build environment would hand over both halves of the key set and the
+rotation guard below would protect nothing.
+
+What that means in practice: **a rotation cannot be performed from CI alone.**
+It needs the standby private key restored from the vault, which happens with
+the owner's approval, on a machine he controls. That is the intent, not a gap.
 
 **Rotation.** A release signed with the standby key must also carry a new key
 set: `hd-recovery-keys.txt` (a new primary followed by a new standby) and

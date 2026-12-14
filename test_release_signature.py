@@ -128,11 +128,11 @@ class VerifyReleaseScript(unittest.TestCase):
     def test_no_arguments_prints_usage(self):
         self.assertEqual(verify_release.main([]), 2)
 
-    def test_the_key_set_gate_fails_while_there_is_no_standby(self):
-        # the embedded set has a primary only, so publishing is blocked on purpose
-        with self.assertRaises(signing.SigningError) as ctx:
-            verify_release.main([str(self.path), "--require-key-set"])
-        self.assertIn("standby", str(ctx.exception))
+    def test_the_key_set_gate_passes_with_both_embedded_keys(self):
+        # the gate only refuses when a key is missing; with both present it gets
+        # past the gate and fails later, on the signature of this test file
+        self.assertEqual(verify_release.main([str(self.path), "--require-key-set"]), 1)
+        signing.require_complete_key_set(signing.embedded_key_set())
 
 
 if __name__ == "__main__":

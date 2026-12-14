@@ -37,9 +37,15 @@ class EmbeddedKeys(unittest.TestCase):
         self.assertEqual(key_set.primary.key_id.hex(), "19cbe2272d1e9ec3")
         self.assertEqual(key_set.primary.tag, b"Ed")
 
-    def test_there_is_no_standby_yet_and_that_fails_loudly(self):
+    def test_the_embedded_set_is_a_primary_and_a_standby(self):
         key_set = signing.embedded_key_set()
-        self.assertIsNone(key_set.standby)
+        self.assertEqual(key_set.primary.key_id.hex(), "19cbe2272d1e9ec3")
+        self.assertEqual(key_set.standby.key_id.hex(), "c0d32e470dd77e5f")
+        self.assertNotEqual(key_set.primary.key_id, key_set.standby.key_id)
+        self.assertTrue(signing.require_complete_key_set(key_set))
+
+    def test_an_incomplete_set_still_fails_loudly(self):
+        key_set = signing.KeySet(signing.embedded_key_set().primary, None)
         with self.assertRaises(signing.SigningError) as ctx:
             signing.require_complete_key_set(key_set)
         self.assertIn("standby", str(ctx.exception))

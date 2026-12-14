@@ -26,9 +26,14 @@ EMBEDDED_PRIMARY_TEXT = (
     "RWQZy+InLR6ew8bFltFpxeTip7TAShHDAcy5IeoHlnJtR3S+BC+N3gcS\n"
 )
 
-# Empty on purpose: the standby pair has not been generated yet, and a
-# placeholder that parsed would be worse than an obvious absence.
-EMBEDDED_STANDBY_TEXT = ""
+# The standby half of the set. Its private key is deliberately NOT in CI: it
+# exists only in the vault and in an encrypted archive, so a compromise of the
+# build environment cannot hand over both halves and the rotation guard keeps
+# its meaning. Rotating therefore needs a person to restore it, by design.
+EMBEDDED_STANDBY_TEXT = (
+    "untrusted comment: minisign public key 5F7ED70D472ED3C0\n"
+    "RWTA0y5HDdd+XzOdLjly0yYwXRQcEhmslb7PIjvGO38VpB6+9R6EToR0\n"
+)
 
 PRIMARY = "primary"
 STANDBY = "standby"
