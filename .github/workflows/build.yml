@@ -356,19 +356,19 @@ jobs:
           $notes = @'
           Windows 10/11 64-bit. Run HDRecovery_Setup.exe to install, or use HDRecovery.exe as a portable build. Verify the download against SHA256SUMS.txt. The installer is unsigned, so Windows SmartScreen may warn on first run.
 
-          - A phone in Normal mode is now read, not just named. The device card shows the model, the identifier Apple uses, the chip, the iOS version and build, the serial number, the storage, the battery level and the UDID, read from the phone through the engine that ships with the app.
-          - The name comes from a table with a source you can check: ipsw.me's device list, read on 14 December 2026, cross-checked against Apple's own identify page for iPhone 8, X, XR, 12, 13, 15 and 16e. Names are kept as the source writes them, so a row can read "iPhone X (Global)", which is a parts distinction and not noise. A model the table does not carry shows its identifier and chip with no name at all, never a name guessed from the pattern.
-          - The read happens once, when the phone or the mode it is in changes, and never while a restore or another job is running.
-          - An untrusted phone gets its own sentence: unlock it and press Trust in the prompt on its screen. Every row stays on the card with a dash, so the card says what it is waiting for instead of showing an empty panel. A field the phone does not report is a dash as well, and the card says that some fields were not reported.
-          - The battery cycle count is shown as a dash because the engine does not report it; it is not taken from anywhere else.
+          - An iBoot console over USB. A phone in Recovery or DFU can be given one command at a time and the phone's own answer is printed under it, word for word. bgcolor, bootx, devicetree, ramdisk, setpicture, reboot and reset are offered as buttons that fill the field; any other line can be typed. The phone decides what it accepts in the mode it is in, so a refusal appears as the phone wrote it instead of being hidden.
+          - The console says when there is nothing to send to. With no phone found, or a phone that is not in Recovery or DFU, the panel names the mode it sees and Send stays disabled, so no command is held for a phone that may not be there. What was sent and answered stays on screen, the last forty exchanges of it, until Clear empties it.
+          - This is the USB console only. It is not the box's UART or syscfg path, and the panel says so in one sentence instead of implying more.
+          - The device card carries a drawing of the phone that follows the state the program actually observes: no device, connecting, recovery, DFU, normal. The drawings are ours, drawn for this app.
+          - The state label under the drawing stays in English in every language build: "No device", "Connecting", "Recovery Mode", "DFU Mode", "Normal Mode". It is the name of the mode, so it is not translated. The rest of the interface is translated as before, Arabic and Russian included, with the same right-to-left handling.
 
           هذه النسخة تعمل على Windows 10/11 بنسخة 64 بت. شغّل HDRecovery_Setup.exe للتثبيت، أو استخدم HDRecovery.exe كنسخة محمولة. تحقّق من التنزيل مقابل SHA256SUMS.txt. المثبّت غير موقّع، لذلك قد يُظهر SmartScreen تحذيرًا عند أول تشغيل.
 
-          - الهاتف في الوضع العادي صار يُقرأ لا يُسمّى فقط. تعرض بطاقة الجهاز الطراز، والمعرّف الذي تستخدمه Apple، والشريحة، وإصدار iOS والبنية، والرقم التسلسلي، والسعة، ومستوى البطارية، وUDID، مقروءة من الهاتف عبر المحرّك الذي يأتي مع التطبيق.
-          - الاسم يأتي من جدول له مصدر يمكن التحقق منه: قائمة أجهزة ipsw.me، مقروءة في 14 ديسمبر 2026، ومقارَنة مع صفحة Apple الرسمية للتعريف عن iPhone 8 وX وXR و12 و13 و15 و16e. الأسماء تُترك كما يكتبها المصدر، لذلك قد يظهر صف مثل "iPhone X (Global)"، وهو تمييز يخصّ قطع الغيار وليس حشوًا. والطراز غير الموجود في الجدول يظهر بمعرّفه وشريحته دون اسم، ولا يُخمَّن الاسم من النمط أبدًا.
-          - القراءة تحدث مرة واحدة، عندما يتغير الهاتف أو الوضع الذي هو فيه، ولا تحدث أبدًا أثناء استعادة أو عملية أخرى.
-          - الهاتف غير الموثوق له جملة خاصة: أزل قفل الشاشة واضغط «الثقة» في الطلب الظاهر عليها. وتبقى كل الصفوف على البطاقة بشرطة، فتقول البطاقة ما تنتظره بدل أن تظهر فارغة. وأي حقل لا يبلّغ عنه الهاتف يظهر بشرطة أيضًا، وتقول البطاقة إن بعض الحقول لم تُبلَّغ.
-          - دورات البطارية تظهر بشرطة لأن المحرّك لا يبلّغ عنها؛ ولا تُؤخذ من أي مكان آخر.
+          - كونسول iBoot عبر USB. الهاتف في وضع Recovery أو DFU يمكن إرسال أمر واحد إليه في كل مرة، ويُطبع جواب الهاتف نفسه تحته كما كتبه. والأوامر bgcolor وbootx وdevicetree وramdisk وsetpicture وreboot وreset معروضة كأزرار تملأ الحقل، ويمكن كتابة أي سطر آخر. والهاتف هو الذي يقرّر ما يقبله في وضعه، لذلك يظهر الرفض كما كتبه الهاتف ولا يُخفى.
+          - الكونسول يقول عندما لا يكون هناك ما يُرسل إليه. إذا لم يُعثر على هاتف، أو كان الهاتف ليس في وضع Recovery أو DFU، يذكر اللوح الوضع الذي يراه ويبقى زر الإرسال معطّلًا، فلا يُحفظ أمر لهاتف قد لا يكون موجودًا. ويبقى ما أُرسل وما أُجيب به على الشاشة، آخر أربعين تبادلًا، حتى يفرّغه زر المسح.
+          - هذا كونسول USB فقط. وليس مسار UART أو syscfg الخاص بالبوكس، واللوح يقول ذلك في جملة واحدة بدل أن يوحي بأكثر.
+          - بطاقة الجهاز تحمل رسمًا للهاتف يتبع الحالة التي يراها البرنامج فعلًا: لا جهاز، جارٍ الاتصال، Recovery، DFU، عادي. والرسوم لنا، مرسومة لهذا التطبيق.
+          - اسم الحالة تحت الرسم يبقى بالإنجليزية في كل نسخة لغوية: "No device" و"Connecting" و"Recovery Mode" و"DFU Mode" و"Normal Mode". فهو اسم الوضع ولا يُترجم. وبقية الواجهة تُترجم كما قبل، بالعربية والروسية، مع المعالجة نفسها لاتجاه الكتابة من اليمين إلى اليسار.
           '@
           Set-Content -Path release/notes.md -Value $notes -Encoding utf8
           # A release cut by hand is a prerelease unless the caller says otherwise: a

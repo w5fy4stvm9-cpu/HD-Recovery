@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import tss
 from i18n import t
 
-VERSION='1.12.4'
+VERSION='1.12.5'
 BASE=Path(__file__).resolve().parent
 HOME=Path(os.environ.get('USERPROFILE', Path.home()))
 DATA=Path(os.environ.get('LOCALAPPDATA',HOME))/'HDRecovery'

@@ -20,6 +20,10 @@ the payload is an aggregate and the HD Recovery licence in LICENSE is unaffected
     the upstream revision above plus that published patch, and it is what the shipped binary
     was built from; LGPL-3.0 section 4 applies, and the sources are public and complete.
   libirecovery   commit d767ca577ad4bc365570a7ef079c8d9a8ab03baa   LGPL-2.1
+    Built from source at that revision (its own version string is 1.4.0-10-gd767ca5).
+    The payload carries its command-line tool irecovery.exe and libirecovery-1.0.dll.
+    The iBoot console page starts that tool as a child process (irecovery -c <line>),
+    so it is a separate program here as well and no library is linked into the app.
   libimobiledevice commit a7c6a134fec64be56bf689032d0487f728e22d84  LGPL-2.1
     Its COPYING file holds the plain GPL text; the operative licence for the library and its
     command-line tools is COPYING.LESSER, LGPL-2.1.
