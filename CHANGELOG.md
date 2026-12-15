@@ -1,3 +1,20 @@
+## 1.18.2 - December 15, 2026
+
+The boot page in every language, and the boot verdict's own claim.
+
+- The boot page showed Russian in all seven languages: the phone's mode, the stage, the
+  counts of lines held back, and the kind tags beside each line were the reader's own
+  Russian passed straight to the screen. They are read through the catalogue now, and a
+  test holds those five places there.
+- The verdict above the line list said the record held no failures while the list under it
+  labelled a failed write and a watchdog restart as failures. It now says what is true of
+  the record: no failure stopped this boot. Those lines keep their label.
+- The boot reader's account of its own corpus is now the measured one: 13 captures and
+  3463 lines rather than 40 and 7153, with each bucket's count re-measured by a test.
+- The panic reader's sample report is committed with its incident id and crash reporter
+  key replaced, so its tests run on a clean clone instead of erroring on a file the
+  repository's ignore rule kept out.
+
 ## 1.18.1 - December 15, 2026
 
 Wording and screenshot corrections to 1.18.0.
