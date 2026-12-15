@@ -1705,7 +1705,7 @@
       "en": "Not checked",
       "zh": "未检查",
       "ar": "لم يُفحص",
-      "es": "Sin verificar",
+      "es": "Sin comprobar",
       "pt": "Não verificado",
       "vi": "Chưa kiểm tra"
     },
@@ -12600,7 +12600,6 @@
       "vi": "Lịch sử các máy này chỉ lưu trên máy tính này và không gửi đi đâu."
     },
     "Экран": {
-      "ru": "Экран",
       "en": "Display",
       "zh": "屏幕",
       "ar": "الشاشة",
@@ -13127,6 +13126,126 @@
       "es": "Información",
       "pt": "Informação",
       "vi": "Thông tin"
+    },
+    "Начать диагностику": {
+      "en": "Start the diagnostics",
+      "zh": "开始诊断",
+      "ar": "ابدأ التشخيص",
+      "es": "Iniciar el diagnóstico",
+      "pt": "Iniciar o diagnóstico",
+      "vi": "Bắt đầu chẩn đoán"
+    },
+    "Идёт диагностика: не отключайте телефон.": {
+      "en": "Diagnostics are running: do not disconnect the phone.",
+      "zh": "正在诊断：请勿断开手机。",
+      "ar": "التشخيص جارٍ: لا تفصل الهاتف.",
+      "es": "Diagnóstico en curso: no desconectes el teléfono.",
+      "pt": "Diagnóstico em curso: não desligue o telefone.",
+      "vi": "Đang chẩn đoán: không ngắt kết nối điện thoại."
+    },
+    "Основные сведения": {
+      "en": "Basic information",
+      "zh": "基本信息",
+      "ar": "المعلومات الأساسية",
+      "es": "Información básica",
+      "pt": "Informação básica",
+      "vi": "Thông tin cơ bản"
+    },
+    "Журналы использования": {
+      "en": "Usage logs",
+      "zh": "使用日志",
+      "ar": "سجلات الاستخدام",
+      "es": "Registros de uso",
+      "pt": "Registos de utilização",
+      "vi": "Nhật ký sử dụng"
+    },
+    "Передняя камера": {
+      "en": "Front camera",
+      "zh": "前置摄像头",
+      "ar": "الكاميرا الأمامية",
+      "es": "Cámara frontal",
+      "pt": "Câmara frontal",
+      "vi": "Camera trước"
+    },
+    "Задняя камера": {
+      "en": "Rear camera",
+      "zh": "后置摄像头",
+      "ar": "الكاميرا الخلفية",
+      "es": "Cámara trasera",
+      "pt": "Câmara traseira",
+      "vi": "Camera sau"
+    },
+    "Не читается в этой сборке: нужен диагностический сеанс.": {
+      "en": "Not readable in this build: it needs a diagnostics session.",
+      "zh": "此版本无法读取：需要诊断会话。",
+      "ar": "غير قابل للقراءة في هذا الإصدار: يلزم جلسة تشخيص.",
+      "es": "No se puede leer en esta compilación: hace falta una sesión de diagnóstico.",
+      "pt": "Não é legível nesta compilação: é precisa uma sessão de diagnóstico.",
+      "vi": "Bản dựng này không đọc được: cần phiên chẩn đoán."
+    },
+    "Нет чтения хранилища.": {
+      "en": "No storage reading.",
+      "zh": "没有存储读数。",
+      "ar": "لا توجد قراءة للتخزين.",
+      "es": "Sin lectura de almacenamiento.",
+      "pt": "Sem leitura de armazenamento.",
+      "vi": "Không có số đọc lưu trữ."
+    },
+    "Нет чтения аккумулятора.": {
+      "en": "No battery reading.",
+      "zh": "没有电池读数。",
+      "ar": "لا توجد قراءة للبطارية.",
+      "es": "Sin lectura de batería.",
+      "pt": "Sem leitura de bateria.",
+      "vi": "Không có số đọc pin."
+    },
+    "Данные устройства прочитаны не полностью.": {
+      "en": "The device details were not read completely.",
+      "zh": "设备信息未完整读取。",
+      "ar": "لم تُقرأ بيانات الجهاز بالكامل.",
+      "es": "Los datos del dispositivo no se leyeron completos.",
+      "pt": "Os dados do dispositivo não foram lidos por completo.",
+      "vi": "Chưa đọc đầy đủ dữ liệu thiết bị."
+    },
+    "Результаты справочные: они основаны на том, что сообщает телефон, и не являются заключением.": {
+      "en": "The results are a reference: they rest on what the phone reports and are not a verdict.",
+      "zh": "结果为参考：依据手机所报告的内容，不构成结论。",
+      "ar": "النتائج مرجعية: تستند إلى ما يبلّغ عنه الهاتف وليست حكمًا.",
+      "es": "Los resultados son orientativos: se basan en lo que informa el teléfono y no son un dictamen.",
+      "pt": "Os resultados são de referência: baseiam-se no que o telefone informa e não são um veredicto.",
+      "vi": "Kết quả chỉ để tham khảo: dựa trên những gì điện thoại báo và không phải kết luận."
+    },
+    "Отчётов сбоев: {count}": {
+      "en": "Crash reports: {count}",
+      "zh": "崩溃报告：{count}",
+      "ar": "تقارير الأعطال: {count}",
+      "es": "Informes de fallos: {count}",
+      "pt": "Relatórios de falhas: {count}",
+      "vi": "Báo cáo lỗi: {count}"
+    },
+    "Заряд: {value}": {
+      "en": "Charge: {value}",
+      "zh": "电量：{value}",
+      "ar": "الشحن: {value}",
+      "es": "Carga: {value}",
+      "pt": "Carga: {value}",
+      "vi": "Mức pin: {value}"
+    },
+    "Свободно: {free} из {total}": {
+      "en": "Free: {free} of {total}",
+      "zh": "可用：{free} / {total}",
+      "ar": "متاح: {free} من {total}",
+      "es": "Libre: {free} de {total}",
+      "pt": "Livre: {free} de {total}",
+      "vi": "Còn trống: {free} trên {total}"
+    },
+    "Программа проверяет то, что телефон сообщает сам. Проверка, которая не может выполниться, говорит об этом на своём месте.": {
+      "en": "The program checks what the phone reports about itself. A check that cannot run says so in its own place.",
+      "zh": "程序检查手机自身上报的内容。无法执行的检查会在其位置说明原因。",
+      "ar": "يفحص البرنامج ما يبلّغ عنه الهاتف نفسه. والفحص الذي لا يمكن تنفيذه يقول ذلك في موضعه.",
+      "es": "El programa comprueba lo que el teléfono informa de sí mismo. Una comprobación que no puede ejecutarse lo dice en su sitio.",
+      "pt": "O programa verifica o que o telefone informa sobre si próprio. Uma verificação que não pode correr di-lo no seu lugar.",
+      "vi": "Chương trình kiểm tra những gì điện thoại tự báo. Kiểm tra không chạy được sẽ nói rõ tại chỗ của nó."
     }
   }
 }
