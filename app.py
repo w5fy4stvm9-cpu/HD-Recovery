@@ -13,6 +13,7 @@ import commands
 import errorcodes
 import logcheck
 import bootlog
+import flashfix
 import panicread
 import serialport
 import iboot
@@ -872,6 +873,24 @@ class Studio:
         with self._lock:
             self._panic_reader = reader
         return {'ok': True}
+
+    def flash_fix_check(self):
+        """Say whether the storage-full repair applies to the log that is selected.
+
+        Read only. The answer comes from the log the technician chose, never from the error
+        number alone, and the button that follows it is only offered when this says yes.
+        """
+        with self._lock:
+            path = self._paths.get('log') or ''
+        if not path or not Path(path).is_file():
+            return {'ok': False, 'reason': 'no_log'}
+        try:
+            text = Path(path).read_text(encoding='utf-8', errors='replace')
+        except OSError as error:
+            return {'ok': False, 'reason': 'no_log', 'error': str(error)[:200]}
+        result = flashfix.diagnose(text)
+        result['ok'] = True
+        return result
 
     def panic_export(self, text):
         """Save the customer-facing report the interface composed.

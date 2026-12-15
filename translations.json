@@ -12866,6 +12866,54 @@
       "es": "Informe para el cliente",
       "pt": "Relatório para o cliente",
       "vi": "Báo cáo cho khách"
+    },
+    "Применим ли ремонт хранилища?": {
+      "en": "Does the storage repair apply?",
+      "zh": "存储修复是否适用？",
+      "ar": "هل ينطبق إصلاح التخزين؟",
+      "es": "¿Se aplica la reparación de almacenamiento?",
+      "pt": "A reparação de armazenamento aplica-se?",
+      "vi": "Bản sửa lỗi lưu trữ có áp dụng không?"
+    },
+    "Ремонт применим: журнал показывает сбой предварительного выделения под образ cryptex. Данные под угрозой: обновление на заполненном телефоне может их потерять.": {
+      "en": "The repair applies: the log shows the preallocation failure for the cryptex image. The data is at risk: an update on a full phone can lose it.",
+      "zh": "修复适用：日志显示 cryptex 镜像的预分配失败。数据有风险：在已满的手机上更新可能丢失数据。",
+      "ar": "الإصلاح ينطبق: يُظهر السجل فشل التخصيص المسبق لصورة cryptex. البيانات في خطر: التحديث على هاتف ممتلئ قد يفقدها.",
+      "es": "La reparación se aplica: el registro muestra el fallo de preasignación de la imagen cryptex. Los datos están en riesgo: una actualización en un teléfono lleno puede perderlos.",
+      "pt": "A reparação aplica-se: o registo mostra a falha de pré-alocação da imagem cryptex. Os dados estão em risco: uma atualização num telefone cheio pode perdê-los.",
+      "vi": "Bản sửa lỗi áp dụng: nhật ký cho thấy lỗi cấp phát trước cho ảnh cryptex. Dữ liệu gặp rủi ro: cập nhật trên máy đầy có thể mất dữ liệu."
+    },
+    "Ремонт не применим: в журнале только номер ошибки, без сбоя предварительного выделения. Нужен журнал, где видно, на каком шаге он остановился.": {
+      "en": "The repair does not apply: the log carries only the error number, with no preallocation failure. It needs a log that shows which step stopped.",
+      "zh": "修复不适用：日志只有错误编号，没有预分配失败。需要能看到停在哪一步的日志。",
+      "ar": "الإصلاح لا ينطبق: السجل يحمل رقم الخطأ فقط دون فشل تخصيص مسبق. يلزم سجل يبيّن الخطوة التي توقفت.",
+      "es": "La reparación no se aplica: el registro solo trae el número de error, sin fallo de preasignación. Hace falta un registro que muestre en qué paso se detuvo.",
+      "pt": "A reparação não se aplica: o registo traz apenas o número do erro, sem falha de pré-alocação. É preciso um registo que mostre em que passo parou.",
+      "vi": "Bản sửa lỗi không áp dụng: nhật ký chỉ có mã lỗi, không có lỗi cấp phát trước. Cần nhật ký cho thấy nó dừng ở bước nào."
+    },
+    "Ремонт не применим: сбой произошёл раньше шага предварительного выделения, этот путь его не касается.": {
+      "en": "The repair does not apply: the failure came before the preallocation step, so this path does not reach it.",
+      "zh": "修复不适用：故障发生在预分配之前，这条路径无法处理。",
+      "ar": "الإصلاح لا ينطبق: وقع الفشل قبل خطوة التخصيص المسبق، وهذا المسار لا يعالجه.",
+      "es": "La reparación no se aplica: el fallo ocurrió antes del paso de preasignación y este camino no llega a él.",
+      "pt": "A reparação não se aplica: a falha ocorreu antes do passo de pré-alocação e este caminho não a alcança.",
+      "vi": "Bản sửa lỗi không áp dụng: lỗi xảy ra trước bước cấp phát trước nên đường này không xử lý được."
+    },
+    "Ремонт не применим: сбой предварительного выделения относится к другому файлу, а не к образу cryptex.": {
+      "en": "The repair does not apply: the preallocation failure is for another file, not the cryptex image.",
+      "zh": "修复不适用：预分配失败发生在另一个文件，而不是 cryptex 镜像。",
+      "ar": "الإصلاح لا ينطبق: فشل التخصيص المسبق يخص ملفًا آخر وليس صورة cryptex.",
+      "es": "La reparación no se aplica: el fallo de preasignación es de otro archivo, no de la imagen cryptex.",
+      "pt": "A reparação não se aplica: a falha de pré-alocação é de outro ficheiro, não da imagem cryptex.",
+      "vi": "Bản sửa lỗi không áp dụng: lỗi cấp phát trước thuộc về tệp khác, không phải ảnh cryptex."
+    },
+    "Журнал не выбран.": {
+      "en": "No log is selected.",
+      "zh": "未选择日志。",
+      "ar": "لم يُحدد أي سجل.",
+      "es": "No hay ningún registro seleccionado.",
+      "pt": "Nenhum registo selecionado.",
+      "vi": "Chưa chọn nhật ký."
     }
   }
 }
