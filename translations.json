@@ -12786,6 +12786,70 @@
       "es": "El sistema dejó de responder: el watchdog no recibió ningún aviso durante {seconds} s y el teléfono se apagó solo. El registro no dice qué servicio dejó de responder. Lo primero que hay que mirar es el software; este informe no descarta una pieza averiada.",
       "pt": "O sistema parou de responder: o watchdog não recebeu nenhum aviso durante {seconds} s e o telefone desligou-se sozinho. O registo não diz qual serviço deixou de responder. O software é o primeiro a verificar; este relatório não exclui uma peça avariada.",
       "vi": "Hệ thống ngừng phản hồi: watchdog không nhận được báo cáo nào trong {seconds} giây nên điện thoại tự tắt. Nhật ký không nêu dịch vụ nào ngừng phản hồi. Phần mềm là thứ cần xem trước; báo cáo này không loại trừ hỏng linh kiện."
+    },
+    "Вставьте текст отчёта.": {
+      "en": "Paste the report text first.",
+      "zh": "请先粘贴报告文本。",
+      "ar": "الصق نص التقرير أولًا.",
+      "es": "Pega primero el texto del informe.",
+      "pt": "Cole primeiro o texto do relatório.",
+      "vi": "Hãy dán văn bản báo cáo trước."
+    },
+    "Вставленный текст": {
+      "en": "Pasted text",
+      "zh": "粘贴的文本",
+      "ar": "نص ملصق",
+      "es": "Texto pegado",
+      "pt": "Texto colado",
+      "vi": "Văn bản đã dán"
+    },
+    "Текст отчёта, вставленный вручную": {
+      "en": "Report text pasted by hand",
+      "zh": "手动粘贴的报告文本",
+      "ar": "نص التقرير الملصق يدويًا",
+      "es": "Texto del informe pegado a mano",
+      "pt": "Texto do relatório colado à mão",
+      "vi": "Văn bản báo cáo dán thủ công"
+    },
+    "Показать результат": {
+      "en": "Show the result",
+      "zh": "显示结果",
+      "ar": "إظهار النتيجة",
+      "es": "Mostrar el resultado",
+      "pt": "Mostrar o resultado",
+      "vi": "Hiện kết quả"
+    },
+    "Вставьте сюда текст panic-full": {
+      "en": "Paste the panic-full text here",
+      "zh": "在此粘贴 panic-full 文本",
+      "ar": "الصق نص panic-full هنا",
+      "es": "Pega aquí el texto de panic-full",
+      "pt": "Cole aqui o texto do panic-full",
+      "vi": "Dán văn bản panic-full vào đây"
+    },
+    "Что делать": {
+      "en": "What to do",
+      "zh": "怎么做",
+      "ar": "ما العمل",
+      "es": "Qué hacer",
+      "pt": "O que fazer",
+      "vi": "Cần làm gì"
+    },
+    "Источники не дают действия, пока неизвестна служба, которая перестала отвечать.": {
+      "en": "The sources give no action until the service that stopped responding is known.",
+      "zh": "在不知道哪个服务停止响应之前，来源不给出处理办法。",
+      "ar": "لا تقدّم المصادر أي إجراء حتى تُعرف الخدمة التي توقفت عن الاستجابة.",
+      "es": "Las fuentes no dan ninguna acción hasta saber qué servicio dejó de responder.",
+      "pt": "As fontes não dão nenhuma ação enquanto não se souber que serviço deixou de responder.",
+      "vi": "Các nguồn không nêu cách xử lý cho đến khi biết dịch vụ nào ngừng phản hồi."
+    },
+    "Вставьте текст panic-full, как он пришёл в сообщении. Текст остаётся на этом компьютере и читается тем же разбором, что и файл.": {
+      "en": "Paste the panic-full text as it arrived in the message. It stays on this computer and is read by the same parser as a file.",
+      "zh": "粘贴消息中收到的 panic-full 文本。文本保留在这台电脑上，并与文件使用同一解析。",
+      "ar": "الصق نص panic-full كما وصل في الرسالة. يبقى على هذا الحاسوب ويُقرأ بنفس محلل الملف.",
+      "es": "Pega el texto de panic-full tal como llegó en el mensaje. Se queda en este ordenador y se lee con el mismo analizador que un archivo.",
+      "pt": "Cole o texto do panic-full como chegou na mensagem. Fica neste computador e é lido pelo mesmo analisador de um ficheiro.",
+      "vi": "Dán văn bản panic-full như khi nhận trong tin nhắn. Văn bản ở lại máy này và được đọc bằng cùng bộ phân tích như tệp."
     }
   }
 }

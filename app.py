@@ -852,6 +852,27 @@ class Studio:
         Path(path).write_text(reader.get('blob') or '', encoding='utf-8')
         return {'ok': True, 'path': str(path)}
 
+    def panic_paste(self, text):
+        """Read a panic report someone pasted in, exactly the way a file is read.
+
+        The pasted text is the technician's own copy of the log, so it is read by the same
+        reader and shown in the same panel as an opened file: one path, one set of fields.
+        """
+        text = (text or '').strip()
+        if not text:
+            return {'ok': False, 'error': self._tr('Вставьте текст отчёта.')}
+        try:
+            reader = panicread.with_summary(panicread.read_text(text))
+        except Exception as error:  # noqa: BLE001 - the message is shown to the technician
+            return {'ok': False, 'error': str(error)[:300]}
+        reader['state'] = 'ok'
+        # The label is the interface's job, not the backend's: a name translated here would
+        # stay in the language the app happened to be in when the text was pasted.
+        reader['pasted'] = True
+        with self._lock:
+            self._panic_reader = reader
+        return {'ok': True}
+
     def parts_read(self):
         """Read the part serials, compare them with what this machine saw before.
 
