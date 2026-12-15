@@ -94,6 +94,7 @@ def with_summary(report):
     report['code'] = code(report)
     report['verdict'] = verdict(report)
     report['action'] = verdict_action(report)
+    report['codes'] = codes(report, report.get('product'))
     return report
 
 

@@ -12914,6 +12914,30 @@
       "es": "No hay ningún registro seleccionado.",
       "pt": "Nenhum registo selecionado.",
       "vi": "Chưa chọn nhật ký."
+    },
+    "Коды из отчёта": {
+      "en": "Codes in this report",
+      "zh": "报告中的代码",
+      "ar": "الأكواد في هذا التقرير",
+      "es": "Códigos de este informe",
+      "pt": "Códigos deste relatório",
+      "vi": "Mã trong báo cáo này"
+    },
+    "Не покрыто для этой модели: {names}": {
+      "en": "Not covered for this model: {names}",
+      "zh": "此机型未覆盖：{names}",
+      "ar": "غير مشمول لهذا الطراز: {names}",
+      "es": "No cubierto para este modelo: {names}",
+      "pt": "Não coberto para este modelo: {names}",
+      "vi": "Không áp dụng cho model này: {names}"
+    },
+    "Источники расходятся: {names}": {
+      "en": "The sources disagree: {names}",
+      "zh": "来源存在分歧：{names}",
+      "ar": "المصادر مختلفة: {names}",
+      "es": "Las fuentes discrepan: {names}",
+      "pt": "As fontes divergem: {names}",
+      "vi": "Các nguồn không thống nhất: {names}"
     }
   }
 }

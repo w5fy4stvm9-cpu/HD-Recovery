@@ -1059,7 +1059,7 @@ function renderPanicReader(s){
     const n=document.createElement('div');n.className='small';n.textContent=T('Отчёт не выбран.');box.append(n);return}
   if(r.state!=='ok'){const sig='fail:'+(r.message||'');if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
     const n=document.createElement('div');n.className='notice';n.textContent=r.message||T('Не удалось прочитать отчёт.');box.append(n);return}
-  const sig=JSON.stringify([r.name,r.cpu,r.caller,r.panic_message,r.fields,r.panicked_task,r.panicked_thread,r.kexts,r.verdict,r.action,r.pasted]);
+  const sig=JSON.stringify([r.name,r.cpu,r.caller,r.panic_message,r.fields,r.panicked_task,r.panicked_thread,r.kexts,r.verdict,r.action,r.pasted,r.codes]);
   if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
   const absent=T('В файле этого нет');
   const rows=[];
@@ -1087,6 +1087,15 @@ function renderPanicReader(s){
       : T('Совпадений с известными образцами нет: отчёт показан как есть, без вывода.');
     d.append(line);
     if(v.evidence){const q=document.createElement('div');q.className='v-ev';q.dir='ltr';q.textContent=T('Из отчёта')+': '+v.evidence;d.append(q)}
+    const codes=r.codes||[];
+    if(codes.length){const cl=document.createElement('div');cl.className='v-act';
+      cl.textContent=T('Коды из отчёта');d.append(cl);
+      for(const c of codes){const row=document.createElement('div');row.className='v-ev';row.dir='ltr';
+        const all=(c.components||[]);const names=all.slice(0,3).join(' · ')+(all.length>3?' +'+(all.length-3):'');
+        if(c.status==='unmapped_for_model')row.textContent=c.text+' — '+T('Не покрыто для этой модели: {names}').replace('{names}',names);
+        else if(c.status==='conflict')row.textContent=c.text+' — '+T('Источники расходятся: {names}').replace('{names}',names);
+        else row.textContent=c.text+' — '+(c.component||'')+(c.action?' · '+c.action:'');
+        d.append(row)}}
     const a=r.action;
     if(window.__lastReader===undefined)window.__lastReader=r;else window.__lastReader=r;
     if(a){const line2=document.createElement('div');line2.className='v-act';

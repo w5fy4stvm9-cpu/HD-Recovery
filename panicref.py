@@ -64,14 +64,16 @@ class Reference:
         if conflict:
             return {'status': 'conflict', 'code': code, 'product': product,
                     'subject': conflict.get('subject'), 'field': conflict.get('field'),
-                    'sides': conflict.get('positions') or [], 'components': components}
+                    'sides': conflict.get('positions') or [], 'components': components,
+                    'components_total': len(components)}
 
         if dependent:
             # The source gives context labels, not a model range we can test a product type
             # against, so this stays unresolved for every device rather than being mapped by
             # proximity. Both candidates are named verbatim.
             return {'status': 'unmapped_for_model', 'code': code, 'product': product,
-                    'components': components, 'contexts': [r.get('model_range') for r in dependent],
+                    'components': components, 'components_total': len(components),
+                    'contexts': [r.get('model_range') for r in dependent],
                     'coverage': self.coverage_note}
 
         if len(components) > 1:
