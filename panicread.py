@@ -93,7 +93,29 @@ def with_summary(report):
     report['reason'] = reason(report)
     report['code'] = code(report)
     report['verdict'] = verdict(report)
+    report['action'] = verdict_action(report)
     return report
+
+
+def verdict_action(report):
+    """What the sources say to do, in their own words, or that they say nothing yet.
+
+    The action is never ours: it comes from the reference dataset's own field. Where that
+    field is conditional on a service the log does not name, needs_service is True and the
+    interface says the sources give no action yet instead of printing the conditional line as
+    if it were a fix.
+    """
+    kind = (report.get('verdict') or {}).get('kind')
+    if kind != 'watchdog_timeout':
+        return None
+    try:
+        import panicref
+        data = panicref.Reference().watchdog()
+    except Exception:  # noqa: BLE001 - without the dataset there is no action to claim
+        return {'text': None, 'needs_service': True, 'source': None}
+    return {'text': None if data.get('action_needs_a_service') else data.get('action'),
+            'needs_service': bool(data.get('action_needs_a_service')),
+            'source': data.get('action_source')}
 
 
 # Signatures we can name from the log's own words. A pattern is matched against the reason
