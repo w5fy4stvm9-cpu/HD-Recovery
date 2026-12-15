@@ -13175,14 +13175,6 @@
       "pt": "Câmara traseira",
       "vi": "Camera sau"
     },
-    "Не читается в этой сборке: нужен диагностический сеанс.": {
-      "en": "Not readable in this build: it needs a diagnostics session.",
-      "zh": "此版本无法读取：需要诊断会话。",
-      "ar": "غير قابل للقراءة في هذا الإصدار: يلزم جلسة تشخيص.",
-      "es": "No se puede leer en esta compilación: hace falta una sesión de diagnóstico.",
-      "pt": "Não é legível nesta compilação: é precisa uma sessão de diagnóstico.",
-      "vi": "Bản dựng này không đọc được: cần phiên chẩn đoán."
-    },
     "Нет чтения хранилища.": {
       "en": "No storage reading.",
       "zh": "没有存储读数。",
@@ -13318,6 +13310,14 @@
       "es": "Comprobado",
       "pt": "Verificado",
       "vi": "Đã kiểm tra"
+    },
+    "Пока не реализовано в этой сборке: проверка ещё не написана.": {
+      "en": "Not implemented in this build: the check is not written yet.",
+      "zh": "此版本尚未实现：该检查还没有编写。",
+      "ar": "لم يُنفَّذ في هذا الإصدار بعد: هذا الفحص لم يُكتب بعد.",
+      "es": "Todavía no está implementado en esta compilación: la comprobación aún no está escrita.",
+      "pt": "Ainda não está implementado nesta compilação: a verificação ainda não está escrita.",
+      "vi": "Bản dựng này chưa có: phép kiểm tra chưa được viết."
     }
   }
 }
