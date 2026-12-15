@@ -10237,14 +10237,6 @@
       "pt": "Nenhum arquivo de console escolhido: nada está sendo lido agora.",
       "vi": "Chưa chọn tệp console: hiện không đọc gì."
     },
-    "Сбоев в этой записи нет": {
-      "en": "No fault in this capture",
-      "zh": "此记录中没有故障",
-      "ar": "لا يوجد عطل في هذا السجل",
-      "es": "No hay fallo en esta captura",
-      "pt": "Nenhuma falha nesta captura",
-      "vi": "Không có lỗi trong bản ghi này"
-    },
     "Загрузку остановили вручную: телефон ждёт команду": {
       "en": "The boot was stopped by hand: the phone is waiting for a command",
       "zh": "启动被手动中止：手机正在等待命令",
@@ -13334,6 +13326,14 @@
       "es": "Este programa no lee esto.",
       "pt": "Este programa não lê isto.",
       "vi": "Chương trình này không đọc mục này."
+    },
+    "Ни один сбой не остановил загрузку в этой записи": {
+      "en": "No failure stopped this boot",
+      "zh": "没有任何故障使这次启动停下",
+      "ar": "لم يوقف أي عطل هذه الإقلاعة",
+      "es": "Ningún fallo detuvo este arranque",
+      "pt": "Nenhuma falha interrompeu este arranque",
+      "vi": "Không có lỗi nào làm dừng lần khởi động này"
     }
   }
 }

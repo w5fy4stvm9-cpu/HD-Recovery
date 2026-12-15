@@ -5,7 +5,8 @@ from pathlib import Path
 import panicread
 
 BASE = Path(__file__).resolve().parent
-REAL = BASE / 'tests/panic-full-ios11.ips'      # a real .ips report, bug_type 210
+REAL = BASE / 'tests/panic-full-ios11.ips'      # a real .ips report, bug_type 210, its two
+# device-unique values replaced so the report can be committed; see the README beside it
 # A real panic() line quoted inside a published write-up about a jailbreak-era crash, kept
 # because it is the only real sample to hand with the panic(cpu N caller 0x...) shape. It
 # exercises that path and the absent-OS-fields case; it is not shown in the interface.
@@ -18,7 +19,7 @@ class TestRealReport(unittest.TestCase):
         self.assertEqual(report['bug_type'], '210')
         self.assertEqual(report['product'], 'iPhone9,2')
         self.assertEqual(report['build'], 'iPhone OS 11.3.1 (15E302)')
-        self.assertEqual(report['incident'], '0EA4A6C2-8B1D-44BB-A779-CCF1ADA35AF1')
+        self.assertEqual(report['incident'], '00000000-0000-4000-8000-000000000000')
 
     def test_the_labelled_lines_are_the_phones_own(self):
         report = panicread.read(REAL)

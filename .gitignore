@@ -13,6 +13,7 @@ release/
 *.shsh2
 *.dmg
 *.ips
+!tests/panic-full-ios11.ips
 *.panic
 *.exe
 *.dll
