@@ -84,3 +84,29 @@ class Reference:
                 'component': record.get('component'), 'meaning': record.get('meaning'),
                 'action': record.get('action'), 'confidence': record.get('confidence'),
                 'source': record.get('source'), 'record': record.get('id')}
+
+
+    def watchdog(self):
+        """What the sources say about a userspace watchdog timeout, in their own words.
+
+        The dataset is explicit that the meaning depends on which service stopped checking in,
+        and that no source names watchdogd. So the action the sources give is conditional, and
+        when the log does not name the service there is no action to give: the interface says
+        so rather than inventing one.
+        """
+        data = self.raw.get('watchdog_lookup') or {}
+        ids = (data.get('closest_matches') or {}).get('userspace_watchdog_timeout') or []
+        rows = [r for r in self.records if r.get('id') in ids]
+        first = rows[0] if rows else None
+        action = first.get('action') if first else None
+        return {
+            'sources_name_the_service': bool(data.get('watchdogd_appears_in_sources')),
+            'component': first.get('component') if first else None,
+            'action': action,
+            'action_source': first.get('source') if first else None,
+            'daemons_named': data.get('daemons_the_sources_do_name') or [],
+            'documented_duration': data.get('documented_typical_duration'),
+            'model_scope_note': data.get('model_scope_note'),
+            # True when the sources' own action is conditional on a service the log has not named.
+            'action_needs_a_service': bool(action and 'service' in action.lower()),
+        }

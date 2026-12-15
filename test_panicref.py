@@ -37,3 +37,13 @@ class Conflicts(unittest.TestCase):
 class Absence(unittest.TestCase):
     def test_an_unknown_code_is_reported_as_unknown(self):
         self.assertEqual(REF.lookup('0xdeadbeef')['status'], 'not_found')
+
+
+class Watchdog(unittest.TestCase):
+    def test_the_action_comes_from_the_source_and_is_conditional(self):
+        w = REF.watchdog()
+        self.assertTrue(w['action_needs_a_service'])
+        self.assertEqual(w['action'], 'See specific service below')
+
+    def test_the_dataset_states_that_no_source_names_watchdogd(self):
+        self.assertFalse(REF.watchdog()['sources_name_the_service'])
