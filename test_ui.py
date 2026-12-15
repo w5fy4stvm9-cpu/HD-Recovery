@@ -464,6 +464,14 @@ with sync_playwright() as pw:
         buttons=p.locator('[data-view='+key+'] [data-utility]')
         for i in range(buttons.count()):
             b=buttons.nth(i);name=b.get_attribute('data-utility')
+            # The window polls state twice a second and updateButtons disables every control
+            # while a call is in flight, so a button read between two renders looks gated when
+            # it is only busy. Give the loop its own frame before deciding, and a button that
+            # stays disabled is still a skip and still fails the run below.
+            try:
+                p.wait_for_function("n=>{const e=document.querySelector('[data-utility=\"'+n+'\"]');return e&&!e.disabled}",arg=name,timeout=4000)
+            except Exception:
+                pass
             if not b.is_enabled():
                 # A button the app refuses in this state must say why in its own words, and
                 # clicking it would only hang: the gate is the behaviour, not an accident.
