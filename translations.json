@@ -13294,6 +13294,30 @@
       "es": "Guardado: {path}",
       "pt": "Guardado: {path}",
       "vi": "Đã lưu: {path}"
+    },
+    "Проверки устройства": {
+      "en": "Device checks",
+      "zh": "设备检查",
+      "ar": "فحوص الجهاز",
+      "es": "Comprobaciones del dispositivo",
+      "pt": "Verificações do dispositivo",
+      "vi": "Kiểm tra thiết bị"
+    },
+    "Проверено: {done} из {total}": {
+      "en": "Checked: {done} of {total}",
+      "zh": "已检查：{done}/{total}",
+      "ar": "تم الفحص: {done} من {total}",
+      "es": "Comprobado: {done} de {total}",
+      "pt": "Verificado: {done} de {total}",
+      "vi": "Đã kiểm tra: {done} trên {total}"
+    },
+    "Проверено": {
+      "en": "Checked",
+      "zh": "已检查",
+      "ar": "تم الفحص",
+      "es": "Comprobado",
+      "pt": "Verificado",
+      "vi": "Đã kiểm tra"
     }
   }
 }
