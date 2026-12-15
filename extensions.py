@@ -195,6 +195,15 @@ LOCKDOWN_STATES={-17:'locked',-18:'untrusted',-19:'untrusted',-20:'untrusted',-2
 
 DETAIL_KEYS=(('name','DeviceName'),('product','ProductType'),('version','ProductVersion'),
              ('build','BuildVersion'),('serial','SerialNumber'))
+# The same answer carries these, so they cost nothing extra to show. Every one of them can be
+# absent on some hardware or in some state, and an absent key stays empty rather than being
+# filled from a neighbour: a Wi-Fi-only phone has no IMEI, and a phone whose baseband is down
+# reports nothing for it.
+IDENTITY_KEYS=(('ecid','UniqueChipID'),('model_number','ModelNumber'),('region','RegionInfo'),
+               ('wifi','WiFiAddress'),('bluetooth','BluetoothAddress'),
+               ('imei','InternationalMobileEquipmentIdentity'),('baseband','BasebandVersion'),
+               ('activation','ActivationState'),('timezone','TimeZone'),('cpu','CPUArchitecture'),
+               ('hardware','HardwareModel'),('password_protected','PasswordProtected'))
 
 def device_details(root):
     """The phone's own identity, read through ideviceinfo. Read only, nothing written.
@@ -227,6 +236,7 @@ def device_details(root):
     lines=dict(re.findall(r'(?m)^([A-Za-z0-9_]+):[ \t]*(.*)$',text))
     result={'udid':udid,'fields':{},'untrusted':False}
     for field,key in DETAIL_KEYS: result['fields'][field]=lines.get(key,'')[:120]
+    for field,key in IDENTITY_KEYS: result['fields'][field]=lines.get(key,'')[:120]
     for field,domain,key in (('storage_total','com.apple.disk_usage','TotalDiskCapacity'),
                              ('storage_free','com.apple.disk_usage','TotalDataAvailable'),
                              ('battery','com.apple.mobile.battery','BatteryCurrentCapacity')):

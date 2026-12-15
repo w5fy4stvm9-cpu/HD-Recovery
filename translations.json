@@ -404,12 +404,11 @@
       "vi": "Bộ nạp khởi động"
     },
     "Недоступно в этом режиме": {
-      "ru": "Недоступно в этом режиме",
       "en": "Not available in this mode",
       "zh": "此模式下不可用",
       "ar": "غير متاح في هذا الوضع",
       "es": "No disponible en este modo",
-      "pt": "Indisponível neste modo",
+      "pt": "Não disponível neste modo",
       "vi": "Không có ở chế độ này"
     },
     "по CPID": {
@@ -11875,7 +11874,6 @@
       "vi": "Bộ nhớ"
     },
     "Аккумулятор": {
-      "ru": "Аккумулятор",
       "en": "Battery",
       "zh": "电池",
       "ar": "البطارية",
@@ -12954,6 +12952,70 @@
       "es": "Primero ejecuta la comprobación del plan: sin ella no puede empezar nada.",
       "pt": "Execute primeiro a verificação do plano: sem ela nada pode começar.",
       "vi": "Hãy chạy kiểm tra kế hoạch trước: không có nó thì không thể bắt đầu."
+    },
+    "Хранилище": {
+      "en": "Storage",
+      "zh": "存储",
+      "ar": "التخزين",
+      "es": "Almacenamiento",
+      "pt": "Armazenamento",
+      "vi": "Lưu trữ"
+    },
+    "Заряд": {
+      "en": "Charge",
+      "zh": "电量",
+      "ar": "الشحن",
+      "es": "Carga",
+      "pt": "Carga",
+      "vi": "Mức pin"
+    },
+    "Свободно": {
+      "en": "Free",
+      "zh": "可用",
+      "ar": "متاح",
+      "es": "Libre",
+      "pt": "Livre",
+      "vi": "Còn trống"
+    },
+    "Подробнее": {
+      "en": "Details",
+      "zh": "详情",
+      "ar": "التفاصيل",
+      "es": "Detalles",
+      "pt": "Detalhes",
+      "vi": "Chi tiết"
+    },
+    "Ресурс батареи": {
+      "en": "Battery life",
+      "zh": "电池健康",
+      "ar": "عمر البطارية",
+      "es": "Vida de la batería",
+      "pt": "Vida da bateria",
+      "vi": "Tuổi thọ pin"
+    },
+    "Циклы заряда": {
+      "en": "Charge cycles",
+      "zh": "充电循环",
+      "ar": "دورات الشحن",
+      "es": "Ciclos de carga",
+      "pt": "Ciclos de carga",
+      "vi": "Số chu kỳ"
+    },
+    "Вычислено из двух значений": {
+      "en": "Computed from two readings",
+      "zh": "由两个读数计算",
+      "ar": "محسوب من قراءتين",
+      "es": "Calculado a partir de dos lecturas",
+      "pt": "Calculado a partir de duas leituras",
+      "vi": "Tính từ hai số đọc"
+    },
+    "Общее": {
+      "en": "Total",
+      "zh": "总计",
+      "ar": "الإجمالي",
+      "es": "Total",
+      "pt": "Total",
+      "vi": "Tổng"
     }
   }
 }
