@@ -71,6 +71,32 @@ class TestTheCorpus(unittest.TestCase):
         self.assertEqual(summary['shown'], 39)
         self.assertEqual(len(result['lines']), 39)
 
+    def test_the_modules_own_account_of_the_corpus_is_true(self):
+        """The paragraph above `NOISE` states what these files hold, so it is checked
+        like any other claim: a figure that drifts from the files fails here instead of
+        being read by someone who trusts it."""
+        buckets, shown, folded, hidden = {}, 0, 0, 0
+        for name in captures():
+            summary = read(name)['summary']
+            shown += summary['shown']
+            folded += summary['folded']
+            hidden += summary['hidden_total']
+            for bucket, count in summary['hidden'].items():
+                buckets[bucket] = buckets.get(bucket, 0) + count
+        doc = ' '.join((bootlog.__doc__ or '').split())
+        stated = ('%d captures' % len(captures()),
+                  '%d of those lines are iBoot' % buckets['trace'],
+                  '%d are the restore ramdisk' % buckets['step_echo'],
+                  '%d are progress ticks' % buckets['progress'],
+                  '%d are ASR copy progress' % buckets['asr_progress'],
+                  '%d are the same three connection-retry lines' % buckets['retry'],
+                  '%d are blank' % buckets['blank'],
+                  '%d are the recovery prompt' % buckets['command_list'],
+                  '%d lines held back, %d shown' % (hidden, shown),
+                  '%d folded into the line above them' % folded)
+        for phrase in stated:
+            self.assertIn(phrase, doc, 'the module states %r and the corpus holds it' % phrase)
+
 
 class TestTheLogHeSent(unittest.TestCase):
     """The gist the user sent: an iPhone 6s Plus on iOS 10, booted into the recovery

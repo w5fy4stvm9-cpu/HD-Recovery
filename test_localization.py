@@ -153,6 +153,18 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(gaps, [], f'type labels missing from translations.json: {gaps[:5]}')
         self.assertEqual([item['key'] for item in backupdata_types.labelled()], backupdata_types.keys())
 
+    def test_the_boot_terminal_reads_its_labels_through_the_catalog(self):
+        """The reader hands the page keys, and the page reads them like any other sentence.
+
+        These five places passed the source language straight to the screen, so the boot
+        page showed Russian in every language while the catalogue held the translations.
+        """
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        for pattern in ("T(p.mode||'Неизвестно')", "T(p.stage)", "T(row.label)",
+                        "T((kinds&&kinds[r.kind])||'')",
+                        "T((p.kinds&&p.kinds[row.dataset.kind])||'')"):
+            self.assertIn(pattern, html, 'the boot page must read %s through the catalogue' % pattern)
+
     def test_the_interface_carries_no_version_number_of_its_own(self):
         """One source for the version: core.VERSION. The page has a slot, never a copy of the number."""
         import core as c

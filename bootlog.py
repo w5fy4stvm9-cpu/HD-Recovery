@@ -12,13 +12,16 @@ one names the line that proves it. What is inferred rather than proved is listed
 in `GUESSES`, so a later reader can tell the two apart.
 
 The console is mostly noise, and the noise is never shown
-  The corpus holds 40 captures. 7 153 of their lines are iBoot's own
+  The corpus holds 13 captures and 3463 lines. 733 of those lines are iBoot's own
   `d64e4ac4ef51039:2227` trace, 552 are the restore ramdisk echoing its step
-  table back after every checkpoint, 231 are progress ticks, 144 are the same
-  three connection-retry lines, and 216 are blank. A view that prints those
-  buries the dozen lines that matter, so they are counted and dropped, and
-  `summary()['hidden']` reports each count: a technician has to be able to see
-  that something was held back.
+  table back after every checkpoint, 131 are progress ticks, 100 are ASR copy
+  progress, 144 are the same three connection-retry lines, 74 are blank, and 24
+  are the recovery prompt's command list folded into one reference table: 1758
+  lines held back, 1703 shown, 2 folded into the line above them. A view that
+  prints the noise buries the dozen lines that matter, so it is counted and
+  dropped, and `summary()['hidden']` reports each count: a technician has to be
+  able to see that something was held back. These figures are measured from the
+  files, not estimated, and `test_bootlog.py` measures them again.
 
 Nothing here writes, sends or decides anything. It takes text and returns what
 the text says.
@@ -217,8 +220,10 @@ HOST = re.compile(
 # The count beside each rule is what the corpus holds today; `test_bootlog.py`
 # re-counts it, so a capture that starts flooding shows up as a failing test.
 NOISE = (
-    # 7 153 lines: iBoot's internal trace, "d64e4ac4ef51039:2227". Its meaning is
-    # not established (see GUESSES); it carries no state a technician can act on.
+    # 733 lines: iBoot's internal trace, "d64e4ac4ef51039:2227". The format is a
+    # hash of the file and line that printed the message (see SOURCES.md); the
+    # mapping back to those names is not carried here, so the line is counted and
+    # not shown.
     ('trace', re.compile(r'^[0-9a-f]{8,20}:\d+$')),
     # 552 lines: the ramdisk echoing its own step table after every checkpoint,
     # "restore-step-ids = {0x11030400:1}". The checkpoint line above it already
@@ -237,7 +242,7 @@ NOISE = (
     # declared here so every held-back line is named and counted on the page.
     ('sensor_table', None),
     ('command_list', None),
-    # 216 lines: the capture's own blank lines.
+    # 74 lines: the capture's own blank lines.
     ('blank', re.compile(r'^\s*$')),
 )
 NOISE_KEYS = {
@@ -314,11 +319,16 @@ STAGE_KEYS = {
 # later reader does not have to guess which rule is which.
 GUESSES = (
     'DFU: no capture in the corpus comes from a phone in DFU mode. The claim that it '
-    'prints nothing is about the protocol, not about a line read here.',
+    'prints nothing is about the protocol, not about a line read here. The public '
+    'account of why is that DFU-like bootloaders do not read NVRAM, so they never '
+    'reach the code that would enable the UART (SOURCES.md cites it).',
     'The {3>6} marker in a ramdisk line is carried through untouched: what its two '
     'numbers mean is not established by any line in the corpus.',
-    'The hash:line trace is treated as noise because it carries no state a technician '
-    'can act on; the format is proven, its meaning is not.',
+    'The hash:line trace is counted and not shown. That such a line is a hash of the '
+    'file and line that printed the message is a public account, not something the '
+    'corpus proves: no line here decodes to a known file and line, and this program '
+    'carries no mapping table, so a technician could not act on one of these lines '
+    'even if it were shown.',
     'Kernel lines after "jumping into image" (launchd, hfs unmount, nvme) are classified '
     'by their content, not by a marker iBoot prints to announce the handover.',
     'A "batt" power-supply line is grouped with the USB lines because both describe the '

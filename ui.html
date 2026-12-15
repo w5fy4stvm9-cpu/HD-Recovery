@@ -673,7 +673,10 @@ if(p.fault){box.dataset.tone='bad';const head=document.createElement('div');head
     b.onclick=()=>bootJump(p.fault.line);box.append(b)}
   return box}
 if(p.no_fault&&p.total){const missing=p.missing_sensors||[];box.dataset.tone=missing.length?'warn':'good';
-  box.append(bootNote(T('Сбоев в этой записи нет')));
+  /* The lines below this header can carry a failure label: a write that failed and a
+     watchdog restart are findings even when the boot went on. The header says what is
+     actually true of the record, that no failure stopped it, not that none happened. */
+  box.append(bootNote(T('Ни один сбой не остановил загрузку в этой записи')));
   if(missing.length){const row=document.createElement('div');row.className='boot-verdict-head';
     row.append(document.createTextNode(T('Не установлены')+':'));row.append(ltrValue(missing.join(', ')));box.append(row)}
   if(p.stopped_by_user)box.append(bootNote(T('Загрузку остановили вручную: телефон ждёт команду')));
@@ -681,8 +684,8 @@ if(p.no_fault&&p.total){const missing=p.missing_sensors||[];box.dataset.tone=mis
   return box}
 box.dataset.tone='idle';box.append(bootNote(T('Терминал ждёт строк')));return box}
 function bootFacts(p){const out=[];const add=n=>{out.push(n);return n};
-add(bootFactLine(T('Режим'),p.mode||T('Неизвестно')));
-if(p.stage&&p.stage!==p.mode)add(bootFactLine(T('Этап'),p.stage));
+add(bootFactLine(T('Режим'),T(p.mode||'Неизвестно')));
+if(p.stage&&p.stage!==p.mode)add(bootFactLine(T('Этап'),T(p.stage)));
 const dev=p.device||{};const ident=[dev.board_name||dev.board,dev.build,dev.build_style].filter(Boolean);
 if(ident.length)add(bootFactLine(T('Устройство из консоли'),ident.join(' · '),true));
 const counters=p.counters;const cf=document.createElement('div');cf.className='small';
@@ -695,7 +698,9 @@ if((steps.begin||0)||(steps.end||0)||(steps.failure||0)){const cp=document.creat
   cp.append(document.createTextNode(T('Шагов')+': '),ltrValue(String(steps.begin||0)),document.createTextNode(' · '+T('Завершено')+': '),ltrValue(String(steps.end||0)),document.createTextNode(' · '+T('Сбоев')+': '),ltrValue(String(steps.failure||0)));add(cp)}
 if(p.commands)add(bootFactLine(T('Список команд iBoot'),String(p.commands)));
 if((p.missing_sensors||[]).length)add(bootFactLine(T('Не установлены'),p.missing_sensors.join(', '),true));
-if(p.total){const sep=/^(ar|fa|ur)$/.test(language)?'\u060c ':', ';const breakdown=(p.hidden||[]).map(row=>row.label+' '+row.count).join(sep);const t=document.createElement('div');t.className='small';
+if(p.total){const sep=/^(ar|fa|ur)$/.test(language)?'\u060c ':', ';/* The bucket labels come from the reader in the source language, so they are read
+     through the catalogue like any other sentence instead of arriving on screen as they are. */
+const breakdown=(p.hidden||[]).map(row=>T(row.label)+' '+row.count).join(sep);const t=document.createElement('div');t.className='small';
   t.append(document.createTextNode(T('Показано строк')+': '),ltrValue(String(p.shown||0)),
     document.createTextNode(' · '+T('Скрыто')+': '),ltrValue(String(p.hidden_total||0)),
     document.createTextNode(breakdown?(' ('+breakdown+')'):''),
@@ -773,13 +778,13 @@ const panic=document.querySelector('[data-boot-panic]');if(panic)panic.replaceCh
 const worth=document.querySelector('[data-boot-worth]');if(worth)worth.replaceChildren(bootWorth(p));
 document.querySelectorAll('[data-boot-out]').forEach(out=>{const signature=JSON.stringify(p.kinds||{});
   if(out.dataset.kinds!==signature){out.dataset.kinds=signature;
-    out.querySelectorAll('.boot-line').forEach(row=>{const tag=row.querySelector('.boot-tag');if(tag)tag.textContent=(p.kinds&&p.kinds[row.dataset.kind])||''})}});
+    out.querySelectorAll('.boot-line').forEach(row=>{const tag=row.querySelector('.boot-tag');if(tag)tag.textContent=T((p.kinds&&p.kinds[row.dataset.kind])||'')})}});
 applyBootView()}
 function bootLine(r,kinds){const row=document.createElement('div');row.className='boot-line';row.dataset.kind=r.kind||'info';
 if(r.line)row.dataset.line=String(r.line);
 if(r.severity==='bad'||r.severity==='warn')row.dataset.sev=r.severity;
 const ts=document.createElement('bdi');ts.dir='ltr';ts.className='boot-ts';ts.textContent=r.ts||'';row.append(ts);
-const tag=document.createElement('span');tag.className='boot-tag';tag.textContent=(kinds&&kinds[r.kind])||'';row.append(tag);
+const tag=document.createElement('span');tag.className='boot-tag';tag.textContent=T((kinds&&kinds[r.kind])||'');row.append(tag);
 const text=document.createElement('span');text.className='boot-text';text.textContent=r.text==null?'':String(r.text);row.append(text);
 if(r.repeat>1){const n=document.createElement('span');n.className='boot-repeat';n.append(document.createTextNode('×'),ltrValue(String(r.repeat)));row.append(n)}
 return row}
