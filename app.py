@@ -893,6 +893,18 @@ class Studio:
         result['ok'] = True
         return result
 
+    def ioregistry_dump(self):
+        """Save the phone's IORegistry for us to match component records against.
+
+        A diagnostic aid, offered on the diagnostics page: it reads the phone and writes a
+        file on this computer, and it changes nothing on the device.
+        """
+        try:
+            path = extensions.ioregistry_dump(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the reason goes to the technician
+            return {'ok': False, 'error': str(error)[:300]}
+        return {'ok': True, 'path': str(path)}
+
     def diagnostics_start(self):
         """Run the device checks once, in the background, reporting each as it finishes.
 

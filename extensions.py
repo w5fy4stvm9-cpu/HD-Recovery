@@ -793,3 +793,20 @@ def inspect_installer(path):
     env=os.environ.copy();env['HDREC_PACKAGE']=str(p.resolve());cmd="$s=Get-AuthenticodeSignature -LiteralPath $env:HDREC_PACKAGE; [pscustomobject]@{Status=$s.Status.ToString();Signer=$s.SignerCertificate.Subject;Thumbprint=$s.SignerCertificate.Thumbprint} | ConvertTo-Json -Compress"
     rc,out=c.command(['powershell.exe','-NoProfile','-NonInteractive','-Command',cmd],env,60);c.require(rc==0,t('Не удалось проверить подпись установщика.'))
     return {'sha256':c.sha(p),'authenticode':json.loads(out),'note':t('Сравните хеш и отпечаток подписи с независимым доверенным источником издателя. Ничего не устанавливается.')}
+
+
+def ioregistry_dump(root):
+    """Save the phone's IORegistry next to the logs, as a diagnostic aid.
+
+    Read only. This is the file that lets us match a component record to the node that carries
+    it, so it is offered as an aid and not as a feature: it writes nothing to the phone and
+    nothing is changed by reading it.
+    """
+    import time
+    udid = normal_id(root)
+    out = run(root, 'idevicediagnostics', ['-u', udid, 'ioregistry'], 120)
+    folder = c.DATA / 'logs'
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / time.strftime('ioregistry-%Y%m%d-%H%M%S.txt')
+    path.write_text(out, encoding='utf-8', errors='replace')
+    return path

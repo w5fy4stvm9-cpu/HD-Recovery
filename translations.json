@@ -13278,6 +13278,22 @@
       "es": "La potencia de carga no se puede leer en esta compilación",
       "pt": "A potência de carga não é legível nesta compilação",
       "vi": "Bản dựng này không đọc được công suất sạc"
+    },
+    "Сохранить журнал IORegistry (для разбора)": {
+      "en": "Save the IORegistry log (for analysis)",
+      "zh": "保存 IORegistry 日志（用于分析）",
+      "ar": "حفظ سجل IORegistry (للتحليل)",
+      "es": "Guardar el registro IORegistry (para análisis)",
+      "pt": "Guardar o registo IORegistry (para análise)",
+      "vi": "Lưu nhật ký IORegistry (để phân tích)"
+    },
+    "Сохранено: {path}": {
+      "en": "Saved: {path}",
+      "zh": "已保存：{path}",
+      "ar": "تم الحفظ: {path}",
+      "es": "Guardado: {path}",
+      "pt": "Guardado: {path}",
+      "vi": "Đã lưu: {path}"
     }
   }
 }
