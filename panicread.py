@@ -230,3 +230,40 @@ def listing(reports):
         seen[key] = row
         rows.append(row)
     return rows
+
+
+# A code the dataset knows looks like a bare hex value in the panic text. Addresses and other
+# long values are not codes, so only values that the dataset itself indexes are ever reported:
+# the dataset decides what a code is, not a pattern of ours.
+CODE_PATTERN = re.compile(r'\b0x[0-9a-fA-F]{3,8}\b')
+MAX_CODES = 8
+
+
+def codes(report, product=None):
+    """The codes in this report that the reference dataset knows, with the model applied.
+
+    A value the dataset does not index is not reported as a code at all, so an address in a
+    backtrace can never be dressed up as a component. Each entry carries the dataset's own
+    answer, including the ones that say the code is not covered for this model or that the
+    sources disagree about it.
+    """
+    text = report.get('blob') or ''
+    try:
+        import panicref
+        reference = panicref.Reference()
+    except Exception:  # noqa: BLE001 - without the dataset nothing is claimed
+        return []
+    seen, found = set(), []
+    for match in CODE_PATTERN.finditer(text):
+        code = match.group(0).lower()
+        if code in seen:
+            continue
+        seen.add(code)
+        result = reference.lookup(code, product)
+        if result.get('status') == 'not_found':
+            continue
+        result['text'] = match.group(0)
+        found.append(result)
+        if len(found) >= MAX_CODES:
+            break
+    return found
