@@ -51,3 +51,21 @@ class EverythingThatMustNotWrite(unittest.TestCase):
 
     def test_an_empty_log_writes_nothing(self):
         self.assertFalse(flashfix.diagnose('')['write_allowed'])
+
+
+class TheCodeReading(unittest.TestCase):
+    def test_both_recorded_causes_come_back_rather_than_one(self):
+        r = flashfix.code_reading('1110')
+        self.assertTrue(r['found'])
+        self.assertEqual(len(r['readings']), 2)
+        classes = {x['class'] for x in r['readings']}
+        self.assertEqual(classes, {'software', 'hardware'})
+
+    def test_the_trap_is_carried_so_the_interface_can_push_back_on_it(self):
+        r = flashfix.code_reading('1110')
+        traps = [x['do_not'] for x in r['readings'] if x['do_not']]
+        self.assertTrue(any('NAND' in t for t in traps))
+        self.assertIn('NAND', r['do_not_assume'])
+
+    def test_an_unknown_code_is_reported_as_not_recorded(self):
+        self.assertFalse(flashfix.code_reading('9999')['found'])

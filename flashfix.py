@@ -9,7 +9,11 @@ this has passed; it is not a substitute for this check.
 Every refusal carries an id, so the interface can say what it needed to see instead of
 offering to run.
 """
+import json
 import re
+from pathlib import Path
+
+CODES = Path(__file__).with_name('error_codes.json')
 
 # The lines the restore itself prints. The vocabulary is idevicerestore's, as it appears in
 # a real log: tests/sample_log.txt is the fixture that pins it.
@@ -70,3 +74,29 @@ def diagnose(text):
     result['numbers_contradict'] = bool(needed is not None and free is not None and free >= needed)
     result['write_allowed'] = True
     return result
+
+
+def code_reading(code='1110', path=None):
+    """The recorded readings for the code, both of them, with the trap named.
+
+    1110 has two recorded causes: storage full, which is software, and a filesystem write
+    failure, which is the NAND. The entry also records the two things people get wrong, one of
+    which is the flat claim that 1110 always means the NAND. Both readings come back so the
+    interface shows the pair rather than picking the one that sounds worse.
+    """
+    data = json.loads(Path(path or CODES).read_text(encoding='utf-8'))
+    records = data if isinstance(data, list) else (data.get('codes') or data.get('records') or [])
+    record = next((r for r in records if str(r.get('code')) == str(code)), None)
+    if not record:
+        return {'found': False, 'code': code}
+    domains = record.get('domains') or []
+    return {
+        'found': True,
+        'code': str(record.get('code')),
+        'stage': record.get('stage'),
+        'action': record.get('action'),
+        'note': record.get('note'),
+        'do_not_assume': record.get('do_not_assume'),
+        'readings': [{'name': d.get('name'), 'class': d.get('class'), 'confidence': d.get('confidence'),
+                      'do_not': d.get('do_not'), 'source': d.get('source')} for d in domains],
+    }
