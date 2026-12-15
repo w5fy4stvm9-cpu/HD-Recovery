@@ -13326,6 +13326,14 @@
       "es": "No hay ningún teléfono conectado",
       "pt": "Nenhum telefone ligado",
       "vi": "Chưa kết nối điện thoại"
+    },
+    "Эта программа этого не читает.": {
+      "en": "This program does not read this.",
+      "zh": "本程序不读取此项。",
+      "ar": "هذا البرنامج لا يقرأ هذا.",
+      "es": "Este programa no lee esto.",
+      "pt": "Este programa não lê isto.",
+      "vi": "Chương trình này không đọc mục này."
     }
   }
 }

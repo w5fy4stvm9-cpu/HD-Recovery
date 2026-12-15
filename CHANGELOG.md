@@ -1,3 +1,17 @@
+## 1.18.1 - December 15, 2026
+
+Wording and screenshot corrections to 1.18.0.
+
+- The four checks that are not written yet say that, instead of saying a diagnostics session
+  is needed. A check that has not been implemented is a different thing from a check the
+  session cannot reach.
+- With nothing attached the identity rows say there is no phone connected, not that this mode
+  cannot read them.
+- Jailbreak, ID lock, manufacturing date and warranty say this program does not read them at
+  all, so the sentence cannot be read as something plugging the phone in would fix.
+- A storage-repair sentence computed from one log is cleared when the chosen log changes.
+- A panic row that repeated the crash type is dropped.
+
 ## 1.18.0 - December 15, 2026
 
 The device page becomes the Information page, the panic page reads a report for the customer,
