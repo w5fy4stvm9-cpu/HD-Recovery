@@ -1,5 +1,5 @@
 #define MyAppName "HD Recovery"
-#define MyAppVersion "1.17.1"
+#define MyAppVersion "1.18.0"
 [Setup]
 AppId={{CD41029C-21A7-49D8-BA32-D26CA72E88B2}
 AppName={#MyAppName}
@@ -17,11 +17,11 @@ OutputDir=release
 OutputBaseFilename=HDRecovery_Setup
 SetupIconFile=app.ico
 UninstallDisplayIcon={app}\HDRecovery.exe
-VersionInfoVersion=1.17.1.0
+VersionInfoVersion=1.18.0.0
 VersionInfoCompany=Hamedo dev
 VersionInfoDescription=HD Recovery Setup
 VersionInfoProductName=HD Recovery
-VersionInfoProductVersion=1.17.1
+VersionInfoProductVersion=1.18.0
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
