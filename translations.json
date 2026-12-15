@@ -11857,7 +11857,6 @@
       "vi": "Mã định danh"
     },
     "Серийный номер": {
-      "ru": "Серийный номер",
       "en": "Serial number",
       "zh": "序列号",
       "ar": "الرقم التسلسلي",
@@ -13016,6 +13015,118 @@
       "es": "Total",
       "pt": "Total",
       "vi": "Tổng"
+    },
+    "IMEI 1": {
+      "en": "IMEI 1",
+      "zh": "IMEI 1",
+      "ar": "IMEI 1",
+      "es": "IMEI 1",
+      "pt": "IMEI 1",
+      "vi": "IMEI 1"
+    },
+    "Идентификатор модели": {
+      "en": "Model identifier",
+      "zh": "机型标识",
+      "ar": "معرّف الطراز",
+      "es": "Identificador de modelo",
+      "pt": "Identificador do modelo",
+      "vi": "Mã model"
+    },
+    "Название модели": {
+      "en": "Model name",
+      "zh": "机型名称",
+      "ar": "اسم الطراز",
+      "es": "Nombre del modelo",
+      "pt": "Nome do modelo",
+      "vi": "Tên model"
+    },
+    "Регион продажи": {
+      "en": "Sales region",
+      "zh": "销售地区",
+      "ar": "منطقة البيع",
+      "es": "Región de venta",
+      "pt": "Região de venda",
+      "vi": "Khu vực bán"
+    },
+    "Активация": {
+      "en": "Activation",
+      "zh": "激活",
+      "ar": "التنشيط",
+      "es": "Activación",
+      "pt": "Ativação",
+      "vi": "Kích hoạt"
+    },
+    "Джейлбрейк": {
+      "en": "Jailbreak",
+      "zh": "越狱",
+      "ar": "الجيلبريك",
+      "es": "Jailbreak",
+      "pt": "Jailbreak",
+      "vi": "Jailbreak"
+    },
+    "Блокировка по ID": {
+      "en": "ID lock",
+      "zh": "ID 锁",
+      "ar": "قفل المعرّف",
+      "es": "Bloqueo por ID",
+      "pt": "Bloqueio por ID",
+      "vi": "Khoá ID"
+    },
+    "Дата производства": {
+      "en": "Manufacturing date",
+      "zh": "生产日期",
+      "ar": "تاريخ التصنيع",
+      "es": "Fecha de fabricación",
+      "pt": "Data de fabrico",
+      "vi": "Ngày sản xuất"
+    },
+    "Гарантия": {
+      "en": "Warranty",
+      "zh": "保修",
+      "ar": "الضمان",
+      "es": "Garantía",
+      "pt": "Garantia",
+      "vi": "Bảo hành"
+    },
+    "Журналы сбоев": {
+      "en": "Crash logs",
+      "zh": "崩溃日志",
+      "ar": "سجلات الأعطال",
+      "es": "Registros de fallos",
+      "pt": "Registos de falhas",
+      "vi": "Nhật ký lỗi"
+    },
+    "Установить нельзя": {
+      "en": "Cannot be established",
+      "zh": "无法确定",
+      "ar": "لا يمكن إثباته",
+      "es": "No se puede establecer",
+      "pt": "Não é possível estabelecer",
+      "vi": "Không thể xác định"
+    },
+    "Сведения об устройстве": {
+      "en": "Device details",
+      "zh": "设备详情",
+      "ar": "تفاصيل الجهاز",
+      "es": "Detalles del dispositivo",
+      "pt": "Detalhes do dispositivo",
+      "vi": "Chi tiết thiết bị"
+    },
+    "Диагностика устройства": {
+      "en": "Device diagnostics",
+      "zh": "设备诊断",
+      "ar": "تشخيص الجهاز",
+      "es": "Diagnóstico del dispositivo",
+      "pt": "Diagnóstico do dispositivo",
+      "vi": "Chẩn đoán thiết bị"
+    },
+    "Сведения": {
+      "en": "Information",
+      "zh": "信息",
+      "ar": "المعلومات",
+      "es": "Información",
+      "pt": "Informação",
+      "vi": "Thông tin"
     }
   }
 }
