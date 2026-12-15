@@ -1,0 +1,41 @@
+{
+ "checked_against": "the four source documents in /downloads, 2026-12-15",
+ "method": "every record component string compared with the file its own source names",
+ "records": [
+  {
+   "id": "R0004",
+   "file": "iPhone_Panic_Comprehensive_Database.docx",
+   "component": "Audio DSP & Codec",
+   "verbatim": false,
+   "note": "the phrase is in Update 2.xlsx, not in the docx this record cites"
+  },
+  {
+   "id": "R0198",
+   "file": "iPhone_Panic_Comprehensive_Database.docx",
+   "component": "RunningBoard — process lifecycle & assertions",
+   "verbatim": false,
+   "note": "a label written by the extraction, not text found in the docx"
+  },
+  {
+   "id": "R0963",
+   "file": "iPhone_13_18_Duo_SMC_Panic_Bitmask_Master.pdf",
+   "component": "Face ID freeze trigger pattern",
+   "verbatim": false,
+   "note": "a label written by the extraction, not text found in the pdf"
+  },
+  {
+   "id": "R0972",
+   "file": "iPhone Panic Analytics.pdf",
+   "component": "diagnostic principle",
+   "verbatim": false,
+   "note": "a label written by the extraction, not text found in the pdf"
+  },
+  {
+   "id": "R0973",
+   "file": "iPhone Panic Analytics.pdf",
+   "component": "dataset statistics",
+   "verbatim": false,
+   "note": "a label written by the extraction, not text found in the pdf"
+  }
+ ]
+}

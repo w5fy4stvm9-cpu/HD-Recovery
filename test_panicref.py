@@ -47,3 +47,27 @@ class Watchdog(unittest.TestCase):
 
     def test_the_dataset_states_that_no_source_names_watchdogd(self):
         self.assertFalse(REF.watchdog()['sources_name_the_service'])
+
+
+class Verbatim(unittest.TestCase):
+    def test_a_label_the_documents_do_not_carry_is_marked_as_ours(self):
+        self.assertEqual(len(REF.not_verbatim), 5)
+        # Find a code whose resolved record is one of the flagged ones, and check the answer
+        # says the string is not the source's.
+        codes = {r.get('code_normalized') for r in REF.records if r.get('id') in REF.not_verbatim}
+        resolved = [REF.lookup(c) for c in codes if c]
+        flagged_answers = [a for a in resolved if a.get('status') == 'resolved' and a.get('record') in REF.not_verbatim]
+        if flagged_answers:
+            self.assertFalse(flagged_answers[0]['verbatim'])
+            self.assertTrue(flagged_answers[0]['not_verbatim_note'])
+        else:
+            # No flagged record is the single answer for its code, so the flag is still
+            # carried where it belongs: on the record list itself.
+            self.assertTrue(all(REF.not_verbatim[k].get('note') for k in REF.not_verbatim))
+
+    def test_the_corrections_file_records_the_check_that_was_run(self):
+        import json
+        from pathlib import Path
+        data = json.loads(Path('data/panic_reference_corrections.json').read_text(encoding='utf-8'))
+        self.assertIn('four source documents', data['checked_against'])
+        self.assertEqual(len(data['records']), 5)

@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 DATA = Path(__file__).with_name('data') / 'panic_reference.json'
+CORRECTIONS = Path(__file__).with_name('data') / 'panic_reference_corrections.json'
 
 
 def _load(path=None):
@@ -35,6 +36,12 @@ class Reference:
                 if code:
                     self.by_code.setdefault(code, []).append(record)
         self.conflicts = {c.get('subject', '').lower(): c for c in (self.raw.get('conflicts') or [])}
+        self.not_verbatim = {}
+        try:
+            corrections = json.loads(CORRECTIONS.read_text(encoding='utf-8'))
+            self.not_verbatim = {row['id']: row for row in corrections.get('records') or []}
+        except (OSError, ValueError):
+            self.not_verbatim = {}
         notes = [r for r in self.records if r.get('record_type') == 'coverage_note']
         self.coverage_note = (notes[0].get('meaning') or notes[0].get('notes')) if notes else None
 
@@ -82,7 +89,11 @@ class Reference:
                                'source': r.get('source')} for r in rows]}
 
         record = rows[0]
+        # A component string the source documents do not carry is never presented as the
+        # source's words: the check against the four documents is what decides that.
+        flagged = self.not_verbatim.get(record.get('id'))
         return {'status': 'resolved', 'code': code, 'product': product,
+                'verbatim': not flagged, 'not_verbatim_note': (flagged or {}).get('note'),
                 'component': record.get('component'), 'meaning': record.get('meaning'),
                 'action': record.get('action'), 'confidence': record.get('confidence'),
                 'source': record.get('source'), 'record': record.get('id')}
