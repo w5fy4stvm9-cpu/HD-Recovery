@@ -13318,6 +13318,14 @@
       "es": "Todavía no está implementado en esta compilación: la comprobación aún no está escrita.",
       "pt": "Ainda não está implementado nesta compilação: a verificação ainda não está escrita.",
       "vi": "Bản dựng này chưa có: phép kiểm tra chưa được viết."
+    },
+    "Телефон не подключён": {
+      "en": "No phone connected",
+      "zh": "未连接手机",
+      "ar": "لا يوجد هاتف متصل",
+      "es": "No hay ningún teléfono conectado",
+      "pt": "Nenhum telefone ligado",
+      "vi": "Chưa kết nối điện thoại"
     }
   }
 }

@@ -1149,7 +1149,10 @@ function renderIdentity(s){
   const logs=s&&s.panic_list;
   const sig=JSON.stringify([f.version,f.serial,f.imei,f.product,f.name,f.region,f.activation,logs?logs.length:null,dd&&dd.stale?dd.stale_message:null]);
   if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
-  const na=T('Недоступно в этом режиме'), cannot=T('Установить нельзя');
+  /* With nothing attached, the reason a row is empty is that there is no phone, not that this
+     mode cannot read it; the two sentences are different and the row must carry the true one. */
+  const attached=!!(s&&s.device)||Object.keys(f).length>0;
+  const na=T(attached?'Недоступно в этом режиме':'Телефон не подключён'), cannot=T('Установить нельзя');
   const rows=[[T('Версия iOS'),f.version],[T('Серийный номер'),f.serial],[T('IMEI 1'),f.imei],
     [T('Идентификатор модели'),f.product],[T('Название модели'),f.name],[T('Регион продажи'),f.region],
     [T('Активация'),f.activation],[T('Джейлбрейк'),null],[T('Блокировка по ID'),null],
