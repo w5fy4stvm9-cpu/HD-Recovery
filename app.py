@@ -13,6 +13,8 @@ import commands
 import errorcodes
 import logcheck
 import bootlog
+import diagnostics
+import flashfix
 import panicread
 import serialport
 import iboot
@@ -73,7 +75,7 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._iboot_history=[]
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[]
         self._details_retry_at=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
@@ -114,7 +116,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'iboot_history':list(self._iboot_history),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -852,6 +854,118 @@ class Studio:
         Path(path).write_text(reader.get('blob') or '', encoding='utf-8')
         return {'ok': True, 'path': str(path)}
 
+    def panic_paste(self, text):
+        """Read a panic report someone pasted in, exactly the way a file is read.
+
+        The pasted text is the technician's own copy of the log, so it is read by the same
+        reader and shown in the same panel as an opened file: one path, one set of fields.
+        """
+        text = (text or '').strip()
+        if not text:
+            return {'ok': False, 'error': self._tr('Вставьте текст отчёта.')}
+        try:
+            reader = panicread.with_summary(panicread.read_text(text))
+        except Exception as error:  # noqa: BLE001 - the message is shown to the technician
+            return {'ok': False, 'error': str(error)[:300]}
+        reader['state'] = 'ok'
+        # The label is the interface's job, not the backend's: a name translated here would
+        # stay in the language the app happened to be in when the text was pasted.
+        reader['pasted'] = True
+        with self._lock:
+            self._panic_reader = reader
+        return {'ok': True}
+
+    def flash_fix_check(self):
+        """Say whether the storage-full repair applies to the log that is selected.
+
+        Read only. The answer comes from the log the technician chose, never from the error
+        number alone, and the button that follows it is only offered when this says yes.
+        """
+        with self._lock:
+            path = self._paths.get('log') or ''
+        if not path or not Path(path).is_file():
+            return {'ok': False, 'reason': 'no_log'}
+        try:
+            text = Path(path).read_text(encoding='utf-8', errors='replace')
+        except OSError as error:
+            return {'ok': False, 'reason': 'no_log', 'error': str(error)[:200]}
+        result = flashfix.diagnose(text)
+        result['ok'] = True
+        return result
+
+    def ioregistry_dump(self):
+        """Save the phone's IORegistry for us to match component records against.
+
+        A diagnostic aid, offered on the diagnostics page: it reads the phone and writes a
+        file on this computer, and it changes nothing on the device.
+        """
+        try:
+            path = extensions.ioregistry_dump(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the reason goes to the technician
+            return {'ok': False, 'error': str(error)[:300]}
+        return {'ok': True, 'path': str(path)}
+
+    def diagnostics_start(self):
+        """Run the device checks once, in the background, reporting each as it finishes.
+
+        The page shows one row per check and each row fills in when its own check returns, so
+        a check that cannot run says so at its own place instead of being hidden behind a bar.
+        """
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Идёт операция: дождитесь её завершения.')}
+            self._diagnostics = {'state': 'running', 'checks': [], 'total': len(diagnostics.CHECKS)}
+        import threading
+        threading.Thread(target=self._diagnostics_worker, daemon=True).start()
+        return {'ok': True}
+
+    def _diagnostics_worker(self):
+        with self._lock:
+            details = dict(self._device_details or {})
+            fields = dict(details.get('fields') or {})
+            panics = list(self._panic_list or [])
+        try:
+            for row in diagnostics.run_all(fields, panics):
+                with self._lock:
+                    if not self._diagnostics:
+                        return
+                    self._diagnostics['checks'].append(row)
+        finally:
+            with self._lock:
+                if self._diagnostics:
+                    self._diagnostics['state'] = 'done'
+
+    def flash_fix_status(self):
+        """Whether the storage repair may be offered at all, and why not when it may not.
+
+        Two things have to be true and neither of them is a dialog: the log has to show the
+        failure this path exists for, and a verified plan has to be in place so the restore
+        the button starts is the same restore the rest of the app runs.
+        """
+        check = self.flash_fix_check()
+        with self._lock:
+            plan_ready = bool(self._plan and not self._busy)
+        out = dict(check)
+        out['plan_ready'] = plan_ready
+        out['applicable'] = bool(check.get('write_allowed') and plan_ready)
+        return out
+
+    def panic_export(self, text):
+        """Save the customer-facing report the interface composed.
+
+        The text comes from the interface because that is where the sentences live in every
+        language; this side only asks where to put it and writes it. It is a plain text file
+        the technician can hand over or print.
+        """
+        body = (text or '').strip()
+        if not body:
+            return {'ok': False, 'error': self._tr('Сначала откройте отчёт.')}
+        path = self._dialog('panic_text')
+        if not path:
+            return {'ok': False}
+        Path(path).write_text(body + '\n', encoding='utf-8')
+        return {'ok': True, 'path': str(path)}
+
     def parts_read(self):
         """Read the part serials, compare them with what this machine saw before.
 
@@ -1209,7 +1323,15 @@ class Studio:
                 if not code:
                     message=self._tr('Не удалось прочитать данные телефона: {error}',error=message)
                 self._details_retry_at=time.time()+self.DETAILS_RETRY_SECONDS
-                self._device_details={'state':'untrusted' if code in ('untrusted','locked') else 'unavailable','message':message,'fields':{}}
+                previous=self._device_details if isinstance(self._device_details,dict) else None
+                kept=(previous or {}).get('fields') or {}
+                if kept:
+                    # A reading that succeeded once is not wiped by a later failure: it stays on
+                    # screen and is marked stale, with the reason, so a technician sees the last
+                    # known state instead of a card full of dashes.
+                    self._device_details={**previous,'stale':True,'stale_message':message}
+                else:
+                    self._device_details={'state':'untrusted' if code in ('untrusted','locked') else 'unavailable','message':message,'fields':{}}
                 self._write(message,'warn')
             return
         with self._lock:

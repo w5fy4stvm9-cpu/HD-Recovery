@@ -404,12 +404,11 @@
       "vi": "Bộ nạp khởi động"
     },
     "Недоступно в этом режиме": {
-      "ru": "Недоступно в этом режиме",
       "en": "Not available in this mode",
       "zh": "此模式下不可用",
       "ar": "غير متاح في هذا الوضع",
       "es": "No disponible en este modo",
-      "pt": "Indisponível neste modo",
+      "pt": "Não disponível neste modo",
       "vi": "Không có ở chế độ này"
     },
     "по CPID": {
@@ -636,12 +635,12 @@
       "vi": "Trung tâm firmware"
     },
     "HD Recovery\nРежим: Update\nУстройство: {device}\nСборка: {build}\nCryptex: {cryptex}\nРезультат: {result}\nСохранность данных не подтверждается отчётом.\n": {
-      "en": "HD Recovery\nMode: Update\nDevice: {device}\nBuild: {build}\nCryptex: {cryptex}\nResult: {result}\nThis report does not confirm that the data is preserved.\n",
-      "zh": "HD Recovery\n模式：更新\n设备：{device}\n构建：{build}\nCryptex：{cryptex}\n结果：{result}\n本报告不确认数据已保留。\n",
-      "ar": "HD Recovery\nالوضع: تحديث\nالجهاز: {device}\nالبنية: {build}\nCryptex: {cryptex}\nالنتيجة: {result}\nهذا التقرير لا يؤكد سلامة البيانات.\n",
-      "es": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilación: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste informe no confirma que los datos se conserven.\n",
-      "pt": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilação: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste relatório não confirma que os dados foram preservados.\n",
-      "vi": "HD Recovery\nChế độ: Update\nThiết bị: {device}\nBản dựng: {build}\nCryptex: {cryptex}\nKết quả: {result}\nBáo cáo này không xác nhận dữ liệu được giữ nguyên.\n"
+      "en": "HD Recovery\nMode: Update\nDevice: {device}\nBuild: {build}\nCryptex: {cryptex}\nResult: {result}\nThis report does not confirm that the data survived.\n",
+      "zh": "HD Recovery\n模式：Update\n设备：{device}\n版本：{build}\nCryptex：{cryptex}\n结果：{result}\n本报告不确认数据是否保留。\n",
+      "ar": "HD Recovery\nالوضع: Update\nالجهاز: {device}\nالبناء: {build}\nCryptex: {cryptex}\nالنتيجة: {result}\nهذا التقرير لا يؤكد سلامة البيانات.\n",
+      "es": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilación: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste informe no confirma que los datos se conservaran.\n",
+      "pt": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilação: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste relatório não confirma que os dados se mantiveram.\n",
+      "vi": "HD Recovery\nChế độ: Update\nThiết bị: {device}\nBản dựng: {build}\nCryptex: {cryptex}\nKết quả: {result}\nBáo cáo này không xác nhận dữ liệu còn nguyên.\n"
     },
     "HD Recovery · Local processing · No automatic erase": {
       "en": "HD Recovery · Local processing · No automatic erase",
@@ -703,12 +702,12 @@
       "vi": "Chẩn đoán trực tiếp"
     },
     "MSYS2 не найден в C:\\msys64.": {
-      "en": "MSYS2 was not found in C:\\msys64.",
+      "en": "MSYS2 was not found at C:\\msys64.",
       "zh": "在 C:\\msys64 未找到 MSYS2。",
       "ar": "لم يُعثر على MSYS2 في C:\\msys64.",
-      "es": "MSYS2 no se encontró en C:\\msys64.",
+      "es": "No se encontró MSYS2 en C:\\msys64.",
       "pt": "MSYS2 não foi encontrado em C:\\msys64.",
-      "vi": "Không tìm thấy MSYS2 trong C:\\msys64."
+      "vi": "Không tìm thấy MSYS2 tại C:\\msys64."
     },
     "Original engine: libimobiledevice": {
       "en": "Original engine: libimobiledevice",
@@ -1706,7 +1705,7 @@
       "en": "Not checked",
       "zh": "未检查",
       "ar": "لم يُفحص",
-      "es": "Sin verificar",
+      "es": "Sin comprobar",
       "pt": "Não verificado",
       "vi": "Chưa kiểm tra"
     },
@@ -11858,7 +11857,6 @@
       "vi": "Mã định danh"
     },
     "Серийный номер": {
-      "ru": "Серийный номер",
       "en": "Serial number",
       "zh": "序列号",
       "ar": "الرقم التسلسلي",
@@ -11875,7 +11873,6 @@
       "vi": "Bộ nhớ"
     },
     "Аккумулятор": {
-      "ru": "Аккумулятор",
       "en": "Battery",
       "zh": "电池",
       "ar": "البطارية",
@@ -12603,7 +12600,6 @@
       "vi": "Lịch sử các máy này chỉ lưu trên máy tính này và không gửi đi đâu."
     },
     "Экран": {
-      "ru": "Экран",
       "en": "Display",
       "zh": "屏幕",
       "ar": "الشاشة",
@@ -12786,6 +12782,542 @@
       "es": "El sistema dejó de responder: el watchdog no recibió ningún aviso durante {seconds} s y el teléfono se apagó solo. El registro no dice qué servicio dejó de responder. Lo primero que hay que mirar es el software; este informe no descarta una pieza averiada.",
       "pt": "O sistema parou de responder: o watchdog não recebeu nenhum aviso durante {seconds} s e o telefone desligou-se sozinho. O registo não diz qual serviço deixou de responder. O software é o primeiro a verificar; este relatório não exclui uma peça avariada.",
       "vi": "Hệ thống ngừng phản hồi: watchdog không nhận được báo cáo nào trong {seconds} giây nên điện thoại tự tắt. Nhật ký không nêu dịch vụ nào ngừng phản hồi. Phần mềm là thứ cần xem trước; báo cáo này không loại trừ hỏng linh kiện."
+    },
+    "Вставьте текст отчёта.": {
+      "en": "Paste the report text first.",
+      "zh": "请先粘贴报告文本。",
+      "ar": "الصق نص التقرير أولًا.",
+      "es": "Pega primero el texto del informe.",
+      "pt": "Cole primeiro o texto do relatório.",
+      "vi": "Hãy dán văn bản báo cáo trước."
+    },
+    "Вставленный текст": {
+      "en": "Pasted text",
+      "zh": "粘贴的文本",
+      "ar": "نص ملصق",
+      "es": "Texto pegado",
+      "pt": "Texto colado",
+      "vi": "Văn bản đã dán"
+    },
+    "Текст отчёта, вставленный вручную": {
+      "en": "Report text pasted by hand",
+      "zh": "手动粘贴的报告文本",
+      "ar": "نص التقرير الملصق يدويًا",
+      "es": "Texto del informe pegado a mano",
+      "pt": "Texto do relatório colado à mão",
+      "vi": "Văn bản báo cáo dán thủ công"
+    },
+    "Показать результат": {
+      "en": "Show the result",
+      "zh": "显示结果",
+      "ar": "إظهار النتيجة",
+      "es": "Mostrar el resultado",
+      "pt": "Mostrar o resultado",
+      "vi": "Hiện kết quả"
+    },
+    "Вставьте сюда текст panic-full": {
+      "en": "Paste the panic-full text here",
+      "zh": "在此粘贴 panic-full 文本",
+      "ar": "الصق نص panic-full هنا",
+      "es": "Pega aquí el texto de panic-full",
+      "pt": "Cole aqui o texto do panic-full",
+      "vi": "Dán văn bản panic-full vào đây"
+    },
+    "Что делать": {
+      "en": "What to do",
+      "zh": "怎么做",
+      "ar": "ما العمل",
+      "es": "Qué hacer",
+      "pt": "O que fazer",
+      "vi": "Cần làm gì"
+    },
+    "Источники не дают действия, пока неизвестна служба, которая перестала отвечать.": {
+      "en": "The sources give no action until the service that stopped responding is known.",
+      "zh": "在不知道哪个服务停止响应之前，来源不给出处理办法。",
+      "ar": "لا تقدّم المصادر أي إجراء حتى تُعرف الخدمة التي توقفت عن الاستجابة.",
+      "es": "Las fuentes no dan ninguna acción hasta saber qué servicio dejó de responder.",
+      "pt": "As fontes não dão nenhuma ação enquanto não se souber que serviço deixou de responder.",
+      "vi": "Các nguồn không nêu cách xử lý cho đến khi biết dịch vụ nào ngừng phản hồi."
+    },
+    "Вставьте текст panic-full, как он пришёл в сообщении. Текст остаётся на этом компьютере и читается тем же разбором, что и файл.": {
+      "en": "Paste the panic-full text as it arrived in the message. It stays on this computer and is read by the same parser as a file.",
+      "zh": "粘贴消息中收到的 panic-full 文本。文本保留在这台电脑上，并与文件使用同一解析。",
+      "ar": "الصق نص panic-full كما وصل في الرسالة. يبقى على هذا الحاسوب ويُقرأ بنفس محلل الملف.",
+      "es": "Pega el texto de panic-full tal como llegó en el mensaje. Se queda en este ordenador y se lee con el mismo analizador que un archivo.",
+      "pt": "Cole o texto do panic-full como chegou na mensagem. Fica neste computador e é lido pelo mesmo analisador de um ficheiro.",
+      "vi": "Dán văn bản panic-full như khi nhận trong tin nhắn. Văn bản ở lại máy này và được đọc bằng cùng bộ phân tích như tệp."
+    },
+    "Сохранить отчёт для клиента": {
+      "en": "Save the report for the customer",
+      "zh": "为客户保存报告",
+      "ar": "حفظ التقرير للعميل",
+      "es": "Guardar el informe para el cliente",
+      "pt": "Guardar o relatório para o cliente",
+      "vi": "Lưu báo cáo cho khách"
+    },
+    "Отчёт для клиента": {
+      "en": "Report for the customer",
+      "zh": "给客户的报告",
+      "ar": "تقرير للعميل",
+      "es": "Informe para el cliente",
+      "pt": "Relatório para o cliente",
+      "vi": "Báo cáo cho khách"
+    },
+    "Применим ли ремонт хранилища?": {
+      "en": "Does the storage repair apply?",
+      "zh": "存储修复是否适用？",
+      "ar": "هل ينطبق إصلاح التخزين؟",
+      "es": "¿Se aplica la reparación de almacenamiento?",
+      "pt": "A reparação de armazenamento aplica-se?",
+      "vi": "Bản sửa lỗi lưu trữ có áp dụng không?"
+    },
+    "Ремонт применим: журнал показывает сбой предварительного выделения под образ cryptex. Данные под угрозой: обновление на заполненном телефоне может их потерять.": {
+      "en": "The repair applies: the log shows the preallocation failure for the cryptex image. The data is at risk: an update on a full phone can lose it.",
+      "zh": "修复适用：日志显示 cryptex 镜像的预分配失败。数据有风险：在已满的手机上更新可能丢失数据。",
+      "ar": "الإصلاح ينطبق: يُظهر السجل فشل التخصيص المسبق لصورة cryptex. البيانات في خطر: التحديث على هاتف ممتلئ قد يفقدها.",
+      "es": "La reparación se aplica: el registro muestra el fallo de preasignación de la imagen cryptex. Los datos están en riesgo: una actualización en un teléfono lleno puede perderlos.",
+      "pt": "A reparação aplica-se: o registo mostra a falha de pré-alocação da imagem cryptex. Os dados estão em risco: uma atualização num telefone cheio pode perdê-los.",
+      "vi": "Bản sửa lỗi áp dụng: nhật ký cho thấy lỗi cấp phát trước cho ảnh cryptex. Dữ liệu gặp rủi ro: cập nhật trên máy đầy có thể mất dữ liệu."
+    },
+    "Ремонт не применим: в журнале только номер ошибки, без сбоя предварительного выделения. Нужен журнал, где видно, на каком шаге он остановился.": {
+      "en": "The repair does not apply: the log carries only the error number, with no preallocation failure. It needs a log that shows which step stopped.",
+      "zh": "修复不适用：日志只有错误编号，没有预分配失败。需要能看到停在哪一步的日志。",
+      "ar": "الإصلاح لا ينطبق: السجل يحمل رقم الخطأ فقط دون فشل تخصيص مسبق. يلزم سجل يبيّن الخطوة التي توقفت.",
+      "es": "La reparación no se aplica: el registro solo trae el número de error, sin fallo de preasignación. Hace falta un registro que muestre en qué paso se detuvo.",
+      "pt": "A reparação não se aplica: o registo traz apenas o número do erro, sem falha de pré-alocação. É preciso um registo que mostre em que passo parou.",
+      "vi": "Bản sửa lỗi không áp dụng: nhật ký chỉ có mã lỗi, không có lỗi cấp phát trước. Cần nhật ký cho thấy nó dừng ở bước nào."
+    },
+    "Ремонт не применим: сбой произошёл раньше шага предварительного выделения, этот путь его не касается.": {
+      "en": "The repair does not apply: the failure came before the preallocation step, so this path does not reach it.",
+      "zh": "修复不适用：故障发生在预分配之前，这条路径无法处理。",
+      "ar": "الإصلاح لا ينطبق: وقع الفشل قبل خطوة التخصيص المسبق، وهذا المسار لا يعالجه.",
+      "es": "La reparación no se aplica: el fallo ocurrió antes del paso de preasignación y este camino no llega a él.",
+      "pt": "A reparação não se aplica: a falha ocorreu antes do passo de pré-alocação e este caminho não a alcança.",
+      "vi": "Bản sửa lỗi không áp dụng: lỗi xảy ra trước bước cấp phát trước nên đường này không xử lý được."
+    },
+    "Ремонт не применим: сбой предварительного выделения относится к другому файлу, а не к образу cryptex.": {
+      "en": "The repair does not apply: the preallocation failure is for another file, not the cryptex image.",
+      "zh": "修复不适用：预分配失败发生在另一个文件，而不是 cryptex 镜像。",
+      "ar": "الإصلاح لا ينطبق: فشل التخصيص المسبق يخص ملفًا آخر وليس صورة cryptex.",
+      "es": "La reparación no se aplica: el fallo de preasignación es de otro archivo, no de la imagen cryptex.",
+      "pt": "A reparação não se aplica: a falha de pré-alocação é de outro ficheiro, não da imagem cryptex.",
+      "vi": "Bản sửa lỗi không áp dụng: lỗi cấp phát trước thuộc về tệp khác, không phải ảnh cryptex."
+    },
+    "Журнал не выбран.": {
+      "en": "No log is selected.",
+      "zh": "未选择日志。",
+      "ar": "لم يُحدد أي سجل.",
+      "es": "No hay ningún registro seleccionado.",
+      "pt": "Nenhum registo selecionado.",
+      "vi": "Chưa chọn nhật ký."
+    },
+    "Коды из отчёта": {
+      "en": "Codes in this report",
+      "zh": "报告中的代码",
+      "ar": "الأكواد في هذا التقرير",
+      "es": "Códigos de este informe",
+      "pt": "Códigos deste relatório",
+      "vi": "Mã trong báo cáo này"
+    },
+    "Не покрыто для этой модели: {names}": {
+      "en": "Not covered for this model: {names}",
+      "zh": "此机型未覆盖：{names}",
+      "ar": "غير مشمول لهذا الطراز: {names}",
+      "es": "No cubierto para este modelo: {names}",
+      "pt": "Não coberto para este modelo: {names}",
+      "vi": "Không áp dụng cho model này: {names}"
+    },
+    "Источники расходятся: {names}": {
+      "en": "The sources disagree: {names}",
+      "zh": "来源存在分歧：{names}",
+      "ar": "المصادر مختلفة: {names}",
+      "es": "Las fuentes discrepan: {names}",
+      "pt": "As fontes divergem: {names}",
+      "vi": "Các nguồn không thống nhất: {names}"
+    },
+    "Исправить запись": {
+      "en": "Fix the write",
+      "zh": "修复写入",
+      "ar": "إصلاح الكتابة",
+      "es": "Reparar la escritura",
+      "pt": "Corrigir a escrita",
+      "vi": "Sửa lỗi ghi"
+    },
+    "Сначала пройдите проверку плана: без неё запуск невозможен.": {
+      "en": "Run the plan check first: nothing can start without it.",
+      "zh": "请先执行方案检查，否则无法启动。",
+      "ar": "نفّذ فحص الخطة أولًا: لا يمكن البدء بدونه.",
+      "es": "Primero ejecuta la comprobación del plan: sin ella no puede empezar nada.",
+      "pt": "Execute primeiro a verificação do plano: sem ela nada pode começar.",
+      "vi": "Hãy chạy kiểm tra kế hoạch trước: không có nó thì không thể bắt đầu."
+    },
+    "Хранилище": {
+      "en": "Storage",
+      "zh": "存储",
+      "ar": "التخزين",
+      "es": "Almacenamiento",
+      "pt": "Armazenamento",
+      "vi": "Lưu trữ"
+    },
+    "Заряд": {
+      "en": "Charge",
+      "zh": "电量",
+      "ar": "الشحن",
+      "es": "Carga",
+      "pt": "Carga",
+      "vi": "Mức pin"
+    },
+    "Свободно": {
+      "en": "Free",
+      "zh": "可用",
+      "ar": "متاح",
+      "es": "Libre",
+      "pt": "Livre",
+      "vi": "Còn trống"
+    },
+    "Подробнее": {
+      "en": "Details",
+      "zh": "详情",
+      "ar": "التفاصيل",
+      "es": "Detalles",
+      "pt": "Detalhes",
+      "vi": "Chi tiết"
+    },
+    "Ресурс батареи": {
+      "en": "Battery life",
+      "zh": "电池健康",
+      "ar": "عمر البطارية",
+      "es": "Vida de la batería",
+      "pt": "Vida da bateria",
+      "vi": "Tuổi thọ pin"
+    },
+    "Циклы заряда": {
+      "en": "Charge cycles",
+      "zh": "充电循环",
+      "ar": "دورات الشحن",
+      "es": "Ciclos de carga",
+      "pt": "Ciclos de carga",
+      "vi": "Số chu kỳ"
+    },
+    "Вычислено из двух значений": {
+      "en": "Computed from two readings",
+      "zh": "由两个读数计算",
+      "ar": "محسوب من قراءتين",
+      "es": "Calculado a partir de dos lecturas",
+      "pt": "Calculado a partir de duas leituras",
+      "vi": "Tính từ hai số đọc"
+    },
+    "Общее": {
+      "en": "Total",
+      "zh": "总计",
+      "ar": "الإجمالي",
+      "es": "Total",
+      "pt": "Total",
+      "vi": "Tổng"
+    },
+    "IMEI 1": {
+      "en": "IMEI 1",
+      "zh": "IMEI 1",
+      "ar": "IMEI 1",
+      "es": "IMEI 1",
+      "pt": "IMEI 1",
+      "vi": "IMEI 1"
+    },
+    "Идентификатор модели": {
+      "en": "Model identifier",
+      "zh": "机型标识",
+      "ar": "معرّف الطراز",
+      "es": "Identificador de modelo",
+      "pt": "Identificador do modelo",
+      "vi": "Mã model"
+    },
+    "Название модели": {
+      "en": "Model name",
+      "zh": "机型名称",
+      "ar": "اسم الطراز",
+      "es": "Nombre del modelo",
+      "pt": "Nome do modelo",
+      "vi": "Tên model"
+    },
+    "Регион продажи": {
+      "en": "Sales region",
+      "zh": "销售地区",
+      "ar": "منطقة البيع",
+      "es": "Región de venta",
+      "pt": "Região de venda",
+      "vi": "Khu vực bán"
+    },
+    "Активация": {
+      "en": "Activation",
+      "zh": "激活",
+      "ar": "التنشيط",
+      "es": "Activación",
+      "pt": "Ativação",
+      "vi": "Kích hoạt"
+    },
+    "Джейлбрейк": {
+      "en": "Jailbreak",
+      "zh": "越狱",
+      "ar": "الجيلبريك",
+      "es": "Jailbreak",
+      "pt": "Jailbreak",
+      "vi": "Jailbreak"
+    },
+    "Блокировка по ID": {
+      "en": "ID lock",
+      "zh": "ID 锁",
+      "ar": "قفل المعرّف",
+      "es": "Bloqueo por ID",
+      "pt": "Bloqueio por ID",
+      "vi": "Khoá ID"
+    },
+    "Дата производства": {
+      "en": "Manufacturing date",
+      "zh": "生产日期",
+      "ar": "تاريخ التصنيع",
+      "es": "Fecha de fabricación",
+      "pt": "Data de fabrico",
+      "vi": "Ngày sản xuất"
+    },
+    "Гарантия": {
+      "en": "Warranty",
+      "zh": "保修",
+      "ar": "الضمان",
+      "es": "Garantía",
+      "pt": "Garantia",
+      "vi": "Bảo hành"
+    },
+    "Журналы сбоев": {
+      "en": "Crash logs",
+      "zh": "崩溃日志",
+      "ar": "سجلات الأعطال",
+      "es": "Registros de fallos",
+      "pt": "Registos de falhas",
+      "vi": "Nhật ký lỗi"
+    },
+    "Установить нельзя": {
+      "en": "Cannot be established",
+      "zh": "无法确定",
+      "ar": "لا يمكن إثباته",
+      "es": "No se puede establecer",
+      "pt": "Não é possível estabelecer",
+      "vi": "Không thể xác định"
+    },
+    "Сведения об устройстве": {
+      "en": "Device details",
+      "zh": "设备详情",
+      "ar": "تفاصيل الجهاز",
+      "es": "Detalles del dispositivo",
+      "pt": "Detalhes do dispositivo",
+      "vi": "Chi tiết thiết bị"
+    },
+    "Диагностика устройства": {
+      "en": "Device diagnostics",
+      "zh": "设备诊断",
+      "ar": "تشخيص الجهاز",
+      "es": "Diagnóstico del dispositivo",
+      "pt": "Diagnóstico do dispositivo",
+      "vi": "Chẩn đoán thiết bị"
+    },
+    "Сведения": {
+      "en": "Information",
+      "zh": "信息",
+      "ar": "المعلومات",
+      "es": "Información",
+      "pt": "Informação",
+      "vi": "Thông tin"
+    },
+    "Начать диагностику": {
+      "en": "Start the diagnostics",
+      "zh": "开始诊断",
+      "ar": "ابدأ التشخيص",
+      "es": "Iniciar el diagnóstico",
+      "pt": "Iniciar o diagnóstico",
+      "vi": "Bắt đầu chẩn đoán"
+    },
+    "Идёт диагностика: не отключайте телефон.": {
+      "en": "Diagnostics are running: do not disconnect the phone.",
+      "zh": "正在诊断：请勿断开手机。",
+      "ar": "التشخيص جارٍ: لا تفصل الهاتف.",
+      "es": "Diagnóstico en curso: no desconectes el teléfono.",
+      "pt": "Diagnóstico em curso: não desligue o telefone.",
+      "vi": "Đang chẩn đoán: không ngắt kết nối điện thoại."
+    },
+    "Основные сведения": {
+      "en": "Basic information",
+      "zh": "基本信息",
+      "ar": "المعلومات الأساسية",
+      "es": "Información básica",
+      "pt": "Informação básica",
+      "vi": "Thông tin cơ bản"
+    },
+    "Журналы использования": {
+      "en": "Usage logs",
+      "zh": "使用日志",
+      "ar": "سجلات الاستخدام",
+      "es": "Registros de uso",
+      "pt": "Registos de utilização",
+      "vi": "Nhật ký sử dụng"
+    },
+    "Передняя камера": {
+      "en": "Front camera",
+      "zh": "前置摄像头",
+      "ar": "الكاميرا الأمامية",
+      "es": "Cámara frontal",
+      "pt": "Câmara frontal",
+      "vi": "Camera trước"
+    },
+    "Задняя камера": {
+      "en": "Rear camera",
+      "zh": "后置摄像头",
+      "ar": "الكاميرا الخلفية",
+      "es": "Cámara trasera",
+      "pt": "Câmara traseira",
+      "vi": "Camera sau"
+    },
+    "Не читается в этой сборке: нужен диагностический сеанс.": {
+      "en": "Not readable in this build: it needs a diagnostics session.",
+      "zh": "此版本无法读取：需要诊断会话。",
+      "ar": "غير قابل للقراءة في هذا الإصدار: يلزم جلسة تشخيص.",
+      "es": "No se puede leer en esta compilación: hace falta una sesión de diagnóstico.",
+      "pt": "Não é legível nesta compilação: é precisa uma sessão de diagnóstico.",
+      "vi": "Bản dựng này không đọc được: cần phiên chẩn đoán."
+    },
+    "Нет чтения хранилища.": {
+      "en": "No storage reading.",
+      "zh": "没有存储读数。",
+      "ar": "لا توجد قراءة للتخزين.",
+      "es": "Sin lectura de almacenamiento.",
+      "pt": "Sem leitura de armazenamento.",
+      "vi": "Không có số đọc lưu trữ."
+    },
+    "Нет чтения аккумулятора.": {
+      "en": "No battery reading.",
+      "zh": "没有电池读数。",
+      "ar": "لا توجد قراءة للبطارية.",
+      "es": "Sin lectura de batería.",
+      "pt": "Sem leitura de bateria.",
+      "vi": "Không có số đọc pin."
+    },
+    "Данные устройства прочитаны не полностью.": {
+      "en": "The device details were not read completely.",
+      "zh": "设备信息未完整读取。",
+      "ar": "لم تُقرأ بيانات الجهاز بالكامل.",
+      "es": "Los datos del dispositivo no se leyeron completos.",
+      "pt": "Os dados do dispositivo não foram lidos por completo.",
+      "vi": "Chưa đọc đầy đủ dữ liệu thiết bị."
+    },
+    "Результаты справочные: они основаны на том, что сообщает телефон, и не являются заключением.": {
+      "en": "The results are a reference: they rest on what the phone reports and are not a verdict.",
+      "zh": "结果为参考：依据手机所报告的内容，不构成结论。",
+      "ar": "النتائج مرجعية: تستند إلى ما يبلّغ عنه الهاتف وليست حكمًا.",
+      "es": "Los resultados son orientativos: se basan en lo que informa el teléfono y no son un dictamen.",
+      "pt": "Os resultados são de referência: baseiam-se no que o telefone informa e não são um veredicto.",
+      "vi": "Kết quả chỉ để tham khảo: dựa trên những gì điện thoại báo và không phải kết luận."
+    },
+    "Отчётов сбоев: {count}": {
+      "en": "Crash reports: {count}",
+      "zh": "崩溃报告：{count}",
+      "ar": "تقارير الأعطال: {count}",
+      "es": "Informes de fallos: {count}",
+      "pt": "Relatórios de falhas: {count}",
+      "vi": "Báo cáo lỗi: {count}"
+    },
+    "Заряд: {value}": {
+      "en": "Charge: {value}",
+      "zh": "电量：{value}",
+      "ar": "الشحن: {value}",
+      "es": "Carga: {value}",
+      "pt": "Carga: {value}",
+      "vi": "Mức pin: {value}"
+    },
+    "Свободно: {free} из {total}": {
+      "en": "Free: {free} of {total}",
+      "zh": "可用：{free} / {total}",
+      "ar": "متاح: {free} من {total}",
+      "es": "Libre: {free} de {total}",
+      "pt": "Livre: {free} de {total}",
+      "vi": "Còn trống: {free} trên {total}"
+    },
+    "Программа проверяет то, что телефон сообщает сам. Проверка, которая не может выполниться, говорит об этом на своём месте.": {
+      "en": "The program checks what the phone reports about itself. A check that cannot run says so in its own place.",
+      "zh": "程序检查手机自身上报的内容。无法执行的检查会在其位置说明原因。",
+      "ar": "يفحص البرنامج ما يبلّغ عنه الهاتف نفسه. والفحص الذي لا يمكن تنفيذه يقول ذلك في موضعه.",
+      "es": "El programa comprueba lo que el teléfono informa de sí mismo. Una comprobación que no puede ejecutarse lo dice en su sitio.",
+      "pt": "O programa verifica o que o telefone informa sobre si próprio. Uma verificação que não pode correr di-lo no seu lugar.",
+      "vi": "Chương trình kiểm tra những gì điện thoại tự báo. Kiểm tra không chạy được sẽ nói rõ tại chỗ của nó."
+    },
+    "Последнее чтение не удалось обновить, показаны прежние значения: {message}": {
+      "en": "The last read could not be refreshed; the previous values are shown: {message}",
+      "zh": "上次读取未能刷新，显示的是此前数值：{message}",
+      "ar": "تعذّر تحديث آخر قراءة، وتُعرض القيم السابقة: {message}",
+      "es": "No se pudo actualizar la última lectura; se muestran los valores anteriores: {message}",
+      "pt": "Não foi possível atualizar a última leitura; são mostrados os valores anteriores: {message}",
+      "vi": "Không làm mới được lần đọc cuối; đang hiển thị giá trị trước đó: {message}"
+    },
+    "Заряд {value}": {
+      "en": "{value} charge",
+      "zh": "电量 {value}",
+      "ar": "الشحن {value}",
+      "es": "Carga {value}",
+      "pt": "Carga {value}",
+      "vi": "Pin {value}"
+    },
+    "Не заряжается": {
+      "en": "Not charging",
+      "zh": "未充电",
+      "ar": "لا يشحن",
+      "es": "No carga",
+      "pt": "Não carrega",
+      "vi": "Không sạc"
+    },
+    "Мощность зарядки не читается в этой сборке": {
+      "en": "The charge rate is not readable in this build",
+      "zh": "此版本无法读取充电功率",
+      "ar": "معدل الشحن غير قابل للقراءة في هذا الإصدار",
+      "es": "La potencia de carga no se puede leer en esta compilación",
+      "pt": "A potência de carga não é legível nesta compilação",
+      "vi": "Bản dựng này không đọc được công suất sạc"
+    },
+    "Сохранить журнал IORegistry (для разбора)": {
+      "en": "Save the IORegistry log (for analysis)",
+      "zh": "保存 IORegistry 日志（用于分析）",
+      "ar": "حفظ سجل IORegistry (للتحليل)",
+      "es": "Guardar el registro IORegistry (para análisis)",
+      "pt": "Guardar o registo IORegistry (para análise)",
+      "vi": "Lưu nhật ký IORegistry (để phân tích)"
+    },
+    "Сохранено: {path}": {
+      "en": "Saved: {path}",
+      "zh": "已保存：{path}",
+      "ar": "تم الحفظ: {path}",
+      "es": "Guardado: {path}",
+      "pt": "Guardado: {path}",
+      "vi": "Đã lưu: {path}"
+    },
+    "Проверки устройства": {
+      "en": "Device checks",
+      "zh": "设备检查",
+      "ar": "فحوص الجهاز",
+      "es": "Comprobaciones del dispositivo",
+      "pt": "Verificações do dispositivo",
+      "vi": "Kiểm tra thiết bị"
+    },
+    "Проверено: {done} из {total}": {
+      "en": "Checked: {done} of {total}",
+      "zh": "已检查：{done}/{total}",
+      "ar": "تم الفحص: {done} من {total}",
+      "es": "Comprobado: {done} de {total}",
+      "pt": "Verificado: {done} de {total}",
+      "vi": "Đã kiểm tra: {done} trên {total}"
+    },
+    "Проверено": {
+      "en": "Checked",
+      "zh": "已检查",
+      "ar": "تم الفحص",
+      "es": "Comprobado",
+      "pt": "Verificado",
+      "vi": "Đã kiểm tra"
     }
   }
 }

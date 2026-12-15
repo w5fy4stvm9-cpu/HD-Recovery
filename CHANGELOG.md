@@ -1,3 +1,42 @@
+## 1.18.0 - December 15, 2026
+
+The device page becomes the Information page, the panic page reads a report for the customer,
+and the storage-full repair is offered only when the log shows the failure it exists for.
+
+Device page
+- Identity rows for what the phone reports: iOS version, serial, IMEI, model identifier, model
+  name, sales region, activation. A value this mode does not carry says so; jailbreak, ID lock,
+  manufacturing date and warranty are not readable by this program at all and say that instead
+  of borrowing a neighbour value.
+- Battery and storage cards with rings: the charge and the free share of storage, the rows
+  beside them, and a Details panel with every field that was read.
+- A charge strip with the percentage and the charge state, and a plain statement that the
+  charge rate is not readable in this build rather than a number that was not measured.
+- Device checks: a run that reports each check as it finishes, a check that cannot run saying
+  so with its reason, and a line stating that the list is a reference and not a verdict.
+- A reading that succeeded once stays on screen when a later refresh fails, marked stale with
+  the reason, instead of being wiped to dashes.
+- A button that saves the IORegistry as an analysis aid: read only, nothing changes on the phone.
+
+Panic page
+- A verdict line above the fields, taken from the panic signature the log states, with the
+  matched text quoted beside it, and a second line carrying what the sources say to do. Where
+  the sources' action depends on a service the log does not name, the page says there is no
+  action yet instead of printing a conditional line as a fix.
+- Codes in the report are looked up model first. A code whose meaning depends on the model
+  comes back as not covered for that model with the candidates named in the sources' own
+  words; a code the sources disagree about comes back with both sides.
+- A paste box for reports that arrive as messages: the text is read by the same reader and
+  shown in the same panel as a file.
+- A report for the customer: the reading, what to do about it, then the log as an appendix,
+  saved as plain text with no paths and no internal ids.
+
+Restore
+- A storage-full repair is offered only when the selected log shows the preallocation failure
+  against the cryptex image and a verified plan is in place. The error number alone is not a
+  diagnosis, the confirmation is permission on top of a passed check, and the card names the
+  data risk before anything is written.
+
 ## 1.17.1 - December 15, 2026
 
 Fixes to the panic page after the first real reports were read with it.

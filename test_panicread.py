@@ -152,3 +152,26 @@ class Verdict(unittest.TestCase):
     def test_the_summary_carries_the_verdict(self):
         report = panicread.with_summary({'blob': 'Debugger message: panic', 'reason': None})
         self.assertIn('verdict', report)
+
+
+class PastedText(unittest.TestCase):
+    """The paste path has to give the same reading as the file path."""
+
+    def test_pasted_text_is_summarised_like_a_file(self):
+        report = panicread.with_summary(panicread.read_text(HIS))
+        self.assertEqual(report['crash_type'], 'panic')
+        self.assertEqual((report['verdict'] or {}).get('kind'), 'watchdog_timeout')
+        self.assertIn('action', report)
+
+
+class Codes(unittest.TestCase):
+    def test_a_known_code_is_reported_with_the_dataset_s_answer(self):
+        report = {'blob': 'SMC PANIC: bitmask 0x200000 asserted'}
+        found = panicread.codes(report, 'iPhone13,2')
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]['status'], 'unmapped_for_model')
+        self.assertIn('Face ID / TrueDepth', found[0]['components'])
+
+    def test_a_value_the_dataset_does_not_index_is_not_called_a_code(self):
+        report = {'blob': 'caller 0xfffffff03b5cb28 lr 0x00000001'}
+        self.assertEqual(panicread.codes(report, 'iPhone13,2'), [])
