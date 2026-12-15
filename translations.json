@@ -12850,6 +12850,22 @@
       "es": "Pega el texto de panic-full tal como llegó en el mensaje. Se queda en este ordenador y se lee con el mismo analizador que un archivo.",
       "pt": "Cole o texto do panic-full como chegou na mensagem. Fica neste computador e é lido pelo mesmo analisador de um ficheiro.",
       "vi": "Dán văn bản panic-full như khi nhận trong tin nhắn. Văn bản ở lại máy này và được đọc bằng cùng bộ phân tích như tệp."
+    },
+    "Сохранить отчёт для клиента": {
+      "en": "Save the report for the customer",
+      "zh": "为客户保存报告",
+      "ar": "حفظ التقرير للعميل",
+      "es": "Guardar el informe para el cliente",
+      "pt": "Guardar o relatório para o cliente",
+      "vi": "Lưu báo cáo cho khách"
+    },
+    "Отчёт для клиента": {
+      "en": "Report for the customer",
+      "zh": "给客户的报告",
+      "ar": "تقرير للعميل",
+      "es": "Informe para el cliente",
+      "pt": "Relatório para o cliente",
+      "vi": "Báo cáo cho khách"
     }
   }
 }

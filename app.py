@@ -873,6 +873,22 @@ class Studio:
             self._panic_reader = reader
         return {'ok': True}
 
+    def panic_export(self, text):
+        """Save the customer-facing report the interface composed.
+
+        The text comes from the interface because that is where the sentences live in every
+        language; this side only asks where to put it and writes it. It is a plain text file
+        the technician can hand over or print.
+        """
+        body = (text or '').strip()
+        if not body:
+            return {'ok': False, 'error': self._tr('Сначала откройте отчёт.')}
+        path = self._dialog('panic_text')
+        if not path:
+            return {'ok': False}
+        Path(path).write_text(body + '\n', encoding='utf-8')
+        return {'ok': True, 'path': str(path)}
+
     def parts_read(self):
         """Read the part serials, compare them with what this machine saw before.
 
