@@ -636,12 +636,12 @@
       "vi": "Trung tâm firmware"
     },
     "HD Recovery\nРежим: Update\nУстройство: {device}\nСборка: {build}\nCryptex: {cryptex}\nРезультат: {result}\nСохранность данных не подтверждается отчётом.\n": {
-      "en": "HD Recovery\nMode: Update\nDevice: {device}\nBuild: {build}\nCryptex: {cryptex}\nResult: {result}\nThis report does not confirm that the data is preserved.\n",
-      "zh": "HD Recovery\n模式：更新\n设备：{device}\n构建：{build}\nCryptex：{cryptex}\n结果：{result}\n本报告不确认数据已保留。\n",
-      "ar": "HD Recovery\nالوضع: تحديث\nالجهاز: {device}\nالبنية: {build}\nCryptex: {cryptex}\nالنتيجة: {result}\nهذا التقرير لا يؤكد سلامة البيانات.\n",
-      "es": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilación: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste informe no confirma que los datos se conserven.\n",
-      "pt": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilação: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste relatório não confirma que os dados foram preservados.\n",
-      "vi": "HD Recovery\nChế độ: Update\nThiết bị: {device}\nBản dựng: {build}\nCryptex: {cryptex}\nKết quả: {result}\nBáo cáo này không xác nhận dữ liệu được giữ nguyên.\n"
+      "en": "HD Recovery\nMode: Update\nDevice: {device}\nBuild: {build}\nCryptex: {cryptex}\nResult: {result}\nThis report does not confirm that the data survived.\n",
+      "zh": "HD Recovery\n模式：Update\n设备：{device}\n版本：{build}\nCryptex：{cryptex}\n结果：{result}\n本报告不确认数据是否保留。\n",
+      "ar": "HD Recovery\nالوضع: Update\nالجهاز: {device}\nالبناء: {build}\nCryptex: {cryptex}\nالنتيجة: {result}\nهذا التقرير لا يؤكد سلامة البيانات.\n",
+      "es": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilación: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste informe no confirma que los datos se conservaran.\n",
+      "pt": "HD Recovery\nModo: Update\nDispositivo: {device}\nCompilação: {build}\nCryptex: {cryptex}\nResultado: {result}\nEste relatório não confirma que os dados se mantiveram.\n",
+      "vi": "HD Recovery\nChế độ: Update\nThiết bị: {device}\nBản dựng: {build}\nCryptex: {cryptex}\nKết quả: {result}\nBáo cáo này không xác nhận dữ liệu còn nguyên.\n"
     },
     "HD Recovery · Local processing · No automatic erase": {
       "en": "HD Recovery · Local processing · No automatic erase",
@@ -703,12 +703,12 @@
       "vi": "Chẩn đoán trực tiếp"
     },
     "MSYS2 не найден в C:\\msys64.": {
-      "en": "MSYS2 was not found in C:\\msys64.",
+      "en": "MSYS2 was not found at C:\\msys64.",
       "zh": "在 C:\\msys64 未找到 MSYS2。",
       "ar": "لم يُعثر على MSYS2 في C:\\msys64.",
-      "es": "MSYS2 no se encontró en C:\\msys64.",
+      "es": "No se encontró MSYS2 en C:\\msys64.",
       "pt": "MSYS2 não foi encontrado em C:\\msys64.",
-      "vi": "Không tìm thấy MSYS2 trong C:\\msys64."
+      "vi": "Không tìm thấy MSYS2 tại C:\\msys64."
     },
     "Original engine: libimobiledevice": {
       "en": "Original engine: libimobiledevice",
