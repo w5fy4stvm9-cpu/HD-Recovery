@@ -1311,7 +1311,15 @@ class Studio:
                 if not code:
                     message=self._tr('Не удалось прочитать данные телефона: {error}',error=message)
                 self._details_retry_at=time.time()+self.DETAILS_RETRY_SECONDS
-                self._device_details={'state':'untrusted' if code in ('untrusted','locked') else 'unavailable','message':message,'fields':{}}
+                previous=self._device_details if isinstance(self._device_details,dict) else None
+                kept=(previous or {}).get('fields') or {}
+                if kept:
+                    # A reading that succeeded once is not wiped by a later failure: it stays on
+                    # screen and is marked stale, with the reason, so a technician sees the last
+                    # known state instead of a card full of dashes.
+                    self._device_details={**previous,'stale':True,'stale_message':message}
+                else:
+                    self._device_details={'state':'untrusted' if code in ('untrusted','locked') else 'unavailable','message':message,'fields':{}}
                 self._write(message,'warn')
             return
         with self._lock:

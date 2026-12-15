@@ -13246,6 +13246,38 @@
       "es": "El programa comprueba lo que el teléfono informa de sí mismo. Una comprobación que no puede ejecutarse lo dice en su sitio.",
       "pt": "O programa verifica o que o telefone informa sobre si próprio. Uma verificação que não pode correr di-lo no seu lugar.",
       "vi": "Chương trình kiểm tra những gì điện thoại tự báo. Kiểm tra không chạy được sẽ nói rõ tại chỗ của nó."
+    },
+    "Последнее чтение не удалось обновить, показаны прежние значения: {message}": {
+      "en": "The last read could not be refreshed; the previous values are shown: {message}",
+      "zh": "上次读取未能刷新，显示的是此前数值：{message}",
+      "ar": "تعذّر تحديث آخر قراءة، وتُعرض القيم السابقة: {message}",
+      "es": "No se pudo actualizar la última lectura; se muestran los valores anteriores: {message}",
+      "pt": "Não foi possível atualizar a última leitura; são mostrados os valores anteriores: {message}",
+      "vi": "Không làm mới được lần đọc cuối; đang hiển thị giá trị trước đó: {message}"
+    },
+    "Заряд {value}": {
+      "en": "{value} charge",
+      "zh": "电量 {value}",
+      "ar": "الشحن {value}",
+      "es": "Carga {value}",
+      "pt": "Carga {value}",
+      "vi": "Pin {value}"
+    },
+    "Не заряжается": {
+      "en": "Not charging",
+      "zh": "未充电",
+      "ar": "لا يشحن",
+      "es": "No carga",
+      "pt": "Não carrega",
+      "vi": "Không sạc"
+    },
+    "Мощность зарядки не читается в этой сборке": {
+      "en": "The charge rate is not readable in this build",
+      "zh": "此版本无法读取充电功率",
+      "ar": "معدل الشحن غير قابل للقراءة في هذا الإصدار",
+      "es": "La potencia de carga no se puede leer en esta compilación",
+      "pt": "A potência de carga não é legível nesta compilação",
+      "vi": "Bản dựng này không đọc được công suất sạc"
     }
   }
 }
