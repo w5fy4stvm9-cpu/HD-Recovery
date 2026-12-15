@@ -12938,6 +12938,22 @@
       "es": "Las fuentes discrepan: {names}",
       "pt": "As fontes divergem: {names}",
       "vi": "Các nguồn không thống nhất: {names}"
+    },
+    "Исправить запись": {
+      "en": "Fix the write",
+      "zh": "修复写入",
+      "ar": "إصلاح الكتابة",
+      "es": "Reparar la escritura",
+      "pt": "Corrigir a escrita",
+      "vi": "Sửa lỗi ghi"
+    },
+    "Сначала пройдите проверку плана: без неё запуск невозможен.": {
+      "en": "Run the plan check first: nothing can start without it.",
+      "zh": "请先执行方案检查，否则无法启动。",
+      "ar": "نفّذ فحص الخطة أولًا: لا يمكن البدء بدونه.",
+      "es": "Primero ejecuta la comprobación del plan: sin ella no puede empezar nada.",
+      "pt": "Execute primeiro a verificação do plano: sem ela nada pode começar.",
+      "vi": "Hãy chạy kiểm tra kế hoạch trước: không có nó thì không thể bắt đầu."
     }
   }
 }

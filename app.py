@@ -892,6 +892,21 @@ class Studio:
         result['ok'] = True
         return result
 
+    def flash_fix_status(self):
+        """Whether the storage repair may be offered at all, and why not when it may not.
+
+        Two things have to be true and neither of them is a dialog: the log has to show the
+        failure this path exists for, and a verified plan has to be in place so the restore
+        the button starts is the same restore the rest of the app runs.
+        """
+        check = self.flash_fix_check()
+        with self._lock:
+            plan_ready = bool(self._plan and not self._busy)
+        out = dict(check)
+        out['plan_ready'] = plan_ready
+        out['applicable'] = bool(check.get('write_allowed') and plan_ready)
+        return out
+
     def panic_export(self, text):
         """Save the customer-facing report the interface composed.
 
