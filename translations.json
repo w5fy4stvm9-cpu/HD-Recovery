@@ -14479,6 +14479,195 @@
       "es": "En DFU el teléfono responde a peticiones DFU, no a comandos de iBoot. Esto no es UART ni syscfg: desde aquí no se llega a la consola serie del teléfono.",
       "pt": "Em DFU o telefone responde a solicitações DFU, não a comandos do iBoot. Isto não é UART nem syscfg: daqui não se chega ao console serial do telefone.",
       "vi": "Ở DFU điện thoại trả lời yêu cầu DFU, không phải lệnh iBoot. Đây không phải UART và không phải syscfg: từ đây không tới được console nối tiếp của điện thoại."
+    },
+    "Установка обновления": {
+      "ru": "Установка обновления",
+      "en": "Installing the update",
+      "zh": "安装更新",
+      "ar": "تثبيت التحديث",
+      "es": "Instalación de la actualización",
+      "pt": "Instalação da atualização",
+      "vi": "Cài đặt bản cập nhật"
+    },
+    "Проверка — часть установки: сначала подпись файла контрольных сумм этим ключом, потом хэш скачанного файла. Непроверенный выпуск не устанавливается.": {
+      "ru": "Проверка — часть установки: сначала подпись файла контрольных сумм этим ключом, потом хэш скачанного файла. Непроверенный выпуск не устанавливается.",
+      "en": "Verification is part of the install: first the signature on the checksum file with this key, then the hash of the downloaded file. A release that does not verify is not installed.",
+      "zh": "验证是安装的一部分：先用此密钥验证校验和文件的签名，再校验下载文件的哈希。未通过验证的版本不会安装。",
+      "ar": "التحقق جزء من التثبيت: أولًا توقيع ملف التحقق بهذا المفتاح، ثم بصمة الملف المنزّل. والإصدار الذي لا يتحقق لا يُثبَّت.",
+      "es": "La verificación es parte de la instalación: primero la firma del archivo de sumas con esta clave, después el hash del archivo descargado. Un lanzamiento que no verifica no se instala.",
+      "pt": "A verificação faz parte da instalação: primeiro a assinatura do arquivo de somas com esta chave, depois o hash do arquivo baixado. Um lançamento que não verifica não é instalado.",
+      "vi": "Xác minh là một phần của việc cài đặt: trước hết là chữ ký trên tệp tổng kiểm bằng khóa này, sau đó là mã băm của tệp đã tải. Bản phát hành không xác minh được sẽ không được cài."
+    },
+    "Скачать и проверить": {
+      "ru": "Скачать и проверить",
+      "en": "Download and verify",
+      "zh": "下载并验证",
+      "ar": "نزّل وتحقق",
+      "es": "Descargar y verificar",
+      "pt": "Baixar e verificar",
+      "vi": "Tải và xác minh"
+    },
+    "Установить и перезапустить": {
+      "ru": "Установить и перезапустить",
+      "en": "Install and restart",
+      "zh": "安装并重启",
+      "ar": "ثبّت وأعد التشغيل",
+      "es": "Instalar y reiniciar",
+      "pt": "Instalar e reiniciar",
+      "vi": "Cài và khởi động lại"
+    },
+    "Позже": {
+      "ru": "Позже",
+      "en": "Later",
+      "zh": "稍后",
+      "ar": "لاحقًا",
+      "es": "Más tarde",
+      "pt": "Depois",
+      "vi": "Để sau"
+    },
+    "Версия {tag} скачана и проверена. Установка заменит файлы программы и перезапустит её.": {
+      "ru": "Версия {tag} скачана и проверена. Установка заменит файлы программы и перезапустит её.",
+      "en": "Version {tag} is downloaded and verified. Installing replaces the program files and restarts it.",
+      "zh": "版本 {tag} 已下载并通过验证。安装将替换程序文件并重启程序。",
+      "ar": "الإصدار {tag} نُزّل وتُحقّق منه. التثبيت سيستبدل ملفات البرنامج ويعيد تشغيله.",
+      "es": "La versión {tag} está descargada y verificada. Instalar reemplaza los archivos del programa y lo reinicia.",
+      "pt": "A versão {tag} está baixada e verificada. Instalar substitui os arquivos do programa e o reinicia.",
+      "vi": "Phiên bản {tag} đã tải và xác minh. Cài đặt sẽ thay các tệp chương trình và khởi động lại."
+    },
+    "Выпуск {tag} не прошёл проверку подписи, поэтому он не будет установлен.": {
+      "ru": "Выпуск {tag} не прошёл проверку подписи, поэтому он не будет установлен.",
+      "en": "Release {tag} did not pass the signature check, so it will not be installed.",
+      "zh": "版本 {tag} 未通过签名验证，因此不会安装。",
+      "ar": "الإصدار {tag} لم يجتز التحقق من التوقيع، لذلك لن يُثبَّت.",
+      "es": "El lanzamiento {tag} no pasó la comprobación de firma, así que no se instalará.",
+      "pt": "O lançamento {tag} não passou na verificação de assinatura, então não será instalado.",
+      "vi": "Bản phát hành {tag} không qua kiểm tra chữ ký nên sẽ không được cài."
+    },
+    "Доступна версия {tag}. Скачивание проверит подпись и хэш, ничего не установится без проверки.": {
+      "ru": "Доступна версия {tag}. Скачивание проверит подпись и хэш, ничего не установится без проверки.",
+      "en": "Version {tag} is available. The download will check the signature and the hash; nothing is installed without that check.",
+      "zh": "版本 {tag} 可用。下载会验证签名和哈希，未通过验证不会安装。",
+      "ar": "الإصدار {tag} متاح. سيتحقق التنزيل من التوقيع والبصمة، ولن يُثبَّت شيء دون ذلك.",
+      "es": "La versión {tag} está disponible. La descarga comprobará la firma y el hash; sin esa comprobación no se instala nada.",
+      "pt": "A versão {tag} está disponível. O download verificará a assinatura e o hash; nada é instalado sem essa verificação.",
+      "vi": "Phiên bản {tag} đã có. Việc tải sẽ kiểm tra chữ ký và mã băm; không có gì được cài nếu thiếu kiểm tra đó."
+    },
+    "Обновлений нет.": {
+      "ru": "Обновлений нет.",
+      "en": "There is no update.",
+      "zh": "没有更新。",
+      "ar": "لا يوجد تحديث.",
+      "es": "No hay actualización.",
+      "pt": "Não há atualização.",
+      "vi": "Không có bản cập nhật."
+    },
+    "Скачиваем и проверяем…": {
+      "ru": "Скачиваем и проверяем…",
+      "en": "Downloading and verifying…",
+      "zh": "正在下载并验证…",
+      "ar": "جارٍ التنزيل والتحقق…",
+      "es": "Descargando y verificando…",
+      "pt": "Baixando e verificando…",
+      "vi": "Đang tải và xác minh…"
+    },
+    "Сохранённых отчётов: {n}": {
+      "ru": "Сохранённых отчётов: {n}",
+      "en": "Saved reports: {n}",
+      "zh": "已保存的报告：{n}",
+      "ar": "التقارير المحفوظة: {n}",
+      "es": "Informes guardados: {n}",
+      "pt": "Relatórios salvos: {n}",
+      "vi": "Báo cáo đã lưu: {n}"
+    },
+    "Очистить сохранённые отчёты": {
+      "ru": "Очистить сохранённые отчёты",
+      "en": "Clear the saved reports",
+      "zh": "清除已保存的报告",
+      "ar": "امسح التقارير المحفوظة",
+      "es": "Borrar los informes guardados",
+      "pt": "Limpar os relatórios salvos",
+      "vi": "Xóa các báo cáo đã lưu"
+    },
+    "Удалено {n} файлов с этого компьютера. С телефона ничего не удалено.": {
+      "ru": "Удалено {n} файлов с этого компьютера. С телефона ничего не удалено.",
+      "en": "Removed {n} files from this computer. Nothing was deleted from the phone.",
+      "zh": "已从此计算机删除 {n} 个文件。手机上的内容未删除。",
+      "ar": "حُذف {n} ملفًا من هذا الكمبيوتر. ولم يُحذف شيء من الهاتف.",
+      "es": "Se eliminaron {n} archivos de este equipo. No se borró nada del teléfono.",
+      "pt": "Foram removidos {n} arquivos deste computador. Nada foi apagado do telefone.",
+      "vi": "Đã xóa {n} tệp khỏi máy này. Không xóa gì trên điện thoại."
+    },
+    "Ничего не удалено.": {
+      "ru": "Ничего не удалено.",
+      "en": "Nothing was removed.",
+      "zh": "未删除任何内容。",
+      "ar": "لم يُحذف شيء.",
+      "es": "No se eliminó nada.",
+      "pt": "Nada foi removido.",
+      "vi": "Không xóa gì."
+    },
+    "Проверено по подписи выпуска.": {
+      "ru": "Проверено по подписи выпуска.",
+      "en": "Checked against the release signature.",
+      "zh": "已按发布签名验证。",
+      "ar": "تحُقّق منه وفق توقيع الإصدار.",
+      "es": "Comprobado con la firma del lanzamiento.",
+      "pt": "Verificado pela assinatura do lançamento.",
+      "vi": "Đã kiểm tra theo chữ ký phát hành."
+    },
+    "Удалить {n} сохранённых отчётов с этого компьютера? С телефона ничего не удаляется.": {
+      "ru": "Удалить {n} сохранённых отчётов с этого компьютера? С телефона ничего не удаляется.",
+      "en": "Delete {n} saved reports from this computer? Nothing is deleted from the phone.",
+      "zh": "从此计算机删除 {n} 份已保存的报告？手机上的内容不会删除。",
+      "ar": "حذف {n} من التقارير المحفوظة من هذا الكمبيوتر؟ لا يُحذف شيء من الهاتف.",
+      "es": "¿Eliminar {n} informes guardados de este equipo? No se borra nada del teléfono.",
+      "pt": "Excluir {n} relatórios salvos deste computador? Nada é apagado do telefone.",
+      "vi": "Xóa {n} báo cáo đã lưu khỏi máy này? Không xóa gì trên điện thoại."
+    },
+    "Сначала проверьте обновления: подтверждённого нового выпуска нет.": {
+      "ru": "Сначала проверьте обновления: подтверждённого нового выпуска нет.",
+      "en": "Check for updates first: there is no confirmed new release.",
+      "zh": "请先检查更新：没有已确认的新版本。",
+      "ar": "تحقق من التحديثات أولًا: لا يوجد إصدار جديد مؤكد.",
+      "es": "Comprueba primero las actualizaciones: no hay un lanzamiento nuevo confirmado.",
+      "pt": "Verifique as atualizações primeiro: não há um lançamento novo confirmado.",
+      "vi": "Hãy kiểm tra cập nhật trước: chưa có bản phát hành mới đã xác nhận."
+    },
+    "Обновление {tag}: проверено и подготовлено.": {
+      "ru": "Обновление {tag}: проверено и подготовлено.",
+      "en": "Update {tag}: verified and staged.",
+      "zh": "更新 {tag}：已验证并准备好。",
+      "ar": "التحديث {tag}: تم التحقق منه وتجهيزه.",
+      "es": "Actualización {tag}: verificada y preparada.",
+      "pt": "Atualização {tag}: verificada e preparada.",
+      "vi": "Cập nhật {tag}: đã xác minh và chuẩn bị."
+    },
+    "Обновление не установлено: {why}": {
+      "ru": "Обновление не установлено: {why}",
+      "en": "The update was not installed: {why}",
+      "zh": "更新未安装：{why}",
+      "ar": "لم يُثبَّت التحديث: {why}",
+      "es": "La actualización no se instaló: {why}",
+      "pt": "A atualização não foi instalada: {why}",
+      "vi": "Bản cập nhật chưa được cài: {why}"
+    },
+    "Подготовленного обновления нет: сначала скачайте и проверьте его.": {
+      "ru": "Подготовленного обновления нет: сначала скачайте и проверьте его.",
+      "en": "There is no prepared update: download and verify it first.",
+      "zh": "没有准备好的更新：请先下载并验证。",
+      "ar": "لا يوجد تحديث مُجهَّز: نزّله وتحقق منه أولًا.",
+      "es": "No hay una actualización preparada: descárgala y verifícala primero.",
+      "pt": "Não há atualização preparada: baixe e verifique primeiro.",
+      "vi": "Chưa có bản cập nhật đã chuẩn bị: hãy tải và xác minh trước."
+    },
+    "Проверяются стабильные и предварительные релизы. Обновление ставится только после проверки подписи и хэша; вручную его можно поставить с официальной страницы GitHub.": {
+      "ru": "Проверяются стабильные и предварительные релизы. Обновление ставится только после проверки подписи и хэша; вручную его можно поставить с официальной страницы GitHub.",
+      "en": "Stable and pre-release versions are checked. An update is installed only after its signature and hash check out; it can also be installed by hand from the official GitHub page.",
+      "zh": "会检查稳定版和预发布版。只有签名和哈希验证通过才会安装更新；也可以从 GitHub 官方页面手动安装。",
+      "ar": "تُفحص الإصدارات المستقرة والتجريبية. ولا يُثبَّت التحديث إلا بعد التحقق من التوقيع والبصمة؛ ويمكن تثبيته يدويًا من صفحة GitHub الرسمية.",
+      "es": "Se comprueban versiones estables y preliminares. Una actualización solo se instala cuando la firma y el hash cuadran; también puede instalarse a mano desde la página oficial de GitHub.",
+      "pt": "Versões estáveis e pré-lançamentos são verificados. Uma atualização só é instalada depois que a assinatura e o hash conferem; também pode ser instalada à mão pela página oficial do GitHub.",
+      "vi": "Kiểm tra các bản ổn định và bản phát hành trước. Bản cập nhật chỉ được cài sau khi chữ ký và mã băm khớp; cũng có thể cài thủ công từ trang GitHub chính thức."
     }
   }
 }
