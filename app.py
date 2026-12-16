@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from dataclasses import asdict
 import core as c
+import nand
 import extensions as x
 import devicenames, devicetable
 import i18n
@@ -949,6 +950,19 @@ class Studio:
         out['plan_ready'] = plan_ready
         out['applicable'] = bool(check.get('write_allowed') and plan_ready)
         return out
+
+    def nand_lookup(self, text):
+        """Read a NAND part number and say the capacity, or say why it cannot be said.
+
+        Read only and offline: the rules and the table rows are in the build, and the code the
+        technician types stays on this computer. Nothing here touches the phone.
+        """
+        try:
+            return nand.lookup(text)
+        except Exception as error:  # noqa: BLE001 - the reason goes to the technician
+            return {'status': 'unknown', 'capacity_gb': None, 'input': text or '',
+                    'reason': 'Чтение кода остановилось на ошибке: {error}'.replace(
+                        '{error}', str(error)[:200])}
 
     def panic_export(self, text):
         """Save the customer-facing report the interface composed.

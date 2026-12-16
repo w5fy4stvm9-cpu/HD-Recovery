@@ -130,7 +130,7 @@ class TestCatalog(unittest.TestCase):
     def test_every_data_string_in_the_new_readers_is_in_the_catalog(self):
         """The backup reader and the console carry keys, not sentences."""
         missing = []
-        for name in ('backupdata.py', 'backupdata_types.py', 'commands.py', 'bootlog.py'):
+        for name in ('backupdata.py', 'backupdata_types.py', 'commands.py', 'bootlog.py', 'nand.py'):
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Constant) or not isinstance(node.value, str):

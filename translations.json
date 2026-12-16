@@ -4399,6 +4399,7 @@
     },
     "NAND": {
       "en": "NAND",
+      "ru": "NAND",
       "zh": "NAND",
       "ar": "NAND",
       "es": "NAND",
@@ -13334,6 +13335,238 @@
       "es": "Ningún fallo detuvo este arranque",
       "pt": "Nenhuma falha interrompeu este arranque",
       "vi": "Không có lỗi nào làm dừng lần khởi động này"
+    },
+    "Введите номер детали, напечатанный на чипе NAND. Ёмкость берётся из кода устройства этого семейства или из строки таблицы с источником; код, которого нет ни в правиле, ни в таблице, остаётся без ответа.": {
+      "en": "Enter the part number printed on the NAND chip. The capacity comes from this family's device code or from a table row that carries its source; a code that is in neither stays unanswered.",
+      "ar": "أدخل رقم القطعة المطبوع على شريحة NAND. تُؤخذ السعة من رمز الجهاز في هذه العائلة أو من صف جدول له مصدره؛ والرمز الذي لا يوجد في قاعدة ولا في جدول يبقى بلا جواب.",
+      "zh": "输入 NAND 芯片上印的料号。容量取自该系列的器件代码，或取自带来源的表格行；规则和表格里都没有的代码不给答案。",
+      "es": "Escriba el número de pieza impreso en el chip NAND. La capacidad sale del código de dispositivo de esa familia o de una fila de tabla con su fuente; un código que no está en ninguna de las dos queda sin respuesta.",
+      "pt": "Introduza o número de peça impresso no chip NAND. A capacidade vem do código de dispositivo dessa família ou de uma linha de tabela com a sua fonte; um código que não esteja em nenhuma das duas fica sem resposta.",
+      "vi": "Nhập số hiệu in trên chip NAND. Dung lượng lấy từ mã thiết bị của họ này hoặc từ một dòng bảng có nguồn; mã không có trong quy tắc lẫn bảng thì không có câu trả lời."
+    },
+    "Номер детали NAND, например K5A4RB6302CA12304": {
+      "en": "NAND part number, for example K5A4RB6302CA12304",
+      "ar": "رقم قطعة NAND، مثال K5A4RB6302CA12304",
+      "zh": "NAND 料号，例如 K5A4RB6302CA12304",
+      "es": "Número de pieza NAND, por ejemplo K5A4RB6302CA12304",
+      "pt": "Número de peça NAND, por exemplo K5A4RB6302CA12304",
+      "vi": "Số hiệu NAND, ví dụ K5A4RB6302CA12304"
+    },
+    "Прочитать ёмкость": {
+      "en": "Read the capacity",
+      "ar": "اقرأ السعة",
+      "zh": "读取容量",
+      "es": "Leer la capacidad",
+      "pt": "Ler a capacidade",
+      "vi": "Đọc dung lượng"
+    },
+    "Введите номер детали с чипа.": {
+      "en": "Enter the part number from the chip.",
+      "ar": "أدخل رقم القطعة من الشريحة.",
+      "zh": "请输入芯片上的料号。",
+      "es": "Escriba el número de pieza del chip.",
+      "pt": "Introduza o número de peça do chip.",
+      "vi": "Nhập số hiệu từ chip."
+    },
+    "Ёмкость: {gb} ГБ": {
+      "en": "Capacity: {gb} GB",
+      "ar": "السعة: {gb} غيغابايت",
+      "zh": "容量：{gb} GB",
+      "es": "Capacidad: {gb} GB",
+      "pt": "Capacidade: {gb} GB",
+      "vi": "Dung lượng: {gb} GB"
+    },
+    "Ёмкость не установлена": {
+      "en": "Capacity not established",
+      "ar": "السعة غير محددة",
+      "zh": "容量未确定",
+      "es": "Capacidad no establecida",
+      "pt": "Capacidade não estabelecida",
+      "vi": "Chưa xác định được dung lượng"
+    },
+    "Источник ответа": {
+      "en": "Where the answer came from",
+      "ar": "مصدر الجواب",
+      "zh": "答案来源",
+      "es": "De dónde sale la respuesta",
+      "pt": "De onde vem a resposta",
+      "vi": "Nguồn của câu trả lời"
+    },
+    "Строка записи с источником": {
+      "en": "A record row that carries its source",
+      "ar": "صف في السجل ومعه مصدره",
+      "zh": "带来源的记录行",
+      "es": "Una fila del registro con su fuente",
+      "pt": "Uma linha do registo com a sua fonte",
+      "vi": "Một dòng trong hồ sơ có nguồn"
+    },
+    "Код устройства этого семейства": {
+      "en": "This family's device code",
+      "ar": "رمز الجهاز في هذه العائلة",
+      "zh": "该系列的器件代码",
+      "es": "El código de dispositivo de esta familia",
+      "pt": "O código de dispositivo desta família",
+      "vi": "Mã thiết bị của họ này"
+    },
+    "Первые четыре символа: производитель и код устройства": {
+      "en": "The first four characters: vendor and device code",
+      "ar": "أول أربعة أحرف: الشركة ورمز الجهاز",
+      "zh": "前四个字符：厂商和器件代码",
+      "es": "Los cuatro primeros caracteres: fabricante y código de dispositivo",
+      "pt": "Os primeiros quatro caracteres: fabricante e código de dispositivo",
+      "vi": "Bốn ký tự đầu: hãng và mã thiết bị"
+    },
+    "Таблица семейства": {
+      "en": "The family's table",
+      "ar": "جدول العائلة",
+      "zh": "该系列的表格",
+      "es": "La tabla de la familia",
+      "pt": "A tabela da família",
+      "vi": "Bảng của họ này"
+    },
+    "Напечатано на самом чипе": {
+      "en": "Printed on the chip itself",
+      "ar": "مطبوع على الشريحة نفسها",
+      "zh": "印在芯片上",
+      "es": "Impreso en el propio chip",
+      "pt": "Impresso no próprio chip",
+      "vi": "In trên chính con chip"
+    },
+    "Производитель": {
+      "en": "Vendor",
+      "ar": "الشركة",
+      "zh": "厂商",
+      "es": "Fabricante",
+      "pt": "Fabricante",
+      "vi": "Hãng"
+    },
+    "Семейство": {
+      "en": "Family",
+      "ar": "العائلة",
+      "zh": "系列",
+      "es": "Familia",
+      "pt": "Família",
+      "vi": "Họ"
+    },
+    "Код устройства": {
+      "en": "Device code",
+      "ar": "رمز الجهاز",
+      "zh": "器件代码",
+      "es": "Código de dispositivo",
+      "pt": "Código de dispositivo",
+      "vi": "Mã thiết bị"
+    },
+    "Корпус": {
+      "en": "Package",
+      "ar": "العلبة",
+      "zh": "封装",
+      "es": "Encapsulado",
+      "pt": "Encapsulamento",
+      "vi": "Vỏ"
+    },
+    "Уверенность": {
+      "en": "Confidence",
+      "ar": "الثقة",
+      "zh": "置信度",
+      "es": "Confianza",
+      "pt": "Confiança",
+      "vi": "Độ tin cậy"
+    },
+    "Подтверждено разборкой или даташитом.": {
+      "en": "Confirmed by a teardown or a datasheet.",
+      "ar": "مؤكد بتفكيك أو ورقة بيانات.",
+      "zh": "经拆解或数据手册确认。",
+      "es": "Confirmado por un desmontaje o una hoja de datos.",
+      "pt": "Confirmado por desmontagem ou ficha técnica.",
+      "vi": "Đã xác nhận bằng tháo máy hoặc tài liệu kỹ thuật."
+    },
+    "Подтверждено даташитом производителя.": {
+      "en": "Confirmed by the vendor's datasheet.",
+      "ar": "مؤكد بورقة بيانات الشركة.",
+      "zh": "经厂商数据手册确认。",
+      "es": "Confirmado por la hoja de datos del fabricante.",
+      "pt": "Confirmado pela ficha técnica do fabricante.",
+      "vi": "Đã xác nhận bằng tài liệu của hãng."
+    },
+    "Выведено из кода устройства; разборкой не подтверждено.": {
+      "en": "Derived from the device code; not confirmed by a teardown.",
+      "ar": "مستنتج من رمز الجهاز؛ غير مؤكد بتفكيك.",
+      "zh": "由器件代码推出；未经拆解确认。",
+      "es": "Deducido del código de dispositivo; sin confirmar por un desmontaje.",
+      "pt": "Deduzido do código de dispositivo; não confirmado por desmontagem.",
+      "vi": "Suy ra từ mã thiết bị; chưa xác nhận bằng tháo máy."
+    },
+    "Встречается в": {
+      "en": "Seen in",
+      "ar": "موجود في",
+      "zh": "见于",
+      "es": "Aparece en",
+      "pt": "Aparece em",
+      "vi": "Thấy trong"
+    },
+    "Что подходит: та же генерация корпуса {pkg} и поддерживаемая ёмкость. Это не гарантия совместимости: Apple привязывает NAND к конфигурации SoC.": {
+      "en": "What it fits: the same package generation {pkg} and a supported capacity. This is not a guarantee of compatibility: Apple pairs the NAND with the SoC configuration.",
+      "ar": "ما يناسبه: نفس جيل العلبة {pkg} وسعة مدعومة. هذا ليس ضمان توافق: آبل تقرن NAND بتكوين SoC.",
+      "zh": "适配范围：相同封装代次 {pkg} 与受支持的容量。这不是兼容性保证：Apple 将 NAND 与 SoC 配置配套。",
+      "es": "Qué le encaja: la misma generación de encapsulado {pkg} y una capacidad soportada. No es una garantía de compatibilidad: Apple empareja la NAND con la configuración del SoC.",
+      "pt": "O que lhe assenta: a mesma geração de encapsulamento {pkg} e uma capacidade suportada. Não é uma garantia de compatibilidade: a Apple emparelha a NAND com a configuração do SoC.",
+      "vi": "Phù hợp với: cùng thế hệ vỏ {pkg} và dung lượng được hỗ trợ. Đây không phải bảo đảm tương thích: Apple ghép NAND với cấu hình SoC."
+    },
+    "Модели этой генерации по записи:": {
+      "en": "Models in this generation, per the record:",
+      "ar": "موديلات هذا الجيل حسب السجل:",
+      "zh": "记录中该世代的机型：",
+      "es": "Modelos de esta generación según el registro:",
+      "pt": "Modelos desta geração segundo o registo:",
+      "vi": "Các mẫu thuộc thế hệ này theo hồ sơ:"
+    },
+    "Источники": {
+      "en": "Sources",
+      "ar": "المصادر",
+      "zh": "来源",
+      "es": "Fuentes",
+      "pt": "Fontes",
+      "vi": "Nguồn"
+    },
+    "Если бы код был прочитан верно, вышло бы {gb} ГБ, но это не ответ: код не подтверждён.": {
+      "en": "If the code had been read correctly it would be {gb} GB, but that is not an answer: the code is not confirmed.",
+      "ar": "لو قُرئ الرمز بشكل صحيح لكانت {gb} غيغابايت، لكن هذا ليس جوابًا: الرمز غير مؤكد.",
+      "zh": "若代码读取无误应为 {gb} GB，但这不是答案：代码未获确认。",
+      "es": "Si el código se hubiera leído bien serían {gb} GB, pero eso no es una respuesta: el código no está confirmado.",
+      "pt": "Se o código tivesse sido lido bem seriam {gb} GB, mas isso não é uma resposta: o código não está confirmado.",
+      "vi": "Nếu đọc đúng mã thì sẽ là {gb} GB, nhưng đó không phải câu trả lời: mã chưa được xác nhận."
+    },
+    "Этот образец не описан ни одним правилом: ёмкость по нему установить нельзя.": {
+      "en": "No rule describes this shape: the capacity cannot be established from it.",
+      "ar": "لا توجد قاعدة تصف هذا الشكل: لا يمكن تحديد السعة منه.",
+      "zh": "没有规则描述这种格式：无法据此确定容量。",
+      "es": "Ninguna regla describe esta forma: no se puede establecer la capacidad.",
+      "pt": "Nenhuma regra descreve esta forma: não é possível estabelecer a capacidade.",
+      "vi": "Không quy tắc nào mô tả dạng này: không thể xác định dung lượng."
+    },
+    "Код этого семейства есть в записи, но такой строки в таблице нет: ёмкость не установлена.": {
+      "en": "This family is in the record, but that row is not in its table: the capacity is not established.",
+      "ar": "هذه العائلة موجودة في السجل، لكن هذا الصف ليس في جدولها: السعة غير محددة.",
+      "zh": "该系列在记录中，但表格里没有这一行：容量未确定。",
+      "es": "Esta familia está en el registro, pero esa fila no está en su tabla: la capacidad no está establecida.",
+      "pt": "Esta família está no registo, mas essa linha não está na sua tabela: a capacidade não está estabelecida.",
+      "vi": "Họ này có trong hồ sơ, nhưng dòng đó không có trong bảng: chưa xác định dung lượng."
+    },
+    "Код найден в записи, но его ёмкость не подтверждена публичным источником, поэтому ответа нет.": {
+      "en": "The code is in the record, but no public source confirms its capacity, so there is no answer.",
+      "ar": "الرمز موجود في السجل، لكن لا مصدر عام يؤكد سعته، لذلك لا جواب.",
+      "zh": "代码在记录中，但无公开来源确认其容量，因此没有答案。",
+      "es": "El código está en el registro, pero ninguna fuente pública confirma su capacidad, así que no hay respuesta.",
+      "pt": "O código está no registo, mas nenhuma fonte pública confirma a sua capacidade, por isso não há resposta.",
+      "vi": "Mã có trong hồ sơ nhưng không nguồn công khai nào xác nhận dung lượng, nên không có câu trả lời."
+    },
+    "Номер детали с чипа: ёмкость и что подходит": {
+      "en": "The part number from the chip: its capacity and what it fits",
+      "zh": "芯片上的料号：容量与适配范围",
+      "ar": "رقم القطعة من الشريحة: سعته وما يناسبه",
+      "es": "El número de pieza del chip: su capacidad y qué le encaja",
+      "pt": "O número de peça do chip: a sua capacidade e o que lhe assenta",
+      "vi": "Số hiệu trên chip: dung lượng và phù hợp với gì"
     }
   }
 }
