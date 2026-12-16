@@ -21,6 +21,14 @@ what the phone said and never a value it invented.
   log did not print.
 - A port that is missing, held by another program, closed mid-stream, or open with a silent
   phone says which of those it is, and every control on that row follows that state.
+- The port row carries the eight rates, 115200 by default, and the field still takes a typed
+  one. The saved capture records the rate it was taken at, and whether you chose it or the
+  search found it.
+- A rate search runs only when you press it. It opens the port once per rate and keeps the
+  one whose text looks like a phone's own console: the markers iBoot prints, the printable
+  ratio, and the garbage a wrong rate makes. If nothing reads, the port stays at 115200 and
+  the page says no rate produced readable text. The page also says, before it starts, that a
+  reopen can drop DTR and a phone wired to reset can restart.
 - A stack frame is labelled as a place in the code, not as a cause: an address names a
   function only with the symbol table for that exact build.
 
