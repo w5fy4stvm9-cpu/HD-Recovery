@@ -52,7 +52,17 @@ done
 # because a panel with nothing behind it is worse than no panel.
 echo '=== BUILD iboot_console ==='
 export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH"
-gcc -O2 -o "$PREFIX/bin/iboot_console.exe" "$SCRIPT_DIR/tools/iboot_console.c" $(pkg-config --cflags --libs libirecovery) \
+# The flags are passed explicitly rather than taken from pkg-config alone: on the runner
+# pkg-config answered nothing for libirecovery and the compile stopped at a missing header,
+# which is exactly the kind of silence this script refuses everywhere else.
+[ -f "$PREFIX/include/libirecovery.h" ] || { echo 'FAILED: libirecovery.h was not installed'; exit 1; }
+IR_CFLAGS=$(pkg-config --cflags libirecovery 2>/dev/null || true)
+IR_LIBS=$(pkg-config --libs libirecovery 2>/dev/null || true)
+[ -n "$IR_CFLAGS" ] || IR_CFLAGS="-I$PREFIX/include"
+[ -n "$IR_LIBS" ] || IR_LIBS="-L$PREFIX/lib -lirecovery-1.0"
+echo "--- cflags: $IR_CFLAGS"
+echo "--- libs: $IR_LIBS"
+gcc -O2 $IR_CFLAGS -o "$PREFIX/bin/iboot_console.exe" "$SCRIPT_DIR/tools/iboot_console.c" $IR_LIBS \
   || { echo 'FAILED: iboot_console did not build'; exit 1; }
 [ -f "$PREFIX/bin/iboot_console.exe" ] || { echo 'FAILED: iboot_console.exe is missing'; exit 1; }
 echo '--- iboot_console built'
