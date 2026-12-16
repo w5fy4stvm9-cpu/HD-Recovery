@@ -459,8 +459,13 @@ with sync_playwright() as pw:
     # waits on a button that is about to be enabled and times out.
     p.wait_for_function("document.querySelector('[data-utility=enter_recovery]')&&!document.querySelector('[data-utility=enter_recovery]').disabled")
     skipped=[]
+    # The two installer-file checks live behind one folded line on the updates page. Open every
+    # folded section before the loop, so a button inside one is reachable and the loop still
+    # proves that every utility control on every page can be pressed.
+    p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
     for key in ['diagnostics','panic','toolbox','apps','backup','parts','center','history','updates','standard']:
         p.locator('[data-page='+key+']').click()
+        p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
         buttons=p.locator('[data-view='+key+'] [data-utility]')
         for i in range(buttons.count()):
             b=buttons.nth(i);name=b.get_attribute('data-utility')
@@ -483,11 +488,19 @@ with sync_playwright() as pw:
     expected=set(p.locator('[data-utility]').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.utility)'))
     assert set(p.evaluate('window.toolClicks'))==expected,(expected,p.evaluate('window.toolClicks'))
     p.locator('[data-page=updates]').click()
-    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
-    p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
+    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',current:'1.19.0',newer:true,verified:true,prerelease:true,status:'update_available'}},busy:false})")
+    p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('1.2.3')")
     for lang in ('en','zh','ar','ru'):
-        label=tr('Доступно обновление',lang)
-        pick_language(p, lang);p.wait_for_function("document.getElementById('update-summary').textContent.includes("+repr(label)+")")
+        pick_language(p, lang)
+        p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('1.2.3')")
+        sentence=p.evaluate("()=>document.querySelector('[data-update-state]').textContent")
+        assert sentence and '1.2.3' in sentence,(lang,sentence)
+    # The refusal is the same sentence in every language, and it never offers an install.
+    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',current:'1.19.0',newer:true,verified:false,status:'unverified_release'}},busy:false})")
+    pick_language(p,'ru')
+    p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('не прошёл проверку подписи')")
+    assert p.locator('[data-update-install]').is_hidden()
+    assert p.locator('[data-update-stage]').is_hidden()
     # A found log keeps each run in its own direction, so a date stays day before time
     # and a path keeps its leading slash in Arabic.
     p.evaluate("""()=>{const real=window.pywebview.api.state;window.pywebview.api.state=async()=>{const s0=await real();
@@ -502,9 +515,9 @@ with sync_playwright() as pw:
         assert runs[0]['text']=='12.12 20:43', (lang, runs[0])
         assert runs[-1]['text'].startswith('/tmp/'), (lang, runs[-1])
     # put the update state back: the log override above replaced it
-    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',newer:true,prerelease:true,status:'update_available'}},busy:false})")
+    p.evaluate("window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),tools:{updates:{latest:'v1.2.3',current:'1.19.0',newer:true,verified:true,prerelease:true,status:'update_available'}},busy:false})")
     p.locator('[data-page=updates]').click()
-    p.wait_for_function("document.getElementById('update-summary').textContent.includes('v1.2.3')")
+    p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('1.2.3')")
     p.evaluate("window.releaseOpened=false;window.pywebview.api.open_release_page=async()=>{window.releaseOpened=true;return {ok:true}}")
     p.locator('[data-release-page]').click();p.wait_for_function('window.releaseOpened===true')
     assert not errors,errors

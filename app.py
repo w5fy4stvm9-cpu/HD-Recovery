@@ -6,6 +6,7 @@ from dataclasses import asdict
 import core as c
 import nand
 import servicewatch
+import selfupdate
 import extensions as x
 import devicenames, devicetable
 import i18n
@@ -124,7 +125,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -939,6 +940,7 @@ class Studio:
         if not path:
             return {'ok': False}
         Path(path).write_text(reader.get('blob') or '', encoding='utf-8')
+        self._record_panic_saved(path, 'raw')
         return {'ok': True, 'path': str(path)}
 
     def panic_paste(self, text):
@@ -1035,6 +1037,103 @@ class Studio:
                 if self._diagnostics:
                     self._diagnostics['state'] = 'done'
 
+    # --- the update that installs itself -------------------------------------------------
+    # The verification is the feature: selfupdate refuses before anything is downloaded, and
+    # the app never replaces its own running exe. It stages, and the swap happens after exit.
+
+    def update_stage(self):
+        """Download and verify the newer release, and stage it. Nothing is installed here."""
+        with self._lock:
+            check = dict(self._tools.get('updates') or {})
+        tag = check.get('latest') if check.get('newer') and check.get('verified') else None
+        if not tag:
+            return {'ok': False, 'reason': 'nothing_to_install',
+                    'detail': self._tr('Сначала проверьте обновления: подтверждённого нового выпуска нет.')}
+        result = selfupdate.stage(c.DATA, tag)
+        self._write(self._tr('Обновление {tag}: проверено и подготовлено.', tag=tag) if result.get('ok')
+                    else self._tr('Обновление не установлено: {why}', why=result.get('reason', '')),
+                    'ok' if result.get('ok') else 'warn')
+        return result
+
+    def update_pending(self):
+        """The staged update the page may offer, or nothing."""
+        return selfupdate.pending(c.DATA) or {}
+
+    def update_install(self):
+        """Start the verified installer after this process exits, then close the window."""
+        data = selfupdate.pending(c.DATA)
+        if not data:
+            return {'ok': False, 'reason': 'not_staged',
+                    'detail': self._tr('Подготовленного обновления нет: сначала скачайте и проверьте его.')}
+        result = selfupdate.launch(data['path'])
+        if result.get('ok'):
+            window = self._window
+            if window:
+                threading.Timer(1.5, lambda: window.destroy()).start()
+        return result
+
+    def update_cancel(self):
+        """Forget the staged copy. The installed version is untouched."""
+        return selfupdate.clear_pending(c.DATA)
+
+    # --- the reports this program saved -------------------------------------------------
+
+    def _panic_saved_path(self):
+        return c.DATA / 'panic-saved.json'
+
+    def panic_saved(self):
+        """The report files this program wrote, newest first."""
+        try:
+            data = json.loads(self._panic_saved_path().read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return []
+        return [item for item in data if isinstance(item, dict) and item.get('path')]
+
+    def _record_panic_saved(self, path, kind):
+        items = self.panic_saved()
+        items = [item for item in items if item.get('path') != str(path)]
+        items.append({'path': str(path), 'kind': kind,
+                      'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+        try:
+            c.DATA.mkdir(parents=True, exist_ok=True)
+            self._panic_saved_path().write_text(json.dumps(items[-50:], ensure_ascii=False, indent=1),
+                                                encoding='utf-8')
+        except OSError:
+            pass
+
+    def panic_clear(self):
+        """Delete the report files this program saved, after one confirmation.
+
+        Only files this program wrote are touched, and nothing on the phone: the phone's own
+        reports were only ever read.
+        """
+        saved = self.panic_saved()
+        if not saved:
+            return {'ok': True, 'removed': 0, 'kept': 0, 'paths': []}
+        if self._window and not self._window.create_confirmation_dialog(
+                'HD Recovery',
+                self._tr('Удалить {n} сохранённых отчётов с этого компьютера? С телефона ничего не удаляется.', n=len(saved))):
+            return {'ok': False}
+        removed, kept = [], []
+        for item in saved:
+            path = Path(item['path'])
+            try:
+                if path.is_file():
+                    path.unlink()
+                    removed.append(str(path))
+                else:
+                    kept.append(str(path))
+            except OSError:
+                kept.append(str(path))
+        try:
+            if kept:
+                self._panic_saved_path().write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding='utf-8')
+            else:
+                self._panic_saved_path().unlink(missing_ok=True)
+        except OSError:
+            pass
+        return {'ok': True, 'removed': len(removed), 'kept': len(kept), 'paths': removed}
+
     def flash_fix_status(self):
         """Whether the storage repair may be offered at all, and why not when it may not.
 
@@ -1098,6 +1197,7 @@ class Studio:
         if not path:
             return {'ok': False}
         Path(path).write_text(body + '\n', encoding='utf-8')
+        self._record_panic_saved(path, 'report')
         return {'ok': True, 'path': str(path)}
 
     def parts_read(self):
