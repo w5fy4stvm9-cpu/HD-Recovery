@@ -5,6 +5,7 @@ from pathlib import Path
 from dataclasses import asdict
 import core as c
 import nand
+import servicewatch
 import extensions as x
 import devicenames, devicetable
 import i18n
@@ -70,6 +71,7 @@ class Studio:
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
+        self._watch_services=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
         self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
@@ -950,6 +952,27 @@ class Studio:
         out['plan_ready'] = plan_ready
         out['applicable'] = bool(check.get('write_allowed') and plan_ready)
         return out
+
+    def _service_watch(self):
+        if getattr(self, '_watch_services', None) is None:
+            self._watch_services = servicewatch.Watch()
+        return self._watch_services
+
+    def service_watch_start(self):
+        """Watch the phone's own system log while another program runs its test.
+
+        Read only, and deliberately not exclusive: the log relay is a separate service, so a
+        tool like 3uTools can run its own session at the same time. What this records is the
+        device's side of the conversation, which is what we can honestly see from here.
+        """
+        watch = self._service_watch()
+        return watch.start(self._paths.get('engine'))
+
+    def service_watch_stop(self):
+        return self._service_watch().stop()
+
+    def service_watch_state(self):
+        return self._service_watch().status()
 
     def nand_lookup(self, text):
         """Read a NAND part number and say the capacity, or say why it cannot be said.

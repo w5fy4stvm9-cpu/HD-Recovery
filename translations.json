@@ -12954,19 +12954,21 @@
     },
     "Заряд": {
       "en": "Charge",
-      "zh": "电量",
       "ar": "الشحن",
+      "zh": "电量",
       "es": "Carga",
       "pt": "Carga",
-      "vi": "Mức pin"
+      "vi": "Mức pin",
+      "ru": "Заряд"
     },
     "Свободно": {
       "en": "Free",
-      "zh": "可用",
       "ar": "متاح",
+      "zh": "可用",
       "es": "Libre",
       "pt": "Livre",
-      "vi": "Còn trống"
+      "vi": "Trống",
+      "ru": "Свободно"
     },
     "Подробнее": {
       "en": "Details",
@@ -13658,6 +13660,267 @@
       "pt": "A fonte é a ficha técnica da família {doc}: cobre a família, não só este código.",
       "vi": "Nguồn là tài liệu của họ {doc}: nó bao cả họ, không chỉ mã này.",
       "ru": "Источник — семейный даташит {doc}: он покрывает семейство, а не только этот код."
+    },
+    "Поднесите телефон к лицу, как просит экран, и нажмите кнопку питания несколько раз подряд: тест запускает сам телефон.": {
+      "en": "Hold the phone to your face as the screen asks, then press the power button several times in a row: the phone runs the test itself.",
+      "ar": "قرّب الهاتف من وجهك كما يطلب الشاشة، ثم اضغط زر الطاقة عدة مرات متتالية: الهاتف يشغّل الاختبار بنفسه.",
+      "zh": "按屏幕提示把手机对准面部，然后连续按几次电源键：测试由手机自己运行。",
+      "es": "Acerque el teléfono a la cara como pide la pantalla y pulse el botón de encendido varias veces seguidas: el test lo ejecuta el propio teléfono.",
+      "pt": "Aproxime o telefone da cara como o ecrã pede e pressione o botão de energia várias vezes seguidas: o teste é executado pelo próprio telefone.",
+      "vi": "Đưa điện thoại lên mặt như màn hình yêu cầu, rồi nhấn nút nguồn vài lần liên tiếp: điện thoại tự chạy bài kiểm tra.",
+      "ru": "Поднесите телефон к лицу, как просит экран, и нажмите кнопку питания несколько раз подряд: тест запускает сам телефон."
+    },
+    "Ожидание шага": {
+      "en": "Waiting for the step",
+      "ar": "بانتظار الخطوة",
+      "zh": "等待步骤",
+      "es": "Esperando el paso",
+      "pt": "À espera do passo",
+      "vi": "Đang chờ bước",
+      "ru": "Ожидание шага"
+    },
+    "Результат записывает мастер: эта программа его не измеряет и не выводит сама.": {
+      "en": "The technician records the result: this program does not measure it and does not produce it.",
+      "ar": "يسجّل الفنّي النتيجة: هذا البرنامج لا يقيسها ولا يستخرجها بنفسه.",
+      "zh": "结果由技师记录：本程序不测量也不自行给出结果。",
+      "es": "El resultado lo registra el técnico: este programa no lo mide ni lo produce.",
+      "pt": "O resultado é registado pelo técnico: este programa não o mede nem o produz.",
+      "vi": "Kỹ thuật viên ghi kết quả: chương trình này không đo và không tự đưa ra kết quả.",
+      "ru": "Результат записывает мастер: эта программа его не измеряет и не выводит сама."
+    },
+    "Прошёл": {
+      "en": "Passed",
+      "ar": "نجح",
+      "zh": "通过",
+      "es": "Pasó",
+      "pt": "Passou",
+      "vi": "Đạt",
+      "ru": "Прошёл"
+    },
+    "Не прошёл": {
+      "en": "Failed",
+      "ar": "لم ينجح",
+      "zh": "未通过",
+      "es": "Falló",
+      "pt": "Falhou",
+      "vi": "Không đạt",
+      "ru": "Не прошёл"
+    },
+    "Не запускали": {
+      "en": "Not run",
+      "ar": "لم يُشغّل",
+      "zh": "未运行",
+      "es": "No se ejecutó",
+      "pt": "Não foi executado",
+      "vi": "Chưa chạy",
+      "ru": "Не запускали"
+    },
+    "Записано: прошёл": {
+      "en": "Recorded: passed",
+      "ar": "سُجّل: نجح",
+      "zh": "已记录：通过",
+      "es": "Registrado: pasó",
+      "pt": "Registado: passou",
+      "vi": "Đã ghi: đạt",
+      "ru": "Записано: прошёл"
+    },
+    "Записано: не прошёл": {
+      "en": "Recorded: failed",
+      "ar": "سُجّل: لم ينجح",
+      "zh": "已记录：未通过",
+      "es": "Registrado: falló",
+      "pt": "Registado: falhou",
+      "vi": "Đã ghi: không đạt",
+      "ru": "Записано: не прошёл"
+    },
+    "Записано: не запускали": {
+      "en": "Recorded: not run",
+      "ar": "سُجّل: لم يُشغّل",
+      "zh": "已记录：未运行",
+      "es": "Registrado: no se ejecutó",
+      "pt": "Registado: não executado",
+      "vi": "Đã ghi: chưa chạy",
+      "ru": "Записано: не запускали"
+    },
+    "Поднесите телефон к лицу, как на картинке.": {
+      "en": "Hold the phone to your face as in the picture.",
+      "ar": "قرّب الهاتف من وجهك كما في الصورة.",
+      "zh": "按图把手机对准面部。",
+      "es": "Acerque el teléfono a la cara como en la imagen.",
+      "pt": "Aproxime o telefone da cara como na imagem.",
+      "vi": "Đưa điện thoại lên mặt như trong hình.",
+      "ru": "Поднесите телефон к лицу, как на картинке."
+    },
+    "Нажмите кнопку питания несколько раз подряд, пока телефон не покажет тест.": {
+      "en": "Press the power button several times in a row until the phone shows the test.",
+      "ar": "اضغط زر الطاقة عدة مرات متتالية حتى يعرض الهاتف الاختبار.",
+      "zh": "连续按电源键几次，直到手机显示测试。",
+      "es": "Pulse el botón de encendido varias veces seguidas hasta que el teléfono muestre el test.",
+      "pt": "Pressione o botão de energia várias vezes seguidas até o telefone mostrar o teste.",
+      "vi": "Nhấn nút nguồn vài lần liên tiếp cho đến khi điện thoại hiện bài kiểm tra.",
+      "ru": "Нажмите кнопку питания несколько раз подряд, пока телефон не покажет тест."
+    },
+    "Дождитесь результата на экране телефона и отметьте его ниже.": {
+      "en": "Wait for the result on the phone screen and record it below.",
+      "ar": "انتظر النتيجة على شاشة الهاتف وسجّلها أدناه.",
+      "zh": "等待手机屏幕上的结果，并在下方记录。",
+      "es": "Espere el resultado en la pantalla del teléfono y regístrelo abajo.",
+      "pt": "Aguarde o resultado no ecrã do telefone e registe-o abaixo.",
+      "vi": "Chờ kết quả trên màn hình điện thoại và ghi lại bên dưới.",
+      "ru": "Дождитесь результата на экране телефона и отметьте его ниже."
+    },
+    "Пока переключатель включён, программа пишет журнал самого телефона и оставляет в нём строки служб: кто открылся, кто отказал. Другая программа может работать с телефоном в это же время.": {
+      "en": "While the switch is on, the program records the phone's own log and keeps its service lines: what opened, what was refused. Another program can use the phone at the same time.",
+      "ar": "ما دام المفتاح مفعّلًا يسجّل البرنامج سجل الهاتف نفسه ويحتفظ بأسطر الخدمات: ما فُتح وما رُفض. ويمكن لبرنامج آخر استخدام الهاتف في الوقت نفسه.",
+      "zh": "开关打开时，程序记录手机自身的日志并保留其中的服务行：谁打开了、谁被拒绝。另一程序可同时使用手机。",
+      "es": "Con el interruptor encendido, el programa registra el log del propio teléfono y conserva sus líneas de servicio: qué se abrió y qué se rechazó. Otro programa puede usar el teléfono al mismo tiempo.",
+      "pt": "Com o interruptor ligado, o programa grava o registo do próprio telefone e guarda as suas linhas de serviço: o que abriu, o que foi recusado. Outro programa pode usar o telefone ao mesmo tempo.",
+      "vi": "Khi bật công tắc, chương trình ghi nhật ký của chính điện thoại và giữ các dòng dịch vụ: cái gì mở, cái gì bị từ chối. Chương trình khác vẫn dùng điện thoại cùng lúc.",
+      "ru": "Пока переключатель включён, программа пишет журнал самого телефона и оставляет в нём строки служб: кто открылся, кто отказал. Другая программа может работать с телефоном в это же время."
+    },
+    "Включить запись": {
+      "en": "Start recording",
+      "ar": "ابدأ التسجيل",
+      "zh": "开始记录",
+      "es": "Empezar a grabar",
+      "pt": "Começar a gravar",
+      "vi": "Bắt đầu ghi",
+      "ru": "Включить запись"
+    },
+    "Каждая строка несёт то, что было прочитано. Строка, за которой ничего нет, говорит об этом прямо, а не показывает зелёную галочку.": {
+      "en": "Every row carries what was read. A row with nothing behind it says so, instead of showing a green tick.",
+      "ar": "كل سطر يحمل ما قُرئ. والسطر الذي لا شيء خلفه يقول ذلك صراحةً بدل إظهار علامة خضراء.",
+      "zh": "每一行都带着读到的内容。背后没有东西的行会直说，而不是显示一个绿色对勾。",
+      "es": "Cada fila lleva lo que se leyó. Una fila sin nada detrás lo dice, en vez de mostrar una marca verde.",
+      "pt": "Cada linha leva o que foi lido. Uma linha sem nada por trás diz isso, em vez de mostrar um visto verde.",
+      "vi": "Mỗi dòng mang theo những gì đã đọc. Dòng không có gì phía sau nói rõ điều đó, thay vì hiện dấu tích xanh.",
+      "ru": "Каждая строка несёт то, что было прочитано. Строка, за которой ничего нет, говорит об этом прямо, а не показывает зелёную галочку."
+    },
+    "Результаты справочные: они основаны на данных телефона и не являются заключением.": {
+      "en": "The results are a reference: they rest on the phone's own data and are not a verdict.",
+      "ar": "النتائج مرجعية: تستند إلى بيانات الهاتف وليست حكمًا.",
+      "zh": "结果仅供参考：基于手机自身数据，不构成结论。",
+      "es": "Los resultados son de referencia: se basan en los datos del teléfono y no son un dictamen.",
+      "pt": "Os resultados são de referência: baseiam-se nos dados do telefone e não são um veredicto.",
+      "vi": "Kết quả chỉ để tham khảo: dựa trên dữ liệu của điện thoại và không phải kết luận.",
+      "ru": "Результаты справочные: они основаны на данных телефона и не являются заключением."
+    },
+    "Не измерено": {
+      "en": "Not measured",
+      "ar": "غير مقيس",
+      "zh": "未测量",
+      "es": "No medido",
+      "pt": "Não medido",
+      "vi": "Chưa đo",
+      "ru": "Не измерено"
+    },
+    "Мало места": {
+      "en": "Low space",
+      "ar": "مساحة قليلة",
+      "zh": "空间不足",
+      "es": "Poco espacio",
+      "pt": "Pouco espaço",
+      "vi": "Ít dung lượng",
+      "ru": "Мало места"
+    },
+    "Всего": {
+      "en": "Total",
+      "ar": "الإجمالي",
+      "zh": "总计",
+      "es": "Total",
+      "pt": "Total",
+      "vi": "Tổng",
+      "ru": "Всего"
+    },
+    "Отчётов о сбоях": {
+      "en": "Crash reports",
+      "ar": "تقارير الأعطال",
+      "zh": "崩溃报告",
+      "es": "Informes de fallos",
+      "pt": "Relatórios de falhas",
+      "vi": "Báo cáo sự cố",
+      "ru": "Отчётов о сбоях"
+    },
+    "Не измеряется": {
+      "en": "Cannot be measured",
+      "ar": "لا يمكن قياسه",
+      "zh": "无法测量",
+      "es": "No se puede medir",
+      "pt": "Não é possível medir",
+      "vi": "Không đo được",
+      "ru": "Не измеряется"
+    },
+    "Записывает мастер": {
+      "en": "Recorded by the technician",
+      "ar": "يسجّله الفنّي",
+      "zh": "由技师记录",
+      "es": "Lo registra el técnico",
+      "pt": "Registado pelo técnico",
+      "vi": "Kỹ thuật viên ghi",
+      "ru": "Записывает мастер"
+    },
+    "Телефон не сообщил опознавательные данные.": {
+      "en": "The phone did not report its identity.",
+      "ar": "لم يبلّغ الهاتف عن بيانات تعريفه.",
+      "zh": "手机未提供识别信息。",
+      "es": "El teléfono no informó de su identidad.",
+      "pt": "O telefone não comunicou a sua identidade.",
+      "vi": "Điện thoại không báo thông tin nhận dạng.",
+      "ru": "Телефон не сообщил опознавательные данные."
+    },
+    "Серийный номер платы читается в разделе деталей; здесь он не читается.": {
+      "en": "The mainboard serial is read on the parts page; it is not read here.",
+      "ar": "يُقرأ رقم اللوحة في قسم القطع؛ ولا يُقرأ هنا.",
+      "zh": "主板序列号在部件页面读取，此处不读取。",
+      "es": "El número de la placa se lee en la página de piezas; aquí no.",
+      "pt": "O número da placa é lido na página de peças; aqui não.",
+      "vi": "Số bo mạch được đọc ở trang linh kiện; ở đây không đọc.",
+      "ru": "Серийный номер платы читается в разделе деталей; здесь он не читается."
+    },
+    "Телефон не сообщил объём хранилища.": {
+      "en": "The phone did not report its storage size.",
+      "ar": "لم يبلّغ الهاتف عن حجم التخزين.",
+      "zh": "手机未提供存储容量。",
+      "es": "El teléfono no informó del tamaño del almacenamiento.",
+      "pt": "O telefone não comunicou o tamanho do armazenamento.",
+      "vi": "Điện thoại không báo dung lượng lưu trữ.",
+      "ru": "Телефон не сообщил объём хранилища."
+    },
+    "Телефон не сообщил заряд.": {
+      "en": "The phone did not report its charge.",
+      "ar": "لم يبلّغ الهاتف عن الشحن.",
+      "zh": "手机未提供电量。",
+      "es": "El teléfono no informó de la carga.",
+      "pt": "O telefone não comunicou a carga.",
+      "vi": "Điện thoại không báo mức pin.",
+      "ru": "Телефон не сообщил заряд."
+    },
+    "Серийный номер панели и флаг проверки читаются через реле диагностики; в этой сборке это не подключено.": {
+      "en": "The panel serial and its auth flag come through the diagnostics relay; that is not wired in this build.",
+      "ar": "يُقرأ رقم اللوحة وف��اغ التحقق عبر مرحّل التشخيص؛ وهذا غير موصول في هذا الإصدار.",
+      "zh": "面板序列号与校验标志经诊断中继读取；本版本尚未接入。",
+      "es": "El número de la pantalla y su indicador de autenticación llegan por el relé de diagnóstico; eso no está conectado en esta compilación.",
+      "pt": "O número do ecrã e o seu indicador de autenticação vêm pelo relé de diagnóstico; isso não está ligado nesta compilação.",
+      "vi": "Số màn hình và cờ xác thực đến qua relay chẩn đoán; bản dựng này chưa nối.",
+      "ru": "Серийный номер панели и флаг проверки читаются через реле диагностики; в этой сборке это не подключено."
+    },
+    "Серийный номер модуля читается через реле диагностики; в этой сборке это не подключено.": {
+      "en": "The module serial comes through the diagnostics relay; that is not wired in this build.",
+      "ar": "يُقرأ رقم الوحدة عبر مرحّل التشخيص؛ وهذا غير موصول في هذا الإصدار.",
+      "zh": "模块序列号经诊断中继读取；本版本尚未接入。",
+      "es": "El número del módulo llega por el relé de diagnóstico; eso no está conectado en esta compilación.",
+      "pt": "O número do módulo vem pelo relé de diagnóstico; isso não está ligado nesta compilação.",
+      "vi": "Số mô-đun đến qua relay chẩn đoán; bản dựng này chưa nối.",
+      "ru": "Серийный номер модуля читается через реле диагностики; в этой сборке это не подключено."
+    },
+    "Результат даёт тест на самом телефоне; карточка Face ID выше записывает то, что видел мастер.": {
+      "en": "The result comes from the test on the phone itself; the Face ID card above records what the technician saw.",
+      "ar": "النتيجة تأتي من الاختبار على الهاتف نفسه؛ وبطاقة Face ID أعلاه تسجّل ما رآه الفنّي.",
+      "zh": "结果来自手机自身的测试；上方的 Face ID 卡片记录技师看到的内容。",
+      "es": "El resultado viene del test en el propio teléfono; la tarjeta Face ID de arriba registra lo que vio el técnico.",
+      "pt": "O resultado vem do teste no próprio telefone; o cartão Face ID acima registra o que o técnico viu.",
+      "vi": "Kết quả đến từ bài kiểm tra trên chính điện thoại; thẻ Face ID ở trên ghi lại điều kỹ thuật viên thấy.",
+      "ru": "Результат даёт тест на самом телефоне; карточка Face ID выше записывает то, что видел мастер."
     }
   }
 }

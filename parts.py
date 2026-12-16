@@ -45,7 +45,36 @@ PARTS = (
     ('mesa', 'MesaSerialNumber'),
     ('jasper', 'JasperSerialNumber'),
     ('mlb', 'MLBSerialNumber'),
+    # The identifiers the other tools show beside the part serials. Same read, same rule: a key
+    # the phone does not answer is not filled in from anywhere else.
+    ('wifi', 'WiFiAddress'),
+    ('bluetooth', 'BluetoothAddress'),
+    ('serial', 'SerialNumber'),
 )
+
+# What the tools on his bench show in a second column, and why this program cannot read it.
+# These are the NAND's SysCfg values: they live on the flash chip, and the tools that display
+# them read the chip with a programmer or from a dump, not from the phone over the cable.
+FACTORY = (
+    ('lcm', 'LCM#'),
+    ('msfn', 'MSFN'),
+    ('lattice', 'Lattice code'),
+    ('distance', 'Distance'),
+    ('radar', 'Radar'),
+    ('ambient_light', 'Ambient light'),
+    ('cellular', 'Cellular address'),
+)
+FACTORY_WHY = ('Заводское значение хранится на NAND (SysCfg): его читают программатором или из '
+               'дампа, по кабелю оно недоступно.')
+
+
+def factory_rows():
+    """The factory column, stated rather than left blank.
+
+    An empty cell beside a read value looks like a reading that failed. The value is not on
+    the phone's own report at all, so the page says where it lives instead.
+    """
+    return [{'part': part, 'label': label, 'value': None, 'why': FACTORY_WHY} for part, label in FACTORY]
 
 KEYS = tuple(key for _part, key in PARTS)
 PART_OF = dict(PARTS)

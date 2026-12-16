@@ -167,3 +167,26 @@ class Archive(unittest.TestCase):
         self.path.write_text('not json', encoding='utf-8')
         self.assertEqual(parts.History(self.path).get('abc'), {})
         self.assertTrue(parts.History(self.path).record('abc', parts.parse(SERIALS)))
+
+
+class TestTheFactoryColumn(unittest.TestCase):
+    def test_the_factory_values_are_named_with_the_reason_they_are_missing(self):
+        rows = parts.factory_rows()
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertIsNone(row['value'])
+            self.assertTrue(row['why'])
+            self.assertTrue(row['label'])
+
+    def test_the_read_side_includes_the_identifiers_the_other_tools_show(self):
+        keys = dict((part, key) for part, key in parts.PARTS)
+        for part in ('wifi', 'bluetooth', 'serial', 'battery', 'screen'):
+            self.assertIn(part, keys)
+
+    def test_a_missing_identifier_is_not_filled_from_another_key(self):
+        # The relay answered with the serial but not the Wi-Fi address: the Wi-Fi row stays empty.
+        import plistlib
+        answer = plistlib.dumps({'MobileGestalt': {'SerialNumber': 'DNPDD2620F00'}}).decode()
+        values = parts.parse(answer)
+        self.assertEqual(values.get('SerialNumber'), 'DNPDD2620F00')
+        self.assertNotIn('WiFiAddress', values)
