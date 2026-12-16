@@ -1,3 +1,13 @@
+## 1.18.4 - December 16, 2026
+
+The model line beside a capacity no longer claims more than the record does.
+
+- A row lists a model only where the record ties that model to that exact part and capacity. A
+  64 GB APN therefore shows "same package generation BGA315; the capacity a given model
+  shipped with varies" instead of a list of iPhone 14 models, none of which shipped with 64 GB.
+- When a cited document is the family datasheet rather than the code's own, the page says so
+  and names the document number.
+
 ## 1.18.3 - December 16, 2026
 
 NAND Device Information, a page of its own: the part number printed on the flash chip in, the

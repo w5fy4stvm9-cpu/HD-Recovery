@@ -54,6 +54,7 @@ FAMILY = {
 
 NO_RULE = 'Этот образец не описан ни одним правилом: ёмкость по нему установить нельзя.'
 NOT_IN_TABLE = 'Код этого семейства есть в записи, но такой строки в таблице нет: ёмкость не установлена.'
+FAMILY_DOC = 'Источник — семейный даташит {doc}: он покрывает семейство, а не только этот код.'
 NOT_CONFIRMED = 'Код найден в записи, но его ёмкость не подтверждена публичным источником, поэтому ответа нет.'
 
 
@@ -86,6 +87,37 @@ def _fits(data, package):
     return {'package': package, 'models': [], 'confidence': '', 'source': ''}
 
 
+def _capacity_models(data, capacity, *keys):
+    """The models the record ties to this exact part and this exact capacity.
+
+    Only the row for this part speaks for this part. The package generation says what fits
+    physically, not what capacity a given model shipped with, so nothing is pooled across it.
+    """
+    wanted = {str(k).replace(' ', '').upper() for k in keys if k}
+    out = []
+    for row in data.get('codes', []):
+        code = (row.get('code') or '').replace(' ', '').upper()
+        pn = (row.get('vendor_pn') or '').replace(' ', '').upper()
+        if code not in wanted and pn not in wanted:
+            continue
+        if row.get('capacity_gb') != capacity:
+            continue
+        for item in (row.get('shipped_in') or []):
+            if item.get('capacity_gb') == capacity and item.get('model') and item['model'] not in out:
+                out.append(item['model'])
+    return out
+
+
+def _source_note(sources, code):
+    """Say when a cited document is the family's, not this code's own."""
+    for url in sources or []:
+        name = url.rsplit('/', 1)[-1]
+        doc = name.split('_')[0]
+        if doc.startswith('335S0') and doc.replace('-A', '') != code:
+            return {'key': FAMILY_DOC, 'doc': doc}
+    return None
+
+
 def _as_row(data, row):
     """A record row shaped like an answer, so the page can print it beside another answer."""
     out = {'input': row['code'], 'status': 'resolved', 'capacity_gb': row['capacity_gb'],
@@ -95,6 +127,8 @@ def _as_row(data, row):
            'confidence': row.get('confidence') or '', 'row': row,
            'sources': list(row.get('sources') or []), 'reason': '', 'detail': '',
            'fits': _fits(data, row.get('package') or '') if row.get('package') else None}
+    out['capacity_models'] = _capacity_models(data, row.get('capacity_gb'), row.get('code') or '')
+    out['source_note'] = _source_note(out.get('sources'), (row.get('code') or '').replace(' ', '').upper())
     return out
 
 
@@ -119,6 +153,14 @@ def lookup(raw):
             out['reason'] = reason or NOT_IN_TABLE
         return out
 
+    def finish():
+        # What a source ties to this capacity, and whether the cited document is the family's.
+        out['capacity_models'] = _capacity_models(data, out.get('capacity_gb'),
+                                                out.get('vendor_pn') or '', code,
+                                                (out.get('row') or {}).get('code') or '')
+        out['source_note'] = _source_note(out.get('sources'), code)
+        return out
+
     def attach_generation(dev):
         """The package and model range travel with the device code, not with the chip."""
         rows = [_as_row(data, row) for row in data.get('codes', [])
@@ -130,6 +172,7 @@ def lookup(raw):
                 break
         out['package_confirmed'] = bool(out['package'])
         out['same'] = rows
+        finish()
         return out
 
     # A row in the record is the strongest answer: it carries a source and a confidence.
@@ -142,6 +185,7 @@ def lookup(raw):
                    confidence=row.get('confidence') or '', row=row,
                    sources=list(row.get('sources') or []), reason='')
         out['fits'] = _fits(data, out['package']) if out['package'] else None
+        finish()
         return out
 
     bad = _unresolved(data, code)
@@ -165,6 +209,7 @@ def lookup(raw):
                 out['apn_marking'] = apn.get('marking_device_code') or ''
                 if out['apn_marking']:
                     attach_generation(out['apn_marking'])
+                finish()
                 return out
         out['reason'] = NOT_IN_TABLE
         return out
@@ -173,6 +218,7 @@ def lookup(raw):
     m = re.search(r'(?<![0-9A-Z])(016G|032G|064G|16G|32G|64G|128G|192G|256G|320G|384G|512G|576G|640G|1T00|2T00)(?![0-9A-Z])', code)
     if m and code.startswith('SD'):
         fam = 'wd_s5e_mcp' if re.match(r'SD[A-Z]{2}G', code) else 'wd_legacy_sdm'
+        finish()
         return answer(SUFFIX[m.group(1)], 'printed', 'SanDisk/WD', fam)
 
     # Kioxia marking: K + 3-character device code + 6-character key number.
@@ -182,7 +228,7 @@ def lookup(raw):
         if dev in S5E or dev in S6E:
             fam = 'kioxia_s5e_bics5_mcp' if dev in S5E else 'kioxia_s6e_bics8_mcp'
             answer(S5E[dev] if dev in S5E else S6E[dev], 'device_code', 'Kioxia', fam, dev)
-            return attach_generation(dev)
+            return finish() if False else attach_generation(dev)
         out.update(vendor='Kioxia', device_code=dev, reason=NOT_IN_TABLE)
         return out
 
@@ -193,34 +239,40 @@ def lookup(raw):
         if dev in S5E or dev in S6E:
             fam = 'kioxia_s5e_bics5_mcp' if dev in S5E else 'kioxia_s6e_bics8_mcp'
             answer(S5E[dev] if dev in S5E else S6E[dev], 'device_code_partial', 'Kioxia', fam, dev)
-            return attach_generation(dev)
+            return finish() if False else attach_generation(dev)
         out.update(vendor='Kioxia', device_code=dev, reason=NOT_IN_TABLE)
         return out
 
     m = re.match(r'^(KIC5[0-9]{3})', code)
     if m:
+        finish()
         return answer(KIC5.get(m.group(1)), 'table', 'Kioxia', 'kioxia_kic5xx', m.group(1))
 
     m = re.match(r'^(KICM2[0-9]{2})', code)
     if m:
+        finish()
         return answer(KICM.get(m.group(1)), 'table', 'Kioxia', 'kioxia_kicm2xx', m.group(1))
 
     m = re.match(r'^(TSB[A-Z0-9]{4})', code)
     if m:
+        finish()
         return answer(TSB.get(m.group(1)), 'table', 'Kioxia/Toshiba', 'kioxia_tsb', m.group(1))
 
     m = re.match(r'^HN3([A-Z0-9]{2})', code)
     if m:
+        finish()
         return answer(HN3.get(m.group(1)), 'device_code', 'SK hynix', 'hynix_e3nand', m.group(1))
 
     m = re.match(r'^H2[A-Z0-9]{2}([A-Z0-9])', code)
     if m:
+        finish()
         return answer(H2_5TH.get(m.group(1)), 'device_code', 'SK hynix', 'hynix_legacy_h2j',
                       m.group(1))
 
     m = re.match(r'^KL[A-Z]([A-Z])', code)
     if m:
         fam = 'samsung_klm_klu' if code.startswith(('KLM', 'KLU')) else 'samsung_s5e_s6e_bdie'
+        finish()
         return answer(KL_CAP.get(m.group(1)), 'device_code', 'Samsung', fam, m.group(1))
 
     if re.match(r'^(THGB|THGJ)', code) and len(code) > 7:
@@ -231,6 +283,7 @@ def lookup(raw):
             fam, table = 'kioxia_s6e_bics8_mcp', THGJY9
         else:
             fam, table = 'kioxia_thgb_emmc', THGB_EMC
+        finish()
         return answer(table.get(key), 'device_code', 'Kioxia', fam, key)
 
     return out

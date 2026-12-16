@@ -13631,6 +13631,33 @@
       "pt": "O APN da Apple, que nomeia o número de peça do fabricante",
       "vi": "Mã APN của Apple, cho biết số hiệu của hãng",
       "ru": "Код Apple APN: он называет номер детали производителя"
+    },
+    "С этой ёмкостью в записи: {models}": {
+      "en": "Shipped with this capacity, per the record: {models}",
+      "zh": "记录中该容量的机型：{models}",
+      "ar": "شوهدت بهذه السعة في السجل: {models}",
+      "es": "Con esta capacidad en el registro: {models}",
+      "pt": "Com esta capacidade no registo: {models}",
+      "vi": "Có dung lượng này trong hồ sơ: {models}",
+      "ru": "С этой ёмкостью в записи: {models}"
+    },
+    "ёмкость, с которой выпускался конкретный модeль, различается": {
+      "en": "the capacity a given model shipped with varies",
+      "zh": "具体机型出厂容量各不相同",
+      "ar": "السعة التي شُحن بها كل موديل تختلف",
+      "es": "la capacidad con la que se lanzó cada modelo varía",
+      "pt": "a capacidade com que cada modelo saiu varia",
+      "vi": "dung lượng từng mẫu được xuất xưởng khác nhau",
+      "ru": "ёмкость, с которой выпускался конкретный модeль, различается"
+    },
+    "Источник — семейный даташит {doc}: он покрывает семейство, а не только этот код.": {
+      "en": "The source is the family datasheet {doc}: it covers the family, not this code alone.",
+      "zh": "来源是系列数据手册 {doc}：它覆盖整个系列，而不只是该代码。",
+      "ar": "المصدر هو ورقة بيانات العائلة {doc}: تغطي العائلة وليس هذا الرمز وحده.",
+      "es": "La fuente es la hoja de datos de la familia {doc}: cubre la familia, no solo este código.",
+      "pt": "A fonte é a ficha técnica da família {doc}: cobre a família, não só este código.",
+      "vi": "Nguồn là tài liệu của họ {doc}: nó bao cả họ, không chỉ mã này.",
+      "ru": "Источник — семейный даташит {doc}: он покрывает семейство, а не только этот код."
     }
   }
 }
