@@ -46,6 +46,17 @@ for pair in 'libtatsu 5be0a015d293fe942833ea4bf5d14d98e539fd4f' 'libirecovery d7
   if [[ "$lib" == libimobiledevice ]]; then ./autogen.sh --prefix="$PREFIX" --without-cython --without-readline; else ./autogen.sh --prefix="$PREFIX"; fi
   make -j4 && make install
 done
+# Our own console helper, linked against the libirecovery that was just installed. The app
+# spawns it to send one line to iBoot and print the phone's reply, which `irecovery -c` does
+# not do: that command sends and exits without reading the answer. A failure here is fatal,
+# because a panel with nothing behind it is worse than no panel.
+echo '=== BUILD iboot_console ==='
+export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH"
+gcc -O2 -o "$PREFIX/bin/iboot_console.exe" "$SCRIPT_DIR/tools/iboot_console.c" $(pkg-config --cflags --libs libirecovery) \
+  || { echo 'FAILED: iboot_console did not build'; exit 1; }
+[ -f "$PREFIX/bin/iboot_console.exe" ] || { echo 'FAILED: iboot_console.exe is missing'; exit 1; }
+echo '--- iboot_console built'
+
 # Optional tool for the Apps page: per-app disk usage through installation_proxy.
 # The restore engine is complete without it, so a failure here is reported and
 # not fatal: the app then says the tool is missing instead of losing the engine.

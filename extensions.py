@@ -3,6 +3,7 @@ import re, json, os, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfi
 from pathlib import Path
 from datetime import datetime
 import core as c
+import ibootconsole
 import minisign, signing
 import parts
 import panicheader
@@ -155,21 +156,19 @@ IBOOT_MODES=('recovery',)
 def iboot_send(root,line):
     """Send one line to iBoot over USB and return what the phone answered.
 
-    This is the USB console only: it exists in Recovery, DFU, Port DFU and WTF, and nowhere
-    else. The phone decides which commands it accepts in the mode it is in, so its reply is
-    returned verbatim and a rejection is shown rather than swallowed.
+    The send itself is ibootconsole.run, which spawns iboot_console.exe: the CLI's own
+    `irecovery -c` sends and exits without reading the reply, so a panel built on it could
+    never show the phone's answer. Everything that stops a send is named before it happens
+    (not connected, Normal, DFU, Debug USB), and the reply is returned exactly as it arrived,
+    with no trimming and no interpretation.
     """
     text=str(line or '').strip()
     c.require(bool(text),t('Введите команду.'))
-    c.require(len(text)<=200,t('Команда слишком длинная.'))
-    mode=c.attached_state(root,20)
-    c.require(mode in IBOOT_MODES,t('Консоль iBoot работает по USB только в режиме Recovery. Сейчас режим: {mode}.',mode=mode))
-    rc,out=c.command([Path(root)/'deps/bin/irecovery.exe','-c',text],c.env_for(root),30)
-    reply=(out or '').strip()[:4000]
-    # Three outcomes, kept apart: the phone answered, the phone answered nothing, or the
-    # call itself failed. An empty answer is not proof that the phone accepted anything.
-    outcome='reply' if reply else ('no_reply' if rc==0 else 'error')
-    return {'sent':text,'mode':mode,'rc':rc,'outcome':outcome,'reply':reply or t('Ответа нет.')}
+    result=ibootconsole.run(root,text)
+    return {'sent':result['sent'],'mode':result['mode'],'outcome':result['outcome'],
+            'reason':result.get('reason',''),'reply':result.get('reply',''),
+            'drain_ms':result['drain_ms'],'breq':result['breq'],'limit':result['limit'],
+            'exit':result.get('exit'),'tool':result['tool']}
 
 # The phone's own words, in English, are the only reliable signal: our own refusal text
 # is translated, so matching it would only ever work in one language.

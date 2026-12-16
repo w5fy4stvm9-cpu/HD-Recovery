@@ -603,9 +603,13 @@ class Studio:
             result=x.iboot_send(root,line)
         except (ValueError,OSError,subprocess.SubprocessError) as error:
             return {'ok':False,'error':str(error)[:300]}
-        with self._lock:
-            self._iboot_history.append(result)
-            del self._iboot_history[:-40]
+        # Only a line that actually left the computer is kept as a send. A refusal before
+        # sending is answered on the spot and would otherwise look like a command the phone
+        # saw and ignored.
+        if result.get('outcome') in ('reply','no_reply'):
+            with self._lock:
+                self._iboot_history.append(result)
+                del self._iboot_history[:-40]
         return {'ok':True,'result':result}
     def iboot_clear(self):
         with self._lock:self._iboot_history=[]

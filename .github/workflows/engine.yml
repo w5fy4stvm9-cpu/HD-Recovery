@@ -64,7 +64,7 @@ jobs:
           ENGINE="$HOME/hd-recovery-engine"
           STAGE="$ENGINE/payload/deps/bin"
           rm -rf "$ENGINE/payload"; mkdir -p "$STAGE"
-          tools="idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2 idevicesyslog"
+          tools="idevicerestore irecovery iboot_console ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2 idevicesyslog"
           # Every step whose output is a list or a count calls this before it goes on.
           # Three times tonight a step produced an empty result and the job carried on:
           # a pacman transaction that aborted, an ntldd that was never installed, and a

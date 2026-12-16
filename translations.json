@@ -13658,6 +13658,123 @@
       "pt": "A fonte é a ficha técnica da família {doc}: cobre a família, não só este código.",
       "vi": "Nguồn là tài liệu của họ {doc}: nó bao cả họ, không chỉ mã này.",
       "ru": "Источник — семейный даташит {doc}: он покрывает семейство, а не только этот код."
+    },
+    "Четыре команды iBoot отправляются другим запросом: go, bootx, reboot, memboot. Остальные идут как есть.": {
+      "ru": "Четыре команды iBoot отправляются другим запросом: go, bootx, reboot, memboot. Остальные идут как есть.",
+      "en": "Four iBoot commands are sent with a different request: go, bootx, reboot, memboot. Everything else goes as typed.",
+      "zh": "有四条 iBoot 命令使用另一种请求发送：go、bootx、reboot、memboot。其余按原样发送。",
+      "ar": "أربع أوامر iBoot تُرسل بطلب مختلف: go وbootx وreboot وmemboot. وما عداها يُرسل كما هو.",
+      "es": "Cuatro comandos de iBoot se envían con otra petición: go, bootx, reboot, memboot. El resto va tal cual.",
+      "pt": "Quatro comandos do iBoot são enviados com outra solicitação: go, bootx, reboot, memboot. O resto vai como está.",
+      "vi": "Bốn lệnh iBoot được gửi bằng một yêu cầu khác: go, bootx, reboot, memboot. Còn lại gửi nguyên văn."
+    },
+    "Команда длиной 256 байт и больше не отправляется: libirecovery отклоняет её сам.": {
+      "ru": "Команда длиной 256 байт и больше не отправляется: libirecovery отклоняет её сам.",
+      "en": "A command of 256 bytes or more is not sent: libirecovery refuses it.",
+      "zh": "长度达到 256 字节及以上的命令不会发送：libirecovery 会拒绝。",
+      "ar": "الأمر الذي يبلغ 256 بايت أو أكثر لا يُرسل: libirecovery يرفضه.",
+      "es": "Un comando de 256 bytes o más no se envía: libirecovery lo rechaza.",
+      "pt": "Um comando de 256 bytes ou mais não é enviado: o libirecovery o recusa.",
+      "vi": "Lệnh từ 256 byte trở lên sẽ không được gửi: libirecovery từ chối."
+    },
+    "Если телефон отвергает команду, ответ приходит как сбой передачи. В Windows libirecovery сводит такие сбои к одному коду, поэтому отказ команды и сбой USB выглядят одинаково, и различить их может только текст ответа.": {
+      "ru": "Если телефон отвергает команду, ответ приходит как сбой передачи. В Windows libirecovery сводит такие сбои к одному коду, поэтому отказ команды и сбой USB выглядят одинаково, и различить их может только текст ответа.",
+      "en": "When the phone rejects a command, it arrives as a transfer failure. On Windows libirecovery reduces every such failure to one code, so a rejected command and a USB fault look the same, and only the reply text can tell them apart.",
+      "zh": "当手机拒绝命令时，表现为传输失败。在 Windows 上 libirecovery 把所有此类失败归为一个代码，因此命令被拒和 USB 故障看起来一样，只能靠回复文本区分。",
+      "ar": "حين يرفض الهاتف أمرًا يصل ذلك كفشل نقل. وفي Windows يجمع libirecovery كل هذه الأعطال في رمز واحد، فيبدو رفض الأمر وعطل USB متشابهين، ولا يفرّق بينهما إلا نص الرد.",
+      "es": "Cuando el teléfono rechaza un comando, llega como un fallo de transferencia. En Windows libirecovery reduce todos esos fallos a un código, así que un comando rechazado y un fallo de USB se ven igual, y solo el texto de la respuesta los distingue.",
+      "pt": "Quando o telefone recusa um comando, isso chega como falha de transferência. No Windows o libirecovery reduz todas essas falhas a um código, então um comando recusado e uma falha de USB parecem iguais, e só o texto da resposta os distingue.",
+      "vi": "Khi điện thoại từ chối một lệnh, nó đến như một lỗi truyền. Trên Windows libirecovery gộp mọi lỗi như vậy thành một mã, nên lệnh bị từ chối và lỗi USB trông giống nhau, chỉ văn bản trả lời mới phân biệt được."
+    },
+    "Консоли некуда отправлять: телефон не подключён.": {
+      "ru": "Консоли некуда отправлять: телефон не подключён.",
+      "en": "There is nowhere to send: no phone is connected.",
+      "zh": "无处发送：手机未连接。",
+      "ar": "لا مكان للإرسال: لا يوجد هاتف متصل.",
+      "es": "No hay dónde enviar: no hay ningún teléfono conectado.",
+      "pt": "Não há para onde enviar: nenhum telefone conectado.",
+      "vi": "Không có nơi để gửi: chưa kết nối điện thoại."
+    },
+    "Консоли некуда отправлять: телефон в обычном режиме. Переведите его в Recovery.": {
+      "ru": "Консоли некуда отправлять: телефон в обычном режиме. Переведите его в Recovery.",
+      "en": "There is nowhere to send: the phone is in Normal mode. Put it in Recovery.",
+      "zh": "无处发送：手机处于普通模式。请进入 Recovery。",
+      "ar": "لا مكان للإرسال: الهاتف في الوضع العادي. أدخله في وضع Recovery.",
+      "es": "No hay dónde enviar: el teléfono está en modo Normal. Ponlo en Recovery.",
+      "pt": "Não há para onde enviar: o telefone está em modo Normal. Coloque-o em Recovery.",
+      "vi": "Không có nơi để gửi: điện thoại ở chế độ thường. Đưa máy vào Recovery."
+    },
+    "В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Нужен Recovery.": {
+      "ru": "В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Нужен Recovery.",
+      "en": "In DFU the phone answers DFU requests, not iBoot commands. Recovery is needed.",
+      "zh": "在 DFU 中手机响应 DFU 请求，而不是 iBoot 命令。需要 Recovery。",
+      "ar": "في DFU يستجيب الهاتف لطلبات DFU لا لأوامر iBoot. المطلوب Recovery.",
+      "es": "En DFU el teléfono responde a peticiones DFU, no a comandos de iBoot. Hace falta Recovery.",
+      "pt": "Em DFU o telefone responde a solicitações DFU, não a comandos do iBoot. É preciso Recovery.",
+      "vi": "Ở DFU điện thoại trả lời yêu cầu DFU, không phải lệnh iBoot. Cần Recovery."
+    },
+    "Телефон в режиме Debug USB (KIS): консоль iBoot в нём недоступна.": {
+      "ru": "Телефон в режиме Debug USB (KIS): консоль iBoot в нём недоступна.",
+      "en": "The phone is in Debug USB (KIS) mode: the iBoot console is not available there.",
+      "zh": "手机处于 Debug USB（KIS）模式：该模式没有 iBoot 控制台。",
+      "ar": "الهاتف في وضع Debug USB (KIS): وحدة تحكم iBoot غير متاحة فيه.",
+      "es": "El teléfono está en modo Debug USB (KIS): la consola de iBoot no está disponible ahí.",
+      "pt": "O telefone está em modo Debug USB (KIS): a consola do iBoot não está disponível ali.",
+      "vi": "Điện thoại ở chế độ Debug USB (KIS): không có bảng điều khiển iBoot ở đó."
+    },
+    "Движок не подготовлен: инструмента консоли нет.": {
+      "ru": "Движок не подготовлен: инструмента консоли нет.",
+      "en": "The engine is not prepared: the console tool is not there.",
+      "zh": "引擎尚未准备：控制台工具不存在。",
+      "ar": "المحرّك غير مهيّأ: أداة وحدة التحكم غير موجودة.",
+      "es": "El motor no está preparado: no está la herramienta de consola.",
+      "pt": "O motor não está preparado: a ferramenta de console não está lá.",
+      "vi": "Engine chưa sẵn sàng: không có công cụ bảng điều khiển."
+    },
+    "В движке нет iboot_console.exe: подготовьте движок заново.": {
+      "ru": "В движке нет iboot_console.exe: подготовьте движок заново.",
+      "en": "iboot_console.exe is not in the engine: prepare the engine again.",
+      "zh": "引擎中没有 iboot_console.exe：请重新准备引擎。",
+      "ar": "لا يوجد iboot_console.exe في المحرّك: جهّز المحرّك من جديد.",
+      "es": "iboot_console.exe no está en el motor: prepara el motor de nuevo.",
+      "pt": "iboot_console.exe não está no motor: prepare o motor novamente.",
+      "vi": "Không có iboot_console.exe trong engine: hãy chuẩn bị lại engine."
+    },
+    "Консоли некуда отправлять: сейчас режим {mode}.": {
+      "ru": "Консоли некуда отправлять: сейчас режим {mode}.",
+      "en": "There is nowhere to send: the mode is {mode}.",
+      "zh": "无处发送：当前模式为 {mode}。",
+      "ar": "لا مكان للإرسال: الوضع الآن {mode}.",
+      "es": "No hay dónde enviar: el modo es {mode}.",
+      "pt": "Não há para onde enviar: o modo é {mode}.",
+      "vi": "Không có nơi để gửi: chế độ hiện tại là {mode}."
+    },
+    "За {ms} мс телефон ничего не прислал.": {
+      "ru": "За {ms} мс телефон ничего не прислал.",
+      "en": "The phone sent nothing in {ms} ms.",
+      "zh": "在 {ms} 毫秒内手机没有发送任何内容。",
+      "ar": "لم يرسل الهاتف شيئًا خلال {ms} مللي ثانية.",
+      "es": "El teléfono no envió nada en {ms} ms.",
+      "pt": "O telefone não enviou nada em {ms} ms.",
+      "vi": "Điện thoại không gửi gì trong {ms} ms."
+    },
+    "Не отправлено: {why}": {
+      "ru": "Не отправлено: {why}",
+      "en": "Not sent: {why}",
+      "zh": "未发送：{why}",
+      "ar": "لم يُرسل: {why}",
+      "es": "No enviado: {why}",
+      "pt": "Não enviado: {why}",
+      "vi": "Chưa gửi: {why}"
+    },
+    "{mode}. Отправляйте по одной команде и читайте ответ ниже.": {
+      "ru": "{mode}. Отправляйте по одной команде и читайте ответ ниже.",
+      "en": "{mode}. Send one command at a time and read the reply below.",
+      "zh": "{mode}。一次发送一条命令，并在下方读取回复。",
+      "ar": "{mode}. أرسل أمرًا واحدًا في كل مرة واقرأ الرد أدناه.",
+      "es": "{mode}. Envía un comando a la vez y lee la respuesta abajo.",
+      "pt": "{mode}. Envie um comando por vez e leia a resposta abaixo.",
+      "vi": "{mode}. Gửi từng lệnh một và đọc câu trả lời bên dưới."
     }
   }
 }
