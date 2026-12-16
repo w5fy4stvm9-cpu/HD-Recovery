@@ -44,42 +44,42 @@ jobs:
           $env:MSYSTEM = 'UCRT64'
           $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
           $script = @'
-set -euo pipefail
-PREFIX="$HOME/hd-recovery-engine/deps"
-[ -f "$PREFIX/include/libimobiledevice/libimobiledevice.h" ] || { echo "FAILED: the pinned libimobiledevice headers are missing"; exit 1; }
-CF=$(PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH" pkg-config --cflags libimobiledevice-1.0)
-LF=$(PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH" pkg-config --libs libimobiledevice-1.0)
-echo "--- cflags: $CF"
-echo "--- libs: $LF"
-[ -n "$LF" ] || { echo "FAILED: pkg-config knows nothing about the installed libimobiledevice"; exit 1; }
-OUT="$HOME/hd-recovery-engine/probe"
-rm -rf "$OUT"; mkdir -p "$OUT"
-# The offsets check runs first and on this platform: if the packet header reads wrong here,
-# the probe must not go to a bench on the strength of a parser proven somewhere else.
-gcc -O2 -std=c99 -Wall -Wextra -Itools -o "$OUT/pcapd_selftest.exe" tools/pcapd_selftest.c
-"$OUT/pcapd_selftest.exe"
-gcc -O2 -std=c99 -Wall -Wextra -Itools $CF -o "$OUT/pcapd_probe.exe" tools/pcapd_probe.c $LF
-[ -f "$OUT/pcapd_probe.exe" ] || { echo "FAILED: pcapd_probe.exe is missing"; exit 1; }
-"$OUT/pcapd_probe.exe" --help
-# The dependency closure, read the same way the engine payload reads it: ntldd searches the
-# process PATH, so the UCRT64 bin directory goes in front or every dependency looks missing.
-pacman -S --needed --noconfirm ntldd >/dev/null
-PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$OUT/pcapd_probe.exe" > "$OUT/ntldd.txt"
-echo "--- resolved:"
-grep '=> ' "$OUT/ntldd.txt" | grep -v 'not found' | sed -n '1,12p'
-sed -n 's/.*=> //p' "$OUT/ntldd.txt" | grep -v 'not found' | sed 's/ *([^)]*) *$//' \
-  | grep -i '\.dll$' | sort -u > "$OUT/dlls.txt" || true
-copied=0
-while read -r dll; do
-  p=$(cygpath -u "$dll" 2>/dev/null || printf '%s' "$dll")
-  case "$p" in /c/Windows/*|/c/WINDOWS/*) continue;; esac
-  if [ -f "$p" ]; then cp "$p" "$OUT/"; copied=$((copied+1)); fi
-done < "$OUT/dlls.txt"
-rm -f "$OUT/dlls.txt" "$OUT/ntldd.txt"
-[ "$copied" -ge 5 ] || { echo "only $copied DLLs were staged, so the closure is not complete"; exit 1; }
-ls -la "$OUT"
-echo "PROBE_DIR=$(cygpath -w "$OUT")" >> "$GITHUB_ENV"
-'@
+          set -euo pipefail
+          PREFIX="$HOME/hd-recovery-engine/deps"
+          [ -f "$PREFIX/include/libimobiledevice/libimobiledevice.h" ] || { echo "FAILED: the pinned libimobiledevice headers are missing"; exit 1; }
+          CF=$(PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH" pkg-config --cflags libimobiledevice-1.0)
+          LF=$(PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH" pkg-config --libs libimobiledevice-1.0)
+          echo "--- cflags: $CF"
+          echo "--- libs: $LF"
+          [ -n "$LF" ] || { echo "FAILED: pkg-config knows nothing about the installed libimobiledevice"; exit 1; }
+          OUT="$HOME/hd-recovery-engine/probe"
+          rm -rf "$OUT"; mkdir -p "$OUT"
+          # The offsets check runs first and on this platform: if the packet header reads wrong here,
+          # the probe must not go to a bench on the strength of a parser proven somewhere else.
+          gcc -O2 -std=c99 -Wall -Wextra -Itools -o "$OUT/pcapd_selftest.exe" tools/pcapd_selftest.c
+          "$OUT/pcapd_selftest.exe"
+          gcc -O2 -std=c99 -Wall -Wextra -Itools $CF -o "$OUT/pcapd_probe.exe" tools/pcapd_probe.c $LF
+          [ -f "$OUT/pcapd_probe.exe" ] || { echo "FAILED: pcapd_probe.exe is missing"; exit 1; }
+          "$OUT/pcapd_probe.exe" --help
+          # The dependency closure, read the same way the engine payload reads it: ntldd searches the
+          # process PATH, so the UCRT64 bin directory goes in front or every dependency looks missing.
+          pacman -S --needed --noconfirm ntldd >/dev/null
+          PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$OUT/pcapd_probe.exe" > "$OUT/ntldd.txt"
+          echo "--- resolved:"
+          grep '=> ' "$OUT/ntldd.txt" | grep -v 'not found' | sed -n '1,12p'
+          sed -n 's/.*=> //p' "$OUT/ntldd.txt" | grep -v 'not found' | sed 's/ *([^)]*) *$//' \
+            | grep -i '\.dll$' | sort -u > "$OUT/dlls.txt" || true
+          copied=0
+          while read -r dll; do
+            p=$(cygpath -u "$dll" 2>/dev/null || printf '%s' "$dll")
+            case "$p" in /c/Windows/*|/c/WINDOWS/*) continue;; esac
+            if [ -f "$p" ]; then cp "$p" "$OUT/"; copied=$((copied+1)); fi
+          done < "$OUT/dlls.txt"
+          rm -f "$OUT/dlls.txt" "$OUT/ntldd.txt"
+          [ "$copied" -ge 5 ] || { echo "only $copied DLLs were staged, so the closure is not complete"; exit 1; }
+          ls -la "$OUT"
+          echo "PROBE_DIR=$(cygpath -w "$OUT")" >> "$GITHUB_ENV"
+          '@
           $tmp = Join-Path $env:RUNNER_TEMP 'probe.sh'
           Set-Content -Path $tmp -Value $script -Encoding utf8
           & $bash -lc "cd '$repo' && bash '$($tmp -replace '\\','/')'"
