@@ -1,3 +1,36 @@
+## 1.19.0 - December 16, 2026
+
+Two pages for the bench: what the phone reports about its own parts, and a console into its
+bootloader.
+
+Device verdicts (diagnostics page)
+
+- One row per item, in the order the reference tool lists them: storage, display, battery, usage
+  logs, user, statistics, and the rest. A row says Normal only when the numbers behind that word
+  were read; otherwise it names what the phone did not report.
+- Battery carries the cycle count, the capacity it was designed for against the capacity it holds
+  when full, and its temperature, read from the phone's own power and battery entries.
+- Panel and camera serials are read from single IORegistry entries, which is the route that still
+  answers on iOS 17.4 and later. A node that does not answer is reported as absent for that
+  generation, with the names that were asked, and the row says whether the relay answered "no such
+  entry" or did not answer at all.
+- A Face ID card guides the power-button sequence and records what the technician saw. This program
+  does not measure that result and does not claim one.
+- A Watch services switch records the phone's own service lines while another program runs its
+  test, so the Face ID channel can be proven on real hardware.
+
+iBoot console over USB
+
+- One line at a time, sent to iBoot over USB, with the phone's reply shown as it arrived.
+- Sends through a companion tool built against the same libirecovery the engine uses, because the
+  usual command sends the line and exits without reading the answer.
+- Every state that stops a send is named before it happens: not connected, Normal mode, DFU, Debug
+  USB (KIS), and an engine without the console tool. A reply that does not arrive says so, with the
+  length of the window it waited.
+- The four commands iBoot receives through a different request are named in the panel, and so is
+  the one thing Windows cannot tell apart: a rejected command and a USB fault arrive as the same
+  code, so only the reply text distinguishes them.
+
 ## 1.18.5 - December 16, 2026
 
 Device verdicts, and the readings behind them.
