@@ -62,9 +62,12 @@ class TestMeasurements(unittest.TestCase):
         self.assertEqual(row['strength'], 'confirmed')
         self.assertIn('200 MB', row['caveat'])
 
-    def test_a_low_disk_is_possible_not_confirmed(self):
-        rows = L.rank(facts=facts(storage={'band': 'low', 'free_bytes': 900_000_000}))['rows']
-        self.assertEqual(rows[0]['strength'], 'possible')
+    def test_a_low_disk_is_possible_not_confirmed_and_not_a_candidate(self):
+        out = L.rank(facts=facts(storage={'band': 'low', 'free_bytes': 900_000_000}))
+        row = [r for r in out['rows'] if r['kind'] == 'measurement'][0]
+        self.assertEqual(row['strength'], 'possible')
+        self.assertFalse(row['explains'], 'between 200 MB and 1 GB is worth a row, not a verdict')
+        self.assertFalse(out['has_lead'])
 
     def test_no_charge_is_a_measurement_and_a_small_current_is_context(self):
         none = [r for r in L.rank(facts=facts(charge={'band': 'none', 'ma': 40}))['rows']
@@ -118,3 +121,49 @@ class TestEveryStringIsInTheCatalogue(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestNoFactGoesUnmentioned(unittest.TestCase):
+    """Every fact the facts layer carries has a row, so a field cannot vanish silently.
+
+    The charge current went missing once because it sits inside the battery block and the row
+    read it from the top level: the card showed nothing and said nothing.
+    """
+
+    def test_every_measured_fact_reaches_a_row(self):
+        import devicefacts
+        f = {'state': 'ok', **devicefacts.facts(
+            identity={'ProductType': 'iPhone9,2', 'ActivationState': 'Unactivated'},
+            battery_fields={'amperage': 60, 'design_capacity': 2691, 'full_charge_capacity': 1980},
+            storage_free=140_000_000, storage_total=64_000_000_000)}
+        keys = {r['key'] for r in L.rank(facts=f)['rows']}
+        self.assertIn('Зарядки нет совсем: телефон не берёт ток.', keys)
+        self.assertIn('Мало свободного места: {free} MB свободно.', keys)
+        self.assertIn('Здоровье аккумулятора {p} %.', keys)
+        self.assertIn('Телефон не активирован.', keys)
+
+    def test_the_charge_row_is_read_from_where_the_facts_layer_puts_it(self):
+        f = {'state': 'ok', 'battery': {'charge': {'ma': 300, 'band': 'low'}},
+             'storage': {}, 'activation': {}}
+        row = [r for r in L.rank(facts=f)['rows'] if r['key'] == 'Ток заряда {ma} mA.']
+        self.assertEqual(len(row), 1)
+        self.assertFalse(row[0]['explains'])
+
+
+class TestTheOrderFollowsWhatCanExplainIt(unittest.TestCase):
+    def test_a_watchdog_does_not_outrank_a_disk_that_can_explain_the_restart(self):
+        out = L.rank(panic=watchdog(),
+                     facts=facts(storage={'band': 'critical', 'free_bytes': 140_000_000}))
+        self.assertTrue(out['has_lead'])
+        self.assertIn('Мало свободного места', out['lead']['key'])
+        self.assertEqual(out['rows'][0]['key'], out['lead']['key'])
+
+    def test_a_record_that_names_nothing_comes_after_a_measurement(self):
+        out = L.rank(panic=watchdog())
+        self.assertFalse(out['has_lead'], 'a watchdog names no part, so there is no candidate')
+
+    def test_a_resolved_code_is_the_candidate(self):
+        out = L.rank(panic=watchdog([{'status': 'resolved', 'text': '0x1234',
+                                      'component': 'PMIC', 'verbatim': True}]))
+        self.assertTrue(out['has_lead'])
+        self.assertIn('PMIC', out['lead']['fields']['component'])

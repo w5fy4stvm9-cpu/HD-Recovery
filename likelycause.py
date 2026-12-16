@@ -14,15 +14,18 @@ the page prints them in the language on screen.
 This is a diagnosis, never a repair order.
 """
 KINDS = ('record', 'measurement', 'context', 'unknown')
-RULE = ('Порядок: запись телефона, потом измерения, которые сами могут вызвать перезапуск, '
-        'потом контекст, потом то, что мы не судим.')
+RULE = ('Порядок: сначала то, что само может объяснить перезапуск — код из записи или измерение, — '
+        'потом запись, которая ничего не называет, и чтения, которые только контекст.')
 
 STORAGE_CRITICAL_BYTES = 200_000_000   # ours, not the phone's
 
 
-def _row(kind, key, fields=None, caveat=None, strength='possible'):
+def _row(kind, key, fields=None, caveat=None, strength='possible', explains=False):
+    # `explains` is the only thing the order uses: can this row, on its own, explain a restart?
+    # A record that names a code can; a watchdog record cannot, however certain it is that the
+    # restart happened.
     return {'kind': kind, 'key': key, 'fields': dict(fields or {}), 'caveat': caveat,
-            'strength': strength}
+            'strength': strength, 'explains': bool(explains)}
 
 
 def _panic_rows(panic):
@@ -65,7 +68,7 @@ def _panic_rows(panic):
                              fields={'code': code, 'component': entry.get('component') or ''},
                              caveat=None if entry.get('verbatim', True)
                                     else (entry.get('not_verbatim_note') or 'Формулировка не из источника.'),
-                             strength='confirmed'))
+                             strength='confirmed', explains=True))
         elif status == 'conflict':
             sides = [str((s or {}).get('value') or '') for s in (entry.get('sides') or [])]
             rows.append(_row('record', 'Справочник расходится по коду {code}, и мы не выбираем сторону.',
@@ -89,12 +92,16 @@ def _fact_rows(facts):
         rows.append(_row('measurement', 'Мало свободного места: {free} MB свободно.',
                          fields={'free': int(free / 1_000_000)},
                          caveat='Полный диск сам вызывает цикл перезагрузок. Граница 200 MB наша, не из телефона.',
-                         strength='confirmed' if storage.get('band') == 'critical' else 'possible'))
-    charge = facts.get('charge') or {}
+                         strength='confirmed' if storage.get('band') == 'critical' else 'possible',
+                         # Only below our own 200 MB line does free space explain a restart by
+                         # itself; a low disk is worth a row and is not a candidate.
+                         explains=storage.get('band') == 'critical'))
+    charge = (facts.get('battery') or {}).get('charge') or facts.get('charge') or {}
     if charge.get('band') == 'none' and charge.get('ma') is not None:
         rows.append(_row('measurement', 'Зарядки нет совсем: телефон не берёт ток.',
                          fields={'ma': charge.get('ma')},
-                         caveat='Граница 100 mA наша. Сначала кабель и блок питания, потом цепь.'))
+                         caveat='Граница 100 mA наша. Сначала кабель и блок питания, потом цепь.',
+                         explains=True))
     elif charge.get('ma') is not None:
         rows.append(_row('context', 'Ток заряда {ma} mA.', fields={'ma': charge.get('ma')},
                          caveat='Сам по себе ток заряда перезапуск не объясняет.'))
@@ -123,14 +130,12 @@ def _missing_rows(panic, facts, timeline):
 
 
 def rank(panic=None, facts=None, timeline=None, product=''):
-    """The rows in the order they are read, plus the sentence that explains the order."""
-    rows = _panic_rows(panic) + _fact_rows(facts)
-    supported = [r for r in rows if r['kind'] in ('record', 'measurement')]
+    """The rows in the order they are read, the leading candidate, and the rule behind both."""
+    found = _panic_rows(panic) + _fact_rows(facts)
     missing = _missing_rows(panic, facts, timeline)
-    if not supported:
-        # Nothing that can explain a restart is in hand, so what to collect comes first.
-        rows = missing + rows
-    else:
-        # Something is in hand: the gaps still get named, at the end where they belong.
-        rows = rows + missing
-    return {'rule': RULE, 'rows': rows, 'supported': len(supported)}
+    # Ordered by what can explain the restart, not by who said it: a watchdog record is the
+    # phone's own word and still cannot name a part, so it does not outrank a disk at 140 MB.
+    rows = ([r for r in found if r['explains']] + [r for r in found if not r['explains']] + missing)
+    lead = next((r for r in rows if r['explains']), None)
+    return {'rule': RULE, 'rows': rows, 'lead': lead, 'has_lead': bool(lead),
+            'supported': sum(1 for r in found if r['explains'])}

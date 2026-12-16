@@ -15416,15 +15416,6 @@
       "pt": "Mudanças anteriores: {n}, não mostradas na lista.",
       "vi": "Thay đổi trước đó: {n}, không hiển thị trong danh sách."
     },
-    "Порядок: запись телефона, потом измерения, которые сами могут вызвать перезапуск, потом контекст, потом то, что мы не судим.": {
-      "ru": "Порядок: запись телефона, потом измерения, которые сами могут вызвать перезапуск, потом контекст, потом то, что мы не судим.",
-      "en": "Order: the phone's own record, then measurements that can themselves cause a restart, then context, then what we do not judge.",
-      "zh": "顺序：手机自己的记录，然后是本身就能导致重启的测量，然后是背景，最后是我们不作判断的。",
-      "ar": "الترتيب: كلام الموبايل نفسه، وبعده القياسات اللي ممكن هي تكون سبب إعادة التشغيل، وبعده السياق، وفي الآخر اللي إحنا مش بنحكم عليه.",
-      "es": "Orden: la grabación del propio teléfono, luego las mediciones que pueden causar un reinicio, luego el contexto, y al final lo que no juzgamos.",
-      "pt": "Ordem: o registo do próprio telefone, depois as medições que podem causar um reinício, depois o contexto, e por fim o que não julgamos.",
-      "vi": "Thứ tự: ghi chép của chính điện thoại, sau đó các phép đo có thể gây khởi động lại, sau đó là bối cảnh, cuối cùng là những gì chúng tôi không kết luận."
-    },
     "Этот файл не паника: в нём нет ни записи iBoot, ни записи iOS.": {
       "ru": "Этот файл не паника: в нём нет ни записи iBoot, ни записи iOS.",
       "en": "This file is not a panic: it holds neither an iBoot record nor an iOS record.",
@@ -15591,7 +15582,7 @@
       "ru": "Часть по такой записи не называется: её здесь нет.",
       "en": "No part is named by this record: the record does not carry one.",
       "zh": "这条记录不指明部件：记录里没有。",
-      "ar": "القطعة مش مذكورة في السجل ده: مفيش هنا.",
+      "ar": "القطعة مش مذكورة في السجل ده.",
       "es": "Este registro no nombra ninguna pieza: no la trae.",
       "pt": "Este registo não nomeia nenhuma peça: não a traz.",
       "vi": "Bản ghi này không nêu bộ phận nào: nó không có."
@@ -15730,6 +15721,42 @@
       "es": "no juzgado",
       "pt": "não julgado",
       "vi": "không kết luận"
+    },
+    "Порядок: сначала то, что само может объяснить перезапуск — код из записи или измерение, — потом запись, которая ничего не называет, и чтения, которые только контекст.": {
+      "ru": "Порядок: сначала то, что само может объяснить перезапуск — код из записи или измерение, — потом запись, которая ничего не называет, и чтения, которые только контекст.",
+      "en": "Order: first what can itself explain the restart, a code from the record or a measurement, then the record that names nothing, then the readings that are only context.",
+      "zh": "顺序：先是本身能解释重启的——记录里的代码或测量——然后是没说任何东西的记录，最后是只作背景的读数。",
+      "ar": "الترتيب: الأول اللي ممكن هو نفسه يفسر إعادة التشغيل — كود في السجل أو قياس — وبعده السجل اللي مقالش حاجة، وبعده السياق.",
+      "es": "Orden: primero lo que puede explicar el reinicio por sí mismo, un código del registro o una medición, luego el registro que no nombra nada, y luego las lecturas que son solo contexto.",
+      "pt": "Ordem: primeiro o que pode explicar o reinício por si só, um código do registo ou uma medição, depois o registo que não nomeia nada, e depois as leituras que são só contexto.",
+      "vi": "Thứ tự: trước hết là thứ tự nó giải thích được việc khởi động lại — mã trong bản ghi hoặc phép đo — sau đó là bản ghi không nêu gì, cuối cùng là các số đọc chỉ mang tính bối cảnh."
+    },
+    "Самое вероятное: {cause}": {
+      "ru": "Самое вероятное: {cause}",
+      "en": "Most likely: {cause}",
+      "zh": "最大可能：{cause}",
+      "ar": "الأرجح: {cause}",
+      "es": "Lo más probable: {cause}",
+      "pt": "O mais provável: {cause}",
+      "vi": "Khả năng lớn nhất: {cause}"
+    },
+    "Нет ясного кандидата по тому, что есть на руках.": {
+      "ru": "Нет ясного кандидата по тому, что есть на руках.",
+      "en": "No clear candidate from what is in hand.",
+      "zh": "以手上的资料，没有明确的候选。",
+      "ar": "مفيش احتمال واضح من اللي في إيدينا.",
+      "es": "No hay un candidato claro con lo que tenemos.",
+      "pt": "Não há um candidato claro com o que temos.",
+      "vi": "Không có ứng viên rõ ràng từ những gì đang có."
+    },
+    "на этом стоит": {
+      "ru": "на этом стоит",
+      "en": "rests on this",
+      "zh": "依据这条",
+      "ar": "عليه بنينا",
+      "es": "se basa en esto",
+      "pt": "baseia-se nisto",
+      "vi": "dựa trên điều này"
     }
   }
 }
