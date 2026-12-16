@@ -1,3 +1,29 @@
+## 1.20.0 - December 16, 2026
+
+Three things a technician asked for, and one rule applied to all of them: the program shows
+what the phone said and never a value it invented.
+
+- Self-update: a new installer is downloaded and checked, then it waits. Nothing installs
+  until the technician presses install, and a file that failed its check never offers one.
+- Panic Analyzer reads an iBoot panic as well as an iOS panic, and says plainly when a log
+  is neither, instead of reading it as something it is not.
+- Panic Analyzer shows what the panic reference says about the block's own code: every
+  meaning with its layer, scope and source file, one per line, and no choice between them.
+  A code with no record says so, and a case bound to one model is never printed as the
+  meaning of the code.
+- The boot terminal reads a live serial port: the COM ports on the machine, open at 115200,
+  the stream as it arrives, and the same parser a saved file gets. Nothing is written to the
+  port and the modem lines are left as they were found.
+- Repeated signatures before a panic block are shown once with the count, and the saved file
+  is the raw stream exactly as it arrived.
+- The terminal lifts what the log said about itself (board, SoC, iBoot build tag, ECID,
+  serial, battery voltage, power source, boot and panic counters) and names the fields the
+  log did not print.
+- A port that is missing, held by another program, closed mid-stream, or open with a silent
+  phone says which of those it is, and every control on that row follows that state.
+- A stack frame is labelled as a place in the code, not as a cause: an address names a
+  function only with the symbol table for that exact build.
+
 ## 1.19.0 - December 16, 2026
 
 Two pages for the bench: what the phone reports about its own parts, and a console into its

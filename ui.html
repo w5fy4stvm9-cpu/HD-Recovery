@@ -721,8 +721,12 @@ if(lines){const found=serial.lines;const parts=[];
                       found.rts?T('RTS: был включён, оставлен как был'):T('RTS: был выключен, оставлен как был'));
   if(serial.state==='connected')parts.push(serial.wrote?T('Формат порта изменён под выбранную скорость'):T('Порт уже был 115200 8-N-1: настройки не записывались'));
   lines.textContent=parts.join(' · ')}
+/* A control exists only when there is something for it to do: no port chosen means
+   nothing to connect to, and a closed port means nothing to close. */
 const connect=document.querySelector('[data-serial-connect]');const disconnect=document.querySelector('[data-serial-disconnect]');
-if(connect)connect.disabled=serial.state==='connected';if(disconnect)disconnect.disabled=serial.state!=='connected'&&serial.state!=='closed'}
+const chosenPort=String(serial.port||'');const havePorts=(serial.ports||[]).length>0;
+if(connect)connect.disabled=serial.state==='connected'||!chosenPort||!havePorts;
+if(disconnect)disconnect.disabled=serial.state!=='connected'}
 
 function bootVerdict(p){const box=document.createElement('div');box.className='boot-verdict';
 if(!p.path&&!p.total){box.dataset.tone='idle';box.append(bootNote(T('Файл консоли не выбран: сейчас ничего не читается.')));return box}
