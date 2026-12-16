@@ -15316,6 +15316,114 @@
       "es": "El porcentaje se calcula de estas dos capacidades: el teléfono informa capacidad, no salud.",
       "pt": "A percentagem é calculada destas duas capacidades: o telefone informa capacidade, não saúde.",
       "vi": "Phần trăm được tính từ hai dung lượng này: điện thoại báo dung lượng, không báo độ chai."
+    },
+    "Режимы с временем": {
+      "ru": "Режимы с временем",
+      "en": "Modes with times",
+      "zh": "按时间排列的模式",
+      "ar": "الأوضاع بالتوقيت",
+      "es": "Modos con horas",
+      "pt": "Modos com horas",
+      "vi": "Các chế độ theo thời gian"
+    },
+    "Последний раз видели {age} назад": {
+      "ru": "Последний раз видели {age} назад",
+      "en": "last seen {age} ago",
+      "zh": "最后看到于 {age} 前",
+      "ar": "آخر مرة شفناه {age}",
+      "es": "visto por última vez hace {age}",
+      "pt": "visto pela última vez há {age}",
+      "vi": "lần cuối thấy {age} trước"
+    },
+    "Чтение свежее.": {
+      "ru": "Чтение свежее.",
+      "en": "The reading is fresh.",
+      "zh": "读取是新的。",
+      "ar": "القراءة جديدة.",
+      "es": "La lectura es reciente.",
+      "pt": "A leitura é recente.",
+      "vi": "Lần đọc còn mới."
+    },
+    "Нет нового чтения: это последнее, что мы видели, и сейчас мы не знаем, в каком он режиме.": {
+      "ru": "Нет нового чтения: это последнее, что мы видели, и сейчас мы не знаем, в каком он режиме.",
+      "en": "No new reading: this is the last thing we saw, and we do not know which mode it is in now.",
+      "zh": "没有新的读取：这是我们最后看到的，现在不知道它处在哪个模式。",
+      "ar": "مفيش قراءة جديدة: ده آخر وضع شفناه، وإحنا مش عارفين هو دلوقتي في أنهي وضع.",
+      "es": "No hay lectura nueva: esto es lo último que vimos y ahora no sabemos en qué modo está.",
+      "pt": "Não há leitura nova: isto é a última coisa que vimos e agora não sabemos em que modo está.",
+      "vi": "Không có lần đọc mới: đây là điều cuối cùng chúng tôi thấy, và hiện không biết máy đang ở chế độ nào."
+    },
+    "держался {held}": {
+      "ru": "держался {held}",
+      "en": "held {held}",
+      "zh": "持续 {held}",
+      "ar": "قعد {held}",
+      "es": "duró {held}",
+      "pt": "durou {held}",
+      "vi": "kéo dài {held}"
+    },
+    "между опросами {gap}": {
+      "ru": "между опросами {gap}",
+      "en": "between polls {gap}",
+      "zh": "两次轮询间隔 {gap}",
+      "ar": "بين القراءتين {gap}",
+      "es": "entre sondeos {gap}",
+      "pt": "entre sondagens {gap}",
+      "vi": "giữa hai lần dò {gap}"
+    },
+    "Время — момент опроса, который увидел смену: точнее интервала опроса сказать нельзя. Нижняя строка — режим, в котором мы застали телефон, и он мог быть в нём до запуска программы.": {
+      "ru": "Время — момент опроса, который увидел смену: точнее интервала опроса сказать нельзя. Нижняя строка — режим, в котором мы застали телефон, и он мог быть в нём до запуска программы.",
+      "en": "The time is the moment of the poll that saw the change; nothing finer than the poll interval can be said. The bottom row is the mode we found the phone in, and it may have been in it before the program started.",
+      "zh": "时间是看到变化的那次轮询的时刻；比轮询间隔更精确的时间无法给出。最下面一行是我们发现手机时所处的模式，它可能在程序启动前就已经在这个模式。",
+      "ar": "الوقت هو وقت القراءة اللي شافت التغيير، ومفيش دقة أكتر من الفاصل بين القراءتين. آخر سطر تحت هو الوضع اللي لقينا بيه الموبايل، وممكن يكون فيه من قبل ما البرنامج يفتح.",
+      "es": "La hora es el momento del sondeo que vio el cambio; no se puede decir nada más preciso que el intervalo entre sondeos. La última fila es el modo en el que encontramos el teléfono, y puede que estuviera en él antes de abrir el programa.",
+      "pt": "A hora é o momento da sondagem que viu a mudança; não se pode dizer nada mais preciso do que o intervalo entre sondagens. A última linha é o modo em que encontrámos o telefone, e pode ter estado nele antes de o programa abrir.",
+      "vi": "Thời gian là lúc lần dò nhìn thấy thay đổi; không thể nói chính xác hơn khoảng cách giữa hai lần dò. Dòng cuối là chế độ chúng tôi gặp máy, máy có thể đã ở đó trước khi chương trình mở."
+    },
+    "Смен режима ещё не было.": {
+      "ru": "Смен режима ещё не было.",
+      "en": "No mode change yet.",
+      "zh": "还没有模式变化。",
+      "ar": "لسه مفيش تغيير في الوضع.",
+      "es": "Aún no hay cambios de modo.",
+      "pt": "Ainda não há mudanças de modo.",
+      "vi": "Chưa có thay đổi chế độ."
+    },
+    "сек.": {
+      "ru": "сек.",
+      "en": "s",
+      "zh": "秒",
+      "ar": "ث",
+      "es": "s",
+      "pt": "s",
+      "vi": "giây"
+    },
+    "мин.": {
+      "ru": "мин.",
+      "en": "min",
+      "zh": "分",
+      "ar": "د",
+      "es": "min",
+      "pt": "min",
+      "vi": "phút"
+    },
+    "ч.": {
+      "ru": "ч.",
+      "en": "h",
+      "zh": "时",
+      "ar": "س",
+      "es": "h",
+      "pt": "h",
+      "vi": "giờ"
+    },
+    "Раньше было ещё смен: {n} — они не поместились в списке.": {
+      "ru": "Раньше было ещё смен: {n} — они не поместились в списке.",
+      "en": "Earlier changes: {n}, not shown in the list.",
+      "zh": "更早的变化：{n} 条，未在列表中显示。",
+      "ar": "فيه {n} تغيير قبل كده مش معروضين.",
+      "es": "Cambios anteriores: {n}, no mostrados en la lista.",
+      "pt": "Mudanças anteriores: {n}, não mostradas na lista.",
+      "vi": "Thay đổi trước đó: {n}, không hiển thị trong danh sách."
     }
   }
 }

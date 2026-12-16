@@ -51,10 +51,26 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(missing, [], f'strings missing from translations.json: {missing[:5]}')
 
     def test_every_interface_string_is_in_the_catalog(self):
+        # Markup only: a script block is code, and reading it as markup matched whole functions
+        # as soon as a comparison (a '>' with no '<' after it for a while) sat next to a string.
+        # The strings the script asks for are checked against the same catalogue just below.
         html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
-        texts = {text.strip() for text in re.findall(r'>([^<>]+)<', html) if re.search('[А-Яа-яЁё]', text)}
+        markup = re.sub(r'<script\b.*?</script>', ' ', html, flags=re.S | re.I)
+        texts = {text.strip() for text in re.findall(r'>([^<>]+)<', markup) if re.search('[А-Яа-яЁё]', text)}
         missing = sorted(text for text in texts if text not in CATALOG['strings'])
         self.assertEqual(missing, [], f'interface text missing from translations.json: {missing[:5]}')
+
+    def test_every_string_the_page_asks_the_catalogue_for_is_in_it(self):
+        """Every T('...') literal in the page's own script is a catalogue key.
+
+        A key the catalogue has never seen prints as itself: the Russian source sentence, on
+        whatever language the technician chose. That is the failure this looks for, and it is
+        the reason the markup scan above is not enough on its own.
+        """
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        asked = set(re.findall(r"""T\(\s*'((?:[^'\\]|\\.)*)'""", html))
+        missing = sorted(key for key in asked if key not in CATALOG['strings'])
+        self.assertEqual(missing, [], f'T() keys missing from translations.json: {missing[:5]}')
 
     def test_every_message_handed_to_the_interface_is_in_the_catalog(self):
         """A sentence the program hands back for a page to print must be a catalogue key.
