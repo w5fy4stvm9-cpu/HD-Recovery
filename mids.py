@@ -99,7 +99,7 @@ def lookup(query, limit=20):
     """Rows for a MID or a name. Never a near match dressed up as the answer."""
     raw = str(query or '').strip()
     table = data()
-    out = {'query': raw, 'kind': 'none', 'mid': None, 'products': [], 'matches': [],
+    out = {'query': raw, 'typed': raw, 'kind': 'none', 'mid': None, 'products': [], 'matches': [],
            'source': table.get('source') or {}, 'count': len(table.get('mids') or [])}
     if not raw:
         return out
@@ -112,12 +112,14 @@ def lookup(query, limit=20):
             # The code is in the table, but only as board readings: each row names a device in
             # the company column. Shown as what it is, not as a registered MID.
             out['kind'] = 'board-reading'
-            out['mid'] = {'mid': mid, 'raw': notes[0].get('mid_raw') or '', 'count': len(notes),
+            out['mid'] = {'mid': mid, 'typed': raw, 'raw': notes[0].get('mid_raw') or '', 'count': len(notes),
                           'devices': [r.get('company') or '' for r in notes if r.get('company')]}
             return out
         if not plain:
+            # The answer repeats the code as he typed it (0x0FFF, 0FFF, 010B), because the echo
+            # is about his input, and the canonical form is what the table would hold.
             out['kind'] = 'unknown-mid'
-            out['mid'] = {'mid': mid}
+            out['mid'] = {'mid': mid, 'typed': raw}
             return out
         out['kind'] = 'mid'
         out['mid'] = plain[0]
@@ -126,6 +128,11 @@ def lookup(query, limit=20):
         return out
     if len(raw) < 3:
         out['kind'] = 'too-short'
+        return out
+    if re.fullmatch(r'\d{3,5}', raw):
+        # Digits only: a bare decimal is not read as hex (267 and 0x010B are different parts), and
+        # a padded 0300 is ambiguous between the two. The card says so instead of picking one.
+        out['kind'] = 'digits'
         return out
     needle = raw.lower()
     hits = []

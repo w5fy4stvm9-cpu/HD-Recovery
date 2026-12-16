@@ -19,7 +19,7 @@ class TestMidLookup(unittest.TestCase):
     def test_a_mid_not_in_the_table_says_so_and_is_not_a_near_match(self):
         out = mids.lookup('0x0FFF')
         self.assertEqual(out['kind'], 'unknown-mid')
-        self.assertEqual(out['mid'], {'mid': '0x0FFF'})
+        self.assertEqual(out['mid'], {'mid': '0x0FFF', 'typed': '0x0FFF'})
         self.assertEqual(out['products'], [])
         self.assertGreater(out['count'], 100)
 
@@ -69,6 +69,23 @@ class TestMidLookup(unittest.TestCase):
 
     def test_a_registered_mid_is_still_a_mid(self):
         self.assertEqual(mids.lookup('0x010B')['kind'], 'mid')
+
+    def test_the_answer_repeats_the_code_the_way_it_was_typed(self):
+        """The echo is about his input, not about our storage: 0x0FFF stays 0x0FFF, a bare 0FFF
+        stays 0FFF, and neither is printed as a zero."""
+        with_prefix = mids.lookup('0x0FFF')
+        self.assertEqual(with_prefix['kind'], 'unknown-mid')
+        self.assertEqual(with_prefix['mid']['typed'], '0x0FFF')
+        without = mids.lookup('0FFF')
+        self.assertEqual(without['kind'], 'unknown-mid')
+        self.assertEqual(without['mid']['typed'], '0FFF')
+        self.assertEqual(without['mid']['mid'], '0x0FFF')
+
+    def test_a_digits_only_query_says_it_is_not_read_as_hex(self):
+        for typed in ('4095', '0300'):
+            out = mids.lookup(typed)
+            self.assertEqual(out['kind'], 'digits')
+            self.assertEqual(out['typed'], typed)
 
     def test_the_table_records_where_it_came_from(self):
         src = mids.source_line()

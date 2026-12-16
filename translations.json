@@ -16006,6 +16006,15 @@
       "es": "La fila del maestro: {raw}",
       "pt": "A linha do mestre: {raw}",
       "vi": "Dòng trong bảng gốc: {raw}"
+    },
+    "В запросе только цифры: {typed}. Голое число мы не читаем как hex: 267 и 0x010B — разные детали, а 0300 можно прочитать и так, и так. Напишите код с 0x.": {
+      "ru": "В запросе только цифры: {typed}. Голое число мы не читаем как hex: 267 и 0x010B — разные детали, а 0300 можно прочитать и так, и так. Напишите код с 0x.",
+      "en": "The query is digits only: {typed}. We do not read a bare number as hex: 267 and 0x010B are different parts, and 0300 reads two ways. Write the code with 0x.",
+      "zh": "查询只有数字：{typed}。我们不把纯数字当作十六进制：267 和 0x010B 是不同器件，而 0300 有两种读法。请带上 0x 写代码。",
+      "ar": "اللي كتبته أرقام بس: {typed}. إحنا مش بنقرا رقم لوحده كهيكس: 267 و0x010B حاجتين مختلفين، و0300 تنفع تقراها بطريقتين. اكتب الكود بـ 0x.",
+      "es": "La consulta son solo dígitos: {typed}. No leemos un número suelto como hex: 267 y 0x010B son piezas distintas, y 0300 se puede leer de dos formas. Escriba el código con 0x.",
+      "pt": "A consulta é só dígitos: {typed}. Não lemos um número solto como hex: 267 e 0x010B são peças diferentes, e 0300 pode ser lido de duas formas. Escreva o código com 0x.",
+      "vi": "Truy vấn chỉ có chữ số: {typed}. Chúng tôi không đọc một con số trần như hex: 267 và 0x010B là hai linh kiện khác nhau, và 0300 đọc được theo hai cách. Hãy viết mã kèm 0x."
     }
   }
 }
