@@ -1796,7 +1796,7 @@ function renderUpdate(s){
     if(pending.sha256)text+=' sha256 '+pending.sha256.slice(0,16)+'…';
     state.textContent=text;
     show(false,true,true);
-  }else if(u&&u.newer&&u.status==='unverified_release'){
+  }else if(u&&u.newer&&(u.status==='unverified_release'||!u.verified)){
     state.textContent=T('Выпуск {tag} не прошёл проверку подписи, поэтому он не будет установлен.').replace('{tag}',tagOf(u.latest));
     show(false,false,false);
   }else if(u&&u.newer&&u.verified){
