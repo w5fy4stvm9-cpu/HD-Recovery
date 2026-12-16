@@ -13454,7 +13454,8 @@
       "zh": "器件代码",
       "es": "Código de dispositivo",
       "pt": "Código de dispositivo",
-      "vi": "Mã thiết bị"
+      "vi": "Mã thiết bị",
+      "ru": "Код устройства"
     },
     "Корпус": {
       "en": "Package",
@@ -13567,6 +13568,15 @@
       "es": "El número de pieza del chip: su capacidad y qué le encaja",
       "pt": "O número de peça do chip: a sua capacidade e o que lhe assenta",
       "vi": "Số hiệu trên chip: dung lượng và phù hợp với gì"
+    },
+    "В записи есть полные номера с этим кодом устройства:": {
+      "en": "Full part numbers in the record with this device code:",
+      "zh": "记录中带有该器件代码的完整料号：",
+      "ar": "أرقام قطع كاملة في السجل بهذا الرمز:",
+      "es": "Números de pieza completos del registro con este código de dispositivo:",
+      "pt": "Números de peça completos do registo com este código de dispositivo:",
+      "vi": "Số hiệu đầy đủ trong hồ sơ có cùng mã thiết bị:",
+      "ru": "В записи есть полные номера с этим кодом устройства:"
     }
   }
 }

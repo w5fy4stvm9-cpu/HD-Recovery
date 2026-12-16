@@ -70,3 +70,28 @@ class TestFittingIsNotAPromise(unittest.TestCase):
         self.assertTrue(got['fits']['models'])
         self.assertTrue(got['fits']['confidence'])
         self.assertNotIn('guarantee', json.dumps(got['fits']).lower())
+
+
+class TestTheBenchList(unittest.TestCase):
+    def test_a_bare_device_code_lists_the_full_markings_that_carry_it(self):
+        got = nand.lookup('K5A4')
+        self.assertEqual(got['capacity_source'], 'device_code_partial')
+        same = got.get('same') or []
+        self.assertTrue(same)
+        for row in same:
+            self.assertEqual(row['status'], 'resolved')
+            self.assertEqual(row['capacity_gb'], 256)
+            self.assertTrue(row['sources'])
+
+    def test_a_twelve_character_marking_is_read_by_its_device_code(self):
+        for code in ('K5A4CF0985TA', 'K5A4V95947TA'):
+            got = nand.lookup(code)
+            self.assertEqual(got['status'], 'resolved', code)
+            self.assertEqual(got['capacity_gb'], 256, code)
+            self.assertEqual(got['capacity_source'], 'device_code', code)
+
+    def test_the_package_and_models_belong_to_the_generation_not_the_chip(self):
+        a = nand.lookup('K5A4RB6302CA12304')
+        b = nand.lookup('K5A4CG1685')
+        self.assertEqual(a['package'], b['package'])
+        self.assertEqual(a['fits']['models'], b['fits']['models'])

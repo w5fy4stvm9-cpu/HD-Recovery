@@ -72,6 +72,18 @@ def _fits(data, package):
     return {'package': package, 'models': [], 'confidence': '', 'source': ''}
 
 
+def _as_row(data, row):
+    """A record row shaped like an answer, so the page can print it beside another answer."""
+    out = {'input': row['code'], 'status': 'resolved', 'capacity_gb': row['capacity_gb'],
+           'capacity_source': 'record', 'vendor': row['vendor'], 'family': row['family'],
+           'family_label': FAMILY.get(row['family'], row['family']),
+           'device_code': row.get('device_code') or '', 'package': row.get('package') or '',
+           'confidence': row.get('confidence') or '', 'row': row,
+           'sources': list(row.get('sources') or []), 'reason': '', 'detail': '',
+           'fits': _fits(data, row.get('package') or '') if row.get('package') else None}
+    return out
+
+
 def lookup(raw):
     """Answer for one part number. Never a capacity the rules or a table row do not give."""
     text = (raw or '').strip()
@@ -134,10 +146,22 @@ def lookup(raw):
     m = re.match(r'^K([0-9][A-Z0-9]{2})$', code)
     if m:
         dev = m.group(1)
-        if dev in S5E:
-            return answer(S5E[dev], 'device_code_partial', 'Kioxia', 'kioxia_s5e_bics5_mcp', dev)
-        if dev in S6E:
-            return answer(S6E[dev], 'device_code_partial', 'Kioxia', 'kioxia_s6e_bics8_mcp', dev)
+        fam = 'kioxia_s5e_bics5_mcp' if dev in S5E else ('kioxia_s6e_bics8_mcp' if dev in S6E else '')
+        if fam:
+            answer(S5E[dev] if dev in S5E else S6E[dev], 'device_code_partial', 'Kioxia', fam, dev)
+            # The record may hold full markings that carry this same device code. They are
+            # offered under the answer, each with its own capacity and its own source, because
+            # the package and the model range belong to the generation, not to the chip.
+            out['same'] = [_as_row(data, row) for row in data.get('codes', [])
+                           if (row.get('device_code') or '') == dev]
+            # The package and the model range come with the device code, so the answer row
+            # carries them too instead of leaving the bench to read them off the list below.
+            for row in out['same']:
+                if row.get('package'):
+                    out['package'] = row['package']
+                    out['fits'] = row.get('fits')
+                    break
+            return out
         out.update(vendor='Kioxia', device_code=dev, reason=NOT_IN_TABLE)
         return out
 
