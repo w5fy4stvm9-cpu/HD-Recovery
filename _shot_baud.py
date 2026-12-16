@@ -38,6 +38,8 @@ CASES = [
                                  state='connected', baud=460800, source='auto', bytes_read=2112, seconds=4)),
     ('baud-none', lambda: stage({'state': 'none', 'best': None, 'scores': SCORES, 'best_score': 0.9},
                                 state='off', baud=115200)),
+    ('baud-cancelled', lambda: stage({'state': 'cancelled', 'best': None, 'scores': SCORES[:3]},
+                                     state='off', baud=115200)),
 ]
 
 with sync_playwright() as pw:

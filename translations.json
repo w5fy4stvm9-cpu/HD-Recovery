@@ -15019,6 +15019,60 @@
       "es": "El puerto ya estaba en {rate} 8-N-1: no se escribió nada",
       "pt": "A porta já estava em {rate} 8-N-1: nada foi escrito",
       "vi": "Cổng vốn đã ở {rate} 8-N-1: không ghi cài đặt nào"
+    },
+    "Остановить поиск": {
+      "ru": "Остановить поиск",
+      "en": "Stop the search",
+      "zh": "停止搜索",
+      "ar": "إيقاف البحث",
+      "es": "Detener la búsqueda",
+      "pt": "Parar a busca",
+      "vi": "Dừng tìm"
+    },
+    "Идёт поиск: восемь скоростей, около пяти секунд. Порт открывается по разу на каждую, и читается то, что печатает телефон. Кнопка «Остановить поиск» прекращает его после текущей скорости.": {
+      "ru": "Идёт поиск: восемь скоростей, около пяти секунд. Порт открывается по разу на каждую, и читается то, что печатает телефон. Кнопка «Остановить поиск» прекращает его после текущей скорости.",
+      "en": "Searching: eight rates, about five seconds. The port is opened once per rate and whatever the phone prints is read. \"Stop the search\" ends it after the current rate.",
+      "zh": "正在搜索：八个速率，约五秒。每个速率各打开一次端口并读取手机打印的内容。“停止搜索”会在当前速率之后结束。",
+      "ar": "جارٍ البحث: ثماني سرعات، نحو خمس ثوانٍ. يُفتح المنفذ مرة لكل سرعة ويُقرأ ما يطبعه الهاتف. و«إيقاف البحث» ينهيه بعد السرعة الحالية.",
+      "es": "Buscando: ocho velocidades, unos cinco segundos. Se abre el puerto una vez por velocidad y se lee lo que imprime el teléfono. «Detener la búsqueda» la termina tras la velocidad actual.",
+      "pt": "A procurar: oito velocidades, cerca de cinco segundos. A porta é aberta uma vez por velocidade e lê-se o que o telefone imprime. «Parar a busca» termina-a após a velocidade atual.",
+      "vi": "Đang tìm: tám tốc độ, khoảng năm giây. Cổng mở một lần cho mỗi tốc độ và đọc những gì điện thoại in ra. «Dừng tìm» kết thúc sau tốc độ hiện tại."
+    },
+    "Поиск остановлен. Порт закрыт и остаётся на {rate}; открыть его можно вручную.": {
+      "ru": "Поиск остановлен. Порт закрыт и остаётся на {rate}; открыть его можно вручную.",
+      "en": "Search stopped. The port is closed and stays at {rate}; you can open it by hand.",
+      "zh": "搜索已停止。端口已关闭并保持 {rate}；可以手动打开。",
+      "ar": "أُوقف البحث. المنفذ مغلق ويبقى على {rate}؛ ويمكن فتحه يدويًا.",
+      "es": "Búsqueda detenida. El puerto está cerrado y queda en {rate}; puedes abrirlo a mano.",
+      "pt": "Busca parada. A porta está fechada e fica em {rate}; podes abri-la à mão.",
+      "vi": "Đã dừng tìm. Cổng đã đóng và giữ ở {rate}; có thể mở bằng tay."
+    },
+    "Ручной выбор скорости ничего не открывает. Поиск — восемь скоростей, около пяти секунд: порт откроется по разу на каждую, и при открытии Windows может отпустить линию DTR, так что телефон с кабелем, где DTR подключён к сбросу, может перезагрузиться.": {
+      "ru": "Ручной выбор скорости ничего не открывает. Поиск — восемь скоростей, около пяти секунд: порт откроется по разу на каждую, и при открытии Windows может отпустить линию DTR, так что телефон с кабелем, где DTR подключён к сбросу, может перезагрузиться.",
+      "en": "Choosing a rate by hand opens nothing. The search is eight rates, about five seconds: the port opens once per rate, and Windows can drop the DTR line as it opens, so a phone on a cable that wires DTR to reset can restart.",
+      "zh": "手动选择速率不会打开任何东西。搜索为八个速率，约五秒：每个速率各打开一次端口，打开时 Windows 可能释放 DTR 线，因此把 DTR 接到复位的线缆可能让手机重启。",
+      "ar": "اختيار السرعة يدويًا لا يفتح شيئًا. البحث ثماني سرعات، نحو خمس ثوانٍ: يُفتح المنفذ مرة لكل سرعة، وقد تُسقط Windows خط DTR عند الفتح، فقد يعيد هاتف على كابل يصل DTR بإعادة الضبط التشغيل.",
+      "es": "Elegir la velocidad a mano no abre nada. La búsqueda son ocho velocidades, unos cinco segundos: el puerto se abre una vez por velocidad y Windows puede soltar DTR al abrir, así que un teléfono con cable que lleve DTR al reset puede reiniciarse.",
+      "pt": "Escolher a velocidade à mão não abre nada. A busca são oito velocidades, cerca de cinco segundos: a porta abre uma vez por velocidade e o Windows pode largar DTR ao abrir, pelo que um telefone com cabo que ligue DTR ao reset pode reiniciar.",
+      "vi": "Chọn tốc độ bằng tay không mở gì. Tìm kiếm gồm tám tốc độ, khoảng năm giây: cổng mở một lần mỗi tốc độ, và Windows có thể nhả DTR khi mở, nên điện thoại với cáp nối DTR vào reset có thể khởi động lại."
+    },
+    "Поиск скорости не идёт.": {
+      "ru": "Поиск скорости не идёт.",
+      "en": "No rate search is running.",
+      "zh": "没有正在进行的速率搜索。",
+      "ar": "لا يوجد بحث سرعة جارٍ.",
+      "es": "No hay ninguna búsqueda de velocidad en curso.",
+      "pt": "Não há nenhuma busca de velocidade a decorrer.",
+      "vi": "Không có lần dò tốc độ nào đang chạy."
+    },
+    "Строки вида {sample} — это собственная трассировка iBoot: шестнадцатеричный идентификатор сборки, двоеточие, номер строки в его исходниках. В присланных записях они есть с iOS 9 и в записях iOS 11–12, и их нет в записях iOS 4, 6 и 8. Это не сбой кабеля.": {
+      "ru": "Строки вида {sample} — это собственная трассировка iBoot: шестнадцатеричный идентификатор сборки, двоеточие, номер строки в его исходниках. В присланных записях они есть с iOS 9 и в записях iOS 11–12, и их нет в записях iOS 4, 6 и 8. Это не сбой кабеля.",
+      "en": "Lines like {sample} are iBoot's own trace: a hexadecimal build identifier, a colon, and a line number in its sources. In the captures sent they appear from iOS 9 and in the iOS 11-12 captures, and they are absent from the iOS 4, 6 and 8 captures. This is not a cable fault.",
+      "zh": "形如 {sample} 的行是 iBoot 自身的跟踪：十六进制构建标识、冒号和其源码中的行号。在收到的记录中，它们从 iOS 9 起以及 iOS 11–12 的记录中出现，在 iOS 4、6 和 8 的记录中没有。这不是线缆故障。",
+      "ar": "الأسطر مثل {sample} هي تتبّع iBoot نفسه: معرّف بناء سادس عشري، ونقطتان، ورقم سطر في مصادره. وفي التسجيلات المُرسلة تظهر من iOS 9 وفي تسجيلات iOS 11–12، ولا تظهر في تسجيلات iOS 4 و6 و8. وهذا ليس عطل كابل.",
+      "es": "Líneas como {sample} son el rastro propio de iBoot: un identificador de compilación hexadecimal, dos puntos y un número de línea en sus fuentes. En las capturas enviadas aparecen desde iOS 9 y en las de iOS 11-12, y no están en las de iOS 4, 6 y 8. Esto no es una avería del cable.",
+      "pt": "Linhas como {sample} são o rasto próprio do iBoot: um identificador de compilação hexadecimal, dois pontos e um número de linha nos seus fontes. Nas capturas enviadas aparecem desde o iOS 9 e nas de iOS 11-12, e não estão nas de iOS 4, 6 e 8. Isto não é uma falha de cabo.",
+      "vi": "Các dòng như {sample} là dấu vết của chính iBoot: một định danh bản dựng dạng hex, dấu hai chấm và số dòng trong mã nguồn của nó. Trong các bản ghi được gửi, chúng xuất hiện từ iOS 9 và trong các bản ghi iOS 11–12, và không có trong các bản ghi iOS 4, 6 và 8. Đây không phải lỗi cáp."
     }
   }
 }

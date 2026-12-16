@@ -27,8 +27,9 @@ what the phone said and never a value it invented.
 - A rate search runs only when you press it. It opens the port once per rate and keeps the
   one whose text looks like a phone's own console: the markers iBoot prints, the printable
   ratio, and the garbage a wrong rate makes. If nothing reads, the port stays at 115200 and
-  the page says no rate produced readable text. The page also says, before it starts, that a
-  reopen can drop DTR and a phone wired to reset can restart.
+  the page says no rate produced readable text. The page also says, before it starts, how
+  long the pass takes and that a reopen can drop DTR and a phone wired to reset can restart.
+  A pass can be stopped: it ends after the rate it is reading, and the port stays closed.
 - A stack frame is labelled as a place in the code, not as a cause: an address names a
   function only with the symbol table for that exact build.
 

@@ -95,6 +95,7 @@ class Studio:
         self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT;self._syslog=None;self._serial_since=None
         self._serial_error='';self._serial_lines=None;self._serial_bytes=0
         self._serial_auto={'state':'idle','best':None,'scores':[]};self._serial_rate_source='manual'
+        self._serial_stop_flag=threading.Event()
         self._stage_key=None;self._stage_fields={}
         self._write(None,key='HD Recovery · локальная диагностика. Начните с проверки движка.')
     def _tr(self,text,**fields):
@@ -886,6 +887,7 @@ class Studio:
                 return {'ok':False,'error':self._tr('Нет ни одного COM-порта: искать скорость не на чем.')}
             self._serial_stop()
             self._serial_state='off';self._serial_error=''
+            self._serial_stop_flag=threading.Event()
             self._serial_auto={'state':'probing','best':None,'scores':[]}
         threading.Thread(target=self._serial_auto_run,args=(port,),daemon=True).start()
         return {'ok':True}
@@ -894,10 +896,15 @@ class Studio:
         def opener(name,rate):
             return serialport.Port(name,rate).open()
         try:
-            result=baudprobe.probe(opener,port,list(serialport.BAUD_RATES))
+            result=baudprobe.probe(opener,port,list(serialport.BAUD_RATES),stop=self._serial_stop_flag)
         except Exception as error:  # noqa: BLE001 - the sentence names what stopped it
             with self._lock:
                 self._serial_auto={'state':'none','best':None,'scores':[],'error':str(error)[:160]}
+            return
+        if result.get('cancelled'):
+            # A stopped pass leaves the port closed at the manual rate, and says so.
+            with self._lock:
+                self._serial_auto={'state':'cancelled','best':None,'scores':result['scores']}
             return
         with self._lock:
             self._serial_auto={'state':'found' if result['found'] else 'none',
@@ -907,6 +914,14 @@ class Studio:
             # Open at the rate that produced readable text, never at a guess.
             self.serial_connect(port,result['best'])
             with self._lock:self._serial_rate_source='auto'
+
+    def serial_auto_cancel(self):
+        """Stop the pass after the rate that is being read, and leave the port closed."""
+        with self._lock:
+            if self._serial_auto.get('state')!='probing':
+                return {'ok':False,'error':self._tr('Поиск скорости не идёт.')}
+            self._serial_stop_flag.set()
+        return {'ok':True}
 
     def serial_rate(self,rate):
         """The rate he chose by hand. It wins over anything the search decided."""

@@ -75,7 +75,7 @@ def score(text):
             'garbage': round(garbage, 3), 'chars': len(text)}
 
 
-def probe(opener, port, rates, read_seconds=READ_SECONDS, sleep=time.sleep):
+def probe(opener, port, rates, read_seconds=READ_SECONDS, sleep=time.sleep, stop=None):
     """One pass over the rates on one port. Returns every score and the best rate.
 
     `opener(port, rate)` returns an object with `read(size)` and `close()`; it is injected
@@ -83,7 +83,13 @@ def probe(opener, port, rates, read_seconds=READ_SECONDS, sleep=time.sleep):
     the same code.
     """
     scores = []
+    cancelled = False
     for rate in rates:
+        # A pass stops between rates, never inside one: the handle that is open is closed
+        # before the loop notices, so a cancel can never leave a port open.
+        if stop is not None and stop.is_set():
+            cancelled = True
+            break
         handle = None
         text = ''
         try:
@@ -110,4 +116,4 @@ def probe(opener, port, rates, read_seconds=READ_SECONDS, sleep=time.sleep):
     return {'port': str(port), 'scores': scores,
             'best': best['rate'] if found else None,
             'best_score': best['score'] if best else 0.0,
-            'found': found}
+            'found': found, 'cancelled': cancelled}
