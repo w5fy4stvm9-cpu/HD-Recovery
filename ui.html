@@ -734,8 +734,9 @@ if(p.fault){box.dataset.tone='bad';const head=document.createElement('div');head
   if(p.fault.detail)head.append(ltrValue(String(p.fault.detail)));
   if(p.fault.name&&p.fault.name!==p.fault.code)head.append(codeMark(p.fault.name));
   box.append(head);
+  /* The same rule as the block card: a frame is a place in the code, not a cause. */
   if(blk&&blk.cause){const row=document.createElement('div');row.className='boot-verdict-head';
-    row.append(document.createTextNode(T('Причина')+':'));row.append(codeMark(blk.cause));box.append(row)}
+    row.append(document.createTextNode(T('Место в коде')+':'));row.append(codeMark(blk.cause));box.append(row)}
   if(blk&&blk.panic_site){const row=document.createElement('div');row.className='boot-verdict-head';
     row.append(document.createTextNode(T('Место паники')+':'));row.append(codeMark(blk.panic_site));box.append(row)}
   const missingFault=p.missing_sensors||[];

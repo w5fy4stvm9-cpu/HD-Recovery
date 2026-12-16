@@ -774,6 +774,13 @@ class Studio:
     def capture_hint(self):
         """The one place a capture path can come from without a dialog.
 
+        Purple mode, when it comes, arrives as a third source on this same seam: it
+        opens its own port and prints, and the page reads it exactly as it reads a file
+        or a COM port today (state['boot']['source'] names which). Nothing on the page
+        assumes there are only two sources, so adding the third is a new value here, not
+        a rewrite of the console."""
+        """The one place a capture path can come from without a dialog.
+
         Today it is the environment variable and nothing sets it, so the panel opens
         with no file and says so. Anything that later knows where a capture is written
         calls this same seam; nothing else in the app learns about a tool or a port.
