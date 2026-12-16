@@ -14911,6 +14911,114 @@
       "es": "La verificación es parte de la instalación: primero la firma del archivo de sumas con esta clave, después el hash del archivo descargado.",
       "pt": "A verificação faz parte da instalação: primeiro a assinatura do arquivo de somas com esta chave, depois o hash do arquivo baixado.",
       "vi": "Xác minh là một phần của việc cài đặt: trước hết là chữ ký trên tệp tổng kiểm bằng khóa này, sau đó là mã băm của tệp đã tải."
+    },
+    "Определить скорость": {
+      "ru": "Определить скорость",
+      "en": "Detect the rate",
+      "zh": "检测速率",
+      "ar": "تحديد السرعة",
+      "es": "Detectar la velocidad",
+      "pt": "Detectar a velocidade",
+      "vi": "Dò tốc độ"
+    },
+    "Сохранить запись": {
+      "ru": "Сохранить запись",
+      "en": "Save the capture",
+      "zh": "保存记录",
+      "ar": "حفظ التسجيل",
+      "es": "Guardar la captura",
+      "pt": "Salvar a captura",
+      "vi": "Lưu bản ghi"
+    },
+    "Идёт поиск: порт открывается по разу на каждую скорость, и читается то, что печатает телефон.": {
+      "ru": "Идёт поиск: порт открывается по разу на каждую скорость, и читается то, что печатает телефон.",
+      "en": "Searching: the port is opened once per rate, and whatever the phone prints is read.",
+      "zh": "正在搜索：每个速率各打开一次端口，读取手机打印的内容。",
+      "ar": "جارٍ البحث: يُفتح المنفذ مرة لكل سرعة، ويُقرأ ما يطبعه الهاتف.",
+      "es": "Buscando: se abre el puerto una vez por velocidad y se lee lo que imprime el teléfono.",
+      "pt": "Buscando: a porta é aberta uma vez por velocidade e lê-se o que o telefone imprime.",
+      "vi": "Đang tìm: mở cổng một lần cho mỗi tốc độ và đọc những gì điện thoại in ra."
+    },
+    "Скорость найдена: {rate}. Порт открыт на ней, и это записано в заголовок сохраняемого файла.": {
+      "ru": "Скорость найдена: {rate}. Порт открыт на ней, и это записано в заголовок сохраняемого файла.",
+      "en": "Rate found: {rate}. The port is open at it, and the saved file records that.",
+      "zh": "已找到速率：{rate}。端口以该速率打开，并记录在保存文件的标题中。",
+      "ar": "وُجدت السرعة: {rate}. المنفذ مفتوح عليها، وذلك مسجّل في ترويسة الملف المحفوظ.",
+      "es": "Velocidad encontrada: {rate}. El puerto está abierto en ella y queda registrado en la cabecera del archivo guardado.",
+      "pt": "Velocidade encontrada: {rate}. A porta está aberta nela, e isso fica registado no cabeçalho do ficheiro guardado.",
+      "vi": "Đã tìm thấy tốc độ: {rate}. Cổng mở ở tốc độ đó và được ghi vào phần đầu tệp lưu."
+    },
+    "Ни одна скорость не дала читаемого текста. Порт остаётся на {rate}, и на угаданной скорости программа его не откроет.": {
+      "ru": "Ни одна скорость не дала читаемого текста. Порт остаётся на {rate}, и на угаданной скорости программа его не откроет.",
+      "en": "No rate produced readable text. The port stays at {rate}, and the program will not open it at a guessed rate.",
+      "zh": "没有任何速率产生可读文本。端口保持 {rate}，程序不会以猜测的速率打开它。",
+      "ar": "لم تُنتج أي سرعة نصًا مقروءًا. يبقى المنفذ على {rate}، ولن يفتحه البرنامج على سرعة مُخمَّنة.",
+      "es": "Ninguna velocidad produjo texto legible. El puerto queda en {rate} y el programa no lo abrirá a una velocidad adivinada.",
+      "pt": "Nenhuma velocidade produziu texto legível. A porta fica em {rate} e o programa não a abrirá a uma velocidade adivinhada.",
+      "vi": "Không tốc độ nào cho ra văn bản đọc được. Cổng giữ ở {rate} và chương trình sẽ không mở ở tốc độ đoán mò."
+    },
+    "Ручной выбор скорости ничего не открывает. Поиск откроет порт по разу на каждую скорость, и при открытии Windows может отпустить линию DTR: телефон с кабелем, где DTR подключён к сбросу, может перезагрузиться.": {
+      "ru": "Ручной выбор скорости ничего не открывает. Поиск откроет порт по разу на каждую скорость, и при открытии Windows может отпустить линию DTR: телефон с кабелем, где DTR подключён к сбросу, может перезагрузиться.",
+      "en": "Choosing a rate by hand opens nothing. The search opens the port once per rate, and Windows can drop the DTR line as it opens: a phone on a cable that wires DTR to reset can restart.",
+      "zh": "手动选择速率不会打开任何东西。搜索会为每个速率各打开一次端口，打开时 Windows 可能释放 DTR 线：若线缆把 DTR 接到复位，手机可能重启。",
+      "ar": "اختيار السرعة يدويًا لا يفتح شيئًا. البحث يفتح المنفذ مرة لكل سرعة، وقد تُسقط Windows خط DTR عند الفتح: الهاتف على كابل يصل DTR بإعادة الضبط قد يعيد التشغيل.",
+      "es": "Elegir la velocidad a mano no abre nada. La búsqueda abre el puerto una vez por velocidad, y Windows puede soltar la línea DTR al abrir: un teléfono con un cable que conecta DTR al reset puede reiniciarse.",
+      "pt": "Escolher a velocidade à mão não abre nada. A busca abre a porta uma vez por velocidade, e o Windows pode largar a linha DTR ao abrir: um telefone com cabo que liga DTR ao reset pode reiniciar.",
+      "vi": "Chọn tốc độ bằng tay không mở gì cả. Tìm kiếm mở cổng một lần cho mỗi tốc độ, và Windows có thể nhả đường DTR khi mở: điện thoại với cáp nối DTR vào reset có thể khởi động lại."
+    },
+    "Поиск скорости уже идёт.": {
+      "ru": "Поиск скорости уже идёт.",
+      "en": "A rate search is already running.",
+      "zh": "速率搜索已在进行中。",
+      "ar": "البحث عن السرعة جارٍ بالفعل.",
+      "es": "Ya hay una búsqueda de velocidad en curso.",
+      "pt": "Já existe uma busca de velocidade em curso.",
+      "vi": "Đang có một lần dò tốc độ."
+    },
+    "Нет ни одного COM-порта: искать скорость не на чем.": {
+      "ru": "Нет ни одного COM-порта: искать скорость не на чем.",
+      "en": "There is no COM port at all: there is nothing to search on.",
+      "zh": "没有任何 COM 端口：没有可搜索的对象。",
+      "ar": "لا يوجد أي منفذ COM: لا شيء للبحث عليه.",
+      "es": "No hay ningún puerto COM: no hay nada donde buscar.",
+      "pt": "Não existe nenhuma porta COM: não há onde procurar.",
+      "vi": "Không có cổng COM nào: không có gì để dò."
+    },
+    "Такой скорости нет в списке.": {
+      "ru": "Такой скорости нет в списке.",
+      "en": "That rate is not in the list.",
+      "zh": "该速率不在列表中。",
+      "ar": "هذه السرعة ليست في القائمة.",
+      "es": "Esa velocidad no está en la lista.",
+      "pt": "Essa velocidade não está na lista.",
+      "vi": "Tốc độ đó không có trong danh sách."
+    },
+    "В этой записи нет строк: сохранять нечего.": {
+      "ru": "В этой записи нет строк: сохранять нечего.",
+      "en": "This capture has no lines: there is nothing to save.",
+      "zh": "这条记录没有行：没有可保存的内容。",
+      "ar": "لا يحتوي هذا التسجيل على أسطر: لا شيء للحفظ.",
+      "es": "Esta captura no tiene líneas: no hay nada que guardar.",
+      "pt": "Esta captura não tem linhas: não há nada para guardar.",
+      "vi": "Bản ghi này không có dòng nào: không có gì để lưu."
+    },
+    "Формат порта изменён под скорость {rate}": {
+      "ru": "Формат порта изменён под скорость {rate}",
+      "en": "Port format changed to {rate}",
+      "zh": "端口格式已改为 {rate}",
+      "ar": "تغيّر تنسيق المنفذ إلى {rate}",
+      "es": "Formato del puerto cambiado a {rate}",
+      "pt": "Formato da porta alterado para {rate}",
+      "vi": "Đã đổi định dạng cổng sang {rate}"
+    },
+    "Порт уже был {rate} 8-N-1: настройки не записывались": {
+      "ru": "Порт уже был {rate} 8-N-1: настройки не записывались",
+      "en": "The port was already {rate} 8-N-1: no settings were written",
+      "zh": "端口原本就是 {rate} 8-N-1：未写入设置",
+      "ar": "كان المنفذ أصلًا {rate} 8-N-1: لم تُكتب أي إعدادات",
+      "es": "El puerto ya estaba en {rate} 8-N-1: no se escribió nada",
+      "pt": "A porta já estava em {rate} 8-N-1: nada foi escrito",
+      "vi": "Cổng vốn đã ở {rate} 8-N-1: không ghi cài đặt nào"
     }
   }
 }

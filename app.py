@@ -20,6 +20,7 @@ import diagnostics
 import gauge
 import iornodes
 import flashfix
+import baudprobe
 import console
 import ibootpanic
 import ibootref
@@ -93,6 +94,7 @@ class Studio:
         self._serial=None;self._serial_thread=None;self._serial_state='off'
         self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT;self._syslog=None;self._serial_since=None
         self._serial_error='';self._serial_lines=None;self._serial_bytes=0
+        self._serial_auto={'state':'idle','best':None,'scores':[]};self._serial_rate_source='manual'
         self._stage_key=None;self._stage_fields={}
         self._write(None,key='HD Recovery · локальная диагностика. Начните с проверки движка.')
     def _tr(self,text,**fields):
@@ -143,13 +145,14 @@ class Studio:
     def _dialog(self,kind):
         import webview
         D=getattr(webview,'FileDialog',None)
-        folder=kind in ('engine','folder','backupfolder'); save=kind in ('report','panic_text')
+        folder=kind in ('engine','folder','backupfolder'); save=kind in ('report','panic_text','console_text')
         mode=(D.FOLDER if folder else D.SAVE if save else D.OPEN) if D else (webview.FOLDER_DIALOG if folder else webview.SAVE_DIALOG if save else webview.OPEN_DIALOG)
         kw={}
         if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
         if kind=='package':kw['file_types']=('Installer (*.exe)', 'All files (*.*)')
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
         if kind=='panic_text':kw.update(save_filename='panic-report.txt',file_types=('Text (*.txt)',))
+        if kind=='console_text':kw.update(save_filename='console-capture.txt',file_types=('Text (*.txt)',))
         if kind=='panic':
             # Opening the report is the whole action: the file is read and shown, and a file
             # with fields missing says which ones rather than showing a blank card.
@@ -724,6 +727,7 @@ class Studio:
                           'seconds':(round(time.monotonic()-self._serial_since,1) if self._serial_since else None),
                           'port':self._serial_port,'state':self._serial_state,'error':self._serial_error,
                           'lines':self._serial_lines,'bytes':self._serial_bytes,
+                          'auto':dict(self._serial_auto),'rate_source':self._serial_rate_source,
                           'wrote':getattr(self._serial,'wrote_settings',None),
                           'busy_key':'Порт занят другой программой: закройте её и подключитесь снова.',
                           'missing_key':'Порт не найден. Проверьте кабель и выберите другой порт.',
@@ -862,6 +866,78 @@ class Studio:
             self._serial_stop()
             self._serial_state='off';self._serial_error=''
         return {'ok':True}
+
+    def serial_auto(self):
+        """One pass over the rates, because a person pressed the button.
+
+        The pass reopens the port once per rate, and a reopen can drop DTR: this code never
+        asserts a modem line, but Windows drops the line when the handle closes, so a cable
+        wired DTR to reset can restart the phone during the search. That is why it takes a
+        press, why the page says it before it starts, and why the manual rates stay usable.
+        """
+        with self._lock:
+            if self._serial_auto.get('state')=='probing':
+                return {'ok':False,'error':self._tr('Поиск скорости уже идёт.')}
+            port=str(self._serial_port or '').strip()
+            if not port:
+                ports=serialport.ports()
+                port=ports[0] if ports else ''
+            if not port:
+                return {'ok':False,'error':self._tr('Нет ни одного COM-порта: искать скорость не на чем.')}
+            self._serial_stop()
+            self._serial_state='off';self._serial_error=''
+            self._serial_auto={'state':'probing','best':None,'scores':[]}
+        threading.Thread(target=self._serial_auto_run,args=(port,),daemon=True).start()
+        return {'ok':True}
+
+    def _serial_auto_run(self,port):
+        def opener(name,rate):
+            return serialport.Port(name,rate).open()
+        try:
+            result=baudprobe.probe(opener,port,list(serialport.BAUD_RATES))
+        except Exception as error:  # noqa: BLE001 - the sentence names what stopped it
+            with self._lock:
+                self._serial_auto={'state':'none','best':None,'scores':[],'error':str(error)[:160]}
+            return
+        with self._lock:
+            self._serial_auto={'state':'found' if result['found'] else 'none',
+                               'best':result['best'],'scores':result['scores'],
+                               'best_score':result['best_score']}
+        if result['found']:
+            # Open at the rate that produced readable text, never at a guess.
+            self.serial_connect(port,result['best'])
+            with self._lock:self._serial_rate_source='auto'
+
+    def serial_rate(self,rate):
+        """The rate he chose by hand. It wins over anything the search decided."""
+        value=serialport.parse_baud(rate)
+        if not value:
+            return {'ok':False,'error':self._tr('Такой скорости нет в списке.')}
+        with self._lock:
+            self._serial_baud=value;self._serial_rate_source='manual'
+        return {'ok':True}
+
+    def serial_save(self):
+        """Save the stream exactly as it arrived, with a header that says how it was taken.
+
+        The header is the only line this program adds: the rate, whether a person chose it
+        or the search found it, the port, and the byte count. Everything after it is the raw
+        stream, because a file that cannot say how it was captured is not evidence.
+        """
+        with self._lock:
+            raw=self._stream.raw() if getattr(self,'_stream',None) is not None else ''
+            port=self._serial_port;rate=self._serial_baud;source=self._serial_rate_source
+            count=self._serial_bytes
+        if not raw.strip():
+            return {'ok':False,'error':self._tr('В этой записи нет строк: сохранять нечего.')}
+        path=self._dialog('console_text')
+        if not path:
+            return {'ok':False}
+        header=('# HD Recovery console capture\n'
+                '# port: %s\n# rate: %s (%s)\n# bytes: %s\n'
+                % (port or 'file', rate, 'found by search' if source=='auto' else 'chosen by hand', count))
+        Path(path).write_text(header+raw+'\n',encoding='utf-8')
+        return {'ok':True,'path':str(path)}
 
     # -- what the phone says about its own parts ----------------------------
     def _build_panic_list(self, files):
