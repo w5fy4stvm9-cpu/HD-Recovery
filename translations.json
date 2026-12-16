@@ -13577,6 +13577,42 @@
       "pt": "Números de peça completos do registo com este código de dispositivo:",
       "vi": "Số hiệu đầy đủ trong hồ sơ có cùng mã thiết bị:",
       "ru": "В записи есть полные номера с этим кодом устройства:"
+    },
+    "и ещё {n}": {
+      "en": "and {n} more",
+      "zh": "另有 {n} 个",
+      "ar": "و{n} غيرها",
+      "es": "y {n} más",
+      "pt": "e mais {n}",
+      "vi": "và {n} mục nữa",
+      "ru": "и ещё {n}"
+    },
+    "Корпус для короткого номера не подтверждён записью.": {
+      "en": "The package is not confirmed by the record for a short marking.",
+      "zh": "短料号的封装未获记录确认。",
+      "ar": "العلبة غير مؤكدة في السجل لرقم قصير.",
+      "es": "El registro no confirma el encapsulado para una marca corta.",
+      "pt": "O registo não confirma o encapsulamento para uma marca curta.",
+      "vi": "Hồ sơ không xác nhận vỏ cho số hiệu ngắn.",
+      "ru": "Корпус для короткого номера не подтверждён записью."
+    },
+    "Введите номер детали, напечатанный на чипе.": {
+      "en": "Type the part number printed on the chip.",
+      "zh": "输入芯片上印的料号。",
+      "ar": "اكتب رقم القطعة المطبوع على الشريحة.",
+      "es": "Escriba el número de pieza impreso en el chip.",
+      "pt": "Escreva o número de peça impresso no chip.",
+      "vi": "Nhập số hiệu in trên chip.",
+      "ru": "Введите номер детали, напечатанный на чипе."
+    },
+    "Ёмкость берётся из кода устройства этого семейства или из строки таблицы с источником; код, которого нет ни в правиле, ни в таблице, остаётся без ответа.": {
+      "en": "The capacity comes from this family's device code or from a table row that carries its source; a code that is in neither stays unanswered.",
+      "zh": "容量取自该系列的器件代码，或取自带来源的表格行；规则和表格里都没有的代码不给答案。",
+      "ar": "تُؤخذ السعة من رمز الجهاز في هذه العائلة أو من صف جدول له مصدره؛ والرمز الذي لا يوجد في قاعدة ولا في جدول يبقى بلا جواب.",
+      "es": "La capacidad sale del código de dispositivo de esa familia o de una fila de tabla con su fuente; un código que no está en ninguna de las dos queda sin respuesta.",
+      "pt": "A capacidade vem do código de dispositivo dessa família ou de uma linha de tabela com a sua fonte; um código que não esteja em nenhuma das duas fica sem resposta.",
+      "vi": "Dung lượng lấy từ mã thiết bị của họ này hoặc từ một dòng bảng có nguồn; mã không có trong quy tắc lẫn bảng thì không có câu trả lời.",
+      "ru": "Ёмкость берётся из кода устройства этого семейства или из строки таблицы с источником; код, которого нет ни в правиле, ни в таблице, остаётся без ответа."
     }
   }
 }

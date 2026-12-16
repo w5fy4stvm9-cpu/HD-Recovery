@@ -135,10 +135,21 @@ def lookup(raw):
     m = re.match(r'^K([0-9][A-Z0-9]{2})([A-Z0-9]{6})', code)
     if m:
         dev = m.group(1)
-        if dev in S5E:
-            return answer(S5E[dev], 'device_code', 'Kioxia', 'kioxia_s5e_bics5_mcp', dev)
-        if dev in S6E:
-            return answer(S6E[dev], 'device_code', 'Kioxia', 'kioxia_s6e_bics8_mcp', dev)
+        if dev in S5E or dev in S6E:
+            fam = 'kioxia_s5e_bics5_mcp' if dev in S5E else 'kioxia_s6e_bics8_mcp'
+            answer(S5E[dev] if dev in S5E else S6E[dev], 'device_code', 'Kioxia', fam, dev)
+            # A marking that carries this device code sits in the package the record gives that
+            # code. When the record holds no such row, the page says the package is not
+            # confirmed instead of leaving the line empty beside a code that does show it.
+            rows = [_as_row(data, row) for row in data.get('codes', [])
+                    if (row.get('device_code') or '') == dev]
+            for row in rows:
+                if row.get('package'):
+                    out['package'] = row['package']
+                    out['fits'] = row.get('fits')
+                    break
+            out['package_confirmed'] = bool(out['package'])
+            return out
         out.update(vendor='Kioxia', device_code=dev, reason=NOT_IN_TABLE)
         return out
 

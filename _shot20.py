@@ -17,6 +17,7 @@ with sync_playwright() as pw:
         p.evaluate("()=>{setLanguage('en')}"); p.evaluate("()=>{page('nand')}"); p.evaluate("(s)=>{render(s)}", st)
         p.evaluate("(c)=>{document.getElementById('nand-input').value=c}", code)
         p.evaluate("(r)=>{renderNand(r)}", r)
+        p.evaluate("()=>{document.querySelectorAll('[data-console]').forEach(e=>e.replaceChildren())}")
         p.wait_for_timeout(200)
         print('  cyrillic:',p.evaluate(CYR)[:5])
         p.locator('[data-view=nand]').screenshot(path='/downloads/%s.png'%tag)
