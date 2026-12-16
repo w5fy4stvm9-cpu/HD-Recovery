@@ -10996,7 +10996,7 @@
     "Связь по сеансу, а не по ECID. Файлы не удаляются с телефона.": {
       "en": "The link is the session, not the ECID. Files are not deleted from the phone.",
       "zh": "关联依据是本次会话，不是 ECID。文件不会从手机删除。",
-      "ar": "الربط بالجلسة لا بالـECID، والملفات لا تُحذف من الهاتف.",
+      "ar": "الربط بالجلسة، مش برقم ECID، والملفات لا تُحذف من الهاتف.",
       "es": "El vínculo es la sesión, no el ECID. Los archivos no se borran del teléfono.",
       "pt": "A ligação é a sessão, não o ECID. Os arquivos não são apagados do telefone.",
       "vi": "Liên kết là phiên làm việc, không phải ECID. Tệp không bị xóa khỏi điện thoại."
@@ -11356,7 +11356,7 @@
     "Описание записал эксплойт ({pwnd}), а не загрузчик телефона, поэтому его поля, включая CPID и ECID, могут быть не от этого телефона, и по ним нельзя выбирать модель, сборку или проверять подпись.": {
       "en": "The descriptor was written by an exploit ({pwnd}), not by the phone bootrom, so its fields, CPID and ECID included, may not belong to this phone, and they cannot be used to choose a model or a build, or to check a signature.",
       "zh": "设备描述由漏洞利用载荷（{pwnd}）写入，而不是手机的 bootrom，因此其中字段（包括 CPID、ECID）可能不属于这部手机，不能用它们选择型号或固件版本，也不能用于校验签名。",
-      "ar": "الوصف كتبه مستغِلّ ({pwnd}) لا الـbootrom الخاص بالهاتف، فقد تكون حقوله، ومنها CPID وECID، ليست لهذا الهاتف، ولا يصحّ البناء عليها لاختيار طراز أو إصدار أو للتحقق من توقيع.",
+      "ar": "الوصف كتبه مستغِلّ ({pwnd}) لا البوت روم الخاص بالهاتف، فقد تكون حقوله، ومنها CPID وECID، ليست لهذا الهاتف، ولا يصحّ البناء عليها لاختيار طراز أو إصدار أو للتحقق من توقيع.",
       "es": "La descripción la escribió un exploit ({pwnd}), no el bootrom del teléfono, así que sus campos, CPID y ECID incluidos, pueden no ser de este teléfono, y no sirven para elegir modelo o versión ni para comprobar la firma.",
       "pt": "A descrição foi escrita por um exploit ({pwnd}), não pelo bootrom do telefone, por isso os campos, CPID e ECID incluídos, podem não ser deste telefone, e não servem para escolher modelo ou versão nem para verificar a assinatura.",
       "vi": "Phần mô tả do một exploit ({pwnd}) ghi, không phải bootrom của điện thoại, nên các trường, kể cả CPID và ECID, có thể không phải của điện thoại này, và không dùng để chọn kiểu máy hay bản dựng cũng như kiểm tra chữ ký."
@@ -15249,7 +15249,7 @@
       "ru": "Мало. Граница 1 GB наша, не из телефона.",
       "en": "Low. The 1 GB line is ours, not the phone.",
       "zh": "偏少。1 GB 的界线是我们的，不是手机的。",
-      "ar": "فاضل مساحة قليلة. حد الـ1 GB من عندنا، مش من الموبايل.",
+      "ar": "فاضل مساحة قليلة. حد 1 GB من عندنا، مش من الموبايل.",
       "es": "Poco. El límite de 1 GB es nuestro, no del teléfono.",
       "pt": "Pouco. O limite de 1 GB é nosso, não do telefone.",
       "vi": "Ít. Mốc 1 GB là của chúng ta, không phải của máy."
@@ -15258,7 +15258,7 @@
       "ru": "Очень мало, и это вероятная причина цикла перезагрузок. Граница 200 MB наша, не из телефона.",
       "en": "Very little, and a likely cause of a boot loop. The 200 MB line is ours, not the phone.",
       "zh": "非常少，很可能是反复重启的原因。200 MB 的界线是我们的，不是手机的。",
-      "ar": "فاضل مساحة قليلة جدًا، وممكن تكون دي سبب إن الجهاز بيعيد التشغيل لوحده. حد الـ200 MB من عندنا، مش من الموبايل.",
+      "ar": "فاضل مساحة قليلة جدًا، وممكن تكون دي سبب إن الجهاز بيعيد التشغيل لوحده. حد 200 MB من عندنا، مش من الموبايل.",
       "es": "Muy poco, y una causa probable de reinicios en bucle. El límite de 200 MB es nuestro, no del teléfono.",
       "pt": "Muito pouco, e uma causa provável de reinícios em ciclo. O limite de 200 MB é nosso, não do telefone.",
       "vi": "Rất ít, và có thể là nguyên nhân khởi động lại lặp. Mốc 200 MB là của chúng ta, không phải của máy."
@@ -15555,7 +15555,7 @@
       "ru": "Нужно посмотреть на линию USB: смен режима ещё не было.",
       "en": "We need to watch the USB line: no mode change has been seen yet.",
       "zh": "需要观察 USB 线：还没有看到模式变化。",
-      "ar": "محتاجين نشوف خط الـUSB: لسه مفيش تغيير في الوضع.",
+      "ar": "محتاجين نشوف خط USB: لسه مفيش تغيير في الوضع.",
       "es": "Falta mirar la línea USB: aún no se ha visto ningún cambio de modo.",
       "pt": "Falta olhar para a linha USB: ainda não se viu nenhuma mudança de modo.",
       "vi": "Cần xem đường USB: chưa thấy thay đổi chế độ nào."
@@ -15627,7 +15627,7 @@
       "ru": "Полный диск сам вызывает цикл перезагрузок. Граница 200 MB наша, не из телефона.",
       "en": "A full disk causes a reboot loop by itself. The 200 MB boundary is ours, not the phone's.",
       "zh": "磁盘满了本身就会导致重启循环。200 MB 的界线是我们的，不是手机的。",
-      "ar": "القرص لما يتملى بيعمل لوب إعادة تشغيل لوحده. حد الـ200 MB من عندنا، مش من الموبايل.",
+      "ar": "القرص لما يتملى بيعمل لوب إعادة تشغيل لوحده. حد 200 MB من عندنا، مش من الموبايل.",
       "es": "Un disco lleno causa un bucle de reinicios por sí solo. El límite de 200 MB es nuestro, no del teléfono.",
       "pt": "Um disco cheio causa um ciclo de reinícios por si só. O limite de 200 MB é nosso, não do telefone.",
       "vi": "Đĩa đầy tự nó gây lặp khởi động. Mốc 200 MB là của chúng tôi, không phải của điện thoại."
@@ -15636,7 +15636,7 @@
       "ru": "Граница 100 mA наша. Сначала кабель и блок питания, потом цепь.",
       "en": "The 100 mA boundary is ours. Cable and charger first, then the circuit.",
       "zh": "100 mA 的界线是我们的。先查线和充电头，再查电路。",
-      "ar": "حد الـ100 mA من عندنا. الكابل والشاحن الأول، وبعد كده الدايرة.",
+      "ar": "حد 100 mA من عندنا. الكابل والشاحن الأول، وبعد كده الدايرة.",
       "es": "El límite de 100 mA es nuestro. Primero cable y cargador, luego el circuito.",
       "pt": "O limite de 100 mA é nosso. Primeiro cabo e carregador, depois o circuito.",
       "vi": "Mốc 100 mA là của chúng tôi. Cáp và củ sạc trước, rồi đến mạch."
@@ -15883,6 +15883,129 @@
       "es": "No se pudo leer el portapapeles. Copia el informe y pulsa otra vez, o pégalo en la caja de la página del registro.",
       "pt": "Não foi possível ler a área de transferência. Copie o relatório e prima outra vez, ou cole-o na caixa da página do registo.",
       "vi": "Không đọc được bộ nhớ tạm. Hãy sao chép báo cáo và bấm lại, hoặc dán vào ô ở trang nhật ký."
+    },
+    "Поиск MID": {
+      "en": "MID lookup",
+      "zh": "MID 查询",
+      "ar": "بحث MID",
+      "es": "Búsqueda de MID",
+      "pt": "Pesquisa de MID",
+      "vi": "Tra cứu MID"
+    },
+    "Компания": {
+      "en": "Company",
+      "zh": "公司",
+      "ar": "الشركة",
+      "es": "Empresa",
+      "pt": "Empresa",
+      "vi": "Công ty"
+    },
+    "Категория": {
+      "en": "Category",
+      "zh": "类别",
+      "ar": "التصنيف",
+      "es": "Categoría",
+      "pt": "Categoria",
+      "vi": "Danh mục"
+    },
+    "Ширина MID": {
+      "en": "MID width",
+      "zh": "MID 位宽",
+      "ar": "عرض MID",
+      "es": "Ancho del MID",
+      "pt": "Largura do MID",
+      "vi": "Độ rộng MID"
+    },
+    "Где читается MID": {
+      "en": "Where the MID is read",
+      "zh": "MID 读取位置",
+      "ar": "مكان قراءة MID",
+      "es": "Dónde se lee el MID",
+      "pt": "Onde o MID é lido",
+      "vi": "Nơi đọc MID"
+    },
+    "Изделия с этим MID": {
+      "en": "Products with this MID",
+      "zh": "使用该 MID 的产品",
+      "ar": "منتجات بنفس MID",
+      "es": "Productos con este MID",
+      "pt": "Produtos com este MID",
+      "vi": "Sản phẩm dùng MID này"
+    },
+    "Этого MID нет в нашей таблице: {mid}. В таблице {count} строк, и такой среди них нет.": {
+      "en": "This MID is not in our table: {mid}. The table has {count} rows and this is not one of them.",
+      "zh": "我们的表中没有这个 MID：{mid}。表中有 {count} 行，其中没有它。",
+      "ar": "MID ده مش في الجدول عندنا: {mid}. الجدول فيه {count} صف ومفيش صف بيه.",
+      "es": "Este MID no está en nuestra tabla: {mid}. La tabla tiene {count} filas y esta no es una de ellas.",
+      "pt": "Este MID não está na nossa tabela: {mid}. A tabela tem {count} linhas e esta não é uma delas.",
+      "vi": "MID này không có trong bảng của chúng tôi: {mid}. Bảng có {count} dòng và không có dòng này."
+    },
+    "По запросу «{query}» ничего не нашлось ни по компании, ни по изделию, ни в заметках.": {
+      "en": "Nothing matched “{query}” in the company, the product or the notes.",
+      "zh": "在“{query}”上没有找到匹配：公司、产品、备注都没有。",
+      "ar": "مفيش حاجة اتطابقت مع «{query}» لا في الشركة ولا في المنتج ولا في الملاحظات.",
+      "es": "Nada coincide con «{query}» ni en la empresa, ni en el producto, ni en las notas.",
+      "pt": "Nada corresponde a «{query}» nem na empresa, nem no produto, nem nas notas.",
+      "vi": "Không có gì khớp với “{query}” ở công ty, sản phẩm hay ghi chú."
+    },
+    "Введите MID вида 0x010B или хотя бы три буквы названия.": {
+      "en": "Type a MID such as 0x010B, or at least three letters of a name.",
+      "zh": "请输入形如 0x010B 的 MID，或至少三个字母的名称。",
+      "ar": "اكتب MID زي 0x010B، أو ٣ حروف على الأقل من الاسم.",
+      "es": "Escribe un MID como 0x010B, o al menos tres letras de un nombre.",
+      "pt": "Escreva um MID como 0x010B, ou pelo menos três letras de um nome.",
+      "vi": "Nhập MID như 0x010B, hoặc ít nhất ba chữ của tên."
+    },
+    "Источник таблицы: {workbook} · {generated} · sha256 {sha}": {
+      "en": "Table source: {workbook} · {generated} · sha256 {sha}",
+      "zh": "表格来源：{workbook} · {generated} · sha256 {sha}",
+      "ar": "مصدر الجدول: {workbook} · {generated} · sha256 {sha}",
+      "es": "Origen de la tabla: {workbook} · {generated} · sha256 {sha}",
+      "pt": "Origem da tabela: {workbook} · {generated} · sha256 {sha}",
+      "vi": "Nguồn bảng: {workbook} · {generated} · sha256 {sha}"
+    },
+    "MIPI RFFE · таблица из мастера, без Excel": {
+      "en": "MIPI RFFE · the master table, without Excel",
+      "zh": "MIPI RFFE · 主表数据，无需 Excel",
+      "ar": "MIPI RFFE · جدول الماستر، من غير Excel",
+      "es": "MIPI RFFE · la tabla maestra, sin Excel",
+      "pt": "MIPI RFFE · a tabela mestre, sem Excel",
+      "vi": "MIPI RFFE · bảng gốc, không cần Excel"
+    },
+    "Найти": {
+      "en": "Find",
+      "zh": "查找",
+      "ar": "دوّر",
+      "es": "Buscar",
+      "pt": "Procurar",
+      "vi": "Tìm"
+    },
+    "RF": {
+      "ru": "RF",
+      "en": "RF",
+      "zh": "RF",
+      "ar": "RF",
+      "es": "RF",
+      "pt": "RF",
+      "vi": "RF"
+    },
+    "Код {mid} есть в таблице, но не как зарегистрированный MID: {count} строк(и) — это чтения с платы, и в каждой назван телефон, а не компания. Как MID мы их не показываем.": {
+      "ru": "Код {mid} есть в таблице, но не как зарегистрированный MID: {count} строк(и) — это чтения с платы, и в каждой назван телефон, а не компания. Как MID мы их не показываем.",
+      "en": "The code {mid} is in the table, but not as a registered MID: {count} row(s) are readings from a board, and each one names a phone rather than a company. We do not show them as a MID.",
+      "zh": "代码 {mid} 在表中，但不是已注册的 MID：有 {count} 行是从主板上读到的，每行写的是手机型号而不是公司。我们不会把它们当作 MID 显示。",
+      "ar": "الكود {mid} موجود في الجدول، بس مش MID مسجل: {count} صف، وكل صف قراءة من البوردة وبيسمّي تليفون، مش شركة، فمش بنعرضها في كارت MID.",
+      "es": "El código {mid} está en la tabla, pero no como MID registrado: {count} fila(s) son lecturas de una placa y cada una nombra un teléfono, no una empresa. No las mostramos como MID.",
+      "pt": "O código {mid} está na tabela, mas não como MID registrado: {count} linha(s) são leituras de uma placa e cada uma nomeia um telefone, não uma empresa. Não as mostramos como MID.",
+      "vi": "Mã {mid} có trong bảng, nhưng không phải MID đã đăng ký: {count} dòng là kết quả đọc từ bo mạch và mỗi dòng ghi tên điện thoại chứ không phải công ty. Chúng tôi không hiển thị chúng như MID."
+    },
+    "Строка мастера: {raw}": {
+      "ru": "Строка мастера: {raw}",
+      "en": "The master row: {raw}",
+      "zh": "主表原始内容：{raw}",
+      "ar": "سطر الجدول زي ما هو: {raw}",
+      "es": "La fila del maestro: {raw}",
+      "pt": "A linha do mestre: {raw}",
+      "vi": "Dòng trong bảng gốc: {raw}"
     }
   }
 }

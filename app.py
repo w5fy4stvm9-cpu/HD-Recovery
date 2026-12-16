@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from dataclasses import asdict
 import core as c
+import mids
 import nand
 import servicewatch
 import selfupdate
@@ -1030,6 +1031,17 @@ class Studio:
                               'errors': len(log.get('errors') or []),
                               'stopped': stopped.get('code') or stopped.get('text') or ''}
             return out
+
+    def mid_lookup(self, query):
+        """One MID or part name, answered from the table the app carries.
+
+        Read only, no file open and no Excel: the rows are in mids.json, and the answer says
+        which workbook they came from. A MID the table does not hold says so.
+        """
+        try:
+            return mids.lookup(query)
+        except Exception as error:  # noqa: BLE001 - the screen says what went wrong
+            return {'kind': 'failed', 'error': str(error)[:300]}
 
     def paste_check(self, text=None):
         """Whatever the technician copied, read as the kind of report it is.

@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SECTIONS_EXPECTED = 21
+SECTIONS_EXPECTED = 22  # the MID lookup added a page of its own
 
 
 def _hash(path):
