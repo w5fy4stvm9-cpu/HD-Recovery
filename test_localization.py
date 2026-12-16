@@ -104,6 +104,17 @@ class TestCatalog(unittest.TestCase):
         gaps = i18n.catalog().missing()
         self.assertEqual(gaps, [], f'{len(gaps)} missing translations, first: {gaps[:3]}')
 
+    def test_no_arabic_tatweel_against_a_latin_word(self):
+        """«الـ» glued to a Latin word loses its alef-lam on screen and reads as one mashed word.
+
+        The shape appeared in eight strings before it was caught on a render, so it is a test now
+        rather than a habit: an Arabic value may not put «الـ» directly against a Latin letter.
+        """
+        pattern = re.compile(r'الـ[A-Za-z0-9]')
+        bad = [(key[:40], values['ar'][:60]) for key, values in CATALOG['strings'].items()
+               if isinstance(values, dict) and 'ar' in values and pattern.search(str(values['ar']))]
+        self.assertEqual(bad, [], f'Arabic «الـ» against a Latin word: {bad[:3]}')
+
     def test_no_empty_or_placeholder_free_values(self):
         for key, values in CATALOG['strings'].items():
             self.assertTrue(str(key).strip(), 'empty source string')
