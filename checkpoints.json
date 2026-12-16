@@ -2,7 +2,7 @@
  "meta": {
   "workbook": "Apple_Checkpoints_PRO_Edition_v69_UPDATED.xlsx",
   "sheet": "01-All-Checkpoints",
-  "kept": 247,
+  "kept": 246,
   "duplicate_codes": [
    "0x0615",
    "0x0616",
@@ -68,6 +68,21 @@
    "Identifiers are the workbook's log function names and stay verbatim in every language.",
    "Prose is translated; every prose string is a key in translations.json.",
    "Cleanup checkpoints replay an earlier failure and are never a stop point."
+  ],
+  "corrections": [
+   {
+    "code": "0x1330",
+    "action": "patch",
+    "result": "unchanged",
+    "changed": {},
+    "why": "The workbook gives this row the namespace Display, and the row is not a display step. Stockholm is the NFC controller: the restore log opens com.apple.uart.stockholm and the failing step is _NFRestoreNfcFirmwareStep, and our own row 0x1304 update_stockholm already reads 'обновить прошивку Stockholm (NFC)' with namespace Restore. The file contradicted itself, and 0x1330 sent a technician to the display. The identifier stays verbatim."
+   },
+   {
+    "code": "0x067BF1",
+    "action": "remove",
+    "result": "absent",
+    "why": "Not a checkpoint. Six hex digits with a restore-step function name pasted on it (perform_restore_installing) and the gloss 'сбой обновления Rose'. A checkpoint code in this dataset is three or four hex digits; this row cannot match a log line and would make the tab answer a code that is not a checkpoint."
+   }
   ]
  },
  "checkpoints": {
@@ -1707,11 +1722,11 @@
    "code": "0x1330",
    "function": "await_update_stockholm",
    "identifier": "await_update_stockholm",
-   "gloss": "ожидание завершения обновления Stockholm",
+   "gloss": "обновление прошивки Stockholm (NFC)",
    "kind": "identifier+gloss",
-   "description": "await_update_stockholm — ожидание завершения обновления Stockholm",
+   "description": "await_update_stockholm — обновление прошивки Stockholm (NFC)",
    "category": "ОБНОВЛЕНИЕ ПРОШИВОК",
-   "namespace": "Display",
+   "namespace": "Restore",
    "models": "iPhone 12 – iPhone 18 Pro Max",
    "confidence": "Подтверждено"
   },
@@ -3009,18 +3024,6 @@
    "category": "МОДЕМ (BASEBAND)",
    "namespace": "Restore",
    "models": "iPhone 16 – 18 (All)",
-   "confidence": "Подтверждено"
-  },
-  "067BF1": {
-   "code": "0x067BF1",
-   "function": "perform_restore_installing",
-   "identifier": "perform_restore_installing",
-   "gloss": "сбой обновления Rose",
-   "kind": "identifier+gloss",
-   "description": "perform_restore_installing — сбой обновления Rose",
-   "category": "СИСТЕМА ВОССТАНОВЛЕНИЯ",
-   "namespace": "Restore",
-   "models": "iPhone 12 – 18 (All)",
    "confidence": "Подтверждено"
   },
   "06C6": {

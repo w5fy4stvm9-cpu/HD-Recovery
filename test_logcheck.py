@@ -229,3 +229,35 @@ class TestSavedDebugInfo(unittest.TestCase):
         result = logcheck.walk(log, 'en')
         self.assertEqual(result['stages'], [])
         self.assertEqual(result['saved_debug']['exit_status'], {'state': 'reported', 'value': '-1'})
+
+
+class TheCorrectionsLayer(unittest.TestCase):
+    """Rows the workbook gets wrong are corrected in one place, with the reason, and stay corrected.
+
+    The workbook remains the source: data/checkpoints_corrections.json is applied by
+    tools/gen_checkpoints.py, so a regeneration cannot quietly bring a wrong label back.
+    """
+
+    def test_the_two_rows_the_workbook_gets_wrong_are_corrected(self):
+        row = DATA['checkpoints']['1330']
+        self.assertEqual(row['namespace'], 'Restore')
+        self.assertIn('Stockholm', row['gloss'])
+        self.assertIn('NFC', row['gloss'])
+        self.assertEqual(row['identifier'], 'await_update_stockholm')
+        self.assertNotIn('067BF1', DATA['checkpoints'])
+
+    def test_every_correction_carries_its_reason_and_what_it_did(self):
+        applied = DATA['meta'].get('corrections') or []
+        self.assertEqual(len(applied), 2)
+        for entry in applied:
+            self.assertTrue(entry.get('why'), entry)
+            self.assertIn(entry['result'], ('patched', 'removed', 'unchanged', 'absent'))
+
+    def test_the_corrections_file_is_the_record_of_why(self):
+        import json
+        from pathlib import Path
+        data = json.loads(Path('data/checkpoints_corrections.json').read_text(encoding='utf-8'))
+        codes = {entry['code'] for entry in data['corrections']}
+        self.assertEqual(codes, {'0x1330', '0x067BF1'})
+        for entry in data['corrections']:
+            self.assertGreater(len(entry.get('why', '')), 80, entry['code'])

@@ -15073,6 +15073,15 @@
       "es": "Líneas como {sample} son el rastro propio de iBoot: un identificador de compilación hexadecimal, dos puntos y un número de línea en sus fuentes. En las capturas enviadas aparecen desde iOS 9 y en las de iOS 11-12, y no están en las de iOS 4, 6 y 8. Esto no es una avería del cable.",
       "pt": "Linhas como {sample} são o rasto próprio do iBoot: um identificador de compilação hexadecimal, dois pontos e um número de linha nos seus fontes. Nas capturas enviadas aparecem desde o iOS 9 e nas de iOS 11-12, e não estão nas de iOS 4, 6 e 8. Isto não é uma falha de cabo.",
       "vi": "Các dòng như {sample} là dấu vết của chính iBoot: một định danh bản dựng dạng hex, dấu hai chấm và số dòng trong mã nguồn của nó. Trong các bản ghi được gửi, chúng xuất hiện từ iOS 9 và trong các bản ghi iOS 11–12, và không có trong các bản ghi iOS 4, 6 và 8. Đây không phải lỗi cáp."
+    },
+    "обновление прошивки Stockholm (NFC)": {
+      "ru": "обновление прошивки Stockholm (NFC)",
+      "en": "Stockholm (NFC) firmware update",
+      "zh": "Stockholm（NFC）固件更新",
+      "ar": "تحديث برنامج Stockholm (NFC)",
+      "es": "Actualización del firmware de Stockholm (NFC)",
+      "pt": "Atualização do firmware do Stockholm (NFC)",
+      "vi": "Cập nhật firmware Stockholm (NFC)"
     }
   }
 }

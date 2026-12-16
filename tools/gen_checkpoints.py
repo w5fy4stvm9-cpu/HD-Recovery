@@ -181,6 +181,11 @@ def build(path, table=None):
                      if entry['identifier'].lower().startswith('cleanup_')
                      or 'cleanup' in entry['namespace'].lower())
 
+    # The workbook stays the source; corrections.json says where it is wrong and why.
+    applied = []
+    if CORRECTIONS.is_file():
+        applied = apply_corrections(kept, json.loads(CORRECTIONS.read_text(encoding='utf-8')))
+
     payload = {
         'meta': {
             'workbook': Path(path).name,
@@ -202,13 +207,65 @@ def build(path, table=None):
                 'Identifiers are the workbook\'s log function names and stay verbatim in every language.',
                 'Prose is translated; every prose string is a key in translations.json.',
                 'Cleanup checkpoints replay an earlier failure and are never a stop point.',
+                'Rows the workbook gets wrong are corrected by data/checkpoints_corrections.json, which records why.',
             ],
+            'corrections': applied,
+            'kept': len(kept),
         },
         'checkpoints': kept,
         'collisions': collisions,
         'bridge': bridge,
     }
     return payload, missing
+
+
+CORRECTIONS = Path(__file__).resolve().parent.parent / 'data' / 'checkpoints_corrections.json'
+
+
+def _key(code):
+    """The workbook key for a code: hex digits without 0x, upper case."""
+    text = str(code or '').strip()
+    return (text[2:] if text.lower().startswith('0x') else text).upper()
+
+
+def apply_corrections(kept, corrections):
+    """Patch or remove rows the workbook gets wrong, and keep the reason beside each one.
+
+    The workbook stays the source: this only says where it is wrong and why, so the next
+    regeneration cannot quietly bring the wrong label back.
+    """
+    applied = []
+    for entry in corrections.get('corrections') or []:
+        key = _key(entry.get('code'))
+        action = entry.get('action')
+        row = kept.get(key)
+        if row is None:
+            applied.append({'code': entry.get('code'), 'action': action, 'result': 'absent',
+                            'why': entry.get('why', '')})
+            continue
+        if action == 'remove':
+            del kept[key]
+            applied.append({'code': entry.get('code'), 'action': action, 'result': 'removed',
+                            'why': entry.get('why', '')})
+            continue
+        if action == 'patch':
+            changed = {}
+            for field, value in (entry.get('set') or {}).items():
+                if row.get(field) != value:
+                    changed[field] = {'from': row.get(field), 'to': value}
+                    row[field] = value
+            if changed:
+                # The description is derived, so it is rebuilt from the corrected fields.
+                if row.get('kind') == 'identifier+gloss':
+                    row['description'] = f"{row['identifier']} — {row['gloss']}"
+                else:
+                    row['description'] = row.get('gloss') or row.get('identifier') or row.get('description', '')
+            applied.append({'code': entry.get('code'), 'action': action,
+                            'result': 'patched' if changed else 'unchanged',
+                            'changed': changed, 'why': entry.get('why', '')})
+            continue
+        applied.append({'code': entry.get('code'), 'action': action, 'result': 'unknown action'})
+    return applied
 
 
 def merge_catalog(table, ui=None):
@@ -232,10 +289,26 @@ def merge_catalog(table, ui=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('workbook')
+    parser.add_argument('workbook', nargs='?')
     parser.add_argument('--catalog', action='store_true',
                         help='also merge every string into translations.json')
+    parser.add_argument('--apply-corrections', action='store_true',
+                        help='re-apply data/checkpoints_corrections.json to the existing output, '
+                             'for a machine that does not have the workbook')
     args = parser.parse_args()
+    if args.apply_corrections:
+        payload = json.loads(OUT.read_text(encoding='utf-8'))
+        corrections = json.loads(CORRECTIONS.read_text(encoding='utf-8'))
+        applied = apply_corrections(payload['checkpoints'], corrections)
+        payload['meta']['corrections'] = applied
+        payload['meta']['kept'] = len(payload['checkpoints'])
+        OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        for row in applied:
+            print(f"{row['code']}: {row['action']} -> {row['result']}")
+        print(f'{len(payload["checkpoints"])} checkpoints -> {OUT.name}')
+        return 0
+    if not args.workbook:
+        parser.error('a workbook path is required unless --apply-corrections is used')
     table = load_i18n()
     payload, missing = build(args.workbook, table)
     if missing:
