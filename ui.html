@@ -1577,6 +1577,11 @@ function renderNand(r){
   }
   const note=document.createElement('div');note.className='small';note.style.margin='10px 0 0';
   note.textContent=nandText('how');box.append(note);
+  if(r.status==='resolved'&&r.package){
+    // The capacity is the answer. A model list beside it is reference, never a claim that the
+    // part can be swapped into a given board, so the compatibility sentence stays with it.
+    const comp=document.createElement('div');comp.className='small';comp.style.margin='8px 0 0';
+    comp.textContent=nandText('fits').replace('{pkg}',r.package);box.append(comp)}
   if(r.status==='resolved'&&r.sources&&r.sources.length){
     const src=document.createElement('div');src.className='small';src.style.margin='10px 0 0';
     src.textContent=nandText('k_sources')+': '+r.sources.join(' · ');box.append(src);
