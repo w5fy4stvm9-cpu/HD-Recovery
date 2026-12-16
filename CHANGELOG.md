@@ -1,3 +1,24 @@
+## 1.18.3 - December 16, 2026
+
+NAND Device Information, a page of its own: the part number printed on the flash chip in, the
+capacity out, or the reason there is none.
+
+- One search field, then result rows in the shape the reference dashboard uses: the code, an
+  arrow, the capacity in bold, then one supporting line with vendor, package, family and the
+  model range, and the confidence in plain words under it.
+- A bare device code answers the bench question (K5A4 gives 256 GB), and the record's full
+  markings carrying that code are listed under it, each with its own capacity and confidence.
+- A 12-character marking is read by its device code, and it carries the package and model line
+  of that generation with it. A short marking whose package the record does not confirm says
+  so instead of leaving the line blank.
+- Every family keeps its own table: 5A4 is 256 GB in Kioxia S5E and means nothing in S6E. The
+  SanDisk suffix, SK hynix HN3, Samsung KLB and the THGB/THGJ families are read at their own
+  positions.
+- A code no rule covers, or one the record lists as unverified, comes back with no capacity and
+  the reason. The capacity it would have had is shown as exactly that, not as an answer.
+- What fits is stated as the same package generation and a supported capacity, never as
+  guaranteed compatibility, and every answer lists its sources.
+
 ## 1.18.2 - December 15, 2026
 
 The boot page in every language, and the boot verdict's own claim.
