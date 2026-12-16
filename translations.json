@@ -13045,7 +13045,7 @@
     "Активация": {
       "en": "Activation",
       "zh": "激活",
-      "ar": "التنشيط",
+      "ar": "التفعيل",
       "es": "Activación",
       "pt": "Ativação",
       "vi": "Kích hoạt"
@@ -15200,15 +15200,6 @@
       "pt": "atual",
       "vi": "hiện tại"
     },
-    "Процент вычислен из этих двух ёмкостей: телефон сообщает ёмкости, а не здоровье.": {
-      "ru": "Процент вычислен из этих двух ёмкостей: телефон сообщает ёмкости, а не здоровье.",
-      "en": "The percentage is computed from these two capacities: the phone reports capacities, not health.",
-      "zh": "百分比由这两个容量计算：手机报告的是容量，不是健康度。",
-      "ar": "النسبة محسوبة من هاتين السعتين: الهاتف يبلّغ السعات، لا الصحة.",
-      "es": "El porcentaje se calcula de estas dos capacidades: el teléfono informa capacidades, no salud.",
-      "pt": "A percentagem é calculada destas duas capacidades: o telefone informa capacidades, não saúde.",
-      "vi": "Phần trăm được tính từ hai dung lượng này: điện thoại báo dung lượng, không báo độ chai."
-    },
     "да": {
       "ru": "да",
       "en": "yes",
@@ -15222,7 +15213,7 @@
       "ru": "нет",
       "en": "no",
       "zh": "否",
-      "ar": "لا",
+      "ar": "مفيش",
       "es": "no",
       "pt": "não",
       "vi": "không"
@@ -15281,15 +15272,6 @@
       "pt": "Há espaço suficiente.",
       "vi": "Còn đủ chỗ."
     },
-    "Активация: {value}": {
-      "ru": "Активация: {value}",
-      "en": "Activation: {value}",
-      "zh": "激活：{value}",
-      "ar": "التفعيل: {value}",
-      "es": "Activación: {value}",
-      "pt": "Ativação: {value}",
-      "vi": "Kích hoạt: {value}"
-    },
     "активирован": {
       "ru": "активирован",
       "en": "activated",
@@ -15308,23 +15290,32 @@
       "pt": "não ativado",
       "vi": "chưa kích hoạt"
     },
-    "Код блокировки: есть": {
-      "ru": "Код блокировки: есть",
-      "en": "Lock code: set",
-      "zh": "锁屏密码：有",
-      "ar": "كود القفل: فيه",
-      "es": "Código de bloqueo: sí",
-      "pt": "Código de bloqueio: sim",
-      "vi": "Mã khoá: có"
+    "Код блокировки": {
+      "ru": "Код блокировки",
+      "en": "Lock code",
+      "zh": "锁屏密码",
+      "ar": "كود القفل",
+      "es": "Código de bloqueo",
+      "pt": "Código de bloqueio",
+      "vi": "Mã khoá"
     },
-    "Код блокировки: нет": {
-      "ru": "Код блокировки: нет",
-      "en": "Lock code: none",
-      "zh": "锁屏密码：无",
-      "ar": "كود القفل: مفيش",
-      "es": "Código de bloqueo: no",
-      "pt": "Código de bloqueio: não",
-      "vi": "Mã khoá: không"
+    "есть": {
+      "ru": "есть",
+      "en": "set",
+      "zh": "有",
+      "ar": "فيه",
+      "es": "sí",
+      "pt": "sim",
+      "vi": "có"
+    },
+    "Процент считается из этих двух ёмкостей: телефон сообщает ёмкость, а не здоровье.": {
+      "ru": "Процент считается из этих двух ёмкостей: телефон сообщает ёмкость, а не здоровье.",
+      "en": "The percentage is worked out from these two capacities: the phone reports capacity, not health.",
+      "zh": "百分比由这两个容量算出：手机报告的是容量，不是健康度。",
+      "ar": "النسبة دي محسوبة من السعتين، لأن الموبايل بيقول السعة مش الصحة.",
+      "es": "El porcentaje se calcula de estas dos capacidades: el teléfono informa capacidad, no salud.",
+      "pt": "A percentagem é calculada destas duas capacidades: o telefone informa capacidade, não saúde.",
+      "vi": "Phần trăm được tính từ hai dung lượng này: điện thoại báo dung lượng, không báo độ chai."
     }
   }
 }
