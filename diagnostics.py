@@ -25,13 +25,13 @@ CHECKS = (
     ('rear_camera', 'other'),
 )
 
-# The component rows and the MobileGestalt key that answers each one. The key names are
-# the published spellings, the same ones parts.py asks for, so one wrong spelling cannot
-# live in two places.
-RELAY_PARTS = (
-    ('display', 'screen', 'PanelSerialNumber'),
-    ('front_camera', 'front_camera', 'FrontFacingCameraModuleSerialNumber'),
-    ('rear_camera', 'rear_camera', 'RearFacingCameraModuleSerialNumber'),
+# The component rows, and where each serial comes from: the node answer, and the key inside it.
+# The camera nodes name their own positions (Front, Back, BackSuperWide, BackTelephoto), so the
+# row asks for the position rather than assuming which cameras a model has.
+NODE_PARTS = (
+    ('display', 'display', 'panel'),
+    ('front_camera', 'cameras', 'Front'),
+    ('rear_camera', 'cameras', 'Back'),
 )
 
 
@@ -94,22 +94,27 @@ def check_statistics(gauge=None):
 def check_part(answer, key):
     """One component row, answered by the serial the phone reports for it.
 
-    The serial is the measurement. A phone that refused the whole request (iOS 17.4 and
-    later answers MobileGestaltDeprecated to every key) is described that way, and a phone
-    that answered without this key is described that way too: neither is "the part is
-    missing", and neither is a failed reading of our own.
+    The serial is the measurement, and it comes from a single IORegistry entry, which is the
+    route that still answers on iOS 17.4 and later. A node that does not answer is absent for
+    that generation, and the row names the nodes it asked; a node that answered without the
+    key is a phone that does not report this part. Neither is "the part is missing".
     """
     state = (answer or {}).get('state') or 'not_read'
     values = (answer or {}).get('values') or {}
     serial = values.get(key)
     if serial:
-        return {'state': 'ok', 'value': {'serial': serial, 'key': key}, 'reason': None}
+        return {'state': 'ok', 'value': {'serial': serial, 'key': key, 'node': (answer or {}).get('node', '')},
+                'reason': None}
     if state == 'refused':
         return {'state': 'not_run', 'value': None, 'reason': 'relay_deprecated'}
     if state == 'failed':
         return {'state': 'not_run', 'value': None, 'reason': 'relay_failed',
                 'detail': (answer or {}).get('reason', '')}
-    if state in ('reported', 'empty'):
+    if state == 'absent':
+        tried = (answer or {}).get('tried') or []
+        return {'state': 'not_run', 'value': None, 'reason': 'node_absent',
+                'tried': tried, 'detail': (answer or {}).get('reason', '')}
+    if state == 'reported':
         return {'state': 'not_run', 'value': None, 'reason': 'key_not_reported'}
     return {'state': 'not_run', 'value': None, 'reason': 'no_device'}
 
@@ -136,14 +141,14 @@ def check_usage_logs(panic_list):
     return {'state': 'ok', 'value': {'reports': count}, 'reason': None}
 
 
-def run_all(fields, panic_list, parts_answer=None, gauge=None):
+def run_all(fields, panic_list, nodes=None, gauge=None):
     """Run every check once and return them in the page's order.
 
-    The relay answer and the battery read are passed in rather than taken here: they need
-    the phone and the engine, and this module stays a description of what each row means.
+    The node answers and the battery read are passed in rather than taken here: they need the
+    phone and the engine, and this module stays a description of what each row means.
     """
     out = []
-    by_key = {cid: key for cid, _part, key in RELAY_PARTS}
+    nodes = nodes or {}
     for cid, group in CHECKS:
         if cid == 'basic':
             result = check_basic(fields)
@@ -158,6 +163,7 @@ def run_all(fields, panic_list, parts_answer=None, gauge=None):
         elif cid == 'statistics':
             result = check_statistics(gauge)
         else:
-            result = check_part(parts_answer, by_key[cid])
+            source, key = {cid: (source, key) for cid, source, key in NODE_PARTS}[cid]
+            result = check_part(nodes.get(source), key)
         out.append({'id': cid, 'group': group, **result})
     return out

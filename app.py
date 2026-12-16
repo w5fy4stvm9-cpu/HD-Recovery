@@ -17,6 +17,7 @@ import logcheck
 import bootlog
 import diagnostics
 import gauge
+import iornodes
 import flashfix
 import panicread
 import serialport
@@ -928,21 +929,21 @@ class Studio:
             details = dict(self._device_details or {})
             fields = dict(details.get('fields') or {})
             panics = list(self._panic_list or [])
-        # Two reads the rows rest on: the component serials over the relay, and the
-        # battery's own counters. Each one answers for itself, so a phone that refuses one
-        # of them still fills the rows the other one covers.
-        parts_answer = None
-        gauge_answer = None
-        try:
-            _udid, parts_answer = x.part_serials(self._paths.get('engine'))
-        except Exception as e:  # noqa: BLE001 - no device or no engine is a state, not a crash
-            parts_answer = {'state': 'failed', 'reason': str(e), 'values': {}}
+        # The reads the rows rest on: single IORegistry entries for the panel and the camera
+        # modules, and the battery's own counters. Each one answers for itself, so a phone that
+        # does not publish one node still fills the rows the others cover.
+        nodes_answer = {}
+        for name, reader in (('display', iornodes.display), ('cameras', iornodes.cameras)):
+            try:
+                nodes_answer[name] = reader(self._paths.get('engine'))
+            except Exception as e:  # noqa: BLE001 - no device or no engine is a state, not a crash
+                nodes_answer[name] = {'state': 'failed', 'reason': str(e), 'values': {}}
         try:
             gauge_answer = gauge.read(self._paths.get('engine'))
         except Exception as e:  # noqa: BLE001
             gauge_answer = {'state': 'empty', 'reason': str(e), 'values': {}}
         try:
-            for row in diagnostics.run_all(fields, panics, parts_answer, gauge_answer):
+            for row in diagnostics.run_all(fields, panics, nodes_answer, gauge_answer):
                 with self._lock:
                     if not self._diagnostics:
                         return

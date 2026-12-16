@@ -3,13 +3,19 @@ from app import ui_html
 import app as A
 import diagnostics as D
 
-fields = {'product': 'iPhone13,2', 'version': '16.7.2', 'build': '20H115', 'serial': 'DNPDD2620F00',
+fields = {'product': 'iPhone13,2', 'version': '27.2', 'build': '24B119', 'serial': 'DNPDD2620F00',
           'battery': '82', 'storage_total': '64000000000', 'storage_free': '1060000000', 'name': 'iPhone 12'}
-REPORTED = {'state': 'reported', 'reason': '',
-            'values': {'PanelSerialNumber': 'G9PL4K2J1D3M',
-                       'FrontFacingCameraModuleSerialNumber': 'F2A7K9L1',
-                       'RearFacingCameraModuleSerialNumber': 'R8T3M5N2'}}
-REFUSED = {'state': 'refused', 'reason': 'MobileGestaltDeprecated', 'values': {}}
+NODES = {'display': {'state': 'reported', 'node': 'AppleCLCD2', 'tried': ['AppleCLCD2'],
+                     'values': {'panel': 'G9PL4K2J1D3M'}, 'reason': ''},
+         'cameras': {'state': 'reported', 'node': 'AppleH13CamIn',
+                     'tried': ['AppleH20CamIn', 'AppleH19CamIn', 'AppleH18CamIn', 'AppleH17CamIn',
+                               'AppleH16CamIn', 'AppleH15CamIn', 'AppleH14CamIn', 'AppleH13CamIn'],
+                     'values': {'Front': 'F2A7K9L1', 'Back': 'R8T3M5N2', 'BackSuperWide': 'SW7K2L9M'},
+                     'reason': ''}}
+ABSENT = {'display': NODES['display'],
+          'cameras': {'state': 'absent', 'node': '', 'values': {},
+                      'tried': ['AppleH20CamIn', 'AppleH19CamIn', 'AppleH18CamIn', 'AppleH17CamIn'],
+                      'reason': 'no camera node answered'}}
 GAUGE = {'state': 'reported', 'source': 'entry:IOPMPowerSource',
          'values': {'cycle_count': 512, 'design_capacity': 2815, 'full_charge_capacity': 2712,
                     'temperature': 3012, 'temperature_unit': 'celsius_hundredths',
@@ -23,11 +29,11 @@ LATIN = ("()=>{const out=[];document.querySelectorAll('[data-verdict-rows] .nand
          ".forEach(r=>{const t=r.innerText.replace(/\\s+/g,' ').trim();out.push(t.slice(0,120))});return out}")
 
 
-def stage(parts_answer, gauge_answer):
+def stage(nodes_answer, gauge_answer):
     s = A.Studio()
     s._device_details = {'fields': fields}
     s._diagnostics = {'state': 'done', 'total': len(D.CHECKS),
-                      'checks': D.run_all(fields, PANICS, parts_answer, gauge_answer)}
+                      'checks': D.run_all(fields, PANICS, nodes_answer, gauge_answer)}
     return s.state()
 
 
@@ -51,17 +57,17 @@ with sync_playwright() as pw:
         p.locator('[data-verdict-card]').screenshot(path='/downloads/%s.png' % name)
         return p.evaluate(LATIN)
 
-    rows = shot(stage(REPORTED, GAUGE), 'en', 'verdict-card')
+    rows = shot(stage(NODES, GAUGE), 'en', 'verdict-card')
     for r in rows:
         print('EN |', r)
     print('cyrillic in en render:', p.evaluate(CYR)[:5])
-    rows = shot(stage(REFUSED, {'state': 'empty', 'reason': 'entry:IOPMPowerSource: exit 0; domain:GasGauge: exit 0', 'values': {}}),
-                'ru', 'verdict-card-refused')
-    for r in rows:
-        print('RU |', r)
+    rows = shot(stage(NODES, GAUGE), 'ru', 'verdict-card-ru')
     print('cyrillic in ru render:', len(p.evaluate(CYR)))
+    rows = shot(stage(ABSENT, GAUGE), 'en', 'verdict-card-absent')
+    for r in rows:
+        print('ABSENT |', r)
 
-    p.evaluate("(s)=>{render(s)}", stage(REPORTED, GAUGE))
+    p.evaluate("(s)=>{render(s)}", stage(NODES, GAUGE))
     p.wait_for_timeout(150)
     p.locator('[data-watch-card]').screenshot(path='/downloads/watch-card.png')
     p.locator('.switch-track').click()

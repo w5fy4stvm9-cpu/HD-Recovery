@@ -33,8 +33,9 @@ class TheBatteryRead(unittest.TestCase):
                                                                  'FullChargeCapacity': 900, 'Temperature': 2500}))):
             result = gauge.read('/engine')
         self.assertEqual(result['state'], 'reported')
-        self.assertEqual(result['source'], 'entry:IOPMPowerSource')
+        self.assertEqual(result['source'], 'entry:AppleSmartBattery')
         self.assertEqual(result['values']['cycle_count'], 7)
+        self.assertIn('entry:AppleSmartBattery', result['answered'])
         self.assertEqual(result['values']['temperature_unit'], 'celsius_hundredths')
 
     def test_a_phone_that_answers_nothing_is_silent_and_not_healthy(self):
@@ -42,17 +43,31 @@ class TheBatteryRead(unittest.TestCase):
             result = gauge.read('/engine')
         self.assertEqual(result['state'], 'empty')
         self.assertEqual(result['values'], {})
+        self.assertIn('entry:AppleSmartBattery', result['tried'])
         self.assertIn('entry:IOPMPowerSource', result['tried'])
         self.assertIn('domain:GasGauge', result['tried'])
         self.assertTrue(result['reason'])
 
     def test_a_missing_temperature_is_asked_for_in_the_pack_entry_by_name(self):
         first = answer({'CycleCount': 7, 'DesignCapacity': 1000, 'FullChargeCapacity': 900})
+        empty = ''
         pack = answer({'BatteryData': {'Temperature': 2410}})
-        with patch.object(gauge, '_ask', side_effect=[(0, first), (0, pack)]):
+        with patch.object(gauge, '_ask', side_effect=[(0, first), (0, empty), (0, empty), (0, empty), (0, pack)]):
             result = gauge.read('/engine')
         self.assertEqual(result['values']['temperature'], 2410)
         self.assertEqual(result['values']['temperature_source'], 'entry:AppleSmartBatteryPack')
+        self.assertEqual(result['values']['temperature_unit'], 'celsius_hundredths')
+
+    def test_capacities_from_one_entry_and_a_temperature_from_another_are_merged(self):
+        smart = answer({'CycleCount': 7, 'DesignCapacity': 1000, 'FullChargeCapacity': 900})
+        power = answer({'Temperature': 3012})
+        with patch.object(gauge, '_ask', side_effect=[(0, smart), (0, power), (0, ''), (0, '')]):
+            result = gauge.read('/engine')
+        self.assertEqual(result['values']['design_capacity'], 1000)
+        self.assertEqual(result['values']['temperature'], 3012)
+        self.assertEqual(result['values']['temperature_source'], 'entry:IOPMPowerSource')
+        self.assertEqual(result['values']['temperature_unit'], 'celsius_hundredths')
+        self.assertEqual(result['answered'], ['entry:AppleSmartBattery', 'entry:IOPMPowerSource'])
 
 
 if __name__ == '__main__':

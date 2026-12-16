@@ -14281,6 +14281,15 @@
       "es": "temperatura",
       "pt": "temperatura",
       "vi": "nhiệt độ"
+    },
+    "Телефон не опубликовал этот узел: для этого поколения его нет. Запрошены: {nodes}.": {
+      "ru": "Телефон не опубликовал этот узел: для этого поколения его нет. Запрошены: {nodes}.",
+      "en": "The phone did not publish this node: this generation does not have it. Asked: {nodes}.",
+      "zh": "手机未公开这个节点：这一代机型没有它。已请求：{nodes}。",
+      "ar": "لم ينشر الهاتف هذه العقدة: هذا الجيل لا يملكها. المطلوب: {nodes}.",
+      "es": "El teléfono no publicó este nodo: esta generación no lo tiene. Consultado: {nodes}.",
+      "pt": "O telefone não publicou este nó: esta geração não o tem. Consultado: {nodes}.",
+      "vi": "Điện thoại không công bố nút này: thế hệ máy này không có. Đã hỏi: {nodes}."
     }
   }
 }
