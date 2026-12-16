@@ -10,6 +10,9 @@ def stage(identity, battery_fields, free, total):
     s._facts = {'state': 'ok', **devicefacts.facts(identity=identity, battery_fields=battery_fields,
                                                   storage_free=free, storage_total=total)}
     import types
+    s._device_details = {'state': 'ok', 'fields': {'name': identity.get('ProductType', ''),
+        'product': identity.get('ProductType', ''), 'serial': 'F17XABC12345', 'version': '16.7.2',
+        'build': identity.get('BuildVersion', ''), 'activation': identity.get('ActivationState', '')}}
     s._device = types.SimpleNamespace(name=identity.get('ProductType', ''),
                                       product=identity.get('ProductType', ''), board='d22ap')
     return s.state()
@@ -35,22 +38,18 @@ with sync_playwright() as pw:
     for name, st in CASES:
         p.set_content(ui_html())
         p.evaluate("window.pywebview={api:{state:()=>null}};window.dispatchEvent(new Event('pywebviewready'))")
+        p.wait_for_function("()=>typeof setLanguage==='function'&&typeof render==='function'")
         p.wait_for_timeout(150)
         p.evaluate("for(let i=1;i<9999;i++){clearInterval(i);clearTimeout(i)}")
-        p.evaluate("(l)=>{setLanguage(l)}", 'ru')
-        p.evaluate("()=>{page('device')}")
+        p.evaluate("(l)=>{setLanguage(l)}", 'ar')
         p.evaluate("(s)=>{render(s)}", st)
+        # The card lives on the dashboard, which is where render() leaves the window.
+        p.wait_for_timeout(100)
         p.wait_for_timeout(250)
         print('   visible:', p.evaluate("()=>{const r=document.querySelector('[data-facts]');const c=r.closest('.card');return [!!r, r.hidden, c.hidden, getComputedStyle(c).display, document.querySelector('[data-view=device]').hidden]}"))
         p.evaluate("()=>{const r=document.querySelector('[data-facts]');const c=r.closest('.card');c.setAttribute('data-shot','1')}")
         p.evaluate("()=>{document.querySelector('[data-shot=\"1\"]').scrollIntoView({block:'center'})}")
         p.wait_for_timeout(150)
-        box = p.evaluate("()=>{const r=document.querySelector('[data-shot=\"1\"]').getBoundingClientRect();return {x:r.x+window.scrollX,y:r.y+window.scrollY,w:r.width,h:r.height}}")
-        p.screenshot(path='/downloads/%s.png' % name, full_page=True)
-        from PIL import Image
-        scale = 2
-        im = Image.open('/downloads/%s.png' % name)
-        im.crop((int(box['x']*scale)-8, int(box['y']*scale)-8,
-                 int((box['x']+box['w'])*scale)+8, int((box['y']+box['h'])*scale)+8)).save('/downloads/%s.png' % name)
-        print(name, '|', p.evaluate("()=>{const c=document.querySelector('[data-shot=\"1\"]');return c.innerText.replace(/\\s+/g,' ').slice(0,340)}"))
+        p.locator('[data-shot="1"]').screenshot(path='/downloads/%s.png' % name)
+        print('   box:', p.evaluate("()=>{const r=document.querySelector('[data-shot=\"1\"]').getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]}"))
     b.close()

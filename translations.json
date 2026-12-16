@@ -15244,6 +15244,60 @@
       "es": "Este ordenador no puede leer Find My ni el bloqueo de iCloud: el teléfono no expone ninguna clave para ellos. No bases una decisión de compra en esta página.",
       "pt": "Este computador não consegue ler o Find My nem o bloqueio do iCloud: o telefone não expõe chave para eles. Não baseies uma decisão de compra nesta página.",
       "vi": "Máy tính này không đọc được Find My hay khoá iCloud: điện thoại không mở khoá nào cho chúng. Đừng dựa vào trang này để quyết định mua."
+    },
+    "Ёмкость и здоровье": {
+      "ru": "Ёмкость и здоровье",
+      "en": "Capacity and health",
+      "zh": "容量与健康度",
+      "ar": "السعة والصحة",
+      "es": "Capacidad y salud",
+      "pt": "Capacidade e saúde",
+      "vi": "Dung lượng và độ chai"
+    },
+    "расчётная": {
+      "ru": "расчётная",
+      "en": "design",
+      "zh": "设计",
+      "ar": "التصميمية",
+      "es": "de diseño",
+      "pt": "de projeto",
+      "vi": "thiết kế"
+    },
+    "текущая": {
+      "ru": "текущая",
+      "en": "current",
+      "zh": "当前",
+      "ar": "الحالية",
+      "es": "actual",
+      "pt": "atual",
+      "vi": "hiện tại"
+    },
+    "Процент вычислен из этих двух ёмкостей: телефон сообщает ёмкости, а не здоровье.": {
+      "ru": "Процент вычислен из этих двух ёмкостей: телефон сообщает ёмкости, а не здоровье.",
+      "en": "The percentage is computed from these two capacities: the phone reports capacities, not health.",
+      "zh": "百分比由这两个容量计算：手机报告的是容量，不是健康度。",
+      "ar": "النسبة محسوبة من هاتين السعتين: الهاتف يبلّغ السعات، لا الصحة.",
+      "es": "El porcentaje se calcula de estas dos capacidades: el teléfono informa capacidades, no salud.",
+      "pt": "A percentagem é calculada destas duas capacidades: o telefone informa capacidades, não saúde.",
+      "vi": "Phần trăm được tính từ hai dung lượng này: điện thoại báo dung lượng, không báo độ chai."
+    },
+    "да": {
+      "ru": "да",
+      "en": "yes",
+      "zh": "是",
+      "ar": "نعم",
+      "es": "sí",
+      "pt": "sim",
+      "vi": "có"
+    },
+    "нет": {
+      "ru": "нет",
+      "en": "no",
+      "zh": "否",
+      "ar": "لا",
+      "es": "no",
+      "pt": "não",
+      "vi": "không"
     }
   }
 }

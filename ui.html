@@ -410,8 +410,18 @@ function renderFacts(s){
     const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';v.textContent=value;d.append(k,v);box.append(d);return d};
   if(b.level!==null&&b.level!==undefined)row(T('Заряд'),b.level+' %');
   if(b.cycles!==null&&b.cycles!==undefined)row(T('Циклов заряда'),String(b.cycles));
-  if(b.design_capacity&&b.full_capacity)row(T('Ёмкость: расчётная и текущая'),b.design_capacity+' / '+b.full_capacity+' mAh');
-  if(b.health_percent!==null&&b.health_percent!==undefined)row(T('Здоровье (вычислено из двух ёмкостей телефона)'),b.health_percent+' %');
+  /* The two capacities sit in the same row as the percentage so the number can be checked
+     at a glance, and a phone that reports only one capacity gets that capacity printed with
+     no percentage: a percentage that appears from one number costs a technician a battery. */
+  if(b.design_capacity||b.full_capacity){
+    const caps=[];
+    if(b.design_capacity)caps.push(T('расчётная')+' '+b.design_capacity+' mAh');
+    if(b.full_capacity)caps.push(T('текущая')+' '+b.full_capacity+' mAh');
+    const pct=(b.health_percent!==null&&b.health_percent!==undefined)?' · '+b.health_percent+' %':'';
+    row(T('Ёмкость и здоровье'),caps.join(' · ')+pct);
+    if(pct){const note=document.createElement('div');note.className='small';
+      note.textContent=T('Процент вычислен из этих двух ёмкостей: телефон сообщает ёмкости, а не здоровье.');
+      box.append(note)}}
   if(b.voltage_mv!==null&&b.voltage_mv!==undefined)row(T('Напряжение'),b.voltage_mv+' mV');
   const ch=b.charge||{};
   if(ch.ma!==null&&ch.ma!==undefined){
@@ -436,7 +446,11 @@ function renderFacts(s){
     const line=document.createElement('div');line.className='notice';
     const parts=[];
     if(a.state)parts.push(T('Состояние активации: {state}').replace('{state}',a.state));
-    if(a.passcode_protected)parts.push(T('Защита кодом: {value}').replace('{value}',a.passcode_protected));
+    if(a.passcode_protected){
+      /* The phone answers true or false; the page prints a word, because "true" is a value
+         the technician should not have to translate in his head while holding a phone. */
+      const on=String(a.passcode_protected).toLowerCase()==='true';
+      parts.push(T('Защита кодом: {value}').replace('{value}',T(on?'да':'нет'))) }
     line.textContent=parts.join(' · ');box.append(line)}
   const limit=document.createElement('div');limit.className='small';
   limit.textContent=T('Find My и блокировку iCloud этот компьютер прочитать не может: в телефоне для них нет доступного ключа. Для решения о покупке на эту страницу не опирайтесь.');
