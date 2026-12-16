@@ -12,6 +12,7 @@ import devicenames, devicetable
 import devicefacts
 import timeline
 import likelycause
+import pasted
 import i18n
 import backupdata
 import backupdata_types
@@ -93,6 +94,7 @@ class Studio:
         self._timeline=timeline.Timeline()
         self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._facts=None
         self._details_retry_at=0.0
+        self._paste=None
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
         self._panic_files=[];self._panic_index=0
@@ -134,7 +136,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'facts':(dict(self._facts) if self._facts else None),'timeline':self._timeline.state(),'likely':likelycause.rank(panic=self._panic_reader,facts=self._facts,timeline=self._timeline.state(),product=(self._device.product if self._device else '')),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'facts':(dict(self._facts) if self._facts else None),'timeline':self._timeline.state(),'paste':self._paste_payload(),'likely':likelycause.rank(panic=self._panic_reader,facts=self._facts,timeline=self._timeline.state(),product=(self._device.product if self._device else '')),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -1011,6 +1013,45 @@ class Studio:
         with self._lock:
             self._facts=facts
         return facts
+
+    def _paste_payload(self):
+        """The last paste, without the raw text: the page prints a verdict, not a megabyte."""
+        with self._lock:
+            paste = self._paste
+            if not paste:
+                return None
+            out = {k: v for k, v in paste.items() if k not in ('panic', 'log')}
+            if paste.get('panic'):
+                out['panic'] = pasted.summary(paste['panic'])
+            log = paste.get('log') or None
+            if log:
+                stopped = log.get('stopped') or {}
+                out['log'] = {'lines': log.get('lines'), 'stages': len(log.get('stages') or []),
+                              'errors': len(log.get('errors') or []),
+                              'stopped': stopped.get('code') or stopped.get('text') or ''}
+            return out
+
+    def paste_check(self, text=None):
+        """Whatever the technician copied, read as the kind of report it is.
+
+        The text comes from the page, because the clipboard belongs to the window with the
+        focus; this side decides what kind it is and which parser reads it.
+        """
+        raw = '' if text is None else str(text)
+        if not raw.strip():
+            with self._lock:
+                self._paste = {'kind': 'empty', 'label': pasted.LABELS['empty']}
+            return {'ok': True, 'kind': 'empty'}
+        try:
+            result = pasted.read(raw, self._language)
+        except Exception as error:  # noqa: BLE001 - the card says it could not read it
+            with self._lock:
+                self._paste = {'kind': 'unknown', 'label': pasted.LABELS['unknown'],
+                               'error': str(error)[:200]}
+            return {'ok': False, 'kind': 'unknown'}
+        with self._lock:
+            self._paste = result
+        return {'ok': True, 'kind': result['kind']}
 
     def _panic_read(self, text=None, path=None):
         """Read a panic report in whichever format it is in, and say which one.

@@ -15766,6 +15766,105 @@
       "es": "otra posibilidad",
       "pt": "outra possibilidade",
       "vi": "khả năng khác"
+    },
+    "Отчёт паники (.ips), вставленный текстом": {
+      "ru": "Отчёт паники (.ips), вставленный текстом",
+      "en": "A panic report (.ips), pasted as text",
+      "zh": "以文本粘贴的崩溃报告（.ips）",
+      "ar": "تقرير بانيك (.ips) ملزوق كنص",
+      "es": "Un informe de pánico (.ips) pegado como texto",
+      "pt": "Um relatório de pânico (.ips) colado como texto",
+      "vi": "Báo cáo panic (.ips) dán dưới dạng văn bản"
+    },
+    "Текстовая запись паники": {
+      "ru": "Текстовая запись паники",
+      "en": "A plain-text panic log",
+      "zh": "纯文本崩溃记录",
+      "ar": "سجل بانيك نصي",
+      "es": "Un registro de pánico en texto",
+      "pt": "Um registo de pânico em texto",
+      "vi": "Bản ghi panic dạng văn bản"
+    },
+    "Журнал восстановления": {
+      "ru": "Журнал восстановления",
+      "en": "A restore log",
+      "zh": "恢复日志",
+      "ar": "سجل استعادة",
+      "es": "Un registro de restauración",
+      "pt": "Um registo de restauração",
+      "vi": "Nhật ký khôi phục"
+    },
+    "Текст не распознан": {
+      "ru": "Текст не распознан",
+      "en": "Text not recognised",
+      "zh": "无法识别的内容",
+      "ar": "النص مش مفهوم",
+      "es": "Texto no reconocido",
+      "pt": "Texto não reconhecido",
+      "vi": "Không nhận ra văn bản"
+    },
+    "Пустой текст": {
+      "ru": "Пустой текст",
+      "en": "Empty text",
+      "zh": "空内容",
+      "ar": "نص فاضي",
+      "es": "Texto vacío",
+      "pt": "Texto vazio",
+      "vi": "Văn bản trống"
+    },
+    "Вставить из буфера": {
+      "ru": "Вставить из буфера",
+      "en": "Paste from clipboard",
+      "zh": "从剪贴板粘贴",
+      "ar": "الصق من الحافظة",
+      "es": "Pegar del portapapeles",
+      "pt": "Colar da área de transferência",
+      "vi": "Dán từ bộ nhớ tạm"
+    },
+    "Что прочитано: {kind}": {
+      "ru": "Что прочитано: {kind}",
+      "en": "Read as: {kind}",
+      "zh": "读取为：{kind}",
+      "ar": "اللي اتقرا: {kind}",
+      "es": "Leído como: {kind}",
+      "pt": "Lido como: {kind}",
+      "vi": "Đọc là: {kind}"
+    },
+    "Буфер пуст: скопируйте отчёт в другой программе и нажмите снова.": {
+      "ru": "Буфер пуст: скопируйте отчёт в другой программе и нажмите снова.",
+      "en": "The clipboard is empty: copy the report in the other program and press again.",
+      "zh": "剪贴板是空的：在另一个程序里复制报告后再按一次。",
+      "ar": "الحافظة فاضية: انسخ التقرير من البرنامج التاني واضغط تاني.",
+      "es": "El portapapeles está vacío: copia el informe en el otro programa y pulsa otra vez.",
+      "pt": "A área de transferência está vazia: copie o relatório no outro programa e prima outra vez.",
+      "vi": "Bộ nhớ tạm trống: hãy sao chép báo cáo ở chương trình kia rồi bấm lại."
+    },
+    "Текст не распознан: это не отчёт паники и не журнал восстановления.": {
+      "ru": "Текст не распознан: это не отчёт паники и не журнал восстановления.",
+      "en": "The text was not recognised: it is neither a panic report nor a restore log.",
+      "zh": "无法识别：既不是崩溃报告，也不是恢复日志。",
+      "ar": "النص مش مفهوم: مش تقرير بانيك ومش سجل استعادة.",
+      "es": "No se reconoce: no es un informe de pánico ni un registro de restauración.",
+      "pt": "Não é reconhecido: não é um relatório de pânico nem um registo de restauração.",
+      "vi": "Không nhận ra: không phải báo cáo panic cũng không phải nhật ký khôi phục."
+    },
+    "Строк: {n} · шагов: {m}": {
+      "ru": "Строк: {n} · шагов: {m}",
+      "en": "Lines: {n} · stages: {m}",
+      "zh": "行数：{n} · 阶段：{m}",
+      "ar": "سطور: {n} · خطوات: {m}",
+      "es": "Líneas: {n} · etapas: {m}",
+      "pt": "Linhas: {n} · etapas: {m}",
+      "vi": "Dòng: {n} · bước: {m}"
+    },
+    "Расширения ядра: {n}": {
+      "ru": "Расширения ядра: {n}",
+      "en": "Kernel extensions: {n}",
+      "zh": "内核扩展：{n}",
+      "ar": "الامتدادات: {n}",
+      "es": "Extensiones del kernel: {n}",
+      "pt": "Extensões do kernel: {n}",
+      "vi": "Tiện ích hạt nhân: {n}"
     }
   }
 }
