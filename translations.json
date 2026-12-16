@@ -13775,6 +13775,33 @@
       "es": "{mode}. Envía un comando a la vez y lee la respuesta abajo.",
       "pt": "{mode}. Envie um comando por vez e leia a resposta abaixo.",
       "vi": "{mode}. Gửi từng lệnh một và đọc câu trả lời bên dưới."
+    },
+    "Только USB и только Recovery. Команду, которой iBoot не знает, он отвергает сам, и ответ показывается как есть.": {
+      "ru": "Только USB и только Recovery. Команду, которой iBoot не знает, он отвергает сам, и ответ показывается как есть.",
+      "en": "USB and Recovery only. A command iBoot does not know is rejected by the phone, and its answer is shown as it came.",
+      "zh": "仅限 USB 且仅限 Recovery。iBoot 不认识的命令会被手机拒绝，回复按原样显示。",
+      "ar": "USB وRecovery فقط. الأمر الذي لا يعرفه iBoot يرفضه الهاتف، ويُعرض رده كما وصل.",
+      "es": "Solo USB y solo Recovery. Un comando que iBoot no conoce lo rechaza el teléfono, y su respuesta se muestra tal cual.",
+      "pt": "Somente USB e somente Recovery. Um comando que o iBoot não conhece é recusado pelo telefone, e a resposta aparece como veio.",
+      "vi": "Chỉ USB và chỉ Recovery. Lệnh iBoot không biết sẽ bị điện thoại từ chối, và câu trả lời hiện nguyên văn."
+    },
+    "Подробнее о консоли": {
+      "ru": "Подробнее о консоли",
+      "en": "More about the console",
+      "zh": "关于控制台的更多说明",
+      "ar": "المزيد عن وحدة التحكم",
+      "es": "Más sobre la consola",
+      "pt": "Mais sobre o console",
+      "vi": "Thêm về bảng điều khiển"
+    },
+    "В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.": {
+      "ru": "В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.",
+      "en": "In DFU the phone answers DFU requests, not iBoot commands. This is not UART and not syscfg: there is no way to the phone's serial console from here.",
+      "zh": "在 DFU 中手机响应 DFU 请求，而不是 iBoot 命令。这不是 UART 也不是 syscfg：从这里无法到达手机的串口控制台。",
+      "ar": "في DFU يستجيب الهاتف لطلبات DFU لا لأوامر iBoot. وهذا ليس UART ولا syscfg: لا سبيل من هنا إلى وحدة التحكم التسلسلية للهاتف.",
+      "es": "En DFU el teléfono responde a peticiones DFU, no a comandos de iBoot. Esto no es UART ni syscfg: desde aquí no se llega a la consola serie del teléfono.",
+      "pt": "Em DFU o telefone responde a solicitações DFU, não a comandos do iBoot. Isto não é UART nem syscfg: daqui não se chega ao console serial do telefone.",
+      "vi": "Ở DFU điện thoại trả lời yêu cầu DFU, không phải lệnh iBoot. Đây không phải UART và không phải syscfg: từ đây không tới được console nối tiếp của điện thoại."
     }
   }
 }

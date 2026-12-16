@@ -13,10 +13,11 @@ EMPTY = {'sent': 'bgcolor 0 0 0', 'mode': 'recovery', 'outcome': 'no_reply', 're
          'reply': '', 'drain_ms': 700, 'breq': False, 'limit': 256, 'exit': 0}
 
 
-def stage(mode, history=(), last=None):
+def stage(mode, history=(), last=None, block=None):
     s = A.Studio()
     s._watch = {'mode': mode}
     s._iboot_history = list(history)
+    s._iboot_block = block
     st = s.state()
     return st
 
@@ -34,7 +35,7 @@ with sync_playwright() as pw:
         p.evaluate("(l)=>{setLanguage(l)}", lang)
         p.evaluate("()=>{page('boot')}")
         p.evaluate("(v)=>{window.__ibootLast=v}", last)
-        p.evaluate("(s)=>{render(s)}", stage(mode, history))
+        p.evaluate("(s)=>{render(s)}", stage(mode, history, block=(last or {}).get('block')))
         p.evaluate("()=>{document.querySelectorAll('[data-console]').forEach(e=>e.replaceChildren())}")
         p.wait_for_timeout(200)
         p.locator('.iboot-card').screenshot(path='/downloads/%s.png' % name)
@@ -45,6 +46,6 @@ with sync_playwright() as pw:
     shot('dfu', [], None, 'iboot-dfu')
     shot('recovery', [REPLY], None, 'iboot-reply')
     shot('recovery', [EMPTY], None, 'iboot-empty')
-    shot('recovery', [], {'sent': 'bgcolor', 'mode': 'recovery', 'outcome': 'blocked', 'reason': 'kis_mode', 'reply': ''}, 'iboot-kis')
+    shot('recovery', [], {'sent': 'bgcolor', 'mode': 'recovery', 'outcome': 'blocked', 'reason': 'kis_mode', 'reply': '', 'block': {'reason': 'kis_mode', 'mode': 'recovery'}}, 'iboot-kis')
     print('cyrillic sample:', len(p.evaluate(CYR)))
     b.close()
