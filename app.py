@@ -19,7 +19,9 @@ import diagnostics
 import gauge
 import iornodes
 import flashfix
+import console
 import ibootpanic
+import ibootref
 import panicread
 import serialport
 import iboot
@@ -77,7 +79,7 @@ class Studio:
         self._watch_services=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
-        self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0;self._boot_codec=None
+        self._boot=bootlog.Stream();self._stream=console.Console();self._boot_path='';self._boot_offset=0;self._boot_codec=None
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
@@ -710,6 +712,12 @@ class Studio:
                 'notes':[self._tr(k) for k in s['note_keys']] if self._boot_path else [],
                 'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()},
                 'syslog':self._syslog_state(),
+                # What the stream itself said, beside the block it read. The reference is
+                # data loaded at start: with no dataset installed the page says so and the
+                # lookup is inert, and no cause is ever named without it.
+                'blocks':self._console_blocks(),
+                'lifted':self._stream.summary(),
+                'reference':self._reference_state(),
                 'source':'port' if self._serial_state in ('connected','closed','error') else 'file',
                 'serial':{'ports':serialport.ports(),'adapters':serialport.adapters(),'baud':self._serial_baud,'rates':list(serialport.BAUD_RATES),
                           'seconds':(round(time.monotonic()-self._serial_since,1) if self._serial_since else None),
@@ -719,6 +727,38 @@ class Studio:
                           'busy_key':'Порт занят другой программой: закройте её и подключитесь снова.',
                           'missing_key':'Порт не найден. Проверьте кабель и выберите другой порт.',
                           'closed_key':'Порт закрылся: телефон или кабель отключились.'}}
+    def _reference_state(self):
+        """Whether the panic reference is installed, and how big it is.
+
+        Absent is a state the page shows, not an error: the lookup stays inert and the
+        technician is told that no reference is installed rather than shown a guess.
+        """
+        if not ibootref.available():
+            return {'installed':False,'records':0}
+        try:
+            return {'installed':True,'records':len(ibootref.load().get('records') or [])}
+        except (OSError, ValueError):
+            return {'installed':False,'records':0}
+
+    def _console_blocks(self):
+        """Every block the stream produced, each with what the reference says beside it.
+
+        The code is decimal, the layer is the one the block itself printed, and the
+        candidates are returned as they are: nothing is chosen and no address is mapped.
+        """
+        out=[]
+        for row in self._stream.rows():
+            item=dict(row)
+            if row.get('code_dec') is not None:
+                text='\n'.join(row.get('lines') or [])
+                layer=ibootref.classify_layer(text)
+                found=ibootref.lookup(row['code_dec'],layer=layer)
+                item['reference']={'status':found['status'],'layer':layer,
+                                   'candidates':found['candidates'],'cases':found['cases'],
+                                   'conflict':found['conflict'],'registry_note':found['registry_note']}
+            out.append(item)
+        return out
+
     def _syslog_state(self):
         """The log pane's whole account of itself: state, sentence, count, age.
 
@@ -769,7 +809,7 @@ class Studio:
             self._serial=port_obj;self._serial_port=name;self._serial_baud=rate;self._serial_since=time.monotonic()
             self._serial_lines=port_obj.lines_left;self._serial_bytes=0
             self._serial_state='connected';self._serial_error=''
-            self._boot=bootlog.Stream();self._boot_path='';self._boot_offset=0
+            self._boot=bootlog.Stream();self._stream=console.Console();self._boot_path='';self._boot_offset=0
             self._boot_codec=codecs.getincrementaldecoder('utf-8')(errors='replace')
             self._serial_thread=threading.Thread(target=self._serial_read,daemon=True)
             self._serial_thread.start()
@@ -795,7 +835,8 @@ class Studio:
             if data:
                 with self._lock:
                     self._serial_bytes+=len(data)
-                    self._boot.feed(self._boot_codec.decode(data))
+                    text=self._boot_codec.decode(data)
+                    self._boot.feed(text);self._stream.feed(text)
             time.sleep(0.15)
 
     def _serial_stop(self):
@@ -1098,7 +1139,7 @@ class Studio:
         # A serial tool writes plain text; a saved file from Windows may be UTF-16.
         encoding='utf-16' if head.startswith((b'\xff\xfe',b'\xfe\xff')) or head.count(b'\x00')>100 else 'utf-8'
         with self._lock:
-            self._boot=bootlog.Stream();self._boot_path=str(p);self._boot_offset=0
+            self._boot=bootlog.Stream();self._stream=console.Console();self._boot_path=str(p);self._boot_offset=0
             self._boot_codec=codecs.getincrementaldecoder(encoding)(errors='replace')
             self._boot_error='';self._boot_watch=True
         return ''
@@ -1113,7 +1154,7 @@ class Studio:
         with self._lock:
             if size<self._boot_offset:
                 # The capture was restarted or truncated: read it from the top again.
-                self._boot=bootlog.Stream();self._boot_offset=0
+                self._boot=bootlog.Stream();self._stream=console.Console();self._boot_offset=0
             if size<=self._boot_offset:return
             try:
                 with open(path,'rb') as handle:
@@ -1121,7 +1162,8 @@ class Studio:
             except OSError as error:
                 self._boot_error=self._tr('Файл консоли недоступен: {detail}',detail=str(error)[:120]);return
             self._boot_offset+=len(data);self._boot_error=''
-            self._boot.feed(self._boot_codec.decode(data))
+            text=self._boot_codec.decode(data)
+            self._boot.feed(text);self._stream.feed(text)
     def boot_attach(self,path=None):
         """Follow the phone's console: the file the adapter or capture tool writes to."""
         if not path:
@@ -1139,7 +1181,7 @@ class Studio:
     def boot_clear(self):
         """Empty the view. The capture keeps its content and the cursor moves to its end."""
         with self._lock:
-            self._boot=bootlog.Stream()
+            self._boot=bootlog.Stream();self._stream=console.Console()
             try:self._boot_offset=os.path.getsize(self._boot_path) if self._boot_path else 0
             except OSError:self._boot_offset=0
         return {'ok':True}

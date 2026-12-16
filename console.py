@@ -67,6 +67,7 @@ class Console:
         self._groups = []           # closed signature groups, in order
         self._summary = {}
         self._raw = []
+        self.blocks = []            # every row already closed, in order
         self._limit = limit
         self.lines = 0
 
@@ -151,6 +152,7 @@ class Console:
                'lines': block['lines'],
                # The signatures that came before it, grouped and counted.
                'before': [{'signature': g['signature'], 'count': g['count']} for g in group]}
+        self.blocks.extend(group + [row])
         return group + [row]
 
     def _close_group(self):
@@ -162,8 +164,31 @@ class Console:
                              'count': item['count'], 'block': None,
                              'lines': item['lines']})
             self._pending = []
+            self.blocks.extend(rows)
             return rows
         return []
+
+    def rows(self):
+        """Everything the stream has produced so far, with what is still open shown as open.
+
+        A live stream never closes a block on a timer: a block that is still arriving is
+        reported as open so the page can show its head and fields without pretending it
+        is finished, and the half that already arrived is never thrown away.
+        """
+        out = list(self.blocks)
+        if self._block is not None:
+            out.append({'kind': 'open', 'head': self._block['head'],
+                        'signature': self._block['signature'],
+                        'code_dec': self._block['code_dec'],
+                        'code_hex': ('0x%X' % self._block['code_dec']
+                                     if self._block['code_dec'] is not None else None),
+                        'fields': dict(self._block['fields']),
+                        'stack': list(self._block['stack']),
+                        'lines': list(self._block['lines'])})
+        for item in self._pending:
+            out.append({'kind': 'signature_only', 'signature': item['signature'],
+                        'count': item['count'], 'block': None, 'lines': item['lines']})
+        return out
 
     # --- the summary ---------------------------------------------------------
     def _lift(self, line):
