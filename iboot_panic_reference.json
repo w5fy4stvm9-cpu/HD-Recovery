@@ -1,6 +1,6 @@
 {
  "schema": "iboot-panic-reference/1",
- "generated_at": "2026-12-16T12:21:44+02:00",
+ "generated_at": "2026-12-16T12:24:33+02:00",
  "generated_from": [
   {
    "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -108,7 +108,9 @@
   "rules": 4,
   "boot_stage_rows": 16,
   "hex_dec_arithmetic_mismatches": 4,
-  "source_rows_ingested": 330
+  "source_rows_ingested": 330,
+  "records_with_repair_steps": 92,
+  "records_without_repair_steps": 151
  },
  "index_by_code": {
   "2321": [
@@ -817,6 +819,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -858,6 +861,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -899,6 +903,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -940,6 +945,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -981,6 +987,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1022,6 +1029,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1063,6 +1071,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1104,6 +1113,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1145,6 +1155,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1186,6 +1197,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1226,6 +1238,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1266,6 +1279,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1313,6 +1327,17 @@
    "status": {
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Full DFU Restore (not Update) 2. If fails, lift NAND and Deep Format or replace",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 44,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -1375,6 +1400,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1433,6 +1459,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1482,6 +1509,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1522,6 +1550,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1571,6 +1600,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1612,6 +1642,7 @@
     "repair_outcome": "Not supplied",
     "promotion_rule": "Need repeat case or direct repair evidence for CONFIRMED."
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1672,6 +1703,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1734,6 +1766,7 @@
     "repair_outcome": "Not supplied",
     "promotion_rule": "Need repeated or direct hardware evidence."
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1791,6 +1824,7 @@
     "repair_outcome": "Not supplied",
     "promotion_rule": "SoC/layer and repair evidence required before promotion."
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1845,6 +1879,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1901,6 +1936,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -1948,6 +1984,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2003,6 +2040,7 @@
     "source_status": "Non-numeric diagnostic pattern",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2055,6 +2093,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2096,6 +2135,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2136,6 +2176,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2176,6 +2217,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2216,6 +2258,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2256,6 +2299,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2296,6 +2340,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2336,6 +2381,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2376,6 +2422,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2416,6 +2463,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2456,6 +2504,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2496,6 +2545,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2537,6 +2587,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2577,6 +2628,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2617,6 +2669,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2657,6 +2710,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2697,6 +2751,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2737,6 +2792,7 @@
     "source_status": "Numeric diagnostic entry",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2778,6 +2834,7 @@
     "source_status": "Numeric occurrence / I2C context",
     "evidence_status": "no independent evidence recorded"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2822,6 +2879,7 @@
     "source_status": "CORRELATED",
     "evidence_status": "A15 case; numeric value may appear inside string"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2866,6 +2924,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Added from later working reference"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2903,6 +2962,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Added from later working reference"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2947,6 +3007,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Added from later working reference"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -2990,6 +3051,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Added from later working reference"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3033,6 +3095,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Added from later working reference"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3076,6 +3139,7 @@
     "source_status": "WORKFLOW",
     "evidence_status": "Capture full panic + last restore Checkpoint/Error"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3113,6 +3177,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Gist serial log (yarshure iboot DEVELOPMENT); not a numeric iBoot panic code"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3151,6 +3216,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Gist: 0x11010207 \"wifexited\"; 0x11060100 NVRAM access warning"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3188,6 +3254,7 @@
     "source_status": "SOURCE-DERIVED",
     "evidence_status": "Serial DEVELOPMENT log shows DCS Init + nvme Model/Serial/FTL"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3223,6 +3290,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3258,6 +3326,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3293,6 +3362,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3329,6 +3399,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3364,6 +3435,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3399,6 +3471,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3434,6 +3507,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3470,6 +3544,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3505,6 +3580,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3540,6 +3616,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3575,6 +3652,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3610,6 +3688,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3645,6 +3724,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3680,6 +3760,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3715,6 +3796,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3750,6 +3832,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3785,6 +3868,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3820,6 +3904,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3855,6 +3940,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3890,6 +3976,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3925,6 +4012,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3960,6 +4048,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -3995,6 +4084,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4030,6 +4120,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4065,6 +4156,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4100,6 +4192,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4135,6 +4228,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4170,6 +4264,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4205,6 +4300,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4240,6 +4336,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4275,6 +4372,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4310,6 +4408,7 @@
     "source_status": "Source-Claimed / Marked Confirmed",
     "evidence_status": "UNVERIFIED BY OUR LOG DATABASE"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4345,6 +4444,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4380,6 +4480,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4415,6 +4516,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4450,6 +4552,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4485,6 +4588,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4520,6 +4624,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4555,6 +4660,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4590,6 +4696,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4625,6 +4732,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4660,6 +4768,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4695,6 +4804,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4730,6 +4840,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4765,6 +4876,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4801,6 +4913,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4836,6 +4949,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4871,6 +4985,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4906,6 +5021,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4941,6 +5057,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -4976,6 +5093,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5011,6 +5129,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5046,6 +5165,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5081,6 +5201,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5116,6 +5237,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5151,6 +5273,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5186,6 +5309,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5221,6 +5345,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5256,6 +5381,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5291,6 +5417,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5326,6 +5453,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5361,6 +5489,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5396,6 +5525,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5431,6 +5561,7 @@
     "source_status": "Estimated / Candidate",
     "evidence_status": "UNVERIFIED"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5466,6 +5597,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5502,6 +5634,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5539,6 +5672,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5575,6 +5709,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5611,6 +5746,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5647,6 +5783,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5683,6 +5820,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5719,6 +5857,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5755,6 +5894,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5791,6 +5931,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5827,6 +5968,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5863,6 +6005,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5899,6 +6042,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5935,6 +6079,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -5971,6 +6116,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6007,6 +6153,7 @@
     "source_status": "Source: Confirmed",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6043,6 +6190,7 @@
     "source_status": "Source: Registry entry",
     "evidence_status": "registry entry only; not our case evidence"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6079,6 +6227,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6114,6 +6263,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6162,6 +6312,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6210,6 +6361,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6258,6 +6410,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6306,6 +6459,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6354,6 +6508,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6401,6 +6556,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6447,6 +6603,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6493,6 +6650,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6546,6 +6704,7 @@
     "repair_outcome": "Not supplied",
     "promotion_rule": "Need exact bus/address + repair/measurement evidence."
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6590,6 +6749,7 @@
      "CASE-IP14-245-001"
     ]
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6627,6 +6787,7 @@
     "source_status": "Integrated",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6664,6 +6825,7 @@
     "source_status": "Integrated",
     "evidence_status": null
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Master_Database_UPDATED.xlsx",
@@ -6700,6 +6862,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. DFU Restore 2. Check NAND impedance",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 2,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -6739,6 +6912,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Read Chip Info via UART/DFU cable to confirm SoC health before expensive repair",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 3,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -6776,6 +6960,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check USB2_DP/DN lines between Ace3 and SoC 2. Ensure PP1V8_AON and PP0V8_SOC_FIXED stability",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 4,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -6815,6 +7010,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check Board ID resistors BOARD_ID0/1/2 near SoC (especially after cleaning or heat work)",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 5,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -6852,6 +7058,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Perform full DFU Restore with latest iOS 2. Check NAND boot partitions for corruption",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 6,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -6891,6 +7108,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure stability of PP_VDD_SOC_S1 and PP0V8_SOC_FIXED 2. Check 24MHz crystal (used as reference for RNG)",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 7,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -6928,6 +7156,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect sensors 2. Check AVE rails",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 8,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -6967,6 +7206,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure PP_VDD_CPU_SRAM voltages around SoC 2. Check for CPU thermal damage / cracked SoC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 9,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7004,6 +7254,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check 24MHz crystal and surrounding caps for moisture/breakage 2. Measure output frequency with oscilloscope or replace crystal",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 10,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7043,6 +7304,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Verify RAM part number matches generation 2. Measure CA line impedance under RAM 3. Replace top RAM",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 11,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7080,6 +7352,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check filter caps on PP_VDDQ_DRAM 2. Reball top RAM and clean oxidation underneath",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 12,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7119,6 +7402,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Ensure no abnormal heat on CPU/RAM 2. Lift RAM, clean oxidation underneath, reball or replace",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 13,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7156,6 +7450,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Verify replacement RAM part matches board capacity/model 2. Reball or replace Upper RAM",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 14,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7195,6 +7500,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Cool RAM 2. Reball",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 15,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7232,6 +7548,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect power button flex and monitor restart stop 2. Measure impedance of BTN_HOLD_KEY line on board (should not be short)",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 16,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7271,6 +7598,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check PP_VDD_MAIN short 2. Inject voltage",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 17,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7308,6 +7646,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check PP_VDD_BOOST coils and caps 2. Test with genuine fully charged battery",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 18,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7347,6 +7696,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure LDOs around SoC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 19,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7384,6 +7744,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure VDD_BB",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 20,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7423,6 +7794,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect display flex and boot",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 21,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7460,6 +7842,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check SDA/SCL 1.8V 2. Isolate devices",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 22,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7499,6 +7892,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure VCCQ_NAND",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 23,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7536,6 +7940,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect charging flex and boot 2. Check ESD diodes 3. Measure SBU impedance",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 24,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7575,6 +7990,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure PP_VDD_MAIN stability 2. Check charging IC heat 3. Replace charging IC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 25,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7612,6 +8038,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Identify SID number in log to find responsible IC 2. Measure SPMI_CLK/DATA impedance 3. Reball or replace Sub-PMIC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 26,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7651,6 +8088,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check current sense resistor near battery connector 2. Measure BATT_SNS_P and BATT_SNS_N impedance",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 27,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7688,6 +8136,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Clean Type-C port under microscope 2. Measure CC1/CC2 impedance without charging flex",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 28,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7727,6 +8186,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure D+ and D- impedance 2. Check charging flex and protection filter",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 29,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7764,6 +8234,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check SuperSpeed caps near Ace3 or charging connector 2. Measure Retimer power supply",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 30,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7803,6 +8284,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Test with genuine trusted battery without Tag-on flex 2. Check SWI line and protection resistors near connector",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 31,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7840,6 +8332,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Inspect with thermal camera during boot attempt to find heating cap 2. Measure precise diode values on power rails",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 32,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7879,6 +8382,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure impedance of CC1/CC2 lines and PP5V0_VCONN line 2. Clean Type-C socket or replace charging flex",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 33,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7916,6 +8430,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect rear wireless charging flex and monitor boot 2. Check caps around wireless charging IC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 34,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -7955,6 +8480,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Isolate BB",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 35,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -7992,6 +8528,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure impedance and caps on PP_VDD_ANE line around SoC (U2000)",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 36,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8031,6 +8578,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure impedance of GPU power coils 2. Ensure no short in GPU caps around CPU",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 37,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8068,6 +8626,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Test with genuine pulled display 2. Check MIPI_DSI lines and display connector",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 38,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8107,6 +8676,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check series coupling caps between Ace3 and charging connector 2. Check AUX_P/N lines",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 39,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8144,6 +8724,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Full Restore 2. Replace NAND",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 40,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8183,6 +8774,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check SEP rails 2. Restore",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 41,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8220,6 +8822,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Full DFU Restore latest iOS 2. Ensure RPMB/Boot properly initialized",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 42,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8259,6 +8872,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check series coupling caps on PCIe 2. Ensure no lifted pads on NAND/baseband",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 43,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8296,6 +8920,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure voltage and impedance of PP_VDD_SEP 2. Check filter caps",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 45,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8335,6 +8970,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Reball PoP RAM 2. Full DFU Restore",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 46,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8372,6 +9018,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check SEP_SPI lines and NFC/SE power (PP1V8_SE) 2. Ensure no short in E85 circuit",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 47,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8411,6 +9068,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Full restore 2. Check NAND health",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 48,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8448,6 +9116,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Reset NVRAM via diagnostic tool 2. DFU Restore to rebuild NAND partitions",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 49,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8487,6 +9166,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect all sensors",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 50,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8524,6 +9214,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect button flex",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 51,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8563,6 +9264,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect camera flexes",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 52,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8600,6 +9312,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect LiDAR and rear cameras and monitor UART 2. Check camera connectors for moisture",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 53,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8639,6 +9362,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure WiFi power",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 54,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8676,6 +9410,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect display and check UART",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 55,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8715,6 +9460,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check AUX_P / AUX_N and SBU1/2 lines connected to Ace3 and display processor",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 56,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8752,6 +9508,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Try trusted genuine display 2. Measure TOUCH_SPI lines impedance on display connector",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 57,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8791,6 +9558,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect NFC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 58,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8828,6 +9606,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect wireless charging flex and monitor log 2. Check wireless charging connector impedance",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 59,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8867,6 +9656,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect entire front camera and FaceID flex and monitor UART 2. Check front connector",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 60,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8904,6 +9704,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure impedance around audio ICs 2. Remove IC that draws current",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 61,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -8943,6 +9754,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect bottom Taptic flex and try boot 2. Measure impedance around Taptic IC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 62,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -8980,6 +9802,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect Camera Control Flex and try boot 2. Check protection diodes",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 63,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -9019,6 +9852,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect Action/Volume flex and try boot 2. Measure connector impedance",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 64,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9056,6 +9900,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect rear main camera and monitor boot 2. Check camera supply rails (PP2V8_CAM, PP1V8_CAM)",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 65,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -9095,6 +9950,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check coil and caps of PP5V0_USB_HOST near Ace3 chip 2. Replace Ace3 if 5V output fails",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 66,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9132,6 +9998,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect sensor flex",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 67,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -9171,6 +10048,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect charging flex and try boot 2. Replace flex with genuine one",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 68,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9208,6 +10096,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect rear flash flex and top speaker flex alternately and monitor UART message stop",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 69,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -9247,6 +10146,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect rear cameras and wireless charging flex alternately and monitor error disappearance 2. Check camera connector",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 70,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9284,6 +10194,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect lower charging flex and upper speaker flex alternately 2. Measure DMIC line impedance",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 71,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -9323,6 +10244,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Isolate U1",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 72,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9360,6 +10292,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure impedance of RF supply lines 2. Separate boards and identify current-drawing IC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 73,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -9399,6 +10342,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Measure PP_1V8_ESIM voltage in lower board 2. Check eSIM IC soldering",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 74,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9436,6 +10390,17 @@
    "status": {
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Check satellite circuit supply lines in lower board after separating layers",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 75,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
    },
    "sources": [
     {
@@ -9475,6 +10440,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Disconnect mmWave antenna flexes and try boot 2. Measure mmWave power line impedance in lower board",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 76,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9513,6 +10489,17 @@
     "source_status": "UART string table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_steps",
+    "steps": "1. Reball/resolder sandwich interposer 2. Check BB_DRAM and baseband rails in lower board",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_UART_Panic_Strings",
+     "row": 77,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Steps"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9548,6 +10535,17 @@
    "status": {
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check baseband power rails (BB_PMU), reball BB or interposer, verify BB firmware",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 2,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
    },
    "sources": [
     {
@@ -9585,6 +10583,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check NAND power rails (VCC/VCCQ), inspect PCIe coupling caps, reball/replace NAND",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 3,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9619,6 +10628,17 @@
    "status": {
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Inspect Type-C flex & CC1/CC2/DP/DN lines, check Ace3 power, replace Ace3 IC",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 4,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
    },
    "sources": [
     {
@@ -9655,6 +10675,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Disconnect display and test UART log, measure display power rails & connector diode values",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 5,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9690,6 +10721,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check board NTC resistors/varistors and flex thermal lines (TG0B / TG0V / SOCD)",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 6,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9724,6 +10766,17 @@
    "status": {
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Disconnect external sensor flexes one by one, measure PP_VDD_AOP and AOP_I2C lines",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 7,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
    },
    "sources": [
     {
@@ -9761,6 +10814,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check PP_VDD_SEP rail around SoC, attempt DFU Restore, check NAND SEP partition",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 8,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9796,6 +10860,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Measure impedance around audio ICs, isolate shorted speaker amplifier on PP_VDD_MAIN",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 9,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9830,6 +10905,17 @@
    "status": {
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check PMIC power-up sequence, inspect Buck/LDO outputs for shorts, check SPMI lines",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 10,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
    },
    "sources": [
     {
@@ -9867,6 +10953,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check SoC fixed LDOs & SRAM rails, inspect for board flex/drop damage, CPU/RAM reball",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 11,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9901,6 +10998,17 @@
    "status": {
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check NAND rails & PCIe link, lift NAND and verify pad diode readings, reball/replace NAND",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 12,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
    },
    "sources": [
     {
@@ -9938,6 +11046,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Measure Wi-Fi supply rails, check for short around Wi-Fi IC, reball or replace module",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 13,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -9973,6 +11092,17 @@
    "status": {
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Disconnect all cameras and LiDAR flex, test boot progression, check camera PMU rails",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 14,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
    },
    "sources": [
     {
@@ -10010,6 +11140,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Test with known-good genuine battery, inspect battery connector pins & SWI trace",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 15,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -10045,6 +11186,17 @@
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
    },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Replace charging port flex with original part, check CC1/CC2 and SBU lines on board",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 16,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
+   },
    "sources": [
     {
      "file": "iboot panic 15:16:17.xlsx",
@@ -10079,6 +11231,17 @@
    "status": {
     "source_status": "numeric code table",
     "evidence_status": "engineering reference; no case evidence"
+   },
+   "repair": {
+    "kind": "diagnostic_and_repair_action",
+    "steps": "Check DRAM power rails, reball Upper RAM (PoP) or SoC interface (equivalent to DRAM wdog)",
+    "source": {
+     "file": "iboot panic 15:16:17.xlsx",
+     "sheet": "iBoot_Numeric_Codes_And_Rules",
+     "row": 17,
+     "column": "G",
+     "header": "Practical Diagnostic & Repair Action"
+    }
    },
    "sources": [
     {
@@ -10116,6 +11279,7 @@
     "source_status": "registry cross-reference",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Scientific_Reference.docx",
@@ -10158,6 +11322,7 @@
     "source_status": "HEX/DEC verification table",
     "evidence_status": "registry only"
    },
+   "repair": null,
    "sources": [
     {
      "file": "iBoot_Panic_Scientific_Reference.docx",

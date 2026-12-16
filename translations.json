@@ -14479,6 +14479,114 @@
       "es": "En DFU el teléfono responde a peticiones DFU, no a comandos de iBoot. Esto no es UART ni syscfg: desde aquí no se llega a la consola serie del teléfono.",
       "pt": "Em DFU o telefone responde a solicitações DFU, não a comandos do iBoot. Isto não é UART nem syscfg: daqui não se chega ao console serial do telefone.",
       "vi": "Ở DFU điện thoại trả lời yêu cầu DFU, không phải lệnh iBoot. Đây không phải UART và không phải syscfg: từ đây không tới được console nối tiếp của điện thoại."
+    },
+    "Модель по плате": {
+      "ru": "Модель по плате",
+      "en": "Model from the board",
+      "zh": "按主板推断的型号",
+      "ar": "الطراز حسب اللوحة",
+      "es": "Modelo según la placa",
+      "pt": "Modelo pela placa",
+      "vi": "Mẫu máy theo bo mạch"
+    },
+    "Чип по таблице": {
+      "ru": "Чип по таблице",
+      "en": "Chip from the table",
+      "zh": "表中的芯片",
+      "ar": "الشريحة حسب الجدول",
+      "es": "Chip según la tabla",
+      "pt": "Chip pela tabela",
+      "vi": "Chip theo bảng"
+    },
+    "Паника iBoot: загрузчик напечатал это до запуска iOS. Ядра, строки паники и списка расширений в таком отчёте нет.": {
+      "ru": "Паника iBoot: загрузчик напечатал это до запуска iOS. Ядра, строки паники и списка расширений в таком отчёте нет.",
+      "en": "iBoot panic: the bootloader printed this before iOS started. There is no kernel, no panic string and no kext list in this report.",
+      "zh": "iBoot 崩溃：这是引导加载程序在 iOS 启动前打印的。此报告中没有内核、没有崩溃字符串，也没有内核扩展列表。",
+      "ar": "ذعر iBoot: طُبع هذا بواسطة محمّل الإقلاع قبل بدء iOS. لا يوجد في هذا التقرير نواة ولا نص ذعر ولا قائمة امتدادات.",
+      "es": "Pánico de iBoot: lo imprimió el cargador de arranque antes de que iOS se iniciara. En este informe no hay núcleo, ni texto de pánico, ni lista de extensiones.",
+      "pt": "Pânico do iBoot: foi impresso pelo carregador de inicialização antes de o iOS iniciar. Este relatório não tem kernel, nem texto de pânico, nem lista de extensões.",
+      "vi": "Panic iBoot: trình nạp khởi động in ra trước khi iOS chạy. Báo cáo này không có nhân, không có chuỗi panic và không có danh sách kext."
+    },
+    "Этот текст не похож ни на панику iBoot, ни на панику iOS: в нём нет строки «iBoot Panic» и нет строки «panic(cpu …)». Из него ничего не прочитано.": {
+      "ru": "Этот текст не похож ни на панику iBoot, ни на панику iOS: в нём нет строки «iBoot Panic» и нет строки «panic(cpu …)». Из него ничего не прочитано.",
+      "en": "This text is neither an iBoot panic nor an iOS panic: it has no \"iBoot Panic\" line and no \"panic(cpu …)\" line. Nothing was read from it.",
+      "zh": "这段文本既不是 iBoot 崩溃，也不是 iOS 崩溃：其中没有 \"iBoot Panic\" 行，也没有 \"panic(cpu …)\" 行。没有从其中读取任何内容。",
+      "ar": "هذا النص ليس ذعر iBoot ولا ذعر iOS: لا يحتوي على سطر \"iBoot Panic\" ولا على سطر \"panic(cpu …)\". لم يُقرأ منه شيء.",
+      "es": "Este texto no es un pánico de iBoot ni un pánico de iOS: no tiene línea \"iBoot Panic\" ni línea \"panic(cpu …)\". No se leyó nada de él.",
+      "pt": "Este texto não é um pânico do iBoot nem um pânico do iOS: não tem linha \"iBoot Panic\" nem linha \"panic(cpu …)\". Nada foi lido dele.",
+      "vi": "Văn bản này không phải panic iBoot cũng không phải panic iOS: không có dòng \"iBoot Panic\" và không có dòng \"panic(cpu …)\". Không đọc được gì từ nó."
+    },
+    "Ревизия платы": {
+      "ru": "Ревизия платы",
+      "en": "Board revision",
+      "zh": "主板版本",
+      "ar": "إصدار اللوحة",
+      "es": "Revisión de placa",
+      "pt": "Revisão da placa",
+      "vi": "Bản sửa bo mạch"
+    },
+    "Ревизия чипа": {
+      "ru": "Ревизия чипа",
+      "en": "Chip revision",
+      "zh": "芯片版本",
+      "ar": "إصدار الشريحة",
+      "es": "Revisión del chip",
+      "pt": "Revisão do chip",
+      "vi": "Bản sửa chip"
+    },
+    "Стиль сборки": {
+      "ru": "Стиль сборки",
+      "en": "Build style",
+      "zh": "构建类型",
+      "ar": "نمط البناء",
+      "es": "Tipo de compilación",
+      "pt": "Estilo da compilação",
+      "vi": "Kiểu bản dựng"
+    },
+    "Код паники": {
+      "ru": "Код паники",
+      "en": "Panic code",
+      "zh": "崩溃代码",
+      "ar": "رمز الذعر",
+      "es": "Código de pánico",
+      "pt": "Código de pânico",
+      "vi": "Mã panic"
+    },
+    "В таблице устройства этой платы нет, поэтому модель по ней не названа.": {
+      "ru": "В таблице устройства этой платы нет, поэтому модель по ней не названа.",
+      "en": "The device table has no entry for this board, so no model is named from it.",
+      "zh": "设备表中没有这块主板，因此没有据此给出型号。",
+      "ar": "لا يوجد في جدول الأجهزة مدخل لهذه اللوحة، لذلك لم يُذكر أي طراز بناءً عليها.",
+      "es": "La tabla de dispositivos no tiene esta placa, así que no se nombra ningún modelo a partir de ella.",
+      "pt": "A tabela de dispositivos não tem esta placa, então nenhum modelo é nomeado a partir dela.",
+      "vi": "Bảng thiết bị không có bo mạch này, nên không nêu tên mẫu máy từ nó."
+    },
+    "Поля не согласуются: {fields}. Каждое значение показано как пришло, ни одно не выбрано верным.": {
+      "ru": "Поля не согласуются: {fields}. Каждое значение показано как пришло, ни одно не выбрано верным.",
+      "en": "These fields do not agree: {fields}. Every value is shown as it arrived; none is treated as the right one.",
+      "zh": "这些字段不一致：{fields}。每个值都按原样显示，没有一个被认定为正确。",
+      "ar": "هذه الحقول غير متوافقة: {fields}. كل قيمة معروضة كما وصلت، ولا واحدة منها اعتُبرت الصحيحة.",
+      "es": "Estos campos no coinciden: {fields}. Cada valor se muestra tal como llegó; ninguno se toma como el correcto.",
+      "pt": "Estes campos não concordam: {fields}. Cada valor é mostrado como chegou; nenhum é tratado como o correto.",
+      "vi": "Các trường này không khớp: {fields}. Mỗi giá trị được hiển thị như khi nhận; không giá trị nào được coi là đúng."
+    },
+    "Адреса из стека": {
+      "ru": "Адреса из стека",
+      "en": "Addresses from the stack",
+      "zh": "栈中的地址",
+      "ar": "عناوين من المكدس",
+      "es": "Direcciones de la pila",
+      "pt": "Endereços da pilha",
+      "vi": "Địa chỉ từ ngăn xếp"
+    },
+    "Адрес называет функцию только с таблицей символов для этой самой сборки. Причины по адресу здесь нет.": {
+      "ru": "Адрес называет функцию только с таблицей символов для этой самой сборки. Причины по адресу здесь нет.",
+      "en": "An address names a function only with the symbol table for this exact build. No cause is read from an address here.",
+      "zh": "只有配合这次构建的符号表，地址才能对应到函数。这里不从地址推断原因。",
+      "ar": "لا يدل العنوان على دالة إلا مع جدول الرموز لهذا البناء بالتحديد. ولا يُستنتج سبب من العنوان هنا.",
+      "es": "Una dirección nombra una función solo con la tabla de símbolos de esta compilación exacta. Aquí no se deduce ninguna causa de una dirección.",
+      "pt": "Um endereço nomeia uma função apenas com a tabela de símbolos desta compilação exata. Aqui nenhuma causa é deduzida de um endereço.",
+      "vi": "Địa chỉ chỉ cho biết hàm khi có bảng ký hiệu của đúng bản dựng này. Ở đây không suy ra nguyên nhân từ địa chỉ."
     }
   }
 }

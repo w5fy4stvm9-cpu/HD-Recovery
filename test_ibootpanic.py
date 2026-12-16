@@ -145,3 +145,41 @@ class StacktraceVerbatim(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ThroughTheApp(unittest.TestCase):
+    """The panel reads all three formats through one path, the same one a file takes."""
+
+    def setUp(self):
+        import app
+        self.app = app
+        self.studio = app.Studio()
+
+    def _reader(self, text):
+        self.studio.panic_paste(text)
+        return self.studio.state()['panic_reader']
+
+    def test_an_iboot_block_is_read_as_iboot_with_its_fields(self):
+        reader = self._reader(IBOOT_13)
+        self.assertEqual(reader['format'], 'iboot')
+        self.assertEqual(reader['iboot']['identifiers']['Board'], 'd17ap')
+        self.assertEqual(reader['iboot']['identifiers']['Chip'], '8110')
+        self.assertEqual(reader['iboot']['code_dec'], 411)
+        self.assertTrue(reader['blob'].startswith('iBoot Panic :: 34b4db11417aa37:411'))
+
+    def test_an_ios_panic_is_still_read_as_ios_with_its_own_fields(self):
+        reader = self._reader(IOS)
+        self.assertEqual(reader['format'], 'ios')
+        self.assertEqual(str(reader['cpu']), '2')
+        self.assertTrue(reader['fields']['os_version'])
+
+    def test_a_log_of_neither_shape_is_kept_as_text_and_read_as_nothing(self):
+        reader = self._reader('plain console noise\n')
+        self.assertEqual(reader['format'], 'neither')
+        self.assertIsNone(reader['iboot'])
+        self.assertIn('plain console noise', reader['blob'])
+        self.assertFalse(reader['codes'])
+
+    def test_the_saved_text_is_the_text_that_was_pasted(self):
+        reader = self._reader(IBOOT_XS)
+        self.assertEqual(reader['blob'].strip().splitlines()[-1], '0xffffff800f5d8760')

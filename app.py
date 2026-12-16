@@ -19,6 +19,7 @@ import diagnostics
 import gauge
 import iornodes
 import flashfix
+import ibootpanic
 import panicread
 import serialport
 import iboot
@@ -150,7 +151,7 @@ class Studio:
             # Opening the report is the whole action: the file is read and shown, and a file
             # with fields missing says which ones rather than showing a blank card.
             try:
-                reader=panicread.read(p)
+                reader=self._panic_read(path=p)
             except OSError as error:
                 with self._lock:self._panic_reader={'state':'failed','message':str(error)[:300]}
                 return {'ok':True}
@@ -825,6 +826,28 @@ class Studio:
         rows = panicread.listing(reports)
         return {'rows': rows, 'count': len(reports), 'folder': str(Path(files[0]).parent) if files else ''}
 
+    def _panic_read(self, text=None, path=None):
+        """Read a panic report in whichever format it is in, and say which one.
+
+        Three formats reach this panel: an iBoot panic (the bootloader, before iOS
+        exists), an iOS panic (the kernel), and text that is neither. The format is
+        decided from the log's own literals; nothing is reshaped to fit a reader.
+        """
+        raw = Path(path).read_text(encoding='utf-8', errors='replace') if path else (text or '')
+        name = Path(path).name if path else ''
+        verdict = ibootpanic.read(raw)
+        if verdict['format'] == 'iboot':
+            return {'state': 'ok', 'format': 'iboot', 'name': name, 'pasted': not path,
+                    'iboot': verdict['iboot'], 'note': verdict['note'], 'blob': raw,
+                    'fields': {}, 'kexts': [], 'codes': [], 'verdict': None}
+        if verdict['format'] == 'neither':
+            return {'state': 'ok', 'format': 'neither', 'name': name, 'pasted': not path,
+                    'note': verdict['note'], 'blob': raw, 'iboot': None,
+                    'fields': {}, 'kexts': [], 'codes': [], 'verdict': None}
+        reader = panicread.read(path) if path else panicread.with_summary(panicread.read_text(raw))
+        reader['format'] = 'ios'
+        return reader
+
     def panic_refresh(self):
         """Read the phone's crash folder now, and rebuild the list from what came back.
 
@@ -851,7 +874,7 @@ class Studio:
         """Open one report from the pulled folder by its file name."""
         for path in self._panic_files:
             if Path(path).name == name:
-                reader = panicread.read(path)
+                reader = self._panic_read(path=path)
                 reader['state'] = 'ok'
                 with self._lock:
                     self._panic_reader = reader
@@ -880,7 +903,7 @@ class Studio:
         if not text:
             return {'ok': False, 'error': self._tr('Вставьте текст отчёта.')}
         try:
-            reader = panicread.with_summary(panicread.read_text(text))
+            reader = self._panic_read(text=text)
         except Exception as error:  # noqa: BLE001 - the message is shown to the technician
             return {'ok': False, 'error': str(error)[:300]}
         reader['state'] = 'ok'

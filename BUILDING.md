@@ -55,3 +55,17 @@ The app and installer are not Authenticode-signed unless the author separately s
 - Original manual engine commits: idevicerestore `60192e97f87d1bbab5c493684e0a245b0966363f`, libtatsu `5be0a015d293fe942833ea4bf5d14d98e539fd4f`, libirecovery `d767ca577ad4bc365570a7ef079c8d9a8ab03baa`, libimobiledevice `a7c6a134fec64be56bf689032d0487f728e22d84`. Optional Apps-page tool: ideviceinstaller 1.2.0 `1762d5f12fc590b48877aac644ba3bccb72f33f9` (GPL-2.0, built on the user's computer by build_engine.sh, not bundled).
 - Original 3SENN patch revision is not yet fixed: the build script records the commit and checks applicability, but upstream may change. Record the original local repository commit and patch SHA256 before public distribution, then pin and validate it. MSYS2 and pip package versions may change; `build-dependencies.txt` records the installed Python dependencies. No guarantee of reproducible native builds yet.
 - Build collects third-party license notices. Review licenses and distribution rights (including all bundled dependencies and Inno Setup). The proprietary licence for the original HD Recovery application files is in LICENSE; it is not an open-source licence and the source stays private. Do not imply ownership of third-party code or use an unverified publisher certificate.
+
+## Паника iBoot: справочник / The iBoot panic reference
+
+`iboot_panic_reference.json` is data beside the tool, loaded at start and never code. `ibootref.py` reads it: the key is the decimal panic code plus the layer the block came from, every meaning of a code is shown, model-bound records are shown as cases and never as a meaning, and a repair step is shown only on the candidate line whose own record carries one. With the file absent the lookup is inert and the page says that no reference is installed.
+
+The dataset is generated, not hand-edited. To regenerate it after the workbooks change:
+
+```
+pip install openpyxl python-docx
+cd <directory holding iBoot_Panic_Master_Database_UPDATED.xlsx, iboot panic 15:16:17.xlsx, iBoot_Panic_Scientific_Reference.docx>
+python3 build_reference.py          # writes iboot-panic-reference.json
+```
+
+The generator reads the three workbooks by file name and writes one JSON. Copy the result to `iboot_panic_reference.json` beside the tool, then run `python3 -m unittest test_ibootref` to re-check the counts (243 records: 140 numeric, 98 signature, 5 case; 92 records carry repair steps, 151 carry none).

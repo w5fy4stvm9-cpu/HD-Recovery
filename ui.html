@@ -1348,6 +1348,66 @@ function renderPower(s){
     [[T('Свободно'),fmtGB(free)||na],[T('Общее'),fmtGB(total)||na],[T('Подробнее'),T('Вычислено из двух значений')]]));
 }
 
+function renderPanicFormat(box,r){
+  const sig=JSON.stringify([r.format,r.name,r.pasted,r.iboot,r.blob]);
+  if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
+  const b=r.iboot||{};
+  const note=document.createElement('div');note.className='notice';
+  note.textContent=r.format==='iboot'
+    ? T('Паника iBoot: загрузчик напечатал это до запуска iOS. Ядра, строки паники и списка расширений в таком отчёте нет.')
+    : T('Этот текст не похож ни на панику iBoot, ни на панику iOS: в нём нет строки «iBoot Panic» и нет строки «panic(cpu …)». Из него ничего не прочитано.');
+  box.append(note);
+  if(r.format==='iboot'){
+    const ids=b.identifiers||{};
+    const rows=[];
+    const add=(k,v)=>{if(v)rows.push([k,v])};
+    add('Файл',r.pasted?T('Вставленный текст'):r.name);
+    add('Плата',ids['Board']);add('Ревизия платы',ids['Board rev']);
+    add('Чип',ids['Chip']);add('Ревизия чипа',ids['Chip rev']);
+    add('Сборка',ids['Build']||ids['Build tag']);add('Стиль сборки',ids['Build style']);
+    add('UUID',ids['UUID']);add('Серийный номер',ids['SRNM']);add('ECID',ids['ECID']);
+    if(b.code_dec!==null&&b.code_dec!==undefined)add('Код паники',String(b.code_dec)+(b.code_hex?' ('+b.code_hex+')':''));
+    if(b.signature)add('Подпись',b.signature);
+    /* Each reading says which field it came from. The board names a model and the chip
+       field names a SoC, and when those two disagree the panel must not print them as
+       one line: that would be the resolution the rule forbids. */
+    if((b.products||[]).length){
+      const names=b.products.map(p=>p.marketing?p.marketing+' ('+p.product_type+')':p.product_type);
+      add('Модель по плате',names.join(' · '));
+    } else add('Модель по плате',T('В таблице устройства этой платы нет, поэтому модель по ней не названа.'));
+    if(b.chip_name)add('Чип по таблице',b.chip_name);
+    const table=document.createElement('div');table.className='device-facts';
+    for(const [label,value] of rows){const line=document.createElement('div');line.className='fact';
+      const k=document.createElement('span');k.className='fact-k';k.textContent=T(label);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';v.textContent=value;line.append(k,v);table.append(line)}
+    box.append(table);
+    if((b.conflicts||[]).length){
+      const fields=[];for(const c of b.conflicts)for(const f of (c.fields||[]))if(!fields.includes(f))fields.push(f);
+      const line=document.createElement('div');line.className='notice';
+      line.textContent=T('Поля не согласуются: {fields}. Каждое значение показано как пришло, ни одно не выбрано верным.').replace('{fields}',fields.join(' · '));
+      box.append(line);
+    }
+    const st=b.stacktrace||[];
+    if(st.length){
+      const l=document.createElement('div');l.className='small';l.style.margin='14px 0 6px';
+      l.textContent=T('Адреса из стека');box.append(l);
+      const addr=document.createElement('pre');addr.className='utility-result';addr.dir='ltr';
+      addr.textContent=st.map(row=>row.text).join('\n');box.append(addr);
+      const caveat=document.createElement('div');caveat.className='small';
+      caveat.textContent=T('Адрес называет функцию только с таблицей символов для этой самой сборки. Причины по адресу здесь нет.');
+      box.append(caveat);
+    }
+  }
+  const rawLabel=document.createElement('div');rawLabel.className='small';rawLabel.style.margin='14px 0 6px';
+  rawLabel.textContent=T('Текст отчёта как есть');box.append(rawLabel);
+  const bar=document.createElement('div');bar.className='row';bar.style.flexWrap='wrap';bar.style.margin='8px 0';
+  const pre=document.createElement('pre');pre.className='utility-result';pre.dir='ltr';pre.textContent=r.blob||'';
+  const copy=document.createElement('button');copy.textContent=T('Копировать текст');
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.blob||'');copy.textContent=T('Скопировано')}catch(e){const sel=document.getSelection();const range=document.createRange();range.selectNodeContents(pre);sel.removeAllRanges();sel.addRange(range)}};
+  const save=document.createElement('button');save.textContent=T('Сохранить текст');
+  save.onclick=()=>call('panic_save');
+  bar.append(copy,save);box.append(bar);box.append(pre);
+}
 function renderPanicReader(s){
   const box=document.querySelector('[data-panic-reader]');if(!box)return;
   const r=s&&s.panic_reader;
@@ -1355,7 +1415,8 @@ function renderPanicReader(s){
     const n=document.createElement('div');n.className='small';n.textContent=T('Отчёт не выбран.');box.append(n);return}
   if(r.state!=='ok'){const sig='fail:'+(r.message||'');if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
     const n=document.createElement('div');n.className='notice';n.textContent=r.message||T('Не удалось прочитать отчёт.');box.append(n);return}
-  const sig=JSON.stringify([r.name,r.cpu,r.caller,r.panic_message,r.fields,r.panicked_task,r.panicked_thread,r.kexts,r.verdict,r.action,r.pasted,r.codes]);
+  if(r.format==='iboot'||r.format==='neither'){renderPanicFormat(box,r);return}
+  const sig=JSON.stringify([r.format,r.name,r.cpu,r.caller,r.panic_message,r.fields,r.panicked_task,r.panicked_thread,r.kexts,r.verdict,r.action,r.pasted,r.codes]);
   if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
   const absent=T('В файле этого нет');
   const rows=[];

@@ -140,9 +140,13 @@ def _candidate(record):
         'source_status': status.get('source_status', ''),
         'evidence_status': status.get('evidence_status', ''),
         'conflict_group': record.get('conflict_group'),
-        # A record carries a repair step only when the source gave one; there is
-        # no generic step to fall back on.
-        'steps': claim.get('steps') or claim.get('repair') or None,
+        # A repair step belongs to the RECORD, never to the code. Code 79 has two
+        # records: the master's 79 NAND ERROR with no steps, and the 15:16 baseband
+        # reading with baseband steps. Printing steps beside "code 79" would put a
+        # baseband repair under a NAND reading, so a candidate shows only what its
+        # own record carries, with that record's source.
+        'repair': record.get('repair') or None,
+        'steps': (record.get('repair') or {}).get('steps'),
     }
 
 

@@ -113,6 +113,39 @@ class CasesAreNotCauses(unittest.TestCase):
                 self.assertNotIn(case['id'], ids)
 
 
+class StepsBelongToTheRecord(unittest.TestCase):
+    def test_the_dataset_carries_steps_on_the_records_that_have_them(self):
+        records = ibootref.load()['records']
+        self.assertEqual(sum(1 for r in records if r.get('repair')), 92)
+        self.assertEqual(sum(1 for r in records if not r.get('repair')), 151)
+
+    def test_code_79_keeps_its_two_meanings_and_only_one_carries_steps(self):
+        # The case the technician named: a NAND reading with no steps and a baseband
+        # reading with baseband steps, on the same decimal code.
+        result = ibootref.lookup(79, layer='iBoot')
+        by_label = {c['label']: c for c in result['candidates']}
+        nand = by_label['79 NAND ERROR']
+        baseband = by_label['Baseband / Modem communication failure']
+        self.assertIsNone(nand['steps'])
+        self.assertTrue(baseband['steps'])
+        self.assertIn('baseband', baseband['steps'].lower())
+        # The step never appears on the sibling candidate.
+        self.assertNotIn('baseband', (nand['steps'] or '').lower())
+
+    def test_a_step_cites_the_cell_it_came_from(self):
+        result = ibootref.lookup(79, layer='iBoot')
+        baseband = [c for c in result['candidates'] if c['steps']][0]
+        source = baseband['repair']['source']
+        self.assertEqual(source['file'], 'iboot panic 15:16:17.xlsx')
+        self.assertTrue(source['sheet'] and source['row'] and source['column'])
+        self.assertEqual(baseband['repair']['kind'], 'diagnostic_and_repair_action')
+
+    def test_a_candidate_without_steps_gets_no_generic_one(self):
+        for candidate in ibootref.lookup(224)['candidates']:
+            if candidate['repair'] is None:
+                self.assertIsNone(candidate['steps'])
+
+
 class AMissSaysSo(unittest.TestCase):
     def test_a_code_no_file_carries_is_not_in_reference(self):
         result = ibootref.lookup(987654)
