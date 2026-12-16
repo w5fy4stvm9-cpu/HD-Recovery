@@ -1037,7 +1037,13 @@ class Studio:
         The text comes from the page, because the clipboard belongs to the window with the
         focus; this side decides what kind it is and which parser reads it.
         """
-        raw = '' if text is None else str(text)
+        if text is None:
+            # The page could not read the clipboard at all, which is not the same as an empty
+            # one and must not be reported as empty.
+            with self._lock:
+                self._paste = {'kind': 'unreadable', 'label': pasted.LABELS['unreadable']}
+            return {'ok': False, 'kind': 'unreadable'}
+        raw = str(text)
         if not raw.strip():
             with self._lock:
                 self._paste = {'kind': 'empty', 'label': pasted.LABELS['empty']}

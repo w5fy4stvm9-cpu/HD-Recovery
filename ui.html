@@ -369,8 +369,9 @@ function sendIboot(){const f=document.getElementById('iboot-line');if(!f)return;
 
 const staticNodes=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode,p=n.parentElement,k=n.textContent.trim();if(k&&dictionary[k]&&!p.closest('script,style,[data-val],[data-path],#heading,#subheading,#top-label,#agreement-copy,[data-console],#found'))staticNodes.push([n,k]);}
 function setLanguage(l){const meta=LANGUAGES.find(x=>x.code===l);if(!meta)return;language=l;document.querySelectorAll('[data-key]').forEach(el=>{el.textContent=T(el.dataset.key)});document.documentElement.lang=meta.lang||l;document.documentElement.dir=meta.dir||'ltr';staticNodes.forEach(([n,k])=>{n.textContent=T(k)});document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=T(e.dataset.placeholder));document.querySelectorAll('[data-paste-btn]').forEach(b=>b.onclick=async()=>{
-  let text='';
-  try{text=await navigator.clipboard.readText()}catch(e){text=''}
+  let text=null;
+  try{text=await navigator.clipboard.readText()}catch(e){text=null}
+  if(text===null){await call('paste_check');return}
   await call('paste_check',text)});
 document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===l)));if(window.__langPick)window.__langPick.sync(l);document.querySelectorAll('.side .risk').forEach(w=>{if(w.dataset.k)w.textContent=T(w.dataset.k)});page(currentPage);backupSignature='';exportSignature='';panicSignature='';loadBackupTypes(true);if(state){logSignature='';render({...state,lines:[]})}}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=async()=>{if(agreement.open)return;languageLoaded=true;try{await api()?.set_language(b.dataset.lang)}catch(e){console.error(e)}setLanguage(b.dataset.lang)});
@@ -532,6 +533,8 @@ function renderPaste(s){
   const line=(label,value)=>{const d=document.createElement('div');d.className='paste-line';
     const k=document.createElement('span');k.textContent=label;
     const v=document.createElement('bdi');v.dir='auto';v.textContent=value;d.append(k,v);box.append(d)};
+  const sentence=(text)=>{const d=document.createElement('div');d.className='small';
+    const b=document.createElement('bdi');b.dir='auto';b.textContent=text;d.append(b);box.append(d)};
   const head=document.createElement('div');head.className='paste-head';
   head.textContent=T('Что прочитано: {kind}').replace('{kind}',T(paste.label||'Текст не распознан'));
   box.append(head);
@@ -539,16 +542,18 @@ function renderPaste(s){
     n.textContent=T('Буфер пуст: скопируйте отчёт в другой программе и нажмите снова.');box.append(n);return}
   if(paste.kind==='unknown'){const n=document.createElement('div');n.className='small';
     n.textContent=T('Текст не распознан: это не отчёт паники и не журнал восстановления.');box.append(n);return}
+  if(paste.kind==='unreadable'){const n=document.createElement('div');n.className='small';
+    n.textContent=T('Не удалось прочитать буфер обмена. Скопируйте отчёт и нажмите ещё раз, или вставьте его в поле на странице журнала.');box.append(n);return}
   const p=paste.panic;
   if(p){
     if(p.product||p.build)line(T('Сборка'),[p.product,p.build].filter(Boolean).join(' · '));
     if(p.reason){const n=document.createElement('div');n.className='small paste-reason';
       const b=document.createElement('bdi');b.dir='auto';b.textContent=p.reason;n.append(b);box.append(n)}
-    if(p.kexts)line(T('Расширения ядра: {n}').split('{n}')[0].trim(),String(p.kexts));
+    if(p.kexts)sentence(T('Расширения ядра: {n}').replace('{n}',String(p.kexts)));
     return}
   const l=paste.log;
   if(l){
-    line('',T('Строк: {n} · шагов: {m}').replace('{n}',String(l.lines||0)).replace('{m}',String(l.stages||0)));
+    sentence(T('Строк: {n} · шагов: {m}').replace('{n}',String(l.lines||0)).replace('{m}',String(l.stages||0)));
     if(l.stopped)line(T('Остановился на'),String(l.stopped));
     return}
 }

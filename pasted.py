@@ -15,7 +15,7 @@ import re
 import logcheck
 import panicread
 
-KINDS = ('panic-ips', 'panic-text', 'flash-log', 'unknown', 'empty')
+KINDS = ('panic-ips', 'panic-text', 'flash-log', 'unknown', 'empty', 'unreadable')
 
 # The sentence for each kind, as a catalogue key.
 LABELS = {
@@ -24,6 +24,8 @@ LABELS = {
     'flash-log': 'Журнал восстановления',
     'unknown': 'Текст не распознан',
     'empty': 'Пустой текст',
+    # The clipboard itself could not be read: a different fact from an empty one.
+    'unreadable': 'Буфер обмена не прочитан',
 }
 
 # What each kind writes, in the form it writes it. A wrapper line from another program around

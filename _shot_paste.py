@@ -13,16 +13,17 @@ IPS = open('tests/panic_corpus/panic-full-2026-10-11-032433.0002-b4fa4618.ips', 
 FLASH = open('tests/sample_log.txt', encoding='utf-8').read()
 CASES = [('paste-ips-ar', 'Copied from 3uTools\n\n' + IPS),
          ('paste-flash-ar', FLASH),
-         ('paste-empty-ar', '   ')]
+         ('paste-empty-ar', '   '),
+         ('paste-unreadable-ar', None)]
 
 with sync_playwright() as pw:
     b = pw.chromium.launch(headless=True, args=['--no-sandbox'], executable_path='/usr/bin/google-chrome')
     ctx = b.new_context(viewport={'width': 1920, 'height': 1600}, device_scale_factor=2, bypass_csp=True)
-    p = ctx.new_page()
     for name, text in CASES:
+        p = ctx.new_page()   # a fresh document per case: reusing one page kept the old language
         s = A.Studio(); s._watch_stop = True; s._timeline = timeline.Timeline()
         s.set_language('ar')
-        print(name, s.paste_check(text))
+        print(name, s.paste_check(text) if text is not None else s.paste_check())
         st = s.state()
         p.set_content(ui_html())
         p.evaluate("window.pywebview={api:{state:()=>null}};window.dispatchEvent(new Event('pywebviewready'))")

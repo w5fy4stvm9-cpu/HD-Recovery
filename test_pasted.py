@@ -70,3 +70,15 @@ class TestTheVerdict(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestTheClipboardItself(unittest.TestCase):
+    def test_an_unreadable_clipboard_is_not_an_empty_one(self):
+        import threading
+        import app
+        s = app.Studio.__new__(app.Studio)
+        s._lock = threading.RLock(); s._paste = None; s._language = 'ru'
+        self.assertEqual(s.paste_check()['kind'], 'unreadable')
+        self.assertEqual(s._paste_payload()['kind'], 'unreadable')
+        self.assertEqual(s.paste_check('   ')['kind'], 'empty')
+        self.assertEqual(pasted.LABELS['unreadable'], 'Буфер обмена не прочитан')

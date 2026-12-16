@@ -15865,6 +15865,24 @@
       "es": "Extensiones del kernel: {n}",
       "pt": "Extensões do kernel: {n}",
       "vi": "Tiện ích hạt nhân: {n}"
+    },
+    "Буфер обмена не прочитан": {
+      "ru": "Буфер обмена не прочитан",
+      "en": "The clipboard could not be read",
+      "zh": "无法读取剪贴板",
+      "ar": "الحافظة مش مقروءة",
+      "es": "No se pudo leer el portapapeles",
+      "pt": "Não foi possível ler a área de transferência",
+      "vi": "Không đọc được bộ nhớ tạm"
+    },
+    "Не удалось прочитать буфер обмена. Скопируйте отчёт и нажмите ещё раз, или вставьте его в поле на странице журнала.": {
+      "ru": "Не удалось прочитать буфер обмена. Скопируйте отчёт и нажмите ещё раз, или вставьте его в поле на странице журнала.",
+      "en": "The clipboard could not be read. Copy the report and press again, or paste it into the box on the log page.",
+      "zh": "无法读取剪贴板。请重新复制报告后再按一次，或粘贴到日志页面的输入框。",
+      "ar": "مش عارفين نقرا الحافظة. انسخ التقرير واضغط تاني، أو الزقه في الخانة اللي في صفحة السجل.",
+      "es": "No se pudo leer el portapapeles. Copia el informe y pulsa otra vez, o pégalo en la caja de la página del registro.",
+      "pt": "Não foi possível ler a área de transferência. Copie o relatório e prima outra vez, ou cole-o na caixa da página do registo.",
+      "vi": "Không đọc được bộ nhớ tạm. Hãy sao chép báo cáo và bấm lại, hoặc dán vào ô ở trang nhật ký."
     }
   }
 }
