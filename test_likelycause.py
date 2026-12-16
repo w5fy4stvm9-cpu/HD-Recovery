@@ -158,6 +158,16 @@ class TestTheOrderFollowsWhatCanExplainIt(unittest.TestCase):
         self.assertIn('Мало свободного места', out['lead']['key'])
         self.assertEqual(out['rows'][0]['key'], out['lead']['key'])
 
+    def test_exactly_one_row_is_the_one_the_heading_names(self):
+        out = L.rank(panic=watchdog(),
+                     facts=facts(storage={'band': 'critical', 'free_bytes': 140_000_000},
+                                 charge={'band': 'none', 'ma': 40}))
+        leads = [r for r in out['rows'] if r.get('is_lead')]
+        self.assertEqual(len(leads), 1)
+        self.assertIs(leads[0], out['lead'])
+        self.assertTrue(any(r['explains'] and not r.get('is_lead') for r in out['rows']),
+                        'a second real fault stays on the card, tagged as another possibility')
+
     def test_a_record_that_names_nothing_comes_after_a_measurement(self):
         out = L.rank(panic=watchdog())
         self.assertFalse(out['has_lead'], 'a watchdog names no part, so there is no candidate')

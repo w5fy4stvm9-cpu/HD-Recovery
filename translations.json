@@ -15757,6 +15757,15 @@
       "es": "se basa en esto",
       "pt": "baseia-se nisto",
       "vi": "dựa trên điều này"
+    },
+    "другая возможность": {
+      "ru": "другая возможность",
+      "en": "another possibility",
+      "zh": "另一个可能",
+      "ar": "احتمال تاني",
+      "es": "otra posibilidad",
+      "pt": "outra possibilidade",
+      "vi": "khả năng khác"
     }
   }
 }

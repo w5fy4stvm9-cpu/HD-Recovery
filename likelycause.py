@@ -137,5 +137,9 @@ def rank(panic=None, facts=None, timeline=None, product=''):
     # phone's own word and still cannot name a part, so it does not outrank a disk at 140 MB.
     rows = ([r for r in found if r['explains']] + [r for r in found if not r['explains']] + missing)
     lead = next((r for r in rows if r['explains']), None)
+    # Exactly one row is the one the heading names. The others that could also explain the
+    # restart stay on the card, tagged as another possibility, so the heading keeps one subject.
+    for row in rows:
+        row['is_lead'] = row is lead
     return {'rule': RULE, 'rows': rows, 'lead': lead, 'has_lead': bool(lead),
             'supported': sum(1 for r in found if r['explains'])}
