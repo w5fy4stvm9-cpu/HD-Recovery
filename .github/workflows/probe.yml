@@ -60,7 +60,11 @@ jobs:
           "$OUT/pcapd_selftest.exe"
           gcc -O2 -std=c99 -Wall -Wextra -Itools $CF -o "$OUT/pcapd_probe.exe" tools/pcapd_probe.c $LF
           [ -f "$OUT/pcapd_probe.exe" ] || { echo "FAILED: pcapd_probe.exe is missing"; exit 1; }
-          PATH="$PREFIX/bin:$PATH" "$OUT/pcapd_probe.exe" --help
+          # --help exits 9 on purpose (bad usage is not success), so the check is the text it
+          # prints: an exe that starts and answers, rather than an exit code that means either.
+          PATH="$PREFIX/bin:$PATH" "$OUT/pcapd_probe.exe" --help > "$OUT/help.txt" || true
+          grep -q 'pcapd_probe.exe \[-u' "$OUT/help.txt" || { echo "FAILED: the probe did not print its usage"; cat "$OUT/help.txt"; exit 1; }
+          rm -f "$OUT/help.txt"
           # The dependency closure, read the same way the engine payload reads it: ntldd searches the
           # process PATH, so the UCRT64 bin directory goes in front or every dependency looks missing.
           pacman -S --needed --noconfirm ntldd >/dev/null
