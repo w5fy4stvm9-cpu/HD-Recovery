@@ -51,7 +51,10 @@ done
 # not do: that command sends and exits without reading the answer. A failure here is fatal,
 # because a panel with nothing behind it is worse than no panel.
 echo '=== BUILD iboot_console ==='
-export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH"
+# PKG_CONFIG_PATH is set once at the top of this script, in the form pkg-config expects on
+# Windows (cygpath -m). Appending a colon-separated Unix path to it made pkg-config find
+# nothing at all, which then broke the ideviceinstaller and idevicerestore configure steps
+# further down. So it is left alone here, and the flags are passed explicitly instead.
 # The flags are passed explicitly rather than taken from pkg-config alone: on the runner
 # pkg-config answered nothing for libirecovery and the compile stopped at a missing header,
 # which is exactly the kind of silence this script refuses everywhere else.
