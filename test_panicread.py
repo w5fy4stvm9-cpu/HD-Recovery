@@ -176,3 +176,35 @@ class Codes(unittest.TestCase):
     def test_a_value_the_dataset_does_not_index_is_not_called_a_code(self):
         report = {'blob': 'caller 0xfffffff03b5cb28 lr 0x00000001'}
         self.assertEqual(panicread.codes(report, 'iPhone13,2'), [])
+
+
+class TestARealAppleLog(unittest.TestCase):
+    """What a phone's own .ips does that the sample fixture never did.
+
+    Both of these were found by running two real reports from two phones: the kext block is
+    indented in a real log, and the iOS path never set the state every reader of the payload
+    asks for.
+    """
+
+    BODY = ('{"bug_type":"210","timestamp":"2026-10-11 03:24:33.00 +0300","os_version":"22D82",'
+            '"incident":"X"}\n'
+            '{"product":"iPhone12,1","build":"iPhone OS 18.3.2 (22D82)",'
+            '"panicString":"panic(cpu 2 caller 0xfffffff01efce128): Gate used is invalid.\\n'
+            '      Kernel Extensions in backtrace:\\n'
+            '         com.apple.filesystems.apfs(2317.82.1)@0xfffffff0209ee4e0\\n'
+            '            dependency: com.apple.driver.AppleARMWatchdogTimer(1)@0xfffffff0201f0000\\n'
+            '      BSD process name corresponding to current thread: kernel_task"}')
+
+    def test_an_indented_kext_block_is_read(self):
+        report = panicread.with_summary(panicread.read_text(self.BODY))
+        self.assertEqual(len(report['kexts']), 2)
+        self.assertIn('com.apple.filesystems.apfs', report['kexts'][0])
+
+    def test_a_report_that_was_read_says_so(self):
+        report = panicread.with_summary(panicread.read_text(self.BODY))
+        self.assertEqual(report['state'], 'ok')
+
+    def test_this_is_not_a_watchdog(self):
+        report = panicread.with_summary(panicread.read_text(self.BODY))
+        self.assertIsNone(report['verdict']['kind'])
+        self.assertEqual(report['crash_type'], 'panic')

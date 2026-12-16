@@ -27,7 +27,10 @@ LABELLED = {
 }
 PANICKED_TASK = re.compile(r'^Panicked task (0x[0-9a-fA-F]+): (\d+) pages, (\d+) threads: pid (\d+): (.+)$', re.M)
 PANICKED_THREAD = re.compile(r'^Panicked thread: (0x[0-9a-fA-F]+), backtrace: (0x[0-9a-fA-F]+), tid: (\d+)$', re.M)
-KEXT_BLOCK = re.compile(r'^Kernel Extensions in backtrace:\n((?:[ \t]+.*\n)+)', re.M)
+# The block header sits at column 0 in the sample logs and indented in a real one: every
+# .ips from a phone carries it as '      Kernel Extensions in backtrace:', so an anchor
+# that required column 0 matched the fixture and never a real report.
+KEXT_BLOCK = re.compile(r'^[ \t]*Kernel Extensions in backtrace:[ \t]*\n((?:[ \t]+.*\n)+)', re.M)
 
 
 def json_documents(text):
@@ -89,6 +92,10 @@ def read_text(text):
 def with_summary(report):
     """The same report with the type, reason and code its own text states."""
     report = dict(report)
+    # A report that got this far was read. The page and the ranked cause both ask for this key
+    # before showing anything, and the iBoot and 'neither' branches set it while this one did
+    # not, so a real iOS report showed as unreadable.
+    report.setdefault('state', 'ok')
     report['crash_type'] = crash_type(report)
     report['reason'] = reason(report)
     report['code'] = code(report)
