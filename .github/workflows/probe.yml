@@ -68,7 +68,7 @@ jobs:
           # The dependency closure, read the same way the engine payload reads it: ntldd searches the
           # process PATH, so the UCRT64 bin directory goes in front or every dependency looks missing.
           pacman -S --needed --noconfirm ntldd >/dev/null
-          PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$OUT/pcapd_probe.exe" > "$OUT/ntldd.txt"
+          PATH="$PREFIX/bin:$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$OUT/pcapd_probe.exe" > "$OUT/ntldd.txt"
           echo "--- resolved:"
           grep '=> ' "$OUT/ntldd.txt" | grep -v 'not found' | sed -n '1,12p'
           sed -n 's/.*=> //p' "$OUT/ntldd.txt" | grep -v 'not found' | sed 's/ *([^)]*) *$//' \
@@ -81,6 +81,9 @@ jobs:
           done < "$OUT/dlls.txt"
           rm -f "$OUT/dlls.txt" "$OUT/ntldd.txt"
           [ "$copied" -ge 5 ] || { echo "only $copied DLLs were staged, so the closure is not complete"; exit 1; }
+          for must in libimobiledevice-1.0.dll libplist-2.0.dll libusbmuxd-2.0.dll; do
+            [ -f "$OUT/$must" ] || { echo "FAILED: $must was not staged, so the folder would not run on its own"; exit 1; }
+          done
           ls -la "$OUT"
           echo "PROBE_DIR=$(cygpath -w "$OUT")" >> "$GITHUB_ENV"
           '@
