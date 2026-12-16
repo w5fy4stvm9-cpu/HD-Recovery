@@ -7,8 +7,10 @@
  * captures packets (tools/Makefile.am at a7c6a134 has no pcapd program). Before a capture
  * panel is worth building, one fact has to come off a real phone: whether Apple's pcapd
  * service answers on this iOS without a developer image, and what it says when it does not.
- * This probe answers that and nothing else. It is not part of the app, it writes no file,
- * and it changes nothing on the phone.
+ * This probe answers that and nothing else. It is not part of the app and it changes
+ * nothing on the phone. It writes one file: its own transcript, pcapd_probe.txt in the
+ * folder the window is in, so the answer can be sent to someone instead of retyped from a
+ * console window.
  *
  * The steps are printed in order and the one that fails says so:
  *   1. a device on usbmux (no device / not paired / paired but locked are three answers)
@@ -33,6 +35,7 @@
  * library, started as a child process, no library inside the app.
  */
 
+#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -52,9 +55,11 @@
    tries this one once, so the report can say which of the two the phone knows. */
 #define PCAPD_SERVICE_TUNNEL "com.apple.pcapd.shim.remote"
 
-static void say(const char* fmt, ...);
+/* The transcript beside the console: the same lines, so the bench answer travels as a file
+   rather than as a retyped window. It is opened once, in main, before anything is said. */
+#define TRANSCRIPT_NAME "pcapd_probe.txt"
+static FILE* transcript = NULL;
 
-#include <stdarg.h>
 static void say(const char* fmt, ...)
 {
 	va_list ap;
@@ -63,6 +68,21 @@ static void say(const char* fmt, ...)
 	va_end(ap);
 	fputc('\n', stdout);
 	fflush(stdout);
+	if (transcript != NULL) {
+		va_start(ap, fmt);
+		vfprintf(transcript, fmt, ap);
+		va_end(ap);
+		fputc('\n', transcript);
+		fflush(transcript);
+	}
+}
+
+static void close_transcript(void)
+{
+	if (transcript != NULL) {
+		fclose(transcript);
+		transcript = NULL;
+	}
 }
 
 static void hexdump(const char* label, const unsigned char* b, size_t n)
@@ -199,7 +219,15 @@ int main(int argc, char** argv)
 		print_limit = 1;
 	}
 
+	transcript = fopen(TRANSCRIPT_NAME, "w");
+	if (transcript == NULL) {
+		say("note: %s could not be opened here, so only this window has the answer", TRANSCRIPT_NAME);
+	} else {
+		atexit(close_transcript);
+	}
 	say("pcapd_probe: asking %s over usbmux", PCAPD_SERVICE);
+	say("time: %ld", (long)time(NULL));
+	say("transcript: %s", transcript != NULL ? TRANSCRIPT_NAME : "(not written)");
 
 	/* Step 1: is there a device at all. A phone that is not on usbmux is a different
 	   answer from one that is there and refuses, and the two need different sentences. */
