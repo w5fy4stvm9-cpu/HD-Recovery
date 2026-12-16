@@ -15415,6 +15415,321 @@
       "es": "Cambios anteriores: {n}, no mostrados en la lista.",
       "pt": "Mudanças anteriores: {n}, não mostradas na lista.",
       "vi": "Thay đổi trước đó: {n}, không hiển thị trong danh sách."
+    },
+    "Порядок: запись телефона, потом измерения, которые сами могут вызвать перезапуск, потом контекст, потом то, что мы не судим.": {
+      "ru": "Порядок: запись телефона, потом измерения, которые сами могут вызвать перезапуск, потом контекст, потом то, что мы не судим.",
+      "en": "Order: the phone's own record, then measurements that can themselves cause a restart, then context, then what we do not judge.",
+      "zh": "顺序：手机自己的记录，然后是本身就能导致重启的测量，然后是背景，最后是我们不作判断的。",
+      "ar": "الترتيب: كلام الموبايل نفسه، وبعده القياسات اللي ممكن هي تكون سبب إعادة التشغيل، وبعده السياق، وفي الآخر اللي إحنا مش بنحكم عليه.",
+      "es": "Orden: la grabación del propio teléfono, luego las mediciones que pueden causar un reinicio, luego el contexto, y al final lo que no juzgamos.",
+      "pt": "Ordem: o registo do próprio telefone, depois as medições que podem causar um reinício, depois o contexto, e por fim o que não julgamos.",
+      "vi": "Thứ tự: ghi chép của chính điện thoại, sau đó các phép đo có thể gây khởi động lại, sau đó là bối cảnh, cuối cùng là những gì chúng tôi không kết luận."
+    },
+    "Этот файл не паника: в нём нет ни записи iBoot, ни записи iOS.": {
+      "ru": "Этот файл не паника: в нём нет ни записи iBoot, ни записи iOS.",
+      "en": "This file is not a panic: it holds neither an iBoot record nor an iOS record.",
+      "zh": "这个文件不是崩溃记录：既没有 iBoot 记录，也没有 iOS 记录。",
+      "ar": "الملف ده مش بانيك: مفيش فيه سجل iBoot ولا سجل iOS.",
+      "es": "Este archivo no es un pánico: no trae ni registro de iBoot ni de iOS.",
+      "pt": "Este ficheiro não é um pânico: não traz registo de iBoot nem de iOS.",
+      "vi": "Tệp này không phải bản ghi panic: không có bản ghi iBoot cũng không có bản ghi iOS."
+    },
+    "Остановка в загрузчике iBoot, до того как iOS начал работать.": {
+      "ru": "Остановка в загрузчике iBoot, до того как iOS начал работать.",
+      "en": "It stopped in the iBoot bootloader, before iOS started running.",
+      "zh": "停在 iBoot 引导程序里，iOS 还没开始运行。",
+      "ar": "وقف في محمّل الإقلاع iBoot، قبل ما iOS يشتغل.",
+      "es": "Se detuvo en el cargador de arranque iBoot, antes de que iOS empezara.",
+      "pt": "Parou no carregador de arranque iBoot, antes de o iOS começar.",
+      "vi": "Dừng ở bộ nạp khởi động iBoot, trước khi iOS chạy."
+    },
+    "Перезапуск по сторожевому таймеру: телефон перестал отвечать таймеру, а не сказал, какая часть отказала.": {
+      "ru": "Перезапуск по сторожевому таймеру: телефон перестал отвечать таймеру, а не сказал, какая часть отказала.",
+      "en": "A restart on the watchdog timer: the phone stopped answering the timer; it did not say which part failed.",
+      "zh": "看门狗定时器重启：手机停止回应定时器，并没有说哪个部件坏了。",
+      "ar": "إعادة تشغيل بسبب مؤقت الحراسة: الموبايل وقف يرد على المؤقت، ومقالش أنهي قطعة اللي باظت.",
+      "es": "Reinicio por el temporizador de vigilancia: el teléfono dejó de responder al temporizador, no dijo qué pieza falló.",
+      "pt": "Reinício pelo temporizador de vigilância: o telefone deixou de responder ao temporizador, não disse que peça falhou.",
+      "vi": "Khởi động lại do bộ đếm giám sát: điện thoại ngừng trả lời bộ đếm, không nói bộ phận nào hỏng."
+    },
+    "Паника системы.": {
+      "ru": "Паника системы.",
+      "en": "A system panic.",
+      "zh": "系统崩溃。",
+      "ar": "بانيك في النظام.",
+      "es": "Un pánico del sistema.",
+      "pt": "Um pânico do sistema.",
+      "vi": "Một panic của hệ thống."
+    },
+    "В записи паники нет кода, который знает справочник.": {
+      "ru": "В записи паники нет кода, который знает справочник.",
+      "en": "The panic record carries no code the reference knows.",
+      "zh": "崩溃记录里没有参考库认识的代码。",
+      "ar": "مفيش في سجل البانيك كود نعرفه.",
+      "es": "El registro de pánico no trae ningún código que la referencia conozca.",
+      "pt": "O registo de pânico não traz nenhum código que a referência conheça.",
+      "vi": "Bản ghi panic không có mã nào mà tài liệu tham chiếu biết."
+    },
+    "Код {code}: {component}": {
+      "ru": "Код {code}: {component}",
+      "en": "Code {code}: {component}",
+      "zh": "代码 {code}：{component}",
+      "ar": "كود {code}: {component}",
+      "es": "Código {code}: {component}",
+      "pt": "Código {code}: {component}",
+      "vi": "Mã {code}: {component}"
+    },
+    "Справочник расходится по коду {code}, и мы не выбираем сторону.": {
+      "ru": "Справочник расходится по коду {code}, и мы не выбираем сторону.",
+      "en": "The reference disagrees about code {code}, and we do not pick a side.",
+      "zh": "参考库对代码 {code} 有分歧，我们不选边。",
+      "ar": "المرجع متضارب في الكود {code}، وإحنا مش بنختار.",
+      "es": "La referencia discrepa sobre el código {code}, y no elegimos un lado.",
+      "pt": "A referência discorda sobre o código {code}, e não escolhemos um lado.",
+      "vi": "Tài liệu tham chiếu mâu thuẫn về mã {code}, và chúng tôi không chọn bên."
+    },
+    "Код {code} справочник не покрывает для этой модели.": {
+      "ru": "Код {code} справочник не покрывает для этой модели.",
+      "en": "The reference does not cover code {code} for this model.",
+      "zh": "参考库没有覆盖这个机型的代码 {code}。",
+      "ar": "الكود {code} المرجع مش مغطيه للموديل ده.",
+      "es": "La referencia no cubre el código {code} para este modelo.",
+      "pt": "A referência não cobre o código {code} para este modelo.",
+      "vi": "Tài liệu tham chiếu không bao mã {code} cho mẫu máy này."
+    },
+    "Мало свободного места: {free} MB свободно.": {
+      "ru": "Мало свободного места: {free} MB свободно.",
+      "en": "Little free space: {free} MB free.",
+      "zh": "可用空间很少：剩 {free} MB。",
+      "ar": "المساحة فاضل فيها {free} MB بس.",
+      "es": "Queda poco espacio: {free} MB libres.",
+      "pt": "Pouco espaço livre: {free} MB livres.",
+      "vi": "Còn ít chỗ trống: {free} MB."
+    },
+    "Зарядки нет совсем: телефон не берёт ток.": {
+      "ru": "Зарядки нет совсем: телефон не берёт ток.",
+      "en": "Not charging at all: the phone draws no current.",
+      "zh": "完全没有充电：手机不取电。",
+      "ar": "مفيش شحن خالص: الموبايل مش بياخد تيار.",
+      "es": "No carga nada: el teléfono no toma corriente.",
+      "pt": "Não carrega nada: o telefone não puxa corrente.",
+      "vi": "Không sạc gì cả: điện thoại không nhận dòng."
+    },
+    "Ток заряда {ma} mA.": {
+      "ru": "Ток заряда {ma} mA.",
+      "en": "Charge current {ma} mA.",
+      "zh": "充电电流 {ma} mA。",
+      "ar": "تيار الشحن {ma} mA.",
+      "es": "Corriente de carga {ma} mA.",
+      "pt": "Corrente de carga {ma} mA.",
+      "vi": "Dòng sạc {ma} mA."
+    },
+    "Здоровье аккумулятора {p} %.": {
+      "ru": "Здоровье аккумулятора {p} %.",
+      "en": "Battery health {p} %.",
+      "zh": "电池健康度 {p} %。",
+      "ar": "صحة البطارية {p} %.",
+      "es": "Salud de la batería {p} %.",
+      "pt": "Saúde da bateria {p} %.",
+      "vi": "Độ chai pin {p} %."
+    },
+    "Телефон не активирован.": {
+      "ru": "Телефон не активирован.",
+      "en": "The phone is not activated.",
+      "zh": "手机未激活。",
+      "ar": "الموبايل مش متفعل.",
+      "es": "El teléfono no está activado.",
+      "pt": "O telefone não está ativado.",
+      "vi": "Điện thoại chưa kích hoạt."
+    },
+    "Нужна запись паники с телефона.": {
+      "ru": "Нужна запись паники с телефона.",
+      "en": "We need the panic record from the phone.",
+      "zh": "需要手机上的崩溃记录。",
+      "ar": "محتاجين سجل البانيك من الموبايل.",
+      "es": "Falta el registro de pánico del teléfono.",
+      "pt": "Falta o registo de pânico do telefone.",
+      "vi": "Cần bản ghi panic từ điện thoại."
+    },
+    "Нужны факты: телефон в Normal, разблокирован и доверяет этому компьютеру.": {
+      "ru": "Нужны факты: телефон в Normal, разблокирован и доверяет этому компьютеру.",
+      "en": "We need the facts: the phone in Normal, unlocked, and trusting this computer.",
+      "zh": "需要设备数据：手机在 Normal、已解锁并信任这台电脑。",
+      "ar": "محتاجين قراءة الموبايل: يكون في Normal ومفتوح وواثق في الكمبيوتر ده.",
+      "es": "Faltan los datos: teléfono en Normal, desbloqueado y confiando en este ordenador.",
+      "pt": "Faltam os dados: telefone em Normal, desbloqueado e a confiar neste computador.",
+      "vi": "Cần dữ liệu: điện thoại ở Normal, đã mở khóa và tin máy tính này."
+    },
+    "Нужно посмотреть на линию USB: смен режима ещё не было.": {
+      "ru": "Нужно посмотреть на линию USB: смен режима ещё не было.",
+      "en": "We need to watch the USB line: no mode change has been seen yet.",
+      "zh": "需要观察 USB 线：还没有看到模式变化。",
+      "ar": "محتاجين نشوف خط الـUSB: لسه مفيش تغيير في الوضع.",
+      "es": "Falta mirar la línea USB: aún no se ha visto ningún cambio de modo.",
+      "pt": "Falta olhar para a linha USB: ainda não se viu nenhuma mudança de modo.",
+      "vi": "Cần xem đường USB: chưa thấy thay đổi chế độ nào."
+    },
+    "Мы не стали приводить его к панике, чтобы он ею выглядел.": {
+      "ru": "Мы не стали приводить его к панике, чтобы он ею выглядел.",
+      "en": "We did not reshape it into a panic so that it would look like one.",
+      "zh": "我们没有把它改造成崩溃记录，好让它看起来像。",
+      "ar": "مش هنعدله ونخليه شكل البانيك عشان يبان بانيك.",
+      "es": "No lo hemos convertido en un pánico para que lo parezca.",
+      "pt": "Não o transformámos num pânico para que o parecesse.",
+      "vi": "Chúng tôi không biến nó thành panic để trông giống panic."
+    },
+    "Загрузчик останавливается раньше ядра, поэтому это не говорит о системе внутри iOS.": {
+      "ru": "Загрузчик останавливается раньше ядра, поэтому это не говорит о системе внутри iOS.",
+      "en": "The bootloader stops before the kernel, so this says nothing about the system inside iOS.",
+      "zh": "引导程序在内核之前停下，所以这不能说明 iOS 里的系统。",
+      "ar": "المحمّل بيقف قبل الكيرنل، فده مش بيقول حاجة عن النظام جوه iOS.",
+      "es": "El cargador se detiene antes del kernel, así que esto no dice nada del sistema dentro de iOS.",
+      "pt": "O carregador para antes do kernel, por isso isto não diz nada sobre o sistema dentro do iOS.",
+      "vi": "Bộ nạp dừng trước kernel, nên điều này không nói gì về hệ thống bên trong iOS."
+    },
+    "Часть по такой записи не называется: её здесь нет.": {
+      "ru": "Часть по такой записи не называется: её здесь нет.",
+      "en": "No part is named by this record: the record does not carry one.",
+      "zh": "这条记录不指明部件：记录里没有。",
+      "ar": "القطعة مش مذكورة في السجل ده: مفيش هنا.",
+      "es": "Este registro no nombra ninguna pieza: no la trae.",
+      "pt": "Este registo não nomeia nenhuma peça: não a traz.",
+      "vi": "Bản ghi này không nêu bộ phận nào: nó không có."
+    },
+    "Строка паники называет место остановки, а не заменяемую часть.": {
+      "ru": "Строка паники называет место остановки, а не заменяемую часть.",
+      "en": "The panic line names where it stopped, not a part to replace.",
+      "zh": "崩溃行说的是停在哪里，不是要换哪个部件。",
+      "ar": "سطر البانيك بيقول وقف فين، مش بيقول تغير أنهي قطعة.",
+      "es": "La línea de pánico dice dónde se detuvo, no qué pieza cambiar.",
+      "pt": "A linha de pânico diz onde parou, não que peça substituir.",
+      "vi": "Dòng panic nói dừng ở đâu, không nói thay bộ phận nào."
+    },
+    "Это не чистая история: кодов, которые мы читаем, в ней просто нет.": {
+      "ru": "Это не чистая история: кодов, которые мы читаем, в ней просто нет.",
+      "en": "This is not a clean bill of health: the codes we can read are simply not in it.",
+      "zh": "这不是清白证明：我们能读的代码根本不在里面。",
+      "ar": "ده مش معناه إن الجهاز سليم: الكود اللي بنقراه ببساطة مش موجود.",
+      "es": "Esto no es un certificado de salud: los códigos que sabemos leer no están.",
+      "pt": "Isto não é um atestado de saúde: os códigos que sabemos ler não estão lá.",
+      "vi": "Đây không phải giấy chứng nhận máy tốt: các mã chúng tôi đọc được không có trong đó."
+    },
+    "Расходятся документы, а не телефон: он назвал только код.": {
+      "ru": "Расходятся документы, а не телефон: он назвал только код.",
+      "en": "The documents disagree, not the phone: it named only the code.",
+      "zh": "分歧在文档，不在手机：手机只给了代码。",
+      "ar": "اللي متضارب هو المستندات مش الموبايل: هو قال الكود بس.",
+      "es": "Discrepan los documentos, no el teléfono: él solo dio el código.",
+      "pt": "Discordam os documentos, não o telefone: ele só deu o código.",
+      "vi": "Tài liệu mâu thuẫn, không phải điện thoại: nó chỉ nêu mã."
+    },
+    "Кандидаты названы как в источнике и к этой модели не привязаны.": {
+      "ru": "Кандидаты названы как в источнике и к этой модели не привязаны.",
+      "en": "The candidates are named as the source has them and are not tied to this model.",
+      "zh": "候选按来源原样列出，没有绑定到这个机型。",
+      "ar": "الأسماء زي ما هي في المصدر ومش مربوطة بالموديل ده.",
+      "es": "Los candidatos se nombran como en la fuente y no están atados a este modelo.",
+      "pt": "Os candidatos são nomeados como na fonte e não estão ligados a este modelo.",
+      "vi": "Các ứng viên được nêu như trong nguồn và không gắn với mẫu máy này."
+    },
+    "Полный диск сам вызывает цикл перезагрузок. Граница 200 MB наша, не из телефона.": {
+      "ru": "Полный диск сам вызывает цикл перезагрузок. Граница 200 MB наша, не из телефона.",
+      "en": "A full disk causes a reboot loop by itself. The 200 MB boundary is ours, not the phone's.",
+      "zh": "磁盘满了本身就会导致重启循环。200 MB 的界线是我们的，不是手机的。",
+      "ar": "القرص لما يتملى بيعمل لوب إعادة تشغيل لوحده. حد الـ200 MB من عندنا، مش من الموبايل.",
+      "es": "Un disco lleno causa un bucle de reinicios por sí solo. El límite de 200 MB es nuestro, no del teléfono.",
+      "pt": "Um disco cheio causa um ciclo de reinícios por si só. O limite de 200 MB é nosso, não do telefone.",
+      "vi": "Đĩa đầy tự nó gây lặp khởi động. Mốc 200 MB là của chúng tôi, không phải của điện thoại."
+    },
+    "Граница 100 mA наша. Сначала кабель и блок питания, потом цепь.": {
+      "ru": "Граница 100 mA наша. Сначала кабель и блок питания, потом цепь.",
+      "en": "The 100 mA boundary is ours. Cable and charger first, then the circuit.",
+      "zh": "100 mA 的界线是我们的。先查线和充电头，再查电路。",
+      "ar": "حد الـ100 mA من عندنا. الكابل والشاحن الأول، وبعد كده الدايرة.",
+      "es": "El límite de 100 mA es nuestro. Primero cable y cargador, luego el circuito.",
+      "pt": "O limite de 100 mA é nosso. Primeiro cabo e carregador, depois o circuito.",
+      "vi": "Mốc 100 mA là của chúng tôi. Cáp và củ sạc trước, rồi đến mạch."
+    },
+    "Сам по себе ток заряда перезапуск не объясняет.": {
+      "ru": "Сам по себе ток заряда перезапуск не объясняет.",
+      "en": "Charge current on its own does not explain a restart.",
+      "zh": "充电电流本身不能解释重启。",
+      "ar": "تيار الشحن لوحده مش بيفسر إعادة التشغيل.",
+      "es": "La corriente de carga por sí sola no explica un reinicio.",
+      "pt": "A corrente de carga por si só não explica um reinício.",
+      "vi": "Dòng sạc tự nó không giải thích việc khởi động lại."
+    },
+    "Процент считается из двух ёмкостей, это не приговор.": {
+      "ru": "Процент считается из двух ёмкостей, это не приговор.",
+      "en": "The percentage is worked out from the two capacities; it is not a verdict.",
+      "zh": "百分比由两个容量算出，不是判决。",
+      "ar": "النسبة محسوبة من السعتين، ودي مش حكم.",
+      "es": "El porcentaje sale de las dos capacidades; no es un veredicto.",
+      "pt": "A percentagem vem das duas capacidades; não é um veredicto.",
+      "vi": "Phần trăm tính từ hai dung lượng; đó không phải kết luận."
+    },
+    "Find My и блокировку iCloud этот компьютер прочитать не может.": {
+      "ru": "Find My и блокировку iCloud этот компьютер прочитать не может.",
+      "en": "This computer cannot read Find My or the iCloud lock.",
+      "zh": "这台电脑读不到 Find My 和 iCloud 锁。",
+      "ar": "البرنامج مش بيقرا Find My ولا قفل iCloud.",
+      "es": "Este ordenador no puede leer Find My ni el bloqueo de iCloud.",
+      "pt": "Este computador não consegue ler o Find My nem o bloqueio do iCloud.",
+      "vi": "Máy tính này không đọc được Find My hay khóa iCloud."
+    },
+    "Своя запись телефона весит больше любой нашей догадки.": {
+      "ru": "Своя запись телефона весит больше любой нашей догадки.",
+      "en": "The phone's own record weighs more than any guess of ours.",
+      "zh": "手机自己的记录比我们的任何猜测都有分量。",
+      "ar": "كلام الموبايل عن نفسه أقوى من أي تخمين عندنا.",
+      "es": "El registro del propio teléfono pesa más que cualquier conjetura nuestra.",
+      "pt": "O registo do próprio telefone vale mais do que qualquer suposição nossa.",
+      "vi": "Bản ghi của chính điện thoại có trọng lượng hơn mọi phỏng đoán của chúng tôi."
+    },
+    "Наибольшая вероятность": {
+      "ru": "Наибольшая вероятность",
+      "en": "Most likely",
+      "zh": "最大可能",
+      "ar": "الاحتمال الأكبر",
+      "es": "Probabilidad mayor",
+      "pt": "Probabilidade maior",
+      "vi": "Khả năng lớn nhất"
+    },
+    "запись телефона": {
+      "ru": "запись телефона",
+      "en": "phone record",
+      "zh": "手机记录",
+      "ar": "كلام الموبايل",
+      "es": "registro del teléfono",
+      "pt": "registo do telefone",
+      "vi": "ghi chép của máy"
+    },
+    "измерение": {
+      "ru": "измерение",
+      "en": "measurement",
+      "zh": "测量",
+      "ar": "قياس",
+      "es": "medición",
+      "pt": "medição",
+      "vi": "phép đo"
+    },
+    "контекст": {
+      "ru": "контекст",
+      "en": "context",
+      "zh": "背景",
+      "ar": "سياق",
+      "es": "contexto",
+      "pt": "contexto",
+      "vi": "bối cảnh"
+    },
+    "не судим": {
+      "ru": "не судим",
+      "en": "not judged",
+      "zh": "不作判断",
+      "ar": "مش بنحكم",
+      "es": "no juzgado",
+      "pt": "não julgado",
+      "vi": "không kết luận"
     }
   }
 }
