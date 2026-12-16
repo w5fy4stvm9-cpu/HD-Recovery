@@ -7,7 +7,7 @@ import timeline
 from app import ui_html
 
 CASES = [('mid-lookup-ar', '0x010B'), ('mid-name-ar', 'S2MPB02'), ('mid-unknown-ar', '0x0FFF'),
-         ('mid-board-ar', '0x030E')]
+         ('mid-board-ar', '0x030E'), ('mid-digits-ar', '4095')]
 with sync_playwright() as pw:
     b = pw.chromium.launch(headless=True, args=['--no-sandbox'], executable_path='/usr/bin/google-chrome')
     ctx = b.new_context(viewport={'width': 1920, 'height': 1400}, device_scale_factor=2, bypass_csp=True)
