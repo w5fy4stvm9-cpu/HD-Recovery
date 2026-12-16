@@ -55,6 +55,10 @@ phone said and never a value it invented.
   Each row says what kind of evidence it is and what it rested on. A watchdog restart never
   names a part, a reference that disagrees shows both sides, and a panic block with no code we
   know says so instead of showing an empty list.
+- Fixed: the panic page could not read a real iOS report and said so. It reads them now, with
+  the kernel extension list the report carries and the kernelcache UUID under the name a phone
+  actually writes it. The sample report that shipped with the program had a shape no phone
+  writes, which is how this got through: two real reports from two iPhones found it in minutes.
 
 ## 1.19.0 - December 16, 2026
 

@@ -208,3 +208,48 @@ class TestARealAppleLog(unittest.TestCase):
         report = panicread.with_summary(panicread.read_text(self.BODY))
         self.assertIsNone(report['verdict']['kind'])
         self.assertEqual(report['crash_type'], 'panic')
+
+
+class TestTheRealReportsInTheCorpus(unittest.TestCase):
+    """The two .ips files a technician sent, read exactly as they arrived.
+
+    Every parser change runs against these now, so a shape only our own sample has cannot pass
+    for the shape a phone writes.
+    """
+
+    CORPUS = Path(__file__).resolve().parent / 'tests' / 'panic_corpus'
+    FILES = {
+        'panic-full-2026-10-11-032433.0002-b4fa4618.ips': ('iPhone12,1', 'iPhone OS 18.3.2 (22D82)'),
+        'panic-full-2026-06-23-210037.0002-38238ee9.ips': ('iPhone17,1', 'iPhone OS 18.1 (22B83)'),
+    }
+
+    def test_both_reports_read_and_say_what_they_are(self):
+        for name, (product, build) in self.FILES.items():
+            report = panicread.read(str(self.CORPUS / name))
+            self.assertEqual(report['state'], 'ok', name)
+            self.assertEqual(report['product'], product, name)
+            self.assertEqual(report['build'], build, name)
+            self.assertEqual(report['crash_type'], 'panic', name)
+            self.assertIsNone(report['verdict']['kind'], f'{name} is not a watchdog')
+            self.assertTrue(report['reason'], name)
+
+    def test_the_kext_list_and_the_kernelcache_uuid_come_out(self):
+        for name in self.FILES:
+            report = panicread.read(str(self.CORPUS / name))
+            self.assertGreaterEqual(len(report['kexts']), 5, name)
+            self.assertTrue(report['fields']['kernelcache_uuid'], name)
+
+    def test_neither_report_yields_a_component(self):
+        import likelycause
+        for name in self.FILES:
+            out = likelycause.rank(panic=panicread.read(str(self.CORPUS / name)))
+            self.assertFalse(out['has_lead'], name)
+            for row in out['rows']:
+                self.assertNotIn('component', row['fields'], name)
+
+    def test_the_first_row_carries_the_phones_own_sentence(self):
+        import likelycause
+        report = panicread.read(str(self.CORPUS / 'panic-full-2026-10-11-032433.0002-b4fa4618.ips'))
+        out = likelycause.rank(panic=report)
+        self.assertTrue(out['rows'][0]['fields']['crash'].startswith('Gate used is invalid'))
+        self.assertLessEqual(len(out['rows'][0]['fields']['crash']), likelycause.REASON_LIMIT + 1)

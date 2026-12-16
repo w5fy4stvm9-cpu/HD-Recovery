@@ -18,7 +18,9 @@ DEBUGGER_LINE = re.compile(r'^Debugger message: (.*)$', re.M)
 LABELLED = {
     'os_version': r'^OS version: (.*)$',
     'kernel_version': r'^Kernel version: (.*)$',
-    'kernelcache_uuid': r'^KernelCache UUID: (.*)$',
+    # A real log writes 'Fileset Kernelcache UUID:' where the sample wrote
+    # 'KernelCache UUID:', so both spellings are read and neither is inferred.
+    'kernelcache_uuid': (r'^KernelCache UUID: (.*)$', r'^Fileset Kernelcache UUID: (.*)$'),
     'iboot_version': r'^iBoot version: (.*)$',
     'paniclog_version': r'^Paniclog version: (.*)$',
     'kernel_slide': r'^Kernel slide: (.*)$',
@@ -49,6 +51,15 @@ def json_documents(text):
     return docs
 
 
+def _labelled(patterns, blob):
+    """The first label that matches, so a field the log spells two ways is still read."""
+    for pattern in ((patterns,) if isinstance(patterns, str) else patterns):
+        found = re.search(pattern, blob, re.M)
+        if found:
+            return found.group(1).strip()
+    return None
+
+
 def read_text(text):
     """The fields a panic report carries, or None for each one it does not."""
     docs = [doc for doc in json_documents(text) if isinstance(doc, dict)]
@@ -61,8 +72,7 @@ def read_text(text):
         blob = text
     panic = PANIC_LINE.search(blob)
     debugger = DEBUGGER_LINE.search(blob)
-    fields = {name: (re.search(pattern, blob, re.M).group(1).strip() if re.search(pattern, blob, re.M) else None)
-              for name, pattern in LABELLED.items()}
+    fields = {name: _labelled(pattern, blob) for name, pattern in LABELLED.items()}
     task = PANICKED_TASK.search(blob)
     thread = PANICKED_THREAD.search(blob)
     kexts = KEXT_BLOCK.search(blob)

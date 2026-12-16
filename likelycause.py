@@ -18,6 +18,16 @@ RULE = ('Порядок: сначала то, что само может объ�
         'потом запись, которая ничего не называет, и чтения, которые только контекст.')
 
 STORAGE_CRITICAL_BYTES = 200_000_000   # ours, not the phone's
+REASON_LIMIT = 200   # characters of the phone's own sentence that fit on one row
+
+
+def _short(text, limit=REASON_LIMIT):
+    """The sentence as one line, cut on a word boundary with an ellipsis and nothing invented."""
+    text = ' '.join(str(text or '').split())
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(' ', 1)[0] or text[:limit]
+    return cut.rstrip(' ,;:') + '…'
 
 
 def _row(kind, key, fields=None, caveat=None, strength='possible', explains=False):
@@ -40,7 +50,9 @@ def _panic_rows(panic):
         return [_row('record', 'Остановка в загрузчике iBoot, до того как iOS начал работать.',
                      caveat='Загрузчик останавливается раньше ядра, поэтому это не говорит о системе внутри iOS.',
                      strength='confirmed')]
-    crash = panic.get('crash_type') or panic.get('reason') or ''
+    # The type is the kernel's own word ('panic'), the reason is the sentence it wrote. The row
+    # carries the sentence; the type alone tells a technician nothing.
+    crash = panic.get('reason') or panic.get('crash_type') or ''
     verdict = panic.get('verdict') or {}
     watchdog = (verdict.get('kind') == 'watchdog' or 'wdt' in str(crash).lower()
                 or 'watchdog' in str(crash).lower())
@@ -53,7 +65,9 @@ def _panic_rows(panic):
                          caveat='Часть по такой записи не называется: её здесь нет.',
                          strength='confirmed'))
     else:
-        rows.append(_row('record', 'Паника системы.', fields={'crash': crash} if crash else {},
+        # The phone already wrote the sentence that says what broke, so the row carries it cut
+        # at a word boundary; the full text stays on the panic page.
+        rows.append(_row('record', 'Паника системы.', fields={'crash': _short(crash)} if crash else {},
                          caveat='Строка паники называет место остановки, а не заменяемую часть.',
                          strength='confirmed'))
     codes = panic.get('codes') or []
