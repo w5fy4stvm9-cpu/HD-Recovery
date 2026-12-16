@@ -1,0 +1,43 @@
+[000A2DCE:3C50802E] :-) soc --properties
+	vendor: Apple
+	model: 8030
+	fuse-rev: 12 
+	primary-cpu: Thunder
+	security-epoch: 1 
+	security-domain0: 1 
+	security-domain1: 0 
+	production-mode: 1 
+	board-id: 0 
+	io-leakage-bin-fuse: 490200
+	cpu-sram-io-leakage-bin-fuse: 6000
+	gpu-sram-io-leakage-bin-fuse: 1000
+	vdd-low-io-leakage-bin-fuse: 500
+	vdd-fixed-io-leakage-bin-fuse: 50
+	ecpu-io-leakage-bin-fuse: 11900
+	pcpu-io-leakage-bin-fuse: 38000
+	vdd-var-soc-io-leakage-bin-fuse: 26400
+	gpu-io-leakage-bin-fuse: 36000
+	vdd-dcs-leakage-bin-fuse: 1250
+	soc-vddisp-ids-bin-fuse: 2500
+	sram-ids-bin-fuse: 8200
+	ave-ids-bin-fuse: 7400
+	soc85-ids-bin-fuse: 277000
+	ave85-ids-bin-fuse: 74000
+	binning-revision: 0
+	efi-memory-size: 0xFF1D0000
+	revision: B1
+	prod-id:1 
+	secure-mode: 1 
+	package-id: 1 
+	dram-memory-vendor: Samsung
+	dram-memory-type: ?
+	dram-memory-density: 1024 MB
+	dram-memory-io-width: 16 bits
+	memctlr-cfg-channels: 4
+	memctlr-cfg-size: 4096 MB
+	dram-memory-revid1: 7 
+	dram-memory-revid2: 1 
+	bin-cut-info-change-flag: 4 
+	gpio-iol-4: 67 
+	gpio-iol-8: 136 
+	gpio-iol-12: 235 

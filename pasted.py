@@ -12,16 +12,18 @@ Nothing is guessed when the text is neither: it is called unknown, with what was
 import json
 import re
 
+import fuseread
 import logcheck
 import panicread
 
-KINDS = ('panic-ips', 'panic-text', 'flash-log', 'unknown', 'empty', 'unreadable')
+KINDS = ('panic-ips', 'panic-text', 'flash-log', 'fuse-dump', 'unknown', 'empty', 'unreadable')
 
 # The sentence for each kind, as a catalogue key.
 LABELS = {
     'panic-ips': 'Отчёт паники (.ips), вставленный текстом',
     'panic-text': 'Текстовая запись паники',
     'flash-log': 'Журнал восстановления',
+    'fuse-dump': 'Дамп предохранителей (soc --properties)',
     'unknown': 'Текст не распознан',
     'empty': 'Пустой текст',
     # The clipboard itself could not be read: a different fact from an empty one.
@@ -67,6 +69,10 @@ def detect(text):
         return 'panic-text'
     if any(re.search(pattern, raw, re.I) for pattern in FLASH_MARKERS):
         return 'flash-log'
+    # A fuse dump is checked before the log parser has the last word: its property lines look
+    # like nothing else, and the command line at the top of a real one names it outright.
+    if fuseread.looks_like(raw):
+        return 'fuse-dump'
     # The parser that owns the kind decides last, so a real log with words we did not list is
     # still recognised as one.
     try:
@@ -82,13 +88,20 @@ def read(text, language=None):
     """The kind, its label, and the verdict from the parser that kind belongs to."""
     kind = detect(text)
     raw_text = str(text or '')
-    out = {'kind': kind, 'label': LABELS[kind], 'panic': None, 'log': None, 'bytes': len(raw_text)}
+    out = {'kind': kind, 'label': LABELS[kind], 'panic': None, 'log': None, 'fuse': None,
+           'bytes': len(raw_text)}
     if kind in ('panic-ips', 'panic-text'):
         documents = _documents(raw_text) if kind == 'panic-ips' else []
         body = '\n'.join(json.dumps(d) for d in documents) if documents else raw_text
         out['panic'] = panicread.with_summary(panicread.read_text(body))
     elif kind == 'flash-log':
         out['log'] = logcheck.walk(raw_text, language)
+    elif kind == 'fuse-dump':
+        out['fuse'] = fuseread.read(raw_text)
+        # A dump of another chip, or one with no model line, is not a fuse card: the label says
+        # what was read and the payload carries why it is not answered.
+        if out['fuse']['kind'] in ('other-model', 'no-model'):
+            out['label'] = out['fuse']['label']
     return out
 
 

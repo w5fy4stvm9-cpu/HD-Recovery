@@ -15839,15 +15839,6 @@
       "pt": "A área de transferência está vazia: copie o relatório no outro programa e prima outra vez.",
       "vi": "Bộ nhớ tạm trống: hãy sao chép báo cáo ở chương trình kia rồi bấm lại."
     },
-    "Текст не распознан: это не отчёт паники и не журнал восстановления.": {
-      "ru": "Текст не распознан: это не отчёт паники и не журнал восстановления.",
-      "en": "The text was not recognised: it is neither a panic report nor a restore log.",
-      "zh": "无法识别：既不是崩溃报告，也不是恢复日志。",
-      "ar": "النص مش مفهوم: مش تقرير بانيك ومش سجل استعادة.",
-      "es": "No se reconoce: no es un informe de pánico ni un registro de restauración.",
-      "pt": "Não é reconhecido: não é um relatório de pânico nem um registo de restauração.",
-      "vi": "Không nhận ra: không phải báo cáo panic cũng không phải nhật ký khôi phục."
-    },
     "Строк: {n} · шагов: {m}": {
       "ru": "Строк: {n} · шагов: {m}",
       "en": "Lines: {n} · stages: {m}",
@@ -15883,6 +15874,190 @@
       "es": "No se pudo leer el portapapeles. Copia el informe y pulsa otra vez, o pégalo en la caja de la página del registro.",
       "pt": "Não foi possível ler a área de transferência. Copie o relatório e prima outra vez, ou cole-o na caixa da página do registo.",
       "vi": "Không đọc được bộ nhớ tạm. Hãy sao chép báo cáo và bấm lại, hoặc dán vào ô ở trang nhật ký."
+    },
+    "Дамп предохранителей (soc --properties)": {
+      "en": "Fuse dump (soc --properties)",
+      "zh": "保险丝数据（soc --properties）",
+      "ar": "بيانات الفيوزات (soc --properties)",
+      "es": "Volcado de fusibles (soc --properties)",
+      "pt": "Despejo de fusíveis (soc --properties)",
+      "vi": "Bản kết xuất cầu chì (soc --properties)"
+    },
+    "Дамп предохранителей другой модели": {
+      "en": "Fuse dump of another model",
+      "zh": "其他型号的保险丝数据",
+      "ar": "بيانات فيوزات موديل تاني",
+      "es": "Volcado de fusibles de otro modelo",
+      "pt": "Despejo de fusíveis de outro modelo",
+      "vi": "Bản kết xuất cầu chì của model khác"
+    },
+    "Дамп без строки model": {
+      "en": "Dump with no model line",
+      "zh": "没有 model 行的数据",
+      "ar": "بيانات من غير سطر model",
+      "es": "Volcado sin línea model",
+      "pt": "Despejo sem linha model",
+      "vi": "Bản kết xuất không có dòng model"
+    },
+    "Это дамп модели {model}. Мы отвечаем только по 8030, поэтому строк не показываем.": {
+      "en": "This is a dump of model {model}. We only answer for 8030, so no rows are shown.",
+      "zh": "这是型号 {model} 的数据。我们只对 8030 作答，因此不显示任何行。",
+      "ar": "ده بيانات موديل {model}. احنا بنجاوب على 8030 بس، فمش بنعرض أي سطور.",
+      "es": "Este es un volcado del modelo {model}. Solo respondemos para el 8030, así que no se muestran filas.",
+      "pt": "Este é um despejo do modelo {model}. Só respondemos para o 8030, por isso não são mostradas linhas.",
+      "vi": "Đây là bản kết xuất của model {model}. Chúng tôi chỉ trả lời cho 8030, nên không hiển thị dòng nào."
+    },
+    "В дампе нет строки model, поэтому мы не можем сказать, к какому чипу он относится.": {
+      "en": "The dump has no model line, so we cannot say which chip it belongs to.",
+      "zh": "数据中没有 model 行，所以我们无法判断它属于哪颗芯片。",
+      "ar": "مفيش سطر model في البيانات، فمش قادرين نقول ده بتاع أنهي شيب.",
+      "es": "El volcado no tiene línea model, así que no podemos decir a qué chip pertenece.",
+      "pt": "O despejo não tem linha model, por isso não podemos dizer a que chip pertence.",
+      "vi": "Bản kết xuất không có dòng model, nên không thể nói nó thuộc chip nào."
+    },
+    "Мы не сравниваем эти значения с другим аппаратом: это показания одного телефона, а не эталон.": {
+      "en": "We do not compare these values with another unit: they are one phone's readings, not a reference.",
+      "zh": "我们不把这些值与另一台机器比较：这是一台手机的读数，不是基准。",
+      "ar": "مش بنقارن القيم دي بجهاز تاني: دي قرايات تليفون واحد، مش مرجع.",
+      "es": "No comparamos estos valores con otro equipo: son lecturas de un teléfono, no una referencia.",
+      "pt": "Não comparamos estes valores com outro equipamento: são leituras de um telefone, não uma referência.",
+      "vi": "Chúng tôi không so sánh các giá trị này với máy khác: đây là số đọc của một điện thoại, không phải chuẩn."
+    },
+    "Дамп даёт два разных размера памяти: плотность DRAM и размер по контроллеру памяти. Мы показываем оба и не выбираем один.": {
+      "en": "The dump gives two different memory sizes: the DRAM density and the memory controller size. We show both and pick neither.",
+      "zh": "数据给出两个不同的内存容量：DRAM 密度和内存控制器容量。两个都显示，不选其中一个。",
+      "ar": "البيانات فيها مقاسين مختلفين للذاكرة: كثافة DRAM ومقاس كنترولر الذاكرة. بنعرض الاتنين ومش بنختار واحد.",
+      "es": "El volcado da dos tamaños de memoria distintos: la densidad DRAM y el tamaño del controlador. Mostramos ambos y no elegimos uno.",
+      "pt": "O despejo dá dois tamanhos de memória diferentes: a densidade DRAM e o tamanho do controlador. Mostramos ambos e não escolhemos um.",
+      "vi": "Bản kết xuất cho hai dung lượng bộ nhớ khác nhau: mật độ DRAM và dung lượng theo bộ điều khiển. Chúng tôi hiển thị cả hai và không chọn một."
+    },
+    "Шум: калибровочные и binning-значения. О состоянии телефона они не говорят.": {
+      "en": "Noise: calibration and binning values. They say nothing about the phone's state.",
+      "zh": "噪声：校准与分级（binning）数值。它们不反映手机状态。",
+      "ar": "ضوضاء: قيم معايرة وbinning. مش بتقول حاجة عن حالة التليفون.",
+      "es": "Ruido: valores de calibración y binning. No dicen nada sobre el estado del teléfono.",
+      "pt": "Ruído: valores de calibração e binning. Não dizem nada sobre o estado do telefone.",
+      "vi": "Nhiễu: giá trị hiệu chuẩn và binning. Chúng không nói gì về trạng thái điện thoại."
+    },
+    "1: чип прошёл производственное прошивание предохранителей.": {
+      "en": "1: the chip has been production-fused.",
+      "zh": "1：芯片已量产熔丝。",
+      "ar": "1: الشيب متفوّز في الإنتاج (production-fused).",
+      "es": "1: el chip está fusionado de producción.",
+      "pt": "1: o chip foi fundido em produção.",
+      "vi": "1: chip đã được đốt cầu chì trong sản xuất."
+    },
+    "0: это прототип, предохранители не прошиты.": {
+      "en": "0: this is a prototype, the fuses are not blown.",
+      "zh": "0：这是原型机，熔丝未烧录。",
+      "ar": "0: ده بروتوتايب، الفيوزات مش متفوّزة.",
+      "es": "0: es un prototipo, los fusibles no están grabados.",
+      "pt": "0: é um protótipo, os fusíveis não estão gravados.",
+      "vi": "0: đây là bản thử nghiệm, cầu chì chưa được đốt."
+    },
+    "Значение не 0 и не 1, поэтому мы его не толкуем.": {
+      "en": "The value is neither 0 nor 1, so we do not interpret it.",
+      "zh": "该值既不是 0 也不是 1，我们不作解释。",
+      "ar": "القيمة مش 0 ولا 1، فمش بنفسرها.",
+      "es": "El valor no es 0 ni 1, así que no lo interpretamos.",
+      "pt": "O valor não é 0 nem 1, por isso não o interpretamos.",
+      "vi": "Giá trị không phải 0 cũng không phải 1, nên chúng tôi không diễn giải."
+    },
+    "Что стоит читать": {
+      "en": "What is worth reading",
+      "zh": "值得读的字段",
+      "ar": "اللي يستاهل تقرا",
+      "es": "Lo que vale la pena leer",
+      "pt": "O que vale a pena ler",
+      "vi": "Những gì đáng đọc"
+    },
+    "Шум": {
+      "en": "Noise",
+      "zh": "噪声",
+      "ar": "ضوضاء",
+      "es": "Ruido",
+      "pt": "Ruído",
+      "vi": "Nhiễu"
+    },
+    "Остальное из дампа": {
+      "en": "The rest of the dump",
+      "zh": "数据中的其余字段",
+      "ar": "باقي البيانات",
+      "es": "El resto del volcado",
+      "pt": "O resto do despejo",
+      "vi": "Phần còn lại của bản kết xuất"
+    },
+    "Не в нашем списке": {
+      "en": "Not in our list",
+      "zh": "不在我们的列表中",
+      "ar": "مش في قايمتنا",
+      "es": "No está en nuestra lista",
+      "pt": "Não está na nossa lista",
+      "vi": "Không có trong danh sách của chúng tôi"
+    },
+    "Ревизия предохранителей": {
+      "en": "Fuse revision",
+      "zh": "熔丝版本",
+      "ar": "مراجعة الفيوزات",
+      "es": "Revisión de fusibles",
+      "pt": "Revisão dos fusíveis",
+      "vi": "Phiên bản cầu chì"
+    },
+    "Режим производства": {
+      "en": "Production mode",
+      "zh": "生产模式",
+      "ar": "وضع الإنتاج",
+      "es": "Modo de producción",
+      "pt": "Modo de produção",
+      "vi": "Chế độ sản xuất"
+    },
+    "Защищённый режим": {
+      "en": "Secure mode",
+      "zh": "安全模式",
+      "ar": "الوضع المؤمّن",
+      "es": "Modo seguro",
+      "pt": "Modo seguro",
+      "vi": "Chế độ bảo mật"
+    },
+    "Эпоха безопасности": {
+      "en": "Security epoch",
+      "zh": "安全纪元",
+      "ar": "حقبة الأمان",
+      "es": "Época de seguridad",
+      "pt": "Época de segurança",
+      "vi": "Kỷ nguyên bảo mật"
+    },
+    "Производитель DRAM": {
+      "en": "DRAM vendor",
+      "zh": "DRAM 厂商",
+      "ar": "مُصنّع DRAM",
+      "es": "Fabricante de DRAM",
+      "pt": "Fabricante de DRAM",
+      "vi": "Nhà sản xuất DRAM"
+    },
+    "Плотность DRAM": {
+      "en": "DRAM density",
+      "zh": "DRAM 密度",
+      "ar": "كثافة DRAM",
+      "es": "Densidad DRAM",
+      "pt": "Densidade DRAM",
+      "vi": "Mật độ DRAM"
+    },
+    "Размер по контроллеру памяти": {
+      "en": "Memory controller size",
+      "zh": "内存控制器容量",
+      "ar": "مقاس كنترولر الذاكرة",
+      "es": "Tamaño del controlador de memoria",
+      "pt": "Tamanho do controlador de memória",
+      "vi": "Dung lượng theo bộ điều khiển bộ nhớ"
+    },
+    "Текст не распознан: это не отчёт паники, не журнал восстановления и не дамп предохранителей.": {
+      "en": "Text not recognised: this is not a panic report, a restore log, or a fuse dump.",
+      "zh": "无法识别：这既不是崩溃报告，也不是恢复日志，也不是保险丝数据。",
+      "ar": "النص مش مفهوم: ده مش تقرير بانيك ولا سجل استعادة ولا بيانات فيوزات.",
+      "es": "Texto no reconocido: no es un informe de pánico, un registro de restauración ni un volcado de fusibles.",
+      "pt": "Texto não reconhecido: não é um relatório de pânico, um registo de restauro nem um despejo de fusíveis.",
+      "vi": "Không nhận dạng được: đây không phải báo cáo panic, nhật ký khôi phục hay bản kết xuất cầu chì."
     }
   }
 }

@@ -1020,7 +1020,9 @@ class Studio:
             paste = self._paste
             if not paste:
                 return None
-            out = {k: v for k, v in paste.items() if k not in ('panic', 'log')}
+            out = {k: v for k, v in paste.items() if k not in ('panic', 'log', 'fuse')}
+            if paste.get('fuse'):
+                out['fuse'] = paste['fuse']
             if paste.get('panic'):
                 out['panic'] = pasted.summary(paste['panic'])
             log = paste.get('log') or None
