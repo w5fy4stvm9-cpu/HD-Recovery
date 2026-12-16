@@ -60,7 +60,7 @@ jobs:
           "$OUT/pcapd_selftest.exe"
           gcc -O2 -std=c99 -Wall -Wextra -Itools $CF -o "$OUT/pcapd_probe.exe" tools/pcapd_probe.c $LF
           [ -f "$OUT/pcapd_probe.exe" ] || { echo "FAILED: pcapd_probe.exe is missing"; exit 1; }
-          "$OUT/pcapd_probe.exe" --help
+          PATH="$PREFIX/bin:$PATH" "$OUT/pcapd_probe.exe" --help
           # The dependency closure, read the same way the engine payload reads it: ntldd searches the
           # process PATH, so the UCRT64 bin directory goes in front or every dependency looks missing.
           pacman -S --needed --noconfirm ntldd >/dev/null
