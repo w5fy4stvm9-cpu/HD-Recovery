@@ -1,142 +1,151 @@
-"""The console: the app's own verbs, and nothing that could reach the operating system."""
-import json
+"""The console engine against the cases the technician named.
+
+Each test is a rule he stated: a block can arrive in pieces, a repeated signature
+is counted and grouped, a signature with no block is still shown, the summary is
+lifted and never invented, and the port does not claim a phone.
+"""
 import unittest
-from unittest.mock import patch
 
-import commands
-import core as c
-from app import Studio
+import console
 
-EXPECTED = ['help', 'status', 'device', 'log', 'errors', 'plan', 'signing', 'backup', 'accounts', 'restore']
+BLOCK = """iBoot Panic :: 34b4db11417aa37:411
+Board: d17ap:0xf
+Chip: 8110:0x11
+Build: RELEASE:mBoot-20457.42.5
+UUID: 4C4A5036-1CC5-3986-B310-81F0DA8B1D7E
+34b4db11417aa37:411
+0xffffff8012345678
+"""
 
-
-class TestParsing(unittest.TestCase):
-    def test_a_command_with_an_argument_and_an_option(self):
-        name, arguments, options = commands.parse('accounts "/tmp/my backup" --password "a b"')
-        self.assertEqual(name, 'accounts')
-        self.assertEqual(arguments, ['/tmp/my backup'])
-        self.assertEqual(options, {'password': 'a b'})
-
-    def test_the_confirm_switch(self):
-        self.assertEqual(commands.parse('restore --confirm'), ('restore', [], {'confirm': True}))
-
-    def test_an_option_without_a_value_is_refused(self):
-        with self.assertRaises(ValueError):
-            commands.parse('accounts /tmp/x --password')
-
-    def test_an_unknown_option_is_refused(self):
-        with self.assertRaises(ValueError):
-            commands.parse('device --force')
-
-    def test_an_empty_line_is_refused(self):
-        with self.assertRaises(ValueError):
-            commands.parse('   ')
-
-    def test_quotes_keep_a_path_together(self):
-        self.assertEqual(commands.parse('log "/tmp/a b/c.log"')[1], ['/tmp/a b/c.log'])
+BANNER = """:: iBoot for d321ap, Copyright 2007-2020, Apple Inc.
+::\tLocal boot, Board 0xe (d321ap)/Rev 0xf
+::\tBUILD_TAG: iBoot-6723.0.40
+::\tBUILD_STYLE: RELEASE
+::\tUSB_SERIAL_NUMBER: CPID:8020 CPRV:11 BDID:0C ECID:000E7056282B60A6 SRNM:[FFMW341JGRYG]
+battery voltage 3570 mV
+delta_target=130 no_battery_power=0
+power supply type usb host
+Starting low-battery precharge
+Boot Failure Count: 2\tPanic Fail Count: 1
+"""
 
 
-class TestRun(unittest.TestCase):
-    def test_help_lists_every_command_with_its_parameters(self):
-        answer = commands.run('help', {'help': lambda **k: commands.help_entries()})
-        self.assertTrue(answer['ok'])
-        names = [row['name'] for row in answer['result']]
-        self.assertEqual(names, EXPECTED)
-        for row in answer['result']:
-            self.assertTrue(row['params'] is not None)
-            self.assertTrue(row['summary'])
+class BlockAcrossReads(unittest.TestCase):
+    def test_a_block_split_through_the_middle_of_a_line_is_still_one_block(self):
+        stream = console.Console()
+        got = []
+        text = BLOCK
+        for piece in (text[:7], text[7:33], text[33:64], text[64:]):
+            got.extend(stream.feed(piece))
+        got.extend(stream.flush())
+        blocks = [row for row in got if row['kind'] == 'block']
+        self.assertEqual(len(blocks), 1)
+        self.assertEqual(blocks[0]['code_dec'], 411)
+        self.assertEqual(blocks[0]['fields']['Board'], 'd17ap:0xf')
+        self.assertEqual([s['text'] for s in blocks[0]['stack']],
+                         ['34b4db11417aa37:411', '0xffffff8012345678'])
 
-    def test_an_unknown_word_is_refused_and_the_list_is_offered(self):
-        answer = commands.run('rm -rf /', {'help': lambda **k: []})
-        self.assertFalse(answer['ok'])
-        self.assertIn('rm', answer['error'])
-        self.assertIn('help', answer['suggestion'])
+    def test_a_block_that_arrives_one_character_at_a_time_loses_nothing(self):
+        stream = console.Console()
+        got = []
+        for ch in BLOCK:
+            got.extend(stream.feed(ch))
+        got.extend(stream.flush())
+        blocks = [row for row in got if row['kind'] == 'block']
+        self.assertEqual(len(blocks), 1)
+        self.assertEqual(blocks[0]['head'], 'iBoot Panic :: 34b4db11417aa37:411')
+        self.assertEqual(len(blocks[0]['lines']), 7)
 
-    def test_a_handler_that_refuses_answers_instead_of_raising(self):
-        def handler(*args, **kwargs):
-            raise ValueError('Пароль копии не подошёл.')
-        answer = commands.run('accounts /tmp/x', {'accounts': handler})
-        self.assertFalse(answer['ok'])
-        self.assertEqual(answer['error'], 'Пароль копии не подошёл.')
-
-    def test_wrong_parameters_are_named_with_the_usage(self):
-        answer = commands.run('accounts', {'accounts': lambda folder: {'ok': True}})
-        self.assertFalse(answer['ok'])
-        self.assertIn('accounts', answer['error'])
-        self.assertEqual(answer['usage']['name'], 'accounts')
-
-    def test_every_command_the_window_offers_has_a_handler(self):
-        self.assertEqual(sorted(Studio()._console_handlers()), sorted(commands.names()))
-
-    def test_the_answer_is_json_for_the_window(self):
-        answer = Studio().console('help')
-        json.dumps(answer)
-
-
-class TestNoShell(unittest.TestCase):
-    def test_the_module_starts_no_process(self):
-        source = (c.BASE / 'commands.py').read_text(encoding='utf-8')
-        for name in ('subprocess', 'os.system', 'popen', 'exec(', 'eval(', 'shell=True', '__import__'):
-            self.assertNotIn(name, source, 'commands.py reaches %s' % name)
-
-    def test_the_commands_are_a_fixed_list(self):
-        self.assertEqual(commands.names(), EXPECTED)
-        self.assertEqual(len(set(commands.names())), len(EXPECTED))
-
-    def test_a_console_line_cannot_smuggle_an_option_into_a_path(self):
-        name, arguments, options = commands.parse('log /tmp/x --password y')
-        self.assertEqual(name, 'log')
-        self.assertEqual(options, {'password': 'y'})
-
-    def test_every_summary_is_english_and_never_a_catalogue_key(self):
-        """The console is a technical surface and its verbs are English, so the summaries
-        are English in every interface language. This fails if a Russian summary creeps
-        back in, which is how the Arabic interface ended up listing Russian help text."""
-        catalog = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
-        for row in commands.help_entries():
-            summary = row['summary']
-            self.assertTrue(summary.strip(), row['name'])
-            self.assertNotRegex(summary, '[А-Яа-яЁё]', row['name'])
-            self.assertNotIn(summary, catalog, row['name'])
+    def test_the_first_half_is_kept_while_the_second_half_is_still_late(self):
+        stream = console.Console()
+        first = stream.feed(BLOCK.splitlines()[0] + '\nBoard: d17ap:0xf\n')
+        self.assertEqual(first, [])  # the block is open, not dropped and not closed
+        rest = stream.feed('Chip: 8110:0x11\n')
+        self.assertEqual(rest, [])
+        done = stream.flush()
+        self.assertEqual(len(done), 1)
+        self.assertEqual(done[0]['fields'], {'Board': 'd17ap:0xf', 'Chip': '8110:0x11'})
 
 
-class TestConsoleAnswers(unittest.TestCase):
-    def test_the_scrollback_keeps_what_ran_and_what_came_back(self):
-        studio = Studio()
-        studio.console('help')
-        studio.console('nonsense')
-        rows = studio.state()['console']
-        self.assertEqual(rows[0]['line'], 'help')
-        self.assertTrue(rows[0]['ok'])
-        self.assertIsInstance(rows[0]['answer'], list)
-        self.assertFalse(rows[1]['ok'])
-        self.assertTrue(rows[1]['error'])
-        studio.console_clear()
-        self.assertEqual(studio.state()['console'], [])
+class SignaturesAreGroupedAndCounted(unittest.TestCase):
+    def test_the_same_signature_before_a_block_is_shown_once_with_its_count(self):
+        stream = console.Console()
+        got = stream.feed('34b4db11417aa37:411\n' * 3 + BLOCK.splitlines()[0] + '\nBoard: d17ap:0xf\n')
+        got.extend(stream.flush())
+        blocks = [row for row in got if row['kind'] == 'block']
+        self.assertEqual(len(blocks), 1)
+        self.assertEqual(blocks[0]['before'], [{'signature': '34b4db11417aa37:411', 'count': 3}])
 
-    def test_errors_runs_the_same_lookup_the_button_runs(self):
-        studio = Studio()
-        typed = studio.console('errors 4013')['result']
-        clicked = studio.errors_lookup('4013')
-        self.assertEqual([row['code'] for row in typed['codes']],
-                         [row['code'] for row in clicked['codes']])
+    def test_a_signature_with_no_block_is_still_shown_and_says_it_has_none(self):
+        stream = console.Console()
+        got = stream.feed('34b4db11417aa37:411\n')
+        got.extend(stream.flush())
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]['kind'], 'signature_only')
+        self.assertEqual(got[0]['count'], 1)
+        self.assertIsNone(got[0]['block'])
 
-    def test_a_restore_from_the_console_needs_the_confirmation_the_button_needs(self):
-        studio = Studio()
-        refused = studio.console('restore')
-        self.assertFalse(refused['ok'])
-        self.assertIn('--confirm', refused['error'])
-        self.assertFalse(refused['result']['ok'])
-        with patch.object(studio, 'restore', return_value={'ok': False}) as restore:
-            studio.console('restore --confirm')
-            restore.assert_called_once()
-            self.assertIs(restore.call_args.args[0], True)
+    def test_two_different_signatures_are_two_groups(self):
+        stream = console.Console()
+        got = stream.feed('34b4db11417aa37:411\n' * 2 + '3f12d84a8f73dca:1282\n')
+        got.extend(stream.flush())
+        self.assertEqual([(r['signature'], r['count']) for r in got],
+                         [('34b4db11417aa37:411', 2), ('3f12d84a8f73dca:1282', 1)])
 
-    def test_the_console_cannot_unlock_a_restore_by_itself(self):
-        studio = Studio()
-        studio.console('restore --confirm')
-        self.assertFalse(studio.state()['ready'])
+
+class SummaryIsLiftedNotInvented(unittest.TestCase):
+    def setUp(self):
+        stream = console.Console()
+        stream.feed(BANNER)
+        stream.flush()
+        self.s = stream.summary()
+
+    def test_every_field_the_banner_printed_is_lifted(self):
+        self.assertEqual(self.s['board'], 'd321ap')
+        self.assertEqual(self.s['board_rev'], '0xf')
+        self.assertEqual(self.s['soc'], '8020')
+        self.assertEqual(self.s['build_tag'], 'iBoot-6723.0.40')
+        self.assertEqual(self.s['ecid'], '000E7056282B60A6')
+        self.assertEqual(self.s['serial'], 'FFMW341JGRYG')
+        self.assertEqual(self.s['battery_mv'], 3570)
+        self.assertEqual(self.s['power_source'], 'usb host')
+        self.assertEqual(self.s['boot_failures'], 2)
+        self.assertEqual(self.s['panic_failures'], 1)
+        self.assertTrue(self.s['precharge'])
+
+    def test_a_field_the_log_did_not_print_is_listed_as_not_printed(self):
+        stream = console.Console()
+        stream.feed('battery voltage 3570 mV\n')
+        stream.flush()
+        s = stream.summary()
+        self.assertEqual(s['battery_mv'], 3570)
+        self.assertIn('board', s['known']['fields_not_printed'])
+        self.assertNotIn('battery_mv', s['known']['fields_not_printed'])
+
+    def test_the_console_never_claims_a_phone_was_detected(self):
+        self.assertIn('not something the port says', self.s['known']['port'])
+        self.assertNotIn('attached', self.s)
+        self.assertNotIn('detected', self.s)
+
+    def test_no_fault_is_named_from_a_banner_or_a_battery_line(self):
+        for key in ('cause', 'fault', 'verdict', 'diagnosis'):
+            self.assertNotIn(key, self.s)
+
+
+class RawStreamIsUntouched(unittest.TestCase):
+    def test_the_saved_text_is_the_stream_as_it_arrived(self):
+        stream = console.Console()
+        stream.feed(BLOCK)
+        stream.flush()
+        self.assertEqual(stream.raw().splitlines(), BLOCK.splitlines())
+
+    def test_grouping_does_not_rewrite_the_saved_text(self):
+        stream = console.Console()
+        text = '34b4db11417aa37:411\n' * 3 + 'plain line\n'
+        stream.feed(text)
+        stream.flush()
+        self.assertEqual(stream.raw().splitlines(), text.splitlines())
 
 
 if __name__ == '__main__':
-    unittest.main(verbosity=2)
+    unittest.main()
