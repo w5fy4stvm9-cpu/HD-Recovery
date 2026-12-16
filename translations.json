@@ -10996,7 +10996,7 @@
     "Связь по сеансу, а не по ECID. Файлы не удаляются с телефона.": {
       "en": "The link is the session, not the ECID. Files are not deleted from the phone.",
       "zh": "关联依据是本次会话，不是 ECID。文件不会从手机删除。",
-      "ar": "الربط بالجلسة لا بالـECID، والملفات لا تُحذف من الهاتف.",
+      "ar": "الربط بالجلسة، مش برقم ECID، والملفات لا تُحذف من الهاتف.",
       "es": "El vínculo es la sesión, no el ECID. Los archivos no se borran del teléfono.",
       "pt": "A ligação é a sessão, não o ECID. Os arquivos não são apagados do telefone.",
       "vi": "Liên kết là phiên làm việc, không phải ECID. Tệp không bị xóa khỏi điện thoại."
@@ -11356,7 +11356,7 @@
     "Описание записал эксплойт ({pwnd}), а не загрузчик телефона, поэтому его поля, включая CPID и ECID, могут быть не от этого телефона, и по ним нельзя выбирать модель, сборку или проверять подпись.": {
       "en": "The descriptor was written by an exploit ({pwnd}), not by the phone bootrom, so its fields, CPID and ECID included, may not belong to this phone, and they cannot be used to choose a model or a build, or to check a signature.",
       "zh": "设备描述由漏洞利用载荷（{pwnd}）写入，而不是手机的 bootrom，因此其中字段（包括 CPID、ECID）可能不属于这部手机，不能用它们选择型号或固件版本，也不能用于校验签名。",
-      "ar": "الوصف كتبه مستغِلّ ({pwnd}) لا الـbootrom الخاص بالهاتف، فقد تكون حقوله، ومنها CPID وECID، ليست لهذا الهاتف، ولا يصحّ البناء عليها لاختيار طراز أو إصدار أو للتحقق من توقيع.",
+      "ar": "الوصف كتبه مستغِلّ ({pwnd}) لا البوت روم الخاص بالهاتف، فقد تكون حقوله، ومنها CPID وECID، ليست لهذا الهاتف، ولا يصحّ البناء عليها لاختيار طراز أو إصدار أو للتحقق من توقيع.",
       "es": "La descripción la escribió un exploit ({pwnd}), no el bootrom del teléfono, así que sus campos, CPID y ECID incluidos, pueden no ser de este teléfono, y no sirven para elegir modelo o versión ni para comprobar la firma.",
       "pt": "A descrição foi escrita por um exploit ({pwnd}), não pelo bootrom do telefone, por isso os campos, CPID e ECID incluídos, podem não ser deste telefone, e não servem para escolher modelo ou versão nem para verificar a assinatura.",
       "vi": "Phần mô tả do một exploit ({pwnd}) ghi, không phải bootrom của điện thoại, nên các trường, kể cả CPID và ECID, có thể không phải của điện thoại này, và không dùng để chọn kiểu máy hay bản dựng cũng như kiểm tra chữ ký."
@@ -15249,7 +15249,7 @@
       "ru": "Мало. Граница 1 GB наша, не из телефона.",
       "en": "Low. The 1 GB line is ours, not the phone.",
       "zh": "偏少。1 GB 的界线是我们的，不是手机的。",
-      "ar": "فاضل مساحة قليلة. حد الـ1 GB من عندنا، مش من الموبايل.",
+      "ar": "فاضل مساحة قليلة. الحد بتاع 1 GB من عندنا، مش من الموبايل.",
       "es": "Poco. El límite de 1 GB es nuestro, no del teléfono.",
       "pt": "Pouco. O limite de 1 GB é nosso, não do telefone.",
       "vi": "Ít. Mốc 1 GB là của chúng ta, không phải của máy."
@@ -15258,7 +15258,7 @@
       "ru": "Очень мало, и это вероятная причина цикла перезагрузок. Граница 200 MB наша, не из телефона.",
       "en": "Very little, and a likely cause of a boot loop. The 200 MB line is ours, not the phone.",
       "zh": "非常少，很可能是反复重启的原因。200 MB 的界线是我们的，不是手机的。",
-      "ar": "فاضل مساحة قليلة جدًا، وممكن تكون دي سبب إن الجهاز بيعيد التشغيل لوحده. حد الـ200 MB من عندنا، مش من الموبايل.",
+      "ar": "فاضل مساحة قليلة جدًا، وممكن تكون دي سبب إن الجهاز بيعيد التشغيل لوحده. الحد بتاع 200 MB من عندنا، مش من الموبايل.",
       "es": "Muy poco, y una causa probable de reinicios en bucle. El límite de 200 MB es nuestro, no del teléfono.",
       "pt": "Muito pouco, e uma causa provável de reinícios em ciclo. O limite de 200 MB é nosso, não do telefone.",
       "vi": "Rất ít, và có thể là nguyên nhân khởi động lại lặp. Mốc 200 MB là của chúng ta, không phải của máy."
@@ -15555,7 +15555,7 @@
       "ru": "Нужно посмотреть на линию USB: смен режима ещё не было.",
       "en": "We need to watch the USB line: no mode change has been seen yet.",
       "zh": "需要观察 USB 线：还没有看到模式变化。",
-      "ar": "محتاجين نشوف خط الـUSB: لسه مفيش تغيير في الوضع.",
+      "ar": "محتاجين نشوف خط USB: لسه مفيش تغيير في الوضع.",
       "es": "Falta mirar la línea USB: aún no se ha visto ningún cambio de modo.",
       "pt": "Falta olhar para a linha USB: ainda não se viu nenhuma mudança de modo.",
       "vi": "Cần xem đường USB: chưa thấy thay đổi chế độ nào."
@@ -15627,7 +15627,7 @@
       "ru": "Полный диск сам вызывает цикл перезагрузок. Граница 200 MB наша, не из телефона.",
       "en": "A full disk causes a reboot loop by itself. The 200 MB boundary is ours, not the phone's.",
       "zh": "磁盘满了本身就会导致重启循环。200 MB 的界线是我们的，不是手机的。",
-      "ar": "القرص لما يتملى بيعمل لوب إعادة تشغيل لوحده. حد الـ200 MB من عندنا، مش من الموبايل.",
+      "ar": "القرص لما يتملى بيعمل لوب إعادة تشغيل لوحده. الحد بتاع 200 MB من عندنا، مش من الموبايل.",
       "es": "Un disco lleno causa un bucle de reinicios por sí solo. El límite de 200 MB es nuestro, no del teléfono.",
       "pt": "Um disco cheio causa um ciclo de reinícios por si só. O limite de 200 MB é nosso, não do telefone.",
       "vi": "Đĩa đầy tự nó gây lặp khởi động. Mốc 200 MB là của chúng tôi, không phải của điện thoại."
@@ -15636,7 +15636,7 @@
       "ru": "Граница 100 mA наша. Сначала кабель и блок питания, потом цепь.",
       "en": "The 100 mA boundary is ours. Cable and charger first, then the circuit.",
       "zh": "100 mA 的界线是我们的。先查线和充电头，再查电路。",
-      "ar": "حد الـ100 mA من عندنا. الكابل والشاحن الأول، وبعد كده الدايرة.",
+      "ar": "الحد بتاع 100 mA من عندنا. الكابل والشاحن الأول، وبعد كده الدايرة.",
       "es": "El límite de 100 mA es nuestro. Primero cable y cargador, luego el circuito.",
       "pt": "O limite de 100 mA é nosso. Primeiro cabo e carregador, depois o circuito.",
       "vi": "Mốc 100 mA là của chúng tôi. Cáp và củ sạc trước, rồi đến mạch."
@@ -15927,7 +15927,7 @@
     "checkm8 (уязвимость bootrom)": {
       "en": "checkm8 (bootrom vulnerability)",
       "zh": "checkm8（bootrom 漏洞）",
-      "ar": "checkm8 (ثغرة الـbootrom)",
+      "ar": "checkm8 (ثغرة في البوت روم)",
       "es": "checkm8 (vulnerabilidad del bootrom)",
       "pt": "checkm8 (vulnerabilidade do bootrom)",
       "vi": "checkm8 (lỗ hổng bootrom)"
@@ -15959,7 +15959,7 @@
     "Не применим: начиная с A12 Apple закрыла эту уязвимость в bootrom, и другого такого пути у нас нет.": {
       "en": "Does not apply: from A12 on, Apple closed this vulnerability in the bootrom, and we have no other route like it.",
       "zh": "不适用：从 A12 起 Apple 已在 bootrom 中修复该漏洞，我们也没有别的同类路径。",
-      "ar": "مش بينطبق: من A12 وطالع Apple قفلت الثغرة دي في الـbootrom، ومفيش عندنا طريق تاني زيها.",
+      "ar": "مش بينطبق: من A12 وطالع Apple قفلت الثغرة دي في البوت روم، ومفيش عندنا طريق تاني زيها.",
       "es": "No se aplica: desde el A12, Apple cerró esta vulnerabilidad en el bootrom, y no tenemos otra ruta así.",
       "pt": "Não se aplica: a partir do A12, a Apple fechou esta vulnerabilidade no bootrom, e não temos outra rota assim.",
       "vi": "Không áp dụng: từ A12 trở đi Apple đã vá lỗ hổng này trong bootrom, và chúng tôi không có đường nào khác tương tự."
@@ -15967,7 +15967,7 @@
     "Не знаем: этого CPID нет в нашей таблице имён, поэтому мы не говорим ни да, ни нет.": {
       "en": "We do not know: this CPID is not in our name table, so we say neither yes nor no.",
       "zh": "不知道：我们的名称表里没有这个 CPID，所以既不说可以，也不说不可以。",
-      "ar": "مش عارفين: الـCPID ده مش في جدول الأسماء عندنا، فمش بنقول أه ولا لأ.",
+      "ar": "مش عارفين: رقم CPID ده مش في جدول الأسماء عندنا، فمش بنقول أه ولا لأ.",
       "es": "No lo sabemos: este CPID no está en nuestra tabla de nombres, así que no decimos ni sí ni no.",
       "pt": "Não sabemos: este CPID não está na nossa tabela de nomes, por isso não dizemos sim nem não.",
       "vi": "Không biết: CPID này không có trong bảng tên của chúng tôi, nên không nói có cũng không nói không."
