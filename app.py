@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from dataclasses import asdict
 import core as c
+import deadphone
 import nand
 import servicewatch
 import selfupdate
@@ -92,7 +93,7 @@ class Studio:
         # The order the modes came in. Fed by the probe below and by nothing else, so every
         # row is an answer the engine actually gave.
         self._timeline=timeline.Timeline()
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._facts=None
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._facts=None;self._dead=None
         self._details_retry_at=0.0
         self._paste=None
         threading.Thread(target=self._watch_loop,daemon=True).start()
@@ -136,7 +137,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'facts':(dict(self._facts) if self._facts else None),'timeline':self._timeline.state(),'paste':self._paste_payload(),'likely':likelycause.rank(panic=self._panic_reader,facts=self._facts,timeline=self._timeline.state(),product=(self._device.product if self._device else '')),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'facts':(dict(self._facts) if self._facts else None),'timeline':self._timeline.state(),'paste':self._paste_payload(),'dead':(dict(self._dead) if self._dead else None),'likely':likelycause.rank(panic=self._panic_reader,facts=self._facts,timeline=self._timeline.state(),product=(self._device.product if self._device else '')),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -1030,6 +1031,20 @@ class Studio:
                               'errors': len(log.get('errors') or []),
                               'stopped': stopped.get('code') or stopped.get('text') or ''}
             return out
+
+    def dead_read(self):
+        """Read a phone that will not boot, as it is now, and say what it is.
+
+        The mode comes from the device through irecovery -q; nothing here is inferred from
+        what the app tried last. A failed read is its own state, and the routes are per chip.
+        """
+        try:
+            result = deadphone.read(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card says what went wrong
+            return {'ok': False, 'error': str(error)[:300]}
+        with self._lock:
+            self._dead = result
+        return {'ok': True, 'state': result['state']}
 
     def paste_check(self, text=None):
         """Whatever the technician copied, read as the kind of report it is.

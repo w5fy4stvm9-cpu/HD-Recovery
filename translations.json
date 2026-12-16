@@ -15883,6 +15883,158 @@
       "es": "No se pudo leer el portapapeles. Copia el informe y pulsa otra vez, o pégalo en la caja de la página del registro.",
       "pt": "Não foi possível ler a área de transferência. Copie o relatório e prima outra vez, ou cole-o na caixa da página do registo.",
       "vi": "Không đọc được bộ nhớ tạm. Hãy sao chép báo cáo và bấm lại, hoặc dán vào ô ở trang nhật ký."
+    },
+    "Телефон, который не включается": {
+      "en": "A phone that will not boot",
+      "zh": "无法开机的手机",
+      "ar": "تليفون مش بيفتح",
+      "es": "Un teléfono que no arranca",
+      "pt": "Um telefone que não arranca",
+      "vi": "Điện thoại không khởi động"
+    },
+    "Прочитать телефон": {
+      "en": "Read the phone",
+      "zh": "读取手机",
+      "ar": "اقرا التليفون",
+      "es": "Leer el teléfono",
+      "pt": "Ler o telefone",
+      "vi": "Đọc điện thoại"
+    },
+    "Что прочитано с телефона": {
+      "en": "What was read from the phone",
+      "zh": "从手机读到的内容",
+      "ar": "اللي اتقرا من التليفون",
+      "es": "Lo leído del teléfono",
+      "pt": "O que foi lido do telefone",
+      "vi": "Những gì đọc được từ điện thoại"
+    },
+    "Какие пути есть у этого чипа": {
+      "en": "Which routes this chip has",
+      "zh": "这颗芯片有哪些路径",
+      "ar": "الطرق المتاحة للشيب ده",
+      "es": "Qué rutas tiene este chip",
+      "pt": "Que rotas este chip tem",
+      "vi": "Chip này có những đường nào"
+    },
+    "Что этим путём не прочитать": {
+      "en": "What this route cannot read",
+      "zh": "这条路径读不到的内容",
+      "ar": "اللي الطريق ده مش بيقراه",
+      "es": "Lo que esta ruta no puede leer",
+      "pt": "O que esta rota não consegue ler",
+      "vi": "Những gì đường này không đọc được"
+    },
+    "checkm8 (уязвимость bootrom)": {
+      "en": "checkm8 (bootrom vulnerability)",
+      "zh": "checkm8（bootrom 漏洞）",
+      "ar": "checkm8 (ثغرة الـbootrom)",
+      "es": "checkm8 (vulnerabilidad del bootrom)",
+      "pt": "checkm8 (vulnerabilidade do bootrom)",
+      "vi": "checkm8 (lỗ hổng bootrom)"
+    },
+    "Код-пароль и отчёты паники": {
+      "en": "Passcode and panic reports",
+      "zh": "锁屏密码与崩溃报告",
+      "ar": "كود القفل وتقارير البانيك",
+      "es": "Código de acceso e informes de pánico",
+      "pt": "Código de acesso e relatórios de pânico",
+      "vi": "Mã khoá và báo cáo panic"
+    },
+    "Предохранители с мёртвого телефона": {
+      "en": "Fuses from a dead phone",
+      "zh": "从死机手机读熔丝",
+      "ar": "الفيوزات من تليفون ميّت",
+      "es": "Fusibles de un teléfono muerto",
+      "pt": "Fusíveis de um telefone morto",
+      "vi": "Cầu chì từ điện thoại đã chết"
+    },
+    "Применим: у этого чипа есть уязвимость checkm8, и телефон можно перевести в pwned DFU.": {
+      "en": "Applies: this chip has the checkm8 vulnerability, so the phone can be put into pwned DFU.",
+      "zh": "适用：这颗芯片存在 checkm8 漏洞，手机可以进入 pwned DFU。",
+      "ar": "بينطبق: الشيب ده فيه ثغرة checkm8، وينفع ندخل التليفون pwned DFU.",
+      "es": "Se aplica: este chip tiene la vulnerabilidad checkm8, así que el teléfono puede entrar en pwned DFU.",
+      "pt": "Aplica-se: este chip tem a vulnerabilidade checkm8, por isso o telefone pode entrar em pwned DFU.",
+      "vi": "Áp dụng: chip này có lỗ hổng checkm8, nên có thể đưa điện thoại vào pwned DFU."
+    },
+    "Не применим: начиная с A12 Apple закрыла эту уязвимость в bootrom, и другого такого пути у нас нет.": {
+      "en": "Does not apply: from A12 on, Apple closed this vulnerability in the bootrom, and we have no other route like it.",
+      "zh": "不适用：从 A12 起 Apple 已在 bootrom 中修复该漏洞，我们也没有别的同类路径。",
+      "ar": "مش بينطبق: من A12 وطالع Apple قفلت الثغرة دي في الـbootrom، ومفيش عندنا طريق تاني زيها.",
+      "es": "No se aplica: desde el A12, Apple cerró esta vulnerabilidad en el bootrom, y no tenemos otra ruta así.",
+      "pt": "Não se aplica: a partir do A12, a Apple fechou esta vulnerabilidade no bootrom, e não temos outra rota assim.",
+      "vi": "Không áp dụng: từ A12 trở đi Apple đã vá lỗ hổng này trong bootrom, và chúng tôi không có đường nào khác tương tự."
+    },
+    "Не знаем: этого CPID нет в нашей таблице имён, поэтому мы не говорим ни да, ни нет.": {
+      "en": "We do not know: this CPID is not in our name table, so we say neither yes nor no.",
+      "zh": "不知道：我们的名称表里没有这个 CPID，所以既不说可以，也不说不可以。",
+      "ar": "مش عارفين: الـCPID ده مش في جدول الأسماء عندنا، فمش بنقول أه ولا لأ.",
+      "es": "No lo sabemos: este CPID no está en nuestra tabla de nombres, así que no decimos ni sí ni no.",
+      "pt": "Não sabemos: este CPID não está na nossa tabela de nomes, por isso não dizemos sim nem não.",
+      "vi": "Không biết: CPID này không có trong bảng tên của chúng tôi, nên không nói có cũng không nói không."
+    },
+    "Если на телефоне стоит код-пароль, его данные зашифрованы, а этот путь кода-пароля не даёт. Отсюда не видно, стоит ли он, поэтому говорим заранее: отчёты паники с телефона под код-паролем этим путём не читаются.": {
+      "en": "If the phone has a passcode, its data is encrypted and this route does not give the passcode. From here we cannot see whether one is set, so we say it first: panic reports from a phone with a passcode are not readable this way.",
+      "zh": "如果手机设置了锁屏密码，它的数据是加密的，而这条路径拿不到密码。从这里看不出有没有设置，所以我们先说清楚：设了密码的手机，用这条路径读不到崩溃报告。",
+      "ar": "لو على التليفون كود قفل، بياناته مشفّرة، والطريق ده مش بيدّينا الكود. من هنا مش بنشوف إذا كان فيه كود ولا لأ، فبنقولها من الأول: تقارير البانيك من تليفون عليه كود قفل مش بتتقرا بالطريق ده.",
+      "es": "Si el teléfono tiene código de acceso, sus datos están cifrados y esta ruta no da el código. Desde aquí no se ve si lo tiene, así que lo decimos antes: los informes de pánico de un teléfono con código no se leen por esta ruta.",
+      "pt": "Se o telefone tiver código de acesso, os dados estão cifrados e esta rota não dá o código. Daqui não se vê se tem, por isso dizemos primeiro: relatórios de pânico de um telefone com código não são legíveis por esta rota.",
+      "vi": "Nếu điện thoại có mã khoá, dữ liệu được mã hoá và đường này không đưa ra mã khoá. Từ đây không thấy được có mã hay không, nên nói trước: báo cáo panic từ điện thoại có mã khoá không đọc được bằng đường này."
+    },
+    "Чтение предохранителей с мёртвого телефона мы ещё не сделали. Это следующий шаг, и в этой сборке его нет.": {
+      "en": "Reading the fuses from a dead phone is not built yet. It is the next step, and it is not in this build.",
+      "zh": "从死机手机读取熔丝还没有做。这是下一步，本版本里没有。",
+      "ar": "قراية الفيوزات من تليفون ميّت لسه ما اتعملتش. دي الخطوة اللي بعدها، ومش موجودة في النسخة دي.",
+      "es": "Leer los fusibles de un teléfono muerto todavía no está hecho. Es el paso siguiente y no está en esta compilación.",
+      "pt": "Ler os fusíveis de um telefone morto ainda não está feito. É o passo seguinte e não está nesta compilação.",
+      "vi": "Đọc cầu chì từ điện thoại đã chết chưa được làm. Đó là bước tiếp theo và chưa có trong bản này."
+    },
+    "Телефон не в загрузчике: он загрузился. Читать его надо как обычный телефон, а не как мёртвый.": {
+      "en": "The phone is not in a bootloader mode: it booted. Read it as an ordinary phone, not as a dead one.",
+      "zh": "手机不在引导模式：它已经开机。应当按普通手机来读，而不是按死机手机。",
+      "ar": "التليفون مش في وضع البوت لودر: ده اتفتح. اقراه كتليفون عادي مش كتليفون ميّت.",
+      "es": "El teléfono no está en modo cargador: arrancó. Hay que leerlo como un teléfono normal, no como uno muerto.",
+      "pt": "O telefone não está em modo de carregador: arrancou. Deve ser lido como um telefone normal, não como um morto.",
+      "vi": "Điện thoại không ở chế độ bootloader: nó đã khởi động. Hãy đọc như điện thoại bình thường, không phải như máy đã chết."
+    },
+    "На USB нет телефона в режиме загрузчика: ни DFU, ни Recovery не ответили.": {
+      "en": "There is no phone in a bootloader mode on USB: neither DFU nor Recovery answered.",
+      "zh": "USB 上没有处于引导模式的手机：DFU 和 Recovery 都没有响应。",
+      "ar": "مفيش تليفون في وضع البوت لودر على USB: لا DFU ولا Recovery ردّوا.",
+      "es": "No hay ningún teléfono en modo cargador en USB: ni DFU ni Recovery respondieron.",
+      "pt": "Não há telefone em modo de carregador no USB: nem DFU nem Recovery responderam.",
+      "vi": "Không có điện thoại ở chế độ bootloader trên USB: cả DFU và Recovery đều không trả lời."
+    },
+    "Прочитать телефон не удалось: {message}": {
+      "en": "The phone could not be read: {message}",
+      "zh": "无法读取手机：{message}",
+      "ar": "مش قادرين نقرا التليفون: {message}",
+      "es": "No se pudo leer el teléfono: {message}",
+      "pt": "Não foi possível ler o telefone: {message}",
+      "vi": "Không đọc được điện thoại: {message}"
+    },
+    "применим": {
+      "en": "applies",
+      "zh": "适用",
+      "ar": "بينطبق",
+      "es": "se aplica",
+      "pt": "aplica-se",
+      "vi": "áp dụng"
+    },
+    "не применим": {
+      "en": "does not apply",
+      "zh": "不适用",
+      "ar": "مش بينطبق",
+      "es": "no se aplica",
+      "pt": "não se aplica",
+      "vi": "không áp dụng"
+    },
+    "не знаем": {
+      "en": "we do not know",
+      "zh": "不知道",
+      "ar": "مش عارفين",
+      "es": "no lo sabemos",
+      "pt": "não sabemos",
+      "vi": "không biết"
     }
   }
 }
