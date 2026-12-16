@@ -1,11 +1,12 @@
 {
  "meta": {
   "title": "iPhone NAND part-number dataset and parsing rules",
-  "version": "1.0",
+  "version": "2.0",
   "generated": "2026-12-16",
   "purpose": "Lookup: NAND code printed on an iPhone/iPad logic board -> capacity (GB) + the models it fits.",
   "verification_policy": "Every code row carries a source URL. confidence=derived means the capacity comes from a vendor datasheet rule applied to the code; confidence=confirmed means a teardown source states the code AND the capacity on the same device; confidence=unverified rows are listed separately and must not be shown as answers.",
-  "no_guess_rule": "If a code's capacity segment is not in a documented table, the parser must return null with reason 'capacity segment not in table'. Never interpolate between neighbours."
+  "no_guess_rule": "If a code's capacity segment is not in a documented table, the parser must return null with reason 'capacity segment not in table'. Never interpolate between neighbours.",
+  "changelog_v2": "Second pass: vendor letter rules tested against real codes; community and teardown harvest; Apple APN -> vendor marking bridge added."
  },
  "key_findings": [
   {
@@ -246,6 +247,42 @@
      "vendor_pn_note": "Chars 7-8 of THGJY9* are the density segment (T0=128GB ... T4=2048GB). The same characters do not carry over to other families; key the table on the family."
     },
     {
+     "id": "kioxia_kic5xx",
+     "name": "KIC5xx Apple marking (2021-2022)",
+     "used_in": "iPhone 13, M2 Macs",
+     "marking_format": "KIC5 2xx + key number, e.g. KIC5223V72500",
+     "capacity_rule": "TABLE ONLY. Observed pairs: KIC5223=128GB, KIC5224=256GB, KIC5226=512GB, KIC5228=1024GB.",
+     "table": {
+      "KIC5223": {
+       "gb": 128,
+       "source": "https://tele.ofweek.com/2021-09/ART-8320500-8330-30527683.html"
+      },
+      "KIC5224": {
+       "gb": 256,
+       "source": "https://logi.wiki/index.php/MacBook_NAND_List"
+      },
+      "KIC5226": {
+       "gb": 512,
+       "source": "https://logi.wiki/index.php/MacBook_NAND_List"
+      },
+      "KIC5228": {
+       "gb": 1024,
+       "source": "https://logi.wiki/index.php/MacBook_NAND_List"
+      }
+     },
+     "confidence": "confirmed (table)",
+     "sources": [
+      {
+       "url": "https://tele.ofweek.com/2021-09/ART-8320500-8330-30527683.html",
+       "what": "Chinese teardown of the iPhone 13 128GB names 'KIOXIA-KIC5223V72500-128GB'."
+      },
+      {
+       "url": "https://logi.wiki/index.php/MacBook_NAND_List",
+       "what": "MacBook NAND list: M2 configs use KIC5224 (256GB/chip), KIC5226 (512GB/chip), KIC5228 (1TB/chip)."
+      }
+     ]
+    },
+    {
      "id": "kioxia_kicm2xx",
      "name": "KICM2xx Apple marking (2019-2021)",
      "used_in": "iPhone 12 family, M1 Macs",
@@ -458,6 +495,23 @@
      ]
     },
     {
+     "id": "wd_legacy_sdm",
+     "name": "SDM* legacy NAND marking (iPhone 6-7 era)",
+     "marking_format": "SDMxxxxxx + capacity, e.g. SDMILBCF4 064G",
+     "capacity_rule": "Capacity is printed (016G/032G/064G/128G/256G). Nothing else encodes it.",
+     "confidence": "community + vendor datasheet for the newer family",
+     "sources": [
+      {
+       "url": "https://www.dnzp.com/jy/202305/145086.html",
+       "what": "SDMILBCF4 064G=64G, SDMIL8EDF8 128G=128G, SDMNSEE1B 256G=256G."
+      },
+      {
+       "url": "https://www.sjweixiu.org/post/824.html",
+       "what": "last four characters are the capacity."
+      }
+     ]
+    },
+    {
      "id": "sandisk_sdin_emmc_ufs",
      "name": "SDIN iNAND eMMC/UFS (Android, iPads with eMMC) - NOT iPhone 6s+",
      "capacity_rule": "Capacity is the literal suffix (-32G, -128G, -1T00 ...). Series letters encode interface generation (D=UFS2.1, E=UFS3.0, F=UFS3.1, H=UFS4.x; 7/8/9/A/B = eMMC 4.x-5.1) and NAND generation, not capacity.",
@@ -534,6 +588,27 @@
       {
        "url": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00579-B_Hynix.pdf",
        "what": "SK hynix 'E3NAND specification 64/128/256/512/1024GB (512Gb high speed iTLC based)', Rev 0.6 (Apr 2024): product list per fab plus section 1.3.2 'Marking Information' with the density-code table."
+      }
+     ]
+    },
+    {
+     "id": "hynix_legacy_h2j",
+     "name": "H2J* / H23Q* legacy NAND marking (iPhone 5-7 era)",
+     "marking_format": "two rows of text; density at character 5 of the second row",
+     "capacity_rule": "5th character: C=8GB, D=16GB, E=32GB, F=64GB, 1=128GB, 2=256GB. 'G=128GB' appears in one source and is not adopted (see rule_tests).",
+     "confidence": "community (two sources agree on F=64 and 1=128)",
+     "sources": [
+      {
+       "url": "https://www.sjweixiu.org/post/824.html",
+       "what": "5th letter: C=8G, D=16G, E=32G, F=64G, 1=128G, 2=256G."
+      },
+      {
+       "url": "https://www.dnzp.com/jy/202305/145086.html",
+       "what": "chars 5-6 of the second row: FG=64G, 1T=128G, with three real codes."
+      },
+      {
+       "url": "https://pinoytechnician.com/threads/how-to-find-iphone-nand-capacity-by-checking-ic-number.192033/",
+       "what": "5th letter: C=8, D=16, E=32, F=64, G=128 (conflicts at 128GB)."
       }
      ]
     },
@@ -879,13 +954,18 @@
     {
      "model": "iPhone 14 Pro Max",
      "capacity_gb": 128
+    },
+    {
+     "model": "iPhone 14 Pro",
+     "capacity_gb": 128
     }
    ],
    "confidence": "confirmed",
-   "notes": "Capacity is printed ('128G'). The WD datasheet lists SDMVGJLK2-128G (2-die) and SDSMGKLK2-128G (APN 335S00620); the iFixit transcription is probably one of those (J/K or V/S misread). Do not add a synthetic SKU.",
+   "notes": "Capacity printed on the chip. Read identically by iFixit (14 Pro Max) and by a Chinese teardown of the 14 Pro, so the 'K' is not an iFixit typo. The WD datasheet's nearest SKUs are SDMVGJLK2-128G and SDSMGKLK2-128G; which one this marking is remains open, the 128GB capacity does not.",
    "sources": [
     "https://www.ifixit.com/Teardown/iPhone+14+Pro+Max+Chip+ID/153224",
-    "http://dosdude1.com/files/Mac-NAND/datasheets/335S00550-B_Western_Digital.pdf"
+    "http://dosdude1.com/files/Mac-NAND/datasheets/335S00550-B_Western_Digital.pdf",
+    "https://news.mydrivers.com/1/861/861045_all.htm"
    ]
   },
   {
@@ -1140,6 +1220,363 @@
    "sources": [
     "http://dosdude1.com/files/Mac-NAND/datasheets/548.335S00684%28KLBFG4N5EB-F0V3TP9%29SAMSUNG.pdf"
    ]
+  },
+  {
+   "code": "K5A2JW30I8TAI2217",
+   "vendor": "Kioxia",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 64,
+   "confidence": "derived",
+   "sources": [
+    "https://www.ifixit.com/Teardown/iPad+10+Chip+ID/155642",
+    "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+   ],
+   "shipped_in": [
+    {
+     "model": "iPad 10",
+     "capacity_gb": 64
+    }
+   ],
+   "notes": "iFixit prints 'K5A2JW30I8TAI2217 ? 64 GB'; device code 5A2 independently gives 64GB. First device-level confirmation of the 5A2 row.",
+   "device_code": "5A2",
+   "package": "BGA315"
+  },
+  {
+   "code": "KIC5223V72500",
+   "vendor": "Kioxia",
+   "family": "kioxia_kic5xx",
+   "capacity_gb": 128,
+   "confidence": "confirmed",
+   "sources": [
+    "https://tele.ofweek.com/2021-09/ART-8320500-8330-30527683.html"
+   ],
+   "shipped_in": [
+    {
+     "model": "iPhone 13",
+     "capacity_gb": 128
+    }
+   ],
+   "notes": "Table only. Chinese teardown of the iPhone 13 128GB names this chip.",
+   "package": "BGA110 (2nd gen)"
+  },
+  {
+   "code": "KICM225",
+   "vendor": "Kioxia",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 128,
+   "confidence": "confirmed",
+   "sources": [
+    "https://rs-etech.com/kicm225",
+    "https://logi.wiki/index.php/MacBook_NAND_List"
+   ],
+   "notes": "Parts vendor sells it as 128G for BGA110 iPhones; the Mac list agrees.",
+   "fits": [
+    "iPhone XR",
+    "XS",
+    "XS Max",
+    "11",
+    "11 Pro",
+    "11 Pro Max",
+    "SE 2020",
+    "12",
+    "12 Pro",
+    "12 Pro Max",
+    "13",
+    "13 Pro",
+    "13 Pro Max"
+   ]
+  },
+  {
+   "code": "KICM227",
+   "vendor": "Kioxia",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 256,
+   "confidence": "confirmed",
+   "sources": [
+    "https://rs-etech.com/kicm227",
+    "https://logi.wiki/index.php/MacBook_NAND_List"
+   ],
+   "notes": "Parts vendor sells it as 256G for the same BGA110 range.",
+   "fits": [
+    "iPhone XR",
+    "XS",
+    "XS Max",
+    "11",
+    "11 Pro",
+    "11 Pro Max",
+    "SE 2020",
+    "12",
+    "12 Pro",
+    "12 Pro Max",
+    "13",
+    "13 Pro",
+    "13 Pro Max"
+   ]
+  },
+  {
+   "code": "TSB4228",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 128,
+   "confidence": "community",
+   "sources": [
+    "https://rs-etech.com/tsb4228",
+    "https://logi.wiki/index.php/MacBook_NAND_List"
+   ],
+   "notes": "Parts vendor sells TSB4228 as a 128G BGA110 chip. The Mac list also shows it as a 192G raw part on some boards, so 128GB is the iPhone-facing value and the Mac reading stays a separate raw-capacity fact."
+  },
+  {
+   "code": "THGBX4G9T4KLF0C",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "8th char 9."
+  },
+  {
+   "code": "THGBX3G9D8KLF0C",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "8th char 9."
+  },
+  {
+   "code": "THGBX4T0TBKLF0E",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 128,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "8th char 0."
+  },
+  {
+   "code": "THGBX6T0TBLLFXF",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 128,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "8th char 0."
+  },
+  {
+   "code": "THGBX6T1T82LFXF",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 256,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "8th char 1."
+  },
+  {
+   "code": "THGBX5G9T4LLFXG",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://tuanapple.vn/cach-doc-dung-luong-o-cung-iphone/"
+   ],
+   "notes": "8th char 9; the source gives it as its iPhone 6s example."
+  },
+  {
+   "code": "THGBMHG7C1LBAIL",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 16,
+   "confidence": "community",
+   "sources": [
+    "https://getinmobiles.com/public/ic-checker"
+   ],
+   "notes": "8th char 7."
+  },
+  {
+   "code": "THGBMHG6C1LBAIL",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 8,
+   "confidence": "community",
+   "sources": [
+    "https://icchecker.com/mobile-ic-code-list/"
+   ],
+   "notes": "8th char 6."
+  },
+  {
+   "code": "THGBMNG5D1LBAIL",
+   "vendor": "Kioxia",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 4,
+   "confidence": "community",
+   "sources": [
+    "https://icchecker.com/mobile-ic-code-list/"
+   ],
+   "notes": "8th char 5."
+  },
+  {
+   "code": "H2JTFG8YD1BMS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "5th char F."
+  },
+  {
+   "code": "H2JTFG8PO1MMS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "5th char F."
+  },
+  {
+   "code": "H23QFG8PG1MCS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "5th char F."
+  },
+  {
+   "code": "H23Q1T8QK1MYS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "5th char 1."
+  },
+  {
+   "code": "H2JTEGBUD1BMS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "confidence": "community",
+   "sources": [
+    "https://tuanapple.vn/cach-doc-dung-luong-o-cung-iphone/"
+   ],
+   "notes": "5th char E; the source uses this chip as its own E=32G example."
+  },
+  {
+   "code": "SDMILBCF4 064G",
+   "vendor": "SanDisk/WD",
+   "family": "wd_legacy_sdm",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "Capacity printed."
+  },
+  {
+   "code": "SDMIL8EDF8 128G",
+   "vendor": "SanDisk/WD",
+   "family": "wd_legacy_sdm",
+   "capacity_gb": 128,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "Capacity printed."
+  },
+  {
+   "code": "SDMNSEE1B 256G",
+   "vendor": "SanDisk/WD",
+   "family": "wd_legacy_sdm",
+   "capacity_gb": 256,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "Capacity printed."
+  },
+  {
+   "code": "TSB3223AE9512TWNA1",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 256,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "Table only; the source states 3223 = 256G."
+  },
+  {
+   "code": "TSB3245",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 256,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "Table only; the source states 3245 = 256G."
+  },
+  {
+   "code": "TSBL227",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 64,
+   "confidence": "community",
+   "sources": [
+    "https://tuanapple.vn/cach-doc-dung-luong-o-cung-iphone/"
+   ],
+   "notes": "Table only; seen on an iPhone 8. The source also writes it as 'L227 = 64G'."
+  },
+  {
+   "code": "TSB4236",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 512,
+   "confidence": "community",
+   "sources": [
+    "https://tuanapple.vn/cach-doc-dung-luong-o-cung-iphone/"
+   ],
+   "notes": "Table only; the source gives '4236' on an iPhone 11 Pro as 512GB."
+  },
+  {
+   "code": "KLADG8VW",
+   "vendor": "Samsung",
+   "family": "samsung_klm_klu",
+   "capacity_gb": 128,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "4th char D = 128GB; the source reached the same answer through the 7th character, which is why its rule looked right."
+  },
+  {
+   "code": "KLAEG8KW",
+   "vendor": "Samsung",
+   "family": "samsung_klm_klu",
+   "capacity_gb": 256,
+   "confidence": "community",
+   "sources": [
+    "https://www.dnzp.com/jy/202305/145086.html"
+   ],
+   "notes": "4th char E = 256GB."
   }
  ],
  "parser_spec": {
@@ -1165,9 +1602,22 @@
    },
    {
     "order": 3,
+    "match": "^KIC5(?P<dd>[0-9]{2})",
+    "family": "kioxia_kic5xx",
+    "capacity": "table only (KIC5223=128, KIC5224=256, KIC5226=512, KIC5228=1024), else null"
+   },
+   {
+    "order": 3,
     "match": "^KICM2(?P<dd>[0-9]{2})",
     "family": "kioxia_kicm2xx",
     "capacity": "table only, else null"
+   },
+   {
+    "order": 5,
+    "match": "^H2[A-Z0-9]{2}(?P<c>[A-Z0-9])",
+    "family": "hynix_legacy_h2j",
+    "if": "legacy H2J*/H23Q* shape",
+    "capacity": "5th character: C=8,D=16,E=32,F=64,1=128,2=256"
    },
    {
     "order": 4,
@@ -1218,7 +1668,9 @@
    "KICM2xx: only a small observed table exists.",
    "Any Kioxia marking whose 3-char device code is not in the family table.",
    "SanDisk codes where the capacity suffix is missing or unreadable: nothing else encodes it.",
-   "Full model compatibility: no public source maps every Apple PN to every model. Package generation gives the fit class; the shipped-in list is only what teardowns published."
+   "Full model compatibility: no public source maps every Apple PN to every model. Package generation gives the fit class; the shipped-in list is only what teardowns published.",
+   "Legacy SK hynix 'G' as the 5th character: sources conflict, so no answer.",
+   "KIC5xx codes outside the four observed pairs."
   ]
  },
  "unresolved": [
@@ -1235,12 +1687,8 @@
    "confidence": "unverified"
   },
   {
-   "code": "TSB4228",
-   "why": "Appears as 128G and as 192G raw on different Mac boards in the same list; no datasheet found."
-  },
-  {
    "code": "TSB4232",
-   "why": "Appears as 320G and as 256G on different boards; no datasheet found."
+   "why": "Appears as 320G and as 256G on different boards in the Mac list; no datasheet or parts listing found to settle it."
   },
   {
    "models_without_a_published_code": [
@@ -1266,6 +1714,14 @@
     "all iPads except iPad Pro 13-inch (M4)"
    ],
    "note": "iFixit published the maker and capacity for several of these but not the part number, so no code row can be created."
+  },
+  {
+   "code": "SDMVGKLK2",
+   "why": "Two independent teardowns read 'SDMVGKLK2 128G', so the marking is real, but the WD datasheet lists SDMVGJLK2-128G and SDSMGKLK2-128G and neither matches letter for letter. Capacity confirmed at 128GB; exact SKU open."
+  },
+  {
+   "code": "'G' as the 5th character on legacy SK hynix",
+   "why": "One community source says G=128GB, two others put 128GB at '1'. No vendor document resolves it, so the parser does not accept G."
   }
  ],
  "source_index": {
@@ -1280,6 +1736,590 @@
   "community_rule_sources": [
    "https://pinoytechnician.com/threads/how-to-find-iphone-nand-capacity-by-checking-ic-number.192033/",
    "https://github.com/iTXTech/fdnext/blob/master/docs/pn_code/"
+  ]
+ },
+ "rule_tests": [
+  {
+   "rule": "Toshiba/Kioxia: the 8th character of the part number gives the capacity",
+   "stated_by": [
+    {
+     "url": "https://pinoytechnician.com/threads/how-to-find-iphone-nand-capacity-by-checking-ic-number.192033/",
+     "says": "7=16G, 8=32G, 9=64G, 0=128G"
+    },
+    {
+     "url": "https://www.sjweixiu.org/post/824.html",
+     "says": "7=16G, 8=32G, 9=64G, 0=128G, 1=256G"
+    },
+    {
+     "url": "https://www.dnzp.com/jy/202305/145086.html",
+     "says": "chars 7-8 are the density field (G9=64G, T0=128G, T1=256G)"
+    }
+   ],
+   "verdict": "ADOPTED and EXTENDED",
+   "adopted_rule": "8th character: 5=4GB, 6=8GB, 7=16GB, 8=32GB, 9=64GB, 0=128GB, 1=256GB, 2=512GB, 3=1024GB. Read the second character of the two-character density pair; the first (G/T) marks die generation.",
+   "tests": [
+    {
+     "code": "THGBX4G9T4KLF0C",
+     "char": "9",
+     "expected": 64,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "THGBX3G9D8KLF0C",
+     "char": "9",
+     "expected": 64,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "THGBX5G9T4LLFXG",
+     "char": "9",
+     "expected": 64,
+     "source": "https://tuanapple.vn/cach-doc-dung-luong-o-cung-iphone/"
+    },
+    {
+     "code": "THGBX4T0TBKLF0E",
+     "char": "0",
+     "expected": 128,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "THGBX6T0TBLLFXF",
+     "char": "0",
+     "expected": 128,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "THGBX6T1T82LFXF",
+     "char": "1",
+     "expected": 256,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "THGBY8G9A15LFAN",
+     "char": "9",
+     "expected": 64,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+    },
+    {
+     "code": "THGBY8T0A25LFAN",
+     "char": "0",
+     "expected": 128,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+    },
+    {
+     "code": "THGBY8T1A45LFAN",
+     "char": "1",
+     "expected": 256,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+    },
+    {
+     "code": "THGBY8T2A85LFAN",
+     "char": "2",
+     "expected": 512,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+    },
+    {
+     "code": "THGBY8T3AB5LFAP",
+     "char": "3",
+     "expected": 1024,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+    },
+    {
+     "code": "THGBMNG5D1LBAIL",
+     "char": "5",
+     "expected": 4,
+     "source": "https://icchecker.com/mobile-ic-code-list/"
+    },
+    {
+     "code": "THGBMHG6C1LBAIL",
+     "char": "6",
+     "expected": 8,
+     "source": "https://icchecker.com/mobile-ic-code-list/"
+    },
+    {
+     "code": "THGBMHG7C1LBAIL",
+     "char": "7",
+     "expected": 16,
+     "source": "https://getinmobiles.com/public/ic-checker"
+    }
+   ],
+   "note": "14 codes from 5 independent sources agree. The community versions stop at 128GB or 256GB; the vendor datasheets continue the same sequence to 1024GB, which is what the extension rests on."
+  },
+  {
+   "rule": "SK hynix: the 5th character gives the capacity",
+   "stated_by": [
+    {
+     "url": "https://pinoytechnician.com/threads/how-to-find-iphone-nand-capacity-by-checking-ic-number.192033/",
+     "says": "C=8GB, D=16G, E=32G, F=64G, G=128GB"
+    },
+    {
+     "url": "https://www.sjweixiu.org/post/824.html",
+     "says": "C=8G, D=16G, E=32G, F=64G, 1=128G, 2=256G"
+    },
+    {
+     "url": "https://www.dnzp.com/jy/202305/145086.html",
+     "says": "chars 5-6 of the second row: FG=64G, 1T=128G"
+    }
+   ],
+   "verdict": "ADOPTED WITH A RECORDED CONFLICT",
+   "adopted_rule": "5th character: C=8GB, D=16GB, E=32GB, F=64GB, 1=128GB, 2=256GB. 'G=128GB' is not adopted: two sources put 128GB at '1', and the code H23Q1T8QK1MYS shows '1T' = 128GB.",
+   "tests": [
+    {
+     "code": "H2JTFG8YD1BMS",
+     "char": "F",
+     "expected": 64,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "H2JTFG8PO1MMS",
+     "char": "F",
+     "expected": 64,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "H23QFG8PG1MCS",
+     "char": "F",
+     "expected": 64,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "H23Q1T8QK1MYS",
+     "char": "1",
+     "expected": 128,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "H2JTEGBUD1BMS",
+     "char": "E",
+     "expected": 32,
+     "source": "https://tuanapple.vn/cach-doc-dung-luong-o-cung-iphone/"
+    }
+   ],
+   "scope": "Legacy H2J*/H23Q* parts (iPhone 5-7 era). The modern Apple family (HN3..., E3NAND) uses a two-character density field at positions 4-5 with its own table.",
+   "note": "The community sources disagree at the 128GB step (G vs 1). No vendor document resolves it, so the parser uses 1=128 and rejects G."
+  },
+  {
+   "rule": "SanDisk: the capacity is printed on the chip",
+   "stated_by": [
+    {
+     "url": "https://pinoytechnician.com/threads/how-to-find-iphone-nand-capacity-by-checking-ic-number.192033/",
+     "says": "capacity on chip"
+    },
+    {
+     "url": "https://www.sjweixiu.org/post/824.html",
+     "says": "last four characters: 016G/032G/064G/128G"
+    },
+    {
+     "url": "https://www.dnzp.com/jy/202305/145086.html",
+     "says": "SDMILBCF4 064G=64G, SDMIL8EDF8 128G=128G, SDMNSEE1B 256G=256G"
+    }
+   ],
+   "verdict": "ADOPTED (a read, not a decode)",
+   "adopted_rule": "Search the marking for (016G|032G|064G|128G|192G|256G|320G|384G|512G|576G|640G|1T00|2T00) and return it. Nothing else in a SanDisk marking encodes capacity.",
+   "tests": [
+    {
+     "code": "SDMILBCF4 064G",
+     "expected": 64,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "SDMIL8EDF8 128G",
+     "expected": 128,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "SDMNSEE1B 256G",
+     "expected": 256,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "SDMVGKLK2 128G",
+     "expected": 128,
+     "source": "https://news.mydrivers.com/1/861/861045_all.htm"
+    },
+    {
+     "code": "SDSMGKLK8-512G",
+     "expected": 512,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00550-B_Western_Digital.pdf"
+    }
+   ],
+   "note": "The WD datasheet confirms the suffix carries capacity (SDMVGJLK2-128G is a 2-die 128GB part)."
+  },
+  {
+   "rule": "Samsung: the 7th letter of the KL row gives the capacity (V=128G, K=256G)",
+   "stated_by": [
+    {
+     "url": "https://www.sjweixiu.org/post/824.html",
+     "says": "third row (KL...), 7th letter: V=128G, K=256G"
+    }
+   ],
+   "verdict": "REJECTED as a rule, REPLACED",
+   "why": "Both examples are explained by the 4th character: KLADG8VW = D = 128GB and KLAEG8KW = E = 256GB. The 7th character only looked like capacity in those two samples.",
+   "adopted_rule": "4th character of the KL* part number is the capacity letter (C=64, D=128, E=256, F=512, G=1024, I=2048 GB); the 5th is the die count.",
+   "tests": [
+    {
+     "code": "KLADG8VW",
+     "char": "D",
+     "expected": 128,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "KLAEG8KW",
+     "char": "E",
+     "expected": 256,
+     "source": "https://www.dnzp.com/jy/202305/145086.html"
+    },
+    {
+     "code": "KLBCG1R5DB",
+     "char": "C",
+     "expected": 64,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00612-A_Samsung.pdf"
+    },
+    {
+     "code": "KLBFG8R5DB",
+     "char": "F",
+     "expected": 512,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00612-A_Samsung.pdf"
+    },
+    {
+     "code": "KLBGG8N5DB",
+     "char": "G",
+     "expected": 1024,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00713-A_Samsung.pdf"
+    },
+    {
+     "code": "KLBIGAN5DB",
+     "char": "I",
+     "expected": 2048,
+     "source": "http://dosdude1.com/files/Mac-NAND/datasheets/335S00713-A_Samsung.pdf"
+    }
+   ]
+  }
+ ],
+ "apple_apn_map": {
+  "note": "Apple reference part numbers (335S0xxxxx) appear on boardviews and in the vendors' Apple-programme datasheets. Each APN pins the exact vendor part number, and that maps to what is printed on the chip: this is the APN -> marking bridge.",
+  "rows": [
+   {
+    "apn": "335S00542",
+    "vendor": "Kioxia",
+    "vendor_pn": "THGBY8G9A15LFAN",
+    "gb": 64,
+    "dies": 1,
+    "marking_device_code": "5A2",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+    ]
+   },
+   {
+    "apn": "335S00551",
+    "vendor": "Kioxia",
+    "vendor_pn": "THGBY8T0A25LFAN",
+    "gb": 128,
+    "dies": 2,
+    "marking_device_code": "5A3",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf",
+     "https://icfinder.mac68.vn/ic/335S00551"
+    ]
+   },
+   {
+    "apn": "335S00552",
+    "vendor": "Kioxia",
+    "vendor_pn": "THGBY8T1A45LFAN",
+    "gb": 256,
+    "dies": 4,
+    "marking_device_code": "5A4",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf",
+     "https://icfinder.mac68.vn/ic/335S00552"
+    ]
+   },
+   {
+    "apn": "335S00553",
+    "vendor": "Kioxia",
+    "vendor_pn": "THGBY8T2A85LFAN",
+    "gb": 512,
+    "dies": 8,
+    "marking_device_code": "5A5",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf",
+     "https://icfinder.mac68.vn/ic/335S00553"
+    ]
+   },
+   {
+    "apn": "335S00561",
+    "vendor": "Kioxia",
+    "vendor_pn": "THGBY8T3AB5LFAP",
+    "gb": 1024,
+    "dies": 16,
+    "marking_device_code": "5A8",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00551-A_Kioxia.pdf"
+    ]
+   },
+   {
+    "apn": "335S00674",
+    "vendor": "Kioxia",
+    "vendor_pn": "THGJY9T3C88LFAN1",
+    "gb": 1024,
+    "dies": 8,
+    "marking_device_code": "8A9",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/810.335S00674-THGJY9T3C88LFAN1-KIOXIA.pdf"
+    ]
+   },
+   {
+    "apn": "335S00550",
+    "vendor": "SanDisk/WD",
+    "vendor_pn": "SDSMGKLK8-512G",
+    "gb": 512,
+    "dies": 8,
+    "marking": "PN printed with capacity",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00550-B_Western_Digital.pdf",
+     "https://icfinder.mac68.vn/ic/335S00550"
+    ]
+   },
+   {
+    "apn": "335S00619",
+    "vendor": "SanDisk/WD",
+    "vendor_pn": "SDMMGKLK4-256G",
+    "gb": 256,
+    "dies": 4,
+    "marking": "PN printed with capacity",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00550-B_Western_Digital.pdf"
+    ]
+   },
+   {
+    "apn": "335S00620",
+    "vendor": "SanDisk/WD",
+    "vendor_pn": "SDSMGKLK2-128G",
+    "gb": 128,
+    "dies": 2,
+    "marking": "PN printed with capacity",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00550-B_Western_Digital.pdf"
+    ]
+   },
+   {
+    "apn": "335S00611",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBCG1R5DB",
+    "gb": 64,
+    "dies": 1,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00612-A_Package_Qual_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00612",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBDG2R5DB",
+    "gb": 128,
+    "dies": 2,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00612-A_Package_Qual_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00613",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBEG4R5DB",
+    "gb": 256,
+    "dies": 4,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00612-A_Package_Qual_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00614",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBFG8R5DB",
+    "gb": 512,
+    "dies": 8,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00612-A_Package_Qual_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00709",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBIGAN5DB",
+    "gb": 2048,
+    "dies": 16,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00713-A_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00710",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBDG1N5DB",
+    "gb": 128,
+    "dies": 1,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00713-A_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00711",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBFG4N5DB",
+    "gb": 512,
+    "dies": 4,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00713-A_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00712",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBGG8N5DB",
+    "gb": 1024,
+    "dies": 8,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00713-A_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00713",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBEG2N5DB",
+    "gb": 256,
+    "dies": 2,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00713-A_Samsung.pdf"
+    ]
+   },
+   {
+    "apn": "335S00699",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBDG1N5EB",
+    "gb": 128,
+    "dies": 1,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/548.335S00684%28KLBFG4N5EB-F0V3TP9%29SAMSUNG.pdf"
+    ]
+   },
+   {
+    "apn": "335S00683",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBEG2N5EB",
+    "gb": 256,
+    "dies": 2,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/548.335S00684%28KLBFG4N5EB-F0V3TP9%29SAMSUNG.pdf"
+    ]
+   },
+   {
+    "apn": "335S00684",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBFG4N5EB",
+    "gb": 512,
+    "dies": 4,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/548.335S00684%28KLBFG4N5EB-F0V3TP9%29SAMSUNG.pdf"
+    ]
+   },
+   {
+    "apn": "335S00685",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBGG8N5EB",
+    "gb": 1024,
+    "dies": 8,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/548.335S00684%28KLBFG4N5EB-F0V3TP9%29SAMSUNG.pdf"
+    ]
+   },
+   {
+    "apn": "335S00686",
+    "vendor": "Samsung",
+    "vendor_pn": "KLBIGAN5EB",
+    "gb": 2048,
+    "dies": 16,
+    "marking": "KLB PN is the marking",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/548.335S00684%28KLBFG4N5EB-F0V3TP9%29SAMSUNG.pdf"
+    ]
+   },
+   {
+    "apn": "335S00703",
+    "vendor": "SK hynix",
+    "vendor_pn": "HN3T2HT4DAX431",
+    "gb": 512,
+    "marking_density_code": "T2",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00579-B_Hynix.pdf",
+     "http://dosdude1.com/files/Mac-NAND/datasheets/551.335S00703%28HN3T2HT4DAX431%29SK%20HYNIX.pdf"
+    ]
+   },
+   {
+    "apn": "335S00704",
+    "vendor": "SK hynix",
+    "vendor_pn": "HN3T3HT8DAX432",
+    "gb": 1024,
+    "marking_density_code": "T3",
+    "sources": [
+     "http://dosdude1.com/files/Mac-NAND/datasheets/335S00579-B_Hynix.pdf",
+     "http://dosdude1.com/files/Mac-NAND/datasheets/553.335S00704%28HN3T3HT8DAX432%29SK%20HYNIX.pdf"
+    ]
+   }
+  ]
+ },
+ "models_still_open": {
+  "no_published_part_number": [
+   "iPhone 11",
+   "iPhone 11 Pro",
+   "iPhone 12 mini",
+   "iPhone 12 Pro",
+   "iPhone 12 Pro Max",
+   "iPhone 13 mini",
+   "iPhone 13 Pro Max",
+   "iPhone 14",
+   "iPhone 14 Plus",
+   "iPhone 15",
+   "iPhone 15 Plus",
+   "iPhone 15 Pro",
+   "iPhone 16 Plus",
+   "iPhone 16 Pro Max",
+   "iPhone 17",
+   "iPhone 17 Pro Max",
+   "iPhone SE (2nd)",
+   "iPhone SE (3rd)",
+   "iPad Air 4",
+   "iPad Air 5",
+   "iPad mini 6",
+   "iPad 9",
+   "iPad Pro 11 (M4)"
+  ],
+  "partially_covered": [
+   "iPhone 13: base model covered by KIC5223, Pro Max still open",
+   "iPhone 14 Pro / Pro Max: only the SanDisk SDMVGKLK2 128GB units",
+   "iPad 10 and iPad Pro 13-inch (M4) covered, rest of the iPad line open"
+  ],
+  "what_would_close_them": "One photo of the NAND marking per model and capacity. The parser already reads every family that has appeared, so each photo becomes a one-line table entry.",
+  "sources_checked_without_a_part_number": [
+   "https://www.ifixit.com/Teardown/iPhone+11+Teardown/126192",
+   "https://www.ifixit.com/Teardown/iPhone+12+Pro+Max+Teardown/138640",
+   "https://www.ifixit.com/Teardown/iPhone+13+Pro+Full+Chip+ID/144993",
+   "https://www.ifixit.com/Teardown/iPhone+13+Pro+Teardown/144928",
+   "https://www.ifixit.com/News/100693/more-modular-than-ever-before-iphone-16-pro-and-pro-max-teardown",
+   "https://www.ifixit.com/Teardown/iPad+Air+4+Teardown/141032",
+   "https://www.techinsights.com/blog/survey-plus-teardown-apple-iphone-15-a2846-smartphone"
   ]
  }
 }

@@ -63,6 +63,36 @@ class TestNothingIsGuessed(unittest.TestCase):
         self.assertIsNone(got['capacity_gb'])
 
 
+class TestTheApnBridge(unittest.TestCase):
+    def test_an_apn_resolves_through_the_vendor_part_number(self):
+        rows = (DATA.get('apple_apn_map') or {}).get('rows', [])
+        self.assertTrue(rows)
+        for apn in rows:
+            got = nand.lookup(apn['apn'])
+            self.assertEqual(got['status'], 'resolved', apn['apn'])
+            self.assertEqual(got['capacity_gb'], apn['gb'], apn['apn'])
+            self.assertEqual(got['capacity_source'], 'apn', apn['apn'])
+            self.assertEqual(got['vendor_pn'], apn['vendor_pn'], apn['apn'])
+            self.assertTrue(got['sources'], apn['apn'])
+
+    def test_an_apn_not_in_the_map_is_refused(self):
+        got = nand.lookup('335S09999')
+        self.assertEqual(got['status'], 'unknown')
+        self.assertIsNone(got['capacity_gb'])
+
+
+class TestTheRejectedRuleStaysOut(unittest.TestCase):
+    def test_samsung_is_read_at_the_fourth_character_not_the_seventh(self):
+        # KLADG8VW = 128 GB and KLAEG8KW = 256 GB by their 4th character. The community
+        # "7th letter" rule (V=128, K=256) is not in the tables and must not come back.
+        self.assertEqual(nand.lookup('KLADG8VW')['capacity_gb'], 128)
+        self.assertEqual(nand.lookup('KLAEG8KW')['capacity_gb'], 256)
+
+    def test_the_legacy_hynix_fifth_character_has_no_g(self):
+        self.assertNotIn('G', nand.H2_5TH)
+        self.assertEqual(nand.H2_5TH.get('1'), 128)
+
+
 class TestFittingIsNotAPromise(unittest.TestCase):
     def test_a_package_generation_is_reported_with_its_models_and_confidence(self):
         got = nand.lookup('K5A4RB6302CA12304')

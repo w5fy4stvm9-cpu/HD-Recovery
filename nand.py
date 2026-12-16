@@ -16,26 +16,39 @@ DATA = Path(__file__).resolve().parent / 'data' / 'nand_lookup.json'
 S5E = {'5A2': 64, '5A3': 128, '5A4': 256, '5A5': 512, '5A8': 1024}
 # Kioxia S6E + BiCS8 MCP: its own device codes. The same three characters mean nothing here.
 S6E = {'8A6': 128, '8A7': 256, '8A8': 512, '8A9': 1024, '8B2': 2024}
-KICM = {'KICM224': 64, 'KICM225': 128, 'KICM227': 256, 'KICM229': 512, 'KICM223': 1024,
-        'KICM232': 160, 'KICM233': 320}
-TSB = {'TSB3234': 64, 'TSB3243': 64, 'TSB4226': 64, 'TSB4227': 128, 'TSB4229': 256}
+KIC5 = {'KIC5223': 128, 'KIC5224': 256, 'KIC5226': 512, 'KIC5228': 1024}
+KICM = {'KICM224': 64, 'KICM225': 128, 'KICM227': 256, 'KICM229': 512,
+        'KICM223': 1024, 'KICM232': 160, 'KICM233': 320}
+TSB = {'TSB3223': 256, 'TSB3234': 64, 'TSB3243': 64, 'TSB3245': 256, 'TSB4236': 512,
+       'TSB4226': 64, 'TSB4227': 128, 'TSB4228': 128, 'TSB4229': 256, 'TSBL227': 64}
 HN3 = {'G9': 64, 'T0': 128, 'GP': 192, 'T1': 256, 'GQ': 320, 'GS': 384,
        'T2': 512, 'GV': 576, 'GT': 640, 'T3': 1024}
-KLB = {'C': 64, 'D': 128, 'E': 256, 'F': 512, 'G': 1024, 'I': 2048}
-THGB_EMC = {'G5': 4, 'G6': 8, 'G7': 16, 'G8': 32, 'G9': 64, 'T0': 128, 'T1': 256}
-THGBY8 = {'G9': 64, 'T0': 128, 'T1': 256, 'T2': 512, 'T3': 1024}
-THGJY9 = {'T0': 128, 'T1': 256, 'T2': 512, 'T3': 1024, 'T4': 2048}
-SUFFIX = {'064G': 64, '64G': 64, '128G': 128, '192G': 192, '256G': 256, '320G': 320,
-          '384G': 384, '512G': 512, '576G': 576, '640G': 640, '1T00': 1024, '2T00': 2048}
+# Legacy SK hynix H2J*/H23Q*: the 5th character. Sources disagree at 128 GB; a real code
+# (H23Q1T8QK1MYS, marked 1T) settles it on 1, so 'G' is not in this table on purpose.
+H2_5TH = {'C': 8, 'D': 16, 'E': 32, 'F': 64, '1': 128, '2': 256}
+# Samsung: the 4th character carries the capacity. The community "7th letter" rule is not
+# used: its own examples are explained by the 4th character, which the vendor datasheets use.
+KL_CAP = {'C': 64, 'D': 128, 'E': 256, 'F': 512, 'G': 1024, 'I': 2048}
+# Kioxia/Toshiba vendor part numbers: the 8th character continues 5=4 GB to 3=1024 GB.
+THGB_EMC = {'5': 4, '6': 8, '7': 16, '8': 32, '9': 64, '0': 128, '1': 256, '2': 512, '3': 1024}
+THGBY8 = dict(THGB_EMC)
+THGJY9 = dict(THGB_EMC)
+SUFFIX = {'016G': 16, '16G': 16, '032G': 32, '32G': 32, '064G': 64, '64G': 64, '128G': 128,
+          '192G': 192, '256G': 256, '320G': 320, '384G': 384, '512G': 512, '576G': 576,
+          '640G': 640, '1T00': 1024, '2T00': 2048}
 
 FAMILY = {
     'kioxia_s5e_bics5_mcp': 'Kioxia S5E + BiCS5 MCP',
     'kioxia_s6e_bics8_mcp': 'Kioxia S6E + BiCS8 MCP',
+    'kioxia_kic5xx': 'Kioxia KIC5xx',
     'kioxia_kicm2xx': 'Kioxia KICM2xx',
     'kioxia_tsb': 'Kioxia/Toshiba TSB',
     'kioxia_thgb_emmc': 'Kioxia THGB (eMMC, not an iPhone part)',
     'wd_s5e_mcp': 'SanDisk / WD S5E MCP',
+    'wd_legacy_sdm': 'SanDisk / WD legacy SDM',
     'hynix_e3nand': 'SK hynix E3NAND',
+    'hynix_legacy_h2j': 'SK hynix legacy H2J/H23Q',
+    'samsung_klm_klu': 'Samsung KLM/KLU',
     'samsung_s5e_s6e_bdie': 'Samsung S5E/S6E B-die',
 }
 
@@ -45,6 +58,7 @@ NOT_CONFIRMED = 'Код найден в записи, но его ёмкость
 
 
 def _load():
+
     return json.loads(DATA.read_text(encoding='utf-8'))
 
 
@@ -105,6 +119,19 @@ def lookup(raw):
             out['reason'] = reason or NOT_IN_TABLE
         return out
 
+    def attach_generation(dev):
+        """The package and model range travel with the device code, not with the chip."""
+        rows = [_as_row(data, row) for row in data.get('codes', [])
+                if (row.get('device_code') or '') == dev]
+        for row in rows:
+            if row.get('package'):
+                out['package'] = row['package']
+                out['fits'] = row.get('fits')
+                break
+        out['package_confirmed'] = bool(out['package'])
+        out['same'] = rows
+        return out
+
     # A row in the record is the strongest answer: it carries a source and a confidence.
     row = _row(data, code)
     if row:
@@ -122,65 +149,63 @@ def lookup(raw):
         out.update(status='unresolved', capacity_gb=None, capacity_source='',
                    confidence='unverified', reason=NOT_CONFIRMED,
                    detail=bad.get('why') or '', sources=list(bad.get('sources') or []))
-        # What it would be is stated as unverified, never as the answer.
         out['would_be_gb'] = bad.get('would_be_gb')
         return out
 
-    # SanDisk / WD: the capacity is printed on the part, not derived.
-    m = re.match(r'^SD[A-Z]{2,}G[A-Z]{0,2}LK[0-9A-Z]*?[-\s]?([0-9]{2,3}G|1T00|2T00)\b', code)
-    if m and m.group(1) in SUFFIX:
-        return answer(SUFFIX[m.group(1)], 'printed', 'SanDisk/WD', 'wd_s5e_mcp')
+    # Apple's own APN (335S0xxxxx) from a boardview: it names the vendor part number, and the
+    # vendor part number is what the rules above already know how to read.
+    if re.match(r'^335S0[0-9]{4}$', code):
+        for apn in (data.get('apple_apn_map') or {}).get('rows', []):
+            if apn.get('apn') == code:
+                out.update(status='resolved', capacity_gb=apn.get('gb'),
+                           capacity_source='apn', vendor=apn.get('vendor') or '',
+                           confidence='apn', sources=list(apn.get('sources') or []),
+                           reason='')
+                out['vendor_pn'] = apn.get('vendor_pn') or ''
+                out['apn_marking'] = apn.get('marking_device_code') or ''
+                if out['apn_marking']:
+                    attach_generation(out['apn_marking'])
+                return out
+        out['reason'] = NOT_IN_TABLE
+        return out
 
-    # Kioxia: K + 3-character device code + 6-character key number.
+    # SanDisk / WD: the capacity is printed on the part, not derived.
+    m = re.search(r'(?<![0-9A-Z])(016G|032G|064G|16G|32G|64G|128G|192G|256G|320G|384G|512G|576G|640G|1T00|2T00)(?![0-9A-Z])', code)
+    if m and code.startswith('SD'):
+        fam = 'wd_s5e_mcp' if re.match(r'SD[A-Z]{2}G', code) else 'wd_legacy_sdm'
+        return answer(SUFFIX[m.group(1)], 'printed', 'SanDisk/WD', fam)
+
+    # Kioxia marking: K + 3-character device code + 6-character key number.
     m = re.match(r'^K([0-9][A-Z0-9]{2})([A-Z0-9]{6})', code)
     if m:
         dev = m.group(1)
         if dev in S5E or dev in S6E:
             fam = 'kioxia_s5e_bics5_mcp' if dev in S5E else 'kioxia_s6e_bics8_mcp'
             answer(S5E[dev] if dev in S5E else S6E[dev], 'device_code', 'Kioxia', fam, dev)
-            # A marking that carries this device code sits in the package the record gives that
-            # code. When the record holds no such row, the page says the package is not
-            # confirmed instead of leaving the line empty beside a code that does show it.
-            rows = [_as_row(data, row) for row in data.get('codes', [])
-                    if (row.get('device_code') or '') == dev]
-            for row in rows:
-                if row.get('package'):
-                    out['package'] = row['package']
-                    out['fits'] = row.get('fits')
-                    break
-            out['package_confirmed'] = bool(out['package'])
-            return out
+            return attach_generation(dev)
         out.update(vendor='Kioxia', device_code=dev, reason=NOT_IN_TABLE)
         return out
 
-    # Kioxia partial: the bare device code, the way a bench technician reads the first four.
+    # A bare device code, the way a bench technician reads the first four characters.
     m = re.match(r'^K([0-9][A-Z0-9]{2})$', code)
     if m:
         dev = m.group(1)
-        fam = 'kioxia_s5e_bics5_mcp' if dev in S5E else ('kioxia_s6e_bics8_mcp' if dev in S6E else '')
-        if fam:
+        if dev in S5E or dev in S6E:
+            fam = 'kioxia_s5e_bics5_mcp' if dev in S5E else 'kioxia_s6e_bics8_mcp'
             answer(S5E[dev] if dev in S5E else S6E[dev], 'device_code_partial', 'Kioxia', fam, dev)
-            # The record may hold full markings that carry this same device code. They are
-            # offered under the answer, each with its own capacity and its own source, because
-            # the package and the model range belong to the generation, not to the chip.
-            out['same'] = [_as_row(data, row) for row in data.get('codes', [])
-                           if (row.get('device_code') or '') == dev]
-            # The package and the model range come with the device code, so the answer row
-            # carries them too instead of leaving the bench to read them off the list below.
-            for row in out['same']:
-                if row.get('package'):
-                    out['package'] = row['package']
-                    out['fits'] = row.get('fits')
-                    break
-            return out
+            return attach_generation(dev)
         out.update(vendor='Kioxia', device_code=dev, reason=NOT_IN_TABLE)
         return out
+
+    m = re.match(r'^(KIC5[0-9]{3})', code)
+    if m:
+        return answer(KIC5.get(m.group(1)), 'table', 'Kioxia', 'kioxia_kic5xx', m.group(1))
 
     m = re.match(r'^(KICM2[0-9]{2})', code)
     if m:
         return answer(KICM.get(m.group(1)), 'table', 'Kioxia', 'kioxia_kicm2xx', m.group(1))
 
-    m = re.match(r'^(TSB[0-9]{4})', code)
+    m = re.match(r'^(TSB[A-Z0-9]{4})', code)
     if m:
         return answer(TSB.get(m.group(1)), 'table', 'Kioxia/Toshiba', 'kioxia_tsb', m.group(1))
 
@@ -188,14 +213,18 @@ def lookup(raw):
     if m:
         return answer(HN3.get(m.group(1)), 'device_code', 'SK hynix', 'hynix_e3nand', m.group(1))
 
-    m = re.match(r'^KLB([A-Z])([0-9A-Z])', code)
+    m = re.match(r'^H2[A-Z0-9]{2}([A-Z0-9])', code)
     if m:
-        return answer(KLB.get(m.group(1)), 'device_code', 'Samsung', 'samsung_s5e_s6e_bdie',
+        return answer(H2_5TH.get(m.group(1)), 'device_code', 'SK hynix', 'hynix_legacy_h2j',
                       m.group(1))
 
-    m = re.match(r'^(THGB|THGJ)[A-Z0-9]{2}([A-Z0-9]{2})', code)
+    m = re.match(r'^KL[A-Z]([A-Z])', code)
     if m:
-        key = code[6:8]
+        fam = 'samsung_klm_klu' if code.startswith(('KLM', 'KLU')) else 'samsung_s5e_s6e_bdie'
+        return answer(KL_CAP.get(m.group(1)), 'device_code', 'Samsung', fam, m.group(1))
+
+    if re.match(r'^(THGB|THGJ)', code) and len(code) > 7:
+        key = code[7]
         if code.startswith('THGBY8'):
             fam, table = 'kioxia_s5e_bics5_mcp', THGBY8
         elif code.startswith('THGJY9'):

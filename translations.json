@@ -13613,6 +13613,24 @@
       "pt": "A capacidade vem do código de dispositivo dessa família ou de uma linha de tabela com a sua fonte; um código que não esteja em nenhuma das duas fica sem resposta.",
       "vi": "Dung lượng lấy từ mã thiết bị của họ này hoặc từ một dòng bảng có nguồn; mã không có trong quy tắc lẫn bảng thì không có câu trả lời.",
       "ru": "Ёмкость берётся из кода устройства этого семейства или из строки таблицы с источником; код, которого нет ни в правиле, ни в таблице, остаётся без ответа."
+    },
+    "Номер детали производителя": {
+      "en": "Vendor part number",
+      "zh": "厂商料号",
+      "ar": "رقم قطعة الشركة",
+      "es": "Número de pieza del fabricante",
+      "pt": "Número de peça do fabricante",
+      "vi": "Số hiệu của hãng",
+      "ru": "Номер детали производителя"
+    },
+    "Код Apple APN: он называет номер детали производителя": {
+      "en": "The Apple APN, which names the vendor part number",
+      "zh": "Apple APN，它给出厂商料号",
+      "ar": "رمز APN من آبل، وهو يسمّي رقم قطعة الشركة",
+      "es": "El APN de Apple, que nombra el número de pieza del fabricante",
+      "pt": "O APN da Apple, que nomeia o número de peça do fabricante",
+      "vi": "Mã APN của Apple, cho biết số hiệu của hãng",
+      "ru": "Код Apple APN: он называет номер детали производителя"
     }
   }
 }

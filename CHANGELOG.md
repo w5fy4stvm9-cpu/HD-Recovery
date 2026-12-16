@@ -18,6 +18,13 @@ capacity out, or the reason there is none.
   the reason. The capacity it would have had is shown as exactly that, not as an answer.
 - What fits is stated as the same package generation and a supported capacity, never as
   guaranteed compatibility, and every answer lists its sources.
+- The record behind it holds 52 sourced code rows. The letter rules were tested against real
+  codes before they were adopted: Toshiba/Kioxia is read at the 8th character (5=4 GB through
+  3=1024 GB), legacy SK hynix at the 5th (1=128 GB, so the sources' "G" is rejected), SanDisk
+  from the capacity printed on the part, and Samsung at the 4th character. The community
+  "7th letter" rule for Samsung is not used: its own examples are explained by the 4th.
+- An Apple APN read off a boardview resolves through its vendor part number to the marking and
+  the capacity, so a boardview answers without a photo of the chip.
 
 ## 1.18.2 - December 15, 2026
 
