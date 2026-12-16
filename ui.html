@@ -402,6 +402,10 @@ return modeLabel(m)}
    component. */
 function renderFacts(s){
   const box=document.querySelector('[data-facts]');if(!box)return;
+  /* The title is set here as well as in the markup: a card title is the first thing a
+     technician reads, and it must not depend on which pass translated the page. */
+  const card=box.closest('.card');const title=card&&card.querySelector('h2');
+  if(title)title.textContent=T('Батарея и память');
   const f=s&&s.facts;if(!f||f.state!=='ok'){box.replaceChildren(bootNote(T('Факты не прочитаны: телефон должен быть разблокирован и доверять этому компьютеру.')));return}
   box.replaceChildren();
   const b=f.battery||{},st=f.storage||{},a=f.activation||{};
@@ -414,12 +418,22 @@ function renderFacts(s){
      at a glance, and a phone that reports only one capacity gets that capacity printed with
      no percentage: a percentage that appears from one number costs a technician a battery. */
   if(b.design_capacity||b.full_capacity){
-    const caps=[];
-    if(b.design_capacity)caps.push(T('расчётная')+' '+b.design_capacity+' mAh');
-    if(b.full_capacity)caps.push(T('текущая')+' '+b.full_capacity+' mAh');
-    const pct=(b.health_percent!==null&&b.health_percent!==undefined)?' · '+b.health_percent+' %':'';
-    row(T('Ёмкость и здоровье'),caps.join(' · ')+pct);
-    if(pct){const note=document.createElement('div');note.className='small';
+    /* Each number is its own isolated run, so a right-to-left page cannot reorder
+       "3110 mAh" against the word beside it. */
+    const cell=row(T('Ёмкость и здоровье'),'');
+    cell.lastChild.remove();
+    const holder=document.createElement('span');holder.className='fact-v';
+    const add=(text,ltr,word)=>{if(ltr){const v=document.createElement('bdi');v.dir='ltr';v.textContent=text;holder.append(v)}
+      else holder.append(document.createTextNode(text));
+      if(word){holder.append(document.createTextNode(' '));const w=document.createElement('span');w.textContent=T(word);holder.append(w)}};
+    let first=true;
+    const sep=()=>{if(!first)holder.append(document.createTextNode(' · '));first=false};
+    if(b.design_capacity){sep();add(b.design_capacity+' mAh',true,'расчётная')}
+    if(b.full_capacity){sep();add(b.full_capacity+' mAh',true,'текущая')}
+    if(b.health_percent!==null&&b.health_percent!==undefined){sep();add(b.health_percent+' %',true)}
+    cell.append(holder);
+    if(b.health_percent!==null&&b.health_percent!==undefined){
+      const note=document.createElement('div');note.className='small';
       note.textContent=T('Процент вычислен из этих двух ёмкостей: телефон сообщает ёмкости, а не здоровье.');
       box.append(note)}}
   if(b.voltage_mv!==null&&b.voltage_mv!==undefined)row(T('Напряжение'),b.voltage_mv+' mV');
@@ -428,9 +442,10 @@ function renderFacts(s){
     const dir=ch.direction==='in'?T('ток идёт в телефон'):ch.direction==='out'?T('ток идёт из телефона'):T('тока нет');
     row(T('Ток заряда'),ch.ma+' mA · '+dir);
     const line=document.createElement('div');line.className='notice';
-    line.textContent=ch.band==='normal'?T('Заряд идёт нормально: {ma} mA в телефон.').replace('{ma}',String(ch.ma))
-      :ch.band==='low'?T('Ток {ma} mA. Сначала попробуйте другой кабель и другой блок питания, и только потом судите о цепи зарядки.').replace('{ma}',String(ch.ma))
-      :T('Ток {ma} mA: зарядки практически нет. Сначала кабель и блок питания, потом цепь.').replace('{ma}',String(ch.ma));
+    /* The number is in the row above. The sentence says what it means and never repeats it. */
+    line.textContent=ch.band==='normal'?T('Заряд идёт нормально.')
+      :ch.band==='low'?T('Сначала попробуйте другой кабель и другой блок питания, и только потом судите о цепи зарядки.')
+      :T('Зарядки практически нет. Сначала кабель и блок питания, потом цепь.');
     box.append(line);
     const own=document.createElement('div');own.className='small';
     own.textContent=T('Границы 500 mA и 100 mA — наши, не из телефона. Телефон сообщает только значение и направление.');
@@ -438,19 +453,23 @@ function renderFacts(s){
   if(st.free_gb!==null&&st.free_gb!==undefined){
     row(T('Свободно'),st.free_gb+' GB');
     const line=document.createElement('div');line.className='notice';
-    line.textContent=st.band==='critical'?T('Свободно {gb} GB — очень мало, и это вероятная причина цикла перезагрузок. Граница 200 MB наша, не из телефона.').replace('{gb}',String(st.free_gb))
-      :st.band==='low'?T('Свободно {gb} GB — мало. Граница 1 GB наша, не из телефона.').replace('{gb}',String(st.free_gb))
-      :T('Свободно {gb} GB.').replace('{gb}',String(st.free_gb));
+    line.textContent=st.band==='critical'?T('Очень мало, и это вероятная причина цикла перезагрузок. Граница 200 MB наша, не из телефона.')
+      :st.band==='low'?T('Мало. Граница 1 GB наша, не из телефона.')
+      :T('Места достаточно.');
     box.append(line)}
   if(a.state||a.passcode_protected){
     const line=document.createElement('div');line.className='notice';
     const parts=[];
-    if(a.state)parts.push(T('Состояние активации: {state}').replace('{state}',a.state));
+    if(a.state){
+      /* Activated and Unactivated are the phone's own words. The page prints the reading,
+         and keeps the raw value only where a technician has to quote it to someone. */
+      const active=String(a.state).toLowerCase()==='activated';
+      parts.push(T('Активация: {value}').replace('{value}',T(active?'активирован':'не активирован')))}
     if(a.passcode_protected){
       /* The phone answers true or false; the page prints a word, because "true" is a value
          the technician should not have to translate in his head while holding a phone. */
       const on=String(a.passcode_protected).toLowerCase()==='true';
-      parts.push(T('Защита кодом: {value}').replace('{value}',T(on?'да':'нет'))) }
+      parts.push(T(on?'Код блокировки: есть':'Код блокировки: нет')) }
     line.textContent=parts.join(' · ');box.append(line)}
   const limit=document.createElement('div');limit.className='small';
   limit.textContent=T('Find My и блокировку iCloud этот компьютер прочитать не может: в телефоне для них нет доступного ключа. Для решения о покупке на эту страницу не опирайтесь.');

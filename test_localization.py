@@ -343,3 +343,35 @@ class LanguageShortCodes(unittest.TestCase):
         for entry in table:
             self.assertRegex(entry['short'], r'^[A-Z]{2,3}$', entry['code'])
             self.assertEqual(entry['short'], entry['code'].upper(), entry['code'])
+
+class CardTitles(unittest.TestCase):
+    """Every card title is a string a technician reads before anything else.
+
+    A title that only exists in the Russian source is a title that appears untranslated on
+    an Arabic page, which is exactly what one of the battery renders showed.
+    """
+
+    def test_every_card_title_is_in_the_catalogue_in_every_language(self):
+        import re
+        import core as c
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        markup = re.sub(r'<script[^>]*>.*?</script>|<style[^>]*>.*?</style>', ' ', html, flags=re.S)
+        titles = re.findall(r'<h2[^>]*>(.*?)</h2>', markup, re.S)
+        strings = CATALOG['strings']
+        codes = [entry['code'] for entry in CATALOG['languages']]
+        missing = []
+        for raw in titles:
+            text = re.sub(r'<[^>]+>', '', raw).strip()
+            if not text or not any(ord(ch) > 127 for ch in text):
+                continue
+            entry = strings.get(text)
+            if entry is None:
+                missing.append((text[:40], 'no entry'))
+                continue
+            for code in codes:
+                # The key IS the source-language text, so a missing 'ru' value is not a gap.
+                if code == CATALOG.get('source_language') or code == CATALOG.get('source'):
+                    continue
+                if not str(entry.get(code) or '').strip():
+                    missing.append((text[:40], code))
+        self.assertEqual(missing, [], f'card titles missing from the catalogue: {missing[:6]}')
