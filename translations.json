@@ -15073,6 +15073,177 @@
       "es": "Líneas como {sample} son el rastro propio de iBoot: un identificador de compilación hexadecimal, dos puntos y un número de línea en sus fuentes. En las capturas enviadas aparecen desde iOS 9 y en las de iOS 11-12, y no están en las de iOS 4, 6 y 8. Esto no es una avería del cable.",
       "pt": "Linhas como {sample} são o rasto próprio do iBoot: um identificador de compilação hexadecimal, dois pontos e um número de linha nos seus fontes. Nas capturas enviadas aparecem desde o iOS 9 e nas de iOS 11-12, e não estão nas de iOS 4, 6 e 8. Isto não é uma falha de cabo.",
       "vi": "Các dòng như {sample} là dấu vết của chính iBoot: một định danh bản dựng dạng hex, dấu hai chấm và số dòng trong mã nguồn của nó. Trong các bản ghi được gửi, chúng xuất hiện từ iOS 9 và trong các bản ghi iOS 11–12, và không có trong các bản ghi iOS 4, 6 và 8. Đây không phải lỗi cáp."
+    },
+    "Батарея и память": {
+      "ru": "Батарея и память",
+      "en": "Battery and storage",
+      "zh": "电池与存储",
+      "ar": "البطارية والذاكرة",
+      "es": "Batería y almacenamiento",
+      "pt": "Bateria e armazenamento",
+      "vi": "Pin và bộ nhớ"
+    },
+    "Факты не прочитаны: телефон должен быть разблокирован и доверять этому компьютеру.": {
+      "ru": "Факты не прочитаны: телефон должен быть разблокирован и доверять этому компьютеру.",
+      "en": "The facts were not read: the phone must be unlocked and trust this computer.",
+      "zh": "未读取事实：手机必须已解锁并信任此电脑。",
+      "ar": "لم تُقرأ الوقائع: يجب أن يكون الهاتف مفتوحًا وأن يثق بهذا الحاسوب.",
+      "es": "No se leyeron los datos: el teléfono debe estar desbloqueado y confiar en este ordenador.",
+      "pt": "Os dados não foram lidos: o telefone tem de estar desbloqueado e confiar neste computador.",
+      "vi": "Chưa đọc được dữ kiện: điện thoại phải được mở khoá và tin cậy máy tính này."
+    },
+    "Циклов заряда": {
+      "ru": "Циклов заряда",
+      "en": "Charge cycles",
+      "zh": "充电循环",
+      "ar": "دورات الشحن",
+      "es": "Ciclos de carga",
+      "pt": "Ciclos de carga",
+      "vi": "Số chu kỳ sạc"
+    },
+    "Ёмкость: расчётная и текущая": {
+      "ru": "Ёмкость: расчётная и текущая",
+      "en": "Capacity: design and current",
+      "zh": "容量：设计值与当前值",
+      "ar": "السعة: التصميمية والحالية",
+      "es": "Capacidad: de diseño y actual",
+      "pt": "Capacidade: de projeto e atual",
+      "vi": "Dung lượng: thiết kế và hiện tại"
+    },
+    "Здоровье (вычислено из двух ёмкостей телефона)": {
+      "ru": "Здоровье (вычислено из двух ёмкостей телефона)",
+      "en": "Health (computed from the phone two capacities)",
+      "zh": "健康度（由手机的两个容量计算）",
+      "ar": "الصحة (محسوبة من سعتي الهاتف)",
+      "es": "Salud (calculada de las dos capacidades del teléfono)",
+      "pt": "Saúde (calculada das duas capacidades do telefone)",
+      "vi": "Độ chai (tính từ hai dung lượng của máy)"
+    },
+    "Ток заряда": {
+      "ru": "Ток заряда",
+      "en": "Charge current",
+      "zh": "充电电流",
+      "ar": "تيار الشحن",
+      "es": "Corriente de carga",
+      "pt": "Corrente de carga",
+      "vi": "Dòng sạc"
+    },
+    "ток идёт в телефон": {
+      "ru": "ток идёт в телефон",
+      "en": "current is going into the phone",
+      "zh": "电流进入手机",
+      "ar": "التيار داخل إلى الهاتف",
+      "es": "la corriente entra al teléfono",
+      "pt": "a corrente entra no telefone",
+      "vi": "dòng đang vào máy"
+    },
+    "ток идёт из телефона": {
+      "ru": "ток идёт из телефона",
+      "en": "current is coming out of the phone",
+      "zh": "电流从手机流出",
+      "ar": "التيار خارج من الهاتف",
+      "es": "la corriente sale del teléfono",
+      "pt": "a corrente sai do telefone",
+      "vi": "dòng đang ra khỏi máy"
+    },
+    "тока нет": {
+      "ru": "тока нет",
+      "en": "no current",
+      "zh": "没有电流",
+      "ar": "لا يوجد تيار",
+      "es": "sin corriente",
+      "pt": "sem corrente",
+      "vi": "không có dòng"
+    },
+    "Заряд идёт нормально: {ma} mA в телефон.": {
+      "ru": "Заряд идёт нормально: {ma} mA в телефон.",
+      "en": "Charging normally: {ma} mA into the phone.",
+      "zh": "充电正常：{ma} mA 进入手机。",
+      "ar": "الشحن طبيعي: {ma} mA إلى الهاتف.",
+      "es": "Cargando con normalidad: {ma} mA al teléfono.",
+      "pt": "A carregar normalmente: {ma} mA para o telefone.",
+      "vi": "Sạc bình thường: {ma} mA vào máy."
+    },
+    "Ток {ma} mA. Сначала попробуйте другой кабель и другой блок питания, и только потом судите о цепи зарядки.": {
+      "ru": "Ток {ma} mA. Сначала попробуйте другой кабель и другой блок питания, и только потом судите о цепи зарядки.",
+      "en": "Current {ma} mA. Try another cable and another charger first, and only then judge the charging circuit.",
+      "zh": "电流 {ma} mA。先换一根线和另一个充电器，再判断充电电路。",
+      "ar": "التيار {ma} mA. جرّب كابل وشاحن تانيين الأول وبعدين احكم على دايرة الشحن.",
+      "es": "Corriente {ma} mA. Prueba primero otro cable y otro cargador, y solo después juzga el circuito de carga.",
+      "pt": "Corrente {ma} mA. Experimenta primeiro outro cabo e outro carregador, e só depois julgues o circuito de carga.",
+      "vi": "Dòng {ma} mA. Hãy thử cáp và củ sạc khác trước, rồi mới đánh giá mạch sạc."
+    },
+    "Ток {ma} mA: зарядки практически нет. Сначала кабель и блок питания, потом цепь.": {
+      "ru": "Ток {ma} mA: зарядки практически нет. Сначала кабель и блок питания, потом цепь.",
+      "en": "Current {ma} mA: almost no charging is happening. Cable and charger first, the circuit after.",
+      "zh": "电流 {ma} mA：几乎没有充电。先查线和充电器，再查电路。",
+      "ar": "التيار {ma} mA: لا يوجد شحن فعليًا. الكابل والشاحن الأول، وبعدين الدايرة.",
+      "es": "Corriente {ma} mA: casi no hay carga. Primero cable y cargador, después el circuito.",
+      "pt": "Corrente {ma} mA: quase não há carga. Primeiro cabo e carregador, depois o circuito.",
+      "vi": "Dòng {ma} mA: gần như không sạc. Cáp và củ sạc trước, mạch sau."
+    },
+    "Границы 500 mA и 100 mA — наши, не из телефона. Телефон сообщает только значение и направление.": {
+      "ru": "Границы 500 mA и 100 mA — наши, не из телефона. Телефон сообщает только значение и направление.",
+      "en": "The 500 mA and 100 mA lines are ours, not the phone. The phone reports only the value and its direction.",
+      "zh": "500 mA 和 100 mA 的界线是我们的，不是手机的。手机只报告数值和方向。",
+      "ar": "حدّا 500 mA و100 mA عندنا، وليسا من الهاتف. الهاتف يبلّغ القيمة والاتجاه فقط.",
+      "es": "Los límites de 500 mA y 100 mA son nuestros, no del teléfono. El teléfono solo informa el valor y su dirección.",
+      "pt": "Os limites de 500 mA e 100 mA são nossos, não do telefone. O telefone informa apenas o valor e a direção.",
+      "vi": "Mốc 500 mA và 100 mA là của chúng ta, không phải của máy. Máy chỉ báo giá trị và chiều."
+    },
+    "Свободно {gb} GB — очень мало, и это вероятная причина цикла перезагрузок. Граница 200 MB наша, не из телефона.": {
+      "ru": "Свободно {gb} GB — очень мало, и это вероятная причина цикла перезагрузок. Граница 200 MB наша, не из телефона.",
+      "en": "Free {gb} GB: very little, and a likely cause of a boot loop. The 200 MB line is ours, not the phone.",
+      "zh": "可用 {gb} GB：非常少，很可能是反复重启的原因。200 MB 的界线是我们的，不是手机的。",
+      "ar": "متاح {gb} GB: قليل جدًا، وسبب محتمل لإعادة التشغيل المتكررة. حد 200 MB عندنا، وليس من الهاتف.",
+      "es": "Libre {gb} GB: muy poco, y una causa probable de reinicios en bucle. El límite de 200 MB es nuestro, no del teléfono.",
+      "pt": "Livre {gb} GB: muito pouco, e uma causa provável de reinícios em ciclo. O limite de 200 MB é nosso, não do telefone.",
+      "vi": "Còn {gb} GB: rất ít, và có thể là nguyên nhân khởi động lại lặp. Mốc 200 MB là của chúng ta, không phải của máy."
+    },
+    "Свободно {gb} GB — мало. Граница 1 GB наша, не из телефона.": {
+      "ru": "Свободно {gb} GB — мало. Граница 1 GB наша, не из телефона.",
+      "en": "Free {gb} GB: low. The 1 GB line is ours, not the phone.",
+      "zh": "可用 {gb} GB：偏少。1 GB 的界线是我们的，不是手机的。",
+      "ar": "متاح {gb} GB: قليل. حد 1 GB عندنا، وليس من الهاتف.",
+      "es": "Libre {gb} GB: poco. El límite de 1 GB es nuestro, no del teléfono.",
+      "pt": "Livre {gb} GB: pouco. O limite de 1 GB é nosso, não do telefone.",
+      "vi": "Còn {gb} GB: ít. Mốc 1 GB là của chúng ta, không phải của máy."
+    },
+    "Свободно {gb} GB.": {
+      "ru": "Свободно {gb} GB.",
+      "en": "Free {gb} GB.",
+      "zh": "可用 {gb} GB。",
+      "ar": "متاح {gb} GB.",
+      "es": "Libre {gb} GB.",
+      "pt": "Livre {gb} GB.",
+      "vi": "Còn {gb} GB."
+    },
+    "Состояние активации: {state}": {
+      "ru": "Состояние активации: {state}",
+      "en": "Activation state: {state}",
+      "zh": "激活状态：{state}",
+      "ar": "حالة التنشيط: {state}",
+      "es": "Estado de activación: {state}",
+      "pt": "Estado de ativação: {state}",
+      "vi": "Trạng thái kích hoạt: {state}"
+    },
+    "Защита кодом: {value}": {
+      "ru": "Защита кодом: {value}",
+      "en": "Passcode protection: {value}",
+      "zh": "密码保护：{value}",
+      "ar": "حماية بكود: {value}",
+      "es": "Protección con código: {value}",
+      "pt": "Proteção por código: {value}",
+      "vi": "Bảo vệ bằng mã: {value}"
+    },
+    "Find My и блокировку iCloud этот компьютер прочитать не может: в телефоне для них нет доступного ключа. Для решения о покупке на эту страницу не опирайтесь.": {
+      "ru": "Find My и блокировку iCloud этот компьютер прочитать не может: в телефоне для них нет доступного ключа. Для решения о покупке на эту страницу не опирайтесь.",
+      "en": "This computer cannot read Find My or the iCloud lock: the phone exposes no key for them. Do not base a purchase decision on this page.",
+      "zh": "此电脑无法读取“查找”或 iCloud 锁：手机没有为其提供可读的键。不要依据此页面做出购买决定。",
+      "ar": "هذا الحاسوب لا يستطيع قراءة Find My ولا قفل iCloud: لا يوجد مفتاح متاح لهما في الهاتف. لا تبنِ قرار شراء على هذه الصفحة.",
+      "es": "Este ordenador no puede leer Find My ni el bloqueo de iCloud: el teléfono no expone ninguna clave para ellos. No bases una decisión de compra en esta página.",
+      "pt": "Este computador não consegue ler o Find My nem o bloqueio do iCloud: o telefone não expõe chave para eles. Não baseies uma decisão de compra nesta página.",
+      "vi": "Máy tính này không đọc được Find My hay khoá iCloud: điện thoại không mở khoá nào cho chúng. Đừng dựa vào trang này để quyết định mua."
     }
   }
 }
