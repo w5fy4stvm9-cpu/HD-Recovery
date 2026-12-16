@@ -37,8 +37,8 @@ class TestRows(unittest.TestCase):
         self.assertAlmostEqual(row['gap'], 2.5)
         self.assertEqual(row['from'], 'dfu')
         state = self.t.state(now=103.0)
-        self.assertEqual([r['mode'] for r in state['rows']], ['dfu', 'recovery'],
-                         'the order they happened in, which is how a timeline is read')
+        self.assertEqual([r['mode'] for r in state['rows']], ['recovery', 'dfu'],
+                         'newest first: the top row is the state the headline describes')
         self.assertEqual(state['last']['mode'], 'recovery')
 
     def test_a_payload_tag_is_part_of_the_state(self):
@@ -47,8 +47,8 @@ class TestRows(unittest.TestCase):
         self.t.observe('dfu', pwnd='PWND:[checkm8]', at=102.5)
         rows = self.t.state(now=103.0)['rows']
         self.assertEqual(len(rows), 2)
-        self.assertTrue(rows[-1]['pwned'])
-        self.assertEqual(rows[-1]['tag'], 'PWND:[checkm8]')
+        self.assertTrue(rows[0]['pwned'])
+        self.assertEqual(rows[0]['tag'], 'PWND:[checkm8]')
 
     def test_an_unprepared_engine_is_its_own_mode(self):
         self.assertEqual(self.t.observe('noengine', at=100.0)['mode'], 'noengine')
@@ -68,7 +68,7 @@ class TestRows(unittest.TestCase):
         self.t.observe('dfu', at=100.0)
         row = self.t.observe('recovery', at=90.0)
         self.assertEqual(row['gap'], 0.0)
-        self.assertGreaterEqual(self.t.state(now=90.0)['rows'][-1]['held'], 0.0)
+        self.assertGreaterEqual(self.t.state(now=90.0)['rows'][0]['held'], 0.0)
 
 
 class TestSilence(unittest.TestCase):
@@ -138,8 +138,8 @@ class TestTheWatcherFeedsIt(unittest.TestCase):
         with patch.object(c, 'attached_state', return_value=('recovery', '')):
             s._watch_tick()
         rows = s.state()['timeline']['rows']
-        self.assertEqual([r['mode'] for r in rows], ['dfu', 'recovery'])
-        self.assertIsNotNone(rows[-1]['gap'])
+        self.assertEqual([r['mode'] for r in rows], ['recovery', 'dfu'])
+        self.assertIsNotNone(rows[0]['gap'])
 
     def test_an_unprepared_engine_records_noengine_not_an_empty_bus(self):
         s = Studio()

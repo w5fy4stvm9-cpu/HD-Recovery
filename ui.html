@@ -539,10 +539,10 @@ function renderTimeline(s){
        wrong way round and an Arabic reader read it backwards. */
     const v=document.createElement('span');v.className='fact-v';
     const clock=document.createElement('bdi');clock.dir='ltr';clock.textContent=row.time;v.append(clock);
-    const bits=[];
-    if(row.held>=1)bits.push(T('держался {held}').replace('{held}',durationText(row.held)));
-    if(row.gap!==null&&row.gap!==undefined)bits.push(T('между опросами {gap}').replace('{gap}',durationText(row.gap)));
-    bits.forEach(bit=>v.append(document.createTextNode(' · '+bit)));
+    /* How long the phone stayed in the state, and nothing about how often we ask: the poll
+       interval is the same on every line, it is our machinery rather than his phone, and the
+       footnote already says how precise the times are. */
+    if(row.held>=1)v.append(document.createTextNode(' · '+T('держался {held}').replace('{held}',durationText(row.held))));
     line.append(k,v);box.append(line)});
   if(tl.trimmed>0){const n=document.createElement('div');n.className='small';
     n.textContent=T('Раньше было ещё смен: {n} — они не поместились в списке.').replace('{n}',String(tl.trimmed));

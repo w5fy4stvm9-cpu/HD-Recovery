@@ -77,7 +77,10 @@ class Timeline:
             return dict(row)
 
     def state(self, now=None):
-        """The rows in the order they happened, and whether the last reading is still current.
+        """The rows newest first, and whether the last reading is still current.
+
+        Newest first because the top row is the state the page describes at the top, and the
+        bottom row is the state we found the phone in when the program opened.
 
         `answering` is about our own reading, not about the phone's health: a reading can be old
         because the window is hidden, because a job owns the device, or because the probe is
@@ -91,7 +94,7 @@ class Timeline:
             last_probe = self._last
             gaps = sorted(self._gaps)
         out = []
-        for row in rows:
+        for row in reversed(rows):
             out.append({'mode': row['mode'], 'pwned': row['pwned'], 'tag': row['tag'],
                         'seen_at': row['first_seen'], 'last_at': row['last_seen'],
                         'held': max(0.0, row['last_seen'] - row['first_seen']),
@@ -103,6 +106,6 @@ class Timeline:
         interval = gaps[len(gaps) // 2] if gaps else DEFAULT_GAP
         expected = min(interval, SLOWEST_POLL)
         answering = silent_for is not None and silent_for <= self._silent * max(expected, 1.0)
-        return {'rows': out, 'last': out[-1] if out else None, 'now': now,
+        return {'rows': out, 'last': out[0] if out else None, 'now': now,
                 'silent_for': silent_for, 'interval': interval, 'answering': answering,
                 'trimmed': trimmed}
