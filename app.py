@@ -16,6 +16,7 @@ import errorcodes
 import logcheck
 import bootlog
 import diagnostics
+import gauge
 import flashfix
 import panicread
 import serialport
@@ -927,8 +928,21 @@ class Studio:
             details = dict(self._device_details or {})
             fields = dict(details.get('fields') or {})
             panics = list(self._panic_list or [])
+        # Two reads the rows rest on: the component serials over the relay, and the
+        # battery's own counters. Each one answers for itself, so a phone that refuses one
+        # of them still fills the rows the other one covers.
+        parts_answer = None
+        gauge_answer = None
         try:
-            for row in diagnostics.run_all(fields, panics):
+            _udid, parts_answer = x.part_serials(self._paths.get('engine'))
+        except Exception as e:  # noqa: BLE001 - no device or no engine is a state, not a crash
+            parts_answer = {'state': 'failed', 'reason': str(e), 'values': {}}
+        try:
+            gauge_answer = gauge.read(self._paths.get('engine'))
+        except Exception as e:  # noqa: BLE001
+            gauge_answer = {'state': 'empty', 'reason': str(e), 'values': {}}
+        try:
+            for row in diagnostics.run_all(fields, panics, parts_answer, gauge_answer):
                 with self._lock:
                     if not self._diagnostics:
                         return

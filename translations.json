@@ -13921,6 +13921,366 @@
       "pt": "O resultado vem do teste no próprio telefone; o cartão Face ID acima registra o que o técnico viu.",
       "vi": "Kết quả đến từ bài kiểm tra trên chính điện thoại; thẻ Face ID ở trên ghi lại điều kỹ thuật viên thấy.",
       "ru": "Результат даёт тест на самом телефоне; карточка Face ID выше записывает то, что видел мастер."
+    },
+    "Норма": {
+      "ru": "Норма",
+      "en": "Normal",
+      "zh": "正常",
+      "ar": "طبيعي",
+      "es": "Normal",
+      "pt": "Normal",
+      "vi": "Bình thường"
+    },
+    "Сообщено телефоном": {
+      "ru": "Сообщено телефоном",
+      "en": "Reported by the phone",
+      "zh": "手机已报告",
+      "ar": "أبلغ عنه الهاتف",
+      "es": "Informado por el teléfono",
+      "pt": "Informado pelo telefone",
+      "vi": "Điện thoại đã báo"
+    },
+    "Записал мастер": {
+      "ru": "Записал мастер",
+      "en": "Recorded by the technician",
+      "zh": "由技师记录",
+      "ar": "سجّله الفني",
+      "es": "Registrado por el técnico",
+      "pt": "Registrado pelo técnico",
+      "vi": "Kỹ thuật viên ghi lại"
+    },
+    "Ёмкость по проекту": {
+      "ru": "Ёмкость по проекту",
+      "en": "Design capacity",
+      "zh": "设计容量",
+      "ar": "السعة التصميمية",
+      "es": "Capacidad de diseño",
+      "pt": "Capacidade de projeto",
+      "vi": "Dung lượng thiết kế"
+    },
+    "Максимальная ёмкость": {
+      "ru": "Максимальная ёмкость",
+      "en": "Current max capacity",
+      "zh": "当前最大容量",
+      "ar": "أقصى سعة حالية",
+      "es": "Capacidad máxima actual",
+      "pt": "Capacidade máxima atual",
+      "vi": "Dung lượng tối đa hiện tại"
+    },
+    "Температура": {
+      "ru": "Температура",
+      "en": "Temperature",
+      "zh": "温度",
+      "ar": "درجة الحرارة",
+      "es": "Temperatura",
+      "pt": "Temperatura",
+      "vi": "Nhiệt độ"
+    },
+    "сырое значение": {
+      "ru": "сырое значение",
+      "en": "raw value",
+      "zh": "原始值",
+      "ar": "القيمة الخام",
+      "es": "valor bruto",
+      "pt": "valor bruto",
+      "vi": "giá trị thô"
+    },
+    "единицу телефон не называет": {
+      "ru": "единицу телефон не называет",
+      "en": "the phone does not state a unit",
+      "zh": "手机未说明单位",
+      "ar": "الهاتف لا يذكر الوحدة",
+      "es": "el teléfono no indica unidad",
+      "pt": "o telefone não indica unidade",
+      "vi": "điện thoại không nêu đơn vị"
+    },
+    "Отчёты о сбоях": {
+      "ru": "Отчёты о сбоях",
+      "en": "Crash reports",
+      "zh": "崩溃报告",
+      "ar": "تقارير الأعطال",
+      "es": "Informes de fallos",
+      "pt": "Relatórios de falhas",
+      "vi": "Báo cáo sự cố"
+    },
+    "Число циклов": {
+      "ru": "Число циклов",
+      "en": "Charge cycles",
+      "zh": "充电循环次数",
+      "ar": "عدد دورات الشحن",
+      "es": "Ciclos de carga",
+      "pt": "Ciclos de carga",
+      "vi": "Số chu kỳ sạc"
+    },
+    "Напряжение": {
+      "ru": "Напряжение",
+      "en": "Voltage",
+      "zh": "电压",
+      "ar": "الجهد",
+      "es": "Voltaje",
+      "pt": "Tensão",
+      "vi": "Điện áp"
+    },
+    "Мгновенный ток": {
+      "ru": "Мгновенный ток",
+      "en": "Instant current",
+      "zh": "瞬时电流",
+      "ar": "التيار اللحظي",
+      "es": "Corriente instantánea",
+      "pt": "Corrente instantânea",
+      "vi": "Dòng tức thời"
+    },
+    "Серийный номер панели": {
+      "ru": "Серийный номер панели",
+      "en": "Panel serial number",
+      "zh": "屏幕序列号",
+      "ar": "الرقم التسلسلي للشاشة",
+      "es": "Número de serie del panel",
+      "pt": "Número de série do painel",
+      "vi": "Số sê-ri màn hình"
+    },
+    "Серийный номер модуля": {
+      "ru": "Серийный номер модуля",
+      "en": "Module serial number",
+      "zh": "模组序列号",
+      "ar": "الرقم التسلسلي للوحدة",
+      "es": "Número de serie del módulo",
+      "pt": "Número de série do módulo",
+      "vi": "Số sê-ri mô-đun"
+    },
+    "Состояние платы": {
+      "ru": "Состояние платы",
+      "en": "Motherboard status",
+      "zh": "主板状态",
+      "ar": "حالة اللوحة",
+      "es": "Estado de la placa",
+      "pt": "Estado da placa",
+      "vi": "Trạng thái bo mạch"
+    },
+    "Пользователь": {
+      "ru": "Пользователь",
+      "en": "User",
+      "zh": "用户",
+      "ar": "المستخدم",
+      "es": "Usuario",
+      "pt": "Usuário",
+      "vi": "Người dùng"
+    },
+    "Статистика": {
+      "ru": "Статистика",
+      "en": "Statistics",
+      "zh": "统计",
+      "ar": "الإحصاءات",
+      "es": "Estadísticas",
+      "pt": "Estatísticas",
+      "vi": "Thống kê"
+    },
+    "Прочее": {
+      "ru": "Прочее",
+      "en": "Other",
+      "zh": "其他",
+      "ar": "أخرى",
+      "es": "Otros",
+      "pt": "Outros",
+      "vi": "Khác"
+    },
+    "Заводские значения": {
+      "ru": "Заводские значения",
+      "en": "Factory values",
+      "zh": "出厂值",
+      "ar": "القيم المصنعية",
+      "es": "Valores de fábrica",
+      "pt": "Valores de fábrica",
+      "vi": "Giá trị nhà máy"
+    },
+    "Объём": {
+      "ru": "Объём",
+      "en": "Capacity",
+      "zh": "容量",
+      "ar": "السعة",
+      "es": "Capacidad",
+      "pt": "Capacidade",
+      "vi": "Dung lượng"
+    },
+    "Состояние аккумулятора": {
+      "ru": "Состояние аккумулятора",
+      "en": "Battery status",
+      "zh": "电池状态",
+      "ar": "حالة البطارية",
+      "es": "Estado de la batería",
+      "pt": "Estado da bateria",
+      "vi": "Trạng thái pin"
+    },
+    "Данные пользователя": {
+      "ru": "Данные пользователя",
+      "en": "User data",
+      "zh": "用户数据",
+      "ar": "بيانات المستخدم",
+      "es": "Datos del usuario",
+      "pt": "Dados do usuário",
+      "vi": "Dữ liệu người dùng"
+    },
+    "Счётчики телефона": {
+      "ru": "Счётчики телефона",
+      "en": "Phone counters",
+      "zh": "手机计数器",
+      "ar": "عدّادات الهاتف",
+      "es": "Contadores del teléfono",
+      "pt": "Contadores do telefone",
+      "vi": "Bộ đếm của máy"
+    },
+    "Телефон отказал во всём запросе MobileGestalt: iOS 17.4 и новее отвечает MobileGestaltDeprecated на любой ключ.": {
+      "ru": "Телефон отказал во всём запросе MobileGestalt: iOS 17.4 и новее отвечает MobileGestaltDeprecated на любой ключ.",
+      "en": "The phone refused the whole MobileGestalt request: iOS 17.4 and later answer MobileGestaltDeprecated to every key.",
+      "zh": "手机拒绝了整个 MobileGestalt 请求：iOS 17.4 及更高版本对任何键都回答 MobileGestaltDeprecated。",
+      "ar": "رفض الهاتف طلب MobileGestalt بأكمله: iOS 17.4 والأحدث يردّ MobileGestaltDeprecated على أي مفتاح.",
+      "es": "El teléfono rechazó toda la petición MobileGestalt: iOS 17.4 y posteriores responden MobileGestaltDeprecated a cualquier clave.",
+      "pt": "O telefone recusou toda a solicitação MobileGestalt: iOS 17.4 e posteriores respondem MobileGestaltDeprecated a qualquer chave.",
+      "vi": "Điện thoại từ chối toàn bộ yêu cầu MobileGestalt: iOS 17.4 trở lên trả lời MobileGestaltDeprecated cho mọi khóa."
+    },
+    "Телефон ответил и не включил этот ключ.": {
+      "ru": "Телефон ответил и не включил этот ключ.",
+      "en": "The phone answered and did not include this key.",
+      "zh": "手机已回应，但没有包含这个键。",
+      "ar": "أجاب الهاتف ولم يتضمن هذا المفتاح.",
+      "es": "El teléfono respondió y no incluyó esta clave.",
+      "pt": "O telefone respondeu e não incluiu esta chave.",
+      "vi": "Điện thoại đã trả lời và không kèm khóa này."
+    },
+    "Запрос не выполнился: {detail}": {
+      "ru": "Запрос не выполнился: {detail}",
+      "en": "The request did not complete: {detail}",
+      "zh": "请求未完成：{detail}",
+      "ar": "لم يكتمل الطلب: {detail}",
+      "es": "La solicitud no se completó: {detail}",
+      "pt": "A solicitação não foi concluída: {detail}",
+      "vi": "Yêu cầu không hoàn tất: {detail}"
+    },
+    "Телефон для этой строки не читался.": {
+      "ru": "Телефон для этой строки не читался.",
+      "en": "No phone was read for this row.",
+      "zh": "此项目未读取手机。",
+      "ar": "لم تتم قراءة هاتف لهذا السطر.",
+      "es": "No se leyó ningún teléfono para esta fila.",
+      "pt": "Nenhum telefone foi lido para esta linha.",
+      "vi": "Chưa đọc điện thoại cho dòng này."
+    },
+    "Телефон не сообщил: {list}.": {
+      "ru": "Телефон не сообщил: {list}.",
+      "en": "The phone did not report: {list}.",
+      "zh": "手机未报告：{list}。",
+      "ar": "لم يبلّغ الهاتف عن: {list}.",
+      "es": "El teléfono no informó: {list}.",
+      "pt": "O telefone não informou: {list}.",
+      "vi": "Điện thoại không báo: {list}."
+    },
+    "Телефон не сообщил число циклов.": {
+      "ru": "Телефон не сообщил число циклов.",
+      "en": "The phone did not report its charge cycle count.",
+      "zh": "手机未报告充电循环次数。",
+      "ar": "لم يبلّغ الهاتف عن عدد دورات الشحن.",
+      "es": "El teléfono no informó sus ciclos de carga.",
+      "pt": "O telefone não informou os ciclos de carga.",
+      "vi": "Điện thoại không báo số chu kỳ sạc."
+    },
+    "У релея диагностики нет домена пользовательских данных. Аккаунты и контакты читаются из локальной копии в разделе «Локальная копия».": {
+      "ru": "У релея диагностики нет домена пользовательских данных. Аккаунты и контакты читаются из локальной копии в разделе «Локальная копия».",
+      "en": "The diagnostics relay has no user-data domain. Accounts and contacts are read from a local backup on the Local copy page.",
+      "zh": "诊断服务没有用户数据域。账户和联系人从「本地备份」页面的本地备份读取。",
+      "ar": "لا يوجد في مرحّل التشخيص نطاق لبيانات المستخدم. تُقرأ الحسابات وجهات الاتصال من نسخة محلية في صفحة «النسخة المحلية».",
+      "es": "El servicio de diagnóstico no tiene dominio de datos de usuario. Las cuentas y los contactos se leen de una copia local en la página Copia local.",
+      "pt": "O serviço de diagnóstico não tem domínio de dados do usuário. Contas e contatos são lidos de um backup local na página Cópia local.",
+      "vi": "Dịch vụ chẩn đoán không có miền dữ liệu người dùng. Tài khoản và danh bạ được đọc từ bản sao lưu cục bộ ở trang Sao lưu cục bộ."
+    },
+    "Телефон не сообщил свои идентификаторы.": {
+      "ru": "Телефон не сообщил свои идентификаторы.",
+      "en": "The phone did not report its identity.",
+      "zh": "手机未报告其标识。",
+      "ar": "لم يبلّغ الهاتف عن هويته.",
+      "es": "El teléfono no informó su identidad.",
+      "pt": "O telefone não informou sua identidade.",
+      "vi": "Điện thoại không báo thông tin nhận dạng."
+    },
+    "Серийный номер платы читается на странице деталей, здесь он не читается.": {
+      "ru": "Серийный номер платы читается на странице деталей, здесь он не читается.",
+      "en": "The mainboard serial is read on the parts page; it is not read here.",
+      "zh": "主板序列号在零件页面读取，此处不读取。",
+      "ar": "يُقرأ الرقم التسلسلي للوحة في صفحة القطع، ولا يُقرأ هنا.",
+      "es": "El número de serie de la placa se lee en la página de piezas; aquí no se lee.",
+      "pt": "O número de série da placa é lido na página de peças; aqui não é lido.",
+      "vi": "Số sê-ri bo mạch được đọc ở trang linh kiện; ở đây không đọc."
+    },
+    "Телефон не сообщил объём накопителя.": {
+      "ru": "Телефон не сообщил объём накопителя.",
+      "en": "The phone did not report its storage size.",
+      "zh": "手机未报告存储容量。",
+      "ar": "لم يبلّغ الهاتف عن سعة التخزين.",
+      "es": "El teléfono no informó el tamaño de su almacenamiento.",
+      "pt": "O telefone não informou o tamanho do armazenamento.",
+      "vi": "Điện thoại không báo dung lượng bộ nhớ."
+    },
+    "Телефон не сообщил данные аккумулятора.": {
+      "ru": "Телефон не сообщил данные аккумулятора.",
+      "en": "The phone did not report battery data.",
+      "zh": "手机未报告电池数据。",
+      "ar": "لم يبلّغ الهاتف عن بيانات البطارية.",
+      "es": "El teléfono no informó datos de la batería.",
+      "pt": "O telefone não informou dados da bateria.",
+      "vi": "Điện thoại không báo dữ liệu pin."
+    },
+    "По кабелю недоступно": {
+      "ru": "По кабелю недоступно",
+      "en": "Not available over the cable",
+      "zh": "无法通过数据线读取",
+      "ar": "غير متاح عبر الكابل",
+      "es": "No disponible por cable",
+      "pt": "Não disponível pelo cabo",
+      "vi": "Không đọc được qua cáp"
+    },
+    "Заводское значение хранится на NAND (SysCfg): его читают программатором или из дампа, по кабелю оно недоступно.": {
+      "ru": "Заводское значение хранится на NAND (SysCfg): его читают программатором или из дампа, по кабелю оно недоступно.",
+      "en": "The factory value lives on the NAND (SysCfg): it is read with a programmer or from a dump, and is not available over the cable.",
+      "zh": "出厂值存放在 NAND（SysCfg）中：需用编程器或从转储读取，无法通过数据线获取。",
+      "ar": "القيمة المصنعية مخزّنة على NAND (SysCfg): تُقرأ ببرمجة مباشرة أو من نسخة مستخرجة، وغير متاحة عبر الكابل.",
+      "es": "El valor de fábrica está en la NAND (SysCfg): se lee con un programador o de un volcado, y no está disponible por cable.",
+      "pt": "O valor de fábrica fica na NAND (SysCfg): é lido com um gravador ou de um dump, e não está disponível pelo cabo.",
+      "vi": "Giá trị nhà máy nằm trên NAND (SysCfg): phải đọc bằng máy nạp hoặc từ bản dump, không đọc được qua cáp."
+    },
+    "заряд": {
+      "ru": "заряд",
+      "en": "charge",
+      "zh": "电量",
+      "ar": "الشحن",
+      "es": "carga",
+      "pt": "carga",
+      "vi": "mức pin"
+    },
+    "ёмкость по проекту": {
+      "ru": "ёмкость по проекту",
+      "en": "design capacity",
+      "zh": "设计容量",
+      "ar": "السعة التصميمية",
+      "es": "capacidad de diseño",
+      "pt": "capacidade de projeto",
+      "vi": "dung lượng thiết kế"
+    },
+    "максимальную ёмкость": {
+      "ru": "максимальную ёмкость",
+      "en": "current max capacity",
+      "zh": "当前最大容量",
+      "ar": "أقصى سعة حالية",
+      "es": "capacidad máxima actual",
+      "pt": "capacidade máxima atual",
+      "vi": "dung lượng tối đa hiện tại"
+    },
+    "температуру": {
+      "ru": "температуру",
+      "en": "temperature",
+      "zh": "温度",
+      "ar": "درجة الحرارة",
+      "es": "temperatura",
+      "pt": "temperatura",
+      "vi": "nhiệt độ"
     }
   }
 }

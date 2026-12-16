@@ -804,7 +804,10 @@ def ioregistry_dump(root):
     """
     import time
     udid = normal_id(root)
-    out = run(root, 'idevicediagnostics', ['-u', udid, 'ioregistry'], 120)
+    # The tool's command is 'ioreg': 'ioregistry' is not a command idevicediagnostics
+    # accepts, and it answers one line of usage instead of the registry, which is how a
+    # dump that never worked could look like a phone that said nothing.
+    out = run(root, 'idevicediagnostics', ['-u', udid, 'ioreg'], 120)
     folder = c.DATA / 'logs'
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / time.strftime('ioregistry-%Y%m%d-%H%M%S.txt')
