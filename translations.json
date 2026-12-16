@@ -14290,6 +14290,51 @@
       "es": "El teléfono no publicó este nodo: esta generación no lo tiene. Consultado: {nodes}.",
       "pt": "O telefone não publicou este nó: esta geração não o tem. Consultado: {nodes}.",
       "vi": "Điện thoại không công bố nút này: thế hệ máy này không có. Đã hỏi: {nodes}."
+    },
+    "Релей ответил, что такого узла у него нет.": {
+      "ru": "Релей ответил, что такого узла у него нет.",
+      "en": "The relay answered that it has no such entry.",
+      "zh": "诊断服务回答说没有这个节点。",
+      "ar": "أجاب المرحّل أنه لا يوجد لديه هذا الإدخال.",
+      "es": "El servicio respondió que no tiene esa entrada.",
+      "pt": "O serviço respondeu que não tem essa entrada.",
+      "vi": "Dịch vụ trả lời rằng không có mục này."
+    },
+    "Служба диагностики не запустилась, поэтому запрос не прозвучал.": {
+      "ru": "Служба диагностики не запустилась, поэтому запрос не прозвучал.",
+      "en": "The diagnostics service did not start, so nothing was asked.",
+      "zh": "诊断服务未启动，因此没有发出请求。",
+      "ar": "لم تبدأ خدمة التشخيص، لذلك لم يُرسل أي طلب.",
+      "es": "El servicio de diagnóstico no se inició, así que no se preguntó nada.",
+      "pt": "O serviço de diagnóstico não iniciou, então nada foi perguntado.",
+      "vi": "Dịch vụ chẩn đoán không khởi động nên không có yêu cầu nào được gửi."
+    },
+    "Телефон не найден.": {
+      "ru": "Телефон не найден.",
+      "en": "No phone was found.",
+      "zh": "未找到手机。",
+      "ar": "لم يتم العثور على هاتف.",
+      "es": "No se encontró ningún teléfono.",
+      "pt": "Nenhum telefone foi encontrado.",
+      "vi": "Không tìm thấy điện thoại."
+    },
+    "Узел ответил без текста.": {
+      "ru": "Узел ответил без текста.",
+      "en": "The entry answered without any text.",
+      "zh": "节点已回应，但没有文本。",
+      "ar": "أجاب الإدخال دون أي نص.",
+      "es": "La entrada respondió sin texto.",
+      "pt": "A entrada respondeu sem texto.",
+      "vi": "Mục trả lời mà không có văn bản."
+    },
+    "Запрос не выполнился.": {
+      "ru": "Запрос не выполнился.",
+      "en": "The request did not complete.",
+      "zh": "请求未完成。",
+      "ar": "لم يكتمل الطلب.",
+      "es": "La solicitud no se completó.",
+      "pt": "A solicitação não foi concluída.",
+      "vi": "Yêu cầu không hoàn tất."
     }
   }
 }

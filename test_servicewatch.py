@@ -13,6 +13,15 @@ class TestWhatIsKept(unittest.TestCase):
                      'MobileDevice[31]: service started: com.apple.os_trace_relay'):
             self.assertTrue(servicewatch.keep(line), line)
 
+    def test_the_lines_around_the_face_id_test_are_kept(self):
+        for line in ('biometrickitd[221]: <Notice>: Pearl service opened',
+                     'Pearl[88]: side button pressed, starting match',
+                     'sepmanagerd[97]: SEP session refused: not allowed',
+                     'SpringBoard[51]: power button down',
+                     'BiometricKit[54]: enroll request accepted',
+                     'lockdownd[62]: closeService com.apple.mobile.diagnostics_relay'):
+            self.assertTrue(servicewatch.keep(line), line)
+
     def test_ordinary_noise_is_dropped(self):
         for line in ('wifid[77]: scan request from 4',
                      'kernel[0]: AppleBCMWLAN: channel 11',

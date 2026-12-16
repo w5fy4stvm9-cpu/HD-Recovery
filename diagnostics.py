@@ -113,7 +113,8 @@ def check_part(answer, key):
     if state == 'absent':
         tried = (answer or {}).get('tried') or []
         return {'state': 'not_run', 'value': None, 'reason': 'node_absent',
-                'tried': tried, 'detail': (answer or {}).get('reason', '')}
+                'tried': tried, 'kind': (answer or {}).get('reason', ''),
+                'detail': (answer or {}).get('detail', '')}
     if state == 'reported':
         return {'state': 'not_run', 'value': None, 'reason': 'key_not_reported'}
     return {'state': 'not_run', 'value': None, 'reason': 'no_device'}

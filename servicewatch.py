@@ -22,11 +22,19 @@ import core as c
 TOOL = 'idevicesyslog.exe'
 MAX_LINES = 400
 
-# What is worth keeping out of a system log that prints hundreds of lines a second. Each is
-# the phone's own word for a service being opened or refused, not a guess about the protocol.
+# What is worth keeping out of a system log that prints hundreds of lines a second. Each is the
+# phone's own word for a service being opened, refused or answered, not a guess about the
+# protocol. The list is deliberately wide: the Face ID test is the one thing this file exists to
+# catch, and a filter that drops the line where the service is opened or where the side button
+# answers would leave the technician with a file that proves nothing. Over-keeping costs lines;
+# under-keeping costs the evidence.
 INTEREST = re.compile(
-    r'(lockdown|diagnostic|mobile\.diagnostics|os_trace|hardware|fac[e]?\s*id|pearl|biometric'
-    r'|service (started|stopped|refused|failed)|startservice|StartService)',
+    r'(lockdown|diagnostic|mobile\.diagnostics|os_trace|hardware'
+    r'|fac[e]?\s*id|faceid|pearl|biometric|biometrickit|mesa|jasper|sepmanager'
+    r'|passcode|authenticat|enroll|matcher|matching'
+    r'|service (started|stopped|refused|failed|open|closed)|startservice|openservice|closeservice'
+    r'|button|power button|side button|volume'
+    r'|refused|denied|not allowed|unsupported)',
     re.I)
 
 

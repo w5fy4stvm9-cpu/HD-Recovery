@@ -1,3 +1,21 @@
+## 1.18.5 - December 16, 2026
+
+Device verdicts, and the readings behind them.
+
+- A diagnostics page row for each item the reference tool lists, in its order: storage, display,
+  battery, usage logs, user, statistics, and the rest. A row says Normal only when the numbers
+  behind that word were read, and names what the phone did not report otherwise.
+- Battery carries the cycle count, the capacity it was designed for against the capacity it holds
+  when full, and its temperature, from the phone's own entries over the diagnostics relay.
+- Panel and camera serials come from single IORegistry entries, which is the route that still
+  answers on iOS 17.4 and later. A node that does not answer is reported as absent for that
+  generation, with the names that were asked, and the row says whether the relay answered "no
+  such entry" or did not answer at all.
+- A Face ID card that guides the power-button sequence and records what the technician saw. This
+  program does not measure that result and does not claim one.
+- A Watch services switch that records the phone's own service lines while another program runs
+  its test, so the channel can be proven on real hardware.
+
 ## 1.18.4 - December 16, 2026
 
 The model line beside a capacity no longer claims more than the record does.
