@@ -216,7 +216,7 @@ html[data-theme=light] .boot-line[data-kind=error][data-sev=warn] .boot-text,htm
 .boot-table th{color:#b9a9d1;font-weight:600;font-size:11px}
 .boot-table td.ltr{font:12px ui-monospace,Consolas,monospace;direction:ltr;text-align:left;overflow-wrap:anywhere}
 .boot-table tr[data-missing="1"] td{color:#ffc2cb}
-.boot-panic-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;padding:4px 0;border-bottom:1px solid #2b2148}
+.boot-ref{margin-top:10px;border-top:1px solid #382b5a;padding-top:8px}.boot-ref-row{margin:6px 0;font-size:12px;line-height:1.5}.boot-panic-row{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:12px;padding:4px 0;border-bottom:1px solid #2b2148}
 .boot-panic-row b{color:#b9a9d1;font-weight:600}
 .iboot-head{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;margin-bottom:3px}
 .iboot-card{display:block;padding:6px 0;border-bottom:1px solid #2b2148}
@@ -802,12 +802,53 @@ if(b.board)row(T('Плата'),b.board,true);
 if(b.chip)row(T('Чип'),b.chip,true);
 if(b.build)row(T('Сборка'),b.build,true);
 if(b.uuid)row('UUID',b.uuid,true);
-if(b.cause){const d=row(T('Причина'),'',false);d.lastChild.remove();d.append(codeMark(b.cause))}
+/* A frame is a place in the code, not a cause: it names a function only with the
+   symbol table of that exact build, and only the reference may say why the phone died. */
+if(b.cause){const d=row(T('Место в коде'),'',false);d.lastChild.remove();d.append(codeMark(b.cause))}
 if(b.panic_site){const d=row(T('Место паники'),'',false);d.lastChild.remove();d.append(codeMark(b.panic_site))}
 if((b.frames||[]).length){const d=document.createElement('div');d.className='boot-panic-row';const k=document.createElement('b');
   k.textContent=T('Кадры стека')+(b.frames_total&&b.frames_total>b.frames.length?' ('+b.frames.length+' / '+b.frames_total+')':'');d.append(k);
   const list=document.createElement('div');list.className='boot-worthy';for(const frame of b.frames){const s2=document.createElement('span');s2.className='ltr';const i2=document.createElement('bdi');i2.dir='ltr';i2.textContent=frame;s2.append(i2);list.append(s2)}d.append(list);box.append(d)}
+box.append(bootReference(p,b));
 return box}
+
+/* What the reference says about this block's own decimal code, in the layer the block
+   printed. Every candidate is shown with its layer, scope and source; nothing is chosen,
+   and a model-bound case is shown as a case, never as the meaning of the code. */
+function bootReference(p,b){
+  const wrap=document.createElement('div');wrap.className='boot-ref';
+  /* The card describes the capture's panic block, and the state carries the lookup for
+     every block the stream closed: the first one that has a reference is this block's. */
+  const ref=p.reference||{};const block=((p.blocks||[]).filter(x=>(x.kind==='block'||x.kind==='open')&&x.reference)||[])[0]||null;
+  const found=block&&block.reference?block.reference:null;
+  if(!ref.installed){wrap.append(bootNote(T('Справочник паник не установлен: значения кода нет, показано только то, что напечатал телефон.')));return wrap}
+  if(!found){return wrap}
+  if(found.status==='not_in_reference'){
+    const line=document.createElement('div');line.className='small';
+    line.textContent=found.registry_note==='registry_has_no_entry'
+      ? T('Этого кода нет в справочнике: реестр не содержит для него записи, и значение не показано.')
+      : T('Этого кода нет в справочнике: ни один файл его не содержит, и значение не показано.');
+    wrap.append(line);return wrap}
+  const head=document.createElement('div');head.className='small';
+  head.textContent=found.candidates.length>1
+    ? T('Справочник даёт {n} значения для этого кода и не выбирает между ними:').replace('{n}',String(found.candidates.length))
+    : T('Справочник даёт одно значение для этого кода:');
+  wrap.append(head);
+  for(const c of found.candidates){
+    const line=document.createElement('div');line.className='boot-ref-row';
+    const label=document.createElement('b');label.textContent=c.label;line.append(label);
+    line.append(document.createTextNode(' — '));
+    const meta=document.createElement('span');meta.className='small';
+    const bits=[c.layer,c.scope,c.source_file+(c.source_row?' · '+T('строка')+' '+c.source_row:'')].filter(Boolean);
+    meta.textContent=bits.join(' · ');line.append(meta);
+    if(c.steps){const step=document.createElement('div');step.className='small';step.textContent=T('Шаг из источника')+': '+c.steps;line.append(step)}
+    wrap.append(line)}
+  if((found.cases||[]).length){
+    const cases=document.createElement('div');cases.className='small';
+    cases.textContent=T('Случаи для конкретной модели, это не значение кода:')+' '+
+      found.cases.map(c=>[c.model,c.board].filter(Boolean).join(' / ')).filter(Boolean).join(' · ');
+    wrap.append(cases)}
+  return wrap}
 function bootWorth(p){const box=document.createElement('div');box.className='boot-worthy';const rows=p.worth||[];
 // Under a named fault an empty list is not news: the verdict above already says what
 // went wrong, and "no suspicious lines" beneath it reads like a contradiction.

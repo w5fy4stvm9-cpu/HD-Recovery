@@ -14587,6 +14587,87 @@
       "es": "Una dirección nombra una función solo con la tabla de símbolos de esta compilación exacta. Aquí no se deduce ninguna causa de una dirección.",
       "pt": "Um endereço nomeia uma função apenas com a tabela de símbolos desta compilação exata. Aqui nenhuma causa é deduzida de um endereço.",
       "vi": "Địa chỉ chỉ cho biết hàm khi có bảng ký hiệu của đúng bản dựng này. Ở đây không suy ra nguyên nhân từ địa chỉ."
+    },
+    "Место в коде": {
+      "ru": "Место в коде",
+      "en": "Location in the code",
+      "zh": "代码中的位置",
+      "ar": "موضع في الشيفرة",
+      "es": "Ubicación en el código",
+      "pt": "Local no código",
+      "vi": "Vị trí trong mã"
+    },
+    "Справочник паник не установлен: значения кода нет, показано только то, что напечатал телефон.": {
+      "ru": "Справочник паник не установлен: значения кода нет, показано только то, что напечатал телефон.",
+      "en": "The panic reference is not installed: there is no meaning for the code, only what the phone printed.",
+      "zh": "未安装崩溃参考库：没有该代码的含义，只显示手机打印的内容。",
+      "ar": "مرجع الذعر غير مثبّت: لا يوجد معنى للرمز، ويُعرض فقط ما طبعه الهاتف.",
+      "es": "La referencia de pánicos no está instalada: no hay significado para el código, solo lo que imprimió el teléfono.",
+      "pt": "A referência de pânicos não está instalada: não há significado para o código, apenas o que o telefone imprimiu.",
+      "vi": "Chưa cài tham chiếu panic: không có ý nghĩa cho mã, chỉ hiển thị những gì điện thoại in ra."
+    },
+    "Этого кода нет в справочнике: реестр не содержит для него записи, и значение не показано.": {
+      "ru": "Этого кода нет в справочнике: реестр не содержит для него записи, и значение не показано.",
+      "en": "This code is not in the reference: the registry has no entry for it, so no meaning is shown.",
+      "zh": "此代码不在参考库中：注册表中没有它的条目，因此不显示含义。",
+      "ar": "هذا الرمز ليس في المرجع: لا يوجد له مدخل في السجل، لذلك لا يُعرض أي معنى.",
+      "es": "Este código no está en la referencia: el registro no tiene entrada para él, así que no se muestra significado.",
+      "pt": "Este código não está na referência: o registro não tem entrada para ele, então nenhum significado é mostrado.",
+      "vi": "Mã này không có trong tham chiếu: sổ đăng ký không có mục nào cho nó, nên không hiển thị ý nghĩa."
+    },
+    "Этого кода нет в справочнике: ни один файл его не содержит, и значение не показано.": {
+      "ru": "Этого кода нет в справочнике: ни один файл его не содержит, и значение не показано.",
+      "en": "This code is not in the reference: no file carries it, so no meaning is shown.",
+      "zh": "此代码不在参考库中：没有任何文件包含它，因此不显示含义。",
+      "ar": "هذا الرمز ليس في المرجع: لا يحتوي عليه أي ملف، لذلك لا يُعرض أي معنى.",
+      "es": "Este código no está en la referencia: ningún archivo lo contiene, así que no se muestra significado.",
+      "pt": "Este código não está na referência: nenhum arquivo o contém, então nenhum significado é mostrado.",
+      "vi": "Mã này không có trong tham chiếu: không tệp nào chứa nó, nên không hiển thị ý nghĩa."
+    },
+    "Справочник даёт {n} значения для этого кода и не выбирает между ними:": {
+      "ru": "Справочник даёт {n} значения для этого кода и не выбирает между ними:",
+      "en": "The reference gives {n} meanings for this code and does not choose between them:",
+      "zh": "参考库为该代码给出 {n} 个含义，不在其中选择：",
+      "ar": "يعطي المرجع {n} معانٍ لهذا الرمز ولا يختار بينها:",
+      "es": "La referencia da {n} significados para este código y no elige entre ellos:",
+      "pt": "A referência dá {n} significados para este código e não escolhe entre eles:",
+      "vi": "Tham chiếu đưa ra {n} nghĩa cho mã này và không chọn giữa chúng:"
+    },
+    "Справочник даёт одно значение для этого кода:": {
+      "ru": "Справочник даёт одно значение для этого кода:",
+      "en": "The reference gives one meaning for this code:",
+      "zh": "参考库为该代码给出一个含义：",
+      "ar": "يعطي المرجع معنى واحدًا لهذا الرمز:",
+      "es": "La referencia da un significado para este código:",
+      "pt": "A referência dá um significado para este código:",
+      "vi": "Tham chiếu đưa ra một nghĩa cho mã này:"
+    },
+    "Шаг из источника": {
+      "ru": "Шаг из источника",
+      "en": "Step from the source",
+      "zh": "来自来源的步骤",
+      "ar": "خطوة من المصدر",
+      "es": "Paso de la fuente",
+      "pt": "Passo da fonte",
+      "vi": "Bước từ nguồn"
+    },
+    "Случаи для конкретной модели, это не значение кода:": {
+      "ru": "Случаи для конкретной модели, это не значение кода:",
+      "en": "Cases bound to one model, not the meaning of the code:",
+      "zh": "绑定到某个型号的案例，不是该代码的含义：",
+      "ar": "حالات مرتبطة بطراز معيّن، وليست معنى الرمز:",
+      "es": "Casos ligados a un modelo, no el significado del código:",
+      "pt": "Casos ligados a um modelo, não o significado do código:",
+      "vi": "Các trường hợp gắn với một mẫu máy, không phải nghĩa của mã:"
+    },
+    "строка": {
+      "ru": "строка",
+      "en": "row",
+      "zh": "行",
+      "ar": "صف",
+      "es": "fila",
+      "pt": "linha",
+      "vi": "dòng"
     }
   }
 }
