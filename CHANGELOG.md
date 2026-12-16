@@ -1,7 +1,7 @@
 ## 1.20.0 - December 16, 2026
 
-Three things a technician asked for, and one rule applied to all of them: the program shows
-what the phone said and never a value it invented.
+What a technician asked for, and one rule applied to all of it: the program shows what the
+phone said and never a value it invented.
 
 - Self-update: a new installer is downloaded and checked, then it waits. Nothing installs
   until the technician presses install, and a file that failed its check never offers one.
@@ -32,6 +32,29 @@ what the phone said and never a value it invented.
   A pass can be stopped: it ends after the rate it is reading, and the port stays closed.
 - A stack frame is labelled as a place in the code, not as a cause: an address names a
   function only with the symbol table for that exact build.
+- Device facts over USB: with the phone booted, unlocked and trusting this computer, one
+  reading carries the battery's design and current capacity, the cycle count, the voltage,
+  the charge current and its direction, the free space, and whether the phone is activated
+  and carries a lock code. A field the phone did not report is named, never filled.
+- Battery: health is printed beside both capacities it is worked out from, so the number can
+  be checked at a glance, and a phone that reports only one capacity gets that capacity with
+  no percentage. Charge current is printed with its direction, and the two boundaries that
+  turn it into a sentence, 500 mA and 100 mA, are ours and say so on the page.
+- Storage: free space is printed against our own two lines, 1 GB and 200 MB. Below 200 MB the
+  page names a full disk as a likely cause of a reboot loop; above it the page prints the
+  number and claims nothing.
+- Activation and lock: two rows in words, for the phone in front of you before it is repaired
+  or bought, with the limit stated beside them: Find My and the iCloud activation lock cannot
+  be read from a computer, so this program does not answer for them.
+- Boot-stage timeline: the modes the phone went through, newest first, each with the time it
+  was seen and how long it stayed. The last mode carries its age, and once the reading is
+  older than a few polls the page says the reading is old and that this is the last mode seen
+  rather than the mode the phone is in now. It works on a phone that never boots iOS.
+- Ranked likely cause: one heading that names the leading candidate, or says there is no clear
+  candidate from what is in hand, then the rows in the order of what can explain a restart.
+  Each row says what kind of evidence it is and what it rested on. A watchdog restart never
+  names a part, a reference that disagrees shows both sides, and a panic block with no code we
+  know says so instead of showing an empty list.
 
 ## 1.19.0 - December 16, 2026
 
