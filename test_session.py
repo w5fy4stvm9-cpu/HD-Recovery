@@ -83,6 +83,54 @@ class TestOnePhoneOnly(unittest.TestCase):
         self.assertEqual(data['artifacts']['fuse']['mismatch'], {})
 
 
+class TestEachCheck(unittest.TestCase):
+    """One mismatched pair per check, and the sentence each one produces."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name) / 'session'
+        self.device = {'ProductType': 'iPhone14,2', 'SerialNumber': 'A1B2C3D4E5F6', 'BuildVersion': '22D82'}
+
+    def kinds(self, artifacts):
+        data = session.create(self.folder, self.device, artifacts, WHEN)
+        return {name: [m['kind'] for m in rec['mismatches']] for name, rec in data['artifacts'].items()}
+
+    def test_the_chip_check_catches_a_dump_from_another_family(self):
+        kinds = self.kinds({'fuse': session.artifact('read', device={'model': '8030'})})
+        self.assertEqual(kinds['fuse'], ['chip'])
+
+    def test_the_board_check_catches_a_dump_from_another_board(self):
+        kinds = self.kinds({'fuse': session.artifact('read', device={'board': '0x02'})})
+        self.assertEqual(kinds['fuse'], ['board'])
+
+    def test_the_build_check_catches_a_panic_from_another_build(self):
+        kinds = self.kinds({'panic': session.artifact('read', device={'product': 'iPhone14,2', 'build': '22B83'})})
+        self.assertEqual(kinds['panic'], ['build'])
+
+    def test_the_model_check_refuses_a_panic_from_another_model(self):
+        with self.assertRaises(ValueError) as caught:
+            self.kinds({'panic': session.artifact('read', device={'product': 'iPhone17,1'})})
+        self.assertIn('iPhone17,1', str(caught.exception))
+
+    def test_the_serial_check_refuses_a_dump_from_another_phone(self):
+        with self.assertRaises(ValueError) as caught:
+            self.kinds({'fuse': session.artifact('read', device={'serial': 'ZZZZ9999'})})
+        self.assertIn('ZZZZ9999', str(caught.exception))
+
+    def test_a_device_with_no_row_in_the_table_is_marked_unchecked_not_passed(self):
+        data = session.create(self.folder, {'ProductType': 'iPhone99,9', 'SerialNumber': 'A1B2C3D4E5F6'},
+                              {'fuse': session.artifact('read', device={'model': '8030'})}, WHEN)
+        self.assertTrue(data['artifacts']['fuse']['unchecked'])
+        self.assertEqual(data['artifacts']['fuse']['mismatches'], [])
+
+    def test_a_phone_whose_artifacts_agree_is_marked_checked_and_clean(self):
+        data = session.create(self.folder, self.device,
+                              {'fuse': session.artifact('read', device={'model': '8110', 'board': '0x0C'})}, WHEN)
+        self.assertFalse(data['artifacts']['fuse']['unchecked'])
+        self.assertEqual(data['artifacts']['fuse']['mismatches'], [])
+
+
 class TestLoad(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

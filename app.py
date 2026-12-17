@@ -1607,18 +1607,25 @@ class Studio:
         fields = dict(details.get('fields') or {})
         device = {'model': details.get('model_name') or '', 'product': fields.get('product') or '',
                   'serial': fields.get('serial') or '', 'ProductType': fields.get('product') or '',
-                  'SerialNumber': fields.get('serial') or ''}
+                  'SerialNumber': fields.get('serial') or '',
+                  'BuildVersion': fields.get('build') or '', 'build': fields.get('build') or ''}
         artifacts = {}
         if details.get('state') in ('complete', 'partial'):
             rows = [(label, details.get('fields', {}).get(key) or '')
                     for label, key in (('الطراز', 'product'), ('السيريال', 'serial'),
                                        ('iOS', 'version'), ('البناء', 'build'))]
-            artifacts['device'] = session.artifact('read', source='lockdown', rows=rows,
-                                                   note=details.get('message') or '')
+            artifacts['device'] = session.artifact(
+                'read', source='lockdown', rows=rows, note=details.get('message') or '',
+                device={'product': device['ProductType'], 'serial': device['SerialNumber'],
+                        'build': device['BuildVersion']})
         panic = dict(self._panic_reader or {})
         if panic.get('rows') or panic.get('summary'):
-            artifacts['panic'] = session.artifact('read', source=panic.get('source') or '',
-                                                  rows=[tuple(r) for r in panic.get('rows') or []])
+            # What the log itself says about the phone it came from: a panic .ips carries a
+            # product and a build, and no serial and no ECID, so those are the two compared.
+            artifacts['panic'] = session.artifact(
+                'read', source=panic.get('source') or '',
+                rows=[tuple(r) for r in panic.get('rows') or []],
+                device={'product': panic.get('product') or '', 'build': panic.get('build') or ''})
         log = self._paths.get('log') or ''
         if log and Path(log).is_file():
             try:

@@ -37,8 +37,14 @@ MISMATCH = {
     'product': 'الملف ده جاي من جهاز تاني: مكتوب فيه {theirs}، والبطاقة بتقول {ours}. '
                'القسم ده متقرأ من جهاز مختلف ومش بيتحسب للجهاز ده.',
     'serial': 'الملف ده جاي من جهاز تاني: السيريال فيه {theirs}، والبطاقة بتقول {ours}.',
+    'board': 'الملف ده بيقول بوردة {theirs}، والجهاز اللي في البطاقة ({product}) المتوقع ليه {ours}. '
+             'الفرق ده مش دليل قاطع إنه جهاز تاني، بس القسم ده بيتقرأ وهو معلّم.',
+    'build': 'الملف ده من بناء {theirs}، والجهاز حالياً على {ours}. ممكن يكون نفس الجهاز قبل تحديث، '
+             'بس القسم ده معلّم لحد ما يتأكد.',
 }
 MISMATCH_HEAD = 'أقسام جاية من جهاز تاني:'
+NO_ROW = ('الجهاز ده ({product}) مالوش صف في جدول المراجع بتاعنا، فمقدرناش نطابق الشريحة ولا البوردة: '
+          'دي مش موافقة، دي مقارنة ماتعملتش.')
 MAX_ROWS = 14
 MAX_LINES = 26
 ARABIC = '٠١٢٣٤٥٦٧٨٩'
@@ -139,6 +145,11 @@ def document(session):
             parts.append('<h2>%s<span class="state %s">%s</span></h2>'
                          % (html.escape(page['title']), css_class, word))
             parts.append('<p class="hint">%s</p>' % html.escape(page['hint']))
+            unchecked = [title for key, title, _hint in SECTIONS
+                         if ((session.get('artifacts') or {}).get(key) or {}).get('unchecked')]
+            if unchecked and index == 1:
+                parts.append('<div class="note">%s</div>' % html.escape(
+                    NO_ROW.replace('{product}', str(session.get('device', {}).get('ProductType') or ''))))
             if foreign and index == 1:
                 parts.append('<div class="foreign">%s %s</div>'
                              % (html.escape(MISMATCH_HEAD), html.escape('، '.join(foreign))))
@@ -146,8 +157,13 @@ def document(session):
             parts.append('<h2>%s (تكملة)<span class="state %s">%s</span></h2>'
                          % (html.escape(page['title']), css_class, word))
         record = page.get('record') or {}
-        mismatch = record.get('mismatch') or {}
-        if mismatch:
+        for mismatch in (record.get('mismatches') or ([record['mismatch']] if record.get('mismatch') else [])):
+            sentence = MISMATCH.get(mismatch.get('kind'), MISMATCH['product'])
+            parts.append('<div class="foreign">%s</div>' % html.escape(
+                sentence.replace('{theirs}', str(mismatch.get('theirs', '')))
+                        .replace('{ours}', str(mismatch.get('ours', '')))
+                        .replace('{product}', str(mismatch.get('product', '')))))
+        if False:
             sentence = MISMATCH.get(mismatch.get('kind'), MISMATCH['product'])
             parts.append('<div class="foreign">%s</div>' % html.escape(
                 sentence.replace('{theirs}', str(mismatch.get('theirs', '')))

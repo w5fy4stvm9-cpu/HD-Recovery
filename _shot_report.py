@@ -8,18 +8,19 @@ from playwright.sync_api import sync_playwright
 import report, session
 
 WHEN = datetime(2026, 12, 17, 8, 15)
-DEVICE = {'ProductType': 'iPhone14,2', 'SerialNumber': 'A1B2C3D4E5F6',
+DEVICE = {'ProductType': 'iPhone14,2', 'SerialNumber': 'A1B2C3D4E5F6', 'BuildVersion': '22D82',
           'model': 'iPhone 13 Pro', 'serial': 'A1B2C3D4E5F6'}
 ARTS = {
     'device': session.artifact('read', source='lockdown, read 2026-12-17 08:12', rows=[
         ('الطراز', 'iPhone 13 Pro'), ('المعرّف', 'iPhone14,2'), ('الشريحة', 'A15 Bionic (T8110)'),
         ('iOS', '18.3.1'), ('السيريال', 'A1B2C3D4E5F6'), ('المساحة الكلية', '128 GB'), ('المساحة الفاضية', '41.2 GB'),
         ('البطارية', '87%'), ('دورات البطارية', '412'), ('حالة التنشيط', 'Activated')]),
-    'panic': session.artifact('read', source='panic-full-2026-12-17-061422.ips', rows=[
+    'panic': session.artifact('read', source='panic-full-2026-12-17-061422.ips',
+                              device={'product': 'iPhone14,2', 'build': '22B83'}, rows=[
         ('السبب', 'watchdog timeout: no successful checkins from thermalmonitord'),
         ('الكود', '0x0000000000000000'), ('الطبقة', 'kernel'), ('ملف المصدر', 'thermalmonitord.c'),
         ('المرجع', 'المرجع مالقاش سجل للكود ده: مفيش سبب بيتقال.')]),
-    'fuse': session.artifact('read', source='soc-properties-8030.txt', device={'cpid': '0x8030'}, rows=[
+    'fuse': session.artifact('read', source='soc-properties-8030.txt', device={'model': '8030'}, rows=[
         ('CPID', '0x8030'), ('المعالج', 'A13 Bionic'), ('SRTG', 'iBoot-11881.0.154.0.1'),
         ('CPFM', '0x03 (production fuse)'), ('ECID', '0x00A1B2C3D4E5F607')]),
     'flash': session.artifact('read', source='restore.log, 2026-12-17 07:58', lines=[

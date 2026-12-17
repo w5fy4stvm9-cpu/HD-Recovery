@@ -33,6 +33,18 @@ def expected_chip(product_type):
     return ''
 
 
+def expected_board(product_type):
+    """The board id the app's own table says this ProductType reports, or '' when it has none."""
+    try:
+        rows = json.loads(DEVICE_IDS.read_text(encoding='utf-8')).get('rows') or []
+    except (OSError, ValueError):
+        return ''
+    for row in rows:
+        if str(row.get('product_type') or '') == str(product_type or ''):
+            return str(row.get('board') or '')
+    return ''
+
+
 def _chip(value):
     raw = str(value or '').strip().lower().replace('0x', '')
     try:
@@ -41,28 +53,47 @@ def _chip(value):
         return ''
 
 
-def conflict(record, device):
-    """What an artifact says about the phone it came from, against the phone in the session.
+def conflicts(record, device):
+    """Every disagreement between what an artifact says about its phone and the phone in the session.
 
-    Returns a dict naming the disagreement, or {} when the artifact agrees or says nothing.
-    A serial that differs is two phones and is refused by `create`; a chip or a model that
-    differs is one file from another phone, which the report marks on its own page.
+    Two of them mean the artifact is from another phone and the session refuses to be built: a
+    serial that differs, and a model that differs. The rest are comparisons where a difference is
+    evidence of a problem but not proof of two phones (a panic log can be older than the installed
+    build; the fuse dump's `model` is read as a CPID by us), so they mark the artifact and the
+    report prints both values.
     """
     identity = (record or {}).get('device') or {}
     device = device or {}
+    found = []
     ours = str(device.get('SerialNumber') or device.get('serial') or '')
     theirs = str(identity.get('serial') or '')
     if ours and theirs and ours.strip().lower() != theirs.strip().lower():
-        return {'kind': 'serial', 'ours': ours, 'theirs': theirs}
+        found.append({'kind': 'serial', 'ours': ours, 'theirs': theirs, 'refuse': True})
     product = str(device.get('ProductType') or device.get('product') or '')
     their_product = str(identity.get('product') or '')
     if product and their_product and product != their_product:
-        return {'kind': 'product', 'ours': product, 'theirs': their_product}
+        found.append({'kind': 'product', 'ours': product, 'theirs': their_product, 'refuse': True})
     expected = expected_chip(product)
-    their_chip = _chip(identity.get('cpid'))
+    their_chip = _chip(identity.get('cpid') or identity.get('model'))
     if expected and their_chip and _chip(expected) != their_chip:
-        return {'kind': 'chip', 'ours': _chip(expected), 'theirs': their_chip, 'product': product}
-    return {}
+        found.append({'kind': 'chip', 'ours': _chip(expected), 'theirs': their_chip,
+                      'product': product, 'refuse': False})
+    board = _chip(expected_board(product))
+    their_board = _chip(identity.get('board'))
+    if board and their_board and board != their_board:
+        found.append({'kind': 'board', 'ours': board, 'theirs': their_board,
+                      'product': product, 'refuse': False})
+    our_build = str(device.get('BuildVersion') or device.get('build') or '')
+    their_build = str(identity.get('build') or '')
+    if our_build and their_build and our_build.strip().lower() != their_build.strip().lower():
+        found.append({'kind': 'build', 'ours': our_build, 'theirs': their_build, 'refuse': False})
+    return found
+
+
+def conflict(record, device):
+    """The first disagreement, or {} when there is none."""
+    found = conflicts(record, device)
+    return found[0] if found else {}
 
 
 def new_id(when=None):
@@ -91,12 +122,19 @@ def create(folder, device, artifacts, when=None, session_id=''):
     records = {}
     for name in ARTIFACTS:
         record = (artifacts or {}).get(name) or artifact('not-read')
-        mismatch = conflict(record, device)
-        if mismatch.get('kind') == 'serial':
-            raise ValueError('artifact %r is from another phone: session serial %s, the artifact says %s'
-                             % (name, mismatch['ours'], mismatch['theirs']))
+        found = conflicts(record, device)
+        for item in found:
+            if item['refuse']:
+                raise ValueError('artifact %r is from another phone: the session says %s %s, the artifact says %s'
+                                 % (name, item['kind'], item['ours'], item['theirs']))
         record = dict(record)
-        record['mismatch'] = mismatch
+        # A device with no row in the reference table is not a pass: the comparison was not made.
+        identity = record.get('device') or {}
+        record['unchecked'] = bool(
+            (identity.get('cpid') or identity.get('model') or identity.get('board'))
+            and not expected_chip(str(device.get('ProductType') or device.get('product') or '')))
+        record['mismatches'] = found
+        record['mismatch'] = found[0] if found else {}
         records[name] = record
     unknown = set(artifacts or {}) - set(ARTIFACTS)
     if unknown:
