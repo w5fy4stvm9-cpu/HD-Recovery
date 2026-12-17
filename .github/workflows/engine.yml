@@ -150,12 +150,17 @@ jobs:
           # The packaging script is its own bash process, so the repository path arrives
           # through the environment, not through a PowerShell variable.
           LOCK="$(cygpath -u "$GITHUB_WORKSPACE")/engine/packages.lock"
-          if [ ! -s "$LOCK" ]; then
+          # The checkout is allowed to hand this file over with CRLF, and the set below is
+          # written with LF; without this every line would differ by an invisible character
+          # and the diff would name all twenty-one packages as changed.
+          LOCK_PLAIN="$ENGINE/packages.lock.plain"
+          tr -d '\r' < "$LOCK" | sed '/^$/d' > "$LOCK_PLAIN"
+          if [ ! -s "$LOCK_PLAIN" ]; then
             echo "FAILED: engine/packages.lock is missing or empty."
             echo "Pin exactly the set printed above; it is the input the payload is allowed to depend on."
             exit 1
           fi
-          if ! diff -u "$LOCK" "$ENGINE/owners.sorted"; then
+          if ! diff -u "$LOCK_PLAIN" "$ENGINE/owners.sorted"; then
             echo "FAILED: the packages in this payload are not the ones engine/packages.lock pins."
             echo "If the set above is the one you mean to ship, update the lock in the same commit."
             echo "Do not refresh the package database to make this pass: that is how the two builds diverged."
@@ -170,7 +175,7 @@ jobs:
             echo "libirecovery d767ca577ad4bc365570a7ef079c8d9a8ab03baa LGPL-2.1"
             echo "libimobiledevice a7c6a134fec64be56bf689032d0487f728e22d84 LGPL-2.1 (COPYING.LESSER)"
             echo "--- packages, from engine/packages.lock:"
-            cat "$LOCK"
+            cat "$LOCK_PLAIN"
             echo "--- files (permissions, size, name; no time, so the listing is a
             function of the build and not of when it ran):"
             find "$STAGE" -maxdepth 1 -type f -printf '%M %s %f\n' | sort

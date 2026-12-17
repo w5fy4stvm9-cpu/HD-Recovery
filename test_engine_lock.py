@@ -26,9 +26,10 @@ class TestWhatKeepsThePayloadStable(unittest.TestCase):
 
     def test_the_lock_is_compared_with_the_payload_and_printed_into_it(self):
         text = WORKFLOW.read_text(encoding='utf-8')
-        self.assertIn('diff -u "$LOCK"', text)
-        self.assertIn('cat "$LOCK"', text)
+        self.assertIn('diff -u "$LOCK_PLAIN"', text)
+        self.assertIn('cat "$LOCK_PLAIN"', text)
         self.assertIn('engine/packages.lock', text)
+        self.assertIn("tr -d '\\r'", text)
 
 
 class TestBillOfMaterials(unittest.TestCase):
@@ -39,11 +40,12 @@ class TestBillOfMaterials(unittest.TestCase):
     def test_the_bill_of_materials_prints_the_lock_file(self):
         text = WORKFLOW.read_text(encoding='utf-8')
         self.assertIn('engine/packages.lock', text)
-        self.assertIn('cat "$LOCK"', text)
+        self.assertIn("tr -d '\\r'", text)
+        self.assertIn('cat "$LOCK_PLAIN"', text)
 
     def test_the_payload_packages_are_compared_with_the_lock(self):
         text = WORKFLOW.read_text(encoding='utf-8')
-        self.assertIn('diff -u "$LOCK"', text)
+        self.assertIn('diff -u "$LOCK_PLAIN"', text)
         self.assertIn('pacman -Qo', text)
 
 
