@@ -43,6 +43,46 @@ class TestCreate(unittest.TestCase):
             session.create(self.folder, DEVICE, {'battery': session.artifact('read')}, WHEN)
 
 
+class TestOnePhoneOnly(unittest.TestCase):
+    """The report is about one phone. An artifact from another one must not slip in quietly."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name) / 'session'
+
+    def test_an_artifact_with_another_serial_refuses_the_whole_session(self):
+        with self.assertRaises(ValueError) as caught:
+            session.create(self.folder, DEVICE,
+                           {'fuse': session.artifact('read', device={'serial': 'ZZZZ9999'})}, WHEN)
+        self.assertIn('another phone', str(caught.exception))
+        self.assertIn('ZZZZ9999', str(caught.exception))
+        self.assertFalse((self.folder / 'session.json').exists())
+
+    def test_a_chip_that_contradicts_the_device_is_marked_with_both_numbers(self):
+        data = session.create(self.folder, DEVICE,
+                              {'fuse': session.artifact('read', device={'cpid': '0x8030'})}, WHEN)
+        marked = data['artifacts']['fuse']['mismatch']
+        self.assertEqual(marked['kind'], 'chip')
+        self.assertEqual(marked['ours'], '0x8110')   # what the app's own table says iPhone14,2 reports
+        self.assertEqual(marked['theirs'], '0x8030')
+
+    def test_the_chip_the_device_really_has_is_not_marked(self):
+        data = session.create(self.folder, DEVICE,
+                              {'fuse': session.artifact('read', device={'cpid': '0x8110'})}, WHEN)
+        self.assertEqual(data['artifacts']['fuse']['mismatch'], {})
+
+    def test_an_artifact_that_says_nothing_about_its_phone_is_not_marked(self):
+        data = session.create(self.folder, DEVICE, {'fuse': session.artifact('read')}, WHEN)
+        self.assertEqual(data['artifacts']['fuse']['mismatch'], {})
+
+    def test_a_device_the_table_has_no_row_for_is_not_called_a_match(self):
+        self.assertEqual(session.expected_chip('iPhone99,9'), '')
+        data = session.create(self.folder, {'ProductType': 'iPhone99,9', 'SerialNumber': 'A1B2C3D4E5F6'},
+                              {'fuse': session.artifact('read', device={'cpid': '0x8030'})}, WHEN)
+        self.assertEqual(data['artifacts']['fuse']['mismatch'], {})
+
+
 class TestLoad(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

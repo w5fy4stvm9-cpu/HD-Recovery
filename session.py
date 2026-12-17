@@ -15,19 +15,71 @@ import reportname
 ARTIFACTS = ('device', 'panic', 'fuse', 'flash')
 STATES = ('read', 'not-read', 'unavailable')
 FILENAME = 'session.json'
+DEVICE_IDS = Path(__file__).resolve().parent / 'device_ids.json'
+
+
+def expected_chip(product_type):
+    """The CPID the app's own table says this ProductType reports, or '' when it has no row.
+
+    An empty answer means the table cannot say, and a check that cannot say is not a pass.
+    """
+    try:
+        rows = json.loads(DEVICE_IDS.read_text(encoding='utf-8')).get('rows') or []
+    except (OSError, ValueError):
+        return ''
+    for row in rows:
+        if str(row.get('product_type') or '') == str(product_type or ''):
+            return str(row.get('chip') or '')
+    return ''
+
+
+def _chip(value):
+    raw = str(value or '').strip().lower().replace('0x', '')
+    try:
+        return '0x%04x' % int(raw, 16)
+    except ValueError:
+        return ''
+
+
+def conflict(record, device):
+    """What an artifact says about the phone it came from, against the phone in the session.
+
+    Returns a dict naming the disagreement, or {} when the artifact agrees or says nothing.
+    A serial that differs is two phones and is refused by `create`; a chip or a model that
+    differs is one file from another phone, which the report marks on its own page.
+    """
+    identity = (record or {}).get('device') or {}
+    device = device or {}
+    ours = str(device.get('SerialNumber') or device.get('serial') or '')
+    theirs = str(identity.get('serial') or '')
+    if ours and theirs and ours.strip().lower() != theirs.strip().lower():
+        return {'kind': 'serial', 'ours': ours, 'theirs': theirs}
+    product = str(device.get('ProductType') or device.get('product') or '')
+    their_product = str(identity.get('product') or '')
+    if product and their_product and product != their_product:
+        return {'kind': 'product', 'ours': product, 'theirs': their_product}
+    expected = expected_chip(product)
+    their_chip = _chip(identity.get('cpid'))
+    if expected and their_chip and _chip(expected) != their_chip:
+        return {'kind': 'chip', 'ours': _chip(expected), 'theirs': their_chip, 'product': product}
+    return {}
 
 
 def new_id(when=None):
     return 'sess-%s' % (when or datetime.now()).strftime('%Y%m%d-%H%M%S')
 
 
-def artifact(state, source='', summary='', rows=None, lines=None, note=''):
-    """One artifact's record. `rows` and `lines` are what the report prints when it was read."""
+def artifact(state, source='', summary='', rows=None, lines=None, note='', device=None):
+    """One artifact's record. `rows` and `lines` are what the report prints when it was read.
+
+    `device` is what the artifact itself says about the phone it came from, when it says
+    anything: a serial, a ProductType, a CPID. It is what the session checks the artifact against.
+    """
     if state not in STATES:
         raise ValueError('unknown state: %s' % state)
     return {'state': state, 'source': str(source or ''), 'summary': str(summary or ''),
             'rows': [list(row) for row in (rows or [])], 'lines': list(lines or []),
-            'note': str(note or '')}
+            'note': str(note or ''), 'device': dict(device or {})}
 
 
 def create(folder, device, artifacts, when=None, session_id=''):
@@ -39,6 +91,12 @@ def create(folder, device, artifacts, when=None, session_id=''):
     records = {}
     for name in ARTIFACTS:
         record = (artifacts or {}).get(name) or artifact('not-read')
+        mismatch = conflict(record, device)
+        if mismatch.get('kind') == 'serial':
+            raise ValueError('artifact %r is from another phone: session serial %s, the artifact says %s'
+                             % (name, mismatch['ours'], mismatch['theirs']))
+        record = dict(record)
+        record['mismatch'] = mismatch
         records[name] = record
     unknown = set(artifacts or {}) - set(ARTIFACTS)
     if unknown:

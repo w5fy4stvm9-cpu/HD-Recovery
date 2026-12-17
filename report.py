@@ -31,6 +31,14 @@ WHY_UNAVAILABLE = {
     'fuse': 'قراءات الفيوزات مش متاحة للجهاز ده: الطريقة اللي بتقرأها مش شغالة عليه.',
     'flash': 'سجل الفلاشة مش متاح للجهاز ده.',
 }
+MISMATCH = {
+    'chip': 'الملف ده جاي من جهاز تاني: فيه CPID {theirs}، والجهاز اللي في البطاقة ({product}) بيقول {ours}. '
+            'القسم ده متقرأ من جهاز مختلف ومش بيتحسب للجهاز ده.',
+    'product': 'الملف ده جاي من جهاز تاني: مكتوب فيه {theirs}، والبطاقة بتقول {ours}. '
+               'القسم ده متقرأ من جهاز مختلف ومش بيتحسب للجهاز ده.',
+    'serial': 'الملف ده جاي من جهاز تاني: السيريال فيه {theirs}، والبطاقة بتقول {ours}.',
+}
+MISMATCH_HEAD = 'أقسام جاية من جهاز تاني:'
 MAX_ROWS = 14
 MAX_LINES = 26
 ARABIC = '٠١٢٣٤٥٦٧٨٩'
@@ -93,6 +101,8 @@ table { width:100%; border-collapse:collapse; margin:1mm 0 0 }
 th, td { text-align:right; padding:1.8mm 1mm; border-bottom:.6pt solid #e6e2ee; font-size:10pt; vertical-align:top }
 th { color:#6a6380; font-weight:600; font-size:9pt }
 td.v { font-variant-numeric:tabular-nums; font-weight:600; word-break:break-word }
+.foreign { margin:0 0 3mm; padding:2.6mm 4mm; background:#fdf2f3; border-right:2.6pt solid #c8324a;
+           color:#8c2230; font-size:9.6pt; font-weight:600 }
 .why { margin-top:3mm; padding:3mm 4mm; background:#faf8fd; border-right:2.6pt solid #6b3fbf;
        font-size:10pt; color:#2a2440 }
 pre { margin:0; font-family:'DejaVu Sans Mono',monospace; font-size:8.6pt; line-height:1.55;
@@ -114,6 +124,8 @@ def document(session):
     serial = str(device.get('serial') or device.get('SerialNumber') or '—')
     created = str(session.get('created') or '')
     name = str(session.get('file') or '')
+    foreign = [title for key, title, _hint in SECTIONS
+               if ((session.get('artifacts') or {}).get(key) or {}).get('mismatch')]
     body = []
     for index, page in enumerate(pages, start=1):
         word = STATE_WORDS.get(page['state'], STATE_WORDS['not-read'])
@@ -127,10 +139,20 @@ def document(session):
             parts.append('<h2>%s<span class="state %s">%s</span></h2>'
                          % (html.escape(page['title']), css_class, word))
             parts.append('<p class="hint">%s</p>' % html.escape(page['hint']))
+            if foreign and index == 1:
+                parts.append('<div class="foreign">%s %s</div>'
+                             % (html.escape(MISMATCH_HEAD), html.escape('، '.join(foreign))))
         else:
             parts.append('<h2>%s (تكملة)<span class="state %s">%s</span></h2>'
                          % (html.escape(page['title']), css_class, word))
         record = page.get('record') or {}
+        mismatch = record.get('mismatch') or {}
+        if mismatch:
+            sentence = MISMATCH.get(mismatch.get('kind'), MISMATCH['product'])
+            parts.append('<div class="foreign">%s</div>' % html.escape(
+                sentence.replace('{theirs}', str(mismatch.get('theirs', '')))
+                        .replace('{ours}', str(mismatch.get('ours', '')))
+                        .replace('{product}', str(mismatch.get('product', '')))))
         if page['kind'] == 'state':
             sentence = (WHY_UNAVAILABLE if page['state'] == 'unavailable' else WHY).get(page['key'], WHY['device'])
             parts.append('<div class="why">%s</div>' % html.escape(sentence))

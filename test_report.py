@@ -69,5 +69,19 @@ class TestSections(unittest.TestCase):
         self.assertIn('مفيش فيه صف واحد', doc)
 
 
+class TestOnePhoneOnly(unittest.TestCase):
+    def test_a_section_from_another_phone_is_flagged_on_its_page_and_listed_on_the_first(self):
+        doc = report.document(build({'fuse': session.artifact('read', device={'cpid': '0x8030'})}))
+        self.assertIn('0x8030', doc)
+        self.assertIn('0x8110', doc)
+        self.assertIn('جهاز تاني', doc)
+        self.assertIn(report.MISMATCH_HEAD, doc)
+
+    def test_a_report_about_one_phone_carries_no_such_flag(self):
+        doc = report.document(build({'fuse': session.artifact('read', device={'cpid': '0x8110'})}))
+        self.assertNotIn(report.MISMATCH_HEAD, doc)
+        self.assertNotIn('class="foreign"', doc)
+
+
 if __name__ == '__main__':
     unittest.main()

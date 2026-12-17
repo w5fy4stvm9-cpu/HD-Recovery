@@ -1,4 +1,7 @@
-"""A sample session rendered to PDF through Chromium, the engine WebView2 runs. Not app code."""
+"""A sample session rendered to PDF through Chromium, the engine WebView2 runs. Not app code.
+
+The fuse artifact is deliberately from another phone (CPID 0x8030 on an iPhone14,2), so the
+rendered document shows the guard: the page names both numbers and the first page lists it."""
 from datetime import datetime
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -16,7 +19,7 @@ ARTS = {
         ('السبب', 'watchdog timeout: no successful checkins from thermalmonitord'),
         ('الكود', '0x0000000000000000'), ('الطبقة', 'kernel'), ('ملف المصدر', 'thermalmonitord.c'),
         ('المرجع', 'المرجع مالقاش سجل للكود ده: مفيش سبب بيتقال.')]),
-    'fuse': session.artifact('read', source='soc-properties-8030.txt', rows=[
+    'fuse': session.artifact('read', source='soc-properties-8030.txt', device={'cpid': '0x8030'}, rows=[
         ('CPID', '0x8030'), ('المعالج', 'A13 Bionic'), ('SRTG', 'iBoot-11881.0.154.0.1'),
         ('CPFM', '0x03 (production fuse)'), ('ECID', '0x00A1B2C3D4E5F607')]),
     'flash': session.artifact('read', source='restore.log, 2026-12-17 07:58', lines=[
