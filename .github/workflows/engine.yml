@@ -34,7 +34,9 @@ jobs:
           $bash = 'C:\msys64\usr\bin\bash.exe'
           if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
           $env:MSYSTEM = 'UCRT64'
-          & $bash -lc "uname -a; pacman -Sy --noconfirm; echo '--- the packages the engine needs, as ucrt64 spells them:'; pacman -Ss mingw-w64-ucrt-x86_64-libimobiledevice-glue; pacman -Ss mingw-w64-ucrt-x86_64-libusbmuxd; pacman -Ss mingw-w64-ucrt-x86_64-libusb; pacman -Ss mingw-w64-ucrt-x86_64-libplist | head -2; echo '--- installed:'; pacman -Q | wc -l"
+          # No `pacman -Sy` here either: refreshing the database in a diagnostic step is
+          # what let the build that followed install a different package than the one before.
+          & $bash -lc "uname -a; echo '--- the packages the engine needs, as ucrt64 spells them:'; pacman -Ss mingw-w64-ucrt-x86_64-libimobiledevice-glue; pacman -Ss mingw-w64-ucrt-x86_64-libusbmuxd; pacman -Ss mingw-w64-ucrt-x86_64-libusb; pacman -Ss mingw-w64-ucrt-x86_64-libplist | head -2; echo '--- installed:'; pacman -Q | wc -l"
 
       - name: Build the engine at the pinned revisions
         shell: pwsh
@@ -128,14 +130,45 @@ jobs:
           require_nonempty "DLLs copied beside the tools" "$copied"
           [ "$copied" -ge 5 ] || { echo "only $copied DLLs were staged, so the closure is not complete"; exit 1; }
           ls "$STAGE" | grep -qix 'libimobiledevice-1.0.dll' || { echo 'libimobiledevice-1.0.dll was not staged'; exit 1; }
-          # Bill of materials: the pinned commits and the exact package versions.
+          # The packages that actually ship, traced from the files themselves. The old
+          # listing was a pattern over the whole machine, and it caught the MSYS2 curl and
+          # libcurl packages, which are not in the payload at all; their versions moved
+          # between two builds of one commit and made the two archives differ.
+          : > "$ENGINE/owners.txt"
+          while IFS= read -r dll; do
+            p=$(cygpath -u "$dll" 2>/dev/null || printf '%s' "$dll")
+            case "$p" in /c/Windows/*|/c/WINDOWS/*) continue;; esac
+            [ -f "$p" ] || continue
+            # Our own libraries are built from the pinned commits below, so no package owns
+            # them and pacman says so; only the third-party DLLs resolve to a package.
+            pacman -Qo "$p" 2>/dev/null | awk '{print $(NF-1), $NF}' >> "$ENGINE/owners.txt" || true
+          done < "$ENGINE/dlls.txt"
+          sort -u "$ENGINE/owners.txt" > "$ENGINE/owners.sorted"
+          require_nonempty "packages that own a shipped DLL" "$(wc -l < "$ENGINE/owners.sorted")"
+          echo "--- packages that own the shipped DLLs:"
+          cat "$ENGINE/owners.sorted"
+          LOCK="$repo/engine/packages.lock"
+          if [ ! -s "$LOCK" ]; then
+            echo "FAILED: engine/packages.lock is missing or empty."
+            echo "Pin exactly the set printed above; it is the input the payload is allowed to depend on."
+            exit 1
+          fi
+          if ! diff -u "$LOCK" "$ENGINE/owners.sorted"; then
+            echo "FAILED: the packages in this payload are not the ones engine/packages.lock pins."
+            echo "If the set above is the one you mean to ship, update the lock in the same commit."
+            echo "Do not refresh the package database to make this pass: that is how the two builds diverged."
+            exit 1
+          fi
+          # Bill of materials: the pinned commits, then the pinned packages, then the files.
+          # Nothing in this file is read from the build machine except the file listing, which
+          # is itself a function of the pinned packages.
           {
             echo "HD Recovery engine payload"
             echo "idevicerestore 60192e97f87d1bbab5c493684e0a245b0966363f LGPL-3.0 patched with the 3SENN Cryptex patch (LGPL-2.1-or-later)"
             echo "libirecovery d767ca577ad4bc365570a7ef079c8d9a8ab03baa LGPL-2.1"
             echo "libimobiledevice a7c6a134fec64be56bf689032d0487f728e22d84 LGPL-2.1 (COPYING.LESSER)"
-            echo "--- packages on the build machine:"
-            pacman -Q | grep -E 'libplist|libusbmuxd|libusb|libimobiledevice-glue|openssl|curl|zlib|libzip|gcc-libs|libwinpthread' || true
+            echo "--- packages, from engine/packages.lock:"
+            cat "$LOCK"
             echo "--- files (permissions, size, name; no time, so the listing is a
             function of the build and not of when it ran):"
             find "$STAGE" -maxdepth 1 -type f -printf '%M %s %f\n' | sort
