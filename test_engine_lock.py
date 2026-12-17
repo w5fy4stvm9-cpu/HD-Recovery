@@ -56,6 +56,11 @@ class TestTheLock(unittest.TestCase):
         self.assertEqual(lines, sorted(lines), 'the lock must be sorted: it is compared with diff')
         self.assertEqual(len(lines), len(set(lines)), 'the lock has a duplicate line')
 
+    def test_every_locked_package_is_one_the_payload_uses(self):
+        names = {line.split()[0] for line in LOCK.read_text(encoding='utf-8').splitlines() if line.strip()}
+        self.assertTrue(all(name.startswith('mingw-w64-ucrt-x86_64-') for name in names))
+        self.assertIn('mingw-w64-ucrt-x86_64-curl', names)
+
     def test_no_msys2_package_that_does_not_ship_is_pinned(self):
         """`curl` and `libcurl` are the MSYS2 builds; the payload carries the ucrt64 ones."""
         names = {line.split()[0] for line in LOCK.read_text(encoding='utf-8').splitlines() if line.strip()}

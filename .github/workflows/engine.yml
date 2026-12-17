@@ -147,7 +147,9 @@ jobs:
           require_nonempty "packages that own a shipped DLL" "$(wc -l < "$ENGINE/owners.sorted")"
           echo "--- packages that own the shipped DLLs:"
           cat "$ENGINE/owners.sorted"
-          LOCK="$repo/engine/packages.lock"
+          # The packaging script is its own bash process, so the repository path arrives
+          # through the environment, not through a PowerShell variable.
+          LOCK="$(cygpath -u "$GITHUB_WORKSPACE")/engine/packages.lock"
           if [ ! -s "$LOCK" ]; then
             echo "FAILED: engine/packages.lock is missing or empty."
             echo "Pin exactly the set printed above; it is the input the payload is allowed to depend on."
