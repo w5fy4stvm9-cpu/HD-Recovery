@@ -19,6 +19,7 @@ SECTIONS = (
     ('flash', 'سجل الفلاشة', 'سجل التفليش زي ما اتكتب، بأرقام السطور.'),
 )
 STATE_WORDS = {'read': 'متقرأ', 'not-read': 'مش متقرأ', 'unavailable': 'مش متاح'}
+FOREIGN_WORD = 'من جهاز تاني'
 WHY = {
     'device': 'بطاقة الجهاز مش متقرأة في الجلسة دي: مفيش قراءة من التليفون محفوظة معاها.',
     'panic': 'تقرير البانيك مش متقرأ في الجلسة دي: مفيش ملف بانيك مرفوع معاها.',
@@ -107,6 +108,7 @@ table { width:100%; border-collapse:collapse; margin:1mm 0 0 }
 th, td { text-align:right; padding:1.8mm 1mm; border-bottom:.6pt solid #e6e2ee; font-size:10pt; vertical-align:top }
 th { color:#6a6380; font-weight:600; font-size:9pt }
 td.v { font-variant-numeric:tabular-nums; font-weight:600; word-break:break-word }
+.foreign-pill { background:#fdf2f3; color:#8c2230; border:1px solid #c8324a }
 .foreign { margin:0 0 3mm; padding:2.6mm 4mm; background:#fdf2f3; border-right:2.6pt solid #c8324a;
            color:#8c2230; font-size:9.6pt; font-weight:600 }
 .why { margin-top:3mm; padding:3mm 4mm; background:#faf8fd; border-right:2.6pt solid #6b3fbf;
@@ -136,6 +138,10 @@ def document(session):
     for index, page in enumerate(pages, start=1):
         word = STATE_WORDS.get(page['state'], STATE_WORDS['not-read'])
         css_class = {'read': 'read', 'not-read': 'unread'}.get(page['state'], 'unavailable')
+        # A section whose artifact came from another phone is not "read" as far as this report
+        # is concerned: the pill has to agree with the banner under it.
+        if (page.get('record') or {}).get('mismatches'):
+            word, css_class = FOREIGN_WORD, 'foreign-pill'
         parts = ['<div class="page">']
         if page['first']:
             parts.append(
