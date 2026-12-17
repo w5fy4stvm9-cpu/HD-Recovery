@@ -15397,6 +15397,15 @@
       "es": "A12 / A13",
       "pt": "A12 / A13",
       "vi": "A12 / A13"
+    },
+    "Отчёт ещё не собран: сначала соберите его на странице устройства.": {
+      "ru": "Отчёт ещё не собран: сначала соберите его на странице устройства.",
+      "en": "No report has been built yet: build it first on the device page.",
+      "zh": "尚未生成报告：请先在设备页面生成。",
+      "ar": "التقرير لسه مااتجمعش: جمعه الأول من صفحة الجهاز.",
+      "es": "Todavía no hay informe: genérelo primero en la página del dispositivo.",
+      "pt": "Ainda não há relatório: gere-o primeiro na página do dispositivo.",
+      "vi": "Chưa có báo cáo: hãy tạo trước ở trang thiết bị."
     }
   }
 }

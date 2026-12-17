@@ -30,6 +30,8 @@ import iboot
 import syslogrelay
 import ramdisk
 import devicestate
+import session
+import report
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -1592,6 +1594,60 @@ class Studio:
         with self._lock:self._watch=reading
         self._read_details(root,reading['mode'])
         return reading
+
+    def report_build(self):
+        """Write this phone's session folder and the report document beside it.
+
+        The four sections are filled from what this run actually holds. A section with nothing
+        behind it is written as not-read, which is what the report prints: it is never an empty
+        box and never left out. The document is written here; printing it is `report_print`.
+        """
+        when = datetime.now()
+        details = dict(self._device_details or {})
+        fields = dict(details.get('fields') or {})
+        device = {'model': details.get('model_name') or '', 'product': fields.get('product') or '',
+                  'serial': fields.get('serial') or '', 'ProductType': fields.get('product') or '',
+                  'SerialNumber': fields.get('serial') or ''}
+        artifacts = {}
+        if details.get('state') in ('complete', 'partial'):
+            rows = [(label, details.get('fields', {}).get(key) or '')
+                    for label, key in (('الطراز', 'product'), ('السيريال', 'serial'),
+                                       ('iOS', 'version'), ('البناء', 'build'))]
+            artifacts['device'] = session.artifact('read', source='lockdown', rows=rows,
+                                                   note=details.get('message') or '')
+        panic = dict(self._panic_reader or {})
+        if panic.get('rows') or panic.get('summary'):
+            artifacts['panic'] = session.artifact('read', source=panic.get('source') or '',
+                                                  rows=[tuple(r) for r in panic.get('rows') or []])
+        log = self._paths.get('log') or ''
+        if log and Path(log).is_file():
+            try:
+                lines = Path(log).read_text(encoding='utf-8', errors='replace').splitlines()
+            except OSError:
+                lines = []
+            if lines:
+                artifacts['flash'] = session.artifact('read', source=Path(log).name, lines=lines)
+        folder = Path(c.DATA) / 'sessions' / session.new_id(when)
+        data = session.create(folder, device, artifacts, when)
+        path = report.save(data, folder)
+        return {'ok': True, 'path': path, 'file': data['file'], 'session': data['id'],
+                'folder': str(folder), 'sections': {name: rec['state'] for name, rec in data['artifacts'].items()}}
+
+    def report_print(self, path=''):
+        """Hand the written document to the WebView2 the app already runs, to print as a PDF.
+
+        Nothing is printed by a library of ours: the window is the engine that turns it into a
+        PDF, and the file name is the approved one, so the technician only chooses where the
+        folder goes. Not exercised on Windows from here.
+        """
+        import webview
+        path = path or (str(Path(self._report_path)) if getattr(self, '_report_path', '') else '')
+        if not path or not Path(path).is_file():
+            return {'ok': False, 'error': 'Отчёт ещё не собран: сначала соберите его на странице устройства.'}
+        self._report_path = path
+        window = webview.create_window('HD Recovery — تقرير', Path(path).as_uri(), width=980, height=1180)
+        webview.start(lambda: window.evaluate_js('window.print()'), private_mode=False)
+        return {'ok': True, 'path': path}
 
     def ramdisk_state(self):
         """What the phone says about itself, and what each chip family can do. Reads only.
