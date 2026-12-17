@@ -15496,6 +15496,132 @@
       "es": "Los nombres de fila van en árabe con el término inglés entre paréntesis. Las notas son la redacción de la matriz aprobada, sin traducir.",
       "pt": "Os nomes das linhas são em árabe com o termo em inglês entre parênteses. As notas são o texto da matriz aprovada, sem tradução.",
       "vi": "Tên dòng bằng tiếng Ả Rập, thuật ngữ tiếng Anh trong ngoặc. Phần ghi chú là nguyên văn ma trận đã duyệt, không dịch."
+    },
+    "Из записи {node}, ключ {key}": {
+      "ru": "Из записи {node}, ключ {key}",
+      "en": "From {node}, key {key}",
+      "zh": "来自 {node}，键 {key}",
+      "ar": "من {node}، المفتاح {key}",
+      "es": "De {node}, clave {key}",
+      "pt": "De {node}, chave {key}",
+      "vi": "Từ {node}, khóa {key}"
+    },
+    "Знак как у Apple: отрицательное значение — разряд.": {
+      "ru": "Знак как у Apple: отрицательное значение — разряд.",
+      "en": "Apple’s sign convention: a negative figure is discharge.",
+      "zh": "符号沿用 Apple 约定：负值表示放电。",
+      "ar": "الإشارة على اصطلاح Apple: الرقم السالب تفريغ.",
+      "es": "El signo es el de Apple: un valor negativo es descarga.",
+      "pt": "O sinal é o da Apple: valor negativo é descarga.",
+      "vi": "Quy ước dấu của Apple: số âm là xả pin."
+    },
+    "Сырое число из plist. Источники расходятся в единице: pymobiledevice3 говорит о сотых долях градуса, матрица говорит о градусах Цельсия.": {
+      "ru": "Сырое число из plist. Источники расходятся в единице: pymobiledevice3 говорит о сотых долях градуса, матрица говорит о градусах Цельсия.",
+      "en": "The raw number from the plist. The sources disagree about the unit: pymobiledevice3 says hundredths of a degree, the matrix says degrees Celsius.",
+      "zh": "plist 里的原始数字。单位两处说法不一：pymobiledevice3 说是百分之一度，矩阵说是摄氏度。",
+      "ar": "الرقم خام من الـ plist. المصادر مختلفة في الوحدة: pymobiledevice3 بيقول أجزاء من مية من الدرجة، والمصفوفة بتقول سيلزيوس.",
+      "es": "El número en bruto del plist. Las fuentes discrepan en la unidad: pymobiledevice3 dice centésimas de grado, la matriz dice grados Celsius.",
+      "pt": "O número em bruto do plist. As fontes divergem na unidade: o pymobiledevice3 diz centésimos de grau, a matriz diz graus Celsius.",
+      "vi": "Con số thô từ plist. Các nguồn không thống nhất về đơn vị: pymobiledevice3 nói phần trăm độ, ma trận nói độ C."
+    },
+    "MaxCapacity на iOS 27 — это процент, а не ёмкость: делить нельзя.": {
+      "ru": "MaxCapacity на iOS 27 — это процент, а не ёмкость: делить нельзя.",
+      "en": "On iOS 27 MaxCapacity is a percentage, not a capacity: it must not be divided.",
+      "zh": "iOS 27 上 MaxCapacity 是百分比，不是容量：不能相除。",
+      "ar": "MaxCapacity على iOS 27 نسبة مئوية مش سعة، ومفيش قسمة.",
+      "es": "En iOS 27 MaxCapacity es un porcentaje, no una capacidad: no se divide.",
+      "pt": "No iOS 27 o MaxCapacity é percentual, não capacidade: não se divide.",
+      "vi": "Trên iOS 27 MaxCapacity là phần trăm, không phải dung lượng: không chia."
+    },
+    "{free} свободно из {total}": {
+      "ru": "{free} свободно из {total}",
+      "en": "{free} free of {total}",
+      "zh": "{free} 可用，共 {total}",
+      "ar": "فاضي {free} من {total}",
+      "es": "{free} libres de {total}",
+      "pt": "{free} livres de {total}",
+      "vi": "{free} trống trong {total}"
+    },
+    "TotalDataCapacity и TotalDataAvailable из com.apple.disk_usage.": {
+      "ru": "TotalDataCapacity и TotalDataAvailable из com.apple.disk_usage.",
+      "en": "TotalDataCapacity and TotalDataAvailable from com.apple.disk_usage.",
+      "zh": "来自 com.apple.disk_usage 的 TotalDataCapacity 和 TotalDataAvailable。",
+      "ar": "TotalDataCapacity و TotalDataAvailable من com.apple.disk_usage.",
+      "es": "TotalDataCapacity y TotalDataAvailable de com.apple.disk_usage.",
+      "pt": "TotalDataCapacity e TotalDataAvailable do com.apple.disk_usage.",
+      "vi": "TotalDataCapacity và TotalDataAvailable từ com.apple.disk_usage."
+    },
+    "ChipID, BoardId и HardwarePlatform из lockdown.": {
+      "ru": "ChipID, BoardId и HardwarePlatform из lockdown.",
+      "en": "ChipID, BoardId and HardwarePlatform from lockdown.",
+      "zh": "ChipID、BoardId 和 HardwarePlatform 来自 lockdown。",
+      "ar": "ChipID و BoardId و HardwarePlatform من lockdown.",
+      "es": "ChipID, BoardId y HardwarePlatform desde lockdown.",
+      "pt": "ChipID, BoardId e HardwarePlatform do lockdown.",
+      "vi": "ChipID, BoardId và HardwarePlatform từ lockdown."
+    },
+    "ProductVersion и BuildVersion из lockdown.": {
+      "ru": "ProductVersion и BuildVersion из lockdown.",
+      "en": "ProductVersion and BuildVersion from lockdown.",
+      "zh": "ProductVersion 和 BuildVersion 来自 lockdown。",
+      "ar": "ProductVersion و BuildVersion من lockdown.",
+      "es": "ProductVersion y BuildVersion desde lockdown.",
+      "pt": "ProductVersion e BuildVersion do lockdown.",
+      "vi": "ProductVersion và BuildVersion từ lockdown."
+    },
+    "Подключён к питанию": {
+      "ru": "Подключён к питанию",
+      "en": "Connected to power",
+      "zh": "已接通电源",
+      "ar": "متوصلة بالكهرباء",
+      "es": "Conectado a la corriente",
+      "pt": "Ligado à corrente",
+      "vi": "Đang cắm nguồn"
+    },
+    "Не подключён к питанию": {
+      "ru": "Не подключён к питанию",
+      "en": "Not connected to power",
+      "zh": "未接通电源",
+      "ar": "مش متوصلة بالكهرباء",
+      "es": "Sin corriente",
+      "pt": "Sem corrente",
+      "vi": "Không cắm nguồn"
+    },
+    "Идёт заряд": {
+      "ru": "Идёт заряд",
+      "en": "Charging",
+      "zh": "正在充电",
+      "ar": "بتشحن",
+      "es": "Cargando",
+      "pt": "A carregar",
+      "vi": "Đang sạc"
+    },
+    "Заряд завершён": {
+      "ru": "Заряд завершён",
+      "en": "Fully charged",
+      "zh": "已充满",
+      "ar": "مكتملة",
+      "es": "Carga completa",
+      "pt": "Carga completa",
+      "vi": "Đã đầy"
+    },
+    "Посчитано по формуле из матрицы: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Это не значение из Settings.": {
+      "ru": "Посчитано по формуле из матрицы: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Это не значение из Settings.",
+      "en": "Computed with the matrix’s formula: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). This is not the Settings value.",
+      "zh": "按矩阵公式计算：NominalChargeCapacity / DesignCapacity（{nominal} / {design} mAh）。这不是“设置”里的值。",
+      "ar": "محسوبة بمعادلة المصفوفة: NominalChargeCapacity ÷ DesignCapacity ({nominal} / {design} mAh). دي مش قيمة Settings.",
+      "es": "Calculado con la fórmula de la matriz: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). No es el valor de Ajustes.",
+      "pt": "Calculado com a fórmula da matriz: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Não é o valor dos Ajustes.",
+      "vi": "Tính theo công thức của ma trận: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Đây không phải giá trị trong Cài đặt."
+    },
+    "Значит iOS не запускает проверку на этой модели: «не проверено», а не «не прошло».": {
+      "ru": "Значит iOS не запускает проверку на этой модели: «не проверено», а не «не прошло».",
+      "en": "So iOS is not running the check on this model: \"not verified\", not \"failed\".",
+      "zh": "表示 iOS 未在该机型上运行此项检查：“未验证”，而不是“未通过”。",
+      "ar": "يعني iOS مش بيشغّل الفحص على الموديل ده: «مش متحقق»، مش «فاشل».",
+      "es": "O sea que iOS no ejecuta la comprobación en este modelo: \"no verificado\", no \"fallido\".",
+      "pt": "Ou seja, o iOS não executa a verificação neste modelo: \"não verificado\", não \"falhou\".",
+      "vi": "Nghĩa là iOS không chạy kiểm tra trên model này: \"chưa xác minh\", không phải \"thất bại\"."
     }
   }
 }

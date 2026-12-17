@@ -30,6 +30,8 @@
 .fact{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px}
 .fact-k{color:#b9aee0}
 .fact-v{font-variant-numeric:tabular-nums;word-break:break-word;overflow-wrap:anywhere;text-align:end;flex:1 1 auto;min-width:0}.rd-cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:12px;padding:7px 0;border-bottom:1px solid #5b497744}.rd-cap:last-child{border-bottom:0}.rd-cap b{font-weight:600;color:#e5d7ff;min-width:96px}.rd-cap span{flex:1 1 auto;min-width:0;color:#b9aed4;overflow-wrap:anywhere}.rd-cap .rd-pill{flex:0 0 auto}.rd-pill{font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #574279;white-space:nowrap}.rd-planned{border-color:#73efc4;color:#73efc4}.rd-blocked{border-color:#f0b46a;color:#f0b46a}.rd-unknown{border-style:dashed;color:#c9b9ec}.rd-line{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:12px;color:#b9aed4;padding:4px 0;border-bottom:1px solid #5b497733}.rd-line:last-child{border-bottom:0}.rd-line bdi{flex:1 1 auto;min-width:0;color:#e5d7ff;overflow-wrap:anywhere;text-align:end}.mx-card{margin:10px 0 4px;font-size:13px;font-weight:700;color:#e5d7ff;display:flex;gap:10px;align-items:baseline}.mx-count{font-size:10px;font-weight:500;color:#b9a9d1}.mx-row{display:flex;gap:10px;align-items:baseline;font-size:12px;padding:5px 0;border-bottom:1px solid #5b497733}.mx-row:last-child{border-bottom:0}.mx-cap{flex:1 1 auto;min-width:0;color:#e5d7ff}.mx-why{display:block;font-size:11px;color:#b9a9d1;margin-top:2px}.mx-mode{flex:0 0 auto;font:11px Consolas,monospace;color:#c8a9ff}.mx-pill{flex:0 0 auto;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #574279;white-space:nowrap}.mx-head{text-align:start;margin:2px 0 6px}
+.mx-val{font-size:13px;font-weight:700;color:#fff;margin-top:2px}
+.mx-src{font-size:10px;font-weight:400;color:#b9a9d1}
 .mx-en{unicode-bidi:isolate;color:#b9a9d1}
 .mx-unread{border-color:#8d7aa8;color:#c3b2dd}
 .mx-measured{border-color:#73efc4;color:#73efc4}.mx-caveat{border-color:#f0b46a;color:#f0b46a}.mx-cannot,.mx-unknown-mode{border-style:dashed;color:#c9b9ec}.mx-not-measurable{color:#8a8299;border-color:#4a4460}@keyframes move{from{transform:translateX(-100%)}to{transform:translateX(300%)}}.log{height:148px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 Consolas,monospace;background:#100c21;border:1px solid #49365f;border-radius:10px;padding:10px;color:#bdb2d7}.log div{padding:1px 0}.foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #553d7960;padding:0 25px;background:#19112de0;font-size:11px;color:#b9a9d2}.page[hidden]{display:none!important}.big{padding:22px}.page>.card{margin-bottom:14px}.list{display:flex;flex-direction:column;gap:8px}.logchoice{text-align:left;overflow-wrap:anywhere}.logchoice .logchoice-head{display:block}.logchoice .logchoice-path{display:block;font-weight:400;color:#b9a9d1;font-size:11px;margin-top:5px}.history-lines{white-space:normal}.history-line,.history-detail{white-space:normal}.history-detail{font-size:11px;color:var(--muted);margin:2px 0 8px}[dir=rtl] .history-lines{direction:rtl;text-align:right}[dir=rtl] .history-detail{text-align:right}.notice{font-size:12px;color:#d0bbeb;line-height:1.6}.data-label{margin-bottom:8px;color:#b9a9d1;font-size:11px}.notice strong{color:var(--amber)}.no-bridge{color:#ffd0a1}.icon svg{flex-shrink:0}@media(max-width:1180px){.shell{grid-template-columns:248px minmax(0,1fr)}.main{padding:18px 15px}.grid{grid-template-columns:minmax(0,1fr) 210px;gap:12px}.pair{gap:10px}.card{padding:13px}.heading h1{font-size:24px}.row button{padding:8px 10px}.brand{font-size:19px}.device-title{font-size:19px}}@media(max-width:1000px){.grid{grid-template-columns:1fr}.right{display:grid;grid-template-columns:1fr 1fr}.shell{grid-template-columns:248px minmax(0,1fr)}.nav{font-size:13px;gap:9px}}
@@ -448,6 +450,13 @@ let d=s.device,e=s.evidence,confirmed=e?.kind==='confirmed';if(d&&!window.__hadD
     sum.textContent=parts.filter(Boolean).join(' · ')}}}const prefBox=document.getElementById('update-pref');if(prefBox)prefBox.checked=!!s.update_check;renderBoot(s.boot);renderUpdate(s);renderPanicSaved(s);updateButtons();document.querySelectorAll('[data-utility=enter_recovery]').forEach(b=>{const ok=phoneState(s)==='normal'&&!s.busy;b.disabled=!ok;b.title=ok?'':T('Нужен телефон в обычном режиме: разблокированный и с доверием этому компьютеру.')});{const n=document.querySelector('[data-enter-note]');if(n){const r=s.tools&&s.tools.enter_recovery;const text=r?(typeof r==='string'?r:(r.error||'')):'';n.textContent=text;n.hidden=!text}}}
 const toolPages={"apps": ["apps"], "diagnostics": ["diagnostics"], "panic": ["panic"], "panic_pull": ["panic_pull"], "panic_archive": ["panic_archive"], "toolbox": ["device_info", "usb", "enter_recovery", "exit_recovery", "restart"], "backup": ["backup"], "center": ["inventory", "catalog", "verify_firmware", "resume_ipsw"], "history": ["history"], "updates": ["updates", "inspect_installer"]};toolPages.standard=["standard_prepare"];
 function showTools(s){for(const [page,keys] of Object.entries(toolPages)){const node=document.querySelector(`[data-tool-output="${page}"]`);if(!node)continue;const out={};for(const k of keys)if(s.tools&&Object.hasOwn(s.tools,k))out[k]=toolDisplay(k,s.tools[k]);node.textContent=Object.keys(out).length?JSON.stringify(out,null,2):"—"}}
+function mxText(spec){
+  /* A reading's words: a literal number, a catalogue key with its parameters, or parts joined. */
+  if(!spec)return '';
+  if(typeof spec==='string')return spec;
+  if(spec.parts)return spec.parts.map(mxText).filter(Boolean).join(spec.join||' · ');
+  if(spec.key){let out=T(spec.key);for(const [k,v] of Object.entries(spec.params||{}))out=out.split('{'+k+'}').join(v);return out}
+  return spec.text||''}
 function renderMatrix(r){
   /* The approved matrix, row by row: what can be measured in this mode, and what cannot with the
      matrix's own reason. Grey is never a reading. */
@@ -455,7 +464,7 @@ function renderMatrix(r){
   if(!box)return;box.replaceChildren();
   if(!r)return;
   const head=document.createElement('div');head.className='small mx-head';
-  head.textContent=T('Режим')+': '+(r.mode||'—')+' · '+(r.total||0)+' '+T('строк');
+  head.textContent=T('Режим')+': '+(r.mode_label||r.mode||'—')+' · '+(r.total||0)+' '+T('строк');
   box.append(head);
   (r.cards||[]).forEach(card=>{
     const c=document.createElement('div');c.className='mx-card';
@@ -478,6 +487,17 @@ function renderMatrix(r){
         en.textContent=row.capability.includes('(')?': '+row.capability:' ('+row.capability+')';
         en.dir='ltr';en.className='mx-en';
         cap.append(ar,en)}else cap.textContent=row.capability;
+      if(row.value){
+        /* A real reading, in the row that owns it, with the source it came from. Numbers and key
+           names are shown as they came; a sentence is translated on this side, so the notes read
+           in the same language as the screen. */
+        const val=document.createElement('div');val.className='mx-val';val.dir='auto';
+        const num=document.createElement('bdi');num.dir='auto';num.textContent=mxText(row.value);
+        val.append(num);
+        const note=mxText(row.value_note);
+        if(note){const src=document.createElement('span');src.className='mx-src';src.dir='auto';
+          src.textContent=' · '+note;val.append(src)}
+        cap.append(val)}
       if(row.where){
         const why=document.createElement('span');why.className='mx-why';why.dir='auto';
         why.textContent=row.where;cap.append(why)}

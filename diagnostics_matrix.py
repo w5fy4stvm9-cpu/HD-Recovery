@@ -23,6 +23,12 @@ LABELS = {
     'unknown-mode': 'Режим не прочитан, поэтому строка не проверена',
 }
 
+# The mode names this program observes, mapped to the matrix's own classes. A phone that is
+# booted is the matrix's U mode: paired and unlocked is what the read itself proves, and the
+# rows that need the screen unlocked fail on their own read rather than being assumed either way.
+APP_MODES = {'booted': 'U'}
+NOT_READ = ('', 'absent', 'noengine')
+
 _cache = {}
 
 
@@ -60,6 +66,9 @@ def state_for(row, mode='', measured=False):
         return 'not-measurable'
     if not mode:
         return 'unknown-mode'
+    if mode not in MODES:
+        # Recovery, DFU and the rest are real modes, but not modes any row here is measured in.
+        return 'cannot'
     if mode != declared:
         return 'cannot'
     if not measured:
@@ -71,20 +80,48 @@ def state_for(row, mode='', measured=False):
     return 'caveat' if 'V' not in str(row.get('evidence') or '') else 'measured'
 
 
-def view(mode='', measured=()):
-    """The screen model: cards, rows, and a count of what each card can say right now."""
-    done = set(measured or ())
+def mode_class(app_mode):
+    """The matrix's name for the mode this program is looking at, or '' when nothing was read.
+
+    No engine and no phone are not modes: nothing was read, so no row may claim its mode was
+    checked. Recovery, DFU and the rest are real modes but not ones any row here is measured in.
+    """
+    name = str(app_mode or '')
+    if name in NOT_READ:
+        return ''
+    return APP_MODES.get(name, name)
+
+
+def view(mode='', measured=(), readings=None, mode_label=''):
+    """The screen model: cards, rows, and a count of what each card can say right now.
+
+    `readings` maps (card, row) to a value that a real read produced. A row with a reading shows
+    it and takes its state from the evidence behind it; a row without one keeps saying it is
+    unread, in the mode's own words.
+    """
+    book = dict(readings or {})
+    done = set(measured or ()) | set(book)
     out = []
     for card in cards():
         rows = []
         for row in card['rows']:
-            state = state_for(row, mode, (row['card'], row['n']) in done)
-            rows.append({**row, 'state': state, 'state_label': LABELS[state]})
+            key = (row['card'], row['n'])
+            entry = book.get(key) or {}
+            if entry:
+                # A reading decides for itself: the matrix's evidence class decides green or amber,
+                # and a caveat this module could not resolve keeps it amber.
+                settled = 'V' in str(row.get('evidence') or '') and not entry.get('caveat')
+                state = 'measured' if settled else 'caveat'
+            else:
+                state = state_for(row, mode, key in done)
+            rows.append({**row, 'state': state, 'state_label': LABELS[state],
+                         'value': entry.get('value') or {}, 'value_note': entry.get('note') or {}})
         counts = {}
         for row in rows:
             counts[row['state']] = counts.get(row['state'], 0) + 1
         out.append({'card': card['card'], 'card_ar': card.get('card_ar', ''), 'rows': rows,
                     'counts': counts})
-    return {'mode': mode, 'cards': out, 'unverified': data().get('unverified') or [],
+    return {'mode': mode, 'mode_label': mode_label or mode, 'cards': out,
+            'unverified': data().get('unverified') or [],
             'open_disagreement': data().get('open_disagreement') or '',
             'total': sum(len(card['rows']) for card in out)}

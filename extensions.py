@@ -202,7 +202,8 @@ IDENTITY_KEYS=(('ecid','UniqueChipID'),('model_number','ModelNumber'),('region',
                ('wifi','WiFiAddress'),('bluetooth','BluetoothAddress'),
                ('imei','InternationalMobileEquipmentIdentity'),('baseband','BasebandVersion'),
                ('activation','ActivationState'),('timezone','TimeZone'),('cpu','CPUArchitecture'),
-               ('hardware','HardwareModel'),('password_protected','PasswordProtected'))
+               ('hardware','HardwareModel'),('password_protected','PasswordProtected'),
+               ('chip_id','ChipID'),('board_id','BoardId'),('hardware_platform','HardwarePlatform'))
 
 def device_details(root):
     """The phone's own identity, read through ideviceinfo. Read only, nothing written.

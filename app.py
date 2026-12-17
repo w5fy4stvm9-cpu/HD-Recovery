@@ -33,6 +33,7 @@ import devicestate
 import session
 import report
 import diagnostics_matrix
+import matrix_readings
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -1597,17 +1598,30 @@ class Studio:
         return reading
 
     def diagnostics_matrix_view(self):
-        """The approved capability matrix, with each row's honest state in the mode we can see.
+        """The approved capability matrix, filled with the rows this run can honestly read.
 
-        Nothing is measured here: a row says it was measured only when a read behind it actually
-        produced a value, and the rows the matrix marks as unmeasurable from a PC say that.
+        The rows come from reads this program already has: the device card's lockdown identity,
+        the battery gauge, and one query each for the disk-usage and battery domains. Nothing is
+        invented for a row whose source did not answer: it stays unread and says so, and the rows
+        the matrix marks as unmeasurable from a PC say that in the matrix's own words.
         """
-        mode = ''
+        raw = ''
         try:
-            mode, _pwnd = c.attached_state(self._paths['engine'], self.WATCH_PROBE_TIMEOUT)
+            raw, _pwnd = c.attached_state(self._paths['engine'], self.WATCH_PROBE_TIMEOUT)
         except Exception:  # noqa: BLE001 - no reading is a state, not a crash
-            mode = ''
-        return diagnostics_matrix.view(mode)
+            raw = ''
+        mode = diagnostics_matrix.mode_class(raw)
+        readings = {}
+        if raw == 'booted':
+            with self._lock:
+                fields = dict((self._device_details or {}).get('fields') or {})
+            domains = matrix_readings.read(self._paths['engine'])
+            try:
+                answer = gauge.read(self._paths['engine'])
+            except Exception:  # noqa: BLE001 - a silent gauge is a state, and the rows say so
+                answer = {}
+            readings = matrix_readings.build(fields, domains.get('disk', ''), domains.get('battery', ''), answer)
+        return diagnostics_matrix.view(mode, readings=readings, mode_label=raw)
 
     def report_build(self):
         """Write this phone's session folder and the report document beside it.

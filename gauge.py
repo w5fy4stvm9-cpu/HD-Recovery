@@ -34,6 +34,11 @@ WANTED = (
     ('cycle_count', ('CycleCount',)),
     ('design_capacity', ('DesignCapacity',)),
     ('full_charge_capacity', ('FullChargeCapacity', 'AppleRawMaxCapacity', 'NominalChargeCapacity')),
+    # Kept apart from full_charge_capacity: the matrix has a row for each, and a nominal figure
+    # shown as the full-charge figure is one number wearing another row's name.
+    ('nominal_capacity', ('NominalChargeCapacity',)),
+    ('trusted_battery', ('TrustedBatteryEnabled',)),
+    ('auth_pass', ('TrustedBatteryAuthPass',)),
     ('temperature', ('Temperature',)),
     ('level', ('CurrentCapacity',)),
     ('voltage', ('Voltage',)),
@@ -57,16 +62,52 @@ HUNDREDTHS = 'celsius_hundredths'
 UNSTATED = 'unstated'
 
 
-def _walk(node, out):
-    """Every number in the answer, by the key it was found under, first one wins."""
+def _walk(node, out, texts=None):
+    """Every number in the answer, by the key it was found under, first one wins.
+
+    `texts` collects the string values: the battery's serial is a string in the plist, and a walk
+    that only kept numbers left the serial row permanently empty.
+    """
     if isinstance(node, dict):
         for key, value in node.items():
-            if key not in out and isinstance(value, (int, float)) and not isinstance(value, bool):
-                out[key] = value
-            _walk(value, out)
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                if key not in out:
+                    out[key] = value
+            elif texts is not None and isinstance(value, str):
+                if key not in texts:
+                    texts[key] = value
+            _walk(value, out, texts)
     elif isinstance(node, list):
         for item in node:
-            _walk(item, out)
+            _walk(item, out, texts)
+
+
+def parse_with_keys(text):
+    """(values, keys) from one relay answer: the number, and the plist key it was found under.
+
+    The key is kept because two rows can name the same figure under different names: a nominal
+    capacity answering for the full-charge row would be a real number in the wrong row.
+    """
+    try:
+        data = plistlib.loads((text or '').encode('utf-8'))
+    except Exception:  # noqa: BLE001 - unreadable output is "no answer"
+        return {}, {}
+    flat, texts = {}, {}
+    _walk(data, flat, texts)
+    values, found = {}, {}
+    for name, keys in WANTED:
+        for key in keys:
+            if key in flat:
+                values[name] = int(flat[key])
+                found[name] = key
+                break
+            if key in texts:
+                # The battery's serial is the one wanted field that is a string, and a string is
+                # shown as the phone wrote it rather than parsed into a number it is not.
+                values[name] = texts[key].strip()
+                found[name] = key
+                break
+    return values, found
 
 
 def parse(text):
@@ -75,19 +116,7 @@ def parse(text):
     The tool prints an XML property list. Anything that is not one is an empty answer, not a
     crash and not a zero: a missing number must never read as a measured one.
     """
-    try:
-        data = plistlib.loads((text or '').encode('utf-8'))
-    except Exception:  # noqa: BLE001 - unreadable output is "no answer"
-        return {}
-    flat = {}
-    _walk(data, flat)
-    values = {}
-    for name, keys in WANTED:
-        for key in keys:
-            if key in flat:
-                values[name] = int(flat[key])
-                break
-    return values
+    return parse_with_keys(text)[0]
 
 
 def temperature_celsius(values, source):
@@ -122,6 +151,7 @@ def read(root):
     answered = []
     values = {}
     sources = {}
+    keys = {}
     for ident, args in SOURCES:
         tried.append(ident)
         try:
@@ -129,7 +159,7 @@ def read(root):
         except Exception as e:  # noqa: BLE001 - no device, no engine: a state, not a crash
             problems.append('%s: %s' % (ident, e))
             continue
-        got = parse(out)
+        got, got_keys = parse_with_keys(out)
         if not got:
             problems.append('%s: %s' % (ident, 'exit %d' % rc if rc else 'answered without the counters'))
             continue
@@ -138,19 +168,22 @@ def read(root):
             if name not in values:
                 values[name] = value
                 sources[name] = ident
+                keys[name] = got_keys.get(name, '')
             elif name == 'temperature' and sources.get(name) not in HUNDREDTHS_SOURCES \
                     and ident in HUNDREDTHS_SOURCES:
                 # A temperature whose unit is stated is worth more than one whose is not.
                 values[name] = value
                 sources[name] = ident
+                keys[name] = got_keys.get(name, '')
     if values and sources.get('temperature') not in HUNDREDTHS_SOURCES:
         tried.append(PACK[0])
         try:
             rc, out = _ask(root, PACK[1])
-            got = parse(out)
+            got, got_keys = parse_with_keys(out)
             if 'temperature' in got:
                 values['temperature'] = got['temperature']
                 sources['temperature'] = PACK[0]
+                keys['temperature'] = got_keys.get('temperature', '')
                 if PACK[0] not in answered:
                     answered.append(PACK[0])
         except Exception as e:  # noqa: BLE001
@@ -161,6 +194,7 @@ def read(root):
     temperature_source = sources.get('temperature', '')
     values['source'] = answered[0] if answered else ''
     values['sources'] = dict(sources)
+    values['keys'] = dict(keys)
     values['answered'] = list(answered)
     values['temperature_source'] = temperature_source
     values['temperature_unit'] = HUNDREDTHS if temperature_source in HUNDREDTHS_SOURCES else UNSTATED
