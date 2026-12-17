@@ -16,21 +16,19 @@ BUILD = BASE / 'build_engine.sh'
 LOCK = BASE / 'engine' / 'packages.lock'
 
 
-class TestNoDatabaseRefresh(unittest.TestCase):
-    def test_neither_the_workflow_nor_the_build_script_refreshes_the_package_database(self):
-        """`pacman -Sy` makes the package set a function of the mirror's sync state and the
-        clock. The runner image's own database is the pinned input instead."""
-        for path in (WORKFLOW, BUILD):
-            # A comment may name the command it explains; a command may not run it.
-            code = [line for line in path.read_text(encoding='utf-8').splitlines()
-                    if not line.strip().startswith('#')]
-            text = '\n'.join(code)
-            self.assertNotIn('pacman -Sy', text, f'{path.name} refreshes the package database')
-            self.assertNotIn('pacman -Syu', text, f'{path.name} upgrades the package database')
+class TestWhatKeepsThePayloadStable(unittest.TestCase):
+    def test_the_package_list_is_traced_from_the_payload_not_from_the_whole_machine(self):
+        """The refresh stays, because the image has no ntldd; the lock is what holds the payload
+        still. What must not come back is a pattern over every installed package."""
+        text = WORKFLOW.read_text(encoding='utf-8')
+        self.assertNotIn('pacman -Q | grep', text)
+        self.assertIn('pacman -Qo', text)
 
-    def test_the_install_step_says_why_it_does_not_refresh(self):
-        text = BUILD.read_text(encoding='utf-8')
-        self.assertIn('Do not add -Sy', text)
+    def test_the_lock_is_compared_with_the_payload_and_printed_into_it(self):
+        text = WORKFLOW.read_text(encoding='utf-8')
+        self.assertIn('diff -u "$LOCK"', text)
+        self.assertIn('cat "$LOCK"', text)
+        self.assertIn('engine/packages.lock', text)
 
 
 class TestBillOfMaterials(unittest.TestCase):

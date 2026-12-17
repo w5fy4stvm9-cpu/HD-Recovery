@@ -21,17 +21,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$HOME/hd-recovery-engine"
 mkdir -p "$ROOT"
 cd "$ROOT"
-# No database refresh. `pacman -Sy` made the package set a function of the mirror's sync
-# state and of the clock: two builds of one commit, minutes apart, installed curl 8.24.0-2
-# and 8.23.0-2, and the bill of materials recorded both. The runner image's own database is
-# the pinned input instead, and a package it does not carry fails here rather than being
-# pulled from a moving mirror.
-pacman -S --needed --noconfirm ntldd base-devel git make autoconf automake-wrapper libtool mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-curl mingw-w64-ucrt-x86_64-libzip mingw-w64-ucrt-x86_64-libplist mingw-w64-ucrt-x86_64-libimobiledevice-glue mingw-w64-ucrt-x86_64-libusbmuxd mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-libusb || {
-  echo "FAILED: the runner image's package database does not carry everything the engine needs." >&2
-  echo "Do not add -Sy to get past this: it makes the payload depend on when it was built." >&2
-  echo "Move the image, or pin the packages in engine/packages.lock deliberately." >&2
-  exit 1
-}
+# The database is refreshed because the image does not carry everything the build needs: a
+# run without it stopped at `error: target not found: ntldd`. The refresh is not what keeps
+# the payload stable: engine/packages.lock does. Every package that owns a shipped DLL is
+# compared with that lock after staging, so a mirror that has moved fails the build with the
+# exact lines that differ instead of quietly changing what ships.
+pacman -Sy --noconfirm
+pacman -S --needed --noconfirm ntldd base-devel git make autoconf automake-wrapper libtool mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-curl mingw-w64-ucrt-x86_64-libzip mingw-w64-ucrt-x86_64-libplist mingw-w64-ucrt-x86_64-libimobiledevice-glue mingw-w64-ucrt-x86_64-libusbmuxd mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-libusb
 PREFIX="$ROOT/deps"
 mkdir -p "$PREFIX"
 # A reproducible archive: pin the clock every tool that honours it will use, so two
