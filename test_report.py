@@ -78,7 +78,8 @@ class TestOnePhoneOnly(unittest.TestCase):
         self.assertIn(report.MISMATCH_HEAD, doc)
 
     def test_a_flagged_section_carries_a_red_pill_and_not_the_green_one(self):
-        doc = report.document(build({'fuse': session.artifact('read', device={'model': '8030'})}))
+        doc = report.document(build({'device': session.artifact('read', rows=[('الطراز', 'iPhone 13 Pro')]),
+                                     'fuse': session.artifact('read', device={'model': '8030'})}))
         self.assertIn('<span class="state foreign-pill">%s</span>' % report.FOREIGN_WORD, doc)
         self.assertEqual(doc.count('class="state foreign-pill"'), 1)
         # the section that really was read from this phone keeps the green pill
