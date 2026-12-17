@@ -246,3 +246,11 @@ class TestEnginePayloadConfig(unittest.TestCase):
         self.assertIsInstance(cfg.get('engine_bytes'), int)
         self.assertGreater(cfg['engine_bytes'], 1_000_000)
         self.assertNotIn('engine_sha256', cfg)
+
+class TestBuildScriptExpectations(unittest.TestCase):
+    def test_the_build_script_does_not_pin_the_version_it_expects(self):
+        """A literal version in BUILD_EXE.cmd failed the 1.20.0 build while the app was right:
+        the bump updated the echo line and missed the assertion. It reads core.py now."""
+        text = (Path(__file__).resolve().parent / 'BUILD_EXE.cmd').read_text(encoding='utf-8')
+        self.assertNotRegex(text, r"d\['version'\]\s*==\s*'\d+\.\d+\.\d+'")
+        self.assertIn('core.VERSION', text)

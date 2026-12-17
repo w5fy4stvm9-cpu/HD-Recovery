@@ -46,7 +46,9 @@ if exist "%CD%\dist\self-test.json" del /q "%CD%\dist\self-test.json"
 start "" /wait "%EXE%" --self-test "%CD%\dist\self-test.json"
 if errorlevel 1 goto failed
 if not exist "%CD%\dist\self-test.json" goto failed
-"%VPY%" -c "import json; d=json.load(open(r'dist/self-test.json',encoding='utf-8')); assert d['ok'] is True and d['frozen'] is True and d['version']=='1.19.0' and d['platform']=='nt'; print(d)" >>"%LOG%" 2>&1
+REM The version the build must report is the one core.py declares, never a literal here:
+REM a stale literal in this line failed the 1.20.0 build while the app itself was correct.
+"%VPY%" -c "import json,core; d=json.load(open(r'dist/self-test.json',encoding='utf-8')); assert d['ok'] is True and d['frozen'] is True and d['version']==core.VERSION and d['platform']=='nt'; print(d)" >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
 "%VPY%" collect_licenses.py >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
