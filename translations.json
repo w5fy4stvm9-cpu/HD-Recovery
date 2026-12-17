@@ -15622,6 +15622,51 @@
       "es": "Acuerdo del 16 de diciembre (Boot RAM disk), escrito en docs/ram-disk-design.ar.md §1",
       "pt": "Acordo de 16 de dezembro (Boot RAM disk), escrito em docs/ram-disk-design.ar.md §1",
       "vi": "Thỏa thuận ngày 16 tháng 12 (Boot RAM disk), ghi trong docs/ram-disk-design.ar.md §1"
+    },
+    "Свернуть": {
+      "ru": "Свернуть",
+      "en": "Collapse",
+      "zh": "收起",
+      "ar": "اقفل",
+      "es": "Contraer",
+      "pt": "Recolher",
+      "vi": "Thu gọn"
+    },
+    "ГиБ": {
+      "ru": "ГиБ",
+      "en": "GiB",
+      "zh": "GiB",
+      "ar": "GiB",
+      "es": "GiB",
+      "pt": "GiB",
+      "vi": "GiB"
+    },
+    "Заголовок паники не прочитан.": {
+      "ru": "Заголовок паники не прочитан.",
+      "en": "The panic header was not read.",
+      "zh": "未能读取 panic 头部。",
+      "ar": "هدير البانيك ماتقراش.",
+      "es": "No se leyó la cabecera del pánico.",
+      "pt": "O cabeçalho do pânico não foi lido.",
+      "vi": "Chưa đọc được phần đầu của panic."
+    },
+    "Порт не открылся.": {
+      "ru": "Порт не открылся.",
+      "en": "The port did not open.",
+      "zh": "端口未能打开。",
+      "ar": "البورت مافتحش.",
+      "es": "El puerto no se abrió.",
+      "pt": "A porta não abriu.",
+      "vi": "Cổng không mở được."
+    },
+    "Чтение кода остановилось на ошибке: {error}": {
+      "ru": "Чтение кода остановилось на ошибке: {error}",
+      "en": "Reading the code stopped at an error: {error}",
+      "zh": "读取代码时出错停止：{error}",
+      "ar": "قراءة الكود وقفت على خطأ: {error}",
+      "es": "La lectura del código se detuvo en un error: {error}",
+      "pt": "A leitura do código parou num erro: {error}",
+      "vi": "Việc đọc mã dừng lại ở một lỗi: {error}"
     }
   }
 }

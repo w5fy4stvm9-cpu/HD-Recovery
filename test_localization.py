@@ -335,6 +335,51 @@ if __name__ == '__main__':
     unittest.main(verbosity=2)
 
 
+class TestNoRawRussianInTheModules(unittest.TestCase):
+    """The same rule on the Python side: a Russian literal a technician can see is a key.
+
+    Only the modules that build text for the window are scanned; the pattern modules are not,
+    because their Cyrillic is a regular expression rather than a sentence.
+    """
+
+    MODULES = ('core.py', 'extensions.py', 'app.py', 'ramdisk.py', 'devicestate.py', 'gauge.py',
+               'matrix_readings.py', 'diagnostics_matrix.py', 'report.py', 'session.py')
+
+    def test_every_russian_literal_is_a_catalogue_key(self):
+        strings = CATALOG['strings']
+        missing = []
+        for name in self.MODULES:
+            path = c.BASE / name
+            if not path.exists():
+                continue
+            for node in ast.walk(ast.parse(path.read_bytes())):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str) \
+                        and re.search(r'[\u0400-\u04FF]', node.value) and node.value not in strings:
+                    missing.append('%s: %s' % (name, node.value[:60]))
+        self.assertEqual(missing, [], f'{len(missing)} Russian literals are not catalogue keys: {missing[:5]}')
+
+
+class TestNoRawRussianInTheScript(unittest.TestCase):
+    """Every Russian literal in the page's own script has to be a catalogue key.
+
+    A literal that is not one is shown in Russian whatever language the technician picked: the
+    lookup falls back to the key itself. This is the check that catches the ones no screenshot
+    happens to reach, such as an aria-label or a branch behind an error.
+    """
+
+    def test_every_cyrillic_literal_is_a_catalogue_key(self):
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        strings = CATALOG['strings']
+        found = set()
+        for match in re.finditer(r"'([^'\\\n]{1,400})'|\"([^\"\\\n]{1,400})\"|`([^`\\]{1,400})`", html):
+            text = match.group(1) or match.group(2) or match.group(3) or ''
+            if re.search(r'[\u0400-\u04FF]', text):
+                found.add(text)
+        self.assertTrue(found, 'no Russian literals found at all: the scan is broken')
+        missing = sorted(text for text in found if text not in strings)
+        self.assertEqual(missing, [], f'{len(missing)} Russian literals are not catalogue keys: {missing[:5]}')
+
+
 class TestOneOutputBoxPerPage(unittest.TestCase):
     """A page shows each tool's output once. A second copy of the same box is markup that never fills."""
 

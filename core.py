@@ -538,7 +538,7 @@ def download_firmware(device,build,notify=lambda x:None):
                 b=res.read(1024*1024)
                 if not b:break
                 total+=len(b);require(total<=size,t('Сервер прислал больше ожидаемого размера.'));f.write(b);h.update(b)
-                if time.monotonic()-last>4:notify(f'IPSW: {total/1024**3:.2f} / {size/1024**3:.2f} ГиБ');last=time.monotonic()
+                if time.monotonic()-last>4:notify(f'IPSW: {total/1024**3:.2f} / {size/1024**3:.2f} '+t('ГиБ'));last=time.monotonic()
         require(total==size and h.hexdigest()==expected,t('Размер или контрольная сумма IPSW не совпадают.'))
         require(not final.exists(),t('Файл появился во время загрузки. Перезапись запрещена.'))
         os.rename(tmp,final)

@@ -1277,7 +1277,7 @@ class Studio:
             return nand.lookup(text)
         except Exception as error:  # noqa: BLE001 - the reason goes to the technician
             return {'status': 'unknown', 'capacity_gb': None, 'input': text or '',
-                    'reason': 'Чтение кода остановилось на ошибке: {error}'.replace(
+                    'reason': self._tr('Чтение кода остановилось на ошибке: {error}').replace(
                         '{error}', str(error)[:200])}
 
     def panic_export(self, text):
