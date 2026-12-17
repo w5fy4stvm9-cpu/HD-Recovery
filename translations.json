@@ -15470,15 +15470,6 @@
       "pt": "O modo não foi lido, então a linha não foi verificada",
       "vi": "Chưa đọc được chế độ nên dòng này chưa kiểm"
     },
-    "Строки цитируются формулировкой одобренной матрицы, без перевода": {
-      "ru": "Строки цитируются формулировкой одобренной матрицы, без перевода",
-      "en": "Rows are quoted in the approved matrix’s own wording, untranslated",
-      "zh": "各行按已批准矩阵的原文引用，未翻译",
-      "ar": "السطور منقولة بنص المصفوفة المعتمدة زي ما هي، من غير ترجمة",
-      "es": "Las filas se citan con la redacción de la matriz aprobada, sin traducir",
-      "pt": "As linhas são citadas com o texto da matriz aprovada, sem tradução",
-      "vi": "Các dòng được trích nguyên văn theo ma trận đã duyệt, không dịch"
-    },
     "строк": {
       "ru": "строк",
       "en": "rows",
@@ -15496,6 +15487,15 @@
       "es": "Aún no leído",
       "pt": "Ainda não lido",
       "vi": "Chưa đọc"
+    },
+    "Названия строк по-арабски, в скобках английский термин. Пояснения — формулировкой одобренной матрицы, без перевода.": {
+      "ru": "Названия строк по-арабски, в скобках английский термин. Пояснения — формулировкой одобренной матрицы, без перевода.",
+      "en": "Row names are Arabic with the English term in brackets. The notes are the approved matrix’s own wording, untranslated.",
+      "zh": "行名为阿拉伯语，括号内为英文术语。说明按已批准矩阵的原文引用，未翻译。",
+      "ar": "أسماء السطور بالعربي وفي القوس المصطلح الإنجليزي. الملاحظات منقولة بنص المصفوفة المعتمدة زي ما هي، من غير ترجمة.",
+      "es": "Los nombres de fila van en árabe con el término inglés entre paréntesis. Las notas son la redacción de la matriz aprobada, sin traducir.",
+      "pt": "Os nomes das linhas são em árabe com o termo em inglês entre parênteses. As notas são o texto da matriz aprovada, sem tradução.",
+      "vi": "Tên dòng bằng tiếng Ả Rập, thuật ngữ tiếng Anh trong ngoặc. Phần ghi chú là nguyên văn ma trận đã duyệt, không dịch."
     }
   }
 }

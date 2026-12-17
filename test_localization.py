@@ -335,6 +335,19 @@ if __name__ == '__main__':
     unittest.main(verbosity=2)
 
 
+class TestOneOutputBoxPerPage(unittest.TestCase):
+    """A page shows each tool's output once. A second copy of the same box is markup that never fills."""
+
+    def test_no_page_carries_the_same_output_box_twice(self):
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        sections = re.findall(r'<section class="page" data-view="([a-z_]+)"[^>]*>(.*?)</section>', html, re.S)
+        self.assertTrue(sections, 'no page sections found')
+        for name, body in sections:
+            boxes = re.findall(r'data-tool-output="([a-z_]+)"', body)
+            doubled = sorted({key for key in boxes if boxes.count(key) > 1})
+            self.assertEqual(doubled, [], f'page {name} carries these output boxes twice: {doubled}')
+
+
 class LanguageShortCodes(unittest.TestCase):
     """The switcher prints `short` beside each name, so it must be a code, not the name."""
     def test_short_is_a_code_for_every_language(self):

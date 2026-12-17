@@ -43,7 +43,8 @@ def cards():
             order.append(row['card'])
             grouped[row['card']] = []
         grouped[row['card']].append(row)
-    return [{'card': card, 'rows': grouped[card]} for card in order]
+    arabic = (data().get('cards_ar') or {})
+    return [{'card': card, 'card_ar': arabic.get(card, ''), 'rows': grouped[card]} for card in order]
 
 
 def state_for(row, mode='', measured=False):
@@ -82,7 +83,8 @@ def view(mode='', measured=()):
         counts = {}
         for row in rows:
             counts[row['state']] = counts.get(row['state'], 0) + 1
-        out.append({'card': card['card'], 'rows': rows, 'counts': counts})
+        out.append({'card': card['card'], 'card_ar': card.get('card_ar', ''), 'rows': rows,
+                    'counts': counts})
     return {'mode': mode, 'cards': out, 'unverified': data().get('unverified') or [],
             'open_disagreement': data().get('open_disagreement') or '',
             'total': sum(len(card['rows']) for card in out)}

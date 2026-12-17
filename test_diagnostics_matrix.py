@@ -17,6 +17,19 @@ class TestRows(unittest.TestCase):
                 self.assertTrue(row['meaning'], row['capability'])
                 self.assertIn(row['mode'], ('U', 'U*', 'D', 'M', 'F', '-'))
 
+    def test_every_row_is_named_in_arabic_with_its_english_term(self):
+        for card in m.cards():
+            self.assertTrue(card['card_ar'], card['card'])
+            for row in card['rows']:
+                self.assertTrue(row['capability_ar'], row['capability'])
+                self.assertNotIn('(', row['capability_ar'], row['capability'])
+                self.assertRegex(row['capability_ar'], r'[\u0600-\u06FF]', row['capability'])
+
+    def test_the_arabic_names_do_not_glue_the_article_to_a_latin_word(self):
+        for card in m.cards():
+            for row in card['rows']:
+                self.assertNotIn('الـ', row['capability_ar'], row['capability'])
+
     def test_the_six_unverified_items_travel_with_the_data(self):
         self.assertEqual(len(m.data()['unverified']), 6)
         self.assertIn('RAM size', ' '.join(m.data()['unverified']))

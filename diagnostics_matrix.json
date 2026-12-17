@@ -21,7 +21,9 @@
    "where": "iOS 27 moved capacities into BatteryData; older iOS keeps them top-level. Absent field = \"not reported\", never 0.",
    "meaning": "The capacity the cell had when new. The denominator of every health figure.",
    "rel": "Med",
-   "evidence": "V C X"
+   "evidence": "V C X",
+   "capability_ar": "سعة التصميم بالملي أمبير ساعة",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -33,7 +35,9 @@
    "where": "Same iOS 27 layout change. Top-level AppleRawMaxCapacity is gone on at least the iPhone 15 Pro on iOS 27.",
    "meaning": "What the cell holds now, measured by the gauge. This is the number health is computed from.",
    "rel": "Med",
-   "evidence": "V C X"
+   "evidence": "V C X",
+   "capability_ar": "سعة الشحن الكامل",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -45,7 +49,9 @@
    "where": "iOS 27 layout confirmed from one device family; older layouts differ.",
    "meaning": "The figure Apple's own \"Maximum Capacity\" percentage is computed from, not the full-charge figure.",
    "rel": "Med",
-   "evidence": "X C"
+   "evidence": "X C",
+   "capability_ar": "السعة الاسمية",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -57,7 +63,9 @@
    "where": "Computed, not read. Does not reproduce Settings exactly; Apple does not publish the powerd formula.",
    "meaning": "Approximates Settings' \"Maximum Capacity\". Label it computed, show both mAh inputs beside it, and never claim it is the Settings value.",
    "rel": "Med",
-   "evidence": "X C"
+   "evidence": "X C",
+   "capability_ar": "حالة البطارية",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -69,7 +77,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Full charge cycles the gauge has counted.",
    "rel": "High",
-   "evidence": "C X"
+   "evidence": "C X",
+   "capability_ar": "عدد دورات الشحن",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -81,7 +91,9 @@
    "where": "Sign convention and load state change the number; not a health metric on its own.",
    "meaning": "Live current. Sign convention matters: negative is discharge on Apple's gauge. A reading taken while charging tells you nothing about a healthy idle draw.",
    "rel": "Med",
-   "evidence": "V C"
+   "evidence": "V C",
+   "capability_ar": "سحب التيار",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -93,7 +105,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Pack voltage. Useful for spotting a cell that sags.",
    "rel": "Med",
-   "evidence": "V C"
+   "evidence": "V C",
+   "capability_ar": "الجهد",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -105,7 +119,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Battery temperature, not SoC temperature. Unit is Celsius in the plist; do not reuse the Android tenths-of-a-degree rule.",
    "rel": "Med",
-   "evidence": "V C"
+   "evidence": "V C",
+   "capability_ar": "الحرارة",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -117,7 +133,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Whether the phone sees power, is taking charge, and considers itself full. The fastest way to catch a bad charge port or a dead cable.",
    "rel": "High",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "حالة الشحن",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -129,7 +147,9 @@
    "where": "MaxCapacity is a percentage on iOS 27; never divide to get mAh.",
    "meaning": "State of charge. On iOS 27 both are percentages; do not divide one by the other and print mAh.",
    "rel": "High",
-   "evidence": "X C"
+   "evidence": "X C",
+   "capability_ar": "نسبة الشحن",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -141,7 +161,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Identifies the fitted cell. Only meaningful against a reference: the factory value or your own first-seen record.",
    "rel": "Med",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "سيريال البطارية",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Battery and charging",
@@ -153,7 +175,9 @@
    "where": "TrustedBatteryEnabled = 0 means iOS is not running the check on that model: \"not verified\", not \"failed\".",
    "meaning": "TrustedBatteryEnabled = 0 means iOS is not even running the trusted-data check on this model. That is \"not verified\", never \"failed\".",
    "rel": "Med",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "توثيق البطارية",
+   "card_ar": "البطارية والشحن"
   },
   {
    "card": "Display and touch",
@@ -165,7 +189,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Which panel is fitted. The prefix identifies the maker family, which is what a refurbisher wants to know.",
    "rel": "Med",
-   "evidence": "X C"
+   "evidence": "X C",
+   "capability_ar": "سيريال الشاشة",
+   "card_ar": "الشاشة واللمس"
   },
   {
    "card": "Display and touch",
@@ -177,7 +203,9 @@
    "where": "Node name differs per generation (mogul-display / roswell / babbage / I2C relay); absent node = \"not reported\".",
    "meaning": "Exactly the flag behind iOS's \"Unknown Part\" display warning. 1 means the panel and its auth chip answered Apple's check. 0 means they did not.",
    "rel": "Med",
-   "evidence": "X V"
+   "evidence": "X V",
+   "capability_ar": "نتيجة توثيق الشاشة",
+   "card_ar": "الشاشة واللمس"
   },
   {
    "card": "Display and touch",
@@ -189,7 +217,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Weak but real: a phone with no display driver node at all is a phone with a serious display-path problem, not a phone with a missing panel.",
    "rel": "Low",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "وجود درايفر الشاشة",
+   "card_ar": "الشاشة واللمس"
   },
   {
    "card": "Display and touch",
@@ -201,7 +231,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "The touch stack is instantiated. Says nothing about whether the digitiser reports touches.",
    "rel": "Med",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "وجود كنترولر اللمس",
+   "card_ar": "الشاشة واللمس"
   },
   {
    "card": "Display and touch",
@@ -213,7 +245,9 @@
    "where": "Runs on the phone, judged by a person. The PC cannot start it, read it, or score it.",
    "meaning": "The only pixel test that exists. Human-judged, no numbers.",
    "rel": "High",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "اختبار البكسلات",
+   "card_ar": "الشاشة واللمس"
   },
   {
    "card": "Display and touch",
@@ -225,7 +259,9 @@
    "where": "Runs on the phone, judged by a person. The PC cannot start it, read it, or score it.",
    "meaning": "The only touch test. Human-judged.",
    "rel": "High",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "اختبار اللمس المتعدد",
+   "card_ar": "الشاشة واللمس"
   },
   {
    "card": "Display and touch",
@@ -237,7 +273,9 @@
    "where": "Captures the composited framebuffer. A phone with a dead panel still returns a perfect screenshot.",
    "meaning": "Captures the composited framebuffer. It proves the render pipeline produces an image. It does not prove the panel displays it: a phone with a dead panel still returns a perfect screenshot.",
    "rel": "Med",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "تصوير الشاشة",
+   "card_ar": "الشاشة واللمس"
   },
   {
    "card": "Cameras",
@@ -249,7 +287,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Which module sits in each position. A missing position, or a serial that changed since the last visit, is the useful signal.",
    "rel": "Med",
-   "evidence": "X C"
+   "evidence": "X C",
+   "capability_ar": "سيريال كل كاميرا لوحدها",
+   "card_ar": "الكاميرات"
   },
   {
    "card": "Cameras",
@@ -261,7 +301,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Presence and identity of the depth hardware. The projector is the part most often damaged and least often noticed.",
    "rel": "Med",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "سيريال كاميرا بصمة الوش والليدار",
+   "card_ar": "الكاميرات"
   },
   {
    "card": "Cameras",
@@ -273,7 +315,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Whether the model expects this camera position at all, and whether the driver has it active. This is how you avoid reporting \"missing telephoto\" on a phone that never had one.",
    "rel": "Med",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "علامات المتوقع والمفعّل",
+   "card_ar": "الكاميرات"
   },
   {
    "card": "Cameras",
@@ -285,7 +329,9 @@
    "where": "Present on some generations only; raw evidence, never a verdict.",
    "meaning": "The camera stack's own calibration or pairing result where the model publishes one.",
    "rel": "Low",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "حالة التحقق",
+   "card_ar": "الكاميرات"
   },
   {
    "card": "Cameras",
@@ -297,7 +343,9 @@
    "where": "Runs on the phone, judged by a person. The PC cannot start it, read it, or score it.",
    "meaning": "The only functional camera test. Human-judged.",
    "rel": "High",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "جودة صورة الكاميرا",
+   "card_ar": "الكاميرات"
   },
   {
    "card": "Audio and microphone",
@@ -309,7 +357,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "The audio amplifier for the speaker is instantiated in the device tree. Presence only: a dead speaker with a live amplifier looks exactly the same.",
    "rel": "Low",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "وجود مكبّر الصوت",
+   "card_ar": "الصوت والميكروفون"
   },
   {
    "card": "Audio and microphone",
@@ -321,7 +371,9 @@
    "where": "Not measurable from a PC in any mode.",
    "meaning": "Would need a device-side app, or factory diagnostics. Not available to a Windows tool.",
    "rel": "—",
-   "evidence": "V C"
+   "evidence": "V C",
+   "capability_ar": "تشغيل نغمة من الكمبيوتر",
+   "card_ar": "الصوت والميكروفون"
   },
   {
    "card": "Audio and microphone",
@@ -333,7 +385,9 @@
    "where": "Not measurable from a PC in any mode.",
    "meaning": "Same: device-side app or factory diagnostics.",
    "rel": "—",
-   "evidence": "V C"
+   "evidence": "V C",
+   "capability_ar": "تسجيل الميكروفون من الكمبيوتر",
+   "card_ar": "الصوت والميكروفون"
   },
   {
    "card": "Audio and microphone",
@@ -345,7 +399,9 @@
    "where": "Runs on the phone, judged by a person. The PC cannot start it, read it, or score it.",
    "meaning": "The real speaker test. Warn about surroundings: it is loud.",
    "rel": "High",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "اختبار السماعة",
+   "card_ar": "الصوت والميكروفون"
   },
   {
    "card": "Audio and microphone",
@@ -357,7 +413,9 @@
    "where": "Runs on the phone, judged by a person. The PC cannot start it, read it, or score it.",
    "meaning": "The real microphone test. The recording is deleted after the test.",
    "rel": "High",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "اختبار الميكروفون",
+   "card_ar": "الصوت والميكروفون"
   },
   {
    "card": "Audio and microphone",
@@ -369,7 +427,9 @@
    "where": "Needs an Apple-signed diagnostic image plus a bootrom exploit. Not reachable from a normal PC in any mode.",
    "meaning": "What a factory line does: play and record at a known level, then compare. Needs a signed diag image and an exploit.",
    "rel": "—",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "اختبار الرجوع للمصنع",
+   "card_ar": "الصوت والميكروفون"
   },
   {
    "card": "Radios",
@@ -381,7 +441,9 @@
    "where": "Published key lists are old; confirm on current iOS. Absent key = \"not reported by this iOS\", not \"radio missing\".",
    "meaning": "The Wi-Fi hardware address. A phone whose Wi-Fi section reports nothing here has a Wi-Fi identity problem, not a signal problem.",
    "rel": "Med",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "عنوان الواي فاي",
+   "card_ar": "اللاسلكي"
   },
   {
    "card": "Radios",
@@ -393,7 +455,9 @@
    "where": "Same caveat as the Wi-Fi address.",
    "meaning": "Same for Bluetooth.",
    "rel": "Med",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "عنوان البلوتوث",
+   "card_ar": "اللاسلكي"
   },
   {
    "card": "Radios",
@@ -405,7 +469,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Interface-level data from the Wi-Fi stack. Raw evidence, not a link-quality score.",
    "rel": "Low",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "بيانات انترفيس الواي فاي",
+   "card_ar": "اللاسلكي"
   },
   {
    "card": "Radios",
@@ -417,7 +483,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "NoTelephonyCapabilty means a Wi-Fi-only device, not a dead modem. A missing baseband section on a cellular model is a real finding.",
    "rel": "Med",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "وجود المودم وهويته",
+   "card_ar": "اللاسلكي"
   },
   {
    "card": "Radios",
@@ -429,7 +497,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Whether a SIM is inserted and readable. Nothing about carrier, signal or registration.",
    "rel": "Med",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "حالة الشريحة",
+   "card_ar": "اللاسلكي"
   },
   {
    "card": "Radios",
@@ -441,7 +511,9 @@
    "where": "Not measurable from a PC in any mode.",
    "meaning": "Not measurable from a PC. Field-test mode is a dialer code on the device.",
    "rel": "—",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "إشارة الشبكة والتسجيل واختبار مكالمة",
+   "card_ar": "اللاسلكي"
   },
   {
    "card": "Radios",
@@ -453,7 +525,9 @@
    "where": "Not measurable from a PC in any mode.",
    "meaning": "Developer services can set a simulated location; that is the opposite of reading the device's own fix.",
    "rel": "—",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "تحديد الموقع",
+   "card_ar": "اللاسلكي"
   },
   {
    "card": "SoC, RAM and performance",
@@ -465,7 +539,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Which chip and board this is. Map it to a marketing name in your own table.",
    "rel": "High",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "هوية المعالج والبورد",
+   "card_ar": "المعالج والذاكرة والأداء"
   },
   {
    "card": "SoC, RAM and performance",
@@ -477,7 +553,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Decides which of every other row applies. Read it first and gate the rest on it.",
    "rel": "High",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "بناء النظام",
+   "card_ar": "المعالج والذاكرة والأداء"
   },
   {
    "card": "SoC, RAM and performance",
@@ -489,7 +567,9 @@
    "where": "MobileGestalt over the relay is documented unavailable on iOS 17.4+. Test dvt device-information before promising it.",
    "meaning": "Not available on current iOS through the documented path. Test dvt device-information on a bench device before promising it.",
    "rel": "Low",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "حجم الذاكرة",
+   "card_ar": "المعالج والذاكرة والأداء"
   },
   {
    "card": "SoC, RAM and performance",
@@ -501,7 +581,9 @@
    "where": "No CPU sampling command in the current CLI; per-process energy and network stats only.",
    "meaning": "Per-process energy and traffic are real, and they are not a CPU benchmark.",
    "rel": "Low",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "حمل المعالج أو الجرافيك",
+   "card_ar": "المعالج والذاكرة والأداء"
   },
   {
    "card": "SoC, RAM and performance",
@@ -513,7 +595,9 @@
    "where": "Not measurable from a PC in any mode.",
    "meaning": "Not a PC measurement. If you want a performance card, it is a \"run this app and type the score\" card, or nothing.",
    "rel": "—",
-   "evidence": "—"
+   "evidence": "—",
+   "capability_ar": "نتيجة البنشمارك",
+   "card_ar": "المعالج والذاكرة والأداء"
   },
   {
    "card": "SoC, RAM and performance",
@@ -525,7 +609,9 @@
    "where": "Not measurable from a PC in any mode.",
    "meaning": "Battery temperature is the only thermal number you get, and it is the battery's, not the SoC's.",
    "rel": "—",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "حرارة الجهاز",
+   "card_ar": "المعالج والذاكرة والأداء"
   },
   {
    "card": "Sensors and buttons",
@@ -537,7 +623,9 @@
    "where": "Requires a device-side app (sensor-streaming projects). No PC-only path.",
    "meaning": "Not measurable from a PC. A companion app is the only route, and it is a second product.",
    "rel": "—",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "قراءات الحساسات",
+   "card_ar": "الحساسات والأزرار"
   },
   {
    "card": "Sensors and buttons",
@@ -549,7 +637,9 @@
    "where": "No iOS host path; factory Diags only.",
    "meaning": "Not measurable. A guided \"press each button and tell me which one does nothing\" checklist is the honest substitute.",
    "rel": "—",
-   "evidence": "C V"
+   "evidence": "C V",
+   "capability_ar": "اختبار الأزرار",
+   "card_ar": "الحساسات والأزرار"
   },
   {
    "card": "Sensors and buttons",
@@ -561,7 +651,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "The TrueDepth stack is instantiated. Does not mean Face ID unlocks.",
    "rel": "Med",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "وجود هاردوير بصمة الوش",
+   "card_ar": "الحساسات والأزرار"
   },
   {
    "card": "Sensors and buttons",
@@ -573,7 +665,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Same: presence, not function.",
    "rel": "Med",
-   "evidence": "X"
+   "evidence": "X",
+   "capability_ar": "وجود بصمة الإصبع",
+   "card_ar": "الحساسات والأزرار"
   },
   {
    "card": "Sensors and buttons",
@@ -585,7 +679,9 @@
    "where": "Runs on the phone, judged by a person. The PC cannot start it, read it, or score it.",
    "meaning": "The only functional biometric test. Human-started, device-judged.",
    "rel": "High",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "اختبار بصمة الوش",
+   "card_ar": "الحساسات والأزرار"
   },
   {
    "card": "Storage",
@@ -597,7 +693,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Real numbers from the storage service. The \"full storage\" case that starts most recovery jobs shows up here first.",
    "rel": "High",
-   "evidence": "C V"
+   "evidence": "C V",
+   "capability_ar": "المساحة الكلية والفاضية",
+   "card_ar": "التخزين"
   },
   {
    "card": "Storage",
@@ -609,7 +707,9 @@
    "where": "Paired + unlocked. Not measurable in: unpaired/locked screen, recovery, DFU, or Apple diagnostics mode.",
    "meaning": "Where the space went. Useful, and cheap.",
    "rel": "Med",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "مساحة التطبيقات والوسائط",
+   "card_ar": "التخزين"
   },
   {
    "card": "Storage",
@@ -621,7 +721,9 @@
    "where": "Query exists; returned structure undocumented. Raw evidence only.",
    "meaning": "Exists as a query; its returned structure is undocumented. Treat as raw evidence to inspect, not a number to show.",
    "rel": "Low",
-   "evidence": "V"
+   "evidence": "V",
+   "capability_ar": "مجموعة تشخيص الذاكرة",
+   "card_ar": "التخزين"
   },
   {
    "card": "Storage",
@@ -633,7 +735,9 @@
    "where": "Community single source; sysdiagnose pull is heavy and fails on iOS 26.4+ restored devices.",
    "meaning": "Community evidence. Pulling a sysdiagnose is a heavy operation with a privacy cost.",
    "rel": "Low",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "مصنّع الذاكرة",
+   "card_ar": "التخزين"
   },
   {
    "card": "Storage",
@@ -645,7 +749,19 @@
    "where": "Not measurable from a PC in any mode.",
    "meaning": "Not measurable. Only factory Diags and panic logs get near it.",
    "rel": "—",
-   "evidence": "C"
+   "evidence": "C",
+   "capability_ar": "الاستهلاك والبلوكات التالفة وكتابات العمر",
+   "card_ar": "التخزين"
   }
- ]
+ ],
+ "cards_ar": {
+  "Battery and charging": "البطارية والشحن",
+  "Display and touch": "الشاشة واللمس",
+  "Cameras": "الكاميرات",
+  "Audio and microphone": "الصوت والميكروفون",
+  "Radios": "اللاسلكي",
+  "SoC, RAM and performance": "المعالج والذاكرة والأداء",
+  "Sensors and buttons": "الحساسات والأزرار",
+  "Storage": "التخزين"
+ }
 }

@@ -38,6 +38,8 @@ with sync_playwright() as pw:
         crop.save('/downloads/%s.png' % name)
         split('/downloads/%s.png' % name, '/downloads/%s' % name, parts)
         print(name, '| mode', repr(mode), '| box', {k: round(v) for k, v in box.items()}, '| card px', crop.size)
+        print('  diagnostics page cards:', p.evaluate("()=>document.querySelectorAll('[data-view=diagnostics] .card').length"),
+              '| restore-error headings:', p.evaluate("()=>[...document.querySelectorAll('[data-view=diagnostics] h2')].filter(h=>h.textContent.includes('ошибок восстановления')).length"))
         print('  counts', {k: sum(c['counts'].get(k, 0) for c in payload['cards']) for k in ('measured', 'caveat', 'cannot', 'not-measurable', 'unknown-mode')})
         p.close()
     b.close()
