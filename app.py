@@ -32,6 +32,7 @@ import ramdisk
 import devicestate
 import session
 import report
+import diagnostics_matrix
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -1594,6 +1595,19 @@ class Studio:
         with self._lock:self._watch=reading
         self._read_details(root,reading['mode'])
         return reading
+
+    def diagnostics_matrix_view(self):
+        """The approved capability matrix, with each row's honest state in the mode we can see.
+
+        Nothing is measured here: a row says it was measured only when a read behind it actually
+        produced a value, and the rows the matrix marks as unmeasurable from a PC say that.
+        """
+        mode = ''
+        try:
+            mode, _pwnd = c.attached_state(self._paths['engine'], self.WATCH_PROBE_TIMEOUT)
+        except Exception:  # noqa: BLE001 - no reading is a state, not a crash
+            mode = ''
+        return diagnostics_matrix.view(mode)
 
     def report_build(self):
         """Write this phone's session folder and the report document beside it.

@@ -15406,6 +15406,96 @@
       "es": "Todavía no hay informe: genérelo primero en la página del dispositivo.",
       "pt": "Ainda não há relatório: gere-o primeiro na página do dispositivo.",
       "vi": "Chưa có báo cáo: hãy tạo trước ở trang thiết bị."
+    },
+    "Матрица возможностей": {
+      "ru": "Матрица возможностей",
+      "en": "Capability matrix",
+      "zh": "能力矩阵",
+      "ar": "مصفوفة القدرات",
+      "es": "Matriz de capacidades",
+      "pt": "Matriz de capacidades",
+      "vi": "Ma trận khả năng"
+    },
+    "Что можно измерить в текущем режиме, и что нельзя": {
+      "ru": "Что можно измерить в текущем режиме, и что нельзя",
+      "en": "What can be measured in the current mode, and what cannot",
+      "zh": "当前模式下能测什么，不能测什么",
+      "ar": "اللي ينفع يتقاس في الوضع الحالي، واللي ماينفعش",
+      "es": "Qué se puede medir en el modo actual y qué no",
+      "pt": "O que pode ser medido no modo atual e o que não pode",
+      "vi": "Đo được gì trong chế độ hiện tại và không đo được gì"
+    },
+    "Измерено": {
+      "ru": "Измерено",
+      "en": "Measured",
+      "zh": "已测量",
+      "ar": "متقرأ",
+      "es": "Medido",
+      "pt": "Medido",
+      "vi": "Đã đo"
+    },
+    "Измерено, с оговоркой": {
+      "ru": "Измерено, с оговоркой",
+      "en": "Measured, with a caveat",
+      "zh": "已测量，但有保留",
+      "ar": "متقرأ، بس بتحفظ",
+      "es": "Medido, con reserva",
+      "pt": "Medido, com ressalva",
+      "vi": "Đã đo, nhưng có lưu ý"
+    },
+    "В этом режиме не проверить": {
+      "ru": "В этом режиме не проверить",
+      "en": "Cannot be checked in this mode",
+      "zh": "此模式下无法检查",
+      "ar": "ماينفعش يتقاس في الوضع ده",
+      "es": "No se puede comprobar en este modo",
+      "pt": "Não dá para verificar neste modo",
+      "vi": "Không kiểm tra được ở chế độ này"
+    },
+    "С ПК не измерить ни в одном режиме": {
+      "ru": "С ПК не измерить ни в одном режиме",
+      "en": "Not measurable from a PC in any mode",
+      "zh": "任何模式下都无法从电脑测量",
+      "ar": "ماينفعش يتقاس من الكمبيوتر في أي وضع",
+      "es": "No se puede medir desde un PC en ningún modo",
+      "pt": "Não dá para medir do PC em nenhum modo",
+      "vi": "Không đo được từ PC ở chế độ nào"
+    },
+    "Режим не прочитан, поэтому строка не проверена": {
+      "ru": "Режим не прочитан, поэтому строка не проверена",
+      "en": "The mode was not read, so this row is unchecked",
+      "zh": "未读取模式，因此该行未检查",
+      "ar": "الوضع مش مقروء، فالسطر مااتأكدش",
+      "es": "No se leyó el modo, así que la fila no se comprobó",
+      "pt": "O modo não foi lido, então a linha não foi verificada",
+      "vi": "Chưa đọc được chế độ nên dòng này chưa kiểm"
+    },
+    "Строки цитируются формулировкой одобренной матрицы, без перевода": {
+      "ru": "Строки цитируются формулировкой одобренной матрицы, без перевода",
+      "en": "Rows are quoted in the approved matrix’s own wording, untranslated",
+      "zh": "各行按已批准矩阵的原文引用，未翻译",
+      "ar": "السطور منقولة بنص المصفوفة المعتمدة زي ما هي، من غير ترجمة",
+      "es": "Las filas se citan con la redacción de la matriz aprobada, sin traducir",
+      "pt": "As linhas são citadas com o texto da matriz aprovada, sem tradução",
+      "vi": "Các dòng được trích nguyên văn theo ma trận đã duyệt, không dịch"
+    },
+    "строк": {
+      "ru": "строк",
+      "en": "rows",
+      "zh": "行",
+      "ar": "سطر",
+      "es": "filas",
+      "pt": "linhas",
+      "vi": "dòng"
+    },
+    "Пока не прочитано": {
+      "ru": "Пока не прочитано",
+      "en": "Not read yet",
+      "zh": "尚未读取",
+      "ar": "لسه ماتقراش",
+      "es": "Aún no leído",
+      "pt": "Ainda não lido",
+      "vi": "Chưa đọc"
     }
   }
 }
