@@ -15082,6 +15082,321 @@
       "es": "Actualización del firmware de Stockholm (NFC)",
       "pt": "Atualização do firmware do Stockholm (NFC)",
       "vi": "Cập nhật firmware Stockholm (NFC)"
+    },
+    "RAM disk": {
+      "ru": "RAM disk",
+      "en": "RAM disk",
+      "zh": "RAM 磁盘",
+      "ar": "RAM disk",
+      "es": "RAM disk",
+      "pt": "RAM disk",
+      "vi": "RAM disk"
+    },
+    "Что умеет RAM disk по семействам чипов": {
+      "ru": "Что умеет RAM disk по семействам чипов",
+      "en": "What a RAM disk can do, by chip family",
+      "zh": "按芯片系列，RAM 磁盘能做什么",
+      "ar": "RAM disk بيعمل إيه حسب عائلة الشريحة",
+      "es": "Qué puede hacer un RAM disk, por familia de chip",
+      "pt": "O que um RAM disk pode fazer, por família de chip",
+      "vi": "RAM disk làm được gì theo họ chip"
+    },
+    "Прочитать состояние телефона": {
+      "ru": "Прочитать состояние телефона",
+      "en": "Read the phone state",
+      "zh": "读取手机状态",
+      "ar": "اقرا حالة التليفون",
+      "es": "Leer el estado del teléfono",
+      "pt": "Ler o estado do telefone",
+      "vi": "Đọc trạng thái điện thoại"
+    },
+    "Что нужно": {
+      "ru": "Что нужно",
+      "en": "What it needs",
+      "zh": "需要什么",
+      "ar": "اللي محتاجينه",
+      "es": "Qué necesita",
+      "pt": "O que precisa",
+      "vi": "Cần gì"
+    },
+    "Планируется": {
+      "ru": "Планируется",
+      "en": "Planned",
+      "zh": "计划中",
+      "ar": "مخطط",
+      "es": "Planeado",
+      "pt": "Planeado",
+      "vi": "Đang lên kế hoạch"
+    },
+    "Ждёт": {
+      "ru": "Ждёт",
+      "en": "Waiting",
+      "zh": "等待中",
+      "ar": "مستني",
+      "es": "En espera",
+      "pt": "Aguardando",
+      "vi": "Đang chờ"
+    },
+    "USB PID": {
+      "ru": "USB PID",
+      "en": "USB PID",
+      "zh": "USB PID",
+      "ar": "USB PID",
+      "es": "USB PID",
+      "pt": "USB PID",
+      "vi": "USB PID"
+    },
+    "Слово режима от загрузчика": {
+      "ru": "Слово режима от загрузчика",
+      "en": "The mode word the bootloader printed",
+      "zh": "引导程序打印的模式词",
+      "ar": "كلمة الوضع زي ما البوت لودر طبعها",
+      "es": "La palabra de modo que imprimió el cargador",
+      "pt": "A palavra de modo que o bootloader imprimiu",
+      "vi": "Từ chế độ mà bootloader in ra"
+    },
+    "Объявлен pwned": {
+      "ru": "Объявлен pwned",
+      "en": "Announced pwned",
+      "zh": "是否声明 pwned",
+      "ar": "بيعلن pwned",
+      "es": "Declara pwned",
+      "pt": "Declara pwned",
+      "vi": "Có báo pwned"
+    },
+    "Да, устройство объявило: {marker}": {
+      "ru": "Да, устройство объявило: {marker}",
+      "en": "Yes, the device announced: {marker}",
+      "zh": "是，设备声明：{marker}",
+      "ar": "أيوه، الجهاز أعلن: {marker}",
+      "es": "Sí, el dispositivo declaró: {marker}",
+      "pt": "Sim, o aparelho declarou: {marker}",
+      "vi": "Có, thiết bị báo: {marker}"
+    },
+    "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.": {
+      "ru": "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.",
+      "en": "No, the device did not say. That does not mean it is not opened: it means it is silent.",
+      "zh": "没有，设备没有说明。这不表示它没被打开，只表示它没有说话。",
+      "ar": "لأ، الجهاز ماقالش. ده مش معناه إنه مش مفتوح، ده معناه إنه ساكت.",
+      "es": "No, el dispositivo no lo dijo. Eso no significa que no esté abierto: significa que calla.",
+      "pt": "Não, o aparelho não disse. Isso não significa que não esteja aberto: significa que ele está calado.",
+      "vi": "Không, thiết bị không nói. Điều đó không có nghĩa là nó chưa mở: nghĩa là nó im lặng."
+    },
+    "Модель по идентификатору": {
+      "ru": "Модель по идентификатору",
+      "en": "Model from the identifier",
+      "zh": "按标识符的型号",
+      "ar": "الموديل من المعرّف",
+      "es": "Modelo según el identificador",
+      "pt": "Modelo pelo identificador",
+      "vi": "Model theo mã định danh"
+    },
+    "неизвестно": {
+      "ru": "неизвестно",
+      "en": "unknown",
+      "zh": "未知",
+      "ar": "مش معروف",
+      "es": "desconocido",
+      "pt": "desconhecido",
+      "vi": "không rõ"
+    },
+    "Извлечь образ восстановления из IPSW": {
+      "ru": "Извлечь образ восстановления из IPSW",
+      "en": "Extract the restore image from the IPSW",
+      "zh": "从 IPSW 提取恢复镜像",
+      "ar": "طلّع صورة الاستعادة من IPSW",
+      "es": "Extraer la imagen de restauración del IPSW",
+      "pt": "Extrair a imagem de restauração do IPSW",
+      "vi": "Trích xuất ảnh khôi phục từ IPSW"
+    },
+    "Файл IPSW не выбран: выберите его на странице прошивки.": {
+      "ru": "Файл IPSW не выбран: выберите его на странице прошивки.",
+      "en": "No IPSW chosen: pick one on the firmware page.",
+      "zh": "未选择 IPSW：请在固件页面选择。",
+      "ar": "مفيش IPSW متختار: اختاره من صفحة الفلاشة.",
+      "es": "No hay IPSW elegido: elígelo en la página de firmware.",
+      "pt": "Nenhum IPSW escolhido: escolha na página de firmware.",
+      "vi": "Chưa chọn IPSW: chọn ở trang firmware."
+    },
+    "Не удалось прочитать состояние: {why}": {
+      "ru": "Не удалось прочитать состояние: {why}",
+      "en": "Could not read the state: {why}",
+      "zh": "无法读取状态：{why}",
+      "ar": "مقدرناش نقرا الحالة: {why}",
+      "es": "No se pudo leer el estado: {why}",
+      "pt": "Não foi possível ler o estado: {why}",
+      "vi": "Không đọc được trạng thái: {why}"
+    },
+    "Донгл оставляет телефон в состоянии, которое принимает неподписанный образ, затем обычный USB.": {
+      "ru": "Донгл оставляет телефон в состоянии, которое принимает неподписанный образ, затем обычный USB.",
+      "en": "The dongle leaves the phone in a state that accepts an unsigned image, then ordinary USB.",
+      "zh": "加密狗把手机留在接受未签名镜像的状态，然后走普通 USB。",
+      "ar": "الدونجل بيسيب التليفون في وضع بيقبل صورة غير موقّعة، وبعد كده USB عادي.",
+      "es": "El dongle deja el teléfono en un estado que acepta una imagen sin firmar, luego USB normal.",
+      "pt": "O dongle deixa o telefone num estado que aceita uma imagem não assinada, depois USB normal.",
+      "vi": "Dongle để điện thoại ở trạng thái nhận ảnh không ký, sau đó USB thường."
+    },
+    "Кабель pico2. Без кабеля способа нет.": {
+      "ru": "Кабель pico2. Без кабеля способа нет.",
+      "en": "The pico2 cable. Without it there is no way.",
+      "zh": "pico2 线缆。没有线缆就没有办法。",
+      "ar": "كابل pico2. من غير الكابل مفيش طريقة.",
+      "es": "El cable pico2. Sin él no hay forma.",
+      "pt": "O cabo pico2. Sem ele não há caminho.",
+      "vi": "Cáp pico2. Không có cáp thì không có cách."
+    },
+    "Известного способа нет. Так и написано, а не спрятано.": {
+      "ru": "Известного способа нет. Так и написано, а не спрятано.",
+      "en": "No known way. Written as it is, not hidden.",
+      "zh": "没有已知方法。就这么写着，没有隐藏。",
+      "ar": "مفيش طريقة معروفة. مكتوبة كده، مش مخفية.",
+      "es": "No hay forma conocida. Escrito así, no escondido.",
+      "pt": "Não há caminho conhecido. Escrito assim, não escondido.",
+      "vi": "Không có cách đã biết. Ghi đúng như vậy, không giấu."
+    },
+    "اتفاق 16 ديسمبر (RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1": {
+      "ru": "اتفاق 16 ديسمبر (RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
+      "en": "Agreement of 16 December (RAM disk), written in docs/ram-disk-design.ar.md §1",
+      "zh": "12 月 16 日的约定（RAM 磁盘），写在 docs/ram-disk-design.ar.md §1",
+      "ar": "اتفاق 16 ديسمبر (RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
+      "es": "Acuerdo del 16 de diciembre (RAM disk), escrito en docs/ram-disk-design.ar.md §1",
+      "pt": "Acordo de 16 de dezembro (RAM disk), escrito em docs/ram-disk-design.ar.md §1",
+      "vi": "Thỏa thuận ngày 16 tháng 12 (RAM disk), ghi trong docs/ram-disk-design.ar.md §1"
+    },
+    "Образ восстановления извлечён из IPSW.": {
+      "ru": "Образ восстановления извлечён из IPSW.",
+      "en": "The restore image was taken out of the IPSW.",
+      "zh": "恢复镜像已从 IPSW 提取。",
+      "ar": "صورة الاستعادة اتطلعت من IPSW.",
+      "es": "La imagen de restauración se extrajo del IPSW.",
+      "pt": "A imagem de restauração foi extraída do IPSW.",
+      "vi": "Đã trích xuất ảnh khôi phục từ IPSW."
+    },
+    "Это не IPSW: файл не читается как zip-архив.": {
+      "ru": "Это не IPSW: файл не читается как zip-архив.",
+      "en": "This is not an IPSW: the file does not read as a zip archive.",
+      "zh": "这不是 IPSW：文件无法作为 zip 读取。",
+      "ar": "ده مش IPSW: الملف مش مقروء كأرشيف zip.",
+      "es": "Esto no es un IPSW: el archivo no se lee como zip.",
+      "pt": "Isto não é um IPSW: o arquivo não é lido como zip.",
+      "vi": "Đây không phải IPSW: tệp không đọc được như zip."
+    },
+    "В архиве нет BuildManifest.plist, поэтому взять из него нечего.": {
+      "ru": "В архиве нет BuildManifest.plist, поэтому взять из него нечего.",
+      "en": "There is no BuildManifest.plist in the archive, so there is nothing to read.",
+      "zh": "压缩包里没有 BuildManifest.plist，所以没东西可读。",
+      "ar": "مفيش BuildManifest.plist جوه الأرشيف، فمفيش حاجة نقراها.",
+      "es": "No hay BuildManifest.plist en el archivo, así que no hay nada que leer.",
+      "pt": "Não há BuildManifest.plist no arquivo, então não há o que ler.",
+      "vi": "Không có BuildManifest.plist trong tệp nén nên không có gì để đọc."
+    },
+    "В BuildManifest нет записи об образе восстановления. Ключи, которые в нём есть: {keys}.": {
+      "ru": "В BuildManifest нет записи об образе восстановления. Ключи, которые в нём есть: {keys}.",
+      "en": "BuildManifest has no restore image entry. The keys it does have: {keys}.",
+      "zh": "BuildManifest 里没有恢复镜像条目。它有的键：{keys}。",
+      "ar": "BuildManifest مفيهوش صف لصورة الاستعادة. المفاتيح اللي فيه: {keys}.",
+      "es": "BuildManifest no tiene entrada de imagen de restauración. Las claves que tiene: {keys}.",
+      "pt": "BuildManifest não tem entrada de imagem de restauração. As chaves que tem: {keys}.",
+      "vi": "BuildManifest không có mục ảnh khôi phục. Các khóa nó có: {keys}."
+    },
+    "BuildManifest называет {path}, но такого файла в архиве нет.": {
+      "ru": "BuildManifest называет {path}, но такого файла в архиве нет.",
+      "en": "BuildManifest names {path}, but there is no such file in the archive.",
+      "zh": "BuildManifest 指定了 {path}，但压缩包里没有这个文件。",
+      "ar": "BuildManifest بيقول {path}، بس الملف ده مش موجود في الأرشيف.",
+      "es": "BuildManifest nombra {path}, pero ese archivo no está en el paquete.",
+      "pt": "BuildManifest nomeia {path}, mas esse arquivo não está no pacote.",
+      "vi": "BuildManifest ghi {path}, nhưng không có tệp đó trong gói."
+    },
+    "Хеш не совпал: в BuildManifest {expected}, у файла {actual}. Файл не записан.": {
+      "ru": "Хеш не совпал: в BuildManifest {expected}, у файла {actual}. Файл не записан.",
+      "en": "The hash does not match: BuildManifest says {expected}, the file is {actual}. Nothing was written.",
+      "zh": "哈希不匹配：BuildManifest 为 {expected}，文件为 {actual}。未写入任何文件。",
+      "ar": "الهاش مش مطابق: BuildManifest بيقول {expected}، والملف {actual}. مفيش حاجة اتكتبت.",
+      "es": "El hash no coincide: BuildManifest dice {expected}, el archivo es {actual}. No se escribió nada.",
+      "pt": "O hash não confere: BuildManifest diz {expected}, o arquivo é {actual}. Nada foi escrito.",
+      "vi": "Hash không khớp: BuildManifest ghi {expected}, tệp là {actual}. Không ghi gì cả."
+    },
+    "В BuildManifest нет хеша для этого образа, поэтому проверить его нечем: файл записан без проверки.": {
+      "ru": "В BuildManifest нет хеша для этого образа, поэтому проверить его нечем: файл записан без проверки.",
+      "en": "BuildManifest has no hash for this image, so there is nothing to check it against: the file was written unchecked.",
+      "zh": "BuildManifest 没有这个镜像的哈希，因此无法校验：文件已写入但未校验。",
+      "ar": "BuildManifest مفيهوش هاش للصورة دي، فمفيش حاجة نتحقق بيها: الملف اتكتب من غير تحقق.",
+      "es": "BuildManifest no tiene hash para esta imagen, así que no hay con qué comprobarla: el archivo se escribió sin comprobar.",
+      "pt": "BuildManifest não tem hash para esta imagem, então não há com o que conferir: o arquivo foi gravado sem conferência.",
+      "vi": "BuildManifest không có hash cho ảnh này nên không có gì để đối chiếu: tệp được ghi mà không kiểm tra."
+    },
+    "Архив не читается: {why}.": {
+      "ru": "Архив не читается: {why}.",
+      "en": "The archive does not read: {why}.",
+      "zh": "压缩包无法读取：{why}。",
+      "ar": "الأرشيف مش مقروء: {why}.",
+      "es": "El paquete no se lee: {why}.",
+      "pt": "O pacote não é lido: {why}.",
+      "vi": "Không đọc được gói: {why}."
+    },
+    "RAM disk: не прочитано": {
+      "ru": "RAM disk: не прочитано",
+      "en": "RAM disk: not read",
+      "zh": "RAM 磁盘：未读取",
+      "ar": "RAM disk: مش متقرأ",
+      "es": "RAM disk: sin leer",
+      "pt": "RAM disk: não lido",
+      "vi": "RAM disk: chưa đọc"
+    },
+    "RAM disk: телефон в загрузчике": {
+      "ru": "RAM disk: телефон в загрузчике",
+      "en": "RAM disk: the phone is in the bootloader",
+      "zh": "RAM 磁盘：手机在引导程序里",
+      "ar": "RAM disk: التليفون في البوت لودر",
+      "es": "RAM disk: el teléfono está en el cargador",
+      "pt": "RAM disk: o telefone está no bootloader",
+      "vi": "RAM disk: điện thoại đang ở bootloader"
+    },
+    "RAM disk: телефона нет": {
+      "ru": "RAM disk: телефона нет",
+      "en": "RAM disk: no phone",
+      "zh": "RAM 磁盘：没有手机",
+      "ar": "RAM disk: مفيش تليفون",
+      "es": "RAM disk: no hay teléfono",
+      "pt": "RAM disk: sem telefone",
+      "vi": "RAM disk: không có điện thoại"
+    },
+    "RAM disk: телефон загружен": {
+      "ru": "RAM disk: телефон загружен",
+      "en": "RAM disk: the phone is booted",
+      "zh": "RAM 磁盘：手机已启动",
+      "ar": "RAM disk: التليفون شغال",
+      "es": "RAM disk: el teléfono está arrancado",
+      "pt": "RAM disk: o telefone está ligado",
+      "vi": "RAM disk: điện thoại đã khởi động"
+    },
+    "A14 и новее": {
+      "ru": "A14 и новее",
+      "en": "A14 and newer",
+      "zh": "A14 及更新",
+      "ar": "A14 وأحدث",
+      "es": "A14 y posteriores",
+      "pt": "A14 e mais novos",
+      "vi": "A14 trở lên"
+    },
+    "A5 – A11": {
+      "ru": "A5 – A11",
+      "en": "A5 – A11",
+      "zh": "A5 – A11",
+      "ar": "A5 – A11",
+      "es": "A5 – A11",
+      "pt": "A5 – A11",
+      "vi": "A5 – A11"
+    },
+    "A12 / A13": {
+      "ru": "A12 / A13",
+      "en": "A12 / A13",
+      "zh": "A12 / A13",
+      "ar": "A12 / A13",
+      "es": "A12 / A13",
+      "pt": "A12 / A13",
+      "vi": "A12 / A13"
     }
   }
 }

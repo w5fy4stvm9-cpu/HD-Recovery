@@ -28,6 +28,8 @@ import panicread
 import serialport
 import iboot
 import syslogrelay
+import ramdisk
+import devicestate
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -1590,6 +1592,35 @@ class Studio:
         with self._lock:self._watch=reading
         self._read_details(root,reading['mode'])
         return reading
+
+    def ramdisk_state(self):
+        """What the phone says about itself, and what each chip family can do. Reads only.
+
+        Nothing here boots anything or sends anything to the phone: the state is whatever the
+        bootloader printed, and a value the phone did not print comes back as unknown.
+        """
+        root = self._paths['engine']
+        if not (Path(root) / 'deps/bin/irecovery.exe').is_file():
+            state = devicestate.from_reading('noengine')
+        else:
+            try:
+                mode, pwnd = c.attached_state(root, self.WATCH_PROBE_TIMEOUT)
+                fields = {}
+                if mode in ('recovery', 'wtf', 'dfu', 'portdfu'):
+                    fields = (x.recovery_details(root) or {}).get('fields') or {}
+                state = devicestate.from_reading(mode, pwnd, fields)
+            except Exception as error:  # noqa: BLE001 - the card names the fault
+                state = devicestate.read('', error=str(error)[:300])
+        return {'capabilities': ramdisk.capabilities(), 'state': state,
+                'rows': devicestate.rows(state), 'section': ramdisk.section(state)}
+
+    def ramdisk_extract(self):
+        """Take the restore image out of the IPSW the technician chose on the firmware page."""
+        path = self._paths.get('ipsw') or ''
+        if not path:
+            return {'ok': False, 'reason': 'no-ipsw',
+                    'message': 'Файл IPSW не выбран: выберите его на странице прошивки.'}
+        return ramdisk.extract(path, Path(path).parent / 'ramdisk')
 
     def _read_details(self,root,mode):
         """Read the phone's identity once per phone and mode, never on every tick.
