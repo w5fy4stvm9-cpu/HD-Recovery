@@ -15083,24 +15083,6 @@
       "pt": "Atualização do firmware do Stockholm (NFC)",
       "vi": "Cập nhật firmware Stockholm (NFC)"
     },
-    "RAM disk": {
-      "ru": "RAM disk",
-      "en": "RAM disk",
-      "zh": "RAM 磁盘",
-      "ar": "RAM disk",
-      "es": "RAM disk",
-      "pt": "RAM disk",
-      "vi": "RAM disk"
-    },
-    "Что умеет RAM disk по семействам чипов": {
-      "ru": "Что умеет RAM disk по семействам чипов",
-      "en": "What a RAM disk can do, by chip family",
-      "zh": "按芯片系列，RAM 磁盘能做什么",
-      "ar": "RAM disk بيعمل إيه حسب عائلة الشريحة",
-      "es": "Qué puede hacer un RAM disk, por familia de chip",
-      "pt": "O que um RAM disk pode fazer, por família de chip",
-      "vi": "RAM disk làm được gì theo họ chip"
-    },
     "Прочитать состояние телефона": {
       "ru": "Прочитать состояние телефона",
       "en": "Read the phone state",
@@ -15254,15 +15236,6 @@
       "pt": "Não há caminho conhecido. Escrito assim, não escondido.",
       "vi": "Không có cách đã biết. Ghi đúng như vậy, không giấu."
     },
-    "اتفاق 16 ديسمبر (RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1": {
-      "ru": "اتفاق 16 ديسمبر (RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
-      "en": "Agreement of 16 December (RAM disk), written in docs/ram-disk-design.ar.md §1",
-      "zh": "12 月 16 日的约定（RAM 磁盘），写在 docs/ram-disk-design.ar.md §1",
-      "ar": "اتفاق 16 ديسمبر (RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
-      "es": "Acuerdo del 16 de diciembre (RAM disk), escrito en docs/ram-disk-design.ar.md §1",
-      "pt": "Acordo de 16 de dezembro (RAM disk), escrito em docs/ram-disk-design.ar.md §1",
-      "vi": "Thỏa thuận ngày 16 tháng 12 (RAM disk), ghi trong docs/ram-disk-design.ar.md §1"
-    },
     "Образ восстановления извлечён из IPSW.": {
       "ru": "Образ восстановления извлечён из IPSW.",
       "en": "The restore image was taken out of the IPSW.",
@@ -15334,42 +15307,6 @@
       "es": "El paquete no se lee: {why}.",
       "pt": "O pacote não é lido: {why}.",
       "vi": "Không đọc được gói: {why}."
-    },
-    "RAM disk: не прочитано": {
-      "ru": "RAM disk: не прочитано",
-      "en": "RAM disk: not read",
-      "zh": "RAM 磁盘：未读取",
-      "ar": "RAM disk: مش متقرأ",
-      "es": "RAM disk: sin leer",
-      "pt": "RAM disk: não lido",
-      "vi": "RAM disk: chưa đọc"
-    },
-    "RAM disk: телефон в загрузчике": {
-      "ru": "RAM disk: телефон в загрузчике",
-      "en": "RAM disk: the phone is in the bootloader",
-      "zh": "RAM 磁盘：手机在引导程序里",
-      "ar": "RAM disk: التليفون في البوت لودر",
-      "es": "RAM disk: el teléfono está en el cargador",
-      "pt": "RAM disk: o telefone está no bootloader",
-      "vi": "RAM disk: điện thoại đang ở bootloader"
-    },
-    "RAM disk: телефона нет": {
-      "ru": "RAM disk: телефона нет",
-      "en": "RAM disk: no phone",
-      "zh": "RAM 磁盘：没有手机",
-      "ar": "RAM disk: مفيش تليفون",
-      "es": "RAM disk: no hay teléfono",
-      "pt": "RAM disk: sem telefone",
-      "vi": "RAM disk: không có điện thoại"
-    },
-    "RAM disk: телефон загружен": {
-      "ru": "RAM disk: телефон загружен",
-      "en": "RAM disk: the phone is booted",
-      "zh": "RAM 磁盘：手机已启动",
-      "ar": "RAM disk: التليفون شغال",
-      "es": "RAM disk: el teléfono está arrancado",
-      "pt": "RAM disk: o telefone está ligado",
-      "vi": "RAM disk: điện thoại đã khởi động"
     },
     "A14 и новее": {
       "ru": "A14 и новее",
@@ -15622,6 +15559,69 @@
       "es": "O sea que iOS no ejecuta la comprobación en este modelo: \"no verificado\", no \"fallido\".",
       "pt": "Ou seja, o iOS não executa a verificação neste modelo: \"não verificado\", não \"falhou\".",
       "vi": "Nghĩa là iOS không chạy kiểm tra trên model này: \"chưa xác minh\", không phải \"thất bại\"."
+    },
+    "Boot RAM disk": {
+      "ru": "Boot RAM disk",
+      "en": "Boot RAM disk",
+      "zh": "Boot RAM disk",
+      "ar": "Boot RAM disk",
+      "es": "Boot RAM disk",
+      "pt": "Boot RAM disk",
+      "vi": "Boot RAM disk"
+    },
+    "Что умеет Boot RAM disk по семействам чипов": {
+      "ru": "Что умеет Boot RAM disk по семействам чипов",
+      "en": "What a Boot RAM disk can do, by chip family",
+      "zh": "Boot RAM disk 按芯片系列能做什么",
+      "ar": "Boot RAM disk بيعمل إيه حسب عائلة الشريحة",
+      "es": "Qué puede hacer un Boot RAM disk, por familia de chip",
+      "pt": "O que um Boot RAM disk pode fazer, por família de chip",
+      "vi": "Boot RAM disk làm được gì theo họ chip"
+    },
+    "Boot RAM disk: не прочитано": {
+      "ru": "Boot RAM disk: не прочитано",
+      "en": "Boot RAM disk: not read",
+      "zh": "Boot RAM disk：未读取",
+      "ar": "Boot RAM disk: مش متقرأ",
+      "es": "Boot RAM disk: sin leer",
+      "pt": "Boot RAM disk: não lido",
+      "vi": "Boot RAM disk: chưa đọc"
+    },
+    "Boot RAM disk: телефон в загрузчике": {
+      "ru": "Boot RAM disk: телефон в загрузчике",
+      "en": "Boot RAM disk: the phone is in the bootloader",
+      "zh": "Boot RAM disk：手机在引导程序里",
+      "ar": "Boot RAM disk: التليفون في البوت لودر",
+      "es": "Boot RAM disk: el teléfono está en el cargador",
+      "pt": "Boot RAM disk: o telefone está no bootloader",
+      "vi": "Boot RAM disk: điện thoại đang ở bootloader"
+    },
+    "Boot RAM disk: телефона нет": {
+      "ru": "Boot RAM disk: телефона нет",
+      "en": "Boot RAM disk: no phone",
+      "zh": "Boot RAM disk：没有手机",
+      "ar": "Boot RAM disk: مفيش تليفون",
+      "es": "Boot RAM disk: no hay teléfono",
+      "pt": "Boot RAM disk: sem telefone",
+      "vi": "Boot RAM disk: không có điện thoại"
+    },
+    "Boot RAM disk: телефон загружен": {
+      "ru": "Boot RAM disk: телефон загружен",
+      "en": "Boot RAM disk: the phone is booted",
+      "zh": "Boot RAM disk：手机已启动",
+      "ar": "Boot RAM disk: التليفون شغال",
+      "es": "Boot RAM disk: el teléfono está arrancado",
+      "pt": "Boot RAM disk: o telefone está ligado",
+      "vi": "Boot RAM disk: điện thoại đã khởi động"
+    },
+    "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1": {
+      "ru": "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
+      "en": "Agreement of 16 December (Boot RAM disk), written in docs/ram-disk-design.ar.md §1",
+      "zh": "12 月 16 日的约定（RAM 磁盘），写在 docs/ram-disk-design.ar.md §1",
+      "ar": "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
+      "es": "Acuerdo del 16 de diciembre (Boot RAM disk), escrito en docs/ram-disk-design.ar.md §1",
+      "pt": "Acordo de 16 de dezembro (Boot RAM disk), escrito em docs/ram-disk-design.ar.md §1",
+      "vi": "Thỏa thuận ngày 16 tháng 12 (Boot RAM disk), ghi trong docs/ram-disk-design.ar.md §1"
     }
   }
 }

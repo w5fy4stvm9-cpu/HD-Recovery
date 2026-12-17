@@ -114,6 +114,7 @@ class TestReportSection(unittest.TestCase):
         self.assertTrue(section['sources'])
 
     def test_a_device_in_the_bootloader_and_an_absent_one_read_differently(self):
+        self.assertEqual(ramdisk.section(None)['head'], 'Boot RAM disk')
         self.assertEqual(ramdisk.section({'mode': 'dfu'})['answer'], 'device-in-bootloader')
         self.assertEqual(ramdisk.section({'mode': 'absent'})['answer'], 'no-device')
 

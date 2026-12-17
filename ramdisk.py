@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 DOC = 'docs/ram-disk-design.ar.md'
-AGREEMENT = 'اتفاق 16 ديسمبر (RAM disk)، ومكتوب في %s §1' % DOC
+AGREEMENT = 'اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في %s §1' % DOC
 
 # (family, state, needs, source). state: 'planned' is buildable in phase A and B for that
 # family; 'blocked' waits on something outside the app; 'unknown' is not known at all.
@@ -38,7 +38,7 @@ CAPABILITY = (
 RAMDISK_KEYS = ('RestoreRamDisk', 'RestoreSEP', 'RestoreTrustCache')
 
 LABELS = {
-    'head': 'RAM disk',
+    'head': 'Boot RAM disk',
     'family': 'Семейство',
     'state': 'Состояние',
     'needs': 'Что нужно',
@@ -142,7 +142,7 @@ def extract(ipsw, out_dir, product_type=''):
 
 
 def section(state=None):
-    """The rows the combined report prints for the RAM disk, and what it says about this phone.
+    """The rows the combined report prints for the Boot RAM disk, and what it says about this phone.
 
     The report builder is not built yet; this is the section it will print, so the wording and
     the refusal live in one place instead of being written a second time later.
@@ -157,5 +157,5 @@ def section(state=None):
         answer = 'no-device'
     else:
         answer = 'booted'
-    return {'rows': rows, 'answer': answer,
+    return {'head': LABELS['head'], 'rows': rows, 'answer': answer,
             'sources': [AGREEMENT]}
