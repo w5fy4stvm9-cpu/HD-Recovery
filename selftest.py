@@ -3,6 +3,7 @@ import json, os, plistlib, tempfile, traceback
 from pathlib import Path
 import core as c
 import extensions as x
+import resources
 
 SYNTHETIC = '''Software payload version: 24B156
 ECID: 0x123456
@@ -19,29 +20,16 @@ def run_selftest(output: Path):
     try:
         from app import Studio, LANGUAGES, AGREEMENT_VERSION
         s=Studio()
-        # Every table is named by the module that opens it, so a new one cannot be left out
-        # of the packaged exe: a hand-written list is exactly how device_names.json,
-        # device_ids.json, chip_names.json and iboot_codes.json came to be missing while the
-        # self-test stayed green, and every name and iBoot code answered "not in any table".
-        import devicenames, devicetable, iboot, errorcodes, logcheck, panicsensors, panic_terms, i18n
-        resources=[('ui.html',c.BASE/'ui.html'),('translations.json',i18n.CATALOG),
-                   ('release_config.json',c.BASE/'release_config.json'),('build_engine.sh',c.BASE/'build_engine.sh'),
-                   ('README.md',c.BASE/'README.md'),('agreement.txt',c.BASE/'agreement.txt'),
-                   ('agreement.en.txt',c.BASE/'agreement.en.txt'),('agreement.zh.txt',c.BASE/'agreement.zh.txt'),
-                   ('agreement.ar.txt',c.BASE/'agreement.ar.txt'),
-                   ('device_names.json',devicenames.TABLE),('device_ids.json',devicetable.DATA),
-                   ('chip_names.json',devicetable.NAMES),('iboot_codes.json',iboot.DATA),
-                   ('error_codes.json',errorcodes.DATA),('checkpoints.json',logcheck.DATA),
-                   ('panic_sensors.json',panicsensors.DATA),('panic_sensors_i18n.json',panic_terms.TERMS)]
-        for name,path in resources:
-            # A missing file must read as a sentence in the report, not as a traceback from
-            # stat(): this is the check that exists to say a table did not ship.
-            try:
-                size=Path(path).stat().st_size
-            except OSError:
-                size=0
-            c.require(size>0,'Missing resource: '+name)
-        report['checks']['resources']=True
+        # Every file the app opens at runtime is named once, in resources.py, and this walks
+        # that list inside the packaged exe. A hand-written list here is exactly how
+        # data/nand_lookup.json came to be missing from 1.21.0 while the self-test stayed
+        # green, and before it data/panic_reference.json, its corrections and
+        # iboot_panic_reference.json.
+        gaps=resources.missing()
+        # A missing file must read as a sentence in the report, not as a traceback from
+        # stat(): this is the check that exists to say a table did not ship.
+        c.require(not gaps,'Missing resource: '+', '.join('%s (%s)'%(name,path) for name,path in gaps))
+        report['checks']['resources']=len(resources.files())
         import errorcodes, logcheck
         c.require(bool(errorcodes.lookup('4013','en')['codes']),'Error code data does not answer')
         report['checks']['error_codes']=True

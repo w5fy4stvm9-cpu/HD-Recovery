@@ -13547,6 +13547,14 @@
       "pt": "Nenhuma regra descreve esta forma: não é possível estabelecer a capacidade.",
       "vi": "Không quy tắc nào mô tả dạng này: không thể xác định dung lượng."
     },
+    "Файл данных отсутствует в этой установке или не читается: {path}. Переустановите программу официальным установщиком.": {
+      "en": "The data file is missing from this installation or cannot be read: {path}. Reinstall the program with the official installer.",
+      "zh": "此安装中缺少数据文件或无法读取：{path}。请使用官方安装程序重新安装。",
+      "ar": "ملف البيانات غير موجود في هذا التثبيت أو لا يمكن قراءته: {path}. أعد تثبيت البرنامج باستخدام المثبّت الرسمي.",
+      "es": "Falta el archivo de datos en esta instalación o no se puede leer: {path}. Reinstale el programa con el instalador oficial.",
+      "pt": "O arquivo de dados está ausente desta instalação ou não pode ser lido: {path}. Reinstale o programa com o instalador oficial.",
+      "vi": "Tệp dữ liệu không có trong bản cài này hoặc không đọc được: {path}. Hãy cài lại chương trình bằng bộ cài chính thức."
+    },
     "Код этого семейства есть в записи, но такой строки в таблице нет: ёмкость не установлена.": {
       "en": "This family is in the record, but that row is not in its table: the capacity is not established.",
       "ar": "هذه العائلة موجودة في السجل، لكن هذا الصف ليس في جدولها: السعة غير محددة.",

@@ -6,6 +6,7 @@ Where a family cannot be read from the code, the answer comes from a table row t
 its own source. Where neither covers the code, the answer is that the capacity cannot be
 established, with the reason: a capacity is never interpolated to fill a gap.
 """
+import bisect
 import json
 import re
 from pathlib import Path
@@ -56,11 +57,114 @@ NO_RULE = 'Этот образец не описан ни одним прави�
 NOT_IN_TABLE = 'Код этого семейства есть в записи, но такой строки в таблице нет: ёмкость не установлена.'
 FAMILY_DOC = 'Источник — семейный даташит {doc}: он покрывает семейство, а не только этот код.'
 NOT_CONFIRMED = 'Код найден в записи, но его ёмкость не подтверждена публичным источником, поэтому ответа нет.'
+# The record is data that ships beside the code. 1.21.0 was published without it, and every
+# read answered with a traceback from a _MEI... path; the page now says this instead, with the
+# path it looked in, because that is the one thing a technician can act on.
+MISSING_DATA = ('Файл данных отсутствует в этой установке или не читается: {path}. '
+                'Переустановите программу официальным установщиком.')
 
 
 def _load():
 
     return json.loads(DATA.read_text(encoding='utf-8'))
+
+
+def available():
+    """Whether the record this page reads is installed beside the code."""
+    try:
+        return DATA.is_file() and DATA.stat().st_size > 0
+    except OSError:
+        return False
+
+
+_INDEX = {}
+
+
+def _index():
+    """Every part number the record holds, in one sorted list, built once.
+
+    The field asks on every keystroke. Reading 70 KB of JSON per keystroke would make the
+    list lag on a bench laptop, so the parse happens once and the answer is a slice of a
+    sorted list: a prefix search is a bisect and the run that follows it, never a full scan
+    of the record per character typed.
+    """
+    key = str(DATA)
+    cached = _INDEX.get(key)
+    if cached is not None:
+        return cached
+    data = _load()
+    rows = []
+    for row in data.get('codes') or []:
+        code = (row.get('code') or '').replace(' ', '').upper()
+        if code:
+            rows.append({'code': code, 'capacity_gb': row.get('capacity_gb'),
+                         'package': row.get('package') or '', 'vendor': row.get('vendor') or '',
+                         'family_label': FAMILY.get(row.get('family'), row.get('family') or ''),
+                         'vendor_pn': row.get('vendor_pn') or '', 'kind': 'code'})
+    # A code the record carries but has not confirmed is listed too: the field should
+    # recognise a part the record knows, and the list says the capacity is not established,
+    # which is the same answer the read gives. The record also files notes in this list
+    # ("'G' as the 5th character on legacy SK hynix"), so only a part number is taken.
+    for row in data.get('unresolved') or []:
+        code = (row.get('code') or '').replace(' ', '').upper()
+        if re.fullmatch(r'[0-9A-Z]{4,24}', code):
+            rows.append({'code': code, 'capacity_gb': None, 'package': '', 'vendor': '',
+                         'family_label': '', 'vendor_pn': '', 'kind': 'unconfirmed'})
+    for row in (data.get('apple_apn_map') or {}).get('rows') or []:
+        code = (row.get('apn') or '').replace(' ', '').upper()
+        if code:
+            rows.append({'code': code, 'capacity_gb': row.get('gb'), 'package': '',
+                         'vendor': row.get('vendor') or '', 'family_label': '',
+                         'vendor_pn': row.get('vendor_pn') or '', 'kind': 'apn'})
+    rows.sort(key=lambda row: (row['code'], row['kind']))
+    built = (rows, [row['code'] for row in rows])
+    _INDEX[key] = built
+    return built
+
+
+def suggest(raw, limit=8):
+    """The part numbers that match what has been typed, best first, at most `limit`.
+
+    A part number is read from its first characters on the chip, so a number that starts
+    with what was typed comes before one that merely contains it. Each entry carries the
+    capacity and the package, which is how two similar part numbers are told apart before
+    either is read. Nothing is ranked by capacity and nothing is invented: an entry is here
+    because the record holds it.
+    """
+    text = (raw or '').replace(' ', '').upper()
+    if not text:
+        return []
+    try:
+        rows, codes = _index()
+    except (OSError, ValueError):
+        return []
+    try:
+        limit = max(1, min(int(limit), 20))
+    except (TypeError, ValueError):
+        limit = 8
+    out, seen = [], set()
+
+    def take(row):
+        key = (row['code'], row['capacity_gb'])
+        if key in seen:
+            return False
+        seen.add(key)
+        out.append(row)
+        return len(out) >= limit
+
+    start = bisect.bisect_left(codes, text)
+    end = start
+    while end < len(codes) and codes[end].startswith(text):
+        end += 1
+    # Inside the prefix: a part the record confirms comes before one it only lists, because
+    # the first is an answer he can use and the second is a code to check by hand.
+    for row in sorted(rows[start:end], key=lambda row: (row['kind'] == 'unconfirmed', row['code'])):
+        if take(row):
+            return out
+    for row in rows:
+        if text in row['code'] and take(row):
+            return out
+    return out
 
 
 def _row(data, code):
@@ -143,7 +247,13 @@ def lookup(raw):
     if not code:
         out['reason'] = NO_RULE
         return out
-    data = _load()
+    try:
+        data = _load()
+    except (OSError, ValueError):
+        # Missing or unreadable is a fault in the installation, not an answer about the part:
+        # say which file and where, and never dress it up as a capacity that was not found.
+        out.update(status='unavailable', reason=MISSING_DATA, missing_path=str(DATA))
+        return out
 
     def answer(capacity, source, vendor, family, device='', reason=''):
         out.update(status='resolved' if capacity else 'unknown', capacity_gb=capacity,

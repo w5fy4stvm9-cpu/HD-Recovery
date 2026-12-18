@@ -1,3 +1,20 @@
+## 1.21.1 - December 18, 2026
+
+The NAND page works on an installed copy again, and the build now refuses to ship an exe
+that is missing a file the program opens.
+
+- The 1.21.0 exe was packed without `data/nand_lookup.json`: the NAND table was added to
+  the repository but not to the list of files the build puts inside the exe, so every
+  capacity read on an installed copy stopped at "[Errno 2] No such file or directory" on a
+  temporary `_MEI...` folder. The NAND table, the panic reference with its corrections, and
+  the iBoot panic reference now ship inside the exe.
+- The list of files the program opens at runtime has one home now, `resources.py`. The
+  packaged self-test walks it inside the exe, and a new test compares it with the build's
+  own list in both directions, so a table added to the code and not to the build stops the
+  build before PyInstaller starts. The four tables lost in 1.18.x went missing this way.
+- When a data file is missing or unreadable anyway, the NAND page says so in the language
+  the technician chose, with the path it looked in, instead of printing the exception.
+
 ## 1.21.0 - December 18, 2026
 
 Setup can now put the Apple drivers on a clean machine itself, and the engine moves to a
