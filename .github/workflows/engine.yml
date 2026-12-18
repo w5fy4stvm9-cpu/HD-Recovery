@@ -110,9 +110,13 @@ jobs:
           command -v ntldd >/dev/null || { echo 'ntldd is missing, so the DLL closure cannot be read'; exit 1; }
           : > "$ENGINE/ntldd.txt"
           # Whatever was staged, not a second list: a tool that is in the payload and not
-          # here would ship without its libraries.
+          # here would ship without its libraries. The file ntldd reads is the built one in
+          # deps/bin, where the DLLs sit beside it, not the staged copy: ntldd resolves the
+          # dependency tree by searching beside the executable and on the process PATH, and
+          # the staged folder holds executables only.
           for exe in "$STAGE"/*.exe; do
-            PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$exe" >> "$ENGINE/ntldd.txt"
+            t=$(basename "$exe")
+            PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$ENGINE/deps/bin/$t" >> "$ENGINE/ntldd.txt"
           done
           echo "--- first resolved lines:"
           grep '=> ' "$ENGINE/ntldd.txt" | grep -v 'not found' | sed -n '1,10p'
