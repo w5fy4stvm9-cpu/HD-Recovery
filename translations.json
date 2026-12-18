@@ -19015,6 +19015,54 @@
       "es": "Lista: {n} modelos, {b} placas, {m} solo pwn",
       "pt": "Lista: {n} modelos, {b} placas, {m} apenas pwn",
       "vi": "Danh sách: {n} mẫu, {b} bo mạch, {m} chỉ pwn"
+    },
+    "A5: этот скетч и есть маршрут, checkm8 для A5 и A5X. Выберите модель телефона и нажмите «Начать».": {
+      "en": "A5: this sketch is the route, checkm8 for A5 and A5X. Choose the phone model and press Start.",
+      "zh": "A5：这个 sketch 就是通路，用于 A5 和 A5X 的 checkm8。选择手机型号，然后按“开始”。",
+      "ar": "A5: السكتش ده هو الطريق، checkm8 لـ A5 و A5X. اختار موديل التليفون واضغط «ابدأ».",
+      "es": "A5: este sketch es la ruta, checkm8 para A5 y A5X. Elige el modelo del teléfono y pulsa «Iniciar».",
+      "pt": "A5: este sketch é a rota, checkm8 para A5 e A5X. Escolha o modelo do telefone e pressione «Iniciar».",
+      "vi": "A5: sketch này chính là đường đi, checkm8 cho A5 và A5X. Chọn kiểu điện thoại rồi bấm «Bắt đầu»."
+    },
+    "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12 и плата не получит ничего. Маршрут для A12 на этой странице: Pico 2 на RP2350 с прошивкой usbliter8.": {
+      "en": "checkm8 stops at A11, so this sketch will not pwn A12 and the board will get nothing back. The route for A12 on this page: a Pico 2 on RP2350 with the usbliter8 firmware.",
+      "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A12 完成 pwn，板子什么也收不到。这一页上 A12 的通路是：RP2350 的 Pico 2 加 usbliter8 固件。",
+      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A12 واللوحة مش هتاخد حاجة. طريق A12 في الصفحة دي: Pico 2 بـ RP2350 وعليها فيرموير usbliter8.",
+      "es": "checkm8 termina en A11, así que este sketch no hará pwn en A12 y la placa no recibirá nada. La ruta para A12 en esta página: una Pico 2 con RP2350 y el firmware usbliter8.",
+      "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A12 e a placa não vai receber nada. A rota para A12 nesta página: uma Pico 2 com RP2350 e o firmware usbliter8.",
+      "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A12 và bo mạch sẽ không nhận được gì. Đường đi cho A12 trên trang này: Pico 2 dùng RP2350 với firmware usbliter8."
+    },
+    "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12X и плата не получит ничего. Для A12X и A12Z нужна отдельная сборка usbliter8 (usbliter8_A12X-A12Z) на Pico 2 с RP2350.": {
+      "en": "checkm8 stops at A11, so this sketch will not pwn A12X and the board will get nothing back. A12X and A12Z need their own usbliter8 build (usbliter8_A12X-A12Z) on a Pico 2 with RP2350.",
+      "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A12X 完成 pwn，板子什么也收不到。A12X 和 A12Z 需要各自的 usbliter8 构建（usbliter8_A12X-A12Z），用在 RP2350 的 Pico 2 上。",
+      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A12X واللوحة مش هتاخد حاجة. A12X و A12Z ليهم بناء usbliter8 لوحده (usbliter8_A12X-A12Z) على Pico 2 بـ RP2350.",
+      "es": "checkm8 termina en A11, así que este sketch no hará pwn en A12X y la placa no recibirá nada. A12X y A12Z tienen su propia compilación de usbliter8 (usbliter8_A12X-A12Z) en una Pico 2 con RP2350.",
+      "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A12X e a placa não vai receber nada. A12X e A12Z têm a própria compilação do usbliter8 (usbliter8_A12X-A12Z) numa Pico 2 com RP2350.",
+      "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A12X và bo mạch sẽ không nhận được gì. A12X và A12Z có bản usbliter8 riêng (usbliter8_A12X-A12Z) trên Pico 2 dùng RP2350."
+    },
+    "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12Z и плата не получит ничего. Для A12X и A12Z нужна отдельная сборка usbliter8 (usbliter8_A12X-A12Z) на Pico 2 с RP2350.": {
+      "en": "checkm8 stops at A11, so this sketch will not pwn A12Z and the board will get nothing back. A12X and A12Z need their own usbliter8 build (usbliter8_A12X-A12Z) on a Pico 2 with RP2350.",
+      "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A12Z 完成 pwn，板子什么也收不到。A12X 和 A12Z 需要各自的 usbliter8 构建（usbliter8_A12X-A12Z），用在 RP2350 的 Pico 2 上。",
+      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A12Z واللوحة مش هتاخد حاجة. A12X و A12Z ليهم بناء usbliter8 لوحده (usbliter8_A12X-A12Z) على Pico 2 بـ RP2350.",
+      "es": "checkm8 termina en A11, así que este sketch no hará pwn en A12Z y la placa no recibirá nada. A12X y A12Z tienen su propia compilación de usbliter8 (usbliter8_A12X-A12Z) en una Pico 2 con RP2350.",
+      "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A12Z e a placa não vai receber nada. A12X e A12Z têm a própria compilação do usbliter8 (usbliter8_A12X-A12Z) numa Pico 2 com RP2350.",
+      "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A12Z và bo mạch sẽ không nhận được gì. A12X và A12Z có bản usbliter8 riêng (usbliter8_A12X-A12Z) trên Pico 2 dùng RP2350."
+    },
+    "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A13 и плата не получит ничего. Маршрут для A13 на этой странице: Pico 2 на RP2350 с usbliter8, потому что прошивка для RP2040 сама пишет, что T8030 на ней не поддерживается.": {
+      "en": "checkm8 stops at A11, so this sketch will not pwn A13 and the board will get nothing back. The route for A13 on this page: a Pico 2 on RP2350 with usbliter8, because the RP2040 firmware itself says T8030 is not supported on it.",
+      "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A13 完成 pwn，板子什么也收不到。这一页上 A13 的通路是：RP2350 的 Pico 2 加 usbliter8，因为 RP2040 的固件自己写着 T8030 在它上面不受支持。",
+      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A13 واللوحة مش هتاخد حاجة. طريق A13 في الصفحة دي: Pico 2 بـ RP2350 و usbliter8، لأن فيرموير RP2040 نفسه بيقول إن T8030 مش مدعومة عليها.",
+      "es": "checkm8 termina en A11, así que este sketch no hará pwn en A13 y la placa no recibirá nada. La ruta para A13 en esta página: una Pico 2 con RP2350 y usbliter8, porque el propio firmware de RP2040 dice que T8030 no está soportado en ella.",
+      "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A13 e a placa não vai receber nada. A rota para A13 nesta página: uma Pico 2 com RP2350 e usbliter8, porque o próprio firmware do RP2040 diz que T8030 não é suportado nela.",
+      "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A13 và bo mạch sẽ không nhận được gì. Đường đi cho A13 trên trang này: Pico 2 dùng RP2350 với usbliter8, vì firmware của RP2040 tự ghi rằng T8030 không được hỗ trợ trên nó."
+    },
+    "Этот скетч не делает pwn для {chip}: checkm8 заканчивается на A11. Для этого чипа на этой странице: плата Pico 2 на RP2350 с usbliter8.": {
+      "en": "This sketch will not pwn {chip}: checkm8 stops at A11. For this chip on this page: a Pico 2 board on RP2350 with usbliter8.",
+      "zh": "这个 sketch 无法对 {chip} 完成 pwn：checkm8 止于 A11。这一页上这个芯片的通路是：RP2350 的 Pico 2 板加 usbliter8。",
+      "ar": "السكتش ده مش بيعمل pwn لـ {chip}: checkm8 بيقف عند A11. للشريحة دي في الصفحة: لوحة Pico 2 بـ RP2350 و usbliter8.",
+      "es": "Este sketch no hará pwn en {chip}: checkm8 termina en A11. Para este chip en esta página: una placa Pico 2 con RP2350 y usbliter8.",
+      "pt": "Este sketch não fará pwn no {chip}: o checkm8 termina no A11. Para este chip nesta página: uma placa Pico 2 com RP2350 e usbliter8.",
+      "vi": "Sketch này không pwn được {chip}: checkm8 dừng ở A11. Với chip này trên trang này: bo mạch Pico 2 dùng RP2350 với usbliter8."
     }
   }
 }

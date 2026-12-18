@@ -1350,25 +1350,39 @@ class Studio:
         elsewhere still appears and the failure comes when it is opened, with its own reason.
         """
         return {'ports': arduino_a5.ports(), 'models': arduino_a5.models(),
-                'boards': picoboard.boards(), 'baud': arduino_a5.BAUD}
+                'boards': picoboard.boards(), 'chips': arduino_a5.chips(),
+                'chip': arduino_a5.DEFAULT_CHIP, 'baud': arduino_a5.BAUD}
 
-    def arduino_start(self, port, model, board='arduino'):
-        """Open the port and follow whichever rig is on it: the sketch, or a Pico running usbliter8."""
+    def arduino_start(self, port, model, board='arduino', chip='a5'):
+        """Open the port and follow whichever rig is on it: the sketch, or a Pico running usbliter8.
+
+        The chip is checked before anything opens. The sketch pwns A5 only, so a run started for
+        A12, A12X, A12Z or A13 on this board would send a model name the sketch matches against
+        nothing and print nothing back; it is refused here with the reason, in the chip's own
+        sentence, rather than starting a silence. A Pico is left alone: its firmware does its own
+        work, and the page's chip line already names the board and image each chip needs.
+        """
         port = str(port or '').strip()
         model = str(model or '').strip()
         board = str(board or 'arduino').strip()
+        chosen = arduino_a5.chip(chip)
         pico = board != 'arduino'
         with self._lock:
             if not port:
                 return {'ok': False, 'error': self._tr('Выберите COM-порт.')}
             if pico and board not in picoboard.BY_KEY:
                 return {'ok': False, 'error': self._tr('Выберите плату.')}
+            if not pico and not chosen['sketch']:
+                return {'ok': False, 'error': self._tr(
+                    'Этот скетч не делает pwn для {chip}: checkm8 заканчивается на A11. Для этого чипа на этой странице: плата Pico 2 на RP2350 с usbliter8.',
+                    chip=chosen['label'])}
             if not pico and model not in arduino_a5.BY_KEY:
                 return {'ok': False, 'error': self._tr('Выберите модель телефона.')}
             if self._arduino and self._arduino.get('state') == 'running':
                 return {'ok': False, 'error': self._tr('Проверка уже идёт: дождитесь её конца.')}
             self._arduino_stop = False
-            self._arduino = {'state': 'running', 'port': port, 'model': model, 'steps': [],
+            self._arduino = {'state': 'running', 'port': port, 'model': model,
+                             'chip': chosen['key'], 'steps': [],
                              'log': [], 'verdict': '', 'sent': ''}
         import threading
         if pico:
