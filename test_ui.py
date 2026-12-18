@@ -538,6 +538,22 @@ with sync_playwright() as pw:
     p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('1.2.3')")
     p.evaluate("window.releaseOpened=false;window.pywebview.api.open_release_page=async()=>{window.releaseOpened=true;return {ok:true}}")
     p.locator('[data-release-page]').click();p.wait_for_function('window.releaseOpened===true')
+    # Nothing may still read Russian in the Arabic UI before the first state arrives: the markup's
+    # own placeholders are wired to the catalogue rather than left in the source language.
+    fresh=browser.new_context(viewport={'width':1400,'height':1000},bypass_csp=True).new_page()
+    fresh.set_content(ui_html())
+    fresh.evaluate("window.pywebview={api:{state:()=>null,backup_types:async()=>[]}};window.dispatchEvent(new Event('pywebviewready'))")
+    fresh.wait_for_timeout(400)
+    fresh.evaluate("for(let i=1;i<9999;i++){clearInterval(i);clearTimeout(i)}")
+    fresh.evaluate("(l)=>{setLanguage(l)}", 'ar')
+    CYRILLIC=("()=>{const out=[];const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;"
+              "while(n=w.nextNode()){const t=n.textContent.trim();if(/[\u0410-\u044F\u0401\u0451]/.test(t)){const el=n.parentElement;"
+              "if(el&&el.offsetParent!==null)out.push((el.id?'#'+el.id:'')+' :: '+t.slice(0,60))}}return out}")
+    for page_name in fresh.evaluate("()=>[...document.querySelectorAll('.side [data-page]')].map(b=>b.dataset.page)"):
+        fresh.evaluate("(v)=>{page(v)}", page_name)
+        fresh.wait_for_timeout(80)
+        leftover=fresh.evaluate(CYRILLIC)
+        assert not leftover,(page_name,leftover[:5])
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()

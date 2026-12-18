@@ -27,6 +27,7 @@ from pathlib import Path
 import core as c
 import devicenames
 import devicetable
+import diagnostics_matrix
 import errorcodes
 import i18n
 import iboot
@@ -56,6 +57,9 @@ def files():
         ('.', c.BASE / 'agreement.zh.txt'),
         ('.', c.BASE / 'agreement.ar.txt'),
         ('.', devicenames.TABLE),
+        # The capability matrix the diagnostics page reads row by row: without it the
+        # page has no rows to show and every row answers as unknown.
+        ('.', diagnostics_matrix.DATA),
         ('.', devicetable.DATA),
         ('.', devicetable.NAMES),
         ('.', iboot.DATA),

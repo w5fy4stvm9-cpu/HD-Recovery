@@ -202,7 +202,8 @@ IDENTITY_KEYS=(('ecid','UniqueChipID'),('model_number','ModelNumber'),('region',
                ('wifi','WiFiAddress'),('bluetooth','BluetoothAddress'),
                ('imei','InternationalMobileEquipmentIdentity'),('baseband','BasebandVersion'),
                ('activation','ActivationState'),('timezone','TimeZone'),('cpu','CPUArchitecture'),
-               ('hardware','HardwareModel'),('password_protected','PasswordProtected'))
+               ('hardware','HardwareModel'),('password_protected','PasswordProtected'),
+               ('chip_id','ChipID'),('board_id','BoardId'),('hardware_platform','HardwarePlatform'))
 
 # The About screen's cellular rows. Every one of them is optional: a single-SIM phone has no
 # second IMEI and a phone with no SIM has no ICCID, so a key the phone does not print stays out

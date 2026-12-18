@@ -15226,6 +15226,591 @@
       "es": "El bloqueo de operador no se puede leer por USB: la política de activación solo existe en CommCenter.",
       "pt": "O bloqueio de operadora não pode ser lido por USB: a política de ativação só existe no CommCenter.",
       "vi": "Không đọc được khóa nhà mạng qua USB: chính sách kích hoạt chỉ có trong CommCenter."
+    },
+    "Прочитать состояние телефона": {
+      "ru": "Прочитать состояние телефона",
+      "en": "Read the phone state",
+      "zh": "读取手机状态",
+      "ar": "اقرا حالة التليفون",
+      "es": "Leer el estado del teléfono",
+      "pt": "Ler o estado do telefone",
+      "vi": "Đọc trạng thái điện thoại"
+    },
+    "Что нужно": {
+      "ru": "Что нужно",
+      "en": "What it needs",
+      "zh": "需要什么",
+      "ar": "اللي محتاجينه",
+      "es": "Qué necesita",
+      "pt": "O que precisa",
+      "vi": "Cần gì"
+    },
+    "Планируется": {
+      "ru": "Планируется",
+      "en": "Planned",
+      "zh": "计划中",
+      "ar": "مخطط",
+      "es": "Planeado",
+      "pt": "Planeado",
+      "vi": "Đang lên kế hoạch"
+    },
+    "Ждёт": {
+      "ru": "Ждёт",
+      "en": "Waiting",
+      "zh": "等待中",
+      "ar": "مستني",
+      "es": "En espera",
+      "pt": "Aguardando",
+      "vi": "Đang chờ"
+    },
+    "USB PID": {
+      "ru": "USB PID",
+      "en": "USB PID",
+      "zh": "USB PID",
+      "ar": "USB PID",
+      "es": "USB PID",
+      "pt": "USB PID",
+      "vi": "USB PID"
+    },
+    "Слово режима от загрузчика": {
+      "ru": "Слово режима от загрузчика",
+      "en": "The mode word the bootloader printed",
+      "zh": "引导程序打印的模式词",
+      "ar": "كلمة الوضع زي ما البوت لودر طبعها",
+      "es": "La palabra de modo que imprimió el cargador",
+      "pt": "A palavra de modo que o bootloader imprimiu",
+      "vi": "Từ chế độ mà bootloader in ra"
+    },
+    "Объявлен pwned": {
+      "ru": "Объявлен pwned",
+      "en": "Announced pwned",
+      "zh": "是否声明 pwned",
+      "ar": "بيعلن pwned",
+      "es": "Declara pwned",
+      "pt": "Declara pwned",
+      "vi": "Có báo pwned"
+    },
+    "Да, устройство объявило: {marker}": {
+      "ru": "Да, устройство объявило: {marker}",
+      "en": "Yes, the device announced: {marker}",
+      "zh": "是，设备声明：{marker}",
+      "ar": "أيوه، الجهاز أعلن: {marker}",
+      "es": "Sí, el dispositivo declaró: {marker}",
+      "pt": "Sim, o aparelho declarou: {marker}",
+      "vi": "Có, thiết bị báo: {marker}"
+    },
+    "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.": {
+      "ru": "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.",
+      "en": "No, the device did not say. That does not mean it is not opened: it means it is silent.",
+      "zh": "没有，设备没有说明。这不表示它没被打开，只表示它没有说话。",
+      "ar": "لأ، الجهاز ماقالش. ده مش معناه إنه مش مفتوح، ده معناه إنه ساكت.",
+      "es": "No, el dispositivo no lo dijo. Eso no significa que no esté abierto: significa que calla.",
+      "pt": "Não, o aparelho não disse. Isso não significa que não esteja aberto: significa que ele está calado.",
+      "vi": "Không, thiết bị không nói. Điều đó không có nghĩa là nó chưa mở: nghĩa là nó im lặng."
+    },
+    "Модель по идентификатору": {
+      "ru": "Модель по идентификатору",
+      "en": "Model from the identifier",
+      "zh": "按标识符的型号",
+      "ar": "الموديل من المعرّف",
+      "es": "Modelo según el identificador",
+      "pt": "Modelo pelo identificador",
+      "vi": "Model theo mã định danh"
+    },
+    "неизвестно": {
+      "ru": "неизвестно",
+      "en": "unknown",
+      "zh": "未知",
+      "ar": "مش معروف",
+      "es": "desconocido",
+      "pt": "desconhecido",
+      "vi": "không rõ"
+    },
+    "Извлечь образ восстановления из IPSW": {
+      "ru": "Извлечь образ восстановления из IPSW",
+      "en": "Extract the restore image from the IPSW",
+      "zh": "从 IPSW 提取恢复镜像",
+      "ar": "طلّع صورة الاستعادة من IPSW",
+      "es": "Extraer la imagen de restauración del IPSW",
+      "pt": "Extrair a imagem de restauração do IPSW",
+      "vi": "Trích xuất ảnh khôi phục từ IPSW"
+    },
+    "Файл IPSW не выбран: выберите его на странице прошивки.": {
+      "ru": "Файл IPSW не выбран: выберите его на странице прошивки.",
+      "en": "No IPSW chosen: pick one on the firmware page.",
+      "zh": "未选择 IPSW：请在固件页面选择。",
+      "ar": "مفيش IPSW متختار: اختاره من صفحة الفلاشة.",
+      "es": "No hay IPSW elegido: elígelo en la página de firmware.",
+      "pt": "Nenhum IPSW escolhido: escolha na página de firmware.",
+      "vi": "Chưa chọn IPSW: chọn ở trang firmware."
+    },
+    "Не удалось прочитать состояние: {why}": {
+      "ru": "Не удалось прочитать состояние: {why}",
+      "en": "Could not read the state: {why}",
+      "zh": "无法读取状态：{why}",
+      "ar": "مقدرناش نقرا الحالة: {why}",
+      "es": "No se pudo leer el estado: {why}",
+      "pt": "Não foi possível ler o estado: {why}",
+      "vi": "Không đọc được trạng thái: {why}"
+    },
+    "Донгл оставляет телефон в состоянии, которое принимает неподписанный образ, затем обычный USB.": {
+      "ru": "Донгл оставляет телефон в состоянии, которое принимает неподписанный образ, затем обычный USB.",
+      "en": "The dongle leaves the phone in a state that accepts an unsigned image, then ordinary USB.",
+      "zh": "加密狗把手机留在接受未签名镜像的状态，然后走普通 USB。",
+      "ar": "الدونجل بيسيب التليفون في وضع بيقبل صورة غير موقّعة، وبعد كده USB عادي.",
+      "es": "El dongle deja el teléfono en un estado que acepta una imagen sin firmar, luego USB normal.",
+      "pt": "O dongle deixa o telefone num estado que aceita uma imagem não assinada, depois USB normal.",
+      "vi": "Dongle để điện thoại ở trạng thái nhận ảnh không ký, sau đó USB thường."
+    },
+    "Кабель pico2. Без кабеля способа нет.": {
+      "ru": "Кабель pico2. Без кабеля способа нет.",
+      "en": "The pico2 cable. Without it there is no way.",
+      "zh": "pico2 线缆。没有线缆就没有办法。",
+      "ar": "كابل pico2. من غير الكابل مفيش طريقة.",
+      "es": "El cable pico2. Sin él no hay forma.",
+      "pt": "O cabo pico2. Sem ele não há caminho.",
+      "vi": "Cáp pico2. Không có cáp thì không có cách."
+    },
+    "Известного способа нет. Так и написано, а не спрятано.": {
+      "ru": "Известного способа нет. Так и написано, а не спрятано.",
+      "en": "No known way. Written as it is, not hidden.",
+      "zh": "没有已知方法。就这么写着，没有隐藏。",
+      "ar": "مفيش طريقة معروفة. مكتوبة كده، مش مخفية.",
+      "es": "No hay forma conocida. Escrito así, no escondido.",
+      "pt": "Não há caminho conhecido. Escrito assim, não escondido.",
+      "vi": "Không có cách đã biết. Ghi đúng như vậy, không giấu."
+    },
+    "Образ восстановления извлечён из IPSW.": {
+      "ru": "Образ восстановления извлечён из IPSW.",
+      "en": "The restore image was taken out of the IPSW.",
+      "zh": "恢复镜像已从 IPSW 提取。",
+      "ar": "صورة الاستعادة اتطلعت من IPSW.",
+      "es": "La imagen de restauración se extrajo del IPSW.",
+      "pt": "A imagem de restauração foi extraída do IPSW.",
+      "vi": "Đã trích xuất ảnh khôi phục từ IPSW."
+    },
+    "Это не IPSW: файл не читается как zip-архив.": {
+      "ru": "Это не IPSW: файл не читается как zip-архив.",
+      "en": "This is not an IPSW: the file does not read as a zip archive.",
+      "zh": "这不是 IPSW：文件无法作为 zip 读取。",
+      "ar": "ده مش IPSW: الملف مش مقروء كأرشيف zip.",
+      "es": "Esto no es un IPSW: el archivo no se lee como zip.",
+      "pt": "Isto não é um IPSW: o arquivo não é lido como zip.",
+      "vi": "Đây không phải IPSW: tệp không đọc được như zip."
+    },
+    "В архиве нет BuildManifest.plist, поэтому взять из него нечего.": {
+      "ru": "В архиве нет BuildManifest.plist, поэтому взять из него нечего.",
+      "en": "There is no BuildManifest.plist in the archive, so there is nothing to read.",
+      "zh": "压缩包里没有 BuildManifest.plist，所以没东西可读。",
+      "ar": "مفيش BuildManifest.plist جوه الأرشيف، فمفيش حاجة نقراها.",
+      "es": "No hay BuildManifest.plist en el archivo, así que no hay nada que leer.",
+      "pt": "Não há BuildManifest.plist no arquivo, então não há o que ler.",
+      "vi": "Không có BuildManifest.plist trong tệp nén nên không có gì để đọc."
+    },
+    "В BuildManifest нет записи об образе восстановления. Ключи, которые в нём есть: {keys}.": {
+      "ru": "В BuildManifest нет записи об образе восстановления. Ключи, которые в нём есть: {keys}.",
+      "en": "BuildManifest has no restore image entry. The keys it does have: {keys}.",
+      "zh": "BuildManifest 里没有恢复镜像条目。它有的键：{keys}。",
+      "ar": "BuildManifest مفيهوش صف لصورة الاستعادة. المفاتيح اللي فيه: {keys}.",
+      "es": "BuildManifest no tiene entrada de imagen de restauración. Las claves que tiene: {keys}.",
+      "pt": "BuildManifest não tem entrada de imagem de restauração. As chaves que tem: {keys}.",
+      "vi": "BuildManifest không có mục ảnh khôi phục. Các khóa nó có: {keys}."
+    },
+    "BuildManifest называет {path}, но такого файла в архиве нет.": {
+      "ru": "BuildManifest называет {path}, но такого файла в архиве нет.",
+      "en": "BuildManifest names {path}, but there is no such file in the archive.",
+      "zh": "BuildManifest 指定了 {path}，但压缩包里没有这个文件。",
+      "ar": "BuildManifest بيقول {path}، بس الملف ده مش موجود في الأرشيف.",
+      "es": "BuildManifest nombra {path}, pero ese archivo no está en el paquete.",
+      "pt": "BuildManifest nomeia {path}, mas esse arquivo não está no pacote.",
+      "vi": "BuildManifest ghi {path}, nhưng không có tệp đó trong gói."
+    },
+    "Хеш не совпал: в BuildManifest {expected}, у файла {actual}. Файл не записан.": {
+      "ru": "Хеш не совпал: в BuildManifest {expected}, у файла {actual}. Файл не записан.",
+      "en": "The hash does not match: BuildManifest says {expected}, the file is {actual}. Nothing was written.",
+      "zh": "哈希不匹配：BuildManifest 为 {expected}，文件为 {actual}。未写入任何文件。",
+      "ar": "الهاش مش مطابق: BuildManifest بيقول {expected}، والملف {actual}. مفيش حاجة اتكتبت.",
+      "es": "El hash no coincide: BuildManifest dice {expected}, el archivo es {actual}. No se escribió nada.",
+      "pt": "O hash não confere: BuildManifest diz {expected}, o arquivo é {actual}. Nada foi escrito.",
+      "vi": "Hash không khớp: BuildManifest ghi {expected}, tệp là {actual}. Không ghi gì cả."
+    },
+    "В BuildManifest нет хеша для этого образа, поэтому проверить его нечем: файл записан без проверки.": {
+      "ru": "В BuildManifest нет хеша для этого образа, поэтому проверить его нечем: файл записан без проверки.",
+      "en": "BuildManifest has no hash for this image, so there is nothing to check it against: the file was written unchecked.",
+      "zh": "BuildManifest 没有这个镜像的哈希，因此无法校验：文件已写入但未校验。",
+      "ar": "BuildManifest مفيهوش هاش للصورة دي، فمفيش حاجة نتحقق بيها: الملف اتكتب من غير تحقق.",
+      "es": "BuildManifest no tiene hash para esta imagen, así que no hay con qué comprobarla: el archivo se escribió sin comprobar.",
+      "pt": "BuildManifest não tem hash para esta imagem, então não há com o que conferir: o arquivo foi gravado sem conferência.",
+      "vi": "BuildManifest không có hash cho ảnh này nên không có gì để đối chiếu: tệp được ghi mà không kiểm tra."
+    },
+    "Архив не читается: {why}.": {
+      "ru": "Архив не читается: {why}.",
+      "en": "The archive does not read: {why}.",
+      "zh": "压缩包无法读取：{why}。",
+      "ar": "الأرشيف مش مقروء: {why}.",
+      "es": "El paquete no se lee: {why}.",
+      "pt": "O pacote não é lido: {why}.",
+      "vi": "Không đọc được gói: {why}."
+    },
+    "A14 и новее": {
+      "ru": "A14 и новее",
+      "en": "A14 and newer",
+      "zh": "A14 及更新",
+      "ar": "A14 وأحدث",
+      "es": "A14 y posteriores",
+      "pt": "A14 e mais novos",
+      "vi": "A14 trở lên"
+    },
+    "A5 – A11": {
+      "ru": "A5 – A11",
+      "en": "A5 – A11",
+      "zh": "A5 – A11",
+      "ar": "A5 – A11",
+      "es": "A5 – A11",
+      "pt": "A5 – A11",
+      "vi": "A5 – A11"
+    },
+    "A12 / A13": {
+      "ru": "A12 / A13",
+      "en": "A12 / A13",
+      "zh": "A12 / A13",
+      "ar": "A12 / A13",
+      "es": "A12 / A13",
+      "pt": "A12 / A13",
+      "vi": "A12 / A13"
+    },
+    "Отчёт ещё не собран: сначала соберите его на странице устройства.": {
+      "ru": "Отчёт ещё не собран: сначала соберите его на странице устройства.",
+      "en": "No report has been built yet: build it first on the device page.",
+      "zh": "尚未生成报告：请先在设备页面生成。",
+      "ar": "التقرير لسه مااتجمعش: جمعه الأول من صفحة الجهاز.",
+      "es": "Todavía no hay informe: genérelo primero en la página del dispositivo.",
+      "pt": "Ainda não há relatório: gere-o primeiro na página do dispositivo.",
+      "vi": "Chưa có báo cáo: hãy tạo trước ở trang thiết bị."
+    },
+    "Матрица возможностей": {
+      "ru": "Матрица возможностей",
+      "en": "Capability matrix",
+      "zh": "能力矩阵",
+      "ar": "مصفوفة القدرات",
+      "es": "Matriz de capacidades",
+      "pt": "Matriz de capacidades",
+      "vi": "Ma trận khả năng"
+    },
+    "Что можно измерить в текущем режиме, и что нельзя": {
+      "ru": "Что можно измерить в текущем режиме, и что нельзя",
+      "en": "What can be measured in the current mode, and what cannot",
+      "zh": "当前模式下能测什么，不能测什么",
+      "ar": "اللي ينفع يتقاس في الوضع الحالي، واللي ماينفعش",
+      "es": "Qué se puede medir en el modo actual y qué no",
+      "pt": "O que pode ser medido no modo atual e o que não pode",
+      "vi": "Đo được gì trong chế độ hiện tại và không đo được gì"
+    },
+    "Измерено": {
+      "ru": "Измерено",
+      "en": "Measured",
+      "zh": "已测量",
+      "ar": "متقرأ",
+      "es": "Medido",
+      "pt": "Medido",
+      "vi": "Đã đo"
+    },
+    "Измерено, с оговоркой": {
+      "ru": "Измерено, с оговоркой",
+      "en": "Measured, with a caveat",
+      "zh": "已测量，但有保留",
+      "ar": "متقرأ، بس بتحفظ",
+      "es": "Medido, con reserva",
+      "pt": "Medido, com ressalva",
+      "vi": "Đã đo, nhưng có lưu ý"
+    },
+    "В этом режиме не проверить": {
+      "ru": "В этом режиме не проверить",
+      "en": "Cannot be checked in this mode",
+      "zh": "此模式下无法检查",
+      "ar": "ماينفعش يتقاس في الوضع ده",
+      "es": "No se puede comprobar en este modo",
+      "pt": "Não dá para verificar neste modo",
+      "vi": "Không kiểm tra được ở chế độ này"
+    },
+    "С ПК не измерить ни в одном режиме": {
+      "ru": "С ПК не измерить ни в одном режиме",
+      "en": "Not measurable from a PC in any mode",
+      "zh": "任何模式下都无法从电脑测量",
+      "ar": "ماينفعش يتقاس من الكمبيوتر في أي وضع",
+      "es": "No se puede medir desde un PC en ningún modo",
+      "pt": "Não dá para medir do PC em nenhum modo",
+      "vi": "Không đo được từ PC ở chế độ nào"
+    },
+    "Режим не прочитан, поэтому строка не проверена": {
+      "ru": "Режим не прочитан, поэтому строка не проверена",
+      "en": "The mode was not read, so this row is unchecked",
+      "zh": "未读取模式，因此该行未检查",
+      "ar": "الوضع مش مقروء، فالسطر مااتأكدش",
+      "es": "No se leyó el modo, así que la fila no se comprobó",
+      "pt": "O modo não foi lido, então a linha não foi verificada",
+      "vi": "Chưa đọc được chế độ nên dòng này chưa kiểm"
+    },
+    "строк": {
+      "ru": "строк",
+      "en": "rows",
+      "zh": "行",
+      "ar": "سطر",
+      "es": "filas",
+      "pt": "linhas",
+      "vi": "dòng"
+    },
+    "Пока не прочитано": {
+      "ru": "Пока не прочитано",
+      "en": "Not read yet",
+      "zh": "尚未读取",
+      "ar": "لسه ماتقراش",
+      "es": "Aún no leído",
+      "pt": "Ainda não lido",
+      "vi": "Chưa đọc"
+    },
+    "Названия строк по-арабски, в скобках английский термин. Пояснения — формулировкой одобренной матрицы, без перевода.": {
+      "ru": "Названия строк по-арабски, в скобках английский термин. Пояснения — формулировкой одобренной матрицы, без перевода.",
+      "en": "Row names are Arabic with the English term in brackets. The notes are the approved matrix’s own wording, untranslated.",
+      "zh": "行名为阿拉伯语，括号内为英文术语。说明按已批准矩阵的原文引用，未翻译。",
+      "ar": "أسماء السطور بالعربي وفي القوس المصطلح الإنجليزي. الملاحظات منقولة بنص المصفوفة المعتمدة زي ما هي، من غير ترجمة.",
+      "es": "Los nombres de fila van en árabe con el término inglés entre paréntesis. Las notas son la redacción de la matriz aprobada, sin traducir.",
+      "pt": "Os nomes das linhas são em árabe com o termo em inglês entre parênteses. As notas são o texto da matriz aprovada, sem tradução.",
+      "vi": "Tên dòng bằng tiếng Ả Rập, thuật ngữ tiếng Anh trong ngoặc. Phần ghi chú là nguyên văn ma trận đã duyệt, không dịch."
+    },
+    "Из записи {node}, ключ {key}": {
+      "ru": "Из записи {node}, ключ {key}",
+      "en": "From {node}, key {key}",
+      "zh": "来自 {node}，键 {key}",
+      "ar": "من {node}، المفتاح {key}",
+      "es": "De {node}, clave {key}",
+      "pt": "De {node}, chave {key}",
+      "vi": "Từ {node}, khóa {key}"
+    },
+    "Знак как у Apple: отрицательное значение — разряд.": {
+      "ru": "Знак как у Apple: отрицательное значение — разряд.",
+      "en": "Apple’s sign convention: a negative figure is discharge.",
+      "zh": "符号沿用 Apple 约定：负值表示放电。",
+      "ar": "الإشارة على اصطلاح Apple: الرقم السالب تفريغ.",
+      "es": "El signo es el de Apple: un valor negativo es descarga.",
+      "pt": "O sinal é o da Apple: valor negativo é descarga.",
+      "vi": "Quy ước dấu của Apple: số âm là xả pin."
+    },
+    "Сырое число из plist. Источники расходятся в единице: pymobiledevice3 говорит о сотых долях градуса, матрица говорит о градусах Цельсия.": {
+      "ru": "Сырое число из plist. Источники расходятся в единице: pymobiledevice3 говорит о сотых долях градуса, матрица говорит о градусах Цельсия.",
+      "en": "The raw number from the plist. The sources disagree about the unit: pymobiledevice3 says hundredths of a degree, the matrix says degrees Celsius.",
+      "zh": "plist 里的原始数字。单位两处说法不一：pymobiledevice3 说是百分之一度，矩阵说是摄氏度。",
+      "ar": "الرقم خام من الـ plist. المصادر مختلفة في الوحدة: pymobiledevice3 بيقول أجزاء من مية من الدرجة، والمصفوفة بتقول سيلزيوس.",
+      "es": "El número en bruto del plist. Las fuentes discrepan en la unidad: pymobiledevice3 dice centésimas de grado, la matriz dice grados Celsius.",
+      "pt": "O número em bruto do plist. As fontes divergem na unidade: o pymobiledevice3 diz centésimos de grau, a matriz diz graus Celsius.",
+      "vi": "Con số thô từ plist. Các nguồn không thống nhất về đơn vị: pymobiledevice3 nói phần trăm độ, ma trận nói độ C."
+    },
+    "MaxCapacity на iOS 27 — это процент, а не ёмкость: делить нельзя.": {
+      "ru": "MaxCapacity на iOS 27 — это процент, а не ёмкость: делить нельзя.",
+      "en": "On iOS 27 MaxCapacity is a percentage, not a capacity: it must not be divided.",
+      "zh": "iOS 27 上 MaxCapacity 是百分比，不是容量：不能相除。",
+      "ar": "MaxCapacity على iOS 27 نسبة مئوية مش سعة، ومفيش قسمة.",
+      "es": "En iOS 27 MaxCapacity es un porcentaje, no una capacidad: no se divide.",
+      "pt": "No iOS 27 o MaxCapacity é percentual, não capacidade: não se divide.",
+      "vi": "Trên iOS 27 MaxCapacity là phần trăm, không phải dung lượng: không chia."
+    },
+    "{free} свободно из {total}": {
+      "ru": "{free} свободно из {total}",
+      "en": "{free} free of {total}",
+      "zh": "{free} 可用，共 {total}",
+      "ar": "فاضي {free} من {total}",
+      "es": "{free} libres de {total}",
+      "pt": "{free} livres de {total}",
+      "vi": "{free} trống trong {total}"
+    },
+    "TotalDataCapacity и TotalDataAvailable из com.apple.disk_usage.": {
+      "ru": "TotalDataCapacity и TotalDataAvailable из com.apple.disk_usage.",
+      "en": "TotalDataCapacity and TotalDataAvailable from com.apple.disk_usage.",
+      "zh": "来自 com.apple.disk_usage 的 TotalDataCapacity 和 TotalDataAvailable。",
+      "ar": "TotalDataCapacity و TotalDataAvailable من com.apple.disk_usage.",
+      "es": "TotalDataCapacity y TotalDataAvailable de com.apple.disk_usage.",
+      "pt": "TotalDataCapacity e TotalDataAvailable do com.apple.disk_usage.",
+      "vi": "TotalDataCapacity và TotalDataAvailable từ com.apple.disk_usage."
+    },
+    "ChipID, BoardId и HardwarePlatform из lockdown.": {
+      "ru": "ChipID, BoardId и HardwarePlatform из lockdown.",
+      "en": "ChipID, BoardId and HardwarePlatform from lockdown.",
+      "zh": "ChipID、BoardId 和 HardwarePlatform 来自 lockdown。",
+      "ar": "ChipID و BoardId و HardwarePlatform من lockdown.",
+      "es": "ChipID, BoardId y HardwarePlatform desde lockdown.",
+      "pt": "ChipID, BoardId e HardwarePlatform do lockdown.",
+      "vi": "ChipID, BoardId và HardwarePlatform từ lockdown."
+    },
+    "ProductVersion и BuildVersion из lockdown.": {
+      "ru": "ProductVersion и BuildVersion из lockdown.",
+      "en": "ProductVersion and BuildVersion from lockdown.",
+      "zh": "ProductVersion 和 BuildVersion 来自 lockdown。",
+      "ar": "ProductVersion و BuildVersion من lockdown.",
+      "es": "ProductVersion y BuildVersion desde lockdown.",
+      "pt": "ProductVersion e BuildVersion do lockdown.",
+      "vi": "ProductVersion và BuildVersion từ lockdown."
+    },
+    "Подключён к питанию": {
+      "ru": "Подключён к питанию",
+      "en": "Connected to power",
+      "zh": "已接通电源",
+      "ar": "متوصلة بالكهرباء",
+      "es": "Conectado a la corriente",
+      "pt": "Ligado à corrente",
+      "vi": "Đang cắm nguồn"
+    },
+    "Не подключён к питанию": {
+      "ru": "Не подключён к питанию",
+      "en": "Not connected to power",
+      "zh": "未接通电源",
+      "ar": "مش متوصلة بالكهرباء",
+      "es": "Sin corriente",
+      "pt": "Sem corrente",
+      "vi": "Không cắm nguồn"
+    },
+    "Идёт заряд": {
+      "ru": "Идёт заряд",
+      "en": "Charging",
+      "zh": "正在充电",
+      "ar": "بتشحن",
+      "es": "Cargando",
+      "pt": "A carregar",
+      "vi": "Đang sạc"
+    },
+    "Заряд завершён": {
+      "ru": "Заряд завершён",
+      "en": "Fully charged",
+      "zh": "已充满",
+      "ar": "مكتملة",
+      "es": "Carga completa",
+      "pt": "Carga completa",
+      "vi": "Đã đầy"
+    },
+    "Посчитано по формуле из матрицы: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Это не значение из Settings.": {
+      "ru": "Посчитано по формуле из матрицы: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Это не значение из Settings.",
+      "en": "Computed with the matrix’s formula: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). This is not the Settings value.",
+      "zh": "按矩阵公式计算：NominalChargeCapacity / DesignCapacity（{nominal} / {design} mAh）。这不是“设置”里的值。",
+      "ar": "محسوبة بمعادلة المصفوفة: NominalChargeCapacity ÷ DesignCapacity ({nominal} / {design} mAh). دي مش قيمة Settings.",
+      "es": "Calculado con la fórmula de la matriz: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). No es el valor de Ajustes.",
+      "pt": "Calculado com a fórmula da matriz: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Não é o valor dos Ajustes.",
+      "vi": "Tính theo công thức của ma trận: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Đây không phải giá trị trong Cài đặt."
+    },
+    "Значит iOS не запускает проверку на этой модели: «не проверено», а не «не прошло».": {
+      "ru": "Значит iOS не запускает проверку на этой модели: «не проверено», а не «не прошло».",
+      "en": "So iOS is not running the check on this model: \"not verified\", not \"failed\".",
+      "zh": "表示 iOS 未在该机型上运行此项检查：“未验证”，而不是“未通过”。",
+      "ar": "يعني iOS مش بيشغّل الفحص على الموديل ده: «مش متحقق»، مش «فاشل».",
+      "es": "O sea que iOS no ejecuta la comprobación en este modelo: \"no verificado\", no \"fallido\".",
+      "pt": "Ou seja, o iOS não executa a verificação neste modelo: \"não verificado\", não \"falhou\".",
+      "vi": "Nghĩa là iOS không chạy kiểm tra trên model này: \"chưa xác minh\", không phải \"thất bại\"."
+    },
+    "Boot RAM disk": {
+      "ru": "Boot RAM disk",
+      "en": "Boot RAM disk",
+      "zh": "Boot RAM disk",
+      "ar": "Boot RAM disk",
+      "es": "Boot RAM disk",
+      "pt": "Boot RAM disk",
+      "vi": "Boot RAM disk"
+    },
+    "Что умеет Boot RAM disk по семействам чипов": {
+      "ru": "Что умеет Boot RAM disk по семействам чипов",
+      "en": "What a Boot RAM disk can do, by chip family",
+      "zh": "Boot RAM disk 按芯片系列能做什么",
+      "ar": "Boot RAM disk بيعمل إيه حسب عائلة الشريحة",
+      "es": "Qué puede hacer un Boot RAM disk, por familia de chip",
+      "pt": "O que um Boot RAM disk pode fazer, por família de chip",
+      "vi": "Boot RAM disk làm được gì theo họ chip"
+    },
+    "Boot RAM disk: не прочитано": {
+      "ru": "Boot RAM disk: не прочитано",
+      "en": "Boot RAM disk: not read",
+      "zh": "Boot RAM disk：未读取",
+      "ar": "Boot RAM disk: مش متقرأ",
+      "es": "Boot RAM disk: sin leer",
+      "pt": "Boot RAM disk: não lido",
+      "vi": "Boot RAM disk: chưa đọc"
+    },
+    "Boot RAM disk: телефон в загрузчике": {
+      "ru": "Boot RAM disk: телефон в загрузчике",
+      "en": "Boot RAM disk: the phone is in the bootloader",
+      "zh": "Boot RAM disk：手机在引导程序里",
+      "ar": "Boot RAM disk: التليفون في البوت لودر",
+      "es": "Boot RAM disk: el teléfono está en el cargador",
+      "pt": "Boot RAM disk: o telefone está no bootloader",
+      "vi": "Boot RAM disk: điện thoại đang ở bootloader"
+    },
+    "Boot RAM disk: телефона нет": {
+      "ru": "Boot RAM disk: телефона нет",
+      "en": "Boot RAM disk: no phone",
+      "zh": "Boot RAM disk：没有手机",
+      "ar": "Boot RAM disk: مفيش تليفون",
+      "es": "Boot RAM disk: no hay teléfono",
+      "pt": "Boot RAM disk: sem telefone",
+      "vi": "Boot RAM disk: không có điện thoại"
+    },
+    "Boot RAM disk: телефон загружен": {
+      "ru": "Boot RAM disk: телефон загружен",
+      "en": "Boot RAM disk: the phone is booted",
+      "zh": "Boot RAM disk：手机已启动",
+      "ar": "Boot RAM disk: التليفون شغال",
+      "es": "Boot RAM disk: el teléfono está arrancado",
+      "pt": "Boot RAM disk: o telefone está ligado",
+      "vi": "Boot RAM disk: điện thoại đã khởi động"
+    },
+    "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1": {
+      "ru": "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
+      "en": "Agreement of 16 December (Boot RAM disk), written in docs/ram-disk-design.ar.md §1",
+      "zh": "12 月 16 日的约定（RAM 磁盘），写在 docs/ram-disk-design.ar.md §1",
+      "ar": "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
+      "es": "Acuerdo del 16 de diciembre (Boot RAM disk), escrito en docs/ram-disk-design.ar.md §1",
+      "pt": "Acordo de 16 de dezembro (Boot RAM disk), escrito em docs/ram-disk-design.ar.md §1",
+      "vi": "Thỏa thuận ngày 16 tháng 12 (Boot RAM disk), ghi trong docs/ram-disk-design.ar.md §1"
+    },
+    "Свернуть": {
+      "ru": "Свернуть",
+      "en": "Collapse",
+      "zh": "收起",
+      "ar": "اقفل",
+      "es": "Contraer",
+      "pt": "Recolher",
+      "vi": "Thu gọn"
+    },
+    "ГиБ": {
+      "ru": "ГиБ",
+      "en": "GiB",
+      "zh": "GiB",
+      "ar": "GiB",
+      "es": "GiB",
+      "pt": "GiB",
+      "vi": "GiB"
+    },
+    "Заголовок паники не прочитан.": {
+      "ru": "Заголовок паники не прочитан.",
+      "en": "The panic header was not read.",
+      "zh": "未能读取 panic 头部。",
+      "ar": "هدير البانيك ماتقراش.",
+      "es": "No se leyó la cabecera del pánico.",
+      "pt": "O cabeçalho do pânico não foi lido.",
+      "vi": "Chưa đọc được phần đầu của panic."
+    },
+    "Порт не открылся.": {
+      "ru": "Порт не открылся.",
+      "en": "The port did not open.",
+      "zh": "端口未能打开。",
+      "ar": "البورت مافتحش.",
+      "es": "El puerto no se abrió.",
+      "pt": "A porta não abriu.",
+      "vi": "Cổng không mở được."
+    },
+    "Чтение кода остановилось на ошибке: {error}": {
+      "ru": "Чтение кода остановилось на ошибке: {error}",
+      "en": "Reading the code stopped at an error: {error}",
+      "zh": "读取代码时出错停止：{error}",
+      "ar": "قراءة الكود وقفت على خطأ: {error}",
+      "es": "La lectura del código se detuvo en un error: {error}",
+      "pt": "A leitura do código parou num erro: {error}",
+      "vi": "Việc đọc mã dừng lại ở một lỗi: {error}"
     }
   }
 }

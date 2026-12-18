@@ -28,6 +28,12 @@ import panicread
 import serialport
 import iboot
 import syslogrelay
+import ramdisk
+import devicestate
+import session
+import report
+import diagnostics_matrix
+import matrix_readings
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -1271,7 +1277,7 @@ class Studio:
             return nand.lookup(text)
         except Exception as error:  # noqa: BLE001 - the reason goes to the technician
             return {'status': 'unknown', 'capacity_gb': None, 'input': text or '',
-                    'reason': 'Чтение кода остановилось на ошибке: {error}'.replace(
+                    'reason': self._tr('Чтение кода остановилось на ошибке: {error}').replace(
                         '{error}', str(error)[:200])}
 
     def nand_suggest(self, text, limit=8):
@@ -1603,6 +1609,122 @@ class Studio:
         with self._lock:self._watch=reading
         self._read_details(root,reading['mode'])
         return reading
+
+    def diagnostics_matrix_view(self):
+        """The approved capability matrix, filled with the rows this run can honestly read.
+
+        The rows come from reads this program already has: the device card's lockdown identity,
+        the battery gauge, and one query each for the disk-usage and battery domains. Nothing is
+        invented for a row whose source did not answer: it stays unread and says so, and the rows
+        the matrix marks as unmeasurable from a PC say that in the matrix's own words.
+        """
+        raw = ''
+        try:
+            raw, _pwnd = c.attached_state(self._paths['engine'], self.WATCH_PROBE_TIMEOUT)
+        except Exception:  # noqa: BLE001 - no reading is a state, not a crash
+            raw = ''
+        mode = diagnostics_matrix.mode_class(raw)
+        readings = {}
+        if raw == 'booted':
+            with self._lock:
+                fields = dict((self._device_details or {}).get('fields') or {})
+            domains = matrix_readings.read(self._paths['engine'])
+            try:
+                answer = gauge.read(self._paths['engine'])
+            except Exception:  # noqa: BLE001 - a silent gauge is a state, and the rows say so
+                answer = {}
+            readings = matrix_readings.build(fields, domains.get('disk', ''), domains.get('battery', ''), answer)
+        return diagnostics_matrix.view(mode, readings=readings, mode_label=raw)
+
+    def report_build(self):
+        """Write this phone's session folder and the report document beside it.
+
+        The four sections are filled from what this run actually holds. A section with nothing
+        behind it is written as not-read, which is what the report prints: it is never an empty
+        box and never left out. The document is written here; printing it is `report_print`.
+        """
+        when = datetime.now()
+        details = dict(self._device_details or {})
+        fields = dict(details.get('fields') or {})
+        device = {'model': details.get('model_name') or '', 'product': fields.get('product') or '',
+                  'serial': fields.get('serial') or '', 'ProductType': fields.get('product') or '',
+                  'SerialNumber': fields.get('serial') or '',
+                  'BuildVersion': fields.get('build') or '', 'build': fields.get('build') or ''}
+        artifacts = {}
+        if details.get('state') in ('complete', 'partial'):
+            rows = [(label, details.get('fields', {}).get(key) or '')
+                    for label, key in (('الطراز', 'product'), ('السيريال', 'serial'),
+                                       ('iOS', 'version'), ('البناء', 'build'))]
+            artifacts['device'] = session.artifact(
+                'read', source='lockdown', rows=rows, note=details.get('message') or '',
+                device={'product': device['ProductType'], 'serial': device['SerialNumber'],
+                        'build': device['BuildVersion']})
+        panic = dict(self._panic_reader or {})
+        if panic.get('rows') or panic.get('summary'):
+            # What the log itself says about the phone it came from: a panic .ips carries a
+            # product and a build, and no serial and no ECID, so those are the two compared.
+            artifacts['panic'] = session.artifact(
+                'read', source=panic.get('source') or '',
+                rows=[tuple(r) for r in panic.get('rows') or []],
+                device={'product': panic.get('product') or '', 'build': panic.get('build') or ''})
+        log = self._paths.get('log') or ''
+        if log and Path(log).is_file():
+            try:
+                lines = Path(log).read_text(encoding='utf-8', errors='replace').splitlines()
+            except OSError:
+                lines = []
+            if lines:
+                artifacts['flash'] = session.artifact('read', source=Path(log).name, lines=lines)
+        folder = Path(c.DATA) / 'sessions' / session.new_id(when)
+        data = session.create(folder, device, artifacts, when)
+        path = report.save(data, folder)
+        return {'ok': True, 'path': path, 'file': data['file'], 'session': data['id'],
+                'folder': str(folder), 'sections': {name: rec['state'] for name, rec in data['artifacts'].items()}}
+
+    def report_print(self, path=''):
+        """Hand the written document to the WebView2 the app already runs, to print as a PDF.
+
+        Nothing is printed by a library of ours: the window is the engine that turns it into a
+        PDF, and the file name is the approved one, so the technician only chooses where the
+        folder goes. Not exercised on Windows from here.
+        """
+        import webview
+        path = path or (str(Path(self._report_path)) if getattr(self, '_report_path', '') else '')
+        if not path or not Path(path).is_file():
+            return {'ok': False, 'error': 'Отчёт ещё не собран: сначала соберите его на странице устройства.'}
+        self._report_path = path
+        window = webview.create_window('HD Recovery — تقرير', Path(path).as_uri(), width=980, height=1180)
+        webview.start(lambda: window.evaluate_js('window.print()'), private_mode=False)
+        return {'ok': True, 'path': path}
+
+    def ramdisk_state(self):
+        """What the phone says about itself, and what each chip family can do. Reads only.
+
+        Nothing here boots anything or sends anything to the phone: the state is whatever the
+        bootloader printed, and a value the phone did not print comes back as unknown.
+        """
+        root = self._paths['engine']
+        if not (Path(root) / 'deps/bin/irecovery.exe').is_file():
+            state = devicestate.from_reading('noengine')
+        else:
+            try:
+                mode, pwnd = c.attached_state(root, self.WATCH_PROBE_TIMEOUT)
+                fields = {}
+                if mode in ('recovery', 'wtf', 'dfu', 'portdfu'):
+                    fields = (x.recovery_details(root) or {}).get('fields') or {}
+                state = devicestate.from_reading(mode, pwnd, fields)
+            except Exception as error:  # noqa: BLE001 - the card names the fault
+                state = devicestate.read('', error=str(error)[:300])
+        return {'capabilities': ramdisk.capabilities(), 'state': state,
+                'rows': devicestate.rows(state), 'section': ramdisk.section(state)}
+
+    def ramdisk_extract(self):
+        """Take the restore image out of the IPSW the technician chose on the firmware page."""
+        path = self._paths.get('ipsw') or ''
+        if not path:
+            return {'ok': False, 'reason': 'no-ipsw',
+                    'message': 'Файл IPSW не выбран: выберите его на странице прошивки.'}
+        return ramdisk.extract(path, Path(path).parent / 'ramdisk')
 
     def _read_details(self,root,mode):
         """Read the phone's identity once per phone and mode, never on every tick.
