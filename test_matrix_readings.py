@@ -45,9 +45,10 @@ FIELDS = {'chip_id': '0x8110', 'board_id': '0x0C', 'hardware_platform': 't8101',
 
 
 def gauge_answer(text=SMART_BATTERY):
-    values, keys = gauge.parse_with_keys(text)
-    values['keys'] = keys
-    values['sources'] = {name: 'entry:AppleSmartBattery' for name in keys}
+    # The gauge's own parse is the answer shape the app hands the matrix: the values, and the
+    # path each one was found at under `keys`. No second contract to keep in step.
+    values = gauge.parse(text)
+    values['sources'] = {name: 'entry:AppleSmartBattery' for name in (values.get('keys') or {})}
     values['temperature_unit'] = gauge.HUNDREDTHS
     return {'state': 'reported', 'values': values}
 

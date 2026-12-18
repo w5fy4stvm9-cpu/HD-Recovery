@@ -79,6 +79,37 @@ def engine_mb():
     return round(size/1048576,1) if size>0 else ''
 
 
+def battery_brief(root):
+    """The battery counters, read once with the device card. Never raises.
+
+    The card used to say "not available in this mode" for the cycle count and the battery's
+    life, which was wrong on every iOS this program runs against: the count is in the phone's
+    own entry and is readable over the cable. The read is done here, beside the identity, so
+    the card shows it without the technician opening the diagnostics page first; a phone that
+    will not answer leaves the fields empty and the row says which numbers it did not get.
+    """
+    try:
+        answer = gauge.read(root)
+    except Exception as error:  # noqa: BLE001 - no engine, no device: a state, not a crash
+        return {'state': 'empty', 'reason': str(error)[:200], 'missing': list(gauge.WANTED)}
+    values = answer.get('values') or {}
+    return {
+        'state': answer.get('state', 'empty'),
+        'cycle_count': values.get('cycle_count'),
+        'design_capacity': values.get('design_capacity'),
+        'full_charge_capacity': values.get('full_charge_capacity'),
+        'capacity_ratio': values.get('capacity_ratio'),
+        'max_capacity_percent': values.get('max_capacity_percent'),
+        'temperature': values.get('temperature'),
+        'temperature_celsius': gauge.temperature_celsius(values, values.get('temperature_source', '')),
+        'voltage': values.get('voltage'),
+        'amperage': values.get('amperage'),
+        'source': values.get('source', ''),
+        'layout': values.get('layout', ''),
+        'missing': values.get('missing') or list(gauge.WANTED),
+    }
+
+
 class Studio:
     def __init__(self):
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
@@ -1774,8 +1805,13 @@ class Studio:
             reportable={key:value for key,value in fields.items()
                         if key not in ('cycles',)+x.OPTIONAL_KEYS}
             filled=sum(1 for value in reportable.values() if value)
+            # The battery's own counters, read here so the card shows them: the cycle count and
+            # the capacity ratio are what the card called "not available in this mode" before.
+            battery=battery_brief(self._paths.get('engine'))
+            fields['cycles']='' if battery.get('cycle_count') is None else str(battery['cycle_count'])
             card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
-                  'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip}
+                  'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip,
+                  'battery':battery}
         except Exception as error:  # noqa: BLE001 - see below
             # Anything at all, not only the errors the read is expected to raise: a fault
             # after the mode was read used to escape here, die in the watcher's own catch,

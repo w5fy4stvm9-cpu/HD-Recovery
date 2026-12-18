@@ -24,6 +24,17 @@ FULL_CHARGE_KEYS = ('FullChargeCapacity', 'AppleRawMaxCapacity')
 CHARGING_KEYS = ('BatteryIsCharging', 'ExternalConnected', 'FullyCharged', 'ExternalChargeCapable')
 
 
+def _leaf(key):
+    """The plist key at the end of the path the gauge reports for a reading.
+
+    The gauge now keeps the whole path a number was found at (`BatteryData.FullChargeCapacity`),
+    because the same key name means different things at different depths on iOS 27. A row's
+    source is still the key the matrix names, so the comparison is made on the leaf, and the
+    path stays in the note where it tells the technician where the number was.
+    """
+    return str(key or '').rsplit('.', 1)[-1]
+
+
 def _int(value):
     try:
         return int(str(value).strip())
@@ -98,15 +109,15 @@ def battery_from_gauge(answer):
         return _key('Из записи {node}, ключ {key}', node=node, key=key) if node or key else {}
 
     design = _int(values.get('design_capacity'))
-    if design is not None and keys.get('design_capacity') == 'DesignCapacity':
+    if design is not None and _leaf(keys.get('design_capacity')) == 'DesignCapacity':
         out[(BATTERY, 1)] = _reading(_text('%d mAh' % design), note_for('design_capacity'))
 
     full = _int(values.get('full_charge_capacity'))
-    if full is not None and keys.get('full_charge_capacity') in FULL_CHARGE_KEYS:
+    if full is not None and _leaf(keys.get('full_charge_capacity')) in FULL_CHARGE_KEYS:
         out[(BATTERY, 2)] = _reading(_text('%d mAh' % full), note_for('full_charge_capacity'))
 
     nominal = _int(values.get('nominal_capacity'))
-    if nominal is not None and keys.get('nominal_capacity') == 'NominalChargeCapacity':
+    if nominal is not None and _leaf(keys.get('nominal_capacity')) == 'NominalChargeCapacity':
         out[(BATTERY, 3)] = _reading(_text('%d mAh' % nominal), note_for('nominal_capacity'))
 
     if design and nominal:

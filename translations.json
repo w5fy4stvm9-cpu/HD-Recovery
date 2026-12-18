@@ -15811,6 +15811,78 @@
       "es": "La lectura del código se detuvo en un error: {error}",
       "pt": "A leitura do código parou num erro: {error}",
       "vi": "Việc đọc mã dừng lại ở một lỗi: {error}"
+    },
+    "Соотношение ёмкостей": {
+      "en": "Capacity ratio",
+      "zh": "容量比",
+      "ar": "نسبة السعة",
+      "es": "Relación de capacidad",
+      "pt": "Relação de capacidade",
+      "vi": "Tỷ lệ dung lượng"
+    },
+    "Ёмкость при полном заряде": {
+      "en": "Full charge capacity",
+      "zh": "满充容量",
+      "ar": "السعة عند الشحن الكامل",
+      "es": "Capacidad a plena carga",
+      "pt": "Capacidade com carga total",
+      "vi": "Dung lượng khi sạc đầy"
+    },
+    "ёмкость при полном заряде": {
+      "en": "full charge capacity",
+      "zh": "满充容量",
+      "ar": "السعة عند الشحن الكامل",
+      "es": "capacidad a plena carga",
+      "pt": "capacidade com carga total",
+      "vi": "dung lượng khi sạc đầy"
+    },
+    "число циклов": {
+      "en": "charge cycle count",
+      "zh": "充电循环次数",
+      "ar": "عدد دورات الشحن",
+      "es": "ciclos de carga",
+      "pt": "ciclos de carga",
+      "vi": "số chu kỳ sạc"
+    },
+    "напряжение": {
+      "en": "voltage",
+      "zh": "电压",
+      "ar": "الجهد",
+      "es": "voltaje",
+      "pt": "tensão",
+      "vi": "điện áp"
+    },
+    "ток": {
+      "en": "current",
+      "zh": "电流",
+      "ar": "التيار",
+      "es": "corriente",
+      "pt": "corrente",
+      "vi": "dòng điện"
+    },
+    "Соотношение не считается: телефон не сообщил ёмкости по проекту и при полном заряде.": {
+      "en": "Not calculated: the phone reported neither the design capacity nor the full charge capacity.",
+      "zh": "无法计算：手机未报告设计容量和满充容量。",
+      "ar": "لا تُحسب: لم يبلّغ الهاتف عن السعة التصميمية ولا عن السعة عند الشحن الكامل.",
+      "es": "No se calcula: el teléfono no informó la capacidad de diseño ni la capacidad a plena carga.",
+      "pt": "Não é calculada: o telefone não informou a capacidade de projeto nem a capacidade com carga total.",
+      "vi": "Không tính được: điện thoại không báo dung lượng thiết kế lẫn dung lượng khi sạc đầy."
+    },
+    "Не прочитано": {
+      "en": "Not read",
+      "zh": "未读取",
+      "ar": "لم يُقرأ",
+      "es": "No leído",
+      "pt": "Não lido",
+      "vi": "Chưa đọc"
+    },
+    "Откуда числа": {
+      "en": "Where the numbers came from",
+      "zh": "数据来源",
+      "ar": "مصدر الأرقام",
+      "es": "De dónde vienen los números",
+      "pt": "De onde vêm os números",
+      "vi": "Nguồn của các con số"
     }
   }
 }

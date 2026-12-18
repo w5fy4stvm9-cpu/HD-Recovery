@@ -17,34 +17,63 @@ Where they live, and where each name comes from:
   * the gas-gauge domain is the relay's other battery report, and the only unit it states is
     none, so a temperature from there stays raw.
 
-Every source is asked and the answers are merged by key, because a model may publish the
-capacities on one entry and the temperature on another. Each value keeps the name of the
-source it came from, so the page can show it. Nothing is filled in from another key, and a
-phone that answers none of them is described as silent rather than shown as healthy.
+iOS 27 changed the layout of that entry, not the readability of it (capax issue 2 and
+Phosphor issue 86, both September 2026, show the same entry from two phones):
+
+  * CycleCount is still a top-level number;
+  * the milliampere-hour capacities moved into a nested BatteryData dictionary
+    (DesignCapacity, FullChargeCapacity, NominalChargeCapacity), and AppleRawMaxCapacity or
+    DesignCapacity may be absent altogether;
+  * MaxCapacity and CurrentCapacity at the top level are percentages now, and so is the
+    gas gauge's FullChargeCapacity. Read as mAh, a 100 there is how a phone came to be
+    reported as a 100 mAh battery with 100% health.
+
+So the layout is not assumed here. Every dictionary in the answer is searched, a capacity at
+or below the percentage ceiling is never taken as milliampere-hours, the gas gauge's capacity
+has to agree with the design capacity before it is used at all, and the ratio the page shows
+is FullChargeCapacity against DesignCapacity, which is a capacity ratio and not the number
+Settings calls Maximum Capacity. A phone that answers nothing is described as silent rather
+than shown as healthy, and the fields it did not report are named one by one.
 """
 
 import plistlib
 
 import core as c
 
+# The names a reading can carry. Everything outside this set is meta about the reading.
+NAMES = ('cycle_count', 'design_capacity', 'full_charge_capacity', 'nominal_capacity',
+         'max_capacity_percent', 'current_capacity_percent', 'current_capacity_mah',
+         'temperature', 'voltage', 'amperage', 'battery_serial',
+         'trusted_battery', 'auth_pass')
+
+# The numbers the page shows, in the order it names the ones it did not get.
+WANTED = ('cycle_count', 'design_capacity', 'full_charge_capacity', 'temperature',
+          'voltage', 'amperage')
+
+# A capacity at or below this is a percentage, never milliampere-hours: iOS 27 reports
+# MaxCapacity and the gas gauge's FullChargeCapacity as 0-100, and no phone battery is 100 mAh.
+PERCENT_CEILING = 100
+
+# A gas-gauge capacity is accepted only when it agrees with the design capacity, because that
+# domain states no unit and on iOS 27 it answers in percent.
+GAS_GAUGE_RATIO = (0.4, 1.3)
+
 # The key names as the phone spells them, most specific first. Capacities moved between the
 # entry and its BatteryData dictionary across iOS versions, so every dictionary in the answer
 # is searched, not only the top one.
-WANTED = (
-    ('cycle_count', ('CycleCount',)),
-    ('design_capacity', ('DesignCapacity',)),
-    ('full_charge_capacity', ('FullChargeCapacity', 'AppleRawMaxCapacity', 'NominalChargeCapacity')),
-    # Kept apart from full_charge_capacity: the matrix has a row for each, and a nominal figure
-    # shown as the full-charge figure is one number wearing another row's name.
-    ('nominal_capacity', ('NominalChargeCapacity',)),
-    ('trusted_battery', ('TrustedBatteryEnabled',)),
-    ('auth_pass', ('TrustedBatteryAuthPass',)),
-    ('temperature', ('Temperature',)),
-    ('level', ('CurrentCapacity',)),
-    ('voltage', ('Voltage',)),
-    ('amperage', ('InstantAmperage', 'Amperage')),
-    ('battery_serial', ('Serial', 'BatterySerialNumber')),
-)
+CAPACITIES = (('design_capacity', ('DesignCapacity',)),
+              ('full_charge_capacity', ('FullChargeCapacity', 'AppleRawMaxCapacity')),
+              ('nominal_capacity', ('NominalChargeCapacity',)))
+PERCENTAGES = ('max_capacity_percent', 'current_capacity_percent')
+PLAIN = (('cycle_count', ('CycleCount',)),
+         ('temperature', ('Temperature',)),
+         ('voltage', ('Voltage',)),
+         ('amperage', ('InstantAmperage', 'Amperage')),
+         # The two the diagnostics matrix has its own row for. A zero is an answer here and not
+         # a missing number: TrustedBatteryEnabled = 0 means iOS skips the battery check on this
+         # model, which is "not checked", never "failed".
+         ('trusted_battery', ('TrustedBatteryEnabled',)),
+         ('auth_pass', ('TrustedBatteryAuthPass',)))
 
 # Asked in this order. A later source fills only the keys the earlier ones did not answer.
 SOURCES = (
@@ -62,61 +91,150 @@ HUNDREDTHS = 'celsius_hundredths'
 UNSTATED = 'unstated'
 
 
-def _walk(node, out, texts=None):
-    """Every number in the answer, by the key it was found under, first one wins.
+def _plist(text):
+    """The answer as a dictionary, or None when it is not one.
 
-    `texts` collects the string values: the battery's serial is a string in the plist, and a walk
-    that only kept numbers left the serial row permanently empty.
-    """
-    if isinstance(node, dict):
-        for key, value in node.items():
-            if isinstance(value, (int, float)) and not isinstance(value, bool):
-                if key not in out:
-                    out[key] = value
-            elif texts is not None and isinstance(value, str):
-                if key not in texts:
-                    texts[key] = value
-            _walk(value, out, texts)
-    elif isinstance(node, list):
-        for item in node:
-            _walk(item, out, texts)
-
-
-def parse_with_keys(text):
-    """(values, keys) from one relay answer: the number, and the plist key it was found under.
-
-    The key is kept because two rows can name the same figure under different names: a nominal
-    capacity answering for the full-charge row would be a real number in the wrong row.
+    Anything that is not a property list is an empty answer, not a crash and not a zero: a
+    missing number must never read as a measured one.
     """
     try:
         data = plistlib.loads((text or '').encode('utf-8'))
     except Exception:  # noqa: BLE001 - unreadable output is "no answer"
-        return {}, {}
-    flat, texts = {}, {}
-    _walk(data, flat, texts)
-    values, found = {}, {}
-    for name, keys in WANTED:
-        for key in keys:
-            if key in flat:
-                values[name] = int(flat[key])
-                found[name] = key
-                break
-            if key in texts:
-                # The battery's serial is the one wanted field that is a string, and a string is
-                # shown as the phone wrote it rather than parsed into a number it is not.
-                values[name] = texts[key].strip()
-                found[name] = key
-                break
-    return values, found
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _entries(node, path=()):
+    """Every (path, key, value) in the answer, so a number keeps the place it was found.
+
+    The path is what separates a top-level percentage from a nested milliampere-hour: the
+    same key name means different things at different depths on iOS 27.
+    """
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield path, str(key), value
+            yield from _entries(value, path + (str(key),))
+    elif isinstance(node, list):
+        for index, item in enumerate(node):
+            yield from _entries(item, path + (str(index),))
+
+
+def _number(entries, keys, nested_first):
+    """(value, path) of the first of `keys` that carries a number, or (None, '')."""
+    for key in keys:
+        found = [(path, value) for path, name, value in entries
+                 if name == key and isinstance(value, (int, float)) and not isinstance(value, bool)]
+        if not found:
+            continue
+        found.sort(key=lambda item: 0 if (bool(item[0]) == nested_first) else 1)
+        path, value = found[0]
+        return int(value), '.'.join(path + (key,))
+    return None, ''
+
+
+# The battery's serial is the one reading that is a string in the plist. A walk that only keeps
+# numbers leaves its row permanently empty, which is what it did before the string pass existed.
+TEXT = (('battery_serial', ('Serial', 'BatterySerialNumber')),)
+
+
+def _string(entries, keys):
+    """(value, path) of the first of `keys` that carries a non-empty string, or (None, '')."""
+    for key in keys:
+        for path, name, value in entries:
+            if name == key and isinstance(value, str) and value.strip():
+                return value.strip(), '.'.join(path + (key,))
+    return None, ''
+
+
+def capacity_ratio(design, full):
+    """FullChargeCapacity against DesignCapacity, as a whole percentage, or None.
+
+    This is a capacity ratio: it is not the number Settings calls Maximum Capacity, which is
+    kept in the phone's own analytics and is not in this entry at all.
+    """
+    if not design or not full or design <= 0 or full <= 0:
+        return None
+    return int(round(full * 100.0 / design))
+
+
+def layout(values):
+    """Which shape the entry had: nested, flat, percent-only, or nothing to tell."""
+    if values.get('design_capacity') or values.get('full_charge_capacity'):
+        keys = values.get('keys') or {}
+        if '.' in (keys.get('design_capacity') or '') or '.' in (keys.get('full_charge_capacity') or ''):
+            return 'nested'
+        return 'flat'
+    if values.get('max_capacity_percent') is not None:
+        return 'percent'
+    return 'unknown'
 
 
 def parse(text):
-    """The battery numbers in one relay answer, as {name: integer}.
+    """The battery numbers in one relay answer, as {name: integer} plus what they came from.
 
-    The tool prints an XML property list. Anything that is not one is an empty answer, not a
-    crash and not a zero: a missing number must never read as a measured one.
+    The tool prints an XML property list. Capacities are searched for nested-first, because
+    that is where iOS 27 keeps the milliampere-hour values; a number at or below the
+    percentage ceiling is kept as a percentage under its own name and never as a capacity.
     """
-    return parse_with_keys(text)[0]
+    data = _plist(text)
+    if data is None:
+        return {}
+    entries = list(_entries(data))
+    values, keys, units = {}, {}, {}
+
+    for name, names in PLAIN:
+        value, path = _number(entries, names, nested_first=False)
+        if value is not None:
+            values[name] = value
+            keys[name] = path
+
+    for name, names in TEXT:
+        value, path = _string(entries, names)
+        if value is not None:
+            values[name] = value
+            keys[name] = path
+
+    for name, names in CAPACITIES:
+        value, path = _number(entries, names, nested_first=True)
+        if value is not None and value > PERCENT_CEILING:
+            values[name] = value
+            keys[name] = path
+            units[name] = 'mAh'
+
+    # MaxCapacity is a percentage on iOS 27 and the full-charge capacity in mAh before it, so
+    # the size of the number decides which one this is.
+    value, path = _number(entries, ('MaxCapacity',), nested_first=False)
+    if value is not None:
+        if value <= PERCENT_CEILING:
+            values['max_capacity_percent'] = value
+            keys['max_capacity_percent'] = path
+            units['max_capacity_percent'] = 'percent'
+        elif 'full_charge_capacity' not in values:
+            values['full_charge_capacity'] = value
+            keys['full_charge_capacity'] = path
+            units['full_charge_capacity'] = 'mAh'
+
+    value, path = _number(entries, ('CurrentCapacity',), nested_first=False)
+    if value is not None:
+        if value <= PERCENT_CEILING:
+            values['current_capacity_percent'] = value
+            keys['current_capacity_percent'] = path
+            units['current_capacity_percent'] = 'percent'
+        else:
+            values['current_capacity_mah'] = value
+            keys['current_capacity_mah'] = path
+            units['current_capacity_mah'] = 'mAh'
+
+    if not values:
+        return {}
+    values['keys'] = keys
+    values['units'] = units
+    values['layout'] = layout(values)
+    ratio = capacity_ratio(values.get('design_capacity'), values.get('full_charge_capacity'))
+    if ratio is not None:
+        values['capacity_ratio'] = ratio
+    values['missing'] = [name for name in WANTED if values.get(name) is None]
+    return values
 
 
 def temperature_celsius(values, source):
@@ -140,11 +258,21 @@ def _ask(root, args):
     return c.command([tool, '-u', udid, *args], c.env_for(root), 60)
 
 
+def _complete(values):
+    """True when every number the page shows was read with a unit that is stated."""
+    if any(values.get(name) is None for name in ('cycle_count', 'design_capacity',
+                                                 'full_charge_capacity', 'voltage', 'amperage')):
+        return False
+    return values.get('temperature_unit') in (HUNDREDTHS,)
+
+
 def read(root):
     """Ask every source once, merge what answered, and say where each number came from.
 
     Returns state 'reported' with the values, the per-field source map and the list of sources
-    that answered, or 'empty' with every request that was tried and what each one did.
+    that answered, or 'empty' with every request that was tried and what each one did. The
+    sources after the first complete answer are not asked: five processes per card read is
+    not worth a number the entry already carried.
     """
     tried = []
     problems = []
@@ -152,6 +280,7 @@ def read(root):
     values = {}
     sources = {}
     keys = {}
+    units = {}
     for ident, args in SOURCES:
         tried.append(ident)
         try:
@@ -159,31 +288,54 @@ def read(root):
         except Exception as e:  # noqa: BLE001 - no device, no engine: a state, not a crash
             problems.append('%s: %s' % (ident, e))
             continue
-        got, got_keys = parse_with_keys(out)
+        got = parse(out)
         if not got:
             problems.append('%s: %s' % (ident, 'exit %d' % rc if rc else 'answered without the counters'))
             continue
         answered.append(ident)
-        for name, value in got.items():
+        for name in NAMES:
+            if got.get(name) is None:
+                continue
             if name not in values:
-                values[name] = value
+                values[name] = got[name]
                 sources[name] = ident
-                keys[name] = got_keys.get(name, '')
+                keys[name] = (got.get('keys') or {}).get(name, '')
+                units[name] = (got.get('units') or {}).get(name, UNSTATED)
             elif name == 'temperature' and sources.get(name) not in HUNDREDTHS_SOURCES \
                     and ident in HUNDREDTHS_SOURCES:
                 # A temperature whose unit is stated is worth more than one whose is not.
-                values[name] = value
+                values[name] = got[name]
                 sources[name] = ident
-                keys[name] = got_keys.get(name, '')
+                keys[name] = (got.get('keys') or {}).get(name, '')
+                units[name] = (got.get('units') or {}).get(name, UNSTATED)
+        temperature_source = sources.get('temperature', '')
+        values['temperature_unit'] = (HUNDREDTHS if temperature_source in HUNDREDTHS_SOURCES
+                                      else UNSTATED)
+        if _complete(values):
+            break
+    # The gas gauge states no unit, so its capacity is used only when it agrees with the
+    # design capacity: on iOS 27 that domain answers 100, which is a percentage.
+    if sources.get('full_charge_capacity') == 'domain:GasGauge':
+        design = values.get('design_capacity')
+        ratio = capacity_ratio(design, values.get('full_charge_capacity'))
+        low, high = GAS_GAUGE_RATIO
+        if ratio is None or not (low * 100 <= ratio <= high * 100):
+            refused = values.pop('full_charge_capacity', None)
+            sources.pop('full_charge_capacity', None)
+            keys.pop('full_charge_capacity', None)
+            units.pop('full_charge_capacity', None)
+            problems.append('domain:GasGauge: FullChargeCapacity %s is not a capacity this phone agrees with'
+                            % refused)
     if values and sources.get('temperature') not in HUNDREDTHS_SOURCES:
         tried.append(PACK[0])
         try:
             rc, out = _ask(root, PACK[1])
-            got, got_keys = parse_with_keys(out)
+            got = parse(out)
             if 'temperature' in got:
                 values['temperature'] = got['temperature']
                 sources['temperature'] = PACK[0]
-                keys['temperature'] = got_keys.get('temperature', '')
+                keys['temperature'] = (got.get('keys') or {}).get('temperature', '')
+                units['temperature'] = (got.get('units') or {}).get('temperature', UNSTATED)
                 if PACK[0] not in answered:
                     answered.append(PACK[0])
         except Exception as e:  # noqa: BLE001
@@ -191,13 +343,20 @@ def read(root):
     if not values:
         return {'state': 'empty', 'source': '', 'values': {}, 'sources': {}, 'answered': [],
                 'tried': tried, 'reason': '; '.join(problems)}
+    ratio = capacity_ratio(values.get('design_capacity'), values.get('full_charge_capacity'))
+    if ratio is not None:
+        values['capacity_ratio'] = ratio
     temperature_source = sources.get('temperature', '')
     values['source'] = answered[0] if answered else ''
     values['sources'] = dict(sources)
-    values['keys'] = dict(keys)
     values['answered'] = list(answered)
+    values['keys'] = dict(keys)
+    values['units'] = dict(units)
     values['temperature_source'] = temperature_source
-    values['temperature_unit'] = HUNDREDTHS if temperature_source in HUNDREDTHS_SOURCES else UNSTATED
+    values['temperature_unit'] = (HUNDREDTHS if temperature_source in HUNDREDTHS_SOURCES
+                                  else UNSTATED)
+    values['layout'] = layout(values)
+    values['missing'] = [name for name in WANTED if values.get(name) is None]
     return {'state': 'reported', 'source': values['source'], 'values': values,
             'sources': dict(sources), 'answered': list(answered), 'tried': tried,
             'reason': '; '.join(problems)}

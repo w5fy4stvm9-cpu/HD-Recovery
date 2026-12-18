@@ -6,8 +6,8 @@ the list is a reference rather than a judgement about the phone.
 
 Two rules decide every row here. A row says "normal" only when the numbers behind that
 word were actually read: a charge percentage on its own is not a battery report, so the
-battery row carries the cycle count, the capacity the battery was designed for against the
-capacity it holds when full, and its temperature, and stays "not measured" without them.
+battery row stands on the capacity the battery holds when full against the capacity it was
+designed for, and names the numbers it did not get one by one.
 And a component row is answered by the relay that reads component serials; a phone that
 refuses the request is described per version, never as a phone whose part is missing.
 """
@@ -51,32 +51,59 @@ def check_storage(fields):
 def check_battery(fields, gauge=None):
     """The battery row, and the numbers a word like "normal" would have to rest on.
 
-    Charge, design capacity, current maximum capacity and temperature all have to be read
-    for the row to say anything about the battery's state. Without them the row keeps the
-    values it did get and says which numbers are missing, so a green row is never a guess.
+    The health of a battery is the capacity it holds when full against the capacity it was
+    designed for. That ratio is what this row stands on; charge, temperature and the two
+    capacities are shown beside it when the phone reported them, and the row names the ones
+    it did not instead of failing as a whole for the sake of one. The ratio is a capacity
+    ratio: it is not the number Settings calls Maximum Capacity, which is not in this entry.
     """
     values = (gauge or {}).get('values') or {}
     charge = fields.get('battery')
     design = values.get('design_capacity')
     full = values.get('full_charge_capacity')
+    ratio = values.get('capacity_ratio')
+    if ratio is None:
+        ratio = gauge_ratio(design, full)
     temperature = values.get('temperature')
     read = {
         'charge': charge,
         'design_capacity': design,
         'full_charge_capacity': full,
+        'capacity_ratio': ratio,
+        'max_capacity_percent': values.get('max_capacity_percent'),
         'temperature': temperature,
         'temperature_celsius': (None if temperature is None else
                                 (round(temperature / 100.0, 2)
                                  if values.get('temperature_unit') == 'celsius_hundredths' else None)),
         'source': values.get('source', ''),
+        'layout': values.get('layout', ''),
     }
     missing = [name for name, value in (('charge', charge), ('design_capacity', design),
                                         ('full_charge_capacity', full),
                                         ('temperature', temperature)) if value in (None, '')]
-    if missing:
-        return {'state': 'not_run', 'value': read, 'reason': 'battery_numbers_missing',
+    read['missing'] = missing
+    if ratio is not None:
+        # The ratio is the measurement. Anything else the entry did not carry is named, not
+        # turned into a missing row: a phone without a temperature still has a battery.
+        return {'state': 'ok', 'value': read, 'reason': None, 'missing': missing}
+    if any(read[name] not in (None, '') for name in ('charge', 'design_capacity',
+                                                     'full_charge_capacity', 'temperature')):
+        # Something was read: the row shows it and says which numbers are missing, rather than
+        # turning the whole row into one sentence that covers none of them.
+        return {'state': 'partial', 'value': read, 'reason': 'battery_numbers_missing',
                 'missing': missing}
-    return {'state': 'ok', 'value': read, 'reason': None}
+    return {'state': 'not_run', 'value': read, 'reason': 'no_battery_reading',
+            'missing': missing}
+
+
+def gauge_ratio(design, full):
+    """The capacity ratio, computed here when a saved answer did not carry one."""
+    if not design or not full:
+        return None
+    try:
+        return int(round(int(full) * 100.0 / int(design)))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
 
 
 def check_statistics(gauge=None):

@@ -134,6 +134,36 @@ class TheWatcher(unittest.TestCase):
             self.studio._read_details('/engine', 'booted')
         self.assertEqual(self.studio.state()['device_details']['fields']['name'], 'x')
 
+    def test_the_card_carries_the_battery_counters_it_reads(self):
+        """The card called the cycle count "not available in this mode": it is readable."""
+        import gauge
+        answer = {'state': 'reported', 'source': 'entry:AppleSmartBattery',
+                  'values': {'cycle_count': 709, 'design_capacity': 3254,
+                             'full_charge_capacity': 3003, 'capacity_ratio': 92,
+                             'max_capacity_percent': 100, 'temperature_unit': 'unstated',
+                             'layout': 'nested', 'source': 'entry:AppleSmartBattery',
+                             'missing': ['temperature', 'voltage', 'amperage']}}
+        with patch.object(x, 'device_details', lambda root: {'fields': {'product': 'iPhone13,2'}, 'udid': 'u'}), \
+             patch.object(gauge, 'read', return_value=answer):
+            self.studio._read_details('/engine', 'booted')
+        card = self.studio.state()['device_details']
+        self.assertEqual(card['fields']['cycles'], '709')
+        self.assertEqual(card['battery']['cycle_count'], 709)
+        self.assertEqual(card['battery']['capacity_ratio'], 92)
+        self.assertEqual(card['battery']['missing'], ['temperature', 'voltage', 'amperage'])
+
+    def test_a_battery_read_that_fails_leaves_the_card_standing(self):
+        """No engine, no device: the card still shows the phone, and the battery rows say why."""
+        import gauge
+        with patch.object(x, 'device_details', lambda root: {'fields': {'product': 'iPhone13,2'}, 'udid': 'u'}), \
+             patch.object(gauge, 'read', side_effect=RuntimeError('no idevicediagnostics')):
+            self.studio._read_details('/engine', 'booted')
+        card = self.studio.state()['device_details']
+        self.assertEqual(card['fields']['product'], 'iPhone13,2')
+        self.assertEqual(card['fields']['cycles'], '')
+        self.assertEqual(card['battery']['state'], 'empty')
+        self.assertIn('idevicediagnostics', card['battery']['reason'])
+
     def test_a_fault_the_read_did_not_expect_is_named_instead_of_swallowed(self):
         # The card used to go empty when the read raised something outside the expected
         # list: the exception died in the watcher's catch and nothing said why.

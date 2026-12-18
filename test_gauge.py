@@ -70,5 +70,125 @@ class TheBatteryRead(unittest.TestCase):
         self.assertEqual(result['answered'], ['entry:AppleSmartBattery', 'entry:IOPMPowerSource'])
 
 
+# The entry an iPhone 15 Pro on iOS 27.0 answered through
+# `idevicediagnostics ioregentry AppleSmartBattery` (capax issue 2, September 2026): the cycle
+# count is still at the top level, the mAh capacities moved into BatteryData, and MaxCapacity
+# and CurrentCapacity are percentages.
+IOS27 = {'CycleCount': 709, 'CurrentCapacity': 38, 'MaxCapacity': 100,
+         'BatteryData': {'DesignCapacity': 3254, 'FullChargeCapacity': 3003,
+                         'NominalChargeCapacity': 2951, 'RemainingCapacity': 1136}}
+
+# The second report (Phosphor issue 86) is the same iOS with the mAh keys absent altogether:
+# the entry carries the counters and the percentages, and no capacity in mAh at all.
+IOS27_NO_MAH = {'CycleCount': 709, 'MaxCapacity': 100, 'CurrentCapacity': 38}
+
+# An older phone, where every key is flat and the capacities are milliampere-hours.
+IOS16 = {'CycleCount': 512, 'DesignCapacity': 3200, 'FullChargeCapacity': 2950,
+         'Temperature': 3012, 'Voltage': 4010, 'InstantAmperage': -120}
+
+
+class TheIos27Entry(unittest.TestCase):
+    def test_the_cycle_count_is_read_from_the_top_level(self):
+        self.assertEqual(gauge.parse(answer(IOS27))['cycle_count'], 709)
+
+    def test_the_capacities_are_read_from_the_nested_battery_data(self):
+        values = gauge.parse(answer(IOS27))
+        self.assertEqual(values['design_capacity'], 3254)
+        self.assertEqual(values['full_charge_capacity'], 3003)
+        self.assertEqual(values['layout'], 'nested')
+
+    def test_the_ratio_is_a_capacity_ratio_and_not_the_settings_percentage(self):
+        values = gauge.parse(answer(IOS27))
+        self.assertEqual(values['capacity_ratio'], 92)
+        self.assertEqual(values['max_capacity_percent'], 100)
+
+    def test_a_hundred_is_a_percentage_and_never_a_capacity(self):
+        values = gauge.parse(answer(IOS27))
+        self.assertEqual(values['max_capacity_percent'], 100)
+        self.assertEqual(values['current_capacity_percent'], 38)
+        self.assertNotIn('full_charge_capacity', gauge.parse(answer({'CycleCount': 1, 'FullChargeCapacity': 100})))
+        self.assertNotIn('design_capacity', gauge.parse(answer({'CycleCount': 1, 'DesignCapacity': 100})))
+
+    def test_an_entry_with_no_mah_keys_still_reports_the_counters(self):
+        values = gauge.parse(answer(IOS27_NO_MAH))
+        self.assertEqual(values['cycle_count'], 709)
+        self.assertEqual(values['max_capacity_percent'], 100)
+        self.assertNotIn('capacity_ratio', values)
+        self.assertEqual(values['layout'], 'percent')
+        self.assertIn('design_capacity', values['missing'])
+        self.assertIn('full_charge_capacity', values['missing'])
+        self.assertNotIn('cycle_count', values['missing'])
+
+    def test_every_number_keeps_the_path_it_was_found_at(self):
+        values = gauge.parse(answer(IOS27))
+        self.assertEqual(values['keys']['full_charge_capacity'], 'BatteryData.FullChargeCapacity')
+        self.assertEqual(values['keys']['cycle_count'], 'CycleCount')
+        self.assertEqual(values['units']['full_charge_capacity'], 'mAh')
+
+
+class TheOlderLayout(unittest.TestCase):
+    def test_a_flat_entry_still_reads_as_it_always_did(self):
+        values = gauge.parse(answer(IOS16))
+        self.assertEqual(values['design_capacity'], 3200)
+        self.assertEqual(values['full_charge_capacity'], 2950)
+        self.assertEqual(values['capacity_ratio'], 92)
+        self.assertEqual(values['layout'], 'flat')
+        self.assertEqual(values['voltage'], 4010)
+        self.assertEqual(values['amperage'], -120)
+
+    def test_reading_a_flat_phone_still_answers_with_all_its_numbers(self):
+        with patch.object(gauge, '_ask', return_value=(0, answer(IOS16))):
+            result = gauge.read('/engine')
+        self.assertEqual(result['state'], 'reported')
+        self.assertEqual(result['values']['cycle_count'], 512)
+        self.assertEqual(result['values']['capacity_ratio'], 92)
+        self.assertEqual(result['values']['temperature'], 3012)
+
+
+class TheReadingOnIos27(unittest.TestCase):
+    def test_the_reading_carries_the_counters_and_the_ratio(self):
+        with patch.object(gauge, '_ask', return_value=(0, answer(IOS27))):
+            result = gauge.read('/engine')
+        self.assertEqual(result['state'], 'reported')
+        self.assertEqual(result['values']['cycle_count'], 709)
+        self.assertEqual(result['values']['capacity_ratio'], 92)
+        self.assertEqual(result['values']['layout'], 'nested')
+        self.assertEqual(result['sources']['cycle_count'], 'entry:AppleSmartBattery')
+
+    def test_the_gas_gauge_percentage_is_not_reported_as_a_capacity(self):
+        smart = answer({'CycleCount': 709, 'BatteryData': {'DesignCapacity': 3254}})
+        gauge_domain = answer({'CycleCount': 709, 'FullChargeCapacity': 100})
+        with patch.object(gauge, '_ask', side_effect=[(0, smart), (0, ''), (0, ''), (0, gauge_domain), (0, '')]):
+            result = gauge.read('/engine')
+        self.assertEqual(result['values']['cycle_count'], 709)
+        self.assertNotIn('full_charge_capacity', result['values'])
+        self.assertNotIn('capacity_ratio', result['values'])
+
+    def test_a_gas_gauge_capacity_that_agrees_with_the_design_capacity_is_kept(self):
+        """An older phone answers that domain in milliampere-hours, and that still counts."""
+        smart = answer({'CycleCount': 512, 'DesignCapacity': 3200})
+        gauge_domain = answer({'CycleCount': 512, 'FullChargeCapacity': 2950})
+        with patch.object(gauge, '_ask', side_effect=[(0, smart), (0, ''), (0, ''), (0, gauge_domain), (0, '')]):
+            result = gauge.read('/engine')
+        self.assertEqual(result['values']['full_charge_capacity'], 2950)
+        self.assertEqual(result['values']['capacity_ratio'], 92)
+
+    def test_the_fields_the_entry_did_not_carry_are_named_one_by_one(self):
+        with patch.object(gauge, '_ask', return_value=(0, answer(IOS27_NO_MAH))):
+            result = gauge.read('/engine')
+        missing = result['values']['missing']
+        self.assertIn('design_capacity', missing)
+        self.assertIn('full_charge_capacity', missing)
+        self.assertIn('temperature', missing)
+        self.assertNotIn('cycle_count', missing)
+
+    def test_a_phone_that_answers_nothing_is_still_silent(self):
+        with patch.object(gauge, '_ask', return_value=(0, '')):
+            result = gauge.read('/engine')
+        self.assertEqual(result['state'], 'empty')
+        self.assertTrue(result['reason'])
+
+
+
 if __name__ == '__main__':
     unittest.main()
