@@ -19313,6 +19313,24 @@
       "es": "Texto pegado",
       "pt": "Texto colado",
       "vi": "Văn bản đã dán"
+    },
+    "ресурс батареи": {
+      "ru": "ресурс батареи",
+      "en": "Battery health",
+      "zh": "电池健康度",
+      "ar": "صحة البطارية",
+      "es": "Salud de la batería",
+      "pt": "Saúde da bateria",
+      "vi": "Tình trạng pin"
+    },
+    "Ресурс не считается: нужны ёмкость по проекту и максимальная ёмкость.": {
+      "ru": "Ресурс не считается: нужны ёмкость по проекту и максимальная ёмкость.",
+      "en": "Not computed: it needs the design capacity and the maximum capacity.",
+      "zh": "无法计算：需要设计容量和最大容量。",
+      "ar": "مش محسوب: محتاج السعة التصميمية وأقصى سعة.",
+      "es": "No se calcula: necesita la capacidad de diseño y la capacidad máxima.",
+      "pt": "Não calculado: precisa da capacidade de projeto e da capacidade máxima.",
+      "vi": "Không tính được: cần dung lượng thiết kế và dung lượng tối đa."
     }
   }
 }
