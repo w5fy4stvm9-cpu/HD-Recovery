@@ -579,7 +579,9 @@ menu.addEventListener('keydown',e=>{const at=items.indexOf(document.activeElemen
 menu.addEventListener('click',e=>{if(e.target.closest('.langitem'))setTimeout(()=>close(true),0)});
 document.addEventListener('click',e=>{if(!box.contains(e.target))close(false)});
 return {sync,close,open};})();let language='en',languageLoaded=false,currentPage='dashboard';const T=(s)=>dictionary[s]?.[language]??s;
-const PHONE_LABELS={none:'Waiting Phone',connecting:'Connecting',recovery:'Recovery Mode',dfu:'DFU Mode',normal:'Normal Mode'};
+/* The one label a technician reads under the phone drawing. Keys, not words: the label under
+   the drawing was English in every language. */
+const PHONE_LABELS={none:'Ожидание телефона',connecting:'Подключение',recovery:'Режим Recovery',dfu:'Режим DFU',normal:'Обычный режим'};
 const IBOOT_COMMANDS=['setenv','getenv','saveenv','reboot'];
 function phoneState(s){const mode=(s.watch||{}).mode||'absent';if(s.busy&&(mode==='absent'||mode==='noengine'))return 'connecting';if(mode==='recovery'||mode==='wtf')return 'recovery';if(mode==='dfu'||mode==='portdfu')return 'dfu';if(mode==='booted')return 'normal';return 'none'}
 /* What the phone is attached through, and on which port. Never the mode: the mode has
@@ -588,7 +590,7 @@ function connInfo(s){const ser=s.boot&&s.boot.serial;
 if(ser&&ser.state==='connected'&&ser.port)return {text:String(ser.port),kind:'com'};
 if(phoneState(s)!=='none')return {text:'USB',kind:'usb'};
 return null}
-function showPhoneArt(s){const box=document.querySelector('[data-phone-art]');if(!box)return;const key=phoneState(s);/* The label is the mode's own name, in English in every build: it is not translated. */const lab=document.querySelector('[data-phone-label]');if(lab)lab.textContent=PHONE_LABELS[key];if(box.dataset.state===key)return;/* The templates sit outside the box on purpose: drawing replaces the box's children, and templates kept inside it would be gone after the first draw. */const tpl=document.querySelector('[data-phone-tpls] template[data-phone="'+key+'"]');if(!tpl)return;box.dataset.state=key;box.replaceChildren(tpl.content.cloneNode(true));box.title=PHONE_LABELS[key]}
+function showPhoneArt(s){const box=document.querySelector('[data-phone-art]');if(!box)return;const key=phoneState(s);/* The label is the mode's own name, in Englis*/const lab=document.querySelector('[data-phone-label]');if(lab)lab.textContent=T(PHONE_LABELS[key]);if(box.dataset.state===key)return;/* The templates sit outside the box on purpose: drawing replaces the box's children, and templates kept inside it would be gone after the first draw. */const tpl=document.querySelector('[data-phone-tpls] template[data-phone="'+key+'"]');if(!tpl)return;box.dataset.state=key;box.replaceChildren(tpl.content.cloneNode(true));box.title=T(PHONE_LABELS[key])}
 function ibootKey(k){const n=document.querySelector('[data-iboot-text] [data-k="'+k+'"]');return n?T(n.textContent.trim()):k}
 function ibootWhy(reason,mode){
   if(reason==='not_connected')return ibootKey('ib_not_connected');
