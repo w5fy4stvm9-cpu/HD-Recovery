@@ -2198,7 +2198,7 @@ def main():
             return
     try:
         api=Studio(); html=ui_html()
-        w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#100c24')
+        w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#edf6ff')
         api._window=w;w.events.closing+=api._closing
         api.check_updates()
         webview.start(gui='edgechromium' if os.name=='nt' else None,debug=False)
