@@ -1,26 +1,65 @@
 ## 1.23.0 - December 19, 2026
 
-The engine is checked for the tools this build spawns, not only for the version it answers,
-and every sentence the log cards show is read in the language the technician chose.
+One build with everything the last few weeks produced: the check-parts screen and the per-part
+records, the model and schematic pages, the Arduino board page, the Boot RAM disk, the combined
+report, the capability matrix, the battery readings on iOS 27, the new palette, and a storage
+figure that finally describes the same volume Windows and 3uTools describe. The engine is checked
+for the tools this build spawns, and every sentence the log cards show is read in the language the
+technician chose.
 
+- New: a check-parts screen laid out the way a bench report reads, one row per part, each with its
+  own status and the evidence behind it. A part that did not answer says which source was silent
+  rather than showing a zero, and the screen says in plain words that a part answering is not the
+  same as a part being healthy: that needs the factory value from the NAND, which no cable reads.
+- New: a record card for each part group - battery, display and touch, cameras, audio, radios,
+  sensors, SoC and storage - so a part's own numbers are read on their own card, and a card that
+  cannot answer says what to do on the phone instead.
+- New: a model pick-list read from the kit's supported-models table, and a board pane beside it
+  where the technician loads his own schematic picture and places the part positions on it. The
+  positions are kept on this computer only.
+- New: the Arduino board page. Five chips are named with the board and model each needs, and the
+  four that checkm8 cannot touch say so in one line before he picks them: checkm8 stops at A11, so
+  an A12, A12X, A12Z or A13 board needs the usbliter8 route instead, and the page says which.
+- New: Boot RAM disk, with a capability table per chip family, an IPSW reader and a state reader,
+  so the page says what this boot can do before anything is tried.
+- New: a combined report for one phone - a session folder and a document with four sections, each
+  one saying whether it was read - and a file name that names the phone, its serial and the time,
+  `iPhone-13_A1B2C3D4E5F6_2026-12-17_0815.pdf`. A section that came from another phone carries a
+  red pill and cannot pass quietly.
+- New: the approved capability matrix on the diagnostics page, row by row, each row saying whether
+  it can be read in the current mode. A row the phone did not answer names the source that was
+  silent or the key that was missing, and the rows a computer cannot produce give the device step
+  instead: the pixel and touch tests, the Face ID test, the sensor values, the button checklist,
+  the benchmark, the thermals and the screen capture.
+- Fixed: battery cycles, capacity and health on iOS 27. The parser no longer assumes the flat keys
+  it used to: every dictionary in the entry is searched, each number keeps the path it was found
+  at, a capacity at or below 100 is kept as a percentage and never as milliampere-hours, and a
+  gas-gauge capacity that disagrees with the design capacity is refused and named instead of shown.
+  The card shows the key each number came from, so a figure that looks wrong can be checked.
+- New: the poster palette, and light as the default theme. Both themes are the same blue and cyan
+  family, and every page added in this release was coloured with the same rule rather than left in
+  the old violet.
+- Fixed: the storage figure disagreed with Windows and 3uTools. Free space is now the file
+  system's own figure (`AmountDataAvailable`) and the capacity is `TotalDataCapacity`, so both
+  numbers describe the same volume; the phone's own "available" estimate is read as its own field
+  and shown beside it as the space it would reclaim. A full phone now reads as full instead of
+  looking half empty.
 - Fixed: the service watch and the log pane offered a log with no log reader behind it on a
   machine whose engine came from the 1.13.0 payload. That payload carried no
-  `idevicesyslog.exe` and no `iboot_console.exe`, and it answers the same version check as
-  the current one, so nothing ever replaced it: `--version` was the only question the app
-  asked. Preparing the engine now downloads the payload again when a tool this build spawns
-  is missing, and names the tool when it cannot.
-- The payload's contents are named once, in `engine/payload.txt`. The engine build stages
-  exactly that list and proves every executable in the zip runs with no MSYS2 on the path;
-  the app asks a folder on disk whether those tools are there; a test fails when the code
-  spawns a tool the list does not name.
-- Fixed: the service watch card printed its explanation in Russian in every language,
-  because the sentence was a literal in `servicewatch.py`. Thirty-nine strings the program
-  handed the page without a lookup are catalogue keys now, with translations in all seven
-  languages: the log pane's fourteen (locked phone, trust prompt, no phone, older than iOS 9,
-  refused service, silent service, unreadable data, start, streaming, ended, stopped, and a
-  failure to start the tool), the three panic-format notes, the console's port note, the
-  command table's ten summaries, the "already running" box, the NAND and serial refusals, the
-  engine's own repair messages, and the sensor table's iBoot note.
+  `idevicesyslog.exe` and no `iboot_console.exe`, and it answers the same version check as the
+  current one, so nothing ever replaced it: `--version` was the only question the app asked.
+  Preparing the engine now downloads the payload again when a tool this build spawns is missing,
+  and names the tool when it cannot.
+- The payload's contents are named once, in `engine/payload.txt`. The engine build stages exactly
+  that list and proves every executable in the zip runs with no MSYS2 on the path; the app asks a
+  folder on disk whether those tools are there; a test fails when the code spawns a tool the list
+  does not name.
+- Fixed: the service watch card printed its explanation in Russian in every language, because the
+  sentence was a literal in `servicewatch.py`. Thirty-nine strings the program handed the page
+  without a lookup are catalogue keys now, with translations in all seven languages: the log
+  pane's fourteen, the three panic-format notes, the console's port note, the command table's ten
+  summaries, the "already running" box, the NAND and serial refusals, the engine's own repair
+  messages, and the sensor table's iBoot note.
 - New: a test fails the build when a Russian literal or an English sentence sits in a runtime
   module outside the catalogue, so the next one fails in CI instead of in a screenshot. The
   sentence checks walk every module in the app, not the six they used to name.
