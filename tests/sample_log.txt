@@ -1,0 +1,9 @@
+TEST FIXTURE ONLY — synthetic example, not a real customer log.
+Software payload version: 24B156
+ECID: 0x123456
+requested restore behavior: Update
+Size of Cryptex1,SystemOS is 5892 MB
+SpaceNeededForRestore: 6251 MB ContainerFreeSpace: 6942 MB
+Transfer: Failed preallocation of 6178209792 bytes for /mnt9/cryptex1/current/os.dmg: error
+Transfer: Failed preallocation due to space.
+CHECKPOINT FAILURE: install_splat (failed to install splat)

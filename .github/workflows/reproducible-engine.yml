@@ -1,0 +1,49 @@
+# Two builds of the same commit must produce the same engine archive. This runs
+# nightly against main and can be dispatched by hand before a release.
+#
+# It fails loudly and, when the two differ, names the entries that differ rather
+# than only saying they are not equal: tools/compare_engine_zips.py does the
+# comparison with cmp first and the entry-level report second.
+name: Engine reproducibility
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  first:
+    uses: ./.github/workflows/engine.yml
+    with:
+      artifact_name: engine-first
+
+  second:
+    uses: ./.github/workflows/engine.yml
+    with:
+      artifact_name: engine-second
+
+  compare:
+    needs: [first, second]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: engine-first
+          path: first
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: engine-second
+          path: second
+
+      - name: Compare the two builds of this commit
+        run: |
+          set -euo pipefail
+          test -s first/HDRecovery-engine.zip || { echo "the first build produced no engine archive"; exit 1; }
+          test -s second/HDRecovery-engine.zip || { echo "the second build produced no engine archive"; exit 1; }
+          python3 tools/compare_engine_zips.py first/HDRecovery-engine.zip second/HDRecovery-engine.zip

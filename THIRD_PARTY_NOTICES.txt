@@ -1,0 +1,72 @@
+The HD Recovery licence in LICENSE applies only to the original HD Recovery application code and documentation; no third-party rights are relicensed. Names/logos identify the project.
+
+Original Cryptex method and patch: Senne / 3SENN
+https://github.com/3SENN/iphone-stuck-in-recovery-full-storage
+Upstream describes its guide as CC0 and its patch as LGPL-2.1-or-later. See the upstream LICENSE and patches/LICENSE for the exact revision.
+
+Restore engine payload, shipped as HDRecovery-engine.zip
+https://github.com/libimobiledevice
+The program downloads this archive from its own release page and unpacks it into its data
+folder; it is built by .github/workflows/build.yml at the revisions below. It contains only
+the programs the app starts as separate child processes, plus the runtime libraries they
+link against. HD Recovery links against none of them: every call is a spawned process, so
+the payload is an aggregate and the HD Recovery licence in LICENSE is unaffected.
+
+  idevicerestore  commit 60192e97f87d1bbab5c493684e0a245b0966363f   LGPL-3.0
+    Modified: the Cryptex size override from Senne / 3SENN is applied on top of that
+    revision (https://github.com/3SENN/iphone-stuck-in-recovery-full-storage,
+    patches/0001-restore-Allow-overriding-the-declared-Cryptex1-SystemOSSize.patch, itself
+    LGPL-2.1-or-later). No other change is made. The complete modified source is therefore
+    the upstream revision above plus that published patch, and it is what the shipped binary
+    was built from; LGPL-3.0 section 4 applies, and the sources are public and complete.
+  libirecovery   commit d767ca577ad4bc365570a7ef079c8d9a8ab03baa   LGPL-2.1
+    Built from source at that revision (its own version string is 1.4.0-10-gd767ca5).
+    The payload carries its command-line tool irecovery.exe and libirecovery-1.0.dll.
+    The iBoot console page starts that tool as a child process (irecovery -c <line>),
+    so it is a separate program here as well and no library is linked into the app.
+  libimobiledevice commit a7c6a134fec64be56bf689032d0487f728e22d84  LGPL-2.1
+    Its COPYING file holds the plain GPL text; the operative licence for the library and its
+    command-line tools is COPYING.LESSER, LGPL-2.1.
+  libusbmuxd, libplist, libimobiledevice-glue, libtatsu            LGPL-2.1
+    libplist's COPYING is likewise the plain GPL text; its operative licence is
+    COPYING.LESSER, LGPL-2.1. These four come from the MSYS2 packages on the build machine;
+    the exact package versions are recorded in ENGINE-VERSIONS.txt inside the archive.
+  Runtime libraries bundled with them: OpenSSL (Apache-2.0), curl (MIT-like), zlib (zlib),
+    libzip (BSD-3-Clause), and the GCC runtime (GPL-3.0 with the GCC runtime exception).
+
+Every licence text is in the third-party-licenses folder beside the program, and the source
+for each component is at https://github.com/libimobiledevice/<component> at the revision
+above. LGPL-2.1 section 6 and LGPL-3.0 section 4 apply: you may relink these libraries with
+a modified version of your own, and the sources listed here are the exact ones the shipped
+binaries were built from.
+
+Apps page tool, not shipped: ideviceinstaller
+https://github.com/libimobiledevice/ideviceinstaller, commit 1762d5f12fc590b48877aac644ba3bccb72f33f9
+It is the only GPL-2.0 component the app can use, and it is deliberately left out of the
+payload so that everything shipped is LGPL. The Apps page reports it as missing. A machine
+that builds the engine from source gets it from build_engine.sh, and then its own GPL-2.0
+licence, source and notice obligations apply to that copy.
+
+Apple TSS signing check: the request format follows the libauthinstall convention implemented by idevicerestore
+(https://github.com/libimobiledevice/idevicerestore), tsschecker (https://github.com/tihmstar/tsschecker) and
+pymobiledevice3 (https://github.com/doronz88/pymobiledevice3, MIT). Only the request shape is reproduced in tss.py;
+no third-party code is bundled. The signing server itself is Apple's and is used exactly as idevicerestore uses it.
+
+Firmware catalog: IPSW.me (https://ipsw.me/); Apple firmware remains subject to Apple's terms and is not distributed in this repository. Apple and iPhone are trademarks of their respective owner. No affiliation or endorsement.
+
+Application runtime dependencies include Python, pywebview, pythonnet, clr-loader, PyInstaller bootloader and their dependencies. Build script collects installed dependency license files separately in dist/third-party-licenses; review this inventory against the actual bundled binary, including Python runtime and PyInstaller bootloader terms, before distribution. Microsoft WebView2 is an external runtime. Inno Setup is the installer compiler; review the terms of the version actually used. This notice is not a substitute for the applicable license texts. No blanket third-party license is granted.
+
+idevicesyslog (libimobiledevice)
+--------------------------------
+The system log pane runs idevicesyslog.exe from the engine folder. It starts
+com.apple.os_trace_relay on a booted, paired phone and decodes the binary packet
+stream that service sends. That decoder is upstream's (ostrace_syslog_callback in
+tools/idevicesyslog.c, libimobiledevice a7c6a134fec64be56bf689032d0487f728e22d84)
+and is shipped as-is: it walks a packet header and slices the payload into
+process, image and message with strstr/strcmp.
+
+This is the one place in the shipped binaries where bytes controlled by the phone
+reach string functions. It is the same trust we already place in libimobiledevice,
+and it is recorded here so that whoever maintains this next knows the log pane is
+that boundary rather than assuming the pane is ours to rewrite casually. The
+licence is the LGPL-2.1 text in the libimobiledevice COPYING.LESSER, unchanged.

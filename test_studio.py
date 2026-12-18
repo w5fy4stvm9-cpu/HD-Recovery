@@ -1,0 +1,89 @@
+import unittest, time
+from unittest.mock import patch, Mock
+from pathlib import Path
+from app import Studio, AGREEMENT_VERSION
+import core as c
+
+class TestStudio(unittest.TestCase):
+    def setUp(self):self.s=Studio()
+    def test_demo_removed(self):
+        self.assertFalse(self.s.action('demo')['ok']); self.assertIsNone(self.s.state()['device']); self.assertFalse(self.s.state()['ready']); self.assertNotIn('demo',self.s.state())
+    def test_no_plan(self):self.assertFalse(self.s.restore(True,AGREEMENT_VERSION)['ok'])
+    def test_busy(self):
+        self.s._busy=True;self.assertFalse(self.s.action('detect')['ok']);self.assertFalse(self.s._closing())
+    def test_unknown_action(self):self.assertFalse(self.s.action('arbitrary shell')['ok'])
+    def test_the_watcher_names_the_engine_instead_of_the_cable(self):
+        """An unprepared engine must never read as an empty USB bus: that sends the
+        technician to the cable for a program that has not looked."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            self.s._paths['engine'] = t
+            with patch.object(c, 'command') as cmd:
+                self.assertEqual(self.s._watch_tick()['mode'], 'noengine')
+                cmd.assert_not_called()
+            self.assertEqual(self.s.state()['watch']['mode'], 'noengine')
+
+    def test_the_watcher_reads_a_booted_phone(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            b = Path(t) / 'deps' / 'bin'; b.mkdir(parents=True)
+            (b / 'irecovery.exe').write_bytes(b'')
+            def fake(args, env=None, timeout=None):
+                a = [str(x) for x in args]
+                if a and a[0].endswith('irecovery.exe'): return 1, 'ERROR: Unable to find device'
+                if a and a[0].endswith('idevice_id.exe'): return 0, 'aabbccdd' * 5
+                return 1, ''
+            self.s._paths['engine'] = t
+            with patch.object(c, 'command', fake):
+                self.assertEqual(self.s._watch_tick()['mode'], 'booted')
+            self.assertEqual(self.s.state()['watch']['mode'], 'booted')
+            self.s._paths['engine'] = ''
+
+    def test_mode_check_lands_under_mode(self):
+        """The window reads tools.mode. The action is called mode_check, and storing the
+        reading under the action's own name left the card reading nothing, the pull
+        button dead and no error anywhere: the failure this test exists for."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            engine = Path(t) / 'deps' / 'bin'; engine.mkdir(parents=True)
+            (engine / 'irecovery.exe').write_bytes(b'')
+            def fake(args, env=None, timeout=None):
+                a = [str(x) for x in args]
+                if a and a[0].endswith('irecovery.exe'): return 1, 'ERROR: Unable to find device'
+                if a and a[0].endswith('idevice_id.exe'): return 0, 'aabbccdd' * 5
+                return 1, ''
+            self.s._paths['engine'] = t
+            with patch.object(c, 'command', fake):
+                self.assertTrue(self.s.utility('mode_check')['ok'])
+                for _ in range(100):
+                    time.sleep(0.05)
+                    if self.s._tools.get('mode'): break
+            self.assertNotIn('mode_check', self.s._tools)
+            self.assertEqual(self.s._tools['mode']['mode'], 'booted')
+
+    def test_log_cursor(self):
+        seq=self.s.state()['seq'];self.s._write('new');self.assertEqual(len(self.s.state(seq)['lines']),1)
+    def test_detection_failure_blocks_restore(self):
+        with patch.object(self.s,'_detect',side_effect=ValueError('no phone')):
+            self.s.action('detect')
+            for i in range(100):
+                if not self.s.state()['busy']:break
+                time.sleep(.01)
+        self.assertIsNone(self.s.state()['device']);self.assertFalse(self.s.state()['ready'])
+    def test_restore_requires_owner_confirmation(self):
+        self.s._plan=Mock(); self.s._window=Mock();self.s._window.create_confirmation_dialog.return_value=False
+        with patch.object(c,'launch_restore') as launch:
+            self.assertFalse(self.s.restore(True,AGREEMENT_VERSION)['ok']);launch.assert_not_called()
+    def test_consent_exact_bool(self):
+        self.s._plan=Mock();self.assertFalse(self.s.restore('yes',AGREEMENT_VERSION)['ok'])
+    def test_agreement_available(self):
+        a=self.s.agreement();self.assertEqual(a['version'],AGREEMENT_VERSION);self.assertIn('необратимой потере',a['text'])
+    def test_wrong_or_missing_version_blocks(self):
+        self.s._plan=Mock()
+        for args in [(True,), (True,'old'), (False,AGREEMENT_VERSION)]:
+            self.assertFalse(self.s.restore(*args)['ok'])
+    def test_acceptance_reaches_job(self):
+        self.s._plan=Mock();self.s._window=Mock();self.s._window.create_confirmation_dialog.return_value=True
+        with patch.object(self.s,'_job',return_value={'ok':True}) as job:
+            self.assertTrue(self.s.restore(True,AGREEMENT_VERSION)['ok']);job.assert_called_once();self.assertIsNone(self.s._plan)
+if __name__=='__main__':unittest.main()

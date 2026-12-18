@@ -1,0 +1,21 @@
+﻿USER AGREEMENT · revision 1.1
+HD Recovery
+
+1. Purpose. This utility diagnoses and attempts iOS recovery after update errors caused by insufficient space for Cryptex. It uses an unofficial method. It is not an Apple product and does not guarantee a fix for every firmware error.
+
+2. Data. Update mode does not intentionally erase all data, but iOS cleanup or a failed recovery may delete apps, photos, videos, documents, messages, settings and other data, including complete and irreversible data loss. The device may remain unable to boot. A successful firmware operation does not prove that files survived. If irreplaceable data has no backup, specialist data recovery is preferable. Check available backups before starting.
+
+3. Authorization. The operator confirms the right to service the device, that the owner has been informed of these risks and has given informed consent for this specific operation. Do not use another person's device without permission.
+
+4. Operating conditions. Use a matching signed IPSW, the latest attempt log from this exact device, a working cable and stable power. Close other flashing tools. Do not disconnect during writing or confirm ERASE. After a failure, do not retry without diagnosis. Do not test on a working device.
+
+5. Privacy. Logs may contain serial numbers, ECID and other identifiers. Analysis is local; network operations contact GitHub, Apple, IPSW.me and dependency/firmware sources. Remove personal data before publishing reports. Apple signing requests may include device identifiers.
+
+6. Responsibility. The software is provided without a promise of results. The user evaluates suitability for the specific device and decides whether to proceed. Nothing in this agreement restricts mandatory user rights or liability that cannot be excluded under applicable law.
+
+7. Credits. Interface and automation: HD Recovery. Original method and Cryptex patch: Senne / 3SENN. Engine: libimobiledevice / idevicerestore. Third-party components retain their respective licenses.
+
+By accepting before starting, you confirm that you have read and understood the possible consequences and obtained the owner's consent. Declining does not start recovery. Diagnostics are available without acceptance.
+
+
+Additional tools: diagnostics, mode changes, standard update, log copying and backups may be limited by model, iOS version and drivers. Obtain owner consent. Logs and backups can contain confidential data; store securely. Backup completion does not prove recoverability.

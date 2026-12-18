@@ -1,0 +1,109 @@
+"""What the device itself says about its state: the mode, whether it announces pwned, and the
+identifiers it prints. It reports, and where the device printed nothing it says unknown.
+
+The input is the text `irecovery -q` prints, the same text extensions.recovery_fields reads for
+the console page. Nothing here is inferred from a USB PID or from the model: the mode is the
+word the bootloader printed, and a marker that is not in the output is reported as not announced
+rather than as absent, because the two are different answers.
+"""
+import re
+
+import core
+
+# The word libirecovery prints for a device whose bootrom was opened. It appears in the tool's
+# output as a PWND token; the exact surroundings differ between builds, so the token is what is
+# looked for and the whole token is reported as it came.
+PWND = re.compile(r'PWND:\[([^\]]*)\]')
+FIELDS = ('CPID', 'CPRV', 'BDID', 'ECID', 'CPFM', 'SCEP', 'IBFL', 'SRTG', 'SRNM', 'IMEI',
+          'MODE', 'PRODUCT', 'MODEL', 'NAME')
+
+LABELS = {
+    'mode': 'Режим',
+    'mode-raw': 'Слово режима от загрузчика',
+    'pwned': 'Объявлен pwned',
+    'pwned-yes': 'Да, устройство объявило: {marker}',
+    'pwned-no': 'Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.',
+    'serial': 'Серийный номер',
+    'pid': 'USB PID',
+    'cpid': 'CPID',
+    'ecid': 'ECID',
+    'product': 'Модель по идентификатору',
+    'unknown': 'неизвестно',
+    'absent': 'Телефон не найден',
+    'read-failed': 'Не удалось прочитать состояние: {why}',
+}
+
+
+def parse(output):
+    """The key: value lines irecovery prints, uppercase keys only."""
+    return {key: value.strip() for key, value in
+            re.findall(r'(?m)^([A-Z]+):[ \t]*([^\r\n]*)$', output or '')}
+
+
+def read(output, pid=None, error=''):
+    """One state from the text irecovery printed."""
+    if error:
+        return {'ok': False, 'state': 'read-failed',
+                'message': LABELS['read-failed'].replace('{why}', error), 'fields': {}}
+    fields = parse(output)
+    marker = PWND.search(output or '')
+    return from_reading(fields.get('MODE', ''), marker.group(1) if marker else '', fields, pid)
+
+
+def from_reading(mode_word, pwned_marker='', fields=None, pid=None):
+    """One state from values the app already read: the mode, the marker, and the fields.
+
+    `mode_word` may be the bootloader's own word or one of core's names, because the app reads
+    both: irecovery prints "Recovery", and core.attached_state has already mapped it. The words
+    that mean there was no device to read are kept apart from a mode the device printed.
+    """
+    fields = fields or {}
+    word = str(mode_word or '')
+    absent = word.strip().lower() in ('', 'absent', 'noengine', 'none')
+    mode = 'absent' if absent else core.mode_name(word)
+    out = {
+        'ok': True,
+        'state': 'absent' if mode == 'absent' else 'present',
+        'mode': mode,
+        'mode_word': '' if absent else word,
+        'mode_label': core.MODE_NAMES.get(mode, core.MODE_NAMES['unknown']),
+        # True when the device said so, False when it said nothing, None when there was no
+        # device to say anything.
+        'pwned': (True if pwned_marker else False) if mode != 'absent' else None,
+        'pwned_marker': str(pwned_marker or ''),
+        'serial': fields.get('SRNM') or fields.get('serial') or '',
+        'cpid': fields.get('CPID') or fields.get('cpid') or '',
+        'ecid': fields.get('ECID') or fields.get('ecid') or '',
+        'product': fields.get('PRODUCT') or fields.get('product') or '',
+        'board': fields.get('MODEL') or '',
+        'pid': str(pid) if pid not in (None, '') else '',
+        'fields': {key: fields.get(key, '') for key in FIELDS},
+    }
+    if not out['pwned_marker']:
+        out['pwned_note'] = LABELS['pwned-no']
+    return out
+
+
+def rows(state):
+    """The card's rows. A row is either a literal the device printed or a catalogue key with the
+    marker to put in it; the page translates, so no Russian sentence is built here."""
+    state = state or {}
+    unknown = LABELS['unknown']
+    if state.get('state') == 'absent':
+        return [{'label': LABELS['mode'], 'key': LABELS['absent']}]
+    if state.get('state') == 'read-failed':
+        return [{'label': LABELS['mode'], 'key': LABELS['read-failed'],
+                 'marker': state.get('message', '')}]
+    pwned_row = ({'label': LABELS['pwned'], 'key': LABELS['pwned-yes'],
+                  'marker': state.get('pwned_marker') or ''}
+                 if state.get('pwned') else {'label': LABELS['pwned'], 'key': LABELS['pwned-no']})
+    return [
+        {'label': LABELS['mode'], 'value': state.get('mode_label') or unknown},
+        {'label': LABELS['mode-raw'], 'value': state.get('mode_word') or unknown},
+        pwned_row,
+        {'label': LABELS['serial'], 'value': state.get('serial') or unknown},
+        {'label': LABELS['pid'], 'value': state.get('pid') or unknown},
+        {'label': LABELS['cpid'], 'value': state.get('cpid') or unknown},
+        {'label': LABELS['ecid'], 'value': state.get('ecid') or unknown},
+        {'label': LABELS['product'], 'value': state.get('product') or unknown},
+    ]

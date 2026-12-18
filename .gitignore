@@ -1,0 +1,33 @@
+# Generated files and private local data
+.build-venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.spec
+build/
+dist/
+release/
+*.log
+*.ipsw
+*.shsh
+*.shsh2
+*.dmg
+*.ips
+!tests/panic-full-ios11.ips
+*.panic
+*.exe
+*.dll
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+build-dependencies.txt
+self-test.json
+logs/
+backups/
+firmware/
+reports/
+
+# The boot console corpus is test evidence, not a generated log.
+!tests/boot_corpus/*.log

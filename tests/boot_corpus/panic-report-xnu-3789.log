@@ -1,0 +1,172 @@
+Anonymous UUID:       C1A4ECFA-48E1-A4E7-13A8-40F3D8369CCA
+
+Wed Dec 14 11:53:26 2016
+
+*** Panic Report ***
+panic(cpu 6 caller 0xffffff800f5d875f): assertion failed: ifp->if_sndbyte_total >= len, file: /Library/Caches/com.apple.xbs/Sources/xnu/xnu-3789.21.4/bsd/netinet/in_pcb.c, line: 3458
+Backtrace (CPU 6), Frame : Return Address
+0xffffff92235b3bf0 : 0xffffff800f0f368c 
+0xffffff92235b3c70 : 0xffffff800f5d875f 
+0xffffff92235b3c90 : 0xffffff800f5d81dc 
+0xffffff92235b3cf0 : 0xffffff800f5d7b38 
+0xffffff92235b3d50 : 0xffffff800f5c907f 
+0xffffff92235b3d70 : 0xffffff800f5c8fbc 
+0xffffff92235b3da0 : 0xffffff800f44f44c 
+0xffffff92235b3e20 : 0xffffff800f482650 
+0xffffff92235b3e80 : 0xffffff800f4823de 
+0xffffff92235b3eb0 : 0xffffff800f44e261 
+0xffffff92235b3f00 : 0xffffff800f12b33a 
+0xffffff92235b3fb0 : 0xffffff800f0a2af7 
+
+BSD process name corresponding to current thread: kernel_task
+
+Mac OS version:
+16B2657
+
+Kernel version:
+Darwin Kernel Version 16.1.0: Wed Oct 19 20:31:56 PDT 2016; root:xnu-3789.21.4~4/RELEASE_X86_64
+Kernel UUID: 75CA1C4D-7BF4-321B-B544-D8F1B6D60EF8
+Kernel slide:     0x000000000ee00000
+Kernel text base: 0xffffff800f000000
+__HIB  text base: 0xffffff800ef00000
+System model name: MacBookPro11,5 (Mac-06F11F11946D27C5)
+
+System uptime in nanoseconds: 110257549195883
+last loaded kext at 98587976370898: com.apple.driver.AppleXsanScheme	3 (addr 0xffffff7f9346d000, size 32768)
+last unloaded kext at 98858503659198: com.apple.driver.AppleXsanScheme	3 (addr 0xffffff7f9346d000, size 32768)
+loaded kexts:
+com.apple.filesystems.smbfs	3.1
+com.apple.driver.AudioAUUC	1.70
+com.apple.filesystems.autofs	3.0
+com.apple.driver.AGPM	110.23.11
+com.apple.driver.ApplePlatformEnabler	2.7.0d0
+com.apple.driver.X86PlatformShim	1.0.0
+com.apple.driver.AppleHDA	278.23
+com.apple.driver.AppleOSXWatchdog	1
+com.apple.driver.AppleGraphicsDevicePolicy	3.13.74
+com.apple.driver.AppleUpstreamUserClient	3.6.4
+com.apple.kext.AMDFramebuffer	1.4.6
+com.apple.driver.pmtelemetry	1
+com.apple.iokit.IOUserEthernet	1.0.1
+com.apple.iokit.IOBluetoothSerialManager	5.0.1f7
+com.apple.Dont_Steal_Mac_OS_X	7.0.0
+com.apple.driver.AppleHV	1
+com.apple.AMDRadeonX4000	1.4.6
+com.apple.driver.AppleIntelHD5000Graphics	10.2.0
+com.apple.iokit.BroadcomBluetoothHostControllerUSBTransport	5.0.1f7
+com.apple.driver.AppleIntelSlowAdaptiveClocking	4.0.0
+com.apple.driver.AppleLPC	3.1
+com.apple.driver.AppleSMCLMU	208
+com.apple.driver.AppleMuxControl	3.13.74
+com.apple.driver.AppleCameraInterface	5.57.0
+com.apple.driver.AppleThunderboltIP	3.0.8
+com.apple.driver.AppleIntelFramebufferAzul	10.2.0
+com.apple.kext.AMD7000Controller	1.4.6
+com.apple.driver.AppleMCCSControl	1.2.13
+com.apple.driver.AppleUSBCardReader	404.20.1
+com.apple.driver.AppleTopCaseHIDEventDriver	103
+com.apple.driver.AppleUSBTopCaseDriver	103
+com.apple.iokit.IOAHCIBlockStorage	295.20.1
+com.apple.driver.AirPort.Brcm4360	1110.4.1a8
+com.apple.driver.AppleAHCIPort	326
+com.apple.AppleFSCompression.AppleFSCompressionTypeDataless	1.0.0d1
+com.apple.AppleFSCompression.AppleFSCompressionTypeZlib	1.0.0
+com.apple.BootCache	40
+com.apple.filesystems.hfs.kext	366.1.1
+com.apple.driver.AppleSmartBatteryManager	161.0.0
+com.apple.driver.AppleACPIButtons	5.0
+com.apple.driver.AppleHPET	1.8
+com.apple.driver.AppleRTC	2.0
+com.apple.driver.AppleSMBIOS	2.1
+com.apple.driver.AppleACPIEC	5.0
+com.apple.driver.AppleAPIC	1.7
+com.apple.nke.applicationfirewall	172
+com.apple.security.quarantine	3
+com.apple.security.TMSafetyNet	8
+com.apple.kext.triggers	1.0
+com.apple.driver.DspFuncLib	278.23
+com.apple.kext.OSvKernDSPLib	525
+com.apple.iokit.IOSerialFamily	11
+com.apple.driver.AppleSSE	1.0
+com.apple.iokit.IOSurface	153.1
+com.apple.iokit.IOBluetoothHostControllerUSBTransport	5.0.1f7
+com.apple.iokit.IOBluetoothHostControllerTransport	5.0.1f7
+com.apple.iokit.IOBluetoothFamily	5.0.1f7
+com.apple.iokit.IOSlowAdaptiveClockingFamily	1.0.0
+com.apple.driver.AppleHDAController	278.23
+com.apple.iokit.IOHDAFamily	278.23
+com.apple.iokit.IOAudioFamily	205.11
+com.apple.vecLib.kext	1.2.0
+com.apple.driver.AppleBacklightExpert	1.1.0
+com.apple.iokit.IONDRVSupport	2.4.1
+com.apple.driver.AppleGraphicsControl	3.13.74
+com.apple.driver.X86PlatformPlugin	1.0.0
+com.apple.driver.IOPlatformPluginFamily	6.0.0d8
+com.apple.iokit.IOAcceleratorFamily2	288.15
+com.apple.kext.AMDSupport	1.4.6
+com.apple.AppleGraphicsDeviceControl	3.13.74
+com.apple.driver.AppleSMC	3.1.9
+com.apple.driver.AppleSMBusController	1.0.14d1
+com.apple.iokit.IOGraphicsFamily	2.4.1
+com.apple.iokit.IOSCSIBlockCommandsDevice	394
+com.apple.iokit.IOUSBMassStorageDriver	131.1.1
+com.apple.iokit.IOSCSIArchitectureModelFamily	394
+com.apple.driver.AppleHIDKeyboard	197
+com.apple.driver.AppleMultitouchDriver	368.4
+com.apple.driver.AppleInputDeviceSupport	76.4
+com.apple.driver.usb.IOUSBHostHIDDevice	1.1
+com.apple.driver.usb.networking	5.0.0
+com.apple.driver.usb.AppleUSBHostCompositeDevice	1.1
+com.apple.driver.CoreStorage	540
+com.apple.iokit.IO80211Family	1200.12.2
+com.apple.driver.mDNSOffloadUserClient	1.0.1b8
+com.apple.driver.corecapture	1.0.4
+com.apple.iokit.IOAHCIFamily	288
+com.apple.driver.usb.AppleUSBXHCIPCI	1.1
+com.apple.driver.usb.AppleUSBXHCI	1.1
+com.apple.filesystems.hfs.encodings.kext	1
+com.apple.iokit.IONetworkingFamily	3.2
+com.apple.driver.AppleThunderboltDPInAdapter	4.5.5
+com.apple.driver.AppleThunderboltDPAdapterFamily	4.5.5
+com.apple.driver.AppleThunderboltPCIDownAdapter	2.0.5
+com.apple.driver.AppleThunderboltNHI	4.1.6
+com.apple.iokit.IOThunderboltFamily	6.2.3
+com.apple.driver.usb.AppleUSBHostPacketFilter	1.0
+com.apple.iokit.IOUSBFamily	900.4.1
+com.apple.driver.AppleUSBHostMergeProperties	1.1
+com.apple.driver.AppleEFINVRAM	2.1
+com.apple.iokit.IOHIDFamily	2.0.0
+com.apple.driver.AppleEFIRuntime	2.0
+com.apple.iokit.IOSMBusFamily	1.1
+com.apple.security.sandbox	300.0
+com.apple.kext.AppleMatch	1.0.0d1
+com.apple.driver.AppleKeyStore	2
+com.apple.driver.AppleMobileFileIntegrity	1.0.5
+com.apple.driver.AppleCredentialManager	1.0
+com.apple.driver.KernelRelayHost	1
+com.apple.iokit.IOUSBHostFamily	1.1
+com.apple.driver.AppleBusPowerController	1.0
+com.apple.driver.DiskImages	444.20.3
+com.apple.iokit.IOStorageFamily	2.1
+com.apple.iokit.IOReportFamily	31
+com.apple.driver.AppleFDEKeyStore	28.30
+com.apple.driver.AppleACPIPlatform	5.0
+com.apple.iokit.IOPCIFamily	2.9
+com.apple.iokit.IOACPIFamily	1.4
+com.apple.kec.Libm	1
+com.apple.kec.pthread	1
+com.apple.kec.corecrypto	1.0
+Model: MacBookPro11,5, BootROM MBP114.0172.B09, 4 processors, Intel Core i7, 2.5 GHz, 16 GB, SMC 2.30f2
+Graphics: AMD Radeon R9 M370X, AMD Radeon R9 M370X, PCIe, 2048 MB
+Graphics: Intel Iris Pro, Intel Iris Pro, Built-In
+Memory Module: BANK 0/DIMM0, 8 GB, DDR3, 1600 MHz, 0x80AD, 0x484D54343147533642465238412D50422020
+Memory Module: BANK 1/DIMM0, 8 GB, DDR3, 1600 MHz, 0x80AD, 0x484D54343147533642465238412D50422020
+AirPort: spairport_wireless_card_type_airport_extreme (0x14E4, 0x152), Broadcom BCM43xx 1.0 (7.21.171.47.1a8)
+Bluetooth: Version 5.0.1f7, 3 services, 27 devices, 1 incoming serial ports
+Network Service: Wi-Fi, AirPort, en0
+Serial ATA Device: APPLE SSD SM1024F, 1 TB
+USB Device: USB 3.0 Bus
+USB Device: Card Reader
+USB Device: Apple Internal Keyboard / Trackpad
+USB Device: Bluetooth USB Host Controller
+Thunderbolt Bus: MacBook Pro, Apple Inc., 27.1

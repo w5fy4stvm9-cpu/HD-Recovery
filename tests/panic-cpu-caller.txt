@@ -1,0 +1,111 @@
+# Reading a jailbreak-era kernel panic
+
+Part 11 of the [A7 iOS 12.5.x lab notebook](https://gist.github.com/ebowwa/9bfe970058959b09b8da675ad71e854f) — [Thread 4: kernel](https://gist.github.com/ebowwa/9bfe970058959b09b8da675ad71e854f).
+One small but real debugging war: **the panic report that looked like the jailbreak broke
+the device — and turned out to be the jailbreak *working as designed*.**
+
+## The incident
+
+Mid-exploit on the A7 (iOS 12.5.7), the device rebooted itself. The diagnostics stack
+(DumpPanic) archived two reports: `panic-base` (the embedded panic store, harvested raw)
+and `panic-full` (the formatted one, `bug_type: 210`). Reading it cold, it's alarming —
+the panicString, verbatim:
+
+```
+panic(cpu 0 caller 0xfffffff0168b7404): "vm_map_delete(0xfffffff06d586598,0xfffffff0d22fe000,0xfffffff0d29b0000): " "hole after 0xfffffff06f1a2eb0 at 0xfffffff0d27c6000"
+```
+
+`vm_map_delete` tearing a hole out of the kernel map — and note the "hole after … at
+`0xfffffff0d27c6000`" address sits *inside* the range the call was deleting
+(`0xfffffff0d22fe000`–`0xfffffff0d29b0000`). The panicked task: pid 148, **Chimera** —
+*your own jailbreak app*. Below the header, a backtrace of lr/fp pairs, all slid kernel
+addresses. On kernel `xnu-4903.272.5~1`, iBoot-4513.270.14, secure boot **YES**.
+
+## Anatomy of the report
+
+Every header field that makes the report attributable and reproducible. (The `/tmp`
+copies from capture day — `crashes165b/panic-full-2026-09-03-142209.ips`,
+`syslog_165.log` — are gone since; Mac `/tmp` doesn't survive reboots. Every value below
+was transcribed from the live files at the time and cross-recorded in the project
+handoff's "Crash classes" summary.)
+
+- `bug_type: 210` (panic-full). `os_version: iPhone OS 12.5.7 (16H81)`.
+- `Kernel version`: Darwin Kernel Version 18.7.0: Fri Aug 19 23:28:24 PDT 2022;
+  `root:xnu-4903.272.5~1/RELEASE_ARM64_S5L8960X`. Kernel UUID
+  `C0B55B54-6597-302F-B25B-9642D857375A`. iBoot version `iBoot-4513.270.14`.
+  `secure boot?: YES`. Paniclog version 13. Debugger message: panic. Memory ID: 0x6.
+- The panicking boot's identity: **Kernel slide `0x000000000f200000`**, Kernel text base
+  `0xfffffff016204000`, plus `mach_absolute_time` and the Epoch Time
+  boot/sleep/wake/calendar fields that pin the panic to its own boot in time.
+- A backtrace of lr/fp lines — soup until you have the slide (below).
+
+## The decoding trick: slide forensics
+
+The exploit's own logs from the same capture window (`syslog_165.log`) carry the slides
+of every *successful* run:
+
+- **14:19:07** —
+  ```
+  Chimera(chimera4k.dylib): [chimera_patch] tfp0: 0x7203
+  Chimera(chimera4k.dylib): [chimera_patch] kernel base: 0xfffffff013204000
+  Chimera(chimera4k.dylib): [chimera_patch] kernel slide: 0xc200000
+  ```
+- **14:20:41** — same trio shape, fresh boot: base `0xfffffff027e04000`, slide
+  **`0x20e00000`** (with jailbreakd's plist loading at 14:20:45 and the root `chown` at
+  14:21:01 — the successful session running to completion).
+
+The panic's slide **`0x0f200000` matches neither**.
+
+A kernel slide is chosen (mostly) at random per boot. If the panicking boot had slide
+0x0f200000 but neither successful run did, then **the panic came from a different boot
+than the successes** — a failed exploit attempt on an earlier boot, not the run that
+eventually won. A failed `time_saved` on a 4K device panics the kernel instead of
+returning an error; the device reboots, the human taps Jailbreak again, and the winning
+run has a fresh slide.
+
+The arithmetic agrees with itself, too: in all three records, base minus slide lands on
+the same constant, `0xfffffff007004000` — the headers are internally consistent, and the
+bases differ only by their boots' slides. Even the panic's caller decodes against its own
+header: `0xfffffff0168b7404` is `0x6b3404` into the slid text based at
+`0xfffffff016204000`.
+
+## What DumpPanic's behavior proves
+
+- **The report is written later than the incident it describes.** The kernel writes the
+  panic into an embedded store as it dies; a *later* boot's DumpPanic finds it
+  ("Found embedded panic log … length 0x80000" in the log) and saves `panic-base` +
+  `panic-full`. The `.ips` carries a 14:22:09 timestamp — *after* both successful runs
+  (14:19:07, 14:20:41). An alarming-looking file, archived by a healthy system on a boot
+  the panic never touched.
+- **Panic ≠ brick.** The device kept running — the successful session's milestones
+  continue right past the archive moment, with no continuous interruption anywhere. The
+  panic cost exactly one reboot (semi-untethered: reboot → Chimera → Jailbreak), and the
+  device always came back.
+
+## What it all means
+
+- **Slide mismatch is the forensic fingerprint** that a panic belongs to a *prior, failed
+  attempt* — the cheapest way to tell "exploit malfunction" from "system broken."
+- `secure boot?: YES` + iBoot version + kernel UUID make each report attributable and
+  reproducible — record them in the notes, they're free daggers for future triage.
+- The handoff's one-line version, for the record: *"Kernel panic `vm_map_delete ...
+  hole after ...`, task Chimera (slide 0x0f200000) — a failed exploit attempt on an
+  earlier boot; probabilistic `time_saved` behavior on A7. Retrying succeeds. Expected,
+  not a defect."*
+
+## The takeaway
+
+An exploit that fails violently (panic + reboot) reads like a catastrophic system
+failure — until you check whether *this* boot's slide matches *this* report. When it
+doesn't, you're holding a scar from a previous attempt, and the correct response is
+retry, not panic. Read the slide before you read the backtrace: the backtrace is lr/fp
+soup, the slide is the Rosetta stone.
+
+## Series
+
+Thread 4 so far: [9 — anatomy of Chimera's kernel interface](https://gist.github.com/ebowwa/b3033ae19c9053d0a005560731458fd5) ·
+[10 — the digitizer's lie: points vs pixels](https://gist.github.com/ebowwa/609be3546014894ae0da4f5806309ab9) ·
+[11 — reading a jailbreak-era kernel panic](https://gist.github.com/ebowwa/616e19b2bac0f56d9bcc232fc7cf9d54) ·
+[12 — how a jailbreakd process gets platformized](https://gist.github.com/ebowwa/9f7fff12c4b911c1bf62ad1c501dee97).
+Umbrella: [A7 iOS 12.5.x — the lab notebook](https://gist.github.com/ebowwa/9bfe970058959b09b8da675ad71e854f).
+

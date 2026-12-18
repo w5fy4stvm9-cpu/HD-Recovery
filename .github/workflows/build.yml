@@ -1,0 +1,314 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: 'Cut the release as a prerelease (it is not marked latest)'
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'site/**'
+      - '**.md'
+
+# Actions are pinned by commit SHA, with the tag in a comment: a tag can be moved to
+# different code, a commit cannot. Resolve the new SHA from the API when updating.
+permissions:
+  contents: read
+
+jobs:
+  # The engine build lives in its own workflow file so the nightly reproducibility
+  # job can call exactly the same steps twice. This job keeps its name and its
+  # artifact, so everything downstream is unchanged.
+  engine:
+    uses: ./.github/workflows/engine.yml
+
+  build:
+    # Nothing publishes without a payload: the release carries the engine the app
+    # downloads, so the build waits for the job that produces it.
+    needs: engine
+    runs-on: windows-latest
+    # Only this job publishes the release, so only it may write.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: '3.12'
+          architecture: x64
+
+      - name: Show Python
+        run: python -c "import sys,struct;print(sys.version, struct.calcsize('P')*8, 'bit')"
+
+      - name: Build the exe and run the tests
+        run: cmd /c BUILD_EXE.cmd /batch
+
+      # The UI suite drives a real Chromium, so it gets its own step: BUILD_EXE.cmd
+      # stays a plain Windows build with no browser download in it.
+      - name: Install Chromium for the UI test
+        shell: pwsh
+        run: |
+          .\.build-venv\Scripts\python.exe -m pip install --disable-pip-version-check "playwright>=1.45,<2"
+          if ($LASTEXITCODE -ne 0) { throw "pip install playwright failed" }
+          .\.build-venv\Scripts\python.exe -m playwright install chromium
+          if ($LASTEXITCODE -ne 0) { throw "playwright install chromium failed" }
+
+      - name: UI integration test
+        shell: pwsh
+        run: |
+          .\.build-venv\Scripts\python.exe test_ui.py
+          if ($LASTEXITCODE -ne 0) { throw "test_ui failed" }
+
+      # The Windows-only calls the Linux suite cannot make: the COM port list from the
+      # registry, the USB walk that names the adapter behind each port, and a port open
+      # that must fail with the honest reason. No phone and no adapter needed.
+      - name: Windows-only smoke path
+        shell: pwsh
+        run: |
+          .\.build-venv\Scripts\python.exe smoke_windows.py
+          if ($LASTEXITCODE -ne 0) { throw "the Windows-only smoke path failed" }
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build the installer and the checksum file
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { $iscc = Join-Path $env:ProgramFiles 'Inno Setup 6\ISCC.exe' }
+          if (-not (Test-Path $iscc)) { throw "ISCC.exe not found" }
+          & $iscc HDRecovery.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with $LASTEXITCODE" }
+          .\.build-venv\Scripts\python.exe hash_release.py
+          if ($LASTEXITCODE -ne 0) { throw "hash_release failed" }
+          Copy-Item dist\self-test.json release\self-test.json
+
+      - name: Show build logs when something failed
+        if: failure()
+        shell: pwsh
+        run: |
+          foreach ($f in 'build-exe.log','build-setup.log') {
+            if (Test-Path $f) { Write-Host "===== $f (tail) ====="; Get-Content $f -Tail 60 }
+          }
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: hd-recovery-windows
+          if-no-files-found: error
+          path: |
+            dist/HDRecovery.exe
+            release/HDRecovery_Setup.exe
+            release/SHA256SUMS.txt
+            release/self-test.json
+
+      # Read-only: it looks at core.py and asks the API whether the tag is there.
+      # It runs on branches too, so the check itself is exercised before main.
+      # A published version is never overwritten. A push to main that leaves the
+      # version alone (a test fix, a doc, a CI change) therefore has nothing to
+      # publish: the publish step skips and the run stays green, so a red run on
+      # main always means a defect and never a version that was already released.
+      - name: Which version is this, and has it been published?
+        id: version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # One source of truth: the tag comes from core.py, not from a second copy here.
+          $line = (Select-String -Path core.py -Pattern '^VERSION=' | Select-Object -First 1).Line
+          if (-not $line) { throw "core.py has no VERSION= line, so there is no version to publish" }
+          if (-not $line) { throw "core.py has no VERSION line" }
+          $version = ($line -split '=', 2)[1].Trim().Trim("'").Trim('"')
+          if ($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$') { throw "core.py VERSION is not x.y.z: $version" }
+          $tag = "v$version"
+          gh api "repos/${{ github.repository }}/git/ref/tags/$tag" *> $null
+          $found = ($LASTEXITCODE -eq 0)
+          # A missing tag makes gh exit 1, and GitHub's pwsh wrapper ends the
+          # step with $LASTEXITCODE, so the branch that publishes must clear it.
+          $LASTEXITCODE = 0
+          if ($found) {
+            Write-Host "version ${version}, tag ${tag} already exists, so there is nothing to publish. Skipping."
+            "exists=true" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host "version ${version}, tag ${tag} is free, so this run publishes."
+            "exists=false" >> $env:GITHUB_OUTPUT
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Fetch the engine payload this run built
+        if: github.ref == 'refs/heads/main'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: hd-recovery-engine
+          path: release
+
+      # The checksums are what name the hash of every asset, so they are signed before
+      # anything is published, and the signature is checked by both the official tool
+      # and this project's own verifier before the release goes out.
+      - name: Install the official minisign, pinned and hash-checked
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
+        shell: pwsh
+        run: |
+          $zip = 'minisign-2.0.1-win64.zip'
+          $want = 'c96dba875b7b8ad9c0e5f1341182ee1854f03f8b0315dfd7faa39a9770297bf9'
+          Invoke-WebRequest -Uri "https://github.com/jedisct1/minisign/releases/download/2.0.1/$zip" -OutFile $zip
+          $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "minisign zip is $got, expected $want" }
+          Expand-Archive $zip -DestinationPath tools-minisign -Force
+          $exe = Join-Path (Resolve-Path 'tools-minisign/minisign-win64/x86_64') 'minisign.exe'
+          if (-not (Test-Path $exe)) { throw "minisign.exe missing from the archive" }
+          & $exe -v
+          if ($LASTEXITCODE -ne 0) { throw "minisign -v failed" }
+          "MINISIGN_EXE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      # The half of the Windows acceptance checklist that a machine can answer, run
+      # against the folder that is about to be published: the packaged self-test, the
+      # checksums against the real files, the interface and the language catalogue.
+      # The rest of the checklist needs a person and the script prints it in order.
+      - name: Acceptance checks on the built release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python acceptance.py release
+          if ($LASTEXITCODE -ne 0) { throw "an automatic acceptance check failed" }
+
+      - name: Publish the release
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+        run: |
+          # A cmdlet error (Copy-Item, Get-FileHash, Select-String) is non-terminating by
+          # default, so without this a failed copy or an unreadable file would leave the
+          # script running and the step green. Every claim below has to be able to fail.
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ steps.version.outputs.tag }}'
+          # The engine payload ships with the release: the app downloads it by that exact
+          # name from releases/latest, and looks its hash up in this same sums file.
+          $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip')
+          # A rotation release also carries the new key set; nothing else does.
+          if (Test-Path 'release/hd-recovery-keys.txt') {
+            $assets += @('release/hd-recovery-keys.txt','release/hd-recovery-keys.txt.minisig')
+          }
+          # The checksum file is written here from exactly the files this run publishes,
+          # so it can never list a subset of them. BUILD_SETUP.cmd writes the same two
+          # lines for a local build; this step is the published copy.
+          $sums = 'release/SHA256SUMS.txt'
+          # Only the builds are listed: the signature and the public key are not
+          # inputs to the checksums they travel with.
+          $checked = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip')
+          foreach ($a in $checked) {
+            if (-not (Test-Path $a)) { throw "missing build output: $a" }
+            if ((Get-Item $a).Length -le 0) { throw "empty build output: $a" }
+            if ((Get-FileHash $a -Algorithm SHA256).Hash -notmatch '^[0-9A-Fa-f]{64}$') { throw "no usable SHA-256 for $a" }
+          }
+          $lines = foreach ($a in $checked) { "$((Get-FileHash $a -Algorithm SHA256).Hash.ToLower())  $(Split-Path $a -Leaf)" }
+          # LF endings: a checksum file with CRLF fails sha256sum -c on Linux and in WSL.
+          Set-Content -Path $sums -Value (($lines -join "`n") + "`n") -NoNewline -Encoding ascii
+          foreach ($a in $checked) {
+            if (-not (Select-String -Path $sums -SimpleMatch (Split-Path $a -Leaf) -Quiet)) { throw "checksum file is missing $(Split-Path $a -Leaf)" }
+          }
+          # The checksums name the hash of every asset, so they are signed now that
+          # they are final, and the signature is checked by the official minisign tool
+          # and by this project's own verifier before anything is published.
+          if (-not $env:MINISIGN_SECRET_KEY) { throw "MINISIGN_SECRET_KEY is not set" }
+          $comment = "hd-recovery $tag $((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'))"
+          $key = Join-Path $env:RUNNER_TEMP 'release.key'
+          try {
+            Set-Content -Path $key -Value ($env:MINISIGN_SECRET_KEY + "`n") -NoNewline -Encoding ascii
+            & $env:MINISIGN_EXE -S -s $key -m $sums -t $comment
+            if ($LASTEXITCODE -ne 0) { throw "minisign -S failed" }
+          } finally {
+            if (Test-Path $key) { Remove-Item $key -Force }
+          }
+          if (-not (Test-Path "$sums.minisig")) { throw "no signature was written" }
+          if (-not (Test-Path 'hd-recovery.pub')) { throw "hd-recovery.pub is missing from the repository" }
+          Copy-Item hd-recovery.pub release/hd-recovery.pub
+          if (-not (Test-Path 'release/hd-recovery.pub')) { throw "the public key was not staged for the release" }
+          # Checked against the copy that ships, not the repository copy: those are two
+          # files, and a failed copy would otherwise publish a release with no key.
+          & $env:MINISIGN_EXE -V -m $sums -p release/hd-recovery.pub
+          if ($LASTEXITCODE -ne 0) { throw "the official tool rejected the signature" }
+          .\.build-venv\Scripts\python.exe verify_release.py $sums
+          if ($LASTEXITCODE -ne 0) { throw "this project's verifier rejected the signature" }
+          # A signed release carries a primary and a standby key, so that a rotation
+          # never needs a release that changes the keys it is trusted by. Until the
+          # standby pair exists this stops the publish instead of shipping half a set.
+          .\.build-venv\Scripts\python.exe verify_release.py $sums --require-key-set
+          if ($LASTEXITCODE -ne 0) { throw "the embedded key set has no standby key" }
+          $assets += @($sums,'release/SHA256SUMS.txt.minisig','release/hd-recovery.pub')
+          # A published version is never overwritten. Two different binaries under
+          # one version number would both look current to the update checker, so a
+          # run that finds its tag already there stops instead of publishing.
+          gh api "repos/${{ github.repository }}/git/ref/tags/$tag" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Error "Tag $tag already exists. A published version is never overwritten. Bump the version in core.py, BUILD_EXE.cmd, BUILD_SETUP.cmd, HDRecovery.iss, version_info.txt, translations.json and this workflow, then run again."
+            exit 1
+          }
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Error "Release $tag exists without its tag. Nothing was published; look at the release by hand before retrying."
+            exit 1
+          }
+          # The notes are composed, not written here: the English bullets come from
+          # CHANGELOG.md for this exact version, the Arabic from release-notes.ar.md, and
+          # release_notes.py refuses to produce anything when the changelog has no entry
+          # for the version being cut. That is what stops a release shipping the previous
+          # version's notes, which happened once and would have happened again.
+          python release_notes.py '${{ steps.version.outputs.version }}' CHANGELOG.md release/notes.md
+          if ($LASTEXITCODE -ne 0) { throw "the release notes could not be composed" }
+          # A release cut by hand is a prerelease unless the caller says otherwise: a
+          # release missing its engine payload looks normal until a technician presses
+          # Prepare, so the public "latest" is only set after the assets are checked.
+          # Default is a prerelease, including a run started by a push: a release missing
+          # its engine payload looks normal until a technician presses Prepare, so the
+          # public "latest" is set deliberately after the assets have been downloaded and
+          # checked, never as a side effect of merging.
+          $pre = '${{ inputs.prerelease }}'
+          $title = "HD Recovery $($tag -replace '^v','')"
+          if ($pre -eq 'false') {
+            gh release create $tag @assets --title $title --latest --notes-file release/notes.md
+          } else {
+            gh release create $tag @assets --title $title --prerelease --notes-file release/notes.md
+          }
+          if ($LASTEXITCODE -ne 0) { throw "release step failed" }
+
+      # The publish step proves what it signed, not what GitHub stored. This downloads
+      # the published files and checks them against the signed list with the published
+      # public key, so a release that is not verifiable by a stranger fails the run.
+      - name: Check the published release the way a stranger would
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ steps.version.outputs.tag }}'
+          $base = "https://github.com/${{ github.repository }}/releases/download/$tag"
+          $dir = Join-Path $env:RUNNER_TEMP 'published'
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          foreach ($n in 'HDRecovery.exe','HDRecovery_Setup.exe','HDRecovery-engine.zip','SHA256SUMS.txt','SHA256SUMS.txt.minisig','hd-recovery.pub') {
+            Invoke-WebRequest -Uri "$base/$n" -OutFile (Join-Path $dir $n)
+          }
+          Push-Location $dir
+          try {
+            $checked = 0
+            foreach ($line in Get-Content 'SHA256SUMS.txt') {
+              if ($line -notmatch '^([0-9a-f]{64})  (.+)$') { throw "malformed line in the published sums: $line" }
+              $want = $Matches[1]; $name = $Matches[2]
+              if (-not (Test-Path $name)) { throw "the published sums name $name, which is not in the release" }
+              $got = (Get-FileHash $name -Algorithm SHA256).Hash.ToLower()
+              if ($got -ne $want) { throw "published $name hashes to $got, the signed list says $want" }
+              $checked++
+            }
+            if ($checked -lt 3) { throw "only $checked files were checked; the release should carry three" }
+            & $env:MINISIGN_EXE -V -m 'SHA256SUMS.txt' -p 'hd-recovery.pub'
+            if ($LASTEXITCODE -ne 0) { throw "the published signature does not verify with the published key" }
+            Write-Host "published release verified from outside: $checked files, signature and key"
+          } finally {
+            Pop-Location
+          }

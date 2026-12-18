@@ -1,0 +1,51 @@
+--- a/src/restore.c
++++ b/src/restore.c
+@@ -1954,6 +1954,12 @@
+ 		return -1;
+ 	}
+ 
++	// The size of this array is the limit of what this build can stitch. The element
++	// table in restore_get_bbfw_fn_for_element() has thirteen names (four on Mav25) and
++	// any other element name aborts before a write happens, so a real dictionary cannot
++	// reach the limit today. If you add a fourteenth element name to that table, raise
++	// this array in the same commit: the check below is what turns a stack smash into a
++	// readable error, and it can only do that while this number is honest.
+ 	int is_fls = 0;
+ 	int64_t signed_file_idxs[16];
+ 	int signed_file_count = 0;
+@@ -1963,7 +1969,8 @@
+ 		plist_dict_next_item(bbfw_dict, iter, &key, &node);
+ 		if (key == NULL)
+ 			break;
+-		if (node && (strcmp(key + (strlen(key) - 5), "-Blob") == 0) && (plist_get_node_type(node) == PLIST_DATA)) {
++		size_t key_len = strlen(key);
++		if (node && (key_len > 5) && (strcmp(key + (key_len - 5), "-Blob") == 0) && (plist_get_node_type(node) == PLIST_DATA)) {
+ 			char *ptr = strchr(key, '-');
+ 			*ptr = '\0';
+ 			const char* signfn = restore_get_bbfw_fn_for_element(key, bb_chip_id);
+@@ -1971,8 +1978,11 @@
+ 				logger(LL_ERROR, "can't match element name '%s' to baseband firmware file name.\n", key);
+ 				goto leave;
+ 			}
+-			char* ext = strrchr(signfn, '.');
+-			if (!strcmp(ext, ".fls")) {
++			const char* ext = strrchr(signfn, '.');
++			// One dictionary belongs to one modem family, so this flag cannot mix: the .fls
++			// stitcher is ICE3 only (RamPSI, FlashPSI) and every other name in the table is
++			// .mbn, .bin or .elf. It is set once and deliberately left set.
++			if (ext && !strcmp(ext, ".fls")) {
+ 				is_fls = 1;
+ 			}
+ 
+@@ -2069,6 +2079,11 @@
+ 				goto leave;
+ 			}
+ 
++			if (signed_file_count >= (int)(sizeof(signed_file_idxs) / sizeof(signed_file_idxs[0]))) {
++				logger(LL_ERROR, "BasebandFirmware carries more signed elements than this build can stitch (%d)\n", signed_file_count + 1);
++				goto leave;
++			}
++
+ 			if (is_fls && !bb_nonce) {
+ 				if (strcmp(key, "RamPSI") == 0) {
+ 					signed_file_idxs[signed_file_count++] = zindex;

@@ -1,0 +1,1659 @@
+{
+ "codes": {
+  "79": {
+   "code": "79",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Baseband / Modem communication failure",
+     "circuit": "Baseband IC / RF / Sandwich Interposer",
+     "action": "Check baseband power rails (BB_PMU), reball BB or interposer, verify BB firmware",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x4F",
+     "evidence": "none"
+    },
+    {
+     "source": "master",
+     "meaning": "79 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": true
+  },
+  "88": {
+   "code": "88",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "NAND / Storage initialization failure",
+     "circuit": "NAND Flash / PCIe Storage Bus",
+     "action": "Check NAND power rails (VCC/VCCQ), inspect PCIe coupling caps, reball/replace NAND",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x58",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "112": {
+   "code": "112",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "USB / Ace3 / Hydra controller failure",
+     "circuit": "USB-C Controller (Ace3 / U9300) / Charging Flex",
+     "action": "Inspect Type-C flex & CC1/CC2/DP/DN lines, check Ace3 power, replace Ace3 IC",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x70",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "147": {
+   "code": "147",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Display / DCP (Display Coprocessor) communication failure",
+     "circuit": "Display Coprocessor (DCP) / Display PMIC / Screen FPC",
+     "action": "Disconnect display and test UART log, measure display power rails & connector diode values",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x93",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "166": {
+   "code": "166",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Thermal sensor failure during early boot",
+     "circuit": "Board NTC Thermistors / Battery & Charging Flex NTC",
+     "action": "Check board NTC resistors/varistors and flex thermal lines (TG0B / TG0V / SOCD)",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0xA6",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "190": {
+   "code": "190",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "AOP / Sensor hub boot failure",
+     "circuit": "Always-On Processor (AOP) / Front & Rear Sensor Flexes",
+     "action": "Disconnect external sensor flexes one by one, measure PP_VDD_AOP and AOP_I2C lines",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0xBE",
+     "evidence": "none"
+    },
+    {
+     "source": "master",
+     "meaning": "190 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND-related classification Registry item; do not confuse with other occurrences of 190 in panic strings",
+     "evidence": "unverified"
+    },
+    {
+     "source": "case",
+     "meaning": "SMC PANIC — SMC BSC failure ... 190",
+     "layer": "SMC / BSC",
+     "device": "iPhone 13 Pro Max",
+     "board": "—",
+     "soc": "A15 / T8110",
+     "note": "190 appears inside an SMC BSC panic string Do not equate this 190 with the registry's 190=NAND entry",
+     "evidence": "real log"
+    },
+    {
+     "source": "master",
+     "meaning": "190 I2C Error",
+     "layer": "I2C",
+     "note": "190 appears in I2C category in source image. Already exists in Master Database as NAND ERROR.",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "DDR WR eye too small",
+     "layer": "DDR Initialization & Training",
+     "hex": "0x208",
+     "relationship": "Same DEC, multiple meanings",
+     "note": "The SMC occurrence is not itself evidence that 190 is an iBoot code.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": true,
+   "conflict_rule": "Requires exact device/SoC/log context."
+  },
+  "198": {
+   "code": "198",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "SEP / Secure Enclave boot failure",
+     "circuit": "Secure Enclave Processor (SEP) / NAND",
+     "action": "Check PP_VDD_SEP rail around SoC, attempt DFU Restore, check NAND SEP partition",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0xC6",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "200": {
+   "code": "200",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Audio codec / Speaker amplifier failure",
+     "circuit": "Audio Codec / Top & Bottom Speaker Amps",
+     "action": "Measure impedance around audio ICs, isolate shorted speaker amplifier on PP_VDD_MAIN",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0xC8",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "224": {
+   "code": "224",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Power management / PMIC sequence failure",
+     "circuit": "Main PMIC / Sub-PMIC / SPMI Bus",
+     "action": "Check PMIC power-up sequence, inspect Buck/LDO outputs for shorts, check SPMI lines",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0xE0",
+     "evidence": "none"
+    },
+    {
+     "source": "master",
+     "meaning": "224 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND-related classification Registry item; do not treat as universal",
+     "evidence": "unverified"
+    },
+    {
+     "source": "case",
+     "meaning": "iBoot Panic :224",
+     "layer": "I2C0 (case-specific)",
+     "device": "iPhone 7",
+     "board": "d10ap",
+     "soc": "A10 / 8010",
+     "note": "Real log contains Board d10ap and Chip 8010; repair discussion points to i2c0 Case-specific; conflicts with universal 224=NAND mapping",
+     "evidence": "real log"
+    },
+    {
+     "source": "registry",
+     "meaning": "DDR deskew final check fail",
+     "layer": "DDR Initialization & Training",
+     "hex": "0x20A",
+     "relationship": "Same DEC, multiple meanings",
+     "note": "The iPhone 7 case is explicitly case-specific and should not be universalized.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": true
+  },
+  "248": {
+   "code": "248",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "CPU / SoC initialization failure",
+     "circuit": "Main SoC (U2000) / Core Power Rails",
+     "action": "Check SoC fixed LDOs & SRAM rails, inspect for board flex/drop damage, CPU/RAM reball",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0xF8",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "258": {
+   "code": "258",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "NAND / NVMe PCIe link timeout",
+     "circuit": "NAND Flash (U1100) / CPU PCIe Bus",
+     "action": "Check NAND rails & PCIe link, lift NAND and verify pad diode readings, reball/replace NAND",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x102",
+     "evidence": "none"
+    },
+    {
+     "source": "master",
+     "meaning": "258 I2C Error",
+     "layer": "I2C",
+     "note": "I2C problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": true
+  },
+  "262": {
+   "code": "262",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Wi-Fi / Bluetooth module init failure",
+     "circuit": "Wi-Fi/BT Module / PCIe to Wi-Fi Bus",
+     "action": "Measure Wi-Fi supply rails, check for short around Wi-Fi IC, reball or replace module",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x106",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "300": {
+   "code": "300",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Camera / ISP (Image Signal Processor) init failure",
+     "circuit": "Rear/Front Cameras / LiDAR / Camera PMU",
+     "action": "Disconnect all cameras and LiDAR flex, test boot progression, check camera PMU rails",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x12C",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "401": {
+   "code": "401",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Battery / Gas Gauge communication failure",
+     "circuit": "Battery BMS / SWI Data Line / Charger IC",
+     "action": "Test with known-good genuine battery, inspect battery connector pins & SWI trace",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x191",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "404": {
+   "code": "404",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Charging / USB-C port initialization failure",
+     "circuit": "USB-C Port Flex / Ace3 Controller",
+     "action": "Replace charging port flex with original part, check CC1/CC2 and SBU lines on board",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x194",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "512": {
+   "code": "512",
+   "readings": [
+    {
+     "source": "numeric",
+     "meaning": "Memory / RAM training failure",
+     "circuit": "Upper RAM (PoP LPDDR5) / CPU Memory Controller",
+     "action": "Check DRAM power rails, reball Upper RAM (PoP) or SoC interface (equivalent to DRAM wdog)",
+     "soc": "A16 (T8120), A17 Pro (T8130), A18/A19",
+     "hex": "0x200",
+     "evidence": "none"
+    }
+   ],
+   "conflict": false
+  },
+  "2321": {
+   "code": "2321",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2321 RAM Error",
+     "layer": "RAM / Memory",
+     "note": "RAM error Registry item",
+     "evidence": "unverified"
+    },
+    {
+     "source": "master",
+     "meaning": "2321 I2C Error",
+     "layer": "I2C",
+     "note": "2321 appears in BOTH I2C and RAM categories in source image. Already exists in Master Database as RAM Error.",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "IMG4 RSA fail — RSA signature failed",
+     "layer": "SW-Sig",
+     "hex": "0x911",
+     "relationship": "Same DEC, different meaning",
+     "note": "Do not merge the two meanings; the numeric value is context-dependent.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": true,
+   "conflict_rule": "Never merge meanings; verify full log/layer."
+  },
+  "226": {
+   "code": "226",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "226 Baseband",
+     "layer": "Baseband",
+     "note": "Baseband-related panic classification Registry item; context required",
+     "evidence": "unverified"
+    },
+    {
+     "source": "master",
+     "meaning": "226 Error Dock Flex",
+     "layer": "Dock / Charging Flex",
+     "note": "Dock flex-related classification Registry item; conflicts with another 226 context",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "No matching DEC entry found",
+     "layer": "—",
+     "hex": "—",
+     "relationship": "No direct match",
+     "note": "Keep both existing interpretations as separate records.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": true,
+   "conflict_rule": "Preserve both interpretations until log context resolves it."
+  },
+  "206": {
+   "code": "206",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "206 i2c Error / USB Port",
+     "layer": "I2C / USB",
+     "note": "I2C or USB-port path Registry item; context required",
+     "evidence": "unverified"
+    },
+    {
+     "source": "master",
+     "meaning": "206 Flex Proximity Sensor Short",
+     "layer": "Proximity Flex",
+     "note": "Short on proximity sensor flex Registry item; context required",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "DDR CA calibration fail",
+     "layer": "DDR Initialization & Training",
+     "hex": "0x209",
+     "relationship": "Same DEC, different meaning",
+     "note": "Requires the complete panic/log layer before assigning a subsystem.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": true,
+   "conflict_rule": "Do not assign a component from DEC alone."
+  },
+  "109": {
+   "code": "109",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "109 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND-related failure Registry item",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "DDR DQ training fail",
+     "layer": "DDR Initialization & Training",
+     "hex": "0x204",
+     "relationship": "Same DEC, different meaning",
+     "note": "Do not infer NAND from the number alone.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": true,
+   "conflict_rule": "Do not infer NAND from the number alone."
+  },
+  "536": {
+   "code": "536",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "536 POWER SUPPLY TYPE USB HOST",
+     "layer": "Power / USB Host",
+     "note": "Power-supply / USB-host path Registry item",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "DDR DQ pin short-to-vdd",
+     "layer": "HW-RAM",
+     "hex": "0x218",
+     "relationship": "Same DEC, different meaning",
+     "note": "Do not map 536 directly to USB/power or DDR without context.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": false,
+   "settled": {
+    "answer": "source_line",
+    "statement": "536 is a source line number in that iBoot build, not a fault code. The same message is printed at a different line number on a different build, so the number follows the build and does not describe a fault.",
+    "evidence": [
+     {
+      "device": "iPhone 5S",
+      "ios": "11.2.6",
+      "line": "c8d5b655d2ecb93d:536",
+      "followed_by": "power supply type usb host",
+      "url": "https://github.com/kurtbain250/DCSD-UART/blob/master/iOS%2011.2.6%20iPhone%205S%20Boot%20DCSD"
+     },
+     {
+      "device": "iPhone X",
+      "ios": "11.4.1",
+      "line": "13cf2b5c8b4ce76:179",
+      "followed_by": "power supply type usb host",
+      "url": "https://github.com/kurtbain250/DCSD-UART/blob/master/iOS%2011.4.1%20iPhone%20X%20Boot%20DCSD"
+     }
+    ],
+    "settled_by": "two real UART logs, cited per line"
+   }
+  },
+  "1064": {
+   "code": "1064",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "1064 POWER SUPPLY TYPE USB HOST",
+     "layer": "Power / USB Host",
+     "note": "Power-supply / USB-host path Registry item",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "No matching DEC entry found",
+     "layer": "—",
+     "hex": "—",
+     "relationship": "No direct match",
+     "note": "Retain the existing interpretation separately.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": false
+  },
+  "2356": {
+   "code": "2356",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2356 POWER SUPPLY TYPE USB HOST",
+     "layer": "Power / USB Host",
+     "note": "Power-supply / USB-host path Registry item",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "No matching DEC entry found",
+     "layer": "—",
+     "hex": "—",
+     "relationship": "No direct match",
+     "note": "Retain the existing interpretation separately.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": false
+  },
+  "991": {
+   "code": "991",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "IOP Crashlog received: error 991 NAND ERROR",
+     "layer": "IOP / NAND",
+     "note": "NAND-related IOP crashlog Registry item",
+     "evidence": "unverified"
+    },
+    {
+     "source": "registry",
+     "meaning": "No matching DEC entry found",
+     "layer": "—",
+     "hex": "—",
+     "relationship": "No direct match",
+     "note": "Treat as an IOP/NAND diagnostic occurrence, not a universal iBoot diagnosis.",
+     "evidence": "registry"
+    }
+   ],
+   "conflict": false
+  },
+  "245": {
+   "code": "245",
+   "readings": [
+    {
+     "source": "case",
+     "meaning": "SOCD report: iBoot Panic :245",
+     "layer": "iBoot / SOCD",
+     "device": "iPhone 14 (iPhone14,7)",
+     "board": "d27ap",
+     "soc": "A15 / 8110",
+     "note": "Embedded iBoot Panic :245 in an SOCD panic report Numeric code is embedded in SOCD; surrounding payload is required",
+     "evidence": "real log"
+    }
+   ],
+   "conflict": false
+  },
+  "184": {
+   "code": "184",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "184 I2C Error",
+     "layer": "I2C",
+     "note": "I2C problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "228": {
+   "code": "228",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "228 I2C Error",
+     "layer": "I2C",
+     "note": "I2C problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "124": {
+   "code": "124",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "124 I2C Error",
+     "layer": "I2C",
+     "note": "I2C problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "1329": {
+   "code": "1329",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "1329 RAM Error",
+     "layer": "RAM / Memory",
+     "note": "RAM problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "95": {
+   "code": "95",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "95 RAM Error",
+     "layer": "RAM / Memory",
+     "note": "RAM problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "54": {
+   "code": "54",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "54 RAM Error",
+     "layer": "RAM / Memory",
+     "note": "RAM problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "1076": {
+   "code": "1076",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "1076 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "145": {
+   "code": "145",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "145 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "2365": {
+   "code": "2365",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2365 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "2357": {
+   "code": "2357",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2357 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "2669": {
+   "code": "2669",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2669 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "2437": {
+   "code": "2437",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2437 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "2666": {
+   "code": "2666",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2666 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "6669": {
+   "code": "6669",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "6669 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  },
+  "2882": {
+   "code": "2882",
+   "readings": [
+    {
+     "source": "master",
+     "meaning": "2882 NAND ERROR",
+     "layer": "NAND",
+     "note": "NAND problem. No registry cross-reference found yet.",
+     "evidence": "unverified"
+    }
+   ],
+   "conflict": false
+  }
+ },
+ "models": [
+  {
+   "source": "bootstage",
+   "family": "iPhone 8 / X",
+   "chip": "A11",
+   "cpid": "8015",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone XS / XR",
+   "chip": "A12",
+   "cpid": "8020",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 12 Family",
+   "chip": "A14",
+   "cpid": "8020",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 13 Family",
+   "chip": "A15",
+   "cpid": "8025",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 14 Family",
+   "chip": "A16",
+   "cpid": "8030",
+   "t_number": ""
+  },
+  {
+   "source": "bootstage",
+   "family": "iPhone 15 Family",
+   "chip": "A17",
+   "cpid": "8035",
+   "t_number": ""
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 8 / X",
+   "chip": "A11",
+   "cpid": "8015",
+   "t_number": "T8015"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone XS / XR",
+   "chip": "A12",
+   "cpid": "8020",
+   "t_number": "T8020"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 12 Family",
+   "chip": "A14",
+   "cpid": "8101",
+   "t_number": "T8101"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 13 Family",
+   "chip": "A15",
+   "cpid": "8110",
+   "t_number": "T8110"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 14 Family",
+   "chip": "A16",
+   "cpid": "8120",
+   "t_number": "T8120"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 15 Family",
+   "chip": "A17 Pro",
+   "cpid": "8130",
+   "t_number": "T8130"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 16 Family",
+   "chip": "A18",
+   "cpid": "8200",
+   "t_number": "T8200"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 16 Pro",
+   "chip": "A18 Pro",
+   "cpid": "8210",
+   "t_number": "T8210"
+  },
+  {
+   "source": "filemap",
+   "family": "iPhone 17 Family",
+   "chip": "A19",
+   "cpid": "8300",
+   "t_number": "T8300"
+  }
+ ],
+ "strings": [
+  {
+   "stage": "Stage 0: BootROM",
+   "text": "BootROM: SecureROM Panic - Invalid Image / SEP Panic",
+   "models": "All 15/16",
+   "circuit": "SOC U2000 / SEP",
+   "cause": "SecureROM signature check failed for LLB due to corrupted NAND or broken data bus.",
+   "action": "1. DFU Restore 2. Check NAND impedance",
+   "note": "SecureROM stricter in A19"
+  },
+  {
+   "stage": "Stage 0: BootROM",
+   "text": "eFuse / Anti-Rollback / Demotion Status Read Error in SecureROM",
+   "models": "All 15/16",
+   "circuit": "eFuses / Secure Enclave / U2000",
+   "cause": "Fault in reading security status (Production vs Demoted) from SoC due to thermal damage or strong drop causing internal micro-break in SoC.",
+   "action": "1. Read Chip Info via UART/DFU cable to confirm SoC health before expensive repair",
+   "note": "Demotion fuse check stricter in A19"
+  },
+  {
+   "stage": "Stage 0: BootROM",
+   "text": "DFU / USB Serial Enum Timeout / BootROM Watchdog in Recovery",
+   "models": "All 15/16",
+   "circuit": "SoC U2000 / Ace3 USB2 Path / 24MHz Clock",
+   "cause": "SoC enters DFU automatically due to missing OS but fails to enumerate to PC and watchdog reboots due to fault in USB data path or clock instability.",
+   "action": "1. Check USB2_DP/DN lines between Ace3 and SoC 2. Ensure PP1V8_AON and PP0V8_SOC_FIXED stability",
+   "note": "Same BootROM USB state machine on A19"
+  },
+  {
+   "stage": "Stage 0: BootROM / LLB",
+   "text": "Fuse / SoC ChipID / BoardID / ECID Read Mismatch in LLB",
+   "models": "All 15/16",
+   "circuit": "eFuses / Board ID Resistors (BOARD_ID0/1/2) / U2000",
+   "cause": "Damage to internal hardware eFuses or mismatch of BoardID read from identification resistors on board vs software.",
+   "action": "1. Check Board ID resistors BOARD_ID0/1/2 near SoC (especially after cleaning or heat work)",
+   "note": "BoardID mapping updated in 17"
+  },
+  {
+   "stage": "Stage 0: BootROM / LLB",
+   "text": "IMG4 / Manifest / ApNonce / SEPNonce Verification Panic in LLB",
+   "models": "All 15/16",
+   "circuit": "SoC U2000 / SEP / NAND Boot Partition",
+   "cause": "Failure to verify encrypted signature (IMG4 Manifest) or mismatch of random session nonce (ApNonce) between CPU and NAND during initial iBoot load.",
+   "action": "1. Perform full DFU Restore with latest iOS 2. Check NAND boot partitions for corruption",
+   "note": "IMG4v2 stricter cryptographic check on A19"
+  },
+  {
+   "stage": "Stage 0: BootROM / LLB",
+   "text": "TRNG / Entropy Source Init Failure / Hardware RNG Timeout in LLB",
+   "models": "All 15/16",
+   "circuit": "SoC U2000 (Security TRNG Block) / PP_VDD_SOC",
+   "cause": "Failure of True Random Number Generator (TRNG) inside SoC to generate initial encryption keys during LLB loading due to unstable core voltage or internal damage.",
+   "action": "1. Measure stability of PP_VDD_SOC_S1 and PP0V8_SOC_FIXED 2. Check 24MHz crystal (used as reference for RNG)",
+   "note": "Stricter entropy check in A19 SecureROM"
+  },
+  {
+   "stage": "Stage 1: AVE/AOP",
+   "text": "AOP: AVE Panic - Always On Processor fault",
+   "models": "All 15/16",
+   "circuit": "AOP Co-Processor U2000",
+   "cause": "AOP failure blocks essential sensors.",
+   "action": "1. Disconnect sensors 2. Check AVE rails",
+   "note": "AOP faster in 17"
+  },
+  {
+   "stage": "Stage 1: CPU & Cache",
+   "text": "SError / Synchronous Data Abort in iBoot (EL1 / EL3 Exception)",
+   "models": "All 15/16",
+   "circuit": "SOC U2000 / PP_VDD_CPU_SRAM / L1/L2 Cache",
+   "cause": "Fatal memory read/write error or internal L1/L2 cache damage, or loss of PP_VDD_CPU_SRAM voltage during iBoot instruction execution.",
+   "action": "1. Measure PP_VDD_CPU_SRAM voltages around SoC 2. Check for CPU thermal damage / cracked SoC",
+   "note": "A19 cache architecture more sensitive to SRAM voltage"
+  },
+  {
+   "stage": "Stage 1: Clock & Oscillator",
+   "text": "SOCHOT / 24MHz XTAL Clock Fail / PLL Lock Timeout during iBoot",
+   "models": "All 15/16",
+   "circuit": "24MHz Crystal Oscillator (Y2000) / SoC Clock Gen",
+   "cause": "Main 24MHz timing crystal oscillation failure or unstable SoC PLLs preventing early boot sync.",
+   "action": "1. Check 24MHz crystal and surrounding caps for moisture/breakage 2. Measure output frequency with oscilloscope or replace crystal",
+   "note": "Same 24MHz reference clock architecture on A19"
+  },
+  {
+   "stage": "Stage 1: DRAM Init",
+   "text": "LPDDR5 MRR (Mode Register Read) failed / Invalid DRAM vendor or density ID",
+   "models": "All 15/16",
+   "circuit": "Upper RAM (PoP) / CPU Memory Bus",
+   "cause": "CPU fails to read DRAM Mode Registers right after power-up due to damaged or mismatched RAM.",
+   "action": "1. Verify RAM part number matches generation 2. Measure CA line impedance under RAM 3. Replace top RAM",
+   "note": "A19 requires strict LPDDR5X speed matching"
+  },
+  {
+   "stage": "Stage 1: DRAM Init",
+   "text": "calibrate_rddq / calibrate_wrdq: Vref Eye Width too narrow / Margin fail",
+   "models": "All 15/16",
+   "circuit": "Upper RAM (PoP) / PP_VDDQ_DRAM Filter Caps",
+   "cause": "Narrow Data Eye window due to ripple on RAM supply or weak soldering under RAM without full disconnect.",
+   "action": "1. Check filter caps on PP_VDDQ_DRAM 2. Reball top RAM and clean oxidation underneath",
+   "note": "Tighter timing margins on A19 LPDDR5X"
+  },
+  {
+   "stage": "Stage 1: DRAM Init",
+   "text": "DRAM: Temperature Sensor (MR4) / Auto-Refresh Rate Panic",
+   "models": "All 15/16",
+   "circuit": "Upper RAM (PoP) / Thermal Diode",
+   "cause": "Abnormal temperature reading from integrated sensor inside RAM chip (LPDDR5 MR4) forces CPU to halt boot to protect memory.",
+   "action": "1. Ensure no abnormal heat on CPU/RAM 2. Lift RAM, clean oxidation underneath, reball or replace",
+   "note": "LPDDR5X MR4 polling stricter on A19"
+  },
+  {
+   "stage": "Stage 1: DRAM Init",
+   "text": "DRAM: Bank / Rank / Channel Interleave Mapping Panic",
+   "models": "All 15/16",
+   "circuit": "Upper RAM (PoP) / CPU Memory Controller (AMCC)",
+   "cause": "Fault in data distribution map across RAM ranks/banks due to mismatched replacement RAM or partial separation on Command/Address (CA) bus.",
+   "action": "1. Verify replacement RAM part matches board capacity/model 2. Reball or replace Upper RAM",
+   "note": "A19 uses higher-density LPDDR5X rank mapping"
+  },
+  {
+   "stage": "Stage 1: DRAM Training",
+   "text": "DRAM: Training failed / Calibration timeout",
+   "models": "All 15/16",
+   "circuit": "PoP DRAM / U2000",
+   "cause": "DRAM timing calibration failed due to heat or bad soldering.",
+   "action": "1. Cool RAM 2. Reball",
+   "note": "LPDDR5X sensitive"
+  },
+  {
+   "stage": "Stage 1: PMU & Reset",
+   "text": "PMU: Brown-Out / Over-Temp (OTSD) / Pin Reset (BTN_RST) Loop in iBoot",
+   "models": "All 15/16",
+   "circuit": "Main PMIC U2700 / Power Button Line (HOLD_KEY)",
+   "cause": "Device enters immediate reboot loop before kernel due to stuck HOLD_KEY line (ground short in power button or protection diode) or activation of PMIC internal thermal protection.",
+   "action": "1. Disconnect power button flex and monitor restart stop 2. Measure impedance of BTN_HOLD_KEY line on board (should not be short)",
+   "note": "Same PMIC hardware reset logic in 17"
+  },
+  {
+   "stage": "Stage 1: PMU Init",
+   "text": "PMU: Buck 0-6 failure / VDD_MAIN short",
+   "models": "All 15/16",
+   "circuit": "Main PMIC U2700/U3500",
+   "cause": "Short on PMU buck output prevents PMU sequence.",
+   "action": "1. Check PP_VDD_MAIN short 2. Inject voltage",
+   "note": "New PMU in 17"
+  },
+  {
+   "stage": "Stage 1: PMU Init",
+   "text": "PMU: Watchdog / UVLO (Under-Voltage Lockout) on PP_VDD_MAIN / PP_VDD_BOOST",
+   "models": "All 15/16",
+   "circuit": "PP_VDD_BOOST Coil / Caps / Battery",
+   "cause": "Sudden voltage drop (UVLO) below threshold (<2.7V) at high current draw moment in iBoot due to weak VDD_BOOST circuit or bad battery / weak DC supply.",
+   "action": "1. Check PP_VDD_BOOST coils and caps 2. Test with genuine fully charged battery",
+   "note": "Boost circuit higher current in 17"
+  },
+  {
+   "stage": "Stage 1: SoC Power",
+   "text": "SoC: Fixed LDO failure / VDD_SRAM error",
+   "models": "All 15/16",
+   "circuit": "SOC Power Rails",
+   "cause": "Internal LDO failure for SRAM prevents SoC init.",
+   "action": "1. Measure LDOs around SoC",
+   "note": "Same partitioning in A19"
+  },
+  {
+   "stage": "Stage 2: Baseband Power",
+   "text": "Baseband PMIC / S2R failure",
+   "models": "All 15/16",
+   "circuit": "BB PMIC",
+   "cause": "Baseband power failure stops Stage 2.",
+   "action": "1. Measure VDD_BB",
+   "note": "More integrated in 17"
+  },
+  {
+   "stage": "Stage 2: Display Power",
+   "text": "Chestnut / Display PMIC no response",
+   "models": "All 15/16",
+   "circuit": "Display PMIC U4100",
+   "cause": "Display light IC failure stops iBoot at display init.",
+   "action": "1. Disconnect display flex and boot",
+   "note": "Chestnut updated in 17"
+  },
+  {
+   "stage": "Stage 2: I2C Buses",
+   "text": "I2C0 / I2C1 PMU NACK during boot",
+   "models": "All 15/16",
+   "circuit": "PMU I2C Bus / Pull-ups",
+   "cause": "Short on I2C bus prevents PMIC communication.",
+   "action": "1. Check SDA/SCL 1.8V 2. Isolate devices",
+   "note": "Same bus in 17"
+  },
+  {
+   "stage": "Stage 2: NAND Power",
+   "text": "NAND: VCC / VCCQ missing",
+   "models": "All 15/16",
+   "circuit": "NAND Power U1100",
+   "cause": "No power to NAND stops LLB read.",
+   "action": "1. Measure VCCQ_NAND",
+   "note": "Faster NAND in 17"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "Tristar / Hydra / Ace3 Accessory ID / SBU short detected in iBoot",
+   "models": "All 15/16 Type-C",
+   "circuit": "USB-C Flex / ESD / Ace3 IC",
+   "cause": "Short or leakage in SBU1/SBU2 or D+/D- prevents Ace3 from completing USB port init.",
+   "action": "1. Disconnect charging flex and boot 2. Check ESD diodes 3. Measure SBU impedance",
+   "note": "Ace4 more sensitive to SBU leakage"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "Charge IC (SN2611 / Tigris / BQT) I2C NACK / VBUS_OVP fault during boot",
+   "models": "All 15/16",
+   "circuit": "Main Charging IC / OVP",
+   "cause": "Failure in main charging IC or OVP circuit blocks stable PP_VDD_MAIN distribution during boot peak.",
+   "action": "1. Measure PP_VDD_MAIN stability 2. Check charging IC heat 3. Replace charging IC",
+   "note": "Updated charging circuit integrates higher OVP"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "SPMI_ARB / SPMI Bus Arbitration Timeout / Slave NACK (SID 0x0 / 0x1)",
+   "models": "All 15/16",
+   "circuit": "Main PMIC (SID 0) / Sub-PMIC (SID 1) / SPMI Bus",
+   "cause": "Collision or no response from sub-PMIC on SPMI bus during voltage sequencing.",
+   "action": "1. Identify SID number in log to find responsible IC 2. Measure SPMI_CLK/DATA impedance 3. Reball or replace Sub-PMIC",
+   "note": "Sub-PMIC SID mapping updated in 17"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "GasGauge / BQT / Battery Sense Differential (SNS_P / SNS_N) Open",
+   "models": "All 15/16",
+   "circuit": "Battery Current Sense Resistor / Charger IC",
+   "cause": "Loss of differential battery current sense due to damaged sense resistor or broken trace, iBoot refuses to continue.",
+   "action": "1. Check current sense resistor near battery connector 2. Measure BATT_SNS_P and BATT_SNS_N impedance",
+   "note": "Same differential current sense on 17"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "Ace3 / U9300: CC1/CC2 Over-Voltage or Moisture / Liquid Detected Lockout in iBoot",
+   "models": "All 15/16 Type-C",
+   "circuit": "Type-C Socket / CC1/CC2 / Ace3 U9300",
+   "cause": "Low resistance detection (moisture or carbon) on CC1/CC2 pins in Type-C socket, causing Ace3 to halt power init or hang boot.",
+   "action": "1. Clean Type-C port under microscope 2. Measure CC1/CC2 impedance without charging flex",
+   "note": "Liquid detection more sensitive in Ace4"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "Hydra / USB2.0 High-Speed PHY Init Timeout (D+ / D- Short)",
+   "models": "All 15/16",
+   "circuit": "USB_DP / USB_DN / Ace3 U9300 / ESD Filter",
+   "cause": "Short in USB data lines USB_DP / USB_DN going to SoC via Ace3, preventing USB mode init during boot.",
+   "action": "1. Measure D+ and D- impedance 2. Check charging flex and protection filter",
+   "note": "Same Hydra PHY in 17"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "USB3.2 Gen2 (10Gbps) SuperSpeed Redriver / Retimer Fault (15 Pro / 16 Pro)",
+   "models": "15 Pro/Max, 16 Pro/Max",
+   "circuit": "USB3 Retimer / SuperSpeed Caps / Ace3",
+   "cause": "Pro models only (10Gbps USB3 support); short or damage in USB3 Retimer chip or TX/RX SuperSpeed caps stops Type-C port init.",
+   "action": "1. Check SuperSpeed caps near Ace3 or charging connector 2. Measure Retimer power supply",
+   "note": "USB3.2 Gen2x2 20Gbps Retimer in 17 Pro"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "Battery Swell / GasGauge Impedance Track / Auth Fail (iOS 18+ Repair Assistant)",
+   "models": "All 15/16",
+   "circuit": "Battery BMS / SWI / Charger IC",
+   "cause": "GasGauge chip rejects battery authentication or reads abnormal internal resistance (Impedance Track) in modern boot (iOS 18+).",
+   "action": "1. Test with genuine trusted battery without Tag-on flex 2. Check SWI line and protection resistors near connector",
+   "note": "Strict cryptographic battery pairing in 17"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "Buck / LDO Over-Current Protection (OCP) Trip during iBoot Peak",
+   "models": "All 15/16",
+   "circuit": "Main PMIC U2700 / Sub-PMIC / SoC Rails",
+   "cause": "PMIC Over-Current Protection (OCP) trips and shuts down rail immediately at CPU peak draw due to high-leakage cap (not hard short).",
+   "action": "1. Inspect with thermal camera during boot attempt to find heating cap 2. Measure precise diode values on power rails",
+   "note": "Higher OCP threshold on 17 PMIC"
+  },
+  {
+   "stage": "Stage 2: Power & Buses",
+   "text": "USB-C eMarker / VCONN (5V) Over-Current or Short during Cable Handshake",
+   "models": "All 15/16 (Type-C)",
+   "circuit": "Ace3 (U9300) / PP5V0_USB_VCONN / Type-C Port",
+   "cause": "Short in VCONN line (responsible for powering smart eMarker cables) during charging port check in iBoot, stopping Ace3 initialization.",
+   "action": "1. Measure impedance of CC1/CC2 lines and PP5V0_VCONN line 2. Clean Type-C socket or replace charging flex",
+   "note": "Ace4 monitors VCONN current strictly in 17"
+  },
+  {
+   "stage": "Stage 2: Wireless Power",
+   "text": "WPT / Wireless Charger IC (IDT / Broadcom) I2C Timeout / VRECT Short",
+   "models": "All 15/16",
+   "circuit": "Wireless Charging IC / Back Glass Coil FPC",
+   "cause": "Short in wireless charging IC or VRECT line hangs shared I2C bus during power accessories check.",
+   "action": "1. Disconnect rear wireless charging flex and monitor boot 2. Check caps around wireless charging IC",
+   "note": "Qi2 / MagSafe controller updated in 17"
+  },
+  {
+   "stage": "Stage 3: Baseband CPU",
+   "text": "Baseband CPU: Boot timeout / IPC failure",
+   "models": "All 15/16",
+   "circuit": "Baseband CPU",
+   "cause": "AP to BB CPU communication failure.",
+   "action": "1. Isolate BB",
+   "note": "Newer BB in 17"
+  },
+  {
+   "stage": "Stage 3: Co-CPU / AI",
+   "text": "ANE (Apple Neural Engine) Power Gate / Firmware Load Timeout in iBoot",
+   "models": "All 15/16",
+   "circuit": "ANE Core / PP_VDD_ANE / U2000",
+   "cause": "Failure to enable power gate for Apple Neural Engine (ANE) or short in PP_VDD_ANE caps during self-test.",
+   "action": "1. Measure impedance and caps on PP_VDD_ANE line around SoC (U2000)",
+   "note": "ANE Gen 2 power gates in A19"
+  },
+  {
+   "stage": "Stage 3: Display & Graphics",
+   "text": "AGX (Apple GPU) Firmware Load Timeout / GFX Power Rail Fault",
+   "models": "All 15/16",
+   "circuit": "SoC GPU Core / PP_GPU Buck Rail",
+   "cause": "Failure to enable GPU power rail (PP_GPU) or load AGX firmware right before Apple logo.",
+   "action": "1. Measure impedance of GPU power coils 2. Ensure no short in GPU caps around CPU",
+   "note": "Ray-tracing GPU rails require stable peak current"
+  },
+  {
+   "stage": "Stage 3: Display & Graphics",
+   "text": "ProMotion / LTPO Framebuffer / VRR (1-120Hz) Timing Panic in iBoot",
+   "models": "15 Pro/Max, 16 Pro/Max",
+   "circuit": "Display Coprocessor (DCP) / OLED Panel IC",
+   "cause": "ProMotion displays only; failure to initialize Framebuffer or Variable Refresh Rate (LTPO) due to aftermarket screen or damaged display IC.",
+   "action": "1. Test with genuine pulled display 2. Check MIPI_DSI lines and display connector",
+   "note": "LTPO ProMotion standard on all 17 models"
+  },
+  {
+   "stage": "Stage 3: Display & Graphics",
+   "text": "DPTX / DisplayPort Link Training (1.62/2.7/5.4 Gbps) CR/EQ Fail",
+   "models": "All 15/16 (Type-C)",
+   "circuit": "DCP / Ace3 USB-C Mux / AUX Lines",
+   "cause": "Failure of video link training stage (Clock Recovery / Equalization) via Type-C port due to damaged AC Coupling Caps on TX1/TX2 lines.",
+   "action": "1. Check series coupling caps between Ace3 and charging connector 2. Check AUX_P/N lines",
+   "note": "DP 2.1 link training in 17 Pro"
+  },
+  {
+   "stage": "Stage 3: LLB",
+   "text": "LLB: Image signature verification failed",
+   "models": "All 15/16",
+   "circuit": "NAND / SOC",
+   "cause": "Invalid LLB signature due to corrupt NAND or software.",
+   "action": "1. Full Restore 2. Replace NAND",
+   "note": "Strict signature in A19"
+  },
+  {
+   "stage": "Stage 3: SEP",
+   "text": "SEP: Panic - SEPOS boot failed",
+   "models": "All 15/16",
+   "circuit": "SEP inside U2000",
+   "cause": "Secure Enclave OS boot failure.",
+   "action": "1. Check SEP rails 2. Restore",
+   "note": "SEP v2 in A19"
+  },
+  {
+   "stage": "Stage 3: Security & Storage",
+   "text": "LLB / iBoot1 Rollback Protection / Anti-Replay (Nonce) mismatch panic",
+   "models": "All 15/16",
+   "circuit": "NAND Flash (RPMB) / SEP",
+   "cause": "Anti-Rollback counter mismatch between NAND and SoC after NAND replacement or incorrect SysCfg transfer.",
+   "action": "1. Full DFU Restore latest iOS 2. Ensure RPMB/Boot properly initialized",
+   "note": "Very strict protection in A19"
+  },
+  {
+   "stage": "Stage 3: Security & Storage",
+   "text": "PCIe Link Training Failed (Gen3/Gen4) / LTSSM stuck in Detect/Polling",
+   "models": "15 Pro/Max, 16 Pro/Max",
+   "circuit": "CPU PCIe / NAND / Baseband",
+   "cause": "PCIe link training stuck in Polling due to missing AC Coupling caps or board layer separation.",
+   "action": "1. Check series coupling caps on PCIe 2. Ensure no lifted pads on NAND/baseband",
+   "note": "Faster PCIe lanes affected by missing caps"
+  },
+  {
+   "stage": "Stage 3: Security & Storage",
+   "text": "ANS2: NAND FTL (Flash Translation Layer) Mount Panic / Bad Block Overflow",
+   "models": "All 15/16",
+   "circuit": "NAND Flash (U1100)",
+   "cause": "FTL table corruption inside NAND due to bad block overflow, iBoot freezes when reading filesystem.",
+   "action": "1. Full DFU Restore (not Update) 2. If fails, lift NAND and Deep Format or replace",
+   "note": "Higher density NAND requires strict FTL health"
+  },
+  {
+   "stage": "Stage 3: Security & Storage",
+   "text": "SEP: SkS / Keybag Decrypt Panic / Hardware AES Engine Timeout",
+   "models": "All 15/16",
+   "circuit": "Secure Enclave (SEP inside U2000) / PP_VDD_SEP",
+   "cause": "Internal AES engine failure to decrypt system keys due to low SEP supply voltage or internal CPU damage.",
+   "action": "1. Measure voltage and impedance of PP_VDD_SEP 2. Check filter caps",
+   "note": "Hardware AES/SEP upgraded in A19"
+  },
+  {
+   "stage": "Stage 3: Security & Storage",
+   "text": "PPL (Page Protection Layer) / KTRR (Kernel Text Readonly Region) Lockdown Panic",
+   "models": "All 15/16",
+   "circuit": "PoP RAM / KTRR Lock / PPL",
+   "cause": "Failure to lock hardware-protected memory regions (KTRR/PPL) before handing control to kernel, often due to unstable PoP RAM or corrupted boot data.",
+   "action": "1. Reball PoP RAM 2. Full DFU Restore",
+   "note": "KTRR/PPL lockdown stricter in A19"
+  },
+  {
+   "stage": "Stage 3: Security & Storage",
+   "text": "SEP: Savage / Yonkers / Rose (SE / NFC / Biometric Co-Processor) Boot Timeout",
+   "models": "All 15/16",
+   "circuit": "Secure Element (SE) / NFC / SEP SPI Bus",
+   "cause": "Failure to sync SEP with Secure Element chip responsible for Apple Pay and biometric data via SPI bus.",
+   "action": "1. Check SEP_SPI lines and NFC/SE power (PP1V8_SE) 2. Ensure no short in E85 circuit",
+   "note": "Next-gen Secure Element integrated in 17"
+  },
+  {
+   "stage": "Stage 3: Storage",
+   "text": "APFS / NAND: No valid boot partition",
+   "models": "All 15/16",
+   "circuit": "NAND U1100",
+   "cause": "Filesystem corruption in NAND.",
+   "action": "1. Full restore 2. Check NAND health",
+   "note": "Improved APFS in 17"
+  },
+  {
+   "stage": "Stage 3: Storage",
+   "text": "NVRAM / Panic Log Partition Read/Write Fault in iBoot (SPI NOR / NAND)",
+   "models": "All 15/16",
+   "circuit": "NVRAM Partition / SPI NOR / NAND U1100",
+   "cause": "iBoot fails to read or write environment variables (boot-args, auto-boot) in NVRAM area stored in NAND, causing device stuck on recovery or logo.",
+   "action": "1. Reset NVRAM via diagnostic tool 2. DFU Restore to rebuild NAND partitions",
+   "note": "NVRAM partition larger in A19"
+  },
+  {
+   "stage": "Stage 4: AOP",
+   "text": "AOP: Kernel panic - sensor hub",
+   "models": "All 15/16",
+   "circuit": "AOP Hub",
+   "cause": "Sensor hub aggregation failure.",
+   "action": "1. Disconnect all sensors",
+   "note": "Same architecture"
+  },
+  {
+   "stage": "Stage 4: Buttons",
+   "text": "SMC / Buttons: Power button / Side key fault",
+   "models": "All 15/16",
+   "circuit": "Button Flex / SMC",
+   "cause": "Power button short stops SMC.",
+   "action": "1. Disconnect button flex",
+   "note": "Action button"
+  },
+  {
+   "stage": "Stage 4: Camera",
+   "text": "Camera: PMU 1/2 / Actuator fault",
+   "models": "All 15/16",
+   "circuit": "Camera PMU U3400",
+   "cause": "Short in rear camera stops boot.",
+   "action": "1. Disconnect camera flexes",
+   "note": "48MP new"
+  },
+  {
+   "stage": "Stage 4: Camera & ISP",
+   "text": "ISP (Image Signal Processor) / LiDAR ToF Sensor I2C NACK in iBoot",
+   "models": "15 Pro/Max, 16 Pro/Max",
+   "circuit": "LiDAR Scanner Flex / Rear Camera Assembly / ISP_I2C",
+   "cause": "Short in LiDAR ToF sensor or rear cameras pulls ISP_I2C line and stops boot in Stage 4.",
+   "action": "1. Disconnect LiDAR and rear cameras and monitor UART 2. Check camera connectors for moisture",
+   "note": "Same ISP/LiDAR bus in 17 Pro"
+  },
+  {
+   "stage": "Stage 4: Connectivity",
+   "text": "WiFi/BT: BCM4389 / 4390 failure",
+   "models": "All 15/16",
+   "circuit": "WiFi IC",
+   "cause": "WiFi init failure stops Co-CPU.",
+   "action": "1. Measure WiFi power",
+   "note": "WiFi 7 in 17"
+  },
+  {
+   "stage": "Stage 4: Display",
+   "text": "Display: DSI / Touch I2C timeout",
+   "models": "All 15/16",
+   "circuit": "Touch Controller / Display Flex",
+   "cause": "Short in display flex hangs AOP bus.",
+   "action": "1. Disconnect display and check UART",
+   "note": "LTPO new"
+  },
+  {
+   "stage": "Stage 4: Display",
+   "text": "DisplayPort Alt-Mode / External Video Out Init Panic in iBoot (USB-C)",
+   "models": "All 15/16",
+   "circuit": "USB-C Mux / DisplayPort / AUX_P/AUX_N / Ace3 / DCP",
+   "cause": "Fault in switching matrix (USB-C Mux) responsible for digital video output (DisplayPort) via Type-C during DCP display processor init.",
+   "action": "1. Check AUX_P / AUX_N and SBU1/2 lines connected to Ace3 and display processor",
+   "note": "DP Alt-Mode 4K120Hz in 17 Pro"
+  },
+  {
+   "stage": "Stage 4: Display & Touch",
+   "text": "Touch / Haptic Touch Controller (Beryl / Kumquat) SPI Timeout in iBoot",
+   "models": "All 15/16",
+   "circuit": "Touch Controller (Beryl/Kumquat) / TOUCH_SPI / Display Connector",
+   "cause": "Damage to in-display touch IC or short on Touch SPI bus on board (not only I2C) preventing touch interface init in iBoot.",
+   "action": "1. Try trusted genuine display 2. Measure TOUCH_SPI lines impedance on display connector",
+   "note": "Touch SPI 2.0 faster in 17"
+  },
+  {
+   "stage": "Stage 4: NFC",
+   "text": "NFC: PN80T / E85 I2C fault",
+   "models": "All 15/16",
+   "circuit": "NFC IC / E85",
+   "cause": "NFC IC pulling I2C low.",
+   "action": "1. Disconnect NFC",
+   "note": "Updated NFC"
+  },
+  {
+   "stage": "Stage 4: NFC / Wireless",
+   "text": "MagSafe / Accessory Hall Effect / NFC100 Auth IC I2C Error",
+   "models": "All 15/16",
+   "circuit": "MagSafe / Hall Effect / NFC Auth / Wireless Charging Flex",
+   "cause": "Fault in MagSafe accessory recognition circuit or encryption chip connected to rear wireless charging flex.",
+   "action": "1. Disconnect wireless charging flex and monitor log 2. Check wireless charging connector impedance",
+   "note": "MagSafe 2.0 in 17"
+  },
+  {
+   "stage": "Stage 4: Peripherals & Co-CPU",
+   "text": "FaceID / Pearl / Dot Projector (Romeo / Juliet) I2C fault blocking iBoot",
+   "models": "All 15/16",
+   "circuit": "Front Sensor Flex / Dot Projector",
+   "cause": "Hard short (often water) in front camera or dot projector pulls shared AOP I2C line.",
+   "action": "1. Disconnect entire front camera and FaceID flex and monitor UART 2. Check front connector",
+   "note": "Same sensor architecture in 17 series"
+  },
+  {
+   "stage": "Stage 4: Peripherals & Co-CPU",
+   "text": "Audio / Codec / Speaker Amp (CS35Lxx) I2C or TDM bus timeout in iBoot",
+   "models": "All 15/16",
+   "circuit": "Audio Codec / Speaker Amps",
+   "cause": "Short in speaker amp or audio codec on AOP bus causes boot freeze during audio check.",
+   "action": "1. Measure impedance around audio ICs 2. Remove IC that draws current",
+   "note": "Similar amp distribution in 17"
+  },
+  {
+   "stage": "Stage 4: Peripherals & Co-CPU",
+   "text": "Haptics / Taptic Engine Driver (CS40L2x) I2C Timeout / Boost Short",
+   "models": "All 15/16",
+   "circuit": "Taptic Engine Driver IC / Bottom Flex",
+   "cause": "Short in boost circuit of Taptic Engine driver causes PP_VDD_MAIN collapse or AOP_I2C hang.",
+   "action": "1. Disconnect bottom Taptic flex and try boot 2. Measure impedance around Taptic IC",
+   "note": "Same Taptic driver topology in 17"
+  },
+  {
+   "stage": "Stage 4: Peripherals & Co-CPU",
+   "text": "Camera Control / Force Touch Capacitive IC (CY8C / Cypress) I2C Fault",
+   "models": "16 / 16 Plus / 16 Pro / 16 Pro Max",
+   "circuit": "Camera Control Button Flex / Capacitive Controller IC",
+   "cause": "Short or damage in new Camera Control button flex or IC on AOP bus stops boot.",
+   "action": "1. Disconnect Camera Control Flex and try boot 2. Check protection diodes",
+   "note": "Standard feature across iPhone 17 lineup"
+  },
+  {
+   "stage": "Stage 4: Peripherals & Co-CPU",
+   "text": "16-Series: M3 / Co-Processor / Action Button & Thermal Pad Sensor I2C Fault",
+   "models": "16 / 16 Plus / 16 Pro / 16 Pro Max",
+   "circuit": "Action Button Flex / Thermal Sensor / AOP",
+   "cause": "In iPhone 16 series (Action button generalized and graphene cooling updated), any short in side button flex stops AOP init.",
+   "action": "1. Disconnect Action/Volume flex and try boot 2. Measure connector impedance",
+   "note": "Same side-button bus topology in 17"
+  },
+  {
+   "stage": "Stage 4: Peripherals & Co-CPU",
+   "text": "Camera: OIS (Optical Image Stabilization) / Sensor-Shift Hall I2C Fault",
+   "models": "All 15/16",
+   "circuit": "Rear Main Camera (Sensor-Shift) / ISP_I2C",
+   "cause": "Short in Optical Image Stabilization (Sensor-Shift OIS) coils or Hall sensor inside rear main camera pulls ISP_I2C line and stops boot.",
+   "action": "1. Disconnect rear main camera and monitor boot 2. Check camera supply rails (PP2V8_CAM, PP1V8_CAM)",
+   "note": "Upgraded Sensor-Shift OIS in 17"
+  },
+  {
+   "stage": "Stage 4: Peripherals & Co-CPU",
+   "text": "ProRes / External SSD (USB-C High-Current 4.5W) Enumeration Panic",
+   "models": "15 Pro/Max, 16 Pro/Max",
+   "circuit": "Ace3 (U9300) / PP5V0_USB_HOST Boost",
+   "cause": "Pro models only; failure of 5V Host Boost circuit responsible for powering external storage (External SSD) during Host ports initialization in iBoot.",
+   "action": "1. Check coil and caps of PP5V0_USB_HOST near Ace3 chip 2. Replace Ace3 if 5V output fails",
+   "note": "Higher USB-C host power delivery in 17 Pro"
+  },
+  {
+   "stage": "Stage 4: Sensors",
+   "text": "ALS / Prox / Accel I2C fault",
+   "models": "All 15/16",
+   "circuit": "Sensors Board",
+   "cause": "Ambient light or proximity sensor short.",
+   "action": "1. Disconnect sensor flex",
+   "note": "Updated sensors"
+  },
+  {
+   "stage": "Stage 4: Sensors",
+   "text": "Barometer / Air Pressure Sensor (BMPxxx) AOP I2C NACK in Early Boot",
+   "models": "All 15/16",
+   "circuit": "Barometer Sensor / Lower Charging Flex",
+   "cause": "Damage or disconnection of air pressure sensor located on lower charging flex (common iPhone 15/16 fault after drop or back glass replacement).",
+   "action": "1. Disconnect charging flex and try boot 2. Replace flex with genuine one",
+   "note": "Barometer integrated in charging flex in 17"
+  },
+  {
+   "stage": "Stage 4: Sensors",
+   "text": "TrueTone / ALS / Rear Flicker Sensor I2C Timeout (AOP_I2C1)",
+   "models": "All 15/16",
+   "circuit": "ALS / Flicker Sensor / Rear Flash Flex / Top Speaker Flex",
+   "cause": "Short in ambient light sensor (ALS) or Flicker Sensor integrated in rear flash flex pulls AOP_I2C1 line.",
+   "action": "1. Disconnect rear flash flex and top speaker flex alternately and monitor UART message stop",
+   "note": "Flicker sensor improved in 17"
+  },
+  {
+   "stage": "Stage 4: Sensors",
+   "text": "Back Glass / MagSafe / Lidar / Camera Calibration EEPROM Read Fail in iBoot",
+   "models": "All 15/16 (Especially Pro)",
+   "circuit": "Rear Camera EEPROM / Back Glass Flex IC",
+   "cause": "iBoot fails to read calibration EEPROM integrated in rear camera or original back glass flex due to short in its I2C line.",
+   "action": "1. Disconnect rear cameras and wireless charging flex alternately and monitor error disappearance 2. Check camera connector",
+   "note": "Repair Assistant checks EEPROM at early boot"
+  },
+  {
+   "stage": "Stage 4: Sensors & Audio",
+   "text": "AOP: PDM / DMIC (Digital Microphone Array) Clock or Data Short in iBoot",
+   "models": "All 15/16",
+   "circuit": "DMIC_CLK / DMIC_DATA / AOP / Charging Flex",
+   "cause": "Short (due to liquid or soldering) in digital microphone clock line DMIC_CLK connected directly to AOP (lower, upper or rear mic), stopping early audio system init.",
+   "action": "1. Disconnect lower charging flex and upper speaker flex alternately 2. Measure DMIC line impedance",
+   "note": "4-mic array with dedicated DMIC bus in 17"
+  },
+  {
+   "stage": "Stage 4: UWB",
+   "text": "UWB: U1 chip I2C timeout",
+   "models": "Pro Models",
+   "circuit": "U1 UWB IC",
+   "cause": "Short in U1 stops AOP.",
+   "action": "1. Isolate U1",
+   "note": "U2 chip in 17"
+  },
+  {
+   "stage": "Stage 5: Baseband & RF",
+   "text": "RF Front-End / RFFE Bus (MIPI RFFE 0-5) Timeout during Baseband Init",
+   "models": "All 15/16",
+   "circuit": "RF Transceiver / Power Amplifiers (PA) / MIPI_RFFE",
+   "cause": "Short in PAs or RF transceiver in lower board stops MIPI RFFE bus init during modem boot.",
+   "action": "1. Measure impedance of RF supply lines 2. Separate boards and identify current-drawing IC",
+   "note": "Same MIPI RFFE 3.0 standard in 17"
+  },
+  {
+   "stage": "Stage 5: Baseband & RF",
+   "text": "Baseband / Modem: eSIM / UICC (SE) SPI/I2C Communication Timeout in iBoot",
+   "models": "US Models 15/16",
+   "circuit": "eSIM IC / PP_1V8_ESIM / Lower Board / SPI",
+   "cause": "In US eSIM-only models, any fault in eSIM IC power supply on lower board or its SPI lines causes modem init hang.",
+   "action": "1. Measure PP_1V8_ESIM voltage in lower board 2. Check eSIM IC soldering",
+   "note": "eSIM-only design standard in US 17 models"
+  },
+  {
+   "stage": "Stage 5: Baseband & RF",
+   "text": "Satellite / NTN (Non-Terrestrial Network) Modem / L-Band Front-End Fault",
+   "models": "All 15/16",
+   "circuit": "Satellite PA / L-Band / Lower Board / NTN",
+   "cause": "In iPhone 15/16 models, short in satellite signal amplifier (Satellite PA / L-Band) on lower board stops modem init during frequency check in iBoot.",
+   "action": "1. Check satellite circuit supply lines in lower board after separating layers",
+   "note": "NTN 2.0 improved sensitivity in 17"
+  },
+  {
+   "stage": "Stage 5: Baseband & RF",
+   "text": "5G mmWave (AiP - Antenna in Package) Module I2C / Power Rail Short in iBoot",
+   "models": "US Models 15/16 (mmWave)",
+   "circuit": "mmWave Antenna Modules / PP_VDD_MMW / Lower Board",
+   "cause": "US models with side 5G mmWave antennas; short in side antenna flex or its power circuit on lower board stops modem init.",
+   "action": "1. Disconnect mmWave antenna flexes and try boot 2. Measure mmWave power line impedance in lower board",
+   "note": "mmWave module redesigned in US 17 models"
+  },
+  {
+   "stage": "Stage 5: Baseband & RF",
+   "text": "Baseband: PCIe / IPC Shared Memory Ring Buffer Timeout",
+   "models": "All 15/16 (Qualcomm X70/X75)",
+   "circuit": "Baseband CPU / Sandwich Interposer",
+   "cause": "Physical PCIe link is up, but shared memory (IPC Ring Buffer) between AP and modem fails due to separated modem or interposer pads.",
+   "action": "1. Reball/resolder sandwich interposer 2. Check BB_DRAM and baseband rails in lower board",
+   "note": "Newer Qualcomm/Apple modem IPC in 17"
+  }
+ ],
+ "filemap": [
+  {
+   "soc": "Generation / Chipset",
+   "stage": "CPID Corrected",
+   "file": "Power Trigger (power.c)",
+   "note": "CPU Init (init.c)"
+  },
+  {
+   "soc": "iPhone 8 / X (A11)",
+   "stage": "8015 (T8015)",
+   "file": "power.c:223",
+   "note": "init.c:376"
+  },
+  {
+   "soc": "iPhone XS / XR (A12)",
+   "stage": "8020 (T8020)",
+   "file": "power.c:230",
+   "note": "init.c:380"
+  },
+  {
+   "soc": "iPhone 12 Family (A14)",
+   "stage": "8101 (T8101)",
+   "file": "power.c:1455",
+   "note": "init.c:898"
+  },
+  {
+   "soc": "iPhone 13 Family (A15)",
+   "stage": "8110 (T8110)",
+   "file": "power.c:1500",
+   "note": "init.c:900"
+  },
+  {
+   "soc": "iPhone 14 Family (A16)",
+   "stage": "8120 (T8120)",
+   "file": "power.c:1520",
+   "note": "init.c:910"
+  },
+  {
+   "soc": "iPhone 15 Family (A17 Pro)",
+   "stage": "8130 (T8130)",
+   "file": "power.c:1550",
+   "note": "init.c:920"
+  },
+  {
+   "soc": "iPhone 16 Family (A18)",
+   "stage": "8200 (T8200)",
+   "file": "power.c:1570+",
+   "note": "init.c:930+"
+  },
+  {
+   "soc": "iPhone 16 Pro (A18 Pro)",
+   "stage": "8210 (T8210)",
+   "file": "power.c:1580+",
+   "note": "init.c:940+"
+  },
+  {
+   "soc": "iPhone 17 Family (A19)",
+   "stage": "8300 (T8300)",
+   "file": "power.c:1600+",
+   "note": "init.c:950+"
+  },
+  {
+   "soc": "Generation / Chipset",
+   "stage": "CPID Corrected",
+   "file": "Common Issue",
+   "note": "Technical Explanation"
+  },
+  {
+   "soc": "iPhone 8 / X (A11)",
+   "stage": "8015",
+   "file": "MIPI CLK/DATA faults - logo not displayed",
+   "note": "Broken display lines or faulty Display IC"
+  },
+  {
+   "soc": "iPhone XS / XR (A12)",
+   "stage": "8020",
+   "file": "Summit -> Iris transition problems",
+   "note": "Driver mismatch, memory mapping errors, or power feed issues"
+  },
+  {
+   "soc": "iPhone 12 Family (A14)",
+   "stage": "8101",
+   "file": "PMIC / SMC Panic",
+   "note": "Power management failure or SMC <-> PMIC communication error"
+  },
+  {
+   "soc": "iPhone 13 Family (A15)",
+   "stage": "8110",
+   "file": "ProMotion driver errors",
+   "note": "LTPO initialization issues or high refresh rate instability"
+  },
+  {
+   "soc": "iPhone 14 Family (A16)",
+   "stage": "8120",
+   "file": "Always-On Display glitches",
+   "note": "Screen power rail faults or LTPO timing mismatch"
+  },
+  {
+   "soc": "iPhone 15 Family (A17 Pro)",
+   "stage": "8130",
+   "file": "LTPO 1Hz-120Hz instability",
+   "note": "Switching errors between refresh rates or faulty Display IC"
+  },
+  {
+   "soc": "iPhone 16 Family (A18/A18 Pro)",
+   "stage": "8200/8210",
+   "file": "USB3 Retimer + DP Alt-Mode + Camera Control",
+   "note": "New subsystems added"
+  }
+ ],
+ "sources": {
+  "master": "iBoot_Panic_Master_Database_UPDATED.xlsx",
+  "numeric": "iboot panic 15:16:17.xlsx"
+ },
+ "rule": "A repeated DEC is a collision point, not a diagnosis. Show every reading with its source."
+}

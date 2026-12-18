@@ -1,0 +1,2148 @@
+"""HD Recovery. Local native WebView2 window and controlled recovery backend."""
+import os, sys, threading, time, subprocess, webbrowser, traceback, json, re, codecs
+from datetime import datetime, timezone
+from pathlib import Path
+from dataclasses import asdict
+import core as c
+import nand
+import servicewatch
+import selfupdate
+import extensions as x
+import devicenames, devicetable
+import i18n
+import backupdata
+import backupdata_types
+import commands
+import errorcodes
+import logcheck
+import bootlog
+import diagnostics
+import gauge
+import iornodes
+import flashfix
+import baudprobe
+import console
+import ibootpanic
+import ibootref
+import panicread
+import serialport
+import iboot
+import syslogrelay
+import ramdisk
+import devicestate
+import session
+import report
+import diagnostics_matrix
+import matrix_readings
+import arduino_a5
+import displayrecord
+import camerarecord
+import audiorecord
+import radiosrecord
+import batteryrecord
+import sensorsrecord
+import storagerecord
+import socrecord
+import checkparts
+import schematic
+import models
+import picoboard
+import panicrecord
+
+AGREEMENT_VERSION='1.1'
+# The languages the app offers come from translations.json, not from this file.
+LANGUAGES=tuple(i18n.catalog().codes)
+DEFAULT_LANGUAGE='en' if 'en' in LANGUAGES else i18n.catalog().source
+
+def load_language():
+    try:
+        value=json.loads((c.DATA/'preferences.json').read_text(encoding='utf-8')).get('language')
+        return value if value in LANGUAGES else DEFAULT_LANGUAGE
+    except (OSError,ValueError,AttributeError):return DEFAULT_LANGUAGE
+
+def load_preferences():
+    """The small file of interface choices. Never holds a secret."""
+    try: value=json.loads((c.DATA/'preferences.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError):return {}
+    return value if isinstance(value,dict) else {}
+
+def save_preferences(changes):
+    """Merge, so switching the language cannot wipe the update setting."""
+    data=load_preferences();data.update(changes)
+    c.DATA.mkdir(parents=True,exist_ok=True)
+    tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
+    return data
+
+def ui_html():
+    """The window page with the catalogue injected, so adding a language stays a data change."""
+    page=(c.BASE/'ui.html').read_text(encoding='utf-8')
+    data=json.dumps(i18n.catalog().payload(),ensure_ascii=False).replace('</','<\\/')
+    return page.replace('/*__I18N__*/','window.__i18n='+data+';',1)
+
+
+def engine_mb():
+    """The measured size of the prepared engine asset, read from the release config.
+
+    The confirmation and the Settings paragraph both say how big the download is, and
+    neither may invent a number: it comes from the same file the download reads.
+    """
+    try:
+        cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
+        size=float(cfg.get('engine_bytes') or 0)
+    except (OSError,ValueError,TypeError): size=0.0
+    return round(size/1048576,1) if size>0 else ''
+
+
+class Studio:
+    def __init__(self):
+        self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
+        self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
+        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
+        self._watch_services=None
+        self._tools={};self._standard_plan=None;self._update_checking=False
+        self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
+        self._boot=bootlog.Stream();self._stream=console.Console();self._boot_path='';self._boot_offset=0;self._boot_codec=None
+        # The device line is a reading, not a memory of a button press. This is the
+        # last answer the watcher got, and it is all state() ever reports about it.
+        self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._schematic=None;self._models=None;self._model=None
+        self._arduino=None;self._arduino_stop=False
+        self._details_retry_at=0.0
+        threading.Thread(target=self._watch_loop,daemon=True).start()
+        self._boot_error='';self._boot_watch=True
+        self._panic_files=[];self._panic_index=0
+        # The UART source. The same stream the file source fills, so one parser serves both.
+        self._serial=None;self._serial_thread=None;self._serial_state='off'
+        self._serial_port='';self._serial_baud=serialport.BAUD_DEFAULT;self._syslog=None;self._serial_since=None
+        self._serial_error='';self._serial_lines=None;self._serial_bytes=0
+        self._serial_auto={'state':'idle','best':None,'scores':[]};self._serial_rate_source='manual'
+        self._serial_stop_flag=threading.Event()
+        self._stage_key=None;self._stage_fields={}
+        self._write(None,key='HD Recovery · локальная диагностика. Начните с проверки движка.')
+    def _tr(self,text,**fields):
+        return i18n.t(text,**fields)
+    def _set_stage(self,key,**fields):
+        """Keep the stage as its catalogue key, so a language switch re-reads the status bar."""
+        with self._lock:
+            self._stage_key=key;self._stage_fields=fields;self._stage=self._tr(key,**fields)
+    def set_language(self,language):
+        if language not in LANGUAGES:return {'ok':False}
+        with self._lock:
+            self._language=language;i18n.set_language(language)
+            if self._stage_key:self._stage=self._tr(self._stage_key,**self._stage_fields)
+            try:save_preferences({'language':language})
+            except OSError:return {'ok':False}
+        return {'ok':True}
+    def _write(self,text,level='info',key=None):
+        # A line written before the technician has chosen a language is stored as its catalogue
+        # key, so it is read in whatever language is on screen rather than in the one that
+        # happened to be loaded when the program started.
+        with self._lock:
+            for line in (str(text).splitlines() if text is not None else [None]):
+                self._seq+=1; entry={'id':self._seq,'text':line,'level':level}
+                if key: entry['key']=key
+                self._lines.append(entry)
+            self._lines=self._lines[-700:]
+    def _clear(self):
+        self._plan=None; self._standard_plan=None; self._result=''; self._progress=None; self._fw=''
+    def state(self,after=0):
+        with self._lock:
+            self._watch_last_state=time.time()
+            e=self._evidence; d=self._device; p=self._plan
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+    def _job(self,title,fn):
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            self._busy=True; self._stage_key=title; self._stage_fields={}; self._stage=self._tr(title); self._progress=None
+        def run():
+            try:
+                fn()
+                with self._lock:self._stage_key='Операция завершена';self._stage_fields={};self._stage=self._tr('Операция завершена')
+            except Exception as e:
+                with self._lock:self._plan=None; self._standard_plan=None; self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
+                self._write(str(e),'warn')
+            finally:
+                with self._lock:self._busy=False; self._proc=None
+        threading.Thread(target=run,daemon=True).start(); return {'ok':True}
+    def _dialog(self,kind):
+        import webview
+        D=getattr(webview,'FileDialog',None)
+        folder=kind in ('engine','folder','backupfolder'); save=kind in ('report','panic_text','console_text')
+        mode=(D.FOLDER if folder else D.SAVE if save else D.OPEN) if D else (webview.FOLDER_DIALOG if folder else webview.SAVE_DIALOG if save else webview.OPEN_DIALOG)
+        kw={}
+        if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
+        if kind=='package':kw['file_types']=('Installer (*.exe)', 'All files (*.*)')
+        if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
+        if kind=='panic_text':kw.update(save_filename='panic-report.txt',file_types=('Text (*.txt)',))
+        if kind=='console_text':kw.update(save_filename='console-capture.txt',file_types=('Text (*.txt)',))
+        if kind=='panic':
+            # Opening the report is the whole action: the file is read and shown, and a file
+            # with fields missing says which ones rather than showing a blank card.
+            try:
+                reader=self._panic_read(path=p)
+            except OSError as error:
+                with self._lock:self._panic_reader={'state':'failed','message':str(error)[:300]}
+                return {'ok':True}
+            reader['state']='ok'
+            with self._lock:self._panic_reader=reader
+            return {'ok':True}
+        if kind=='sysdiagnose':kw['file_types']=('Sysdiagnose (*.tar.gz;*.tgz;*.tar;*.zip)', 'All files (*.*)')
+        if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
+        if kind=='schematic':kw['file_types']=('Schematic (*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.json)', 'All files (*.*)')
+        if kind=='capture':kw['file_types']=('Console capture (*.log;*.txt;*.uart)', 'All files (*.*)')
+        if save:kw.update(save_filename='HD-Recovery-summary.txt',file_types=('Text (*.txt)',))
+        r=self._window.create_file_dialog(mode,**kw)
+        return (r[0] if isinstance(r,(tuple,list)) else r) if r else None
+    def browse(self,kind):
+        if kind not in ('engine','log','ipsw','folder','backupfolder','capture','sysdiagnose','panic'):return {'ok':False}
+        if kind=='capture':return self.boot_attach()
+        with self._lock:
+            if self._busy:return {'ok':False}
+        p=self._dialog(kind)
+        if not p:return {'ok':False}
+        if kind=='sysdiagnose':
+            # Picking the archive is the whole action: the report inside it is read at once,
+            # so a technician holding a sysdiagnose with no phone attached gets an answer.
+            with self._lock:
+                if self._busy:return {'ok':False}
+                self._paths['sysdiagnose']=p
+            return self.utility('panic_archive')
+        with self._lock:
+            if self._busy:return {'ok':False}
+            self._clear()
+            if kind=='backupfolder':self._paths['backup']=p;self._backup_survey=None;self._backup_export=None
+            elif kind=='folder':self._extra=p
+            else:
+                self._paths[kind]=p
+                if kind=='engine':self._engine_ready=False; self._device=None
+                if kind=='log':self._evidence=None
+        if kind=='backupfolder':return {'ok':True}
+        if kind=='folder':return self.action('logs')
+        if kind=='log':return self.action('analyse')
+        return {'ok':True}
+    def select_log(self,index):
+        with self._lock:
+            if self._busy or not isinstance(index,int) or not 0<=index<len(self._logs):return {'ok':False}
+            self._clear();self._paths['log']=self._logs[index]['path'];self._evidence=None
+        return self.action('analyse')
+    def action(self,name):
+        jobs={'setup':('Подготовка движка',self._setup),'build_engine':('Сборка движка из исходников',self._build_engine),'detect':('Проверка USB',self._detect),'logs':('Поиск журналов',self._find_logs),'analyse':('Анализ журнала',self._analyse),'find_ipsw':('Поиск IPSW',self._find_ipsw),'download':('Загрузка IPSW',self._download),'check':('Предварительная проверка',self._check),'auto':('Автоматическая диагностика',self._auto)}
+        if name=='build_engine':
+            # Entered only by the technician's yes. What it installs, what it downloads and
+            # how long it takes come before anything starts, and a headless call is refused
+            # rather than quietly compiling.
+            if self._window is None:return {'ok':False}
+            prompt='Собрать движок из исходников? Приложение установит MSYS2 через winget, скачает исходники и соберёт движок. Это около часа и нужен интернет. Отключите телефон на время сборки.'
+            if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt)):return {'ok':False}
+            with self._lock:
+                if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+                self._clear()
+            return self._job('Сборка движка из исходников',self._build_engine)
+        if name in ('setup','download') and self._window is not None:
+            if name=='setup':
+                # Two sentences, one per thing: what will happen, and what it costs. The old
+                # line glued an internet warning and an iPhone line together and read as
+                # though the phone needed the internet.
+                prompt='Подготовить движок? Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет.'
+            else:
+                prompt='Загрузить оригинальную IPSW? Размер может превышать 10 ГБ.'
+            if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt,size=engine_mb())):return {'ok':False}
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            if name not in jobs:return {'ok':False,'error':'Неизвестная операция.'}
+            self._clear()
+            if name in ('detect','auto','setup'): self._device=None
+            if name in ('analyse','auto'):self._evidence=None
+            title,fn=jobs[name];return self._job(title,fn)
+    def _engine_ok(self,root):
+        """(True, version line) for a usable engine, (False, reason) for anything else."""
+        try: return True,c.check_engine(root)
+        except (ValueError,OSError,subprocess.SubprocessError) as error: return False,str(error)[:200]
+    def _setup(self):
+        root=Path(self._paths['engine'])
+        ok,detail=self._engine_ok(root)
+        if not ok:
+            # A configured path that no longer holds an engine must not hide the payload the
+            # app itself downloaded. The payload is ours and it was checksum-verified, so it
+            # is adopted and every spawn after this uses it, with no folder picker involved.
+            payload=c.payload_engine()
+            if str(payload)!=str(root) and self._engine_ok(payload)[0]:
+                root=payload;ok=True;detail=self._engine_ok(payload)[1]
+                with self._lock:self._paths['engine']=str(root)
+                self._write(self._tr('Движок взят из папки приложения: {path}.',path=str(root)))
+        if not ok:
+            # The download is tried first, and the source build only when the engine itself
+            # is still unusable. An optional tool that this build does not ship is not a
+            # reason to compile anything.
+            try:
+                cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
+                self._write(self._tr('Скачиваем готовый движок.'))
+                with self._lock:self._engine_progress={'phase':'download','done':0,'total':None,'state':'running'}
+                def progress(info):
+                    with self._lock:self._engine_progress={**info,'state':'running'}
+                count=None
+                # The checksums name the engine's hash, so they are checked against the
+                # release signature before the download is measured against them.
+                signed_sums,_role=x.verified_latest_sums()
+                for attempt in (1,2,3):
+                    try:
+                        count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress,sums_text=signed_sums);break
+                    except Exception as error:
+                        if attempt==3:raise
+                        # GitHub serves a cached 404 at releases/latest for a few minutes after
+                        # a promotion, so the first run after an update can miss the payload.
+                        self._write(self._tr('Загрузка не удалась ({error}). Повтор {n} из {total}.',error=str(error)[:160],n=attempt,total=3),'warn')
+                        time.sleep(3*attempt)
+                with self._lock:self._engine_progress={'phase':'done','state':'ok','files':count}
+                root=c.payload_engine()
+                detail=c.check_engine(root)
+                with self._lock:self._paths['engine']=str(root);self._engine_ready=True;self._build_offered=False
+                self._write(self._tr('Готовый движок на месте: файлов {n}.',n=count),'ok')
+                ok=True
+            except Exception as error:
+                with self._lock:
+                    phase=(self._engine_progress or {}).get('phase','download')
+                    self._engine_progress={**(self._engine_progress or {}),'phase':phase,'state':'failed','error':str(error)[:200]}
+                    # The build is never entered by itself. A download that could not happen
+                    # only makes the offer, and the technician decides.
+                    self._build_offered=True
+                # Returning here left the job to stamp "Operation complete" over a run that
+                # produced no engine at all. The job ends as a failure now, with the reason.
+                c.require(False,self._tr('Готовый движок скачать не удалось: {error}. Сборку из исходников можно запустить отдельно.',error=str(error)[:200]))
+        if not ok:
+            root=Path(self._paths['engine'])
+            ok,detail=self._engine_ok(root)
+            c.require(ok,detail or self._tr('Движок не готов. Нажмите «Подготовить движок».'))
+        with self._lock:self._paths['engine']=str(root);self._engine_ready=True
+        self._write(detail,'ok')
+        for name in c.missing_tools(root):
+            self._write(self._tr('Нет инструмента: {name}. Эта сборка его не поставляет, список приложений недоступен.',name=name),'warn')
+    def _build_engine(self):
+        """The long road, taken only when no usable engine can be had any other way."""
+        c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
+        bash=c.MSYS/'usr/bin/bash.exe'; env=os.environ.copy();env.update(MSYSTEM='UCRT64',CHERE_INVOKING='1')
+        def stream(args,environment=None):
+            argv=list(map(str,args))
+            try:
+                p=subprocess.Popen(argv,env=environment,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,creationflags=c.NO_WINDOW)
+            except OSError as error:
+                # A program that cannot be started is a sentence naming it, never a raw
+                # [WinError 2] in the technician's log pane.
+                raise RuntimeError(self._tr('Не удалось запустить {name}: {error}',name=Path(argv[0]).name,error=str(error)[:120])) from None
+            for line in iter(p.stdout.readline,b''):self._write(line.decode('utf-8',errors='replace'))
+            c.require(p.wait()==0,self._tr('Сборка прервана. Проверьте журнал, интернет и обновление MSYS2.'))
+        if not bash.is_file():
+            stream(['winget','install','--id','MSYS2.MSYS2','--exact','--accept-package-agreements','--accept-source-agreements'])
+            c.require(bash.is_file(),self._tr('MSYS2 не найден в C:\\msys64.'))
+            try:stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
+            except ValueError:self._write(self._tr('Повторная проверка обновлений MSYS2.'),'warn')
+            stream([bash,'--login','-c','pacman -Syu --noconfirm'],env)
+        stream([bash,'--login','-c','bash "$(cygpath -u "$1")"','hdrecovery',c.BASE/'build_engine.sh'],env)
+        rc,out=c.command([bash,'--login','-c','cygpath -w "$HOME/hd-recovery-engine"'],env)
+        c.require(rc==0 and out.strip(),self._tr('Не найден каталог движка.'))
+        with self._lock:self._paths['engine']=out.strip().splitlines()[-1]
+    def _detect(self):
+        root=self._paths['engine'];c.check_engine(root)
+        with self._lock:self._engine_ready=True
+        d=c.get_device(root)
+        with self._lock:self._device=d
+        self._write(f'{d.name} · {d.product} · {d.board} · Recovery','ok')
+    def _find_logs(self):
+        rows=[]
+        for p in c.discover_logs(self._extra):
+            try:
+                e=c.analyse(c.read_log(p))
+                if e.kind in ('confirmed','suspected','success'):
+                    rows.append({'path':str(p),'name':p.name,'kind':e.kind,'build':e.build,'date':time.strftime('%d.%m %H:%M',time.localtime(p.stat().st_mtime))})
+            except (OSError,ValueError):pass
+        with self._lock:self._logs=rows
+        self._write(self._tr('Найдено подходящих журналов: {count}. Для расчёта нужен полный лог Apple; −100 отдельно недостаточно.',count=len(rows)))
+    def _analyse(self):
+        c.require(self._paths['log'],self._tr('Выберите журнал последнего неудачного обновления.'))
+        e=c.analyse(c.read_log(self._paths['log']))
+        with self._lock:self._evidence=e
+        self._write(e.reason,'ok' if e.kind=='confirmed' else 'warn')
+        if e.kind=='confirmed':self._write(self._tr('Cryptex: {declared} + ({free} − {needed}) + 150 = {proposed} МиБ. Сборка {build}.',declared=e.declared,free=e.free,needed=e.needed,proposed=e.proposed,build=e.build),'ok')
+    def _find_ipsw(self):
+        if not self._evidence:self._analyse()
+        e=self._evidence;d=self._device
+        c.require(d and e and e.build,self._tr('Нужны модель iPhone и сборка из журнала.'))
+        found=[]
+        for p in c.discover_ipsw(d.product,e.build):
+            try:
+                if c.firmware(p,d).build.lower()==e.build.lower():found.append(p)
+            except Exception:pass
+        c.require(found,self._tr('Совпадающая IPSW не найдена. Выберите файл или скачайте прошивку.'))
+        c.require(len(found)==1,self._tr('Найдено несколько IPSW. Выберите нужный файл вручную: {files}',files=', '.join(map(str,found))))
+        with self._lock:self._paths['ipsw']=str(found[0])
+        self._write(self._tr('Найдена IPSW: {name}',name=found[0].name),'ok')
+    def _download(self):
+        if not self._device:self._detect()
+        if not self._evidence:self._analyse()
+        e=self._evidence;c.require(e and e.kind=='confirmed' and e.build,self._tr('Требуется подтверждённая ошибка и сборка из журнала.'))
+        c.require(e.ecids==(self._device.ecid,) and e.update,self._tr('Журнал не соответствует подключённому iPhone и режиму Update.'))
+        p=c.download_firmware(self._device,e.build,self._write)
+        with self._lock:self._paths['ipsw']=str(p)
+        self._write(self._tr('IPSW скачана, размер и контрольная сумма проверены.'),'ok')
+    def _check(self):
+        c.require(all(self._paths.values()),self._tr('Нужны движок, журнал и IPSW.'))
+        self._analyse();self._write(self._tr('Проверяем ECID, BuildManifest, подпись, хеш IPSW и --no-action. Это может занять время.'))
+        p=c.make_plan(self._paths['engine'],self._paths['ipsw'],self._paths['log'])
+        with self._lock:self._plan=p;self._device=p.device;self._engine_ready=True;self._fw=f'iOS {p.fw.version} · {p.fw.build}';self._progress=100;self._result=self._tr('Проверка пройдена · запись не начиналась')
+        if p.signing:self._write(p.signing.describe(),'ok')
+        self._write(self._tr('Проверка пройдена. Cryptex {value} МиБ. Готово к запуску.',value=p.value),'ok')
+    def _auto(self):
+        self._detect();self._find_logs();d=self._device
+        candidates=[]
+        for r in self._logs:
+            try:
+                e=c.analyse(c.read_log(r['path']))
+                if e.ecids==(d.ecid,) and e.kind in ('confirmed','success','suspected'):candidates.append((r,e))
+            except (OSError,ValueError):pass
+        # Never choose silently among distinct historical attempts; identical copies are OK.
+        if not self._paths['log']:
+            c.require(candidates,self._tr('Нет журнала с подтверждённым ECID. Выберите оригинальный лог Apple.'))
+            c.require(len({c.sha(r['path']) for r,e in candidates})==1,self._tr('Найдено несколько попыток этого телефона. Выберите именно последнюю в разделе «Журналы».'))
+            r,e=candidates[0];c.require(e.kind=='confirmed' and e.update,self._tr('Журнал не подтверждает подходящую ошибку Update.'))
+            with self._lock:self._paths['log']=r['path']
+        self._analyse();e=self._evidence;c.require(e.kind=='confirmed' and e.ecids==(d.ecid,) and e.update,self._tr('Нужен подтверждённый журнал Update именно этого телефона.'))
+        if not self._paths['ipsw']:self._find_ipsw()
+        self._check()
+    def agreement(self,language=None):
+        # No argument means the source agreement, which is what the file set ships with.
+        language=language if language in LANGUAGES else i18n.catalog().source
+        # The source language uses agreement.txt; a new language without its own file falls back to English.
+        names=(['agreement.txt'] if language==i18n.catalog().source else [f'agreement.{language}.txt'])+['agreement.en.txt','agreement.txt']
+        for name in names:
+            if (c.BASE/name).is_file():
+                return {'version':AGREEMENT_VERSION,'language':language,'text':(c.BASE/name).read_text(encoding='utf-8-sig')}
+        raise ValueError(i18n.t('Текст соглашения отсутствует в установке.'))
+    def restore(self,consent,version=None):
+        with self._lock:
+            if consent is not True or version != AGREEMENT_VERSION or self._busy or not self._plan:return {'ok':False,'error':self._tr('Сначала выполните проверку и подтвердите согласие владельца.')}
+            p=self._plan
+        # Native confirmation, not only JavaScript state.
+        if not self._window or not self._window.create_confirmation_dialog(self._tr('Подтверждение запуска'),f'{p.device.name} — iOS {p.fw.version}\nCryptex {p.value} MiB. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
+        with self._lock:
+            if self._busy or self._plan is not p:return {'ok':False,'error':self._tr('План изменился. Повторите проверку.')}
+            self._write(self._tr('Соглашение {version} принято · {time} · {device} · {build}',version=AGREEMENT_VERSION,time=datetime.now(timezone.utc).isoformat(),device=p.device.name,build=p.fw.build), 'ok')
+            self._plan=None
+            return self._job('Восстановление · не отключайте iPhone',lambda:self._run_restore(p))
+    def _run_restore(self,p,launcher=None):
+        self._write(self._tr('Повторная проверка устройства, IPSW и подписи. Затем отдельная интерактивная консоль.'),'warn')
+        proc,log=(launcher or c.launch_restore)(p)
+        with self._lock:self._proc=proc
+        offset=0;tail=''
+        while True:
+            b=b''
+            try:
+                if log.is_file():
+                    with log.open('rb') as f:f.seek(offset);b=f.read(256*1024);offset=f.tell()
+            except OSError:pass
+            if b:
+                txt=b.decode('utf-8',errors='replace');tail=(tail+txt)[-200000:];self._write(txt)
+                for token,stage in [('Sealing System Volume','Запечатывание системного тома'),('Done sending Cryptex1,SystemOS','Cryptex передан'),('Sending Cryptex1,SystemOS','Передача Cryptex')]:
+                    if token in txt:
+                        with self._lock:self._stage=stage
+                        break
+            if proc.poll() is not None:
+                try:
+                    if b and log.stat().st_size>offset:continue
+                except OSError:pass
+                break
+            time.sleep(.5)
+        ok=proc.returncode==0 and 'Status: Restore Finished' in tail
+        with self._lock:self._result=self._tr('Restore Finished · проверьте загрузку и данные') if ok else self._tr('Успех не подтверждён · код {code}',code=proc.returncode);self._progress=100 if ok else None;self._device=None
+        self._write(self._result,'ok' if ok else 'warn')
+    def reports(self):
+        c.DATA.mkdir(parents=True,exist_ok=True)
+        if os.name=='nt':os.startfile(str(c.DATA))
+        return {'ok':True}
+    def export(self):
+        path=self._dialog('report')
+        if not path:return {'ok':False}
+        s=self.state();e=s['evidence'] or {};d=s['device'] or {}
+        Path(path).write_text(self._tr("HD Recovery\nРежим: Update\nУстройство: {device}\nСборка: {build}\nCryptex: {cryptex}\nРезультат: {result}\nСохранность данных не подтверждается отчётом.\n",device=d.get('name','—'),build=e.get('build','—'),cryptex=e.get('proposed','—'),result=s['result']),encoding='utf-8');return {'ok':True}
+    def check_updates(self):
+        # Read-only network check, independent of all device/recovery state.
+        with self._lock:
+            # Off when the user turned it off. The check itself stays quiet and cheap; the
+            # badge is what never appears while a phone is connected or a job is running.
+            if not self._update_check:return {'ok':False,'skipped':True,'reason':'disabled'}
+            if self._update_checking:return {'ok':False,'error':self._tr('Проверка обновлений уже выполняется.')}
+            self._update_checking=True
+            self._tools['updates']={'status':'checking','newer':False,'current':c.VERSION}
+        def task():
+            try:
+                cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
+                result=x.update_check(cfg.get('github_repository',''))
+            except Exception as exc:
+                result={'status':'check_failed','newer':False,'current':c.VERSION,'error':str(exc)[:300]}
+            with self._lock:
+                self._tools['updates']=result;self._update_checking=False
+        threading.Thread(target=task,daemon=True).start()
+        return {'ok':True}
+    def set_update_check(self,enabled):
+        """The check is the user's to turn off: some shops work offline on purpose."""
+        enabled=bool(enabled)
+        with self._lock:
+            self._update_check=enabled
+            if not enabled:self._tools.pop('updates',None)
+        try:save_preferences({'update_check':enabled})
+        except OSError:return {'ok':False,'error':self._tr('Не удалось сохранить настройку.')}
+        return {'ok':True,'update_check':enabled}
+    def verify_installer(self,path=None):
+        """Compare a downloaded installer with the checksums published for its release.
+
+        The app never downloads and never runs an installer; this only reads the file
+        the user already saved, and the small checksum file from the same release.
+        """
+        if not path:
+            with self._lock:
+                if self._busy:return {'ok':False}
+            path=self._dialog('package')
+        if not path:return {'ok':False}
+        p=Path(path);name=p.name
+        with self._lock:tag=(self._tools.get('updates') or {}).get('latest')
+        if not isinstance(tag,str) or not re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag):tag='v'+c.VERSION
+        try:text,signed_by=x.verified_release_sums(tag)
+        except Exception as exc:return {'ok':False,'error':self._tr('Не удалось получить список контрольных сумм')+': '+str(exc)[:200]}
+        expected=x.sums_entry(text,name);actual=c.sha(p)
+        if not expected:return {'ok':True,'match':False,'listed':False,'file':name,'actual':actual,'signed_by':signed_by,'note':self._tr('Файл не указан в списке контрольных сумм')}
+        match=expected==actual
+        return {'ok':True,'match':match,'listed':True,'file':name,'expected':expected,'actual':actual,'signed_by':signed_by,'note':self._tr('Хэш совпадает с опубликованным' if match else 'Хэш не совпадает')}
+    def panic_previous(self):
+        """The next older report from the last copy, analyzed the same way. Read only."""
+        with self._lock:
+            if not self._panic_files:return {'ok':False}
+            self._panic_index=min(self._panic_index+1,len(self._panic_files)-1)
+            path=self._panic_files[self._panic_index]
+            self._tools['panic']=x.panic_from_bytes(c.read_bytes(path))
+            return {'ok':True,'analyzed':Path(path).name,'others':len(self._panic_files)-self._panic_index-1}
+
+    def utility(self,name,path=None):
+        names={'diagnostics','panic','copy_panics','panic_pull','panic_archive','mode_check','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
+        if name not in names:return {'ok':False,'error':self._tr('Неизвестный инструмент.')}
+        if name=='updates':return self.check_updates()
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        if name in ('panic','diagnostics','inspect_installer'):
+            path=self._dialog('panic' if name=='panic' else 'package' if name=='inspect_installer' else 'log')
+            if not path:return {'ok':False}
+        if name in ('backup','copy_panics'):
+            path=path or self._dialog('folder')
+            if not path:return {'ok':False}
+        if name in ('enter_recovery','exit_recovery','restart','backup','copy_panics','panic_pull','resume_ipsw'):
+            # The question says what the phone will do, not only that a human agreed: this
+            # button takes a customer's phone out of normal mode.
+            question=('Поставить телефон в Recovery Mode? Он перезагрузится и выйдет из обычного режима.'
+                      if name=='enter_recovery' else 'Подтвердите согласие владельца устройства. Продолжить операцию?')
+            if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr(question)):return {'ok':False}
+        def task():
+            root=self._paths['engine']
+            if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))
+            elif name=='panic':result=x.panic_from_bytes(c.read_bytes(path))
+            elif name=='apps':
+                c.require(not c.missing_tools(root),self._tr('Список приложений недоступен: ideviceinstaller не входит в эту сборку (GPL-2.0). Движок при этом готов, готовить его заново не нужно.'))
+                result=x.app_inventory(root)
+            elif name=='device_info':result=x.device_info(root)
+            elif name=='usb':result=x.usb_check()
+            elif name in ('enter_recovery','exit_recovery','restart'):
+                try:result=x.change_mode(root,name)
+                except ValueError as error:
+                    # The card's button reports on the card, so the refusal is kept as the
+                    # answer there as well as written to the console.
+                    if name!='enter_recovery':raise
+                    self._write(str(error),'warn');result={'error':str(error)}
+            elif name in ('copy_panics','panic_pull'):
+                # panic_pull is the card's one button: our own folder, no dialog in the way.
+                try:
+                    result=x.copy_panics(root,Path(path)/('HDRecovery-panics-'+time.strftime('%Y%m%d-%H%M%S')) if name=='copy_panics' else None)
+                except ValueError as error:
+                    # The card names the state (locked, untrusted, DFU, absent) instead of leaving
+                    # an empty page, so the message is kept as the answer as well as logged.
+                    if name=='copy_panics':raise
+                    self._write(str(error),'warn');result={'error':str(error)}
+                    if isinstance(error,c.ModeError):result['mode']=error.mode
+                else:
+                    # The copy is only half the job: he pressed one button to get the fault and
+                    # the fix, so the newest report is analyzed straight away, on the same page.
+                    with self._lock:
+                        self._panic_files=[str(f) for f in x.panic_reports(result['folder'])]
+                        self._panic_index=0
+                    if self._panic_files:
+                        result['analyzed']=Path(self._panic_files[0]).name
+                        result['others']=len(self._panic_files)-1
+                        with self._lock:self._panic_list=self._build_panic_list(self._panic_files)
+                        with self._lock:self._tools['panic']=x.panic_from_bytes(c.read_bytes(self._panic_files[0]))
+            elif name=='panic_archive':
+                try:
+                    info=x.sysdiagnose_panic(self._paths['sysdiagnose'])
+                except ValueError as error:
+                    self._write(str(error),'warn');result={'error':str(error)}
+                else:
+                    data=info.pop('data')
+                    with self._lock:
+                        # No local folder to walk here, so the pager is cleared: the archive's
+                        # own report is what the page below shows.
+                        self._panic_files=[];self._panic_index=0
+                        self._tools['panic']=x.panic_from_bytes(data)
+                    result=info
+            elif name=='backup':result=x.encrypted_backup(root,Path(path)/('HDRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
+            elif name=='inventory':result=x.firmware_inventory()
+            elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])
+            elif name=='resume_ipsw':
+                d=c.get_device(root);e=c.analyse(c.read_log(self._paths['log']))
+                c.require(e.kind=='confirmed' and e.update and e.ecids==(d.ecid,) and e.build,self._tr('Нужен подтверждённый журнал Update для этого телефона.'))
+                path_result=x.resumable_download(d,e.build,self._write)
+                with self._lock:self._paths['ipsw']=str(path_result)
+                result={'file':str(path_result),'status':'Verified'}
+            elif name=='inspect_installer':result=x.inspect_installer(path)
+            elif name=='standard_prepare':
+                p=x.standard_plan(root,self._paths['ipsw'],self._paths['log'])
+                with self._lock:self._standard_plan=p
+                result={'device':p.device.name,'build':p.fw.build,'mode':'Standard Update','cryptex_override':False}
+            elif name=='catalog':
+                d=x.device_info(root);result=x.catalog(d.get('product') or d.get('ProductType',''))
+            elif name=='history':result=x.session_history()
+            elif name=='mode_check':
+                # The card asks what the phone is doing right now, so its state line is a
+                # reading and not a sentence remembered from the last press.
+                result=c.mode_payload(root)
+            # The card reads the mode under its own key: the action is called mode_check,
+            # the reading it produces is 'mode', and every reader in the window looks for
+            # tools.mode. Storing it under the action name left the card reading nothing and
+            # the pull button dead, with no error to show for it.
+            key='mode' if name=='mode_check' else name
+            with self._lock:self._tools[key]=result
+            # Reading the phone's mode is not an action the technician took, so it does not
+            # write a console line: opening the page twice would otherwise fill the log.
+            if name!='mode_check':
+                self._write(self._tr('Инструмент: {name} · готово',name=name),'ok')
+        with self._lock:
+            if self._busy:return {'ok':False}
+            self._clear();self._tools.pop('mode' if name=='mode_check' else name,None)
+            if name in ('enter_recovery','exit_recovery','restart'):
+                self._device=None
+                # The phone leaves the bus and comes back in the new mode, so the next
+                # reading is taken at once instead of on the next slow tick.
+                self._watch_last_state=0.0
+            return self._job('HD Recovery · '+name,task)
+    def iboot(self,line):
+        """One line to iBoot over USB, with the phone's own answer kept in the panel."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            root=self._paths['engine']
+        try:
+            result=x.iboot_send(root,line)
+        except (ValueError,OSError,subprocess.SubprocessError) as error:
+            return {'ok':False,'error':str(error)[:300]}
+        # Only a line that actually left the computer is kept as a send. A refusal before
+        # sending is answered on the spot and would otherwise look like a command the phone
+        # saw and ignored.
+        if result.get('outcome') in ('reply','no_reply'):
+            with self._lock:
+                self._iboot_history.append(result)
+                del self._iboot_history[:-40]
+                # The phone answered, so whatever stopped the last line is over.
+                self._iboot_block=None
+        elif result.get('outcome')=='blocked' and result.get('reason') in ('kis_mode','open_failed','tool_missing'):
+            # A state we learned only by trying: the panel keeps saying it until the phone
+            # answers something, so the header can never contradict the line under it.
+            with self._lock:
+                self._iboot_block={'reason':result.get('reason'),'mode':result.get('mode')}
+        return {'ok':True,'result':result}
+    def iboot_clear(self):
+        with self._lock:self._iboot_history=[]
+        return {'ok':True}
+    def standard_restore(self,consent,version=None):
+        with self._lock:
+            if consent is not True or version!=AGREEMENT_VERSION or self._busy or not self._standard_plan:return {'ok':False,'error':self._tr('Обычное обновление: сначала проверка и согласие владельца.')}
+            p=self._standard_plan
+        if not self._window or not self._window.create_confirmation_dialog('HD Recovery',f'{p.device.name} — iOS {p.fw.version} — Standard Update. '+self._tr('Подтвердите принятие соглашения {version} и согласие владельца на эту операцию. Начать обновление?').format(version=AGREEMENT_VERSION)):return {'ok':False}
+        with self._lock:
+            if self._busy or self._standard_plan is not p:return {'ok':False}
+            self._clear();self._write(self._tr('Обычное обновление · соглашение {version} · {build}',version=AGREEMENT_VERSION,build=p.fw.build))
+            return self._job('Standard Update',lambda:self._run_restore(p,x.launch_standard))
+    def utility_export(self,name):
+        with self._lock:
+            if self._busy or name not in self._tools:return {'ok':False}
+            result=self._tools[name]
+        path=self._dialog('report')
+        if not path:return {'ok':False}
+        Path(path).write_text(json.dumps({'tool':name,'result':result},ensure_ascii=False,indent=2),encoding='utf-8');return {'ok':True}
+    def errors_lookup(self,text):
+        """Errors view: read only, so a lookup can never change a restore."""
+        with self._lock:
+            language=self._language
+        return errorcodes.lookup(text,language)
+    def iboot_lookup(self,text,model=''):
+        """One code typed in, answered by the same tables the log path uses.
+
+        Never one answer when the sources disagree: each reading keeps its source and its
+        evidence status, because a repeated DEC is a collision and not a diagnosis.
+        """
+        # A capture states its own CPID; with an empty model field the page reads the model
+        # from the log and says which one it used, so he can correct it rather than trust it.
+        derived=''
+        if not str(model or '').strip():
+            derived=iboot.derive_model(text)
+            if derived:model=derived
+        answer=iboot.lookup(text,model)
+        answer['derived_model']=derived
+        model_labels={'filemap':'Карта файлов загрузки','bootstage':'Матрица этапов загрузки'}
+        for row in (answer.get('model') or {}).get('readings') or []:
+            row['source_label']=self._tr(model_labels.get(row.get('source'),row.get('source') or ''))
+        labels={'numeric':'Числовая таблица','master':'Мастер-база','case':'Реальный лог','registry':'Реестр'}
+        evidence={'none':'Нет статуса проверки','unverified':'Не проверено по журналам',
+                  'registry':'Из реестра','real log':'Подтверждено журналом'}
+        for item in answer['readings']:
+            item['source_label']=self._tr(labels.get(item['source'],item['source']))
+            item['evidence_label']=self._tr(evidence.get(item.get('evidence',''),''))
+        answer['settle']=self._tr(answer['settle']) if answer.get('settle') else ''
+        return answer
+
+    # -- the boot terminal --------------------------------------------------
+    def _boot_payload(self,lines=None,cursor=0):
+        """The terminal's state as words the technician reads, in the chosen language."""
+        s=self._boot.summary()
+        return {'lines':list(lines or []),'cursor':cursor,'path':self._boot_path,
+                'watching':self._boot_watch,'error':self._boot_error,
+                'mode':self._tr(bootlog.MODES.get(s['mode'],bootlog.MODES['unknown'])),
+                'stage':self._tr(bootlog.STAGE_KEYS[s['stage']]) if s['stage'] in bootlog.STAGE_KEYS else '',
+                'device':s['device'],'checkpoints':s['checkpoints'],
+                # None, not zero: a capture that never printed the counters has no count,
+                # and the page says so instead of inventing two zeros.
+                'counters':dict(s['counters']) if s.get('counters_seen') else None,
+                'counters_seen':bool(s.get('counters_seen')),
+                'folded':s.get('folded',0),'watchdogs':s.get('watchdogs',0),
+                'failure':s['failure'],'repeats':s['repeats'],
+                # The one fault, whatever form it arrived in, and the plain answer when
+                # there is none: a healthy capture must say so instead of staying blank.
+                'fault':dict(s['fault'],kind=self._tr(bootlog.KIND_KEYS.get((s['fault'] or {}).get('kind',''),'')))
+                        if s.get('fault') else None,
+                'no_fault':bool(s.get('no_fault')),'stopped_by_user':bool(s.get('stopped_by_user')),
+                'waiting':bool(s.get('waiting')),'commands':s.get('commands',0),
+                'worth':[{'line':w.get('line',0),'text':w.get('text',''),
+                          'kind':self._tr(bootlog.KIND_KEYS.get(w.get('kind',''),''))}
+                         for w in s.get('worth_a_look') or []],
+                'sensors':[{'name':row.get('name',''),'description':row.get('description',''),
+                            'installed':row.get('installed','')} for row in s.get('sensors') or []],
+                'missing_sensors':list(s.get('missing_sensors') or []),
+                'panic_block':({key:value for key,value in (s.get('iboot_panic') or {}).items()}
+                               if s.get('iboot_panic') else None),
+                'hidden':[{'label':self._tr(bootlog.NOISE_KEYS[k]),'count':v} for k,v in s['hidden'].items()],
+                'hidden_total':s['hidden_total'],'shown':s['shown'],'total':s['total'],
+                'empty':bool(s['empty'] and self._boot_path),
+                # An unattached terminal is not an empty capture: the DFU note is an
+                # answer about a file that was read, so it only appears once one was.
+                'notes':[self._tr(k) for k in s['note_keys']] if self._boot_path else [],
+                'kinds':{kind:self._tr(key) for kind,key in bootlog.KIND_KEYS.items()},
+                'syslog':self._syslog_state(),
+                # What the stream itself said, beside the block it read. The reference is
+                # data loaded at start: with no dataset installed the page says so and the
+                # lookup is inert, and no cause is ever named without it.
+                'blocks':self._console_blocks(),
+                'lifted':self._stream.summary(),
+                'reference':self._reference_state(),
+                'source':'port' if self._serial_state in ('connected','closed','error') else 'file',
+                'serial':{'ports':serialport.ports(),'adapters':serialport.adapters(),'baud':self._serial_baud,'rates':list(serialport.BAUD_RATES),
+                          'seconds':(round(time.monotonic()-self._serial_since,1) if self._serial_since else None),
+                          'port':self._serial_port,'state':self._serial_state,'error':self._serial_error,
+                          'lines':self._serial_lines,'bytes':self._serial_bytes,
+                          'auto':dict(self._serial_auto),'rate_source':self._serial_rate_source,
+                          'wrote':getattr(self._serial,'wrote_settings',None),
+                          'busy_key':'Порт занят другой программой: закройте её и подключитесь снова.',
+                          'missing_key':'Порт не найден. Проверьте кабель и выберите другой порт.',
+                          'closed_key':'Порт закрылся: телефон или кабель отключились.'}}
+    def _reference_state(self):
+        """Whether the panic reference is installed, and how big it is.
+
+        Absent is a state the page shows, not an error: the lookup stays inert and the
+        technician is told that no reference is installed rather than shown a guess.
+        """
+        if not ibootref.available():
+            return {'installed':False,'records':0}
+        try:
+            return {'installed':True,'records':len(ibootref.load().get('records') or [])}
+        except (OSError, ValueError):
+            return {'installed':False,'records':0}
+
+    def _console_blocks(self):
+        """Every block the stream produced, each with what the reference says beside it.
+
+        The code is decimal, the layer is the one the block itself printed, and the
+        candidates are returned as they are: nothing is chosen and no address is mapped.
+        """
+        out=[]
+        for row in self._stream.rows():
+            item=dict(row)
+            if row.get('code_dec') is not None:
+                text='\n'.join(row.get('lines') or [])
+                layer=ibootref.classify_layer(text)
+                found=ibootref.lookup(row['code_dec'],layer=layer)
+                item['reference']={'status':found['status'],'layer':layer,
+                                   'candidates':found['candidates'],'cases':found['cases'],
+                                   'conflict':found['conflict'],'registry_note':found['registry_note']}
+            out.append(item)
+        return out
+
+    def _syslog_state(self):
+        """The log pane's whole account of itself: state, sentence, count, age.
+
+        The count and the age of the last line are always present, because a pane
+        with no lines has to be able to say that it has no lines rather than look
+        like a healthy silence.
+        """
+        relay=self._syslog_relay()
+        snap=relay.snapshot()
+        snap['available']=relay.available()
+        return snap
+
+    def capture_hint(self):
+        """The one place a capture path can come from without a dialog.
+
+        Purple mode, when it comes, arrives as a third source on this same seam: it
+        opens its own port and prints, and the page reads it exactly as it reads a file
+        or a COM port today (state['boot']['source'] names which). Nothing on the page
+        assumes there are only two sources, so adding the third is a new value here, not
+        a rewrite of the console."""
+        """The one place a capture path can come from without a dialog.
+
+        Today it is the environment variable and nothing sets it, so the panel opens
+        with no file and says so. Anything that later knows where a capture is written
+        calls this same seam; nothing else in the app learns about a tool or a port.
+        """
+        return os.environ.get('HD_RECOVERY_CAPTURE','').strip()
+
+    # -- the UART console ---------------------------------------------------
+    def serial_connect(self,port=None,baud=None):
+        """Open the console port. Read only: the port is opened, never written to."""
+        name=str(port or self._serial_port or '').strip()
+        rate=serialport.parse_baud(baud) or self._serial_baud or serialport.BAUD_DEFAULT
+        if not name:
+            ports=serialport.ports()
+            name=ports[0] if ports else ''
+        with self._lock:
+            self._serial_stop()
+            if not name:
+                self._serial_state='error'
+                self._serial_error=self._tr('Порт не найден. Проверьте кабель и выберите другой порт.')
+                return {'ok':False,'error':self._serial_error}
+            try:
+                port_obj=serialport.Port(name,rate).open()
+            except serialport.PortError as error:
+                self._serial_state='error';self._serial_port=name;self._serial_error=error.key
+                text={'port_busy':'Порт занят другой программой: закройте её и подключитесь снова.',
+                      'port_missing':'Порт не найден. Проверьте кабель и выберите другой порт.'}.get(
+                          error.key,'Порт не открылся.')
+                self._serial_error=self._tr(text)
+                return {'ok':False,'error':self._serial_error}
+            except OSError as error:
+                self._serial_state='error';self._serial_port=name;self._serial_error=str(error)[:160]
+                return {'ok':False,'error':self._serial_error}
+            self._serial=port_obj;self._serial_port=name;self._serial_baud=rate;self._serial_since=time.monotonic()
+            self._serial_lines=port_obj.lines_left;self._serial_bytes=0
+            self._serial_state='connected';self._serial_error=''
+            self._boot=bootlog.Stream();self._stream=console.Console();self._boot_path='';self._boot_offset=0
+            self._boot_codec=codecs.getincrementaldecoder('utf-8')(errors='replace')
+            self._serial_thread=threading.Thread(target=self._serial_read,daemon=True)
+            self._serial_thread.start()
+        return {'ok':True,'boot':self.boot_state(0)}
+
+    def _serial_read(self):
+        """Read whatever the phone printed and hand it to the same parser the file uses."""
+        while True:
+            with self._lock:
+                port=self._serial
+            if port is None:return
+            try:
+                data=port.read(4096)
+            except serialport.PortClosed:
+                with self._lock:
+                    self._serial_state='closed'
+                    self._serial_error=self._tr('Порт закрылся: телефон или кабель отключились.')
+                return
+            except serialport.PortError as error:
+                with self._lock:
+                    self._serial_state='error';self._serial_error=self._tr('Порт закрылся: телефон или кабель отключились.')
+                return
+            if data:
+                with self._lock:
+                    self._serial_bytes+=len(data)
+                    text=self._boot_codec.decode(data)
+                    self._boot.feed(text);self._stream.feed(text)
+            time.sleep(0.15)
+
+    def _serial_stop(self):
+        thread=self._serial_thread;self._serial_thread=None
+        self._serial_since=None
+        port=self._serial;self._serial=None
+        if port is not None:
+            try:port.close()
+            except OSError:pass
+        if thread is not None and thread.is_alive() and thread is not threading.current_thread():
+            thread.join(timeout=1.0)
+
+    def serial_disconnect(self):
+        with self._lock:
+            self._serial_stop()
+            self._serial_state='off';self._serial_error=''
+        return {'ok':True}
+
+    def serial_auto(self):
+        """One pass over the rates, because a person pressed the button.
+
+        The pass reopens the port once per rate, and a reopen can drop DTR: this code never
+        asserts a modem line, but Windows drops the line when the handle closes, so a cable
+        wired DTR to reset can restart the phone during the search. That is why it takes a
+        press, why the page says it before it starts, and why the manual rates stay usable.
+        """
+        with self._lock:
+            if self._serial_auto.get('state')=='probing':
+                return {'ok':False,'error':self._tr('Поиск скорости уже идёт.')}
+            port=str(self._serial_port or '').strip()
+            if not port:
+                ports=serialport.ports()
+                port=ports[0] if ports else ''
+            if not port:
+                return {'ok':False,'error':self._tr('Нет ни одного COM-порта: искать скорость не на чем.')}
+            self._serial_stop()
+            self._serial_state='off';self._serial_error=''
+            self._serial_stop_flag=threading.Event()
+            self._serial_auto={'state':'probing','best':None,'scores':[]}
+        threading.Thread(target=self._serial_auto_run,args=(port,),daemon=True).start()
+        return {'ok':True}
+
+    def _serial_auto_run(self,port):
+        def opener(name,rate):
+            return serialport.Port(name,rate).open()
+        try:
+            result=baudprobe.probe(opener,port,list(serialport.BAUD_RATES),stop=self._serial_stop_flag)
+        except Exception as error:  # noqa: BLE001 - the sentence names what stopped it
+            with self._lock:
+                self._serial_auto={'state':'none','best':None,'scores':[],'error':str(error)[:160]}
+            return
+        if result.get('cancelled'):
+            # A stopped pass leaves the port closed at the manual rate, and says so.
+            with self._lock:
+                self._serial_auto={'state':'cancelled','best':None,'scores':result['scores']}
+            return
+        with self._lock:
+            self._serial_auto={'state':'found' if result['found'] else 'none',
+                               'best':result['best'],'scores':result['scores'],
+                               'best_score':result['best_score']}
+        if result['found']:
+            # Open at the rate that produced readable text, never at a guess.
+            self.serial_connect(port,result['best'])
+            with self._lock:self._serial_rate_source='auto'
+
+    def serial_auto_cancel(self):
+        """Stop the pass after the rate that is being read, and leave the port closed."""
+        with self._lock:
+            if self._serial_auto.get('state')!='probing':
+                return {'ok':False,'error':self._tr('Поиск скорости не идёт.')}
+            self._serial_stop_flag.set()
+        return {'ok':True}
+
+    def serial_rate(self,rate):
+        """The rate he chose by hand. It wins over anything the search decided."""
+        value=serialport.parse_baud(rate)
+        if not value:
+            return {'ok':False,'error':self._tr('Такой скорости нет в списке.')}
+        with self._lock:
+            self._serial_baud=value;self._serial_rate_source='manual'
+        return {'ok':True}
+
+    def serial_save(self):
+        """Save the stream exactly as it arrived, with a header that says how it was taken.
+
+        The header is the only line this program adds: the rate, whether a person chose it
+        or the search found it, the port, and the byte count. Everything after it is the raw
+        stream, because a file that cannot say how it was captured is not evidence.
+        """
+        with self._lock:
+            raw=self._stream.raw() if getattr(self,'_stream',None) is not None else ''
+            port=self._serial_port;rate=self._serial_baud;source=self._serial_rate_source
+            count=self._serial_bytes
+        if not raw.strip():
+            return {'ok':False,'error':self._tr('В этой записи нет строк: сохранять нечего.')}
+        path=self._dialog('console_text')
+        if not path:
+            return {'ok':False}
+        header=('# HD Recovery console capture\n'
+                '# port: %s\n# rate: %s (%s)\n# bytes: %s\n'
+                % (port or 'file', rate, 'found by search' if source=='auto' else 'chosen by hand', count))
+        Path(path).write_text(header+raw+'\n',encoding='utf-8')
+        return {'ok':True,'path':str(path)}
+
+    # -- what the phone says about its own parts ----------------------------
+    def _build_panic_list(self, files):
+        """Every report in the folder as one row, with identical panics counted."""
+        reports = []
+        for path in files:
+            try:
+                reports.append(panicread.read(path))
+            except (OSError, ValueError) as error:
+                self._write(str(error), 'warn')
+        rows = panicread.listing(reports)
+        return {'rows': rows, 'count': len(reports), 'folder': str(Path(files[0]).parent) if files else ''}
+
+    def _panic_read(self, text=None, path=None):
+        """Read a panic report in whichever format it is in, and say which one.
+
+        Three formats reach this panel: an iBoot panic (the bootloader, before iOS
+        exists), an iOS panic (the kernel), and text that is neither. The format is
+        decided from the log's own literals; nothing is reshaped to fit a reader.
+        """
+        raw = Path(path).read_text(encoding='utf-8', errors='replace') if path else (text or '')
+        name = Path(path).name if path else ''
+        verdict = ibootpanic.read(raw)
+        if verdict['format'] == 'iboot':
+            return {'state': 'ok', 'format': 'iboot', 'name': name, 'pasted': not path,
+                    'iboot': verdict['iboot'], 'note': verdict['note'], 'blob': raw,
+                    'fields': {}, 'kexts': [], 'codes': [], 'verdict': None}
+        if verdict['format'] == 'neither':
+            return {'state': 'ok', 'format': 'neither', 'name': name, 'pasted': not path,
+                    'note': verdict['note'], 'blob': raw, 'iboot': None,
+                    'fields': {}, 'kexts': [], 'codes': [], 'verdict': None}
+        reader = panicread.read(path) if path else panicread.with_summary(panicread.read_text(raw))
+        reader['format'] = 'ios'
+        return reader
+
+    def panic_refresh(self):
+        """Read the phone's crash folder now, and rebuild the list from what came back.
+
+        The list is built from files already on this machine, so it is cheap and safe to
+        render on every tick. This is the one call that touches the phone, and it only runs
+        when the technician presses the button.
+        """
+        root = self._paths['engine']
+        with self._lock:
+            if self._busy:
+                return {'ok': False}
+        try:
+            result = x.copy_panics(root)
+        except Exception as error:  # noqa: BLE001 - the card says what the phone answered
+            return {'ok': False, 'error': str(error)[:300]}
+        files = [str(f) for f in x.panic_reports(result['folder'])]
+        listing = self._build_panic_list(files)
+        with self._lock:
+            self._panic_files = files
+            self._panic_list = listing
+        return {'ok': True, 'count': listing['count'], 'rows': len(listing['rows']), 'folder': listing['folder']}
+
+    def panic_open(self, name):
+        """Open one report from the pulled folder by its file name."""
+        for path in self._panic_files:
+            if Path(path).name == name:
+                reader = self._panic_read(path=path)
+                reader['state'] = 'ok'
+                with self._lock:
+                    self._panic_reader = reader
+                return {'ok': True}
+        return {'ok': False, 'error': self._tr('Этого отчёта нет в папке. Обновите список.')}
+
+    def panic_save(self):
+        """Write the open report's text where the technician chooses."""
+        with self._lock:
+            reader = self._panic_reader
+        if not reader or reader.get('state') != 'ok':
+            return {'ok': False, 'error': self._tr('Сначала откройте отчёт.')}
+        path = self._dialog('panic_text')
+        if not path:
+            return {'ok': False}
+        Path(path).write_text(reader.get('blob') or '', encoding='utf-8')
+        self._record_panic_saved(path, 'raw')
+        return {'ok': True, 'path': str(path)}
+
+    def panic_paste(self, text):
+        """Read a panic report someone pasted in, exactly the way a file is read.
+
+        The pasted text is the technician's own copy of the log, so it is read by the same
+        reader and shown in the same panel as an opened file: one path, one set of fields.
+        """
+        text = (text or '').strip()
+        if not text:
+            return {'ok': False, 'error': self._tr('Вставьте текст отчёта.')}
+        try:
+            reader = self._panic_read(text=text)
+        except Exception as error:  # noqa: BLE001 - the message is shown to the technician
+            return {'ok': False, 'error': str(error)[:300]}
+        reader['state'] = 'ok'
+        # The label is the interface's job, not the backend's: a name translated here would
+        # stay in the language the app happened to be in when the text was pasted.
+        reader['pasted'] = True
+        with self._lock:
+            self._panic_reader = reader
+        return {'ok': True}
+
+    def flash_fix_check(self):
+        """Say whether the storage-full repair applies to the log that is selected.
+
+        Read only. The answer comes from the log the technician chose, never from the error
+        number alone, and the button that follows it is only offered when this says yes.
+        """
+        with self._lock:
+            path = self._paths.get('log') or ''
+        if not path or not Path(path).is_file():
+            return {'ok': False, 'reason': 'no_log'}
+        try:
+            text = Path(path).read_text(encoding='utf-8', errors='replace')
+        except OSError as error:
+            return {'ok': False, 'reason': 'no_log', 'error': str(error)[:200]}
+        result = flashfix.diagnose(text)
+        result['ok'] = True
+        return result
+
+    def ioregistry_dump(self):
+        """Save the phone's IORegistry for us to match component records against.
+
+        A diagnostic aid, offered on the diagnostics page: it reads the phone and writes a
+        file on this computer, and it changes nothing on the device.
+        """
+        try:
+            path = extensions.ioregistry_dump(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the reason goes to the technician
+            return {'ok': False, 'error': str(error)[:300]}
+        return {'ok': True, 'path': str(path)}
+
+    def display_record(self):
+        """The display identity record: four fields, each with the node and key it came from.
+
+        Read only. Nothing is written to the phone, and no vendor data is held here: a field the
+        phone does not publish says so, with the nodes that were tried.
+        """
+        try:
+            return displayrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'payloads': displayrecord.payload_map(),
+                    'error': str(error)[:300]}
+
+    def camera_record(self):
+        """The camera identity record: serials by position, the phone's flags, read only.
+
+        Nothing is written to the phone and no verdict is made: a flag is printed as the phone
+        published it, and a position the phone does not publish says so with the nodes tried.
+        """
+        try:
+            return camerarecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'positions': [], 'error': str(error)[:300]}
+
+    def audio_record(self):
+        """The audio card: the amplifier node if it answers, and what to do instead for the rest."""
+        try:
+            return audiorecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def panic_record(self):
+        """The fault analyzer card: what this session can obtain from the PC, row by row.
+
+        Read only, and no verdict: the rows that no computer can answer say why and what to do
+        on the device instead.
+        """
+        with self._lock:
+            reader = dict(self._panic_reader) if self._panic_reader else None
+            pulled = len(self._panic_files or [])
+        if reader:
+            reader.pop('raw', None)
+        try:
+            return panicrecord.record(reader, pulled)
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'report': {}, 'error': str(error)[:300]}
+
+    def battery_record(self):
+        """The battery card: twelve rows, each with its number and source, or its absence."""
+        try:
+            return batteryrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def check_parts(self):
+        """The check-parts screen: a status per part with the Note that explains it, and the raw strings."""
+        root = self._paths['engine']
+        try:
+            udid = x.normal_id(root)
+            history = x.parts.History(c.DATA / 'parts-history.json')
+            record = checkparts.record(root, history=history.get(udid))
+            # What this phone reports now is stored under the same part names the parts screen
+            # uses, so a later visit on this bench has a date to compare against.
+            serials = {}
+            for row in record['rows']:
+                if row['state'] == 'read' and row['part'] in checkparts.MG_KEY:
+                    serials[checkparts.MG_KEY[row['part']]] = row['value']
+            if serials:
+                history.record(udid, serials)
+            entry = history.get(udid) or {}
+            return {'ok': True, 'rows': record['rows'], 'raw': record['raw'],
+                    'seen': entry.get('seen') or ''}
+        except Exception as error:  # noqa: BLE001 - the screen names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300], 'rows': [], 'raw': []}
+
+    def models_list(self):
+        """The kit's supported-models list, as the pick-list shows it.
+
+        A tier one row can be chosen; a tier two row is shown and cannot; anything not in the list
+        is absent. No file and no rows: the card says the list is not installed.
+        """
+        try:
+            result = models.load_any(c.DATA)
+            with self._lock:
+                self._models = result
+            return result
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300], 'models': []}
+
+    def model_select(self, key):
+        """One choice from the list: the row it names, or why it cannot be chosen."""
+        try:
+            with self._lock:
+                result = self._models
+            if not result:
+                result = models.load_any(c.DATA)
+            choice = models.choose(result, str(key or '').strip())
+            if choice.get('ok'):
+                with self._lock:
+                    self._models = result
+                    self._model = choice['model']
+            return choice
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def _schematic_store(self):
+        return schematic.Store(c.DATA / 'schematic-points.json')
+
+    def schematic_load(self):
+        """The board pane: the user's own schematic and the positions it has for the parts.
+
+        Nothing is drawn here and no position is guessed. A marker appears only where a position was
+        clicked on this exact picture (or came from a JSON beside it); a part with no position keeps
+        its row and says so.
+        """
+        try:
+            path = self._dialog('schematic')
+            if not path:
+                return {'ok': False, 'error': 'cancelled'}
+            result = schematic.load(path, store=self._schematic_store())
+            if result.get('ok'):
+                with self._lock:
+                    self._schematic = result
+            return result
+        except Exception as error:  # noqa: BLE001 - the pane names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def schematic_place(self, part, x, y):
+        """One click on the picture: the position of one part, stored for the next run.
+
+        A click outside the picture, or a name that has no row, stores nothing and says so.
+        """
+        try:
+            with self._lock:
+                current = self._schematic
+            if not current or not current.get('ok'):
+                return {'ok': False, 'error': 'no-schematic'}
+            if part not in schematic.PARTS:
+                return {'ok': False, 'error': 'unknown-part'}
+            spot = schematic.point(x, y)
+            if spot is None:
+                return {'ok': False, 'error': 'not-a-point'}
+            points = self._schematic_store().put(current['key'], part, spot[0], spot[1])
+            if points is None:
+                return {'ok': False, 'error': 'not-saved'}
+            with self._lock:
+                current['points'] = points
+                current['source'] = 'clicked'
+                self._schematic = current
+            return {'ok': True, 'points': points, 'source': 'clicked'}
+        except Exception as error:  # noqa: BLE001 - the pane names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def schematic_clear(self):
+        """Forget the clicked positions for the loaded picture, so it can be marked again."""
+        try:
+            with self._lock:
+                current = self._schematic
+            if not current or not current.get('ok'):
+                return {'ok': False, 'error': 'no-schematic'}
+            points = self._schematic_store().clear(current['key'])
+            if points is None:
+                return {'ok': False, 'error': 'not-saved'}
+            with self._lock:
+                current['points'] = points
+                current['source'] = 'clicked'
+                self._schematic = current
+            return {'ok': True, 'points': points, 'source': 'clicked'}
+        except Exception as error:  # noqa: BLE001 - the pane names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def schematic_state(self):
+        """The schematic already loaded, so the pane survives a redraw of its page."""
+        with self._lock:
+            return self._schematic or {'ok': False, 'error': 'none'}
+
+    def storage_record(self):
+        """The storage card: the two real numbers, the raw NAND group, and the absences."""
+        try:
+            return storagerecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def soc_record(self):
+        """The SoC card: identity and build from the device card's own read, and the rest said out loud."""
+        try:
+            with self._lock:
+                fields = dict((self._device_details or {}).get('fields') or {})
+            return socrecord.record(fields)
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def sensors_record(self):
+        """The sensors and buttons card: two presence reads, three honest absences."""
+        try:
+            return sensorsrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def radios_record(self):
+        """The radios card: five rows read from the phone, two no PC can measure."""
+        try:
+            return radiosrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def arduino_ports(self):
+        """The COM ports this machine has, and the five models the sketch knows.
+
+        Nothing is opened here: the list is read from Windows, so a port that is in use
+        elsewhere still appears and the failure comes when it is opened, with its own reason.
+        """
+        return {'ports': arduino_a5.ports(), 'models': arduino_a5.models(),
+                'boards': picoboard.boards(), 'baud': arduino_a5.BAUD}
+
+    def arduino_start(self, port, model, board='arduino'):
+        """Open the port and follow whichever rig is on it: the sketch, or a Pico running usbliter8."""
+        port = str(port or '').strip()
+        model = str(model or '').strip()
+        board = str(board or 'arduino').strip()
+        pico = board != 'arduino'
+        with self._lock:
+            if not port:
+                return {'ok': False, 'error': self._tr('Выберите COM-порт.')}
+            if pico and board not in picoboard.BY_KEY:
+                return {'ok': False, 'error': self._tr('Выберите плату.')}
+            if not pico and model not in arduino_a5.BY_KEY:
+                return {'ok': False, 'error': self._tr('Выберите модель телефона.')}
+            if self._arduino and self._arduino.get('state') == 'running':
+                return {'ok': False, 'error': self._tr('Проверка уже идёт: дождитесь её конца.')}
+            self._arduino_stop = False
+            self._arduino = {'state': 'running', 'port': port, 'model': model, 'steps': [],
+                             'log': [], 'verdict': '', 'sent': ''}
+        import threading
+        if pico:
+            self._arduino['board'] = board
+            threading.Thread(target=self._pico_worker, args=(port, board), daemon=True).start()
+        else:
+            threading.Thread(target=self._arduino_worker, args=(port, model), daemon=True).start()
+        return {'ok': True}
+
+    def _pico_worker(self, port, board):
+        """Follow a Pico running usbliter8. Nothing is written to that board."""
+        def emit(kind, payload):
+            with self._lock:
+                if not self._arduino:
+                    return
+                if kind == 'step':
+                    self._arduino['steps'].append(payload)
+                elif kind == 'line':
+                    log = self._arduino['log']
+                    log.append(payload.get('text', ''))
+                    if len(log) > 400:
+                        del log[:100]
+        try:
+            result = picoboard.run(port, board, on_event=emit,
+                                   should_stop=lambda: bool(self._arduino_stop))
+        except Exception as error:  # noqa: BLE001 - the page shows the sentence, not a trace
+            result = {'ok': False, 'verdict': 'error', 'error': str(error)[:300],
+                      'steps': [], 'details': []}
+        with self._lock:
+            if self._arduino:
+                self._arduino['state'] = 'done' if result.get('ok') else 'failed'
+                self._arduino['verdict'] = result.get('verdict', '')
+                self._arduino['details'] = result.get('details') or []
+                self._arduino['pico'] = True
+
+    def _arduino_worker(self, port, model):
+        def emit(kind, payload):
+            with self._lock:
+                if not self._arduino:
+                    return
+                if kind == 'step':
+                    self._arduino['steps'].append(payload)
+                elif kind == 'line':
+                    log = self._arduino['log']
+                    log.append(payload.get('text', ''))
+                    if len(log) > 400:
+                        del log[:100]
+                elif kind == 'sent':
+                    self._arduino['sent'] = payload.get('bytes', '')
+        result = arduino_a5.run(port, model, on_event=emit,
+                                should_stop=lambda: self._arduino_stop)
+        with self._lock:
+            if not self._arduino:
+                return
+            self._arduino.update({'state': 'done' if result.get('ok') else 'failed',
+                                  'verdict': result.get('verdict', ''),
+                                  'steps': result.get('steps') or [],
+                                  'details': result.get('details') or [],
+                                  'cpid': result.get('cpid', '')})
+
+    def arduino_state(self):
+        with self._lock:
+            if not self._arduino:
+                return {'state': 'idle', 'steps': [], 'log': [], 'verdict': ''}
+            return {**self._arduino, 'steps': list(self._arduino['steps']),
+                    'log': list(self._arduino['log'])}
+
+    def arduino_cancel(self):
+        """Ask the run to stop. The port is closed by the worker, not here."""
+        with self._lock:
+            self._arduino_stop = True
+        return {'ok': True}
+
+    def diagnostics_start(self):
+        """Run the device checks once, in the background, reporting each as it finishes.
+
+        The page shows one row per check and each row fills in when its own check returns, so
+        a check that cannot run says so at its own place instead of being hidden behind a bar.
+        """
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Идёт операция: дождитесь её завершения.')}
+            self._diagnostics = {'state': 'running', 'checks': [], 'total': len(diagnostics.CHECKS)}
+        import threading
+        threading.Thread(target=self._diagnostics_worker, daemon=True).start()
+        return {'ok': True}
+
+    def _diagnostics_worker(self):
+        with self._lock:
+            details = dict(self._device_details or {})
+            fields = dict(details.get('fields') or {})
+            panics = list(self._panic_list or [])
+        # The reads the rows rest on: single IORegistry entries for the panel and the camera
+        # modules, and the battery's own counters. Each one answers for itself, so a phone that
+        # does not publish one node still fills the rows the others cover.
+        nodes_answer = {}
+        for name, reader in (('display', iornodes.display), ('cameras', iornodes.cameras)):
+            try:
+                nodes_answer[name] = reader(self._paths.get('engine'))
+            except Exception as e:  # noqa: BLE001 - no device or no engine is a state, not a crash
+                nodes_answer[name] = {'state': 'failed', 'reason': str(e), 'values': {}}
+        try:
+            gauge_answer = gauge.read(self._paths.get('engine'))
+        except Exception as e:  # noqa: BLE001
+            gauge_answer = {'state': 'empty', 'reason': str(e), 'values': {}}
+        try:
+            for row in diagnostics.run_all(fields, panics, nodes_answer, gauge_answer):
+                with self._lock:
+                    if not self._diagnostics:
+                        return
+                    self._diagnostics['checks'].append(row)
+        finally:
+            with self._lock:
+                if self._diagnostics:
+                    self._diagnostics['state'] = 'done'
+
+    # --- the update that installs itself -------------------------------------------------
+    # The verification is the feature: selfupdate refuses before anything is downloaded, and
+    # the app never replaces its own running exe. It stages, and the swap happens after exit.
+
+    def update_stage(self):
+        """Download and verify the newer release, and stage it. Nothing is installed here."""
+        with self._lock:
+            check = dict(self._tools.get('updates') or {})
+        tag = check.get('latest') if check.get('newer') and check.get('verified') else None
+        if not tag:
+            return {'ok': False, 'reason': 'nothing_to_install',
+                    'detail': self._tr('Сначала проверьте обновления: подтверждённого нового выпуска нет.')}
+        result = selfupdate.stage(c.DATA, tag)
+        self._write(self._tr('Обновление {tag}: проверено и подготовлено.', tag=tag) if result.get('ok')
+                    else self._tr('Обновление не установлено: {why}', why=result.get('reason', '')),
+                    'ok' if result.get('ok') else 'warn')
+        return result
+
+    def update_pending(self):
+        """The staged update the page may offer, or nothing."""
+        return selfupdate.pending(c.DATA) or {}
+
+    def update_install(self):
+        """Start the verified installer after this process exits, then close the window."""
+        data = selfupdate.pending(c.DATA)
+        if not data:
+            return {'ok': False, 'reason': 'not_staged',
+                    'detail': self._tr('Подготовленного обновления нет: сначала скачайте и проверьте его.')}
+        result = selfupdate.launch(data['path'])
+        if result.get('ok'):
+            window = self._window
+            if window:
+                threading.Timer(1.5, lambda: window.destroy()).start()
+        return result
+
+    def update_cancel(self):
+        """Forget the staged copy. The installed version is untouched."""
+        return selfupdate.clear_pending(c.DATA)
+
+    # --- the reports this program saved -------------------------------------------------
+
+    def _panic_saved_path(self):
+        return c.DATA / 'panic-saved.json'
+
+    def panic_saved(self):
+        """The report files this program wrote, newest first."""
+        try:
+            data = json.loads(self._panic_saved_path().read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return []
+        return [item for item in data if isinstance(item, dict) and item.get('path')]
+
+    def _record_panic_saved(self, path, kind):
+        items = self.panic_saved()
+        items = [item for item in items if item.get('path') != str(path)]
+        items.append({'path': str(path), 'kind': kind,
+                      'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+        try:
+            c.DATA.mkdir(parents=True, exist_ok=True)
+            self._panic_saved_path().write_text(json.dumps(items[-50:], ensure_ascii=False, indent=1),
+                                                encoding='utf-8')
+        except OSError:
+            pass
+
+    def panic_clear(self):
+        """Delete the report files this program saved, after one confirmation.
+
+        Only files this program wrote are touched, and nothing on the phone: the phone's own
+        reports were only ever read.
+        """
+        saved = self.panic_saved()
+        if not saved:
+            return {'ok': True, 'removed': 0, 'kept': 0, 'paths': []}
+        if self._window and not self._window.create_confirmation_dialog(
+                'HD Recovery',
+                self._tr('Удалить {n} сохранённых отчётов с этого компьютера? С телефона ничего не удаляется.', n=len(saved))):
+            return {'ok': False}
+        removed, kept = [], []
+        for item in saved:
+            path = Path(item['path'])
+            try:
+                if path.is_file():
+                    path.unlink()
+                    removed.append(str(path))
+                else:
+                    kept.append(str(path))
+            except OSError:
+                kept.append(str(path))
+        try:
+            if kept:
+                self._panic_saved_path().write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding='utf-8')
+            else:
+                self._panic_saved_path().unlink(missing_ok=True)
+        except OSError:
+            pass
+        return {'ok': True, 'removed': len(removed), 'kept': len(kept), 'paths': removed}
+
+    def flash_fix_status(self):
+        """Whether the storage repair may be offered at all, and why not when it may not.
+
+        Two things have to be true and neither of them is a dialog: the log has to show the
+        failure this path exists for, and a verified plan has to be in place so the restore
+        the button starts is the same restore the rest of the app runs.
+        """
+        check = self.flash_fix_check()
+        with self._lock:
+            plan_ready = bool(self._plan and not self._busy)
+        out = dict(check)
+        out['plan_ready'] = plan_ready
+        out['applicable'] = bool(check.get('write_allowed') and plan_ready)
+        return out
+
+    def _service_watch(self):
+        if getattr(self, '_watch_services', None) is None:
+            self._watch_services = servicewatch.Watch()
+        return self._watch_services
+
+    def service_watch_start(self):
+        """Watch the phone's own system log while another program runs its test.
+
+        Read only, and deliberately not exclusive: the log relay is a separate service, so a
+        tool like 3uTools can run its own session at the same time. What this records is the
+        device's side of the conversation, which is what we can honestly see from here.
+        """
+        watch = self._service_watch()
+        return watch.start(self._paths.get('engine'))
+
+    def service_watch_stop(self):
+        return self._service_watch().stop()
+
+    def service_watch_state(self):
+        return self._service_watch().status()
+
+    def nand_lookup(self, text):
+        """Read a NAND part number and say the capacity, or say why it cannot be said.
+
+        Read only and offline: the rules and the table rows are in the build, and the code the
+        technician types stays on this computer. Nothing here touches the phone.
+        """
+        try:
+            return nand.lookup(text)
+        except Exception as error:  # noqa: BLE001 - the reason goes to the technician
+            return {'status': 'unknown', 'capacity_gb': None, 'input': text or '',
+                    'reason': self._tr('Чтение кода остановилось на ошибке: {error}').replace(
+                        '{error}', str(error)[:200])}
+
+    def panic_export(self, text):
+        """Save the customer-facing report the interface composed.
+
+        The text comes from the interface because that is where the sentences live in every
+        language; this side only asks where to put it and writes it. It is a plain text file
+        the technician can hand over or print.
+        """
+        body = (text or '').strip()
+        if not body:
+            return {'ok': False, 'error': self._tr('Сначала откройте отчёт.')}
+        path = self._dialog('panic_text')
+        if not path:
+            return {'ok': False}
+        Path(path).write_text(body + '\n', encoding='utf-8')
+        self._record_panic_saved(path, 'report')
+        return {'ok': True, 'path': str(path)}
+
+    def parts_read(self):
+        """Read the part serials, compare them with what this machine saw before.
+
+        Read only. The archive is one local file, keyed by UDID; nothing about a part is
+        sent anywhere, and no verdict of original or replaced is made or implied.
+        """
+        root=self._paths['engine']
+        try:
+            udid,result=x.part_serials(root)
+        except Exception as exc:  # noqa: BLE001 - the page shows the sentence, not a trace
+            return {'ok':False,'error':str(exc)[:300]}
+        rows=x.parts.rows(result['values'])
+        history=x.parts.History(c.DATA/'parts-history.json')
+        if result['state']=='reported':
+            saved=history.record(udid,result['values'])
+            compare,first,seen=saved['compare'],saved['first_visit'],saved['entry'].get('seen','')
+        else:
+            entry=history.get(udid)
+            compare,first,seen={},False,entry.get('seen','')
+        return {'ok':True,'state':result['state'],'reason':result['reason'],'udid':udid,
+                'rows':rows,'compare':compare,'first_visit':first,'seen':seen}
+
+    # -- the phone's own system log -----------------------------------------
+    def _syslog_relay(self):
+        """One relay per engine folder. Created on first use, not at start-up."""
+        root=str(self._paths.get('engine') or '')
+        if self._syslog is None or str(getattr(self._syslog,'_root',''))!=root:
+            self._syslog=syslogrelay.Relay(root)
+        return self._syslog
+
+    def syslog_start(self):
+        """Ask a booted, paired phone for its log. Read only: nothing is written to it."""
+        return self._syslog_relay().start()
+
+    def syslog_stop(self):
+        return self._syslog_relay().stop()
+
+    def _boot_open(self,path):
+        """A fresh stream on a capture, from its first byte."""
+        p=Path(path)
+        try:
+            with p.open('rb') as handle:head=handle.read(4096)
+        except OSError as error:return self._tr('Файл консоли недоступен: {detail}',detail=str(error)[:120])
+        # A serial tool writes plain text; a saved file from Windows may be UTF-16.
+        encoding='utf-16' if head.startswith((b'\xff\xfe',b'\xfe\xff')) or head.count(b'\x00')>100 else 'utf-8'
+        with self._lock:
+            self._boot=bootlog.Stream();self._stream=console.Console();self._boot_path=str(p);self._boot_offset=0
+            self._boot_codec=codecs.getincrementaldecoder(encoding)(errors='replace')
+            self._boot_error='';self._boot_watch=True
+        return ''
+    def _boot_read(self):
+        """Take whatever the capture has written since the last look. Never blocks on more."""
+        path=self._boot_path
+        if not path or not self._boot_watch:return
+        try:size=os.path.getsize(path)
+        except OSError as error:
+            with self._lock:self._boot_error=self._tr('Файл консоли недоступен: {detail}',detail=str(error)[:120])
+            return
+        with self._lock:
+            if size<self._boot_offset:
+                # The capture was restarted or truncated: read it from the top again.
+                self._boot=bootlog.Stream();self._stream=console.Console();self._boot_offset=0
+            if size<=self._boot_offset:return
+            try:
+                with open(path,'rb') as handle:
+                    handle.seek(self._boot_offset);data=handle.read(1024*1024)
+            except OSError as error:
+                self._boot_error=self._tr('Файл консоли недоступен: {detail}',detail=str(error)[:120]);return
+            self._boot_offset+=len(data);self._boot_error=''
+            text=self._boot_codec.decode(data)
+            self._boot.feed(text);self._stream.feed(text)
+    def boot_attach(self,path=None):
+        """Follow the phone's console: the file the adapter or capture tool writes to."""
+        if not path:
+            path=self.capture_hint() or self._dialog('capture')
+            if not path:return {'ok':False}
+        error=self._boot_open(path)
+        if error:return {'ok':False,'error':error}
+        return {'ok':True,'boot':self.boot_state(0)}
+    def boot_state(self,after=0):
+        """The console lines past the caller's cursor. Read only: nothing is sent to the phone."""
+        with self._lock:
+            self._boot_read()
+            report=self._boot.report(after)
+            return self._boot_payload(report['lines'],report['cursor'])
+    def boot_clear(self):
+        """Empty the view. The capture keeps its content and the cursor moves to its end."""
+        with self._lock:
+            self._boot=bootlog.Stream();self._stream=console.Console()
+            try:self._boot_offset=os.path.getsize(self._boot_path) if self._boot_path else 0
+            except OSError:self._boot_offset=0
+        return {'ok':True}
+    def boot_watch(self,enabled):
+        with self._lock:self._boot_watch=bool(enabled)
+        return {'ok':True,'watching':self._boot_watch}
+
+    def log_walk(self,text):
+        """Log check view: read only, so a pasted log can never change a restore."""
+        with self._lock:
+            language=self._language
+        return logcheck.walk(text,language)
+    def backup_accounts(self,path,password=None):
+        """Accounts and contacts out of a local backup. Read only."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        try:
+            result=backupdata.collect(path,password or None)
+        except ValueError as error:
+            return {'ok':False,'error':self._tr(str(error))}
+        except OSError as error:
+            return {'ok':False,'error':self._tr('Не удалось открыть папку копии: {detail}',detail=str(error)[:120])}
+        self._write(self._tr('Локальная копия: аккаунтов {accounts}, контактов {contacts}',accounts=result['counts'].get('accounts',0),contacts=result['counts'].get('contacts',0)),'ok')
+        with self._lock:self._tools['accounts']=result;self._accounts=result
+        try:
+            c.DATA.mkdir(parents=True,exist_ok=True)
+            target=c.DATA/('accounts-contacts-'+time.strftime('%Y%m%d-%H%M%S')+'.json')
+            target.write_text(backupdata.to_json(result),encoding='utf-8')
+            result['saved']=str(target)
+        except OSError:
+            pass
+        return {'ok':True,'result':result}
+
+    def backup_types(self):
+        """The data types the reader offers, labelled in the interface language."""
+        return [{'key':item['key'],'label':self._tr(item['label'])} for item in backupdata_types.labelled()]
+    def _wanted_types(self,types):
+        """The chosen types, in the order the reader offers them; no choice means all of them."""
+        known=backupdata_types.keys()
+        if types is None:return known
+        chosen=[key for key in types if key in known] if isinstance(types,(list,tuple)) else []
+        return [key for key in known if key in chosen]
+    def _open_backup(self,path,password):
+        """Open a local backup for reading. A locked one is an answer the technician can act on."""
+        if not path:return {'error':self._tr('Сначала выберите папку копии')}
+        try:
+            backup=backupdata.Backup(path)
+        except ValueError as error:
+            return {'error':self._tr(str(error))}
+        except OSError as error:
+            return {'error':self._tr('Не удалось открыть папку копии: {detail}',detail=str(error)[:120])}
+        if not backup.encrypted:return {'backup':backup}
+        if password and backup.unlock(password):return {'backup':backup}
+        folder=str(backup.folder);device=dict(backup.device);backup.close()
+        note='Пароль копии не подошёл.' if password else 'Копия зашифрована. Нужен пароль копии, чтобы прочитать данные.'
+        return {'locked':{'locked':True,'encrypted':True,'folder':folder,'device':device,'types':[],'items':0,'bytes':0,'notes':[note]}}
+    def backup_survey(self,path,password=None,types=None):
+        """What the chosen types would give, before anything is written. Read only."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        wanted=self._wanted_types(types)
+        if not wanted:return {'ok':False,'error':self._tr('Выберите хотя бы один тип данных')}
+        opened=self._open_backup(path,password)
+        if opened.get('error'):return {'ok':False,'error':opened['error']}
+        if 'locked' in opened:
+            with self._lock:self._backup_survey=opened['locked']
+            return {'ok':True,'result':opened['locked']}
+        backup=opened['backup']
+        try:
+            report=backupdata_types.survey(backup,wanted)
+            result={'locked':False,'encrypted':backup.encrypted,'folder':str(backup.folder),'device':dict(backup.device),'types':report,
+                    'items':sum(item['items'] for item in report),'bytes':sum(item['bytes'] for item in report)}
+        except ValueError as error:
+            return {'ok':False,'error':self._tr(str(error))}
+        finally:
+            backup.close()
+        with self._lock:self._backup_survey=result
+        self._write(self._tr('Оценка копии: элементов {items}',items=result['items']),'ok')
+        return {'ok':True,'result':result}
+    def _export_step(self,index,total,done,count):
+        """Progress across the chosen types, so a long export shows where it stands."""
+        with self._lock:self._progress=int(100*(index+(done/count if count else 0))/max(total,1))
+    def backup_export(self,path,password=None,types=None):
+        """Export the chosen types, one folder each, inside one job folder. Read only."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        wanted=self._wanted_types(types)
+        if not wanted:return {'ok':False,'error':self._tr('Выберите хотя бы один тип данных')}
+        opened=self._open_backup(path,password)
+        if opened.get('error'):return {'ok':False,'error':opened['error']}
+        if 'locked' in opened:
+            with self._lock:self._backup_export=opened['locked']
+            return {'ok':True,'result':opened['locked']}
+        backup=opened['backup']
+        try:
+            c.DATA.mkdir(parents=True,exist_ok=True)
+            folder=c.DATA/('backup-'+time.strftime('%Y%m%d-%H%M%S'))
+            folder.mkdir(parents=True,exist_ok=True)
+        except OSError as error:
+            backup.close()
+            return {'ok':False,'error':self._tr('Не удалось создать папку экспорта: {detail}',detail=str(error)[:120])}
+        total=len(wanted)
+        def work():
+            results=[]
+            try:
+                for index,key in enumerate(wanted):
+                    self._set_stage('Экспорт: {name}',name=self._tr(backupdata_types.LABELS[key]))
+                    results.append(backupdata_types.export_type(backup,key,folder,progress=lambda done,count,name:self._export_step(index,total,done,count)))
+                    with self._lock:
+                        self._progress=int(100*(index+1)/total)
+                        self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':list(results),
+                                             'items':sum(item['items'] for item in results),'bytes':sum(item['bytes'] for item in results)}
+            except Exception as error:
+                with self._lock:
+                    self._write(str(error)[:200],'warn');self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка')
+                    if self._backup_export is not None:self._backup_export={**self._backup_export,'error':str(error)[:200]}
+            finally:
+                backup.close()
+                with self._lock:
+                    if self._backup_export is not None:self._backup_export={**self._backup_export,'running':False}
+                    self._busy=False;self._progress=None
+                    written=(self._backup_export or {}).get('items',0)
+                    self._stage_key='Экспорт завершён: элементов {items}';self._stage_fields={'items':written}
+                    self._stage=self._tr(self._stage_key,**self._stage_fields)
+                self._write(self._stage,'ok')
+        with self._lock:
+            self._busy=True;self._progress=0;self._stage_key='Экспорт из локальной копии';self._stage_fields={}
+            self._stage=self._tr(self._stage_key)
+            self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':[],'items':0,'bytes':0}
+        threading.Thread(target=work,daemon=True).start()
+        return {'ok':True}
+    def console_clear(self):
+        with self._lock:self._console=[]
+        return {'ok':True}
+    def _console_handlers(self):
+        """One handler per console command, each one a call into the window's own methods."""
+        def current_status():
+            s=self.state();return {'stage':s['stage'],'busy':s['busy'],'device':s['device'],'signing':s['signing'],'ready':s['ready']}
+        return {'help':lambda *a,**k:commands.help_entries(),
+                  'status':lambda *a,**k:current_status(),
+                  'device':lambda *a,**k:(self._detect(),self.state()['device'])[1],
+                  'log':lambda path,*a,**k:logcheck.walk(c.read_log(path),self._language),
+                  'errors':lambda *a,**k:self.errors_lookup(' '.join(a)),
+                  'plan':lambda *a,**k:self.action('check'),
+                  'signing':lambda *a,**k:self.state()['signing'],
+                  'backup':lambda folder,*a,**k:self.utility('backup',folder),
+                  'accounts':lambda folder,*a,**k:self.backup_accounts(folder,k.get('password')),
+                  'restore':lambda *a,**k:(self.restore(True,AGREEMENT_VERSION) if k.get('confirm')
+                                           else {'ok':False,'error':self._tr('Нужно подтверждение: --confirm.')})}
+    def console(self,line):
+        """Console view: the same methods the buttons call, typed."""
+        answer=commands.run(line,self._console_handlers(),self._tr)
+        with self._lock:
+            self._console.append({'line':answer.get('line',''),'ok':bool(answer.get('ok')),'answer':json.loads(json.dumps(answer.get('result'),default=str)) if answer.get('ok') else None,'error':answer.get('error') or ''})
+            self._console=self._console[-200:]
+        return answer
+    def open_release_page(self):
+        with self._lock:
+            if self._busy:return {'ok':False}
+            result=self._tools.get('updates',{})
+        tag=result.get('latest')
+        try:
+            repo=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository','')
+        except (OSError,ValueError,AttributeError):repo=''
+        if not isinstance(repo,str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,39}/[A-Za-z0-9_.-]{1,100}',repo):repo=c.OFFICIAL_REPO
+        url='https://github.com/'+repo+'/releases'
+        if isinstance(tag,str) and re.fullmatch(r'v?(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})\.(0|[1-9]\d{0,8})',tag):url+='/tag/'+tag
+        try:
+            if webbrowser.open(url):return {'ok':True}
+        except (OSError,webbrowser.Error):pass
+        return {'ok':False,'error':self._tr('Не удалось открыть браузер.')}
+    # How often the watcher asks the engine what is attached. The probe itself can take
+    # seconds on a machine with no phone, so a slow answer simply means the next tick is
+    # late: the loop never starts a second probe on top of a running one.
+    WATCH_SECONDS=2.5      # a phone appearing must still feel instant
+    WATCH_MAX_SECONDS=10   # a machine with nothing plugged in must not pay for that
+    WATCH_PROBE_TIMEOUT=4  # hard stop per probe: command() kills the child on expiry
+    WATCH_IDLE_POLLS=6     # no state() for this many seconds means the window is hidden
+    DETAILS_RETRY_SECONDS=10  # a failed identity read is retried this often, never cached
+
+    def _watch_loop(self):
+        misses=0
+        while not self._watch_stop:
+            delay=min(self.WATCH_SECONDS*(2**misses),self.WATCH_MAX_SECONDS)
+            time.sleep(delay)
+            try:reading=self._watch_tick()
+            except Exception:continue
+            # Nothing answered: wait longer next time. Anything answered: back to instant.
+            misses=0 if (reading or {}).get('mode') not in ('absent','noengine') else misses+1
+
+    def _watch_tick(self):
+        """One reading of the device line. Never spawns anything without a prepared engine."""
+        """One reading of the device line. Never spawns anything without a prepared engine."""
+        with self._lock:
+            if self._busy:return
+            root=self._paths['engine']
+            # The window polls state() about once a second while it is visible. A gap
+            # longer than a few seconds means it is hidden or minimised, and a probe is a
+            # spawned process: no reader, no probe.
+            if self._watch_last_state and time.time()-self._watch_last_state>self.WATCH_IDLE_POLLS:return None
+        if not (Path(root)/'deps/bin/irecovery.exe').is_file():
+            # No engine, no reading. Reporting "nothing on the bus" here would blame the
+            # cable for a program that has not looked, which is the mistake this replaces.
+            reading={'mode':'noengine','pwnd':''}
+        else:
+            mode,pwnd=c.attached_state(root,self.WATCH_PROBE_TIMEOUT)
+            reading={'mode':mode,'pwnd':pwnd}
+        with self._lock:self._watch=reading
+        self._read_details(root,reading['mode'])
+        return reading
+
+    def diagnostics_matrix_view(self):
+        """The approved capability matrix, filled with the rows this run can honestly read.
+
+        The rows come from reads this program already has: the device card's lockdown identity,
+        the battery gauge, and one query each for the disk-usage and battery domains. Nothing is
+        invented for a row whose source did not answer: it stays unread and says so, and the rows
+        the matrix marks as unmeasurable from a PC say that in the matrix's own words.
+        """
+        raw = ''
+        try:
+            raw, _pwnd = c.attached_state(self._paths['engine'], self.WATCH_PROBE_TIMEOUT)
+        except Exception:  # noqa: BLE001 - no reading is a state, not a crash
+            raw = ''
+        mode = diagnostics_matrix.mode_class(raw)
+        readings = {}
+        if raw == 'booted':
+            with self._lock:
+                fields = dict((self._device_details or {}).get('fields') or {})
+            domains = matrix_readings.read(self._paths['engine'])
+            try:
+                answer = gauge.read(self._paths['engine'])
+            except Exception:  # noqa: BLE001 - a silent gauge is a state, and the rows say so
+                answer = {}
+            readings = matrix_readings.build(fields, domains.get('disk', ''), domains.get('battery', ''), answer)
+        return diagnostics_matrix.view(mode, readings=readings, mode_label=raw)
+
+    def report_build(self):
+        """Write this phone's session folder and the report document beside it.
+
+        The four sections are filled from what this run actually holds. A section with nothing
+        behind it is written as not-read, which is what the report prints: it is never an empty
+        box and never left out. The document is written here; printing it is `report_print`.
+        """
+        when = datetime.now()
+        details = dict(self._device_details or {})
+        fields = dict(details.get('fields') or {})
+        device = {'model': details.get('model_name') or '', 'product': fields.get('product') or '',
+                  'serial': fields.get('serial') or '', 'ProductType': fields.get('product') or '',
+                  'SerialNumber': fields.get('serial') or '',
+                  'BuildVersion': fields.get('build') or '', 'build': fields.get('build') or ''}
+        artifacts = {}
+        if details.get('state') in ('complete', 'partial'):
+            rows = [(label, details.get('fields', {}).get(key) or '')
+                    for label, key in (('الطراز', 'product'), ('السيريال', 'serial'),
+                                       ('iOS', 'version'), ('البناء', 'build'))]
+            artifacts['device'] = session.artifact(
+                'read', source='lockdown', rows=rows, note=details.get('message') or '',
+                device={'product': device['ProductType'], 'serial': device['SerialNumber'],
+                        'build': device['BuildVersion']})
+        panic = dict(self._panic_reader or {})
+        if panic.get('rows') or panic.get('summary'):
+            # What the log itself says about the phone it came from: a panic .ips carries a
+            # product and a build, and no serial and no ECID, so those are the two compared.
+            artifacts['panic'] = session.artifact(
+                'read', source=panic.get('source') or '',
+                rows=[tuple(r) for r in panic.get('rows') or []],
+                device={'product': panic.get('product') or '', 'build': panic.get('build') or ''})
+        log = self._paths.get('log') or ''
+        if log and Path(log).is_file():
+            try:
+                lines = Path(log).read_text(encoding='utf-8', errors='replace').splitlines()
+            except OSError:
+                lines = []
+            if lines:
+                artifacts['flash'] = session.artifact('read', source=Path(log).name, lines=lines)
+        folder = Path(c.DATA) / 'sessions' / session.new_id(when)
+        data = session.create(folder, device, artifacts, when)
+        path = report.save(data, folder)
+        return {'ok': True, 'path': path, 'file': data['file'], 'session': data['id'],
+                'folder': str(folder), 'sections': {name: rec['state'] for name, rec in data['artifacts'].items()}}
+
+    def report_print(self, path=''):
+        """Hand the written document to the WebView2 the app already runs, to print as a PDF.
+
+        Nothing is printed by a library of ours: the window is the engine that turns it into a
+        PDF, and the file name is the approved one, so the technician only chooses where the
+        folder goes. Not exercised on Windows from here.
+        """
+        import webview
+        path = path or (str(Path(self._report_path)) if getattr(self, '_report_path', '') else '')
+        if not path or not Path(path).is_file():
+            return {'ok': False, 'error': 'Отчёт ещё не собран: сначала соберите его на странице устройства.'}
+        self._report_path = path
+        window = webview.create_window('HD Recovery — تقرير', Path(path).as_uri(), width=980, height=1180)
+        webview.start(lambda: window.evaluate_js('window.print()'), private_mode=False)
+        return {'ok': True, 'path': path}
+
+    def ramdisk_state(self):
+        """What the phone says about itself, and what each chip family can do. Reads only.
+
+        Nothing here boots anything or sends anything to the phone: the state is whatever the
+        bootloader printed, and a value the phone did not print comes back as unknown.
+        """
+        root = self._paths['engine']
+        if not (Path(root) / 'deps/bin/irecovery.exe').is_file():
+            state = devicestate.from_reading('noengine')
+        else:
+            try:
+                mode, pwnd = c.attached_state(root, self.WATCH_PROBE_TIMEOUT)
+                fields = {}
+                if mode in ('recovery', 'wtf', 'dfu', 'portdfu'):
+                    fields = (x.recovery_details(root) or {}).get('fields') or {}
+                state = devicestate.from_reading(mode, pwnd, fields)
+            except Exception as error:  # noqa: BLE001 - the card names the fault
+                state = devicestate.read('', error=str(error)[:300])
+        return {'capabilities': ramdisk.capabilities(), 'state': state,
+                'rows': devicestate.rows(state), 'section': ramdisk.section(state)}
+
+    def ramdisk_extract(self):
+        """Take the restore image out of the IPSW the technician chose on the firmware page."""
+        path = self._paths.get('ipsw') or ''
+        if not path:
+            return {'ok': False, 'reason': 'no-ipsw',
+                    'message': 'Файл IPSW не выбран: выберите его на странице прошивки.'}
+        return ramdisk.extract(path, Path(path).parent / 'ramdisk')
+
+    def _read_details(self,root,mode):
+        """Read the phone's identity once per phone and mode, never on every tick.
+
+        The read is a spawned process, so it only happens when the phone or the mode it is in
+        has changed, and never while a job owns the device.
+        """
+        if mode in ('recovery','wtf','dfu','portdfu'):
+            # Recovery and DFU answer through libirecovery, not through lockdown: the phone
+            # is not booted, so nothing that needs iOS is available here, and the card says
+            # which rows those are instead of dropping them.
+            with self._lock:
+                if self._busy:return
+                if self._details_for==(str(root),mode):return
+            try:
+                details=x.recovery_details(root)
+            except Exception as error:  # noqa: BLE001 - the card names the fault
+                details={'state':'failed','message':str(error)[:300],'fields':{}}
+            with self._lock:
+                self._recovery_details=details;self._device_details=None
+                self._details_for=(str(root),mode)
+            return
+        if mode!='booted':
+            with self._lock:
+                if self._details_for is not None:self._details_for=None;self._device_details=None;self._recovery_details=None
+            return
+        with self._lock:
+            if self._busy:return
+            if self._details_for==(str(root),mode):return
+            # A failure is not cached as an answer. A phone that was locked or had not
+            # trusted this computer a minute ago will answer once it is unlocked, and the
+            # card has to pick that up on its own; the delay only stops a spawn every tick.
+            if time.time()<self._details_retry_at:return
+        try:
+            details=x.device_details(root)
+            fields=details['fields']
+            row=devicetable.by_product(fields.get('product',''))
+            # chip_name() answers with the name, its source and whether the source confirms it;
+            # the card shows the name. Assigning the dictionary itself printed "[object Object]"
+            # in the chip row, which is what a technician saw on 1.16.0.
+            named=(devicetable.chip_name(row.get('chip','')) if row else None) or {}
+            chip=named.get('name','') or ''
+            # The cycle count is not a field the engine reports at all, so it can never be
+            # filled: counting it as a field the phone withheld made every read look partial.
+            reportable={key:value for key,value in fields.items() if key!='cycles'}
+            filled=sum(1 for value in reportable.values() if value)
+            card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
+                  'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip}
+        except Exception as error:  # noqa: BLE001 - see below
+            # Anything at all, not only the errors the read is expected to raise: a fault
+            # after the mode was read used to escape here, die in the watcher's own catch,
+            # and leave the card empty with no line anywhere saying why. The card now names
+            # the fault instead, and the console keeps the text for a report.
+            with self._lock:
+                code=getattr(error,'code','')
+                message=str(error)[:300] or type(error).__name__
+                if not code:
+                    message=self._tr('Не удалось прочитать данные телефона: {error}',error=message)
+                self._details_retry_at=time.time()+self.DETAILS_RETRY_SECONDS
+                previous=self._device_details if isinstance(self._device_details,dict) else None
+                kept=(previous or {}).get('fields') or {}
+                if kept:
+                    # A reading that succeeded once is not wiped by a later failure: it stays on
+                    # screen and is marked stale, with the reason, so a technician sees the last
+                    # known state instead of a card full of dashes.
+                    self._device_details={**previous,'stale':True,'stale_message':message}
+                else:
+                    self._device_details={'state':'untrusted' if code in ('untrusted','locked') else 'unavailable','message':message,'fields':{}}
+                self._write(message,'warn')
+            return
+        with self._lock:
+            self._recovery_details=None
+            # Only now is the read recorded as done: a fault while the card was being built
+            # used to leave the phone marked as already read, so it was never read again.
+            self._device_details=card
+            self._details_for=(str(root),mode)
+            self._details_retry_at=0.0
+
+    def _closing(self):
+        with self._lock:return not self._busy
+
+def main():
+    import webview
+    # Prevent simultaneous operations in two instances on the same Windows session.
+    mutex=None;kernel=None
+    if os.name=='nt':
+        import ctypes
+        from ctypes import wintypes
+        kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+        kernel.CreateMutexW.argtypes=[ctypes.c_void_p,wintypes.BOOL,wintypes.LPCWSTR]
+        kernel.CreateMutexW.restype=wintypes.HANDLE
+        kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+        mutex=kernel.CreateMutexW(None,False,'HDRecovery.2026')
+        if not mutex:raise OSError(ctypes.get_last_error(),'Cannot create application mutex')
+        if ctypes.get_last_error()==183:
+            kernel.CloseHandle(mutex)
+            ctypes.windll.user32.MessageBoxW(None,'HD Recovery is already running.','HD Recovery',0x40)
+            return
+    try:
+        api=Studio(); html=ui_html()
+        w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#100c24')
+        api._window=w;w.events.closing+=api._closing
+        api.check_updates()
+        webview.start(gui='edgechromium' if os.name=='nt' else None,debug=False)
+    finally:
+        if mutex:kernel.CloseHandle(mutex)
+if __name__=='__main__':
+    try:
+        if len(sys.argv)==3 and sys.argv[1]=='--self-test':
+            from selftest import run_selftest
+            sys.exit(run_selftest(Path(sys.argv[2])))
+        main()
+    except Exception:
+        c.DATA.mkdir(parents=True,exist_ok=True);(c.DATA/'startup-error.txt').write_text(traceback.format_exc(),encoding='utf-8');raise
