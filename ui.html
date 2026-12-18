@@ -1416,42 +1416,46 @@ function renderDiagnostics(s){
     }}
 }
 
-function fmtGB(v){const n=Number(v);if(!n||!isFinite(n))return null;return (n/1e9).toFixed(n>=1e11?0:1)+' GB'}
+function fmtGB(v){const n=Number(v);if(!n||!isFinite(n))return null;if(n>=1e9)return (n/1e9).toFixed(n>=1e11?0:1)+' GB';return Math.round(n/1e6)+' MB'}
 function powerCard(title,ringPct,ringLabel,lines,extra){
   const card=document.createElement('div');card.className='card';
   const h=document.createElement('h2');h.textContent=title;card.append(h);
   const row=document.createElement('div');row.className='power-row';
   const ring=document.createElement('div');ring.className='mini-ring';ring.style.setProperty('--p',String(Math.max(0,Math.min(100,ringPct||0))));
-  const inner=document.createElement('div');const val=document.createElement('span');val.textContent=(ringPct==null?T('Недоступно в этом режиме'):Math.round(ringPct)+'%');
+  const inner=document.createElement('div');const val=document.createElement('span');val.textContent=(ringPct==null?T('Недоступно в этом режиме'):((ringPct>0&&!(ringPct>=1))?ringPct.toFixed(1):Math.round(ringPct))+'%');
   const lab=document.createElement('small');lab.textContent=ringLabel;inner.append(val,lab);ring.append(inner);
   const body=document.createElement('div');body.className='power-lines';
   for(const [k,v] of lines){const l=document.createElement('div');l.className='power-line';
     const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;l.append(a,b);body.append(l)}
   row.append(ring,body);card.append(row);
+  if((extra||[]).length){
   const more=document.createElement('div');more.hidden=true;more.style.marginTop='10px';
   for(const [k,v] of (extra||[])){const l=document.createElement('div');l.className='power-line';
     const a=document.createElement('span');a.textContent=k;const b=document.createElement('b');b.textContent=v;l.append(a,b);more.append(l)}
   const btn=document.createElement('button');btn.className='ghost';btn.style.marginTop='8px';btn.textContent=T('Подробнее');
   btn.onclick=()=>{more.hidden=!more.hidden};card.append(btn,more);
+  }
   return card;
 }
 function renderPower(s){
   const host=document.querySelector('[data-power-cards]');if(!host)return;
   const dd=s&&s.device_details, f=(dd&&dd.fields)||{};
-  const sig=JSON.stringify([f.battery,f.storage_total,f.storage_free,f.cycles,dd?1:0]);
+  const sig=JSON.stringify([f.battery,f.storage_total,f.storage_free,f.storage_reclaimable,f.cycles,dd?1:0]);
   if(host.dataset.sig===sig)return;host.dataset.sig=sig;host.replaceChildren();
   if(!dd){host.hidden=true;return}
   host.hidden=false;
   const na=T('Недоступно в этом режиме');
   const batt=f.battery?f.battery+'%':na;
   host.append(powerCard(T('Аккумулятор'), f.battery?Number(f.battery):null, T('Заряд'),
-    [[T('Заряд'),batt],[T('Ресурс батареи'),na],[T('Циклы заряда'),na]],
-    [[T('Заряд'),batt],[T('Ресурс батареи'),na],[T('Циклы заряда'),na]]));
-  const total=Number(f.storage_total),free=Number(f.storage_free);
+    [[T('Заряд'),batt],[T('Ресурс батареи'),na],[T('Циклы заряда'),na]],[]));
+  const total=Number(f.storage_total),free=Number(f.storage_free),spare=Number(f.storage_reclaimable);
   const pct=(total>0&&free>=0)?(free*100/total):null;
+  // The card carries the free space the file system has, so a full phone reads as full.
+  // The phone's own "available" estimate is shown beside it as the reclaimable share,
+  // which is what the difference between the two numbers is.
+  const extra=(spare>free)?[[T('Освобождаемое место'),fmtGB(spare-free)||na]]:[];
   host.append(powerCard(T('Хранилище'), pct, T('Свободно'),
-    [[T('Свободно'),fmtGB(free)||na],[T('Общее'),fmtGB(total)||na]],
-    [[T('Свободно'),fmtGB(free)||na],[T('Общее'),fmtGB(total)||na],[T('Подробнее'),T('Вычислено из двух значений')]]));
+    [[T('Свободно'),fmtGB(free)||na],[T('Общее'),fmtGB(total)||na]],extra));
 }
 
 function renderPanicFormat(box,r){

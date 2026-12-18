@@ -132,7 +132,7 @@ def normal_info(root):
     for key in ('ProductType','ProductVersion','BuildVersion','HardwareModel'):
         try:result[key]=run(root,'ideviceinfo',['-u',u,'-k',key])[:100]
         except (OSError,ValueError,subprocess.SubprocessError):result[key]=t('Недоступно')
-    for domain,key in [('com.apple.mobile.battery','BatteryCurrentCapacity'),('com.apple.disk_usage','TotalDataAvailable'),('com.apple.disk_usage','TotalDiskCapacity')]:
+    for domain,key in [('com.apple.mobile.battery','BatteryCurrentCapacity'),('com.apple.disk_usage','AmountDataAvailable'),('com.apple.disk_usage','TotalDataCapacity')]:
         try:
             value=run(root,'ideviceinfo',['-u',u,'-q',domain,'-k',key]);result[key]=int(value) if value.isdigit() else t('Недоступно')
         except (OSError,ValueError,subprocess.SubprocessError):result[key]=t('Недоступно')
@@ -236,8 +236,16 @@ def device_details(root):
     result={'udid':udid,'fields':{},'untrusted':False}
     for field,key in DETAIL_KEYS: result['fields'][field]=lines.get(key,'')[:120]
     for field,key in IDENTITY_KEYS: result['fields'][field]=lines.get(key,'')[:120]
-    for field,domain,key in (('storage_total','com.apple.disk_usage','TotalDiskCapacity'),
-                             ('storage_free','com.apple.disk_usage','TotalDataAvailable'),
+    # Free space is AmountDataAvailable, not TotalDataAvailable. Total is the phone's own
+    # "available" estimate: it counts the space it would have to reclaim by evicting caches
+    # and purgeable data, so a phone with 280 MB actually free read 33.4 GB free here, and a
+    # full phone looked half empty. The capacity is TotalDataCapacity, not TotalDiskCapacity,
+    # so both numbers describe the same volume; TotalDiskCapacity is the whole NAND, and the
+    # share of one divided by the other is not a fill ratio. TotalDataAvailable is still read,
+    # as its own field, so the reclaimable share is shown instead of hidden inside one number.
+    for field,domain,key in (('storage_total','com.apple.disk_usage','TotalDataCapacity'),
+                             ('storage_free','com.apple.disk_usage','AmountDataAvailable'),
+                             ('storage_reclaimable','com.apple.disk_usage','TotalDataAvailable'),
                              ('battery','com.apple.mobile.battery','BatteryCurrentCapacity')):
         rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid,'-q',domain,'-k',key],c.env_for(root),20)
         result['fields'][field]=out.strip()[:40] if rc==0 else ''
