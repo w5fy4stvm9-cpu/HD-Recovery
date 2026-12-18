@@ -13,7 +13,32 @@ HD Recovery is a local diagnostic and recovery application for Windows. Original
 
 This archive contains source and a one-click Windows installer build script, not a precompiled installer. Run `BUILD_SETUP.cmd` on Windows. The build performs unit tests, freezes the app, runs its packaged self-test and invokes Inno Setup. Review `RELEASE_CHECKS.md` and `WINDOWS_VALIDATION.md` before distribution.
 
-`BUILD_EXE.cmd` builds the app without an installer. `START.cmd` runs the sources. The installer is per-user; it creates a Start menu shortcut, optional desktop shortcut, and Windows uninstall entry. Microsoft Edge WebView2 Evergreen Runtime is required; if missing, Setup offers Microsoft's official download page. Apple USB drivers and the separate MSYS2-based restore engine are not bundled. The app can detect the previously built engine or prepare a new one. Do not remove Apple drivers blindly.
+`BUILD_EXE.cmd` builds the app without an installer. `START.cmd` runs the sources. The installer is per-user; it creates a Start menu shortcut, optional desktop shortcut, and Windows uninstall entry. Microsoft Edge WebView2 Evergreen Runtime is required; if missing, Setup offers Microsoft's official download page. The separate MSYS2-based restore engine is not bundled. Apple drivers are installed by Setup rather than shipped inside it: the optional "Install Apple iPhone drivers" step downloads Apple Mobile Device Support from apple.com and the Apple USB driver from the Microsoft Update Catalog, checks both, and undoes what it changed when it fails. A silent install can leave it out with `/TASKS="!appledrivers"`. The app can detect the previously built engine or prepare a new one. Do not remove Apple drivers blindly.
+
+## Драйверы Apple / Apple drivers
+
+`drivers\Install-AppleDrivers.ps1` is the one place that installs drivers. Setup runs it
+elevated when the "Install Apple iPhone drivers" task is ticked, and the same file can be run
+by hand as administrator later; it is installed at
+`%LocalAppData%\Programs\HDRecovery\drivers\Install-AppleDrivers.ps1`.
+
+- Apple Mobile Device Support: `https://www.apple.com/itunes/download/win64` redirects to
+  Apple's current iTunes package. The script reads the cabinet appended to that launcher,
+  takes `AppleMobileDeviceSupport64.msi` out of it, checks that the MSI is signed by Apple
+  Inc., and installs only that MSI. iTunes itself is never installed and Apple's launcher
+  is never executed.
+- Apple USB driver: the Microsoft Update Catalog package, pinned by URL and SHA256 in the
+  script. AMD64 gets 538.0.0.0 (published 2023-10-01); ARM64 gets 552.0.0.0. The 552 package
+  exists in the catalogue for ARM64 only. Before anything is added to the driver store the
+  script reads the INF and refuses it unless it still carries `USB\VID_05AC&PID_1227` (DFU),
+  `PID_1280` and `PID_1281` (recovery) and `Include=winusb.inf`.
+- Logs: `%ProgramData%\HDRecovery\logs\apple-drivers-<date>.log`, one line per step, plus a
+  result file the installer reads to put the outcome on its last page. A customer's failure
+  is diagnosed from that log; ask for it before anything else.
+- When a pinned URL stops serving the same file the step fails closed (hash mismatch) rather
+  than installing something else. Re-resolve the package from the Microsoft Update Catalog,
+  open its INF again, and update the URL, the hash and the version together in
+  `Install-AppleDrivers.ps1` and in `test_apple_drivers.py`.
 
 ## Рабочие модули / Modules
 

@@ -17,7 +17,7 @@ Alongside that, it reads Apple and 3uTools restore logs and writes a note for ea
 
 - Windows 10 or 11, 64-bit.
 - Microsoft Edge WebView2 Runtime.
-- Apple Mobile Device drivers (they come with iTunes or the Apple Devices app).
+- Apple Mobile Device drivers. The installer offers to put them in place for you; otherwise they come with iTunes or the Apple Devices app.
 - Internet the first time, to prepare the restore engine and download the IPSW.
 - An IPSW signed by Apple, for the same device model and the same iOS version that failed, or newer.
 

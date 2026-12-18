@@ -31,7 +31,7 @@ set "VPY=%VENV%\Scripts\python.exe"
 echo Installing build dependencies. Internet required.
 "%VPY%" -m pip install -r requirements.txt "pyinstaller>=6.12,<7" >"%LOG%" 2>&1
 if errorlevel 1 goto failed
-"%VPY%" -m unittest test_core test_tss test_studio test_localization test_extensions test_apps test_release test_errors test_logcheck test_backupdata test_backup_types test_panicsensors test_console test_bootlog >>"%LOG%" 2>&1
+"%VPY%" -m unittest test_core test_tss test_studio test_localization test_extensions test_apps test_release test_errors test_logcheck test_apple_drivers test_backupdata test_backup_types test_panicsensors test_console test_bootlog >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
 "%VPY%" -m pip freeze > build-dependencies.txt
 if errorlevel 1 goto failed
