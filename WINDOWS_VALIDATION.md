@@ -1,4 +1,4 @@
-# Windows acceptance checklist — HD Recovery 1.20.0
+# Windows acceptance checklist — HD Recovery 1.21.0
 
 This checklist is for the author. Do not use the recovered customer's working iPhone.
 

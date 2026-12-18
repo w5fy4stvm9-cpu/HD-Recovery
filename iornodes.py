@@ -94,7 +94,9 @@ def entry(root, node):
     rc, out = c.command([tool, '-u', udid, 'ioregentry', node], c.env_for(root), 30)
     values = parse(out)
     if values:
-        return {'state': 'reported', 'node': node, 'values': values, 'reason': ''}
+        # `raw` is the answer as the phone gave it, so a caller that needs numbers and booleans
+        # as well as strings does not have to ask the phone a second time.
+        return {'state': 'reported', 'node': node, 'values': values, 'reason': '', 'raw': out or ''}
     return {'state': 'absent', 'node': node, 'values': {}, 'reason': failure_kind(rc, out),
             'detail': (out or '').strip()[:200]}
 
