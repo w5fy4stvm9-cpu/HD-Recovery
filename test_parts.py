@@ -190,3 +190,14 @@ class TestTheFactoryColumn(unittest.TestCase):
         values = parts.parse(answer)
         self.assertEqual(values.get('SerialNumber'), 'DNPDD2620F00')
         self.assertNotIn('WiFiAddress', values)
+
+
+class TestTheAddressCasing(unittest.TestCase):
+    def test_the_addresses_come_back_in_the_casing_the_phone_shows(self):
+        # ideviceinfo and the relay answer in lower case; the About screen shows upper case,
+        # and one field must not appear in two casings on two pages.
+        answer = plistlib.dumps({'MobileGestalt': {'WiFiAddress': 'fc:66:cf:18:66:b7',
+                                                   'BluetoothAddress': 'c4:61:8b:34:00:00'}}).decode()
+        values = parts.parse(answer)
+        self.assertEqual(values['WiFiAddress'], 'FC:66:CF:18:66:B7')
+        self.assertEqual(values['BluetoothAddress'], 'C4:61:8B:34:00:00')

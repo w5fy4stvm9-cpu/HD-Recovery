@@ -1320,10 +1320,15 @@ function renderChargeStrip(s){
   pill.textContent=T('Заряд {value}').replace('{value}',charge+'%')+' · '+T('Мощность зарядки не читается в этой сборке');
 }
 
-function identityRow(label,value,note){
+/* An identifier reads left to right whatever the page does; a sentence follows the page, so an
+   Arabic row is not re-ordered around the Latin words inside it. */
+function identityRow(label,value,note,dir){
   const line=document.createElement('div');line.className='fact';
-  const k=document.createElement('span');k.className='fact-k';k.textContent=label;
+  const k=document.createElement('span');k.className='fact-k';k.dir='auto';k.textContent=label;
   const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';v.textContent=value;
+  // A sentence is laid out by its own first letter, so Arabic reads right to left inside a
+  // column that still ends where every other value ends.
+  if(dir==='auto'){v.style.unicodeBidi='plaintext';v.style.textAlign='right'}
   if(note)v.title=note;
   line.append(k,v);return line;
 }
@@ -1338,14 +1343,14 @@ function renderIdentity(s){
   const attached=!!(s&&s.device)||Object.keys(f).length>0;
   const na=T(attached?'Недоступно в этом режиме':'Телефон не подключён'), cannot=T('Эта программа этого не читает.');
   const rows=[[T('Версия iOS'),f.version],[T('Серийный номер'),f.serial],[T('IMEI 1'),f.imei],
-    [T('Идентификатор модели'),f.product],[T('Название модели'),f.name],[T('Регион продажи'),f.region],
+    [T('Идентификатор модели'),f.product],[T('Имя'),f.name],[T('Регион продажи'),f.region],
     [T('Активация'),f.activation],[T('Джейлбрейк'),null],[T('Блокировка по ID'),null],
     [T('Дата производства'),null],[T('Гарантия'),null]];
   for(const [label,value] of rows){
     // The four state rows are not readable by this program at all, so they say so in their own
     // words rather than borrowing a neighbour value or showing a dash.
     const isState=[T('Джейлбрейк'),T('Блокировка по ID'),T('Дата производства'),T('Гарантия')].includes(label);
-    box.append(identityRow(label, value||(isState?cannot:na)));
+    box.append(identityRow(label, value||(isState?cannot:na), '', value?'ltr':'auto'));
   }
   const stale=document.querySelector('[data-stale-line]');
   if(stale){const msg=dd&&dd.stale?(dd.stale_message||''):'';
@@ -1356,17 +1361,45 @@ function renderIdentity(s){
 }
 function renderDetailsPanel(s){
   const box=document.querySelector('[data-details-body]');if(!box)return;
-  const dd=s&&s.device_details,f=(dd&&dd.fields)||{};
-  const sig=JSON.stringify(f);if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
+  const dd=s&&s.device_details,f=(dd&&dd.fields)||{},closed=(dd&&dd.closed)||{};
+  const sig=JSON.stringify([f,closed,(dd&&dd.model_name)||'']);
+  if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
   const na=T('Недоступно в этом режиме');
-  const names={name:T('Название модели'),product:T('Идентификатор модели'),version:T('Версия iOS'),
-    build:T('Сборка'),serial:T('Серийный номер'),ecid:'ECID',model_number:'Model number',region:T('Регион продажи'),
-    wifi:'Wi-Fi address',bluetooth:'Bluetooth address',imei:T('IMEI 1'),baseband:'Baseband',
-    activation:T('Активация'),timezone:'Time zone',cpu:'CPU',hardware:'Hardware model',
-    password_protected:'Password protected',storage_total:T('Общее'),storage_free:T('Свободно'),battery:T('Заряд')};
-  for(const key of Object.keys(names)){box.append(identityRow(names[key], f[key]||na))}
+  /* The rows follow the phone's own About screen, in its order, so the two can be read side by
+     side. A row this program cannot read says so and why; a row the phone did not report is left
+     out only where the hardware may simply not have it, which is the optional set below. */
+  const rows=[['name',T('Имя')],['model_name',T('Название модели')],['version',T('Версия iOS')],
+    ['build',T('Сборка')],['product',T('Идентификатор модели')],['model_number','Model number'],
+    ['serial',T('Серийный номер')],['eid','EID'],['seid','SEID'],['baseband','Modem firmware'],
+    ['wifi','Wi-Fi address'],['bluetooth','Bluetooth address'],['network',T('Сеть (MCC-MNC)')],
+    ['carrier',T('Оператор')],['imei',T('IMEI 1')],['imei2',T('IMEI 2')],['meid','MEID'],
+    ['iccid','ICCID'],['iccid2','ICCID 2'],['sim_status',T('Статус сим-карты')],
+    ['carrier_lock',T('Блокировка оператора')],['ecid','ECID'],['region',T('Регион продажи')],
+    ['activation',T('Активация')],['timezone','Time zone'],['cpu','CPU'],['hardware','Hardware model'],
+    ['password_protected','Password protected'],['storage_total',T('Общее')],
+    ['storage_free',T('Свободно')],['battery',T('Заряд')]];
+  const optional=new Set(['imei2','iccid','iccid2','meid','network','carrier']);
+  /* Two identifiers that look alike are told apart by their slot: IMEI 2 and ICCID 2 are the
+     second slot, and the phone says whether that slot is the eSIM. Nothing is assumed when the
+     phone does not say, so a row never claims a kind it was not told. */
+  const simTag=(slot)=>{const bits=['SIM '+slot];
+    if(f['sim'+slot]==='esim')bits.push('eSIM');
+    else if(f['sim'+slot]==='physical')bits.push('nano-SIM');
+    return ' ('+bits.join(' · ')+')'};
+  const slotOf={imei:'1',imei2:'2',iccid:'1',iccid2:'2'};
+  for(const [key,label] of rows){
+    if(optional.has(key)&&!f[key])continue;
+    const note=key==='carrier'?(f.carrier_id||''):(key==='sim_status'?(f.sim_status_code||''):'');
+    /* A value the read produced is an identifier or a number; anything else on the row is a
+       sentence this page wrote, and it is laid out in the page's own direction. */
+    const dir=(f[key]&&key!=='sim_status'&&key!=='carrier_lock')?'ltr':'auto';
+    // The two SIM sentences come back from the read as catalogue keys, so they are translated
+    // here with every other label: a language switch re-labels them too.
+    const said=(key==='sim_status'||key==='carrier_lock')&&f[key]?T(f[key]):f[key];
+    const value=key==='model_name'?((dd&&dd.model_name)||na):(said||(closed[key]?T(closed[key]):na));
+    box.append(identityRow(slotOf[key]?label+simTag(slotOf[key]):label,value,note,dir));
+  }
 }
-
 
 const DIAG_NAMES={basic:'Основные сведения',storage:'Хранилище',battery:'Аккумулятор',
   usage_logs:'Журналы использования',display:'Экран',front_camera:'Передняя камера',

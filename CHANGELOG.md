@@ -1,3 +1,22 @@
+## 1.22.0 - December 18, 2026
+
+The device details page carries the cellular rows the phone's own About screen shows, and says
+plainly which of them this program cannot read over USB.
+
+- ICCID, MEID, IMEI 2, the carrier bundle with its version and the SIM's MCC-MNC are read from
+  the same single `ideviceinfo` answer the card already used: `IntegratedCircuitCardIdentity`,
+  `MobileEquipmentIdentifier`, `InternationalMobileEquipmentIdentity2`,
+  `CarrierBundleInfoArray` and `MobileSubscriberCountryCode`/`NetworkCode`. No extra process.
+- EID and SEID are named as not readable over USB, with the reason: no lockdown domain carries
+  EID, the only key that ever answered for it (MobileGestalt `MobileEquipmentInfoCSN`) has been
+  closed since iOS 17.4, and SEID belongs to the Secure Element.
+- The carrier lock row is the device's activation policy, which lives in CommCenter and has no
+  lockdown key. A SIM the phone refuses (`SIMStatus` operator, network, service-provider,
+  corporate or operator-subset locked) fills the row; `Ready` never claims "unlocked", because a
+  reported iPhone SE printed Ready while its own About screen said SIM locked.
+- Wi-Fi and Bluetooth addresses print in upper case, as the phone shows them, on the device page
+  and the parts page alike.
+
 ## 1.21.1 - December 18, 2026
 
 The NAND page works on an installed copy again, and the build now refuses to ship an exe

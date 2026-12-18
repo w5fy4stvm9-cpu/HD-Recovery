@@ -204,6 +204,94 @@ IDENTITY_KEYS=(('ecid','UniqueChipID'),('model_number','ModelNumber'),('region',
                ('activation','ActivationState'),('timezone','TimeZone'),('cpu','CPUArchitecture'),
                ('hardware','HardwareModel'),('password_protected','PasswordProtected'))
 
+# The About screen's cellular rows. Every one of them is optional: a single-SIM phone has no
+# second IMEI and a phone with no SIM has no ICCID, so a key the phone does not print stays out
+# of the answer entirely and the card shows no row for hardware that is not there.
+CELLULAR_KEYS=(('iccid','IntegratedCircuitCardIdentity'),('iccid2','IntegratedCircuitCardIdentity2'),
+               ('meid','MobileEquipmentIdentifier'),('imei2','InternationalMobileEquipmentIdentity2'),
+               ('mcc','MobileSubscriberCountryCode'),('mnc','MobileSubscriberNetworkCode'),
+               ('sim_status','SIMStatus'),('sim1_esim','SIM1IsEmbedded'),('sim2_esim','SIM2IsEmbedded'))
+OPTIONAL_KEYS=('iccid','iccid2','meid','imei2','network','carrier','carrier_id','carrier_lock',
+               'sim_status_code','sim1','sim2')
+
+# CoreTelephony's SIM status constants (CTSIMSupport.h) in words a technician can use. The
+# locked ones are the phone refusing this SIM; the rest describe the SIM itself. A constant
+# this table does not know is printed as the phone printed it, never guessed at.
+SIM_STATES={'kCTSIMSupportSIMStatusReady':'Готова',
+            'kCTSIMSupportSIMStatusNotReady':'Не готова',
+            'kCTSIMSupportSIMStatusNotInserted':'Нет сим-карты',
+            'kCTSIMSupportSIMStatusPINLocked':'Заблокирована PIN-кодом',
+            'kCTSIMSupportSIMStatusPUKLocked':'Заблокирована PUK-кодом',
+            'kCTSIMSupportSIMStatusBlacklisted':'В чёрном списке',
+            'kCTSIMSupportSIMStatusMemoryFailure':'Сбой памяти сим-карты'}
+SIM_LOCKED=('kCTSIMSupportSIMStatusOperatorLocked','kCTSIMSupportSIMStatusNetworkLocked',
+            'kCTSIMSupportSIMStatusServiceProviderLocked','kCTSIMSupportSIMStatusCorporateLocked',
+            'kCTSIMSupportSIMStatusOperatorSubsetLocked')
+SIM_LOCKED_WORD='Заблокирована оператором'
+
+# The About rows this program cannot read over USB, each with the reason. A closed row is named
+# and explained rather than left out: a technician comparing the phone with the card needs to
+# see that the row exists, and a blank would read as a reading that failed.
+CLOSED_FIELDS=(('eid','EID не читается по USB: его нет ни в одном домене lockdown, а MobileGestalt закрыт с iOS 17.4.'),
+               ('seid','SEID не читается по USB: он принадлежит Secure Element и доступен только Apple Pay.'),
+               ('carrier_lock','Блокировка оператора не читается по USB: состояние активации есть только в CommCenter.'))
+
+
+def carrier_bundles(text):
+    """The CarrierBundleInfoArray entries ideviceinfo prints in the global domain.
+
+    ideviceinfo prints an array as `Key[N]:` and each entry as an indented `0:` block of
+    `name: value` lines, which the flat key parser above never sees. A real dump on a phone
+    with a SIM carries CFBundleIdentifier (com.apple.Docomo_jp), CFBundleVersion (42.0), MCC,
+    MNC and the ICCID inside that block, and the block ends at the next top-level key.
+    """
+    lines=(text or '').splitlines()
+    start=next((index for index,line in enumerate(lines)
+                if re.match(r'^CarrierBundleInfoArray\[\d+\]:',line)),None)
+    if start is None:return []
+    entries,current=[],None
+    for line in lines[start+1:]:
+        if not line.strip() or not line[:1].isspace():break
+        stripped=line.strip()
+        if re.match(r'^\d+:$',stripped):
+            current={}
+            entries.append(current)
+            continue
+        found=re.match(r'^([A-Za-z0-9_]+):[ 	]*(.*)$',stripped)
+        if found and current is not None:current[found.group(1)]=found.group(2).strip()
+    return [entry for entry in entries if entry.get('CFBundleIdentifier')]
+
+
+def carrier_label(bundle):
+    """com.apple.Bell + 73.0 as the About screen writes it: "Bell 73.0".
+
+    The bundle's own identifier is the only name the phone gives; the short part is what the
+    About row shows, and the full identifier stays beside it so nothing is lost in the trim.
+    """
+    identifier=(bundle or {}).get('CFBundleIdentifier','')
+    version=(bundle or {}).get('CFBundleVersion','')
+    short=identifier.rsplit('.',1)[-1] if identifier else ''
+    return ' '.join(part for part in (short,version) if part)
+
+
+def sim_state(value):
+    """The catalogue sentence for a SIMStatus constant, and the constant when it is a lock.
+
+    The sentence stays untranslated here on purpose: it is a catalogue key, and the page
+    translates it as it draws the row, so a language switch re-labels it with everything else.
+
+    Ready is not evidence that the device is unlocked: a reported iPhone SE printed
+    kCTSIMSupportSIMStatusReady while its own About screen said SIM locked, because this key
+    describes the inserted SIM while that row describes the device's activation policy. Only a
+    locked constant is evidence, and only in one direction.
+    """
+    name=(value or '').strip()
+    if not name:return '',''
+    if name in SIM_LOCKED:return SIM_LOCKED_WORD,name
+    return (SIM_STATES[name] if name in SIM_STATES else name),''
+
+
+
 def device_details(root):
     """The phone's own identity, read through ideviceinfo. Read only, nothing written.
 
@@ -236,6 +324,39 @@ def device_details(root):
     result={'udid':udid,'fields':{},'untrusted':False}
     for field,key in DETAIL_KEYS: result['fields'][field]=lines.get(key,'')[:120]
     for field,key in IDENTITY_KEYS: result['fields'][field]=lines.get(key,'')[:120]
+    for field,key in CELLULAR_KEYS:
+        value=lines.get(key,'')[:120]
+        if value:result['fields'][field]=value
+    # Which slot is the eSIM. IMEI 2 and ICCID 2 belong to the second slot, and on every iPhone
+    # that has an eSIM that slot is the eSIM, so the card says which identifier is whose rather
+    # than printing two bare numbers. The phone states it in these two keys; when it does not,
+    # the rows keep their slot and claim nothing about the kind.
+    for slot in ('1','2'):
+        flag=result['fields'].pop('sim%s_esim'%slot,'').strip().lower()
+        if flag in ('true','false'):result['fields']['sim'+slot]='esim' if flag=='true' else 'physical'
+    # The SIM's own network, not the one it is registered on while roaming: these two come
+    # from the IMSI, so the row says MCC-MNC rather than naming an operator it did not read.
+    mcc=result['fields'].pop('mcc','');mnc=result['fields'].pop('mnc','')
+    if mcc and mnc:result['fields']['network']=mcc+'-'+mnc
+    bundles=carrier_bundles(text)
+    if bundles:
+        first=bundles[0]
+        result['fields']['carrier_id']=first.get('CFBundleIdentifier','')[:120]
+        label=carrier_label(first)
+        if label:result['fields']['carrier']=label[:120]
+    # The About screen's carrier lock is the device's activation policy, which no lockdown key
+    # carries. A SIM the phone refuses is the one direction it can be settled from here, so
+    # that fills the row and the rest of the time the row states why it is closed.
+    sentence,locked=sim_state(result['fields'].get('sim_status',''))
+    if sentence:result['fields']['sim_status']=sentence
+    if locked:
+        result['fields']['sim_status_code']=locked[:120]
+        result['fields']['carrier_lock']='Заблокирован: телефон не принимает эту сим-карту'
+    result['closed']=dict(CLOSED_FIELDS)
+    # The two addresses print in upper case on the phone's own About screen, and one field
+    # may not appear in two casings depending on where it was read.
+    for field in ('wifi','bluetooth'):
+        if result['fields'].get(field):result['fields'][field]=c.mac(result['fields'][field])
     for field,domain,key in (('storage_total','com.apple.disk_usage','TotalDiskCapacity'),
                              ('storage_free','com.apple.disk_usage','TotalDataAvailable'),
                              ('battery','com.apple.mobile.battery','BatteryCurrentCapacity')):

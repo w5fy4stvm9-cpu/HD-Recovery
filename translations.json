@@ -15090,6 +15090,142 @@
       "es": "Actualización del firmware de Stockholm (NFC)",
       "pt": "Atualização do firmware do Stockholm (NFC)",
       "vi": "Cập nhật firmware Stockholm (NFC)"
+    },
+    "Имя": {
+      "en": "Name",
+      "zh": "名称",
+      "ar": "الاسم",
+      "es": "Nombre",
+      "pt": "Nome",
+      "vi": "Tên"
+    },
+    "Сеть (MCC-MNC)": {
+      "en": "Network (MCC-MNC)",
+      "zh": "网络 (MCC-MNC)",
+      "ar": "الشبكة (MCC-MNC)",
+      "es": "Red (MCC-MNC)",
+      "pt": "Rede (MCC-MNC)",
+      "vi": "Mạng (MCC-MNC)"
+    },
+    "Оператор": {
+      "en": "Carrier",
+      "zh": "运营商",
+      "ar": "المشغّل",
+      "es": "Operador",
+      "pt": "Operadora",
+      "vi": "Nhà mạng"
+    },
+    "Статус сим-карты": {
+      "en": "SIM status",
+      "zh": "SIM 卡状态",
+      "ar": "حالة الشريحة",
+      "es": "Estado de la SIM",
+      "pt": "Estado do SIM",
+      "vi": "Trạng thái SIM"
+    },
+    "Блокировка оператора": {
+      "en": "Carrier lock",
+      "zh": "运营商锁",
+      "ar": "قفل المشغّل",
+      "es": "Bloqueo de operador",
+      "pt": "Bloqueio de operadora",
+      "vi": "Khóa nhà mạng"
+    },
+    "Заблокирован: телефон не принимает эту сим-карту": {
+      "en": "Locked: the phone does not accept this SIM",
+      "zh": "已锁定：手机不接受这张 SIM 卡",
+      "ar": "مقفل: الهاتف لا يقبل هذه الشريحة",
+      "es": "Bloqueado: el teléfono no acepta esta SIM",
+      "pt": "Bloqueado: o telefone não aceita este SIM",
+      "vi": "Đã khóa: điện thoại không chấp nhận SIM này"
+    },
+    "Готова": {
+      "en": "Ready",
+      "zh": "就绪",
+      "ar": "جاهزة",
+      "es": "Lista",
+      "pt": "Pronto",
+      "vi": "Sẵn sàng"
+    },
+    "Не готова": {
+      "en": "Not ready",
+      "zh": "未就绪",
+      "ar": "غير جاهزة",
+      "es": "No lista",
+      "pt": "Não está pronto",
+      "vi": "Chưa sẵn sàng"
+    },
+    "Нет сим-карты": {
+      "en": "No SIM",
+      "zh": "没有 SIM 卡",
+      "ar": "لا توجد شريحة",
+      "es": "Sin SIM",
+      "pt": "Sem SIM",
+      "vi": "Không có SIM"
+    },
+    "Заблокирована PIN-кодом": {
+      "en": "Locked by PIN",
+      "zh": "被 PIN 码锁定",
+      "ar": "مقفلة برمز PIN",
+      "es": "Bloqueada por PIN",
+      "pt": "Bloqueada por PIN",
+      "vi": "Bị khóa bằng PIN"
+    },
+    "Заблокирована PUK-кодом": {
+      "en": "Locked by PUK",
+      "zh": "被 PUK 码锁定",
+      "ar": "مقفلة برمز PUK",
+      "es": "Bloqueada por PUK",
+      "pt": "Bloqueada por PUK",
+      "vi": "Bị khóa bằng PUK"
+    },
+    "Заблокирована оператором": {
+      "en": "Locked by the operator",
+      "zh": "被运营商锁定",
+      "ar": "مقفلة من المشغّل",
+      "es": "Bloqueada por el operador",
+      "pt": "Bloqueada pela operadora",
+      "vi": "Bị khóa bởi nhà mạng"
+    },
+    "В чёрном списке": {
+      "en": "Blacklisted",
+      "zh": "已列入黑名单",
+      "ar": "في القائمة السوداء",
+      "es": "En lista negra",
+      "pt": "Na lista negra",
+      "vi": "Trong danh sách đen"
+    },
+    "Сбой памяти сим-карты": {
+      "en": "SIM memory failure",
+      "zh": "SIM 卡存储故障",
+      "ar": "خلل في ذاكرة الشريحة",
+      "es": "Fallo de memoria de la SIM",
+      "pt": "Falha de memória do SIM",
+      "vi": "Lỗi bộ nhớ SIM"
+    },
+    "EID не читается по USB: его нет ни в одном домене lockdown, а MobileGestalt закрыт с iOS 17.4.": {
+      "en": "EID is not readable over USB: no lockdown domain carries it, and MobileGestalt has been closed since iOS 17.4.",
+      "zh": "无法通过 USB 读取 EID：没有任何 lockdown 域提供它，且 MobileGestalt 自 iOS 17.4 起已关闭。",
+      "ar": "لا يمكن قراءة EID عبر USB: لا يوجد نطاق lockdown يحمله، وMobileGestalt مغلق منذ iOS 17.4.",
+      "es": "El EID no se puede leer por USB: ningún dominio de lockdown lo lleva y MobileGestalt está cerrado desde iOS 17.4.",
+      "pt": "O EID não pode ser lido por USB: nenhum domínio lockdown o traz e o MobileGestalt está fechado desde o iOS 17.4.",
+      "vi": "Không đọc được EID qua USB: không có miền lockdown nào chứa nó, và MobileGestalt đã đóng từ iOS 17.4."
+    },
+    "SEID не читается по USB: он принадлежит Secure Element и доступен только Apple Pay.": {
+      "en": "SEID is not readable over USB: it belongs to the Secure Element, which only Apple Pay is given.",
+      "zh": "无法通过 USB 读取 SEID：它属于安全元件，只有 Apple Pay 可以获得。",
+      "ar": "لا يمكن قراءة SEID عبر USB: إنه يخص عنصر الأمان ولا يصل إليه إلا Apple Pay.",
+      "es": "El SEID no se puede leer por USB: pertenece al elemento seguro y solo Apple Pay lo recibe.",
+      "pt": "O SEID não pode ser lido por USB: pertence ao elemento seguro e só o Apple Pay o recebe.",
+      "vi": "Không đọc được SEID qua USB: nó thuộc Secure Element và chỉ Apple Pay được cấp."
+    },
+    "Блокировка оператора не читается по USB: состояние активации есть только в CommCenter.": {
+      "en": "The carrier lock is not readable over USB: the activation policy lives only in CommCenter.",
+      "zh": "无法通过 USB 读取运营商锁：激活策略只存在于 CommCenter。",
+      "ar": "قفل المشغّل لا يُقرأ عبر USB: سياسة التنشيط موجودة في CommCenter فقط.",
+      "es": "El bloqueo de operador no se puede leer por USB: la política de activación solo existe en CommCenter.",
+      "pt": "O bloqueio de operadora não pode ser lido por USB: a política de ativação só existe no CommCenter.",
+      "vi": "Không đọc được khóa nhà mạng qua USB: chính sách kích hoạt chỉ có trong CommCenter."
     }
   }
 }

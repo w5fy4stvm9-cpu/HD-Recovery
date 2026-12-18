@@ -144,3 +144,173 @@ class TheWatcher(unittest.TestCase):
         details = self.studio.state()['device_details']
         self.assertEqual(details['state'], 'unavailable')
         self.assertIn('fields', details['message'])
+
+
+# A real ideviceinfo answer from a phone with a SIM: the carrier array prints as `Key[N]:` with
+# indented `0:` entries, and the ICCID, IMEI, MEID and MCC/MNC also appear at the top level.
+DUMP = '''ActivationState: Activated
+CarrierBundleInfoArray[1]: 
+ 0: 
+  CFBundleIdentifier: com.apple.Bell
+  CFBundleVersion: 73.0
+  IntegratedCircuitCardIdentity: 89012604123456789012
+  MCC: 602
+  MNC: 01
+  Slot: kOne
+CertID: 3840149528
+DeviceName: Hamedo iPhone
+IntegratedCircuitCardIdentity: 89012604123456789012
+InternationalMobileEquipmentIdentity: 353045111597868
+MobileEquipmentIdentifier: 353045111597868
+MobileSubscriberCountryCode: 602
+MobileSubscriberNetworkCode: 01
+ProductType: iPhone13,2
+ProductVersion: 27.2
+SIMStatus: kCTSIMSupportSIMStatusOperatorLocked
+SerialNumber: F17ABCDEFGHI
+'''
+
+
+class Cellular(unittest.TestCase):
+    """The About screen's cellular rows, read from the same single ideviceinfo answer."""
+
+    def setUp(self):
+        i18n.set_language('ru')
+
+    def read(self, out, rc=0, udid='a' * 40):
+        calls = []
+
+        def fake(args, env=None, timeout=60):
+            calls.append([str(a) for a in args])
+            if '-q' in calls[-1]:
+                return 0, ''
+            return rc, out
+
+        with patch.object(x, 'normal_id', return_value=udid), \
+             patch.object(x, 'tool', return_value=Path('ideviceinfo.exe')), \
+             patch.object(x.c, 'command', side_effect=fake):
+            return x.device_details('/engine'), calls
+
+    def test_the_carrier_array_is_read_from_its_own_block(self):
+        entries = x.carrier_bundles(DUMP)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]['CFBundleIdentifier'], 'com.apple.Bell')
+        self.assertEqual(entries[0]['CFBundleVersion'], '73.0')
+
+    def test_the_array_block_ends_at_the_next_top_level_key(self):
+        entry = x.carrier_bundles(DUMP)[0]
+        self.assertNotIn('CertID', entry)
+        self.assertNotIn('DeviceName', entry)
+
+    def test_an_answer_without_the_array_has_no_entries(self):
+        self.assertEqual(x.carrier_bundles('DeviceName: Hamedo iPhone'), [])
+        self.assertEqual(x.carrier_bundles(''), [])
+
+    def test_an_entry_without_a_bundle_identifier_is_dropped(self):
+        text = 'CarrierBundleInfoArray[1]: \n 0: \n  CFBundleVersion: 73.0\nCertID: 1\n'
+        self.assertEqual(x.carrier_bundles(text), [])
+
+    def test_the_carrier_row_reads_like_the_about_screen(self):
+        self.assertEqual(x.carrier_label({'CFBundleIdentifier': 'com.apple.Bell',
+                                          'CFBundleVersion': '73.0'}), 'Bell 73.0')
+        self.assertEqual(x.carrier_label({'CFBundleIdentifier': 'com.apple.Bell'}), 'Bell')
+        self.assertEqual(x.carrier_label({}), '')
+
+    def test_the_cellular_rows_come_from_the_same_answer(self):
+        out, calls = self.read(DUMP)
+        fields = out['fields']
+        self.assertEqual(fields['iccid'], '89012604123456789012')
+        self.assertEqual(fields['meid'], '353045111597868')
+        self.assertEqual(fields['network'], '602-01')
+        self.assertEqual(fields['carrier'], 'Bell 73.0')
+        self.assertEqual(fields['carrier_id'], 'com.apple.Bell')
+        # Still one call for the whole record: the array rides in the same answer.
+        self.assertEqual(sum(1 for call in calls if '-q' not in call), 1)
+
+    def test_a_locked_sim_fills_the_carrier_lock_row(self):
+        out, _ = self.read(DUMP)
+        self.assertEqual(out['fields']['sim_status_code'], 'kCTSIMSupportSIMStatusOperatorLocked')
+        self.assertEqual(out['fields']['carrier_lock'], x.t('Заблокирован: телефон не принимает эту сим-карту'))
+
+    def test_a_ready_sim_does_not_claim_the_device_is_unlocked(self):
+        # A reported iPhone SE printed Ready while its own About screen said SIM locked, so the
+        # lock row stays closed and the reason is shown instead of an invented "unlocked".
+        out, _ = self.read(DUMP.replace('kCTSIMSupportSIMStatusOperatorLocked', 'kCTSIMSupportSIMStatusReady'))
+        self.assertNotIn('carrier_lock', out['fields'])
+        self.assertEqual(out['fields']['sim_status'], x.t('Готова'))
+        self.assertIn('carrier_lock', out['closed'])
+
+    def test_an_unknown_sim_constant_is_printed_as_the_phone_printed_it(self):
+        self.assertEqual(x.sim_state('kCTSIMSupportSIMStatusDetermining'),
+                         ('kCTSIMSupportSIMStatusDetermining', ''))
+        self.assertEqual(x.sim_state(''), ('', ''))
+
+    def test_every_closed_row_carries_its_reason(self):
+        out, _ = self.read(DUMP)
+        for key in ('eid', 'seid', 'carrier_lock'):
+            self.assertTrue(out['closed'][key].strip(), key)
+        self.assertIn('MobileGestalt', out['closed']['eid'])
+        self.assertIn('CommCenter', out['closed']['carrier_lock'])
+
+    def test_a_phone_with_no_sim_has_no_cellular_rows(self):
+        out, _ = self.read('DeviceName: Hamedo iPhone\nProductType: iPhone13,2\n')
+        for key in ('iccid', 'iccid2', 'meid', 'imei2', 'network', 'carrier', 'sim_status'):
+            self.assertNotIn(key, out['fields'], key)
+        # The rows this program cannot read are still named, whatever the phone carries.
+        self.assertIn('eid', out['closed'])
+
+    def test_a_second_imei_is_shown_only_when_the_phone_reports_one(self):
+        out, _ = self.read(DUMP + 'InternationalMobileEquipmentIdentity2: 353045111599999\n')
+        self.assertEqual(out['fields']['imei2'], '353045111599999')
+        plain, _ = self.read(DUMP)
+        self.assertNotIn('imei2', plain['fields'])
+
+    def test_the_optional_rows_are_named_so_a_read_is_not_called_partial(self):
+        # A single-SIM phone has no second IMEI and no second ICCID; neither absence is a
+        # reading the phone withheld, so neither may turn the card into a partial read.
+        for key in ('iccid', 'iccid2', 'meid', 'imei2', 'network', 'carrier', 'carrier_lock'):
+            self.assertIn(key, x.OPTIONAL_KEYS)
+
+
+class HardwareAddresses(unittest.TestCase):
+    """The addresses print in the casing the phone's About screen uses."""
+
+    def setUp(self):
+        i18n.set_language('ru')
+
+    def read(self, out, rc=0, udid='a' * 40):
+        def fake(args, env=None, timeout=60):
+            return (0, '') if '-q' in [str(a) for a in args] else (rc, out)
+        with patch.object(x, 'normal_id', return_value=udid), \
+             patch.object(x, 'tool', return_value=Path('ideviceinfo.exe')), \
+             patch.object(x.c, 'command', side_effect=fake):
+            return x.device_details('/engine')
+
+    def test_the_addresses_are_upper_case(self):
+        # ideviceinfo prints the bytes in lower case; the phone shows them in upper case.
+        out = self.read('WiFiAddress: c4:61:8b:34:3c:c0\nBluetoothAddress: fc:66:cf:18:66:b7\n')
+        self.assertEqual(out['fields']['wifi'], 'C4:61:8B:34:3C:C0')
+        self.assertEqual(out['fields']['bluetooth'], 'FC:66:CF:18:66:B7')
+
+    def test_an_address_the_phone_does_not_report_stays_empty(self):
+        out = self.read('DeviceName: iPhone\n')
+        self.assertEqual(out['fields']['wifi'], '')
+        self.assertEqual(c.mac(''), '')
+        self.assertEqual(c.mac(None), '')
+
+
+    def test_the_slot_kind_is_read_from_the_phones_own_keys(self):
+        # IMEI 2 and ICCID 2 belong to slot 2; the phone says whether that slot is the eSIM.
+        out = self.read(DUMP + 'SIM1IsEmbedded: false\nSIM2IsEmbedded: true\n')
+        self.assertEqual(out['fields']['sim1'], 'physical')
+        self.assertEqual(out['fields']['sim2'], 'esim')
+
+    def test_a_phone_that_does_not_say_keeps_the_slot_and_claims_no_kind(self):
+        out = self.read(DUMP)
+        self.assertNotIn('sim1', out['fields'])
+        self.assertNotIn('sim2', out['fields'])
+
+    def test_a_slot_kind_is_not_a_partial_read(self):
+        out = self.read(DUMP)
+        for key in ('sim1', 'sim2'):
+            self.assertIn(key, x.OPTIONAL_KEYS)

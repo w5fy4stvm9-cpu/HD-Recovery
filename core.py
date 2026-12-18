@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import tss
 from i18n import t
 
-VERSION='1.21.1'
+VERSION='1.22.0'
 # The one place the official release repository is written down. Everything that builds a
 # release URL or checks a checksum file reads it from here, so a second copy cannot drift.
 OFFICIAL_REPO='w5fy4stvm9-cpu/HD-Recovery'
@@ -119,6 +119,15 @@ def sha(p):
     with Path(p).open('rb') as f:
         for chunk in iter(lambda:f.read(1024*1024),b''): h.update(chunk)
     return h.hexdigest()
+
+def mac(value):
+    """A hardware address in the casing the phone shows it in: FC:66:CF:18:66:B7.
+
+    The About screen prints the Wi-Fi and Bluetooth addresses in upper case and ideviceinfo
+    prints the same bytes in lower case, so one field would otherwise appear in two casings
+    depending on where it was read or which page printed it.
+    """
+    return str(value or '').strip().upper()
 
 def read_bytes(path):
     p=Path(path); require(p.is_file(),t('Файл журнала не найден.'))

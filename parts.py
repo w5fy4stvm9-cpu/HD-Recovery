@@ -25,6 +25,8 @@ state of the phone, and the page says so instead of showing an empty table.
 import json
 import os
 import plistlib
+
+import core as c
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -111,7 +113,8 @@ def parse(output):
     for _part, key in PARTS:
         value = answer.get(key)
         if isinstance(value, str) and value.strip():
-            values[key] = value.strip()
+            # The addresses are the phone's own, in the casing its About screen shows.
+            values[key] = c.mac(value) if key in ('WiFiAddress', 'BluetoothAddress') else value.strip()
     return values
 
 

@@ -1647,7 +1647,10 @@ class Studio:
             chip=named.get('name','') or ''
             # The cycle count is not a field the engine reports at all, so it can never be
             # filled: counting it as a field the phone withheld made every read look partial.
-            reportable={key:value for key,value in fields.items() if key!='cycles'}
+            # The cellular rows are optional by hardware: a single-SIM phone has no second IMEI
+            # and a phone with no SIM has no ICCID, so their absence is not a partial read.
+            reportable={key:value for key,value in fields.items()
+                        if key not in ('cycles',)+x.OPTIONAL_KEYS}
             filled=sum(1 for value in reportable.values() if value)
             card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
                   'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip}
