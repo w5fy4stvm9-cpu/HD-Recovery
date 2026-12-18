@@ -204,4 +204,74 @@ class TestTheStudio(unittest.TestCase):
             answer = self.studio.arduino_ports()
         self.assertEqual(answer['ports'][0]['name'], 'COM7')
         self.assertEqual(len(answer['models']), 5)
+        self.assertEqual([chip['key'] for chip in answer['chips']], ['a5', 'a12', 'a12x', 'a12z', 'a13'])
+        self.assertEqual(answer['chip'], 'a5')
         self.assertEqual(answer['baud'], 9600)
+
+    def test_a_chip_this_sketch_cannot_pwn_is_refused_before_anything_opens(self):
+        for key in ('a12', 'a12x', 'a12z', 'a13'):
+            answer = self.studio.arduino_start('COM7', 'ipad3', 'arduino', key)
+            self.assertFalse(answer['ok'], key)
+            self.assertIn(a.BY_CHIP[key]['label'], answer['error'], key)
+            self.assertIn('A11', answer['error'], key)
+        self.assertEqual(self.studio.arduino_state()['state'], 'idle')
+
+    def test_the_same_chip_is_not_refused_when_a_pico_is_the_board(self):
+        with mock.patch.object(type(self.studio), '_pico_worker', lambda *args: None):
+            answer = self.studio.arduino_start('COM7', 'ipad3', 'pico2', 'a13')
+        self.assertTrue(answer['ok'], answer)
+        self.assertEqual(self.studio.arduino_state()['chip'], 'a13')
+
+    def test_a5_still_starts_the_sketch_as_before(self):
+        with mock.patch.object(type(self.studio), '_arduino_worker', lambda *args: None):
+            answer = self.studio.arduino_start('COM7', 'ipad3', 'arduino', 'a5')
+        self.assertTrue(answer['ok'], answer)
+        self.assertEqual(self.studio.arduino_state()['chip'], 'a5')
+
+
+class TestChips(unittest.TestCase):
+    """The chip list: the five he named, and the one this board can actually pwn."""
+
+    def test_the_five_chips_are_the_ones_he_named_and_in_his_order(self):
+        self.assertEqual([chip['key'] for chip in a.CHIPS], ['a5', 'a12', 'a12x', 'a12z', 'a13'])
+        self.assertEqual([chip['label'] for chip in a.CHIPS], ['A5', 'A12', 'A12X', 'A12Z', 'A13'])
+
+    def test_each_chip_carries_the_cpid_the_chip_table_gives_it(self):
+        # theapplewiki CHIP tag table, the same source chip_names.json cites for 0x8020 and 0x8030.
+        by_key = {chip['key']: chip['cpids'] for chip in a.CHIPS}
+        self.assertEqual(by_key['a5'], '0x8940 / 0x8942 / 0x8945')
+        self.assertEqual(by_key['a12'], '0x8020')
+        self.assertEqual(by_key['a12x'], '0x8027')
+        self.assertEqual(by_key['a12z'], '0x8027')
+        self.assertEqual(by_key['a13'], '0x8030')
+
+    def test_only_a5_is_marked_as_this_sketchs_own(self):
+        self.assertEqual([chip['key'] for chip in a.CHIPS if chip['sketch']], ['a5'])
+
+    def test_every_other_chip_says_where_checkm8_stops_and_what_the_route_is(self):
+        for chip in a.CHIPS:
+            if chip['sketch']:
+                continue
+            self.assertIn('A11', chip['note'], chip['key'])
+            self.assertIn(chip['label'], chip['note'], chip['key'])
+            self.assertIn('usbliter8', chip['note'], chip['key'])
+        self.assertIn('T8030', a.BY_CHIP['a13']['note'])
+        self.assertIn('usbliter8_A12X-A12Z', a.BY_CHIP['a12x']['note'])
+        self.assertIn('usbliter8_A12X-A12Z', a.BY_CHIP['a12z']['note'])
+
+    def test_every_chip_sentence_is_in_the_catalogue_in_every_language(self):
+        import json
+        import core as c
+        catalog = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))
+        codes = [entry['code'] for entry in catalog['languages']
+                 if entry['code'] != catalog['source_language']]
+        for chip in a.CHIPS:
+            values = catalog['strings'].get(chip['note'])
+            self.assertIsNotNone(values, chip['note'][:60])
+            for code in codes:
+                self.assertTrue(str(values.get(code, '')).strip(), f'{chip["key"]}: {code}')
+
+    def test_a_key_that_is_not_a_chip_falls_back_to_a5(self):
+        self.assertEqual(a.chip('a13')['label'], 'A13')
+        self.assertEqual(a.chip('')['key'], 'a5')
+        self.assertEqual(a.chip('a7')['key'], 'a5')

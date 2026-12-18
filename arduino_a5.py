@@ -30,6 +30,26 @@ return. (cores/arduino/Stream.cpp, `Stream::readString()`, arduino/ArduinoCore-a
 
 The sketch never touches DTR or RTS: it resets the phone itself with `digitalWrite(6, ...)`. So
 opening the port must not pulse them, which is the rule this program already follows.
+
+Chips the route covers, and the ones it does not. He asked for A12, A12X, A12Z and A13 to sit in
+the same list as A5, and the list says for each one what this board does with it, because the
+alternative is a choice that produces nothing and explains nothing:
+
+  * checkm8 stops at A11. axi0mX's own dispatch table (`all_exploit_configs` in
+    ipwndfu/checkm8.py) carries a configuration for CPIDs 0x8947 (A5), 0x8950 (A6), 0x8955
+    (A6X), 0x8960 (A7), 0x8002, 0x8004, 0x8010 (A10), 0x8011 (A10X) and 0x8015 (A11). There is
+    no entry for 0x8020 (A12), 0x8027 (A12X and A12Z) or 0x8030 (A13), which are the numbers
+    the CHIP tag table gives those three (theapplewiki.com/wiki/CHIP, and chip_names.json here).
+  * This sketch is narrower than checkm8: its five model strings are A5 devices and its CPIDs are
+    0x8940, 0x8942 and 0x8945 only. So A6 through A11 are checkm8's range but not this sketch's.
+  * The route for A12 and later in this program is the Pico in picoboard.py, not this board. The
+    firmware's own strings set the limits it has: the RP2040 image prints "WARNING: T8030 is not
+    currently supported with RP2040" and "you shall better switch to RP2350" (read out of
+    usbliter8.pico.uf2), so A13 is an RP2350 board, and A12X and A12Z have a separate build of
+    their own (usbliter8_A12X-A12Z in his exploit folder) rather than the A12 one.
+
+So the page offers the five chips, and the four that this sketch cannot touch say so in one line
+instead of sending a model name the sketch would match against nothing.
 """
 import time
 
@@ -48,6 +68,26 @@ MODELS = (
 )
 
 BY_KEY = {model['key']: model for model in MODELS}
+
+# The five chips in the page's list, in the order he named them. `sketch` is the only field the
+# program acts on: it is true for the one chip this board can actually pwn, and false for the
+# rest, whose line on the page names the route that does exist. The sentences are catalogue keys
+# (Russian source, like every other string); each one names its own chip, so the page can carry it
+# as a plain key that a language switch re-reads.
+CHIPS = (
+    {'key': 'a5', 'label': 'A5', 'cpids': '0x8940 / 0x8942 / 0x8945', 'sketch': True,
+     'note': 'A5: этот скетч и есть маршрут, checkm8 для A5 и A5X. Выберите модель телефона и нажмите «Начать».'},
+    {'key': 'a12', 'label': 'A12', 'cpids': '0x8020', 'sketch': False,
+     'note': 'checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12 и плата не получит ничего. Маршрут для A12 на этой странице: Pico 2 на RP2350 с прошивкой usbliter8.'},
+    {'key': 'a12x', 'label': 'A12X', 'cpids': '0x8027', 'sketch': False,
+     'note': 'checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12X и плата не получит ничего. Для A12X и A12Z нужна отдельная сборка usbliter8 (usbliter8_A12X-A12Z) на Pico 2 с RP2350.'},
+    {'key': 'a12z', 'label': 'A12Z', 'cpids': '0x8027', 'sketch': False,
+     'note': 'checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12Z и плата не получит ничего. Для A12X и A12Z нужна отдельная сборка usbliter8 (usbliter8_A12X-A12Z) на Pico 2 с RP2350.'},
+    {'key': 'a13', 'label': 'A13', 'cpids': '0x8030', 'sketch': False,
+     'note': 'checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A13 и плата не получит ничего. Маршрут для A13 на этой странице: Pico 2 на RP2350 с usbliter8, потому что прошивка для RP2040 сама пишет, что T8030 на ней не поддерживается.'},
+)
+BY_CHIP = {chip['key']: chip for chip in CHIPS}
+DEFAULT_CHIP = 'a5'
 
 # The sketch's own lines, character for character.
 WAIT_LINE = 'Please wait flashing checkm8..'
@@ -265,3 +305,14 @@ def models():
     """The five models the sketch knows, for the page's list."""
     return [{'key': model['key'], 'label': model['label'], 'cpid': model['cpid'],
              'send': model['send']} for model in MODELS]
+
+
+def chips():
+    """The five chips the page lists, with the sentence that says what this board does with each."""
+    return [{'key': chip['key'], 'label': chip['label'], 'cpids': chip['cpids'],
+             'sketch': chip['sketch'], 'note': chip['note']} for chip in CHIPS]
+
+
+def chip(key):
+    """One chip by key, falling back to the default so an older caller keeps working."""
+    return BY_CHIP.get(str(key or DEFAULT_CHIP).strip() or DEFAULT_CHIP, BY_CHIP[DEFAULT_CHIP])
