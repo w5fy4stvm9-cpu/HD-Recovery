@@ -129,13 +129,17 @@ function Write-Result {
         'reboot=' + $Reboot.ToString().ToLowerInvariant(),
         'device=' + $DeviceSeen
     )
+    # UTF-8 without a byte order mark: the installer reads this file back, and a BOM in
+    # front of the first key would hide 'code=' from it.
+    $text = ($lines -join "`r`n") + "`r`n"
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
     foreach ($target in @($ResultPath, (Join-Path $env:TEMP 'hd-recovery-apple-drivers-result.txt'))) {
         try {
             $parent = Split-Path -Parent $target
             if ($parent -and -not (Test-Path -LiteralPath $parent)) {
                 New-Item -ItemType Directory -Path $parent -Force -ErrorAction Stop | Out-Null
             }
-            Set-Content -LiteralPath $target -Value $lines -Encoding UTF8 -ErrorAction Stop
+            [System.IO.File]::WriteAllText($target, $text, $utf8)
         } catch {
             Write-Log ('could not write ' + $target + ': ' + $_.Exception.Message)
         }
