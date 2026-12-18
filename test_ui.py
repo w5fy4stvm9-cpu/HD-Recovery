@@ -74,10 +74,13 @@ with sync_playwright() as pw:
     assert not _violations, 'CSP violations while the page loads: '+repr(_violations[:3])
     _strict.context.close()
     p=browser.new_context(viewport={'width':1400,'height':900},bypass_csp=True).new_page(); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export,'browse':s.browse,'boot_attach':s.boot_attach,'boot_state':s.boot_state,'boot_clear':s.boot_clear,'boot_watch':s.boot_watch,'serial_connect':s.serial_connect,'serial_disconnect':s.serial_disconnect,'nand_lookup':s.nand_lookup,'nand_suggest':s.nand_suggest}
+    # The real bridge is the Studio object itself (js_api=api), so the stub mirrors it rather
+    # than a hand-written list that goes stale the moment a page is added.
+    bridge=[n for n in dir(s) if not n.startswith('_') and callable(getattr(s,n))]
+    methods={n:getattr(s,n) for n in bridge}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
-    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export','browse','boot_attach','boot_state','boot_clear','boot_watch','serial_connect','serial_disconnect','nand_lookup','nand_suggest'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:Object.fromEntries("+__import__('json').dumps(bridge)+".map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     # With no prepared engine the device line names the engine, not the cable, so the idle
     # text is one of two honest sentences and never a claim about USB on its own.
     p.wait_for_function("['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
