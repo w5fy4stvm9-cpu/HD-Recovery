@@ -1,3 +1,30 @@
+## 1.23.0 - December 19, 2026
+
+The engine is checked for the tools this build spawns, not only for the version it answers,
+and every sentence the log cards show is read in the language the technician chose.
+
+- Fixed: the service watch and the log pane offered a log with no log reader behind it on a
+  machine whose engine came from the 1.13.0 payload. That payload carried no
+  `idevicesyslog.exe` and no `iboot_console.exe`, and it answers the same version check as
+  the current one, so nothing ever replaced it: `--version` was the only question the app
+  asked. Preparing the engine now downloads the payload again when a tool this build spawns
+  is missing, and names the tool when it cannot.
+- The payload's contents are named once, in `engine/payload.txt`. The engine build stages
+  exactly that list and proves every executable in the zip runs with no MSYS2 on the path;
+  the app asks a folder on disk whether those tools are there; a test fails when the code
+  spawns a tool the list does not name.
+- Fixed: the service watch card printed its explanation in Russian in every language,
+  because the sentence was a literal in `servicewatch.py`. Thirty-nine strings the program
+  handed the page without a lookup are catalogue keys now, with translations in all seven
+  languages: the log pane's fourteen (locked phone, trust prompt, no phone, older than iOS 9,
+  refused service, silent service, unreadable data, start, streaming, ended, stopped, and a
+  failure to start the tool), the three panic-format notes, the console's port note, the
+  command table's ten summaries, the "already running" box, the NAND and serial refusals, the
+  engine's own repair messages, and the sensor table's iBoot note.
+- New: a test fails the build when a Russian literal or an English sentence sits in a runtime
+  module outside the catalogue, so the next one fails in CI instead of in a screenshot. The
+  sentence checks walk every module in the app, not the six they used to name.
+
 ## 1.22.0 - December 18, 2026
 
 The device details page carries the cellular rows the phone's own About screen shows, and says

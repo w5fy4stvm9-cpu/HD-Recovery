@@ -20,6 +20,8 @@ never as agreement.
 """
 import re
 
+from i18n import t
+
 import devicenames
 import devicetable
 import ibootref
@@ -184,11 +186,11 @@ def read(text):
     if fmt == 'ios':
         parsed = panicread.with_summary(panicread.read_text(text))
         return {'format': 'ios', 'iboot': None, 'ios': parsed,
-                'note': 'iOS panic: the kernel was running when this was printed.'}
+                'note': t('Паника iOS: на момент этой строки ядро работало.')}
     if fmt == 'neither':
         return {'format': 'neither', 'iboot': None, 'ios': None,
-                'note': 'This log is neither an iBoot panic nor an iOS panic: it carries no '
-                        '"iBoot Panic" head and no "panic(cpu ...)" line. Nothing is read from it.'}
+                'note': t('Этот журнал не паника iBoot и не паника iOS: в нём нет ни заголовка '
+                          '«iBoot Panic», ни строки «panic(cpu ...)». Из него ничего не читается.')}
     values = identifiers(text)
     code = ibootref.code_from_text(text)
     board = values.get('Board')
@@ -199,8 +201,8 @@ def read(text):
     head = IBOOT_HEAD.search(text)
     return {
         'format': 'iboot',
-        'note': 'iBoot panic: the bootloader printed this before iOS started, so there is no '
-                'kernel, no panic string and no kext list in it.',
+        'note': t('Паника iBoot: загрузчик напечатал это до запуска iOS, поэтому здесь нет ни '
+                  'ядра, ни строки паники, ни списка kext.'),
         'iboot': {
             'signature': head.group(1) if head and head.group(1) else None,
             'code_dec': code,

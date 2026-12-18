@@ -11,6 +11,11 @@ The same omission had already cost `device_names.json`, `device_ids.json`,
 `iboot_panic_reference.json` out of the shipped exe too, where those pages answered
 as if the record held nothing.
 
+The engine payload has its own list for the same reason, `engine/payload.txt`: the tools the
+app spawns from the downloaded engine, read by the engine build and by `core.engine_missing()`.
+It is registered here too, so a build that forgets to put it inside the exe fails the self-test
+instead of failing a card.
+
 So the list lives here, once, as (folder inside the bundle, file on disk):
 
   * `selftest.py` walks it inside the running exe, so a file that did not ship fails
@@ -69,6 +74,9 @@ def files():
         ('data', nand.DATA),
         ('data', panicref.DATA),
         ('data', panicref.CORRECTIONS),
+        # The payload's contents, so a downloaded engine can be checked for the tools the code
+        # spawns instead of only for the version it answers.
+        ('engine', c.ENGINE_MANIFEST),
     )
 
 

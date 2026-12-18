@@ -18,9 +18,13 @@ import time
 from pathlib import Path
 
 import core as c
+from i18n import t
 
 TOOL = 'idevicesyslog.exe'
 MAX_LINES = 400
+
+# The sentence this card says when the engine has no log reader is core.LOG_TOOL_MISSING, so the
+# service watch and the live log say the same thing, in the language the technician chose.
 
 # What is worth keeping out of a system log that prints hundreds of lines a second. Each is the
 # phone's own word for a service being opened, refused or answered, not a guess about the
@@ -66,7 +70,7 @@ class Watch:
             tool = Path(engine_dir or '') / 'deps' / 'bin' / TOOL
             if not tool.is_file():
                 self._state = 'unavailable'
-                self._reason = 'idevicesyslog.exe нет в движке: смотреть журнал телефона нечем.'
+                self._reason = t(c.LOG_TOOL_MISSING)
                 return {'ok': False, 'error': self._reason}
             logs = self._root / 'logs'
             logs.mkdir(parents=True, exist_ok=True)

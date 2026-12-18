@@ -15226,6 +15226,262 @@
       "es": "El bloqueo de operador no se puede leer por USB: la política de activación solo existe en CommCenter.",
       "pt": "O bloqueio de operadora não pode ser lido por USB: a política de ativação só existe no CommCenter.",
       "vi": "Không đọc được khóa nhà mạng qua USB: chính sách kích hoạt chỉ có trong CommCenter."
+    },
+    "Телефон заблокирован. Разблокируйте его, и журнал продолжится сам.": {
+      "en": "The phone is locked. Unlock it and the log continues on its own.",
+      "zh": "手机已锁定。解锁后日志会自行继续。",
+      "ar": "الهاتف مقفل. افتح القفل وسيستمر السجل من تلقاء نفسه.",
+      "es": "El teléfono está bloqueado. Desbloquéalo y el registro continúa solo.",
+      "pt": "O telefone está bloqueado. Desbloqueie-o e o registo continua sozinho.",
+      "vi": "Điện thoại đang khoá. Mở khoá và nhật ký sẽ tự tiếp tục."
+    },
+    "Ни один телефон не ответил по USB. Подключите включённый разблокированный телефон или подтвердите запрос доверия.": {
+      "en": "No phone answered on USB. Connect a booted, unlocked phone, or accept the trust prompt.",
+      "zh": "USB 上没有手机回应。请连接已开机并解锁的手机，或确认信任提示。",
+      "ar": "لا يوجد هاتف يرد على USB. وصّل هاتفًا يعمل وغير مقفل، أو اقبل طلب الثقة.",
+      "es": "Ningún teléfono respondió por USB. Conecta un teléfono encendido y desbloqueado, o acepta el aviso de confianza.",
+      "pt": "Nenhum telefone respondeu por USB. Ligue um telefone ligado e desbloqueado, ou aceite o pedido de confiança.",
+      "vi": "Không có điện thoại nào trả lời qua USB. Hãy kết nối điện thoại đã bật và mở khoá, hoặc chấp nhận yêu cầu tin cậy."
+    },
+    "Этого телефона больше нет на USB.": {
+      "en": "That phone is no longer on USB.",
+      "zh": "那部手机已不在 USB 上。",
+      "ar": "هذا الهاتف لم يعد على USB.",
+      "es": "Ese teléfono ya no está en USB.",
+      "pt": "Esse telefone já não está no USB.",
+      "vi": "Điện thoại đó không còn trên USB nữa."
+    },
+    "Телефон старше iOS 9, поэтому журнала os_trace у него нет.": {
+      "en": "This phone is older than iOS 9, so it has no os_trace relay.",
+      "zh": "这部手机早于 iOS 9，因此没有 os_trace 中继。",
+      "ar": "هذا الهاتف أقدم من iOS 9، لذلك لا يوفّر os_trace.",
+      "es": "Este teléfono es anterior a iOS 9, así que no tiene el relé os_trace.",
+      "pt": "Este telefone é anterior ao iOS 9, por isso não tem o relay os_trace.",
+      "vi": "Điện thoại này cũ hơn iOS 9 nên không có os_trace."
+    },
+    "Телефон отказал в службе журнала. Так бывает, когда телефон заблокирован или не доверяет этому компьютеру.": {
+      "en": "The phone refused the log service. A locked phone or a phone that has not trusted this computer does that.",
+      "zh": "手机拒绝了日志服务。已锁定或未信任此电脑的手机都会这样。",
+      "ar": "رفض الهاتف خدمة السجل. يفعل ذلك الهاتف المقفل أو الذي لا يثق بهذا الحاسوب.",
+      "es": "El teléfono rechazó el servicio de registro. Lo hace un teléfono bloqueado o que no confía en este ordenador.",
+      "pt": "O telefone recusou o serviço de registo. Um telefone bloqueado ou que não confia neste computador faz isso.",
+      "vi": "Điện thoại từ chối dịch vụ nhật ký. Điện thoại đang khoá hoặc chưa tin máy tính này sẽ như vậy."
+    },
+    "Служба журнала запустилась, но телефон ничего не прислал.": {
+      "en": "The log service started but the phone sent nothing.",
+      "zh": "日志服务已启动，但手机没有发送任何内容。",
+      "ar": "بدأت خدمة السجل لكن الهاتف لم يرسل شيئًا.",
+      "es": "El servicio de registro se inició pero el teléfono no envió nada.",
+      "pt": "O serviço de registo iniciou mas o telefone não enviou nada.",
+      "vi": "Dịch vụ nhật ký đã chạy nhưng điện thoại không gửi gì."
+    },
+    "Телефон прислал данные журнала, которые эта сборка не смогла прочитать. Ниже то, что дошло.": {
+      "en": "The phone sent log data this build could not read. The lines below are what did arrive.",
+      "zh": "手机发送的日志数据本版本无法读取。下面是实际到达的行。",
+      "ar": "أرسل الهاتف بيانات سجل لم تستطع هذه النسخة قراءتها. الأسطر أدناه هي ما وصل فعلًا.",
+      "es": "El teléfono envió datos de registro que esta versión no pudo leer. Las líneas de abajo son lo que llegó.",
+      "pt": "O telefone enviou dados de registo que esta versão não conseguiu ler. As linhas abaixo são o que chegou.",
+      "vi": "Điện thoại gửi dữ liệu nhật ký mà bản này không đọc được. Các dòng bên dưới là những gì đã đến."
+    },
+    "Журнал у телефона запрошен. Пока ничего не пришло.": {
+      "en": "Asked the phone for its log. Nothing has arrived yet.",
+      "zh": "已向手机请求日志。目前还没有内容到达。",
+      "ar": "طُلب السجل من الهاتف. لم يصل شيء بعد.",
+      "es": "Se pidió el registro al teléfono. Todavía no ha llegado nada.",
+      "pt": "Pedimos o registo ao telefone. Ainda não chegou nada.",
+      "vi": "Đã yêu cầu nhật ký từ điện thoại. Chưa có gì đến."
+    },
+    "Телефон присылает свой журнал.": {
+      "en": "The phone is sending its log.",
+      "zh": "手机正在发送日志。",
+      "ar": "الهاتف يرسل سجله.",
+      "es": "El teléfono está enviando su registro.",
+      "pt": "O telefone está a enviar o seu registo.",
+      "vi": "Điện thoại đang gửi nhật ký."
+    },
+    "Журнал остановился сам (код {code}). Так бывает, когда телефон перезагрузился или его отключили.": {
+      "en": "The log stopped on its own (exit {code}). A phone that rebooted or was unplugged does that.",
+      "zh": "日志自行停止（退出码 {code}）。手机重启或被拔出时会这样。",
+      "ar": "توقف السجل من تلقاء نفسه (رمز {code}). يحدث ذلك إذا أُعيد تشغيل الهاتف أو فُصل.",
+      "es": "El registro se detuvo solo (salida {code}). Pasa cuando el teléfono se reinicia o se desconecta.",
+      "pt": "O registo parou sozinho (saída {code}). Acontece quando o telefone reinicia ou é desligado.",
+      "vi": "Nhật ký tự dừng (mã {code}). Điện thoại khởi động lại hoặc bị rút ra sẽ như vậy."
+    },
+    "Журнал остановлен (код {code}).": {
+      "en": "The log has stopped (exit {code}).",
+      "zh": "日志已停止（退出码 {code}）。",
+      "ar": "توقف السجل (رمز {code}).",
+      "es": "El registro se ha detenido (salida {code}).",
+      "pt": "O registo parou (saída {code}).",
+      "vi": "Nhật ký đã dừng (mã {code})."
+    },
+    "Остановлено.": {
+      "en": "Stopped.",
+      "zh": "已停止。",
+      "ar": "متوقف.",
+      "es": "Detenido.",
+      "pt": "Parado.",
+      "vi": "Đã dừng."
+    },
+    "Не удалось запустить средство чтения журнала: {error}": {
+      "en": "The log reader could not be started: {error}",
+      "zh": "无法启动日志读取器：{error}",
+      "ar": "تعذّر تشغيل قارئ السجل: {error}",
+      "es": "No se pudo iniciar el lector de registro: {error}",
+      "pt": "Não foi possível iniciar o leitor de registo: {error}",
+      "vi": "Không khởi động được trình đọc nhật ký: {error}"
+    },
+    "В движке нет средства чтения журнала (idevicesyslog.exe). Нажмите «Подготовить движок», чтобы скачать движок заново.": {
+      "en": "The engine has no log reader (idevicesyslog.exe). Press \"Prepare engine\" to download the engine again.",
+      "zh": "引擎中没有日志读取器（idevicesyslog.exe）。按「准备引擎」重新下载引擎。",
+      "ar": "لا يوجد في المحرك قارئ للسجل (idevicesyslog.exe). اضغط «تهيئة المحرك» لتنزيل المحرك من جديد.",
+      "es": "El motor no tiene lector de registro (idevicesyslog.exe). Pulse «Preparar motor» para descargar el motor de nuevo.",
+      "pt": "O motor não tem leitor de registo (idevicesyslog.exe). Pressione «Preparar motor» para transferir o motor de novo.",
+      "vi": "Động cơ không có trình đọc nhật ký (idevicesyslog.exe). Nhấn «Chuẩn bị động cơ» để tải lại động cơ."
+    },
+    "IPSW: {done} / {total} ГиБ": {
+      "en": "IPSW: {done} / {total} GiB",
+      "zh": "IPSW：{done} / {total} GiB",
+      "ar": "IPSW: {done} / {total} GiB",
+      "es": "IPSW: {done} / {total} GiB",
+      "pt": "IPSW: {done} / {total} GiB",
+      "vi": "IPSW: {done} / {total} GiB"
+    },
+    "Порт не открылся.": {
+      "en": "The port did not open.",
+      "zh": "端口没有打开。",
+      "ar": "لم يُفتح المنفذ.",
+      "es": "El puerto no se abrió.",
+      "pt": "A porta não abriu.",
+      "vi": "Cổng không mở."
+    },
+    "Чтение кода остановилось на ошибке: {error}": {
+      "en": "Reading the code stopped on an error: {error}",
+      "zh": "读取代码时因错误停止：{error}",
+      "ar": "توقف قراءة الرمز عند خطأ: {error}",
+      "es": "La lectura del código se detuvo en un error: {error}",
+      "pt": "A leitura do código parou num erro: {error}",
+      "vi": "Việc đọc mã dừng lại ở lỗi: {error}"
+    },
+    "Движок обновлён: файлов {n}.": {
+      "en": "Engine updated: {n} files.",
+      "zh": "引擎已更新：{n} 个文件。",
+      "ar": "تم تحديث المحرك: {n} ملفًا.",
+      "es": "Motor actualizado: {n} archivos.",
+      "pt": "Motor atualizado: {n} ficheiros.",
+      "vi": "Đã cập nhật động cơ: {n} tệp."
+    },
+    "Движок обновить не удалось: {error}": {
+      "en": "The engine could not be updated: {error}",
+      "zh": "无法更新引擎：{error}",
+      "ar": "تعذّر تحديث المحرك: {error}",
+      "es": "No se pudo actualizar el motor: {error}",
+      "pt": "Não foi possível atualizar o motor: {error}",
+      "vi": "Không cập nhật được động cơ: {error}"
+    },
+    "В движке нет: {tools}. Нажмите «Подготовить движок», чтобы скачать движок заново.": {
+      "en": "The engine has no: {tools}. Press \"Prepare engine\" to download the engine again.",
+      "zh": "引擎中缺少：{tools}。按「准备引擎」重新下载引擎。",
+      "ar": "ينقص المحرك: {tools}. اضغط «تهيئة المحرك» لتنزيل المحرك من جديد.",
+      "es": "Al motor le falta: {tools}. Pulse «Preparar motor» para descargar el motor de nuevo.",
+      "pt": "Falta no motor: {tools}. Pressione «Preparar motor» para transferir o motor de novo.",
+      "vi": "Động cơ thiếu: {tools}. Nhấn «Chuẩn bị động cơ» để tải lại động cơ."
+    },
+    "Заголовок паники не прочитан.": {
+      "en": "The panic header could not be read.",
+      "zh": "未能读取崩溃标头。",
+      "ar": "لم تُقرأ ترويسة الانهيار.",
+      "es": "No se pudo leer la cabecera del pánico.",
+      "pt": "Não foi possível ler o cabeçalho do pânico.",
+      "vi": "Không đọc được phần đầu của panic."
+    },
+    "Паника iOS: на момент этой строки ядро работало.": {
+      "en": "iOS panic: the kernel was running when this was printed.",
+      "zh": "iOS 崩溃：打印这一行时内核正在运行。",
+      "ar": "انهيار iOS: كانت النواة تعمل عند طباعة هذا السطر.",
+      "es": "Pánico de iOS: el núcleo estaba en ejecución cuando se imprimió esto.",
+      "pt": "Pânico de iOS: o kernel estava em execução quando isto foi impresso.",
+      "vi": "Panic iOS: nhân đang chạy khi dòng này được in ra."
+    },
+    "Этот журнал не паника iBoot и не паника iOS: в нём нет ни заголовка «iBoot Panic», ни строки «panic(cpu ...)». Из него ничего не читается.": {
+      "en": "This log is neither an iBoot panic nor an iOS panic: it carries no \"iBoot Panic\" head and no \"panic(cpu ...)\" line. Nothing is read from it.",
+      "zh": "这份日志既不是 iBoot 崩溃也不是 iOS 崩溃：没有「iBoot Panic」标头，也没有「panic(cpu ...)」行。因此不从中读取任何内容。",
+      "ar": "هذا السجل ليس انهيار iBoot ولا انهيار iOS: لا يحمل ترويسة «iBoot Panic» ولا سطر «panic(cpu ...)». لا يُقرأ منه شيء.",
+      "es": "Este registro no es un pánico de iBoot ni de iOS: no lleva cabecera \"iBoot Panic\" ni línea \"panic(cpu ...)\". No se lee nada de él.",
+      "pt": "Este registo não é um pânico de iBoot nem de iOS: não traz cabeçalho \"iBoot Panic\" nem linha \"panic(cpu ...)\". Nada é lido dele.",
+      "vi": "Nhật ký này không phải panic iBoot cũng không phải panic iOS: không có tiêu đề \"iBoot Panic\" và không có dòng \"panic(cpu ...)\". Không đọc gì từ nó."
+    },
+    "Паника iBoot: загрузчик напечатал это до запуска iOS, поэтому здесь нет ни ядра, ни строки паники, ни списка kext.": {
+      "en": "iBoot panic: the bootloader printed this before iOS started, so there is no kernel, no panic string and no kext list in it.",
+      "zh": "iBoot 崩溃：这是引导程序在 iOS 启动前打印的，因此其中没有内核、没有崩溃字符串，也没有 kext 列表。",
+      "ar": "انهيار iBoot: طبع هذا المُحمّل قبل إقلاع iOS، لذلك لا يوجد فيه نواة ولا نص انهيار ولا قائمة kext.",
+      "es": "Pánico de iBoot: el cargador de arranque imprimió esto antes de que iOS arrancara, así que no hay núcleo, ni cadena de pánico, ni lista de kext.",
+      "pt": "Pânico de iBoot: o carregador de arranque imprimiu isto antes de o iOS arrancar, por isso não há kernel, nem cadeia de pânico, nem lista de kext.",
+      "vi": "Panic iBoot: bộ nạp đã in điều này trước khi iOS khởi động, nên không có nhân, không có chuỗi panic và không có danh sách kext."
+    },
+    "Порт открылся, и из него прочитаны эти байты. Есть ли на другом конце телефон, порт не сообщает.": {
+      "en": "A port was opened and these bytes were read from it. Whether a phone is on the other end is not something the port says.",
+      "zh": "端口已打开，并从中读到了这些字节。另一端是不是手机，端口不会说明。",
+      "ar": "فُتح المنفذ وقُرئت منه هذه البايتات. أما وجود هاتف على الطرف الآخر فالمنفذ لا يخبر به.",
+      "es": "Se abrió un puerto y de él se leyeron estos bytes. Que haya un teléfono al otro lado no lo dice el puerto.",
+      "pt": "Abriu-se uma porta e dela se leram estes bytes. Se há um telefone do outro lado, a porta não diz.",
+      "vi": "Một cổng đã mở và đọc được các byte này từ đó. Có điện thoại ở đầu bên kia hay không thì cổng không cho biết."
+    },
+    "HD Recovery уже запущен.": {
+      "en": "HD Recovery is already running.",
+      "zh": "HD Recovery 已在运行。",
+      "ar": "HD Recovery يعمل بالفعل.",
+      "es": "HD Recovery ya se está ejecutando.",
+      "pt": "O HD Recovery já está em execução.",
+      "vi": "HD Recovery đang chạy rồi."
+    },
+    "Все команды и их параметры.": {
+      "en": "Every command and what it takes.",
+      "zh": "所有命令及其参数。",
+      "ar": "كل الأوامر وما تحتاجه.",
+      "es": "Todos los comandos y lo que necesitan.",
+      "pt": "Todos os comandos e o que precisam.",
+      "vi": "Mọi lệnh và tham số của nó."
+    },
+    "Прочитать журнал восстановления из файла.": {
+      "en": "Read a restore log from a file.",
+      "zh": "从文件读取恢复日志。",
+      "ar": "قراءة سجل الاستعادة من ملف.",
+      "es": "Leer un registro de restauración desde un archivo.",
+      "pt": "Ler um registo de restauro a partir de um ficheiro.",
+      "vi": "Đọc nhật ký khôi phục từ một tệp."
+    },
+    "Показать результат последней проверки подписи.": {
+      "en": "Show the last signature check result.",
+      "zh": "显示上次签名检查的结果。",
+      "ar": "عرض نتيجة آخر فحص للتوقيع.",
+      "es": "Mostrar el resultado de la última comprobación de firma.",
+      "pt": "Mostrar o resultado da última verificação de assinatura.",
+      "vi": "Hiện kết quả kiểm tra chữ ký gần nhất."
+    },
+    "Сделать зашифрованную локальную копию в указанной папке.": {
+      "en": "Make an encrypted local backup in the folder you name.",
+      "zh": "在指定文件夹中创建加密的本地备份。",
+      "ar": "إنشاء نسخة احتياطية محلية مشفّرة في المجلد الذي تحدده.",
+      "es": "Hacer una copia de seguridad local cifrada en la carpeta que indiques.",
+      "pt": "Fazer uma cópia de segurança local cifrada na pasta que indicar.",
+      "vi": "Tạo bản sao lưu cục bộ được mã hoá trong thư mục bạn chỉ định."
+    },
+    "Начать восстановление после того же подтверждения, что и кнопка.": {
+      "en": "Start the restore after the same confirmation the button asks for.",
+      "zh": "在与按钮相同的确认之后开始恢复。",
+      "ar": "بدء الاستعادة بعد نفس التأكيد الذي يطلبه الزر.",
+      "es": "Iniciar la restauración tras la misma confirmación que pide el botón.",
+      "pt": "Iniciar o restauro após a mesma confirmação que o botão pede.",
+      "vi": "Bắt đầu khôi phục sau cùng bước xác nhận mà nút bấm yêu cầu."
+    },
+    "Номера паник iBoot — отдельная таблица, это не коды датчиков.": {
+      "en": "iBoot panic numbers are a separate table and are not sensor codes.",
+      "zh": "iBoot 崩溃编号是另一张表，不是传感器代码。",
+      "ar": "أرقام انهيار iBoot جدول منفصل وليست رموز مستشعرات.",
+      "es": "Los números de pánico de iBoot son otra tabla y no son códigos de sensor.",
+      "pt": "Os números de pânico do iBoot são outra tabela e não são códigos de sensor.",
+      "vi": "Số panic iBoot là một bảng riêng và không phải mã cảm biến."
     }
   }
 }

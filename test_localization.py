@@ -8,6 +8,81 @@ from app import Studio, LANGUAGES, DEFAULT_LANGUAGE, AGREEMENT_VERSION
 
 CATALOG = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))
 
+# Files the build machine opens, never the packaged app: their text is read by whoever
+# composes a release, so it is not the technician's interface.
+BUILD_MACHINE_ONLY = {
+    'acceptance.py', 'release_notes.py', 'collect_licenses.py', 'build_reference.py',
+    'smoke_windows.py', 'verify_release.py', 'hash_release.py',
+}
+
+# Every module that runs inside the packaged app. The sentence checks below walk all of
+# them: the lists used to name six files, which is how servicewatch.py kept a Russian
+# literal that reached an Arabic window, and how syslogrelay.py kept thirteen English
+# sentences that no language could change.
+RUNTIME_MODULES = tuple(sorted(
+    path.name for path in c.BASE.glob('*.py')
+    if not path.name.startswith('test_') and not path.name.startswith('_')
+    and path.name not in BUILD_MACHINE_ONLY))
+
+# A string that is not a sentence for the technician, with the reason it may stay a literal.
+NOT_SHOWN = {
+    ('logcheck.py', 'сбой'):
+        'one of the words that marks a failed step in a log: matched against the log, never printed',
+}
+
+# Module-level constants that are documentation for whoever maintains the file, not text the
+# page shows. bootlog.GUESSES is what the parser infers and cannot prove; a test reads it.
+NOT_SHOWN_ASSIGNMENTS = {
+    'GUESSES': 'bootlog: what the module infers and cannot prove, read by a test and by a maintainer',
+}
+
+# Calls whose string arguments are patterns, not sentences.
+PATTERN_CALLS = {'compile', 'search', 'match', 'findall', 'finditer', 'sub', 'split', 'fullmatch'}
+
+
+def _docstrings(tree):
+    """Ids of the string constants that are docstrings."""
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            body = getattr(node, 'body', [])
+            if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant) \
+                    and isinstance(body[0].value.value, str):
+                found.add(id(body[0].value))
+    return found
+
+
+def _patterns(tree):
+    """Ids of the string constants handed to a regular-expression call."""
+    found = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        target = node.func
+        called = target.attr if isinstance(target, ast.Attribute) else getattr(target, 'id', '')
+        if called not in PATTERN_CALLS:
+            continue
+        for argument in list(node.args) + [word.value for word in node.keywords]:
+            for inner in ast.walk(argument):
+                if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
+                    found.add(id(inner))
+    return found
+
+
+def _not_shown(tree):
+    """Ids of the constants inside a module-level constant that is documentation."""
+    found = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Assign):
+            continue
+        names = [target.id for target in node.targets if isinstance(target, ast.Name)]
+        if not any(name in NOT_SHOWN_ASSIGNMENTS for name in names):
+            continue
+        for inner in ast.walk(node.value):
+            if isinstance(inner, ast.Constant) and isinstance(inner.value, str):
+                found.add(id(inner))
+    return found
+
 # Every language the catalogue declares must be complete; adding a language adds it here too.
 # The source language is carried by the key itself, so it is not a value column.
 SOURCE = CATALOG.get('source', 'ru')
@@ -35,7 +110,7 @@ class TestCatalog(unittest.TestCase):
 
     def test_every_string_shown_by_code_is_in_the_catalog(self):
         missing = []
-        for name in ('core.py', 'extensions.py', 'tss.py', 'app.py', 'errorcodes.py', 'logcheck.py', 'bootlog.py'):
+        for name in RUNTIME_MODULES:
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Call):
@@ -66,7 +141,7 @@ class TestCatalog(unittest.TestCase):
         build and the English ones read as English on an Arabic page.
         """
         missing = []
-        for name in ('app.py', 'extensions.py', 'core.py', 'commands.py'):
+        for name in RUNTIME_MODULES:
             tree = ast.parse((c.BASE / name).read_bytes())
             for node in ast.walk(tree):
                 if not isinstance(node, ast.Dict):
@@ -318,6 +393,58 @@ class TestNoRawLiterals(unittest.TestCase):
             bad.append(text[:60])
         self.assertEqual(bad, [], f'non-ASCII literals in the interface source: {bad[:5]}')
 
+    def test_no_source_language_literal_escapes_the_catalogue(self):
+        """A Russian literal in the code is a string no language can change.
+
+        This is the class the service watch shipped: a sentence written straight into
+        servicewatch.py, shown in an Arabic window in Russian. A pattern, a docstring and
+        a documentation constant are not sentences; everything else has to be a key.
+        """
+        bad = []
+        for name in RUNTIME_MODULES:
+            tree = ast.parse((c.BASE / name).read_bytes())
+            skip = _docstrings(tree) | _patterns(tree) | _not_shown(tree)
+            for node in ast.walk(tree):
+                if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+                    continue
+                if id(node) in skip or node.value in CATALOG['strings']:
+                    continue
+                if (name, node.value) in NOT_SHOWN:
+                    continue
+                if re.search('[А-Яа-яЁё]', node.value):
+                    bad.append((name, node.lineno, node.value[:70]))
+        self.assertEqual(bad, [], f'Russian literals outside the catalogue: {bad[:5]}')
+
+    def test_no_english_sentence_reaches_the_page_untranslated(self):
+        """A sentence in the code is English on every page but the English one.
+
+        syslogrelay.py carried thirteen of these: the six failure sentences, the start
+        and stop lines, the "sending its log" line. They are catalogue keys now, read
+        through the catalogue where they are produced. This is the ratchet for the next
+        one: a sentence typed into a module fails here rather than in a screenshot.
+        """
+        sentence = re.compile(r'^[A-ZА-ЯЁ][^\n]{2,200}[.!?:]$')
+        bad = []
+        for name in RUNTIME_MODULES:
+            tree = ast.parse((c.BASE / name).read_bytes())
+            skip = _docstrings(tree) | _patterns(tree) | _not_shown(tree)
+            for node in ast.walk(tree):
+                if not (isinstance(node, ast.Constant) and isinstance(node.value, str)):
+                    continue
+                if id(node) in skip:
+                    continue
+                text = node.value.strip()
+                if text in CATALOG['strings'] or (name, text) in NOT_SHOWN:
+                    continue
+                if not sentence.match(text):
+                    continue
+                if len(re.findall(r'[A-Za-z]{2,}', text)) < 4:
+                    continue
+                if re.search(r'SELECT |PRAGMA |\\\\|%s|%d|\{', text):
+                    continue
+                bad.append((name, node.lineno, text[:70]))
+        self.assertEqual(bad, [], f'sentences outside the catalogue: {bad[:5]}')
+
     def test_markup_text_is_a_catalogue_key(self):
         import core as c
         html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
@@ -343,3 +470,8 @@ class LanguageShortCodes(unittest.TestCase):
         for entry in table:
             self.assertRegex(entry['short'], r'^[A-Z]{2,3}$', entry['code'])
             self.assertEqual(entry['short'], entry['code'].upper(), entry['code'])
+
+
+def tearDownModule():
+    """A test that switches the language leaves the next module the source language."""
+    i18n.set_language('ru')

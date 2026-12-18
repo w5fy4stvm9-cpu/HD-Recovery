@@ -1,0 +1,30 @@
+# Every tool the app spawns from the engine payload, named once.
+#
+# HDRecovery-engine.zip carries these under deps/bin, beside the DLLs the Windows loader
+# resolves for them. Three places read this file and none of them keeps its own list:
+#
+#   * build_engine.sh / .github/workflows/engine.yml stage exactly these executables into the
+#     payload and prove each one runs with no MSYS2 on the path;
+#   * core.engine_missing() asks a folder on the technician's machine whether the tools it
+#     spawns are all there, and app.py downloads the payload again when one is not;
+#   * test_resources.py fails the build when the code spawns a tool this file does not name,
+#     or when the workflow names a tool of its own.
+#
+# That is the check 1.14.0 did not have. idevicesyslog.exe was added to the payload that
+# release, but a machine that had downloaded the 1.13.0 payload kept it for good: the engine
+# answered the version check, so nothing ever replaced it, and the log pane and the service
+# watch both found no tool. The card offered a log it could not show.
+#
+# One tool per line. A line starting with ? is built when it can be and is not required: the
+# app says the tool is missing instead of calling the engine broken.
+idevicerestore
+irecovery
+iboot_console
+ideviceinfo
+idevice_id
+idevicecrashreport
+idevicediagnostics
+ideviceenterrecovery
+idevicebackup2
+idevicesyslog
+?ideviceinstaller

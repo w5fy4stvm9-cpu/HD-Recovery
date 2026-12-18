@@ -23,6 +23,8 @@ reading bytes is all that is known, and the page says exactly that.
 """
 import re
 
+from i18n import t
+
 # Proven: "iBoot Panic :: 34b4db11417aa37:411", "iBoot Panic :224".
 PANIC_HEAD = re.compile(r'^iBoot Panic\s*::?\s*([0-9a-fA-F]*):?(\d+)?\s*$')
 # Proven: "Board: d17ap:0xf", "Board 0x4 (n104ap)/Rev 0xf".
@@ -244,8 +246,8 @@ class Console:
         """
         out = dict(self._summary)
         out['known'] = {
-            'port': 'A port was opened and these bytes were read from it. '
-                    'Whether a phone is on the other end is not something the port says.',
+            'port': t('Порт открылся, и из него прочитаны эти байты. Есть ли на другом конце '
+                      'телефон, порт не сообщает.'),
             'fields_not_printed': [name for name in
                                    ('board', 'soc', 'build_tag', 'ecid', 'serial',
                                     'battery_mv', 'power_source', 'boot_failures')

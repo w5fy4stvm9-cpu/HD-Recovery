@@ -30,33 +30,39 @@ import threading
 import time
 from pathlib import Path
 
+import core as c
+from i18n import t
+
 TOOL = 'idevicesyslog.exe'
 MAX_LINES = 2000
 MAX_DETAIL = 40
 
 # The tool's own words, in the order they matter. First match wins.
+# The third element of each row is a catalogue key, not the sentence itself: the sentence is
+# read in the technician's language when the state is set. The patterns still match the tool's
+# compiled-in English output, which no translation touches.
 DIAGNOSTICS = (
     (re.compile(r'passcode protected', re.I), 'locked',
-     'The phone is locked. Unlock it and the log continues on its own.'),
+     'Телефон заблокирован. Разблокируйте его, и журнал продолжится сам.'),
     (re.compile(r'Please accept the trust', re.I), 'untrusted',
-     'The phone is asking whether to trust this computer. Accept it on the phone.'),
+     'Телефон спрашивает, доверять ли этому компьютеру. Подтвердите на телефоне.'),
     (re.compile(r'Could not connect to lockdownd', re.I), 'no_session',
-     'No phone answered on USB. Connect a booted, unlocked phone, or accept the trust prompt.'),
+     'Ни один телефон не ответил по USB. Подключите включённый разблокированный телефон или подтвердите запрос доверия.'),
     (re.compile(r'not found[!?]*\s*$', re.I), 'no_session',
-     'That phone is no longer on USB.'),
+     'Этого телефона больше нет на USB.'),
     (re.compile(r'requires iOS 9', re.I), 'unsupported',
-     'This phone is older than iOS 9, so it has no os_trace relay.'),
+     'Телефон старше iOS 9, поэтому журнала os_trace у него нет.'),
     (re.compile(r'Could not start .*service', re.I), 'refused',
-     'The phone refused the log service. A locked phone or a phone that has not trusted this computer does that.'),
+     'Телефон отказал в службе журнала. Так бывает, когда телефон заблокирован или не доверяет этому компьютеру.'),
     (re.compile(r'Unable to start capturing', re.I), 'refused',
-     'The log service started but the phone sent nothing.'),
+     'Служба журнала запустилась, но телефон ничего не прислал.'),
     (re.compile(r'not enough data|unexpected packet data', re.I), 'garbled',
-     'The phone sent log data this build could not read. The lines below are what did arrive.'),
+     'Телефон прислал данные журнала, которые эта сборка не смогла прочитать. Ниже то, что дошло.'),
 )
 
 
 def classify(line):
-    """(state, sentence) for one diagnostic line, or None when it says nothing."""
+    """(state, catalogue key) for one diagnostic line, or None when it says nothing."""
     for pattern, state, sentence in DIAGNOSTICS:
         if pattern.search(line):
             return state, sentence
@@ -108,17 +114,19 @@ class Relay:
                 'running': self._process is not None,
             }
 
-    def _set(self, state, sentence=''):
+    def _set(self, state, sentence='', **fields):
         with self._lock:
             self._state = state
             if sentence:
-                self._sentence = sentence
+                # The caller hands a catalogue key; the sentence is read here, once, in the
+                # language the window is in.
+                self._sentence = t(sentence, **fields)
 
     def start(self):
         if self.running():
             return {'ok': True, 'already': True}
         if not self.available():
-            self._set('no_tool', 'The log tool is not in the engine folder yet. Prepare the engine first.')
+            self._set('no_tool', c.LOG_TOOL_MISSING)
             return {'ok': False, 'error': self._sentence}
         with self._lock:
             self._lines = []
@@ -127,7 +135,7 @@ class Relay:
             self._last_line = None
             self._started = self._clock()
             self._state = 'starting'
-            self._sentence = 'Asked the phone for its log. Nothing has arrived yet.'
+            self._sentence = t('Журнал у телефона запрошен. Пока ничего не пришло.')
         try:
             self._process = self._popen(
                 [str(self.tool)], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
@@ -135,7 +143,7 @@ class Relay:
                 bufsize=1)
         except OSError as exc:
             self._process = None
-            self._set('failed', 'The log tool could not be started: %s' % exc)
+            self._set('failed', 'Не удалось запустить средство чтения журнала: {error}', error=str(exc)[:200])
             return {'ok': False, 'error': self._sentence}
         self._thread = threading.Thread(target=self._read, daemon=True)
         self._thread.start()
@@ -154,11 +162,10 @@ class Relay:
             self._process = None
             if self._state in ('starting', 'streaming'):
                 self._state = 'ended'
-                self._sentence = ('The log stopped on its own (exit %s). '
-                                  'A phone that rebooted or was unplugged does that.' % code)
+                self._sentence = t('Журнал остановился сам (код {code}). Так бывает, когда телефон перезагрузился или его отключили.', code=code)
             elif self._state in ('locked', 'untrusted', 'no_session', 'unsupported',
                                  'refused', 'garbled'):
-                self._sentence = '%s The log has stopped (exit %s).' % (self._sentence, code)
+                self._sentence = '%s %s' % (self._sentence, t('Журнал остановлен (код {code}).', code=code))
 
     def _pump(self, stream, is_error):
         """One stream. Two of these run at once: a diagnostic on stderr has to reach
@@ -184,7 +191,7 @@ class Relay:
                 self._last_line = self._clock()
                 if self._state in ('starting', 'locked', 'garbled'):
                     self._state = 'streaming'
-                    self._sentence = 'The phone is sending its log.'
+                    self._sentence = t('Телефон присылает свой журнал.')
 
     def stop(self):
         with self._lock:
@@ -203,5 +210,5 @@ class Relay:
                 process.kill()
             except OSError:
                 pass
-        self._set('idle', 'Stopped.')
+        self._set('idle', 'Остановлено.')
         return {'ok': True}
