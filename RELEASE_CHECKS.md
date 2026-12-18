@@ -1,3 +1,40 @@
+# HD Recovery 1.21.0 - validation
+
+## 1.21.0 - the Apple drivers, and the installer that puts them in place
+
+- New: Setup offers to install the Apple drivers itself, from Apple's own iTunes package and
+  the Microsoft Update Catalog package, with the INF checked before use, a rollback on
+  failure, and a log for the customer to send.
+- Both driver packages were downloaded and opened while writing the step. AMD64 538.0.0.0
+  and ARM64 552.0.0.0 each carry USB\VID_05AC&PID_1227 (DFU), PID_1280 and PID_1281
+  (recovery), bind them through winusb.inf, and publish the WinUSB interface GUID
+  {664be590-54bd-4964-8a8c-6cd1314f6dc2}. The catalogue carries 552 for ARM64 only, so AMD64
+  machines get 538; there is no AMD64 552.
+- Apple's iTunes package was downloaded and read: AppleMobileDeviceSupport64.msi sits in one
+  cabinet appended to the launcher, the MSI is signed by Apple Inc., and it contains no
+  driver files at all. That is why the catalogue package is a second step rather than a
+  duplicate, and why the step exists at all.
+- Apple's newer 2.0.1.5 "Apple KIS" driver package was read and rejected for this engine: it
+  binds only USB\VID_05AC&PID_1881 and internal KIS/RSM devices, with no DFU or recovery IDs
+  and no WinUSB binding.
+- 17 new source tests pin the download hosts, the pinned hashes and versions, the required
+  INF markers, the refusal without administrator rights, the rollback, the absence of any
+  evaluated code, and that the validation page does not claim the driver item is closed.
+- Engine payload: the lock follows libplist 2.8.1-1. Upstream 2.8.0 and 2.8.1 are hardening
+  releases; the public C API the pinned sources use is unchanged (no function removed, both
+  iterator typedefs still void*, the eight setters that now return plist_err_t are called as
+  statements in idevicerestore only), and the package still ships libplist-2.0.dll.
+- Release run 50341404429 on main built the engine with libplist 2.8.1-1 (every pinned source
+  compiled), ran the Python suite including test_apple_drivers, compiled the installer with
+  Inno Setup 6.7.1 ("Successful compile (3.297 sec)", drivers\Install-AppleDrivers.ps1
+  compressed into the setup), and passed acceptance: packaged self-test ok/frozen/nt, every
+  file in SHA256SUMS.txt present and hashing correctly, 21 pages and no support page, every
+  declared language carrying every string, and the remaining checks listed for a person.
+- NOT done here, and not claimed: no Windows machine has run this setup. The PowerShell step
+  has never executed, the driver has never been installed by it, no phone has been seen in
+  recovery or DFU after it, and the rollback has never been triggered for real. The Apple
+  drivers section of WINDOWS_VALIDATION.md lists the session that settles it.
+
 # HD Recovery 1.16.0 — validation
 
 ## 1.16.0 — the parts page, and a read that parses what the tool prints

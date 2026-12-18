@@ -1,3 +1,25 @@
+## 1.21.0 - December 18, 2026
+
+Setup can now put the Apple drivers on a clean machine itself, and the engine moves to a
+libplist that carries the parser hardening. The recovery method, the patch and the flags
+are unchanged.
+
+- Setup offers an "Install Apple iPhone drivers" step, on by default. It installs Apple
+  Mobile Device Support from Apple's own iTunes package without installing iTunes, and the
+  Apple USB driver from the Microsoft Update Catalog, which is the part that makes a phone
+  in recovery or DFU mode visible to the engine. It asks for administrator approval, writes
+  every step to %ProgramData%\HDRecovery\logs, and puts back what it changed if it fails.
+- The driver package is checked before it is used: its INF has to carry the DFU and recovery
+  device IDs and the WinUSB binding, and the download has to match the pinned hash. The step
+  ends as ready, as not installed with the reason, or as failed with the log path, and Setup
+  finishes in all three cases.
+- Declining the approval, having no internet, or running on 32-bit Windows skips the step and
+  says which of those it was. The same script is installed under the program folder, so it
+  can be run again later as administrator without reinstalling.
+- The engine payload moves to libplist 2.8.1-1, which is what MSYS2 builds now: it carries
+  the fixes for a heap overflow on string copy, a use-after-free and double frees in the XML
+  error paths, and a node budget in the binary parser.
+
 ## 1.20.0 - December 16, 2026
 
 Three things a technician asked for, and one rule applied to all of them: the program shows
