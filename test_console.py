@@ -6,6 +6,21 @@ lifted and never invented, and the port does not claim a phone.
 """
 import unittest
 
+import i18n
+
+
+def setUpModule():
+    """These tests read the sentences the module hands the page, so the language is fixed.
+
+    The strings are catalogue keys read at the moment they are produced, which means a
+    language another test left behind would change the words under them.
+    """
+    i18n.set_language('en')
+
+
+def tearDownModule():
+    i18n.set_language('ru')
+
 import console
 
 BLOCK = """iBoot Panic :: 34b4db11417aa37:411

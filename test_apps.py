@@ -5,7 +5,8 @@ usage. These tests pin the invocation, the parsing and the statement that the
 result carries, so the page cannot quietly become something that writes to a
 customer's phone.
 """
-import plistlib, unittest
+import plistlib, tempfile, unittest
+from pathlib import Path
 from unittest.mock import patch, Mock
 import core as c
 import extensions as x
@@ -106,3 +107,58 @@ class TestThePageIsWired(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class TheEnginePayloadOnThisMachine(unittest.TestCase):
+    """A folder that answers the version check can still be missing a tool the build spawns.
+
+    That is what reached the technician: 1.13.0's payload carried no idevicesyslog.exe, the
+    engine it left behind answers the same `--version` as the current payload, and nothing
+    ever replaced it. Preparing the engine downloads the payload again when a tool is
+    missing; a folder the technician chose is named, never overwritten.
+    """
+
+    TOOLS = ('idevicerestore', 'irecovery', 'iboot_console', 'ideviceinfo', 'idevice_id',
+             'idevicecrashreport', 'idevicediagnostics', 'ideviceenterrecovery',
+             'idevicebackup2', 'idevicesyslog')
+
+    def _payload(self, repo, dest, progress=None, sums_text=None, omit='idevicesyslog'):
+        """Unpack a payload into dest, leaving one tool out, the way 1.13.0 did."""
+        binary = Path(dest) / 'deps' / 'bin'
+        binary.mkdir(parents=True, exist_ok=True)
+        written = 0
+        for name in self.TOOLS:
+            if name == omit:
+                continue
+            (binary / (name + '.exe')).write_bytes(b'x')
+            written += 1
+        return written
+
+    def test_the_payload_is_downloaded_again_when_a_tool_is_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            with patch.object(c, 'DATA', data), \
+                    patch.object(c, 'check_engine', return_value='idevicerestore 60192e9'), \
+                    patch.object(x, 'verified_latest_sums', return_value=('sums', 'primary')), \
+                    patch.object(x, 'engine_payload', side_effect=self._payload) as fetch:
+                studio = Studio()
+                studio._paths['engine'] = str(data / 'engine')
+                studio._setup()
+                self.assertTrue(fetch.called, 'a payload short a tool was left alone')
+                self.assertEqual(fetch.call_count, 1)
+                logged = ' '.join(studio.state()['lines'] and
+                                  [line.get('text', '') for line in studio.state()['lines']] or [])
+                self.assertIn('idevicesyslog', logged)
+
+    def test_a_folder_the_technician_chose_is_named_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            chosen = data / 'their-engine'
+            self._payload('', chosen)
+            with patch.object(c, 'DATA', data), \
+                    patch.object(c, 'check_engine', return_value='idevicerestore 60192e9'), \
+                    patch.object(x, 'engine_payload') as fetch:
+                studio = Studio()
+                studio._paths['engine'] = str(chosen)
+                studio._setup()
+                self.assertFalse(fetch.called, 'a folder the technician chose was replaced')

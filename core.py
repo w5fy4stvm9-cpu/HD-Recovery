@@ -392,6 +392,47 @@ def default_engine():
 
 def engine_bin(root): return Path(root)/'deps/bin/idevicerestore.exe'
 
+# The payload's contents are named once, in this file, and the engine build reads the same
+# list. A tool that is added to the code and not to the payload is what the technician found
+# three times over: a page that offers something and a folder that has nothing behind it.
+ENGINE_MANIFEST=BASE/'engine'/'payload.txt'
+
+def engine_tools():
+    """(name, required) for every tool the payload carries, in manifest order.
+
+    The manifest is a plain text file because the engine build reads it too, and a build
+    script cannot import this module. A line starting with ? is optional.
+    """
+    tools=[]
+    for line in ENGINE_MANIFEST.read_text(encoding='utf-8').splitlines():
+        line=line.strip()
+        if not line or line.startswith('#'):
+            continue
+        optional=line.startswith('?')
+        tools.append((line.lstrip('?').strip(),not optional))
+    return tuple(tools)
+
+def engine_missing(root):
+    """Names of the required payload tools this engine folder does not have.
+
+    A version check cannot answer this: the payload on a technician's machine can answer
+    `--version` for years while a tool added later was never unpacked there. This is the
+    question that finds that folder.
+    """
+    bin_dir=Path(root or '')/'deps/bin'
+    missing=[]
+    for name,required in engine_tools():
+        if not required:
+            continue
+        try:
+            present=(bin_dir/f'{name}.exe').is_file()
+        except OSError:
+            present=False
+        if not present:
+            missing.append(name)
+    return tuple(missing)
+
+
 def check_engine(root):
     exe=engine_bin(root); ir=Path(root)/'deps/bin/irecovery.exe'
     require(exe.is_file() and ir.is_file(),t('Движок не готов. Нажмите «Подготовить движок».'))
@@ -400,7 +441,15 @@ def check_engine(root):
     require(rc==0 and COMMIT in out,t('Версия движка отличается от проверенной сборки или не запускается.'))
     return out.strip()
 
-OPTIONAL_TOOLS=('ideviceinstaller','idevicesyslog')
+# The sentence both log panes say when the engine has no log reader. One key, used by the live
+# log (syslogrelay) and the service watch (servicewatch), so the two cards cannot drift into two
+# different explanations of the same missing file.
+LOG_TOOL_MISSING='В движке нет средства чтения журнала (idevicesyslog.exe). Нажмите «Подготовить движок», чтобы скачать движок заново.'
+
+# Tools this build does not promise. idevicesyslog used to be listed here, which is how a card
+# could offer a log and find no tool for it: it is part of the payload now (engine/payload.txt),
+# so its absence is a broken payload, not a build that chose not to ship it.
+OPTIONAL_TOOLS=('ideviceinstaller',)
 
 def missing_tools(root):
     """Optional tools the Apps page needs. The restore engine works without them,
@@ -547,7 +596,7 @@ def download_firmware(device,build,notify=lambda x:None):
                 b=res.read(1024*1024)
                 if not b:break
                 total+=len(b);require(total<=size,t('Сервер прислал больше ожидаемого размера.'));f.write(b);h.update(b)
-                if time.monotonic()-last>4:notify(f'IPSW: {total/1024**3:.2f} / {size/1024**3:.2f} '+t('ГиБ'));last=time.monotonic()
+                if time.monotonic()-last>4:notify(t('IPSW: {done} / {total} ГиБ',done=f'{total/1024**3:.2f}',total=f'{size/1024**3:.2f}'));last=time.monotonic()
         require(total==size and h.hexdigest()==expected,t('Размер или контрольная сумма IPSW не совпадают.'))
         require(not final.exists(),t('Файл появился во время загрузки. Перезапись запрещена.'))
         os.rename(tmp,final)

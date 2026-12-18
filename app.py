@@ -306,26 +306,7 @@ class Studio:
             # is still unusable. An optional tool that this build does not ship is not a
             # reason to compile anything.
             try:
-                cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
-                self._write(self._tr('Скачиваем готовый движок.'))
-                with self._lock:self._engine_progress={'phase':'download','done':0,'total':None,'state':'running'}
-                def progress(info):
-                    with self._lock:self._engine_progress={**info,'state':'running'}
-                count=None
-                # The checksums name the engine's hash, so they are checked against the
-                # release signature before the download is measured against them.
-                signed_sums,_role=x.verified_latest_sums()
-                for attempt in (1,2,3):
-                    try:
-                        count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress,sums_text=signed_sums);break
-                    except Exception as error:
-                        if attempt==3:raise
-                        # GitHub serves a cached 404 at releases/latest for a few minutes after
-                        # a promotion, so the first run after an update can miss the payload.
-                        self._write(self._tr('Загрузка не удалась ({error}). Повтор {n} из {total}.',error=str(error)[:160],n=attempt,total=3),'warn')
-                        time.sleep(3*attempt)
-                with self._lock:self._engine_progress={'phase':'done','state':'ok','files':count}
-                root=c.payload_engine()
+                root,count=self._download_payload()
                 detail=c.check_engine(root)
                 with self._lock:self._paths['engine']=str(root);self._engine_ready=True;self._build_offered=False
                 self._write(self._tr('Готовый движок на месте: файлов {n}.',n=count),'ok')
@@ -344,10 +325,54 @@ class Studio:
             root=Path(self._paths['engine'])
             ok,detail=self._engine_ok(root)
             c.require(ok,detail or self._tr('Движок не готов. Нажмите «Подготовить движок».'))
+        # A folder can answer the version check and still be short a tool this build spawns,
+        # because the payload it was unpacked from is older than the code. That is how the
+        # service watch came to offer a log with no idevicesyslog.exe behind it: 1.13.0's
+        # payload carried no such file, the engine it left behind kept answering --version,
+        # and nothing ever replaced it. The payload the app downloaded itself is fetched again
+        # here; a folder the technician chose is named, never overwritten.
+        gaps=c.engine_missing(root)
+        if gaps and str(root)==str(c.payload_engine()):
+            try:
+                root,count=self._download_payload()
+                ok,detail=self._engine_ok(root)
+                gaps=c.engine_missing(root)
+                self._write(self._tr('Движок обновлён: файлов {n}.',n=count),'ok')
+            except Exception as error:
+                self._write(self._tr('Движок обновить не удалось: {error}',error=str(error)[:200]),'warn')
+        if gaps:
+            self._write(self._tr('В движке нет: {tools}. Нажмите «Подготовить движок», чтобы скачать движок заново.',tools=', '.join(gaps)),'warn')
         with self._lock:self._paths['engine']=str(root);self._engine_ready=True
         self._write(detail,'ok')
         for name in c.missing_tools(root):
             self._write(self._tr('Нет инструмента: {name}. Эта сборка его не поставляет, список приложений недоступен.',name=name),'warn')
+    def _download_payload(self):
+        """Fetch, verify and unpack the release payload. Returns (folder, file count).
+
+        One implementation for two callers: the first time there is no usable engine, and
+        when the engine on this machine is older than the payload this build expects. The
+        download is verified against the signed checksums before it replaces anything, so
+        running it over a folder that is merely short a tool is safe.
+        """
+        cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
+        self._write(self._tr('Скачиваем готовый движок.'))
+        with self._lock:self._engine_progress={'phase':'download','done':0,'total':None,'state':'running'}
+        def progress(info):
+            with self._lock:self._engine_progress={**info,'state':'running'}
+        # The checksums name the engine's hash, so they are checked against the release
+        # signature before the download is measured against them.
+        signed_sums,_role=x.verified_latest_sums()
+        for attempt in (1,2,3):
+            try:
+                count=x.engine_payload(cfg.get('github_repository',''),c.payload_engine(),progress=progress,sums_text=signed_sums);break
+            except Exception as error:
+                if attempt==3:raise
+                # GitHub serves a cached 404 at releases/latest for a few minutes after
+                # a promotion, so the first run after an update can miss the payload.
+                self._write(self._tr('Загрузка не удалась ({error}). Повтор {n} из {total}.',error=str(error)[:160],n=attempt,total=3),'warn')
+                time.sleep(3*attempt)
+        with self._lock:self._engine_progress={'phase':'done','state':'ok','files':count}
+        return c.payload_engine(),count
     def _build_engine(self):
         """The long road, taken only when no usable engine can be had any other way."""
         c.require(os.name=='nt',self._tr('Сборка движка доступна на Windows.'))
@@ -1642,8 +1667,8 @@ class Studio:
             return nand.lookup(text)
         except Exception as error:  # noqa: BLE001 - the reason goes to the technician
             return {'status': 'unknown', 'capacity_gb': None, 'input': text or '',
-                    'reason': self._tr('Чтение кода остановилось на ошибке: {error}').replace(
-                        '{error}', str(error)[:200])}
+                    'reason': self._tr('Чтение кода остановилось на ошибке: {error}',
+                                       error=str(error)[:200])}
 
     def nand_suggest(self, text, limit=8):
         """The part numbers that match what has been typed so far, for the field's own list.
@@ -1956,7 +1981,6 @@ class Studio:
 
     def _watch_tick(self):
         """One reading of the device line. Never spawns anything without a prepared engine."""
-        """One reading of the device line. Never spawns anything without a prepared engine."""
         with self._lock:
             if self._busy:return
             root=self._paths['engine']
@@ -2194,7 +2218,7 @@ def main():
         if not mutex:raise OSError(ctypes.get_last_error(),'Cannot create application mutex')
         if ctypes.get_last_error()==183:
             kernel.CloseHandle(mutex)
-            ctypes.windll.user32.MessageBoxW(None,'HD Recovery is already running.','HD Recovery',0x40)
+            ctypes.windll.user32.MessageBoxW(None,i18n.t('HD Recovery уже запущен.'),'HD Recovery',0x40)
             return
     try:
         api=Studio(); html=ui_html()

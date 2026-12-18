@@ -10,6 +10,7 @@ sentence has to be true of a healthy phone that hung, so no row here names a par
 hardware, or offers a repair.
 """
 import panicsensors
+from i18n import t
 
 # The three rows no computer can answer, with the reason and what the technician does instead.
 CANNOT = (
@@ -33,7 +34,7 @@ def record(reader=None, pulled=0):
     fields = []
 
     if state == 'ok':
-        name = reader.get('name') or ('вставленный текст' if reader.get('pasted') else '')
+        name = reader.get('name') or (t('вставленный текст') if reader.get('pasted') else '')
         where = 'pasted' if reader.get('pasted') else ('file' if reader.get('path') else 'phone')
         fields.append(_field('report', name or '', where, 'read', '',
                              {'path': reader.get('path') or '', 'pulled': pulled}))

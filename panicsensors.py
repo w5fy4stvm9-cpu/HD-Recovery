@@ -13,6 +13,8 @@ shown, which is the only honest answer when the source contradicts itself.
 """
 import json
 import re
+
+from i18n import t
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / 'panic_sensors.json'
@@ -230,7 +232,7 @@ def analyse(text, product='', chip=''):
         answer['sensor'].append(lookup(value, series, model_known))
     for value in layers['iboot']:
         answer['iboot'].append({'value': value,
-                                'note': 'iBoot panic numbers are a separate table and are not sensor codes.'})
+                                'note': t('Номера паник iBoot — отдельная таблица, это не коды датчиков.')})
     names = list(layers['named'])
     for name in mentioned(text):
         if layers['sensor'] and ('sensor array' in name or name.startswith('smc panic')):

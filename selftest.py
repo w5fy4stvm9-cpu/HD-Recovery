@@ -30,6 +30,11 @@ def run_selftest(output: Path):
         # stat(): this is the check that exists to say a table did not ship.
         c.require(not gaps,'Missing resource: '+', '.join('%s (%s)'%(name,path) for name,path in gaps))
         report['checks']['resources']=len(resources.files())
+        # The payload manifest ships inside the exe, so a build that loses it fails here
+        # instead of leaving every card that checks the engine with no list to check it by.
+        c.require(any(name=='idevicesyslog' for name,_required in c.engine_tools()),
+                  'The engine payload manifest does not name the log reader')
+        report['checks']['engine_payload']=len(c.engine_tools())
         import errorcodes, logcheck
         c.require(bool(errorcodes.lookup('4013','en')['codes']),'Error code data does not answer')
         report['checks']['error_codes']=True

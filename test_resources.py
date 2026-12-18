@@ -13,6 +13,7 @@ build runs this module before PyInstaller starts, so a table that is added to th
 and not to the build stops the build instead of the NAND page.
 """
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -20,10 +21,15 @@ import core as c
 import resources
 
 # Files the build machine opens, never the packaged app: the release scripts read them
-# on the machine that composes and checks a release, and neither is bundled.
+# on the machine that composes and checks a release, and none of them is bundled.
 BUILD_MACHINE_ONLY = {
     'acceptance.py': 'checks the release folder on the build machine',
     'release_notes.py': 'composes the release notes on the build machine',
+    'collect_licenses.py': 'collects the licence texts on the build machine',
+    'build_reference.py': 'composes the reference tables on the build machine',
+    'smoke_windows.py': 'the Windows-only smoke path, run by CI',
+    'verify_release.py': 'checks a release on the build machine',
+    'hash_release.py': 'writes the checksums on the build machine',
 }
 
 DATA_SUFFIXES = ('.json', '.txt', '.html', '.sh', '.md')
@@ -130,6 +136,74 @@ class TheCode(unittest.TestCase):
         missing = sorted(name for name, path in declared.items()
                          if Path(path).resolve() not in known)
         self.assertEqual(missing, [], f'tables a module opens that are not registered: {missing}')
+
+
+class TheEnginePayload(unittest.TestCase):
+    """The tools the app spawns are named once, in engine/payload.txt.
+
+    The payload is not the exe bundle, so the registry above cannot see it. This is the
+    same rule applied to it: the list has one home, the engine build reads that home, and
+    a tool the code spawns that the list does not name fails here. idevicesyslog.exe was
+    added to the payload in 1.14.0 while machines that already had the 1.13.0 payload kept
+    it for good, so the app also asks a folder on disk whether the tools are there
+    (core.engine_missing); this test is the build-time half of that.
+    """
+
+    # Executables the app starts that are not in the payload, each with the reason.
+    NOT_THE_PAYLOAD = {
+        'HDRecovery_Setup': 'the installer the app starts, shipped beside the app',
+        'bash': 'MSYS2 on the build machine, used only for a source build',
+        'cmd': 'Windows itself, for the setup step',
+        'powershell': 'Windows itself, for the driver step',
+    }
+
+    def test_every_tool_is_named_once_and_plainly(self):
+        names = [name for name, _ in c.engine_tools()]
+        self.assertTrue(names, 'the payload manifest names no tool')
+        self.assertEqual(len(names), len(set(names)), f'two entries claim one name: {names}')
+        for name in names:
+            self.assertRegex(name, r'^[a-z0-9_]+$', name)
+        self.assertIn('idevicesyslog', names, 'the log reader is not in the payload')
+
+    def test_every_tool_the_code_spawns_is_in_the_manifest(self):
+        named = {name for name, _ in c.engine_tools()}
+        spawned = {}
+        for path in sorted(Path(c.BASE).glob('*.py')):
+            if path.name.startswith('test_') or path.name.startswith('_'):
+                continue
+            if path.name in BUILD_MACHINE_ONLY:
+                continue
+            text = path.read_text(encoding='utf-8')
+            for found in re.findall(r"['\"]([^'\"\n]*?\.exe)['\"]", text):
+                leaf = found.replace('\\', '/').split('/')[-1]
+                if leaf == '.exe' or '{' in leaf or '}' in leaf:
+                    continue
+                spawned.setdefault(leaf[:-4], set()).add(path.name)
+        unknown = sorted(name for name in spawned
+                         if name not in named and name not in self.NOT_THE_PAYLOAD)
+        self.assertEqual(unknown, [], f'executables the code starts that no list names: '
+                                      f'{[(name, sorted(spawned[name])) for name in unknown]}')
+
+    def test_the_engine_build_reads_the_manifest_instead_of_its_own_list(self):
+        workflow = (c.BASE / '.github' / 'workflows' / 'engine.yml').read_text(encoding='utf-8')
+        self.assertIn('engine/payload.txt', workflow,
+                      'the engine build does not read the payload manifest')
+        self.assertNotRegex(workflow, r'tools="[^"]*(idevicerestore|idevicesyslog)',
+                            'the engine build carries a tool list of its own')
+
+    def test_the_manifest_ships_inside_the_exe(self):
+        names = {resources.name(folder, path) for folder, path in resources.files()}
+        self.assertIn('engine/payload.txt', names,
+                      'the payload manifest is not registered, so the app cannot read it')
+
+    def test_a_folder_without_the_tools_says_which_are_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'deps' / 'bin').mkdir(parents=True)
+            (Path(tmp) / 'deps' / 'bin' / 'idevicerestore.exe').write_bytes(b'x')
+            gaps = c.engine_missing(tmp)
+        self.assertIn('idevicesyslog', gaps)
+        self.assertNotIn('idevicerestore', gaps)
+        self.assertNotIn('ideviceinstaller', gaps, 'an optional tool is not a broken payload')
 
 
 if __name__ == '__main__':

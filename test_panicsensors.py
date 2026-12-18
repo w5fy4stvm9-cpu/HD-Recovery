@@ -1,6 +1,17 @@
 """The panic layers: an iBoot number is never read as a sensor code, and a contradiction is not answered."""
 import unittest
 
+import i18n
+
+
+def setUpModule():
+    """The note the table hands the page is read in the chosen language, so fix it here."""
+    i18n.set_language('en')
+
+
+def tearDownModule():
+    i18n.set_language('ru')
+
 import panicsensors
 
 

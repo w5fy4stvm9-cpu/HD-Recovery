@@ -3,6 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import core as c
+import i18n
 import servicewatch
 
 
@@ -45,3 +47,24 @@ class TestTheWatch(unittest.TestCase):
         got = self.watch.stop()
         self.assertTrue(got['ok'])
         self.assertEqual(self.watch.status()['state'], 'stopped')
+
+
+class TestTheCardSpeaksTheChosenLanguage(unittest.TestCase):
+    """The sentence this card shows is a catalogue key, read in the technician's language.
+
+    It used to be a Russian literal in the source, and it reached an Arabic window in
+    Russian: the screenshot that started this was an Arabic interface with one Russian line.
+    """
+
+    def test_the_missing_tool_sentence_is_catalogued_in_every_language(self):
+        catalog = i18n.catalog()
+        try:
+            for code in catalog.codes:
+                i18n.set_language(code)
+                with tempfile.TemporaryDirectory() as tmp:
+                    watch = servicewatch.Watch(Path(tmp))
+                    got = watch.start(Path(tmp) / 'engine')['error']
+                self.assertEqual(got, catalog.t(c.LOG_TOOL_MISSING, code), code)
+                self.assertTrue(got.strip(), code)
+        finally:
+            i18n.set_language('ru')

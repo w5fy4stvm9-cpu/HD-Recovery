@@ -61,12 +61,26 @@ jobs:
           $bash = 'C:\msys64\usr\bin\bash.exe'
           $env:MSYSTEM = 'UCRT64'
           $repo = $env:GITHUB_WORKSPACE -replace '\\','/'
+          $env:ENGINE_MANIFEST = Join-Path $env:GITHUB_WORKSPACE 'engine/payload.txt'
           $script = @'
           set -euo pipefail
           ENGINE="$HOME/hd-recovery-engine"
           STAGE="$ENGINE/payload/deps/bin"
           rm -rf "$ENGINE/payload"; mkdir -p "$STAGE"
-          tools="idevicerestore irecovery iboot_console ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2 idevicesyslog"
+          # The payload's contents are named once, in engine/payload.txt, which the app also
+          # reads to check an engine already on a technician's machine. A list written here
+          # was how the payload came to be described in one place and shipped from another.
+          MANIFEST=$(cygpath -u "$ENGINE_MANIFEST")
+          [ -f "$MANIFEST" ] || { echo "FAILED: no payload manifest at $MANIFEST"; exit 1; }
+          tools=(); optional=()
+          while IFS= read -r line; do
+            line="${line%%#*}"; line="$(printf '%s' "$line" | tr -d '[:space:]')"
+            [ -n "$line" ] || continue
+            case "$line" in
+              \?*) optional+=("${line#?}");;
+              *) tools+=("$line");;
+            esac
+          done < "$MANIFEST"
           # Every step whose output is a list or a count calls this before it goes on.
           # Three times tonight a step produced an empty result and the job carried on:
           # a pacman transaction that aborted, an ntldd that was never installed, and a
@@ -78,9 +92,13 @@ jobs:
             fi
             echo "--- $what: $value"
           }
-          for t in $tools; do
-            [ -f "$ENGINE/deps/bin/$t.exe" ] || { echo "missing $t.exe"; exit 1; }
+          for t in "${tools[@]}"; do
+            [ -f "$ENGINE/deps/bin/$t.exe" ] || { echo "missing $t.exe, which the app spawns"; exit 1; }
             cp "$ENGINE/deps/bin/$t.exe" "$STAGE/"
+          done
+          for t in "${optional[@]}"; do
+            if [ -f "$ENGINE/deps/bin/$t.exe" ]; then cp "$ENGINE/deps/bin/$t.exe" "$STAGE/";
+            else echo "--- optional $t.exe was not built; the app will say it is missing"; fi
           done
           require_nonempty "tools staged" "$(ls "$STAGE"/*.exe 2>/dev/null | wc -l)"
           # The dependency closure, not a guess: every DLL ntldd resolves for these
@@ -91,8 +109,10 @@ jobs:
           # dependency as missing and the payload ships without its libraries.
           command -v ntldd >/dev/null || { echo 'ntldd is missing, so the DLL closure cannot be read'; exit 1; }
           : > "$ENGINE/ntldd.txt"
-          for t in $tools; do
-            PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$ENGINE/deps/bin/$t.exe" >> "$ENGINE/ntldd.txt"
+          # Whatever was staged, not a second list: a tool that is in the payload and not
+          # here would ship without its libraries.
+          for exe in "$STAGE"/*.exe; do
+            PATH="$MSYSTEM_PREFIX/bin:$PATH" ntldd -R "$exe" >> "$ENGINE/ntldd.txt"
           done
           echo "--- first resolved lines:"
           grep '=> ' "$ENGINE/ntldd.txt" | grep -v 'not found' | sed -n '1,10p'
@@ -243,8 +263,13 @@ jobs:
           set -euo pipefail
           CLEAN=$(cygpath -u "$CLEAN_ZIP_DIR")
           cd "$CLEAN/deps/bin"
-          for t in idevicerestore irecovery ideviceinfo idevice_id idevicecrashreport idevicediagnostics ideviceenterrecovery idevicebackup2 idevicesyslog; do
-            out=$(PATH=/c/Windows/System32:/c/Windows ./$t.exe --version 2>&1 || true)
+          # Every executable the zip carries, not a list written here: a tool that reached the
+          # zip and was never run is exactly the one that fails on a technician's machine.
+          # iboot_console is the exception: it has no --version, and its own panel test runs it.
+          for exe in ./*.exe; do
+            t=$(basename "$exe" .exe)
+            case "$t" in iboot_console) echo "--- $t: no --version; proved by its panel test"; continue;; esac
+            out=$(PATH=/c/Windows/System32:/c/Windows "./$t.exe" --version 2>&1 || true)
             echo "$t: $out"
             case "$out" in *"not found"*|*"cannot"*|*"error while loading"*) echo "FAILED: $t could not run without MSYS2"; exit 1;; esac
             [ -n "$out" ] || { echo "FAILED: $t printed nothing"; exit 1; }

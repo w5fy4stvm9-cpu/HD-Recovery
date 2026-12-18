@@ -12,27 +12,29 @@ app's own, and a word that is not one of them is refused rather than passed on.
 """
 import shlex
 
+from i18n import t
+
 COMMANDS = [
     {'name': 'help', 'params': '[<command>]',
-     'summary': 'Every command and what it takes.'},
+     'summary': 'Все команды и их параметры.'},
     {'name': 'status', 'params': '',
-     'summary': 'What is known about the phone, the plan and the signing right now.'},
+     'summary': 'Что известно о телефоне, плане и подписи прямо сейчас.'},
     {'name': 'device', 'params': '',
-     'summary': 'Identify the connected iPhone.'},
+     'summary': 'Определить подключённый iPhone.'},
     {'name': 'log', 'params': '<file>',
-     'summary': 'Read a restore log from a file.'},
+     'summary': 'Прочитать журнал восстановления из файла.'},
     {'name': 'errors', 'params': '<code|line>',
-     'summary': 'Look up an error code or a log line in the reference.'},
+     'summary': 'Найти код ошибки или строку журнала в справочнике.'},
     {'name': 'plan', 'params': '',
-     'summary': 'Check the log, the IPSW and the Apple signature.'},
+     'summary': 'Проверить журнал, IPSW и подпись Apple.'},
     {'name': 'signing', 'params': '',
-     'summary': 'Show the last signature check result.'},
+     'summary': 'Показать результат последней проверки подписи.'},
     {'name': 'backup', 'params': '<folder>',
-     'summary': 'Make an encrypted local backup in the folder you name.'},
+     'summary': 'Сделать зашифрованную локальную копию в указанной папке.'},
     {'name': 'accounts', 'params': '<folder> [--password <pass>]',
-     'summary': 'Read accounts and contacts from a local backup.'},
+     'summary': 'Прочитать аккаунты и контакты из локальной копии.'},
     {'name': 'restore', 'params': '--confirm',
-     'summary': 'Start the restore after the same confirmation the button asks for.'},
+     'summary': 'Начать восстановление после того же подтверждения, что и кнопка.'},
 ]
 
 FLAGS = {'--password': 'password', '--confirm': 'confirm'}
@@ -46,12 +48,13 @@ def names():
 def entry(name):
     for command in COMMANDS:
         if command['name'] == name:
-            return dict(command)
+            return dict(command, summary=t(command['summary']))
     return None
 
 
 def help_entries():
-    return [dict(command) for command in COMMANDS]
+    """The command table as the console shows it, each summary in the chosen language."""
+    return [dict(command, summary=t(command['summary'])) for command in COMMANDS]
 
 
 def parse(line):
