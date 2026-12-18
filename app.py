@@ -2161,7 +2161,7 @@ class Studio:
             # The cellular rows are optional by hardware: a single-SIM phone has no second IMEI
             # and a phone with no SIM has no ICCID, so their absence is not a partial read.
             reportable={key:value for key,value in fields.items()
-                        if key not in ('cycles',)+x.OPTIONAL_KEYS}
+                        if key not in ('cycles','storage_reclaimable')+tuple(x.OPTIONAL_KEYS)}
             filled=sum(1 for value in reportable.values() if value)
             # The battery's own counters, read here so the card shows them: the cycle count and
             # the capacity ratio are what the card called "not available in this mode" before.

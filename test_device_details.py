@@ -42,6 +42,34 @@ class Details(unittest.TestCase):
         # The whole record is one call, not one process per field.
         self.assertEqual(sum(1 for call in calls if '-q' not in call), 1)
 
+    def test_storage_is_the_file_system_figure_not_the_available_estimate(self):
+        """Free space is AmountDataAvailable, on the same volume as the capacity.
+
+        TotalDataAvailable counts the space the phone would have to reclaim, so a phone with
+        280 MB free read 33.4 GB free and a full phone looked half empty.
+        """
+        answers = {'AmountDataAvailable': '280000000', 'TotalDataAvailable': '33400000000',
+                   'TotalDataCapacity': '64000000000', 'BatteryCurrentCapacity': '60'}
+        calls = []
+
+        def fake(args, env=None, timeout=60):
+            calls.append([str(a) for a in args])
+            if '-q' in calls[-1]:
+                return 0, answers.get(calls[-1][-1], '')
+            return 0, 'DeviceName: Hamedo iPhone'
+
+        with patch.object(x, 'normal_id', return_value='a' * 40), \
+             patch.object(x, 'tool', return_value=Path('ideviceinfo.exe')), \
+             patch.object(x.c, 'command', side_effect=fake):
+            out = x.device_details('/engine')
+        self.assertEqual(out['fields']['storage_free'], '280000000')
+        self.assertEqual(out['fields']['storage_total'], '64000000000')
+        self.assertEqual(out['fields']['storage_reclaimable'], '33400000000')
+        asked = [call[-1] for call in calls if '-q' in call]
+        self.assertIn('AmountDataAvailable', asked)
+        self.assertIn('TotalDataCapacity', asked)
+        self.assertNotIn('TotalDiskCapacity', asked)
+
     def test_a_field_the_phone_does_not_report_stays_empty(self):
         out, _ = self.read('DeviceName: Hamedo iPhone')
         self.assertEqual(out['fields']['name'], 'Hamedo iPhone')

@@ -12961,6 +12961,15 @@
       "vi": "Mức pin",
       "ru": "Заряд"
     },
+    "Освобождаемое место": {
+      "en": "Reclaimable space",
+      "ar": "مساحة قابلة للاسترجاع",
+      "zh": "可释放空间",
+      "es": "Espacio recuperable",
+      "pt": "Espaço recuperável",
+      "vi": "Dung lượng có thể giải phóng",
+      "ru": "Освобождаемое место"
+    },
     "Свободно": {
       "en": "Free",
       "ar": "متاح",
