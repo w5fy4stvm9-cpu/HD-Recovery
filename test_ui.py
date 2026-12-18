@@ -74,10 +74,10 @@ with sync_playwright() as pw:
     assert not _violations, 'CSP violations while the page loads: '+repr(_violations[:3])
     _strict.context.close()
     p=browser.new_context(viewport={'width':1400,'height':900},bypass_csp=True).new_page(); errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
-    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export,'browse':s.browse,'boot_attach':s.boot_attach,'boot_state':s.boot_state,'boot_clear':s.boot_clear,'boot_watch':s.boot_watch,'serial_connect':s.serial_connect,'serial_disconnect':s.serial_disconnect}
+    methods={'state':s.state,'action':s.action,'restore':s.restore,'agreement':s.agreement,'set_language':s.set_language,'utility':s.utility,'standard_restore':s.standard_restore,'errors_lookup':s.errors_lookup,'log_walk':s.log_walk,'console':s.console,'console_clear':s.console_clear,'backup_accounts':s.backup_accounts,'backup_types':s.backup_types,'backup_survey':s.backup_survey,'backup_export':s.backup_export,'browse':s.browse,'boot_attach':s.boot_attach,'boot_state':s.boot_state,'boot_clear':s.boot_clear,'boot_watch':s.boot_watch,'serial_connect':s.serial_connect,'serial_disconnect':s.serial_disconnect,'nand_lookup':s.nand_lookup,'nand_suggest':s.nand_suggest}
     p.expose_function('bridge',lambda m,a:methods[m](*a))
     p.set_content(ui_html())
-    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export','browse','boot_attach','boot_state','boot_clear','boot_watch','serial_connect','serial_disconnect'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:Object.fromEntries(['state','action','restore','agreement','set_language','utility','standard_restore','errors_lookup','log_walk','console','console_clear','backup_accounts','backup_types','backup_survey','backup_export','browse','boot_attach','boot_state','boot_clear','boot_watch','serial_connect','serial_disconnect','nand_lookup','nand_suggest'].map(k=>[k,(...a)=>window.bridge(k,a)]))}; window.dispatchEvent(new Event('pywebviewready'))")
     # With no prepared engine the device line names the engine, not the cable, so the idle
     # text is one of two honest sentences and never a claim about USB on its own.
     p.wait_for_function("['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
@@ -110,6 +110,24 @@ with sync_playwright() as pw:
     p.fill('#error-input','9999'); p.locator('[data-errors-check]').click()
     p.wait_for_function("document.querySelector('[data-errors-result]').textContent.includes('9999')")
     assert p.locator('[data-restore]').first.is_disabled(), 'a lookup must not unlock a restore'
+    # NAND view: the field answers from the first characters, and a picked row is read.
+    # 1.21.0 shipped without the table this page reads, so the page is also the proof that the
+    # file is in the bundle: with no record, the list would stay empty and the read would say so.
+    p.locator('[data-page=nand]').click(); assert p.locator('[data-view=nand]').is_visible()
+    p.fill('#nand-input','K5A4RB6')
+    p.wait_for_function("()=>[...document.querySelectorAll('[data-nand-suggest] .nand-option-code')].some(e=>e.textContent==='K5A4RB6302CA12304')",timeout=5000)
+    first=p.locator('[data-nand-suggest] .nand-option').first
+    assert 'GB' in first.inner_text() and 'BGA315' in first.inner_text(), first.inner_text()
+    p.keyboard.press('ArrowDown'); p.keyboard.press('Enter')
+    p.wait_for_selector('[data-nand-result] .nand-row',timeout=5000)
+    picked=p.locator('[data-nand-result] .nand-row').first.inner_text()
+    assert 'K5A4RB6302CA12304' in picked and '256 GB' in picked, picked
+    assert p.locator('[data-nand-suggest] .nand-option').count()==0, 'the list closes on a pick'
+    # The old way still works: the whole number, then the button.
+    p.fill('#nand-input','K5A4CG1685'); p.locator('[data-nand-read]').click()
+    p.wait_for_function("document.querySelector('[data-nand-result] .nand-row').textContent.includes('K5A4CG1685')",timeout=5000)
+    typed=p.locator('[data-nand-result] .nand-row').first.inner_text()
+    assert '256 GB' in typed, typed
     # Log check view: a pasted log is walked in order, and the restore stays gated by the plan only.
     p.locator('[data-page=logcheck]').click()
     assert p.locator('[data-view=logcheck]').is_visible()

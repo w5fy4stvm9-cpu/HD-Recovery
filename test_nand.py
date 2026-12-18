@@ -1,7 +1,11 @@
 """Every answer the lookup gives is either a rule, a sourced row, or a refusal."""
 import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+import i18n
 import nand
 
 DATA = json.loads((nand.DATA).read_text(encoding='utf-8'))
@@ -125,3 +129,92 @@ class TestTheBenchList(unittest.TestCase):
         b = nand.lookup('K5A4CG1685')
         self.assertEqual(a['package'], b['package'])
         self.assertEqual(a['fits']['models'], b['fits']['models'])
+
+
+class TestAMissingRecordIsNotAnAnswer(unittest.TestCase):
+    """1.21.0 was published without the record, and every read answered with a traceback.
+
+    The page showed `[Errno 2] No such file or directory: ..._MEI000020d42\data\
+    nand_lookup.json`, which names a temporary folder a technician has never heard of and
+    says nothing about what to do. The answer now says the installation is incomplete, in
+    the language he chose, and gives the path it looked in.
+    """
+
+    def check(self, path):
+        with patch.object(nand, 'DATA', Path(path)):
+            return nand.lookup('SDMVGKLK8')
+
+    def test_a_record_that_did_not_ship_says_so_with_its_path(self):
+        got = self.check(Path(tempfile.gettempdir()) / 'hd-recovery-no-such-nand.json')
+        self.assertEqual(got['status'], 'unavailable')
+        self.assertIsNone(got['capacity_gb'])
+        self.assertEqual(got['reason'], nand.MISSING_DATA)
+        self.assertIn('hd-recovery-no-such-nand.json', got['missing_path'])
+
+    def test_a_record_that_cannot_be_read_is_named_the_same_way(self):
+        broken = Path(tempfile.mkdtemp()) / 'nand_lookup.json'
+        broken.write_text('{ not json', encoding='utf-8')
+        got = self.check(broken)
+        self.assertEqual(got['status'], 'unavailable')
+        self.assertEqual(got['missing_path'], str(broken))
+
+    def test_the_sentence_he_sees_is_in_the_catalogue(self):
+        # A reason outside translations.json reaches an Arabic page in Russian.
+        self.assertIn(nand.MISSING_DATA, i18n.catalog().strings)
+        gaps = [code for code in i18n.catalog().codes
+                if code != i18n.catalog().source
+                and not str(i18n.catalog().strings[nand.MISSING_DATA].get(code, '')).strip()]
+        self.assertEqual(gaps, [], f'languages without the missing-record sentence: {gaps}')
+
+
+class TestTheFieldSuggestsWhatTheRecordHolds(unittest.TestCase):
+    """The field answers from the first character, so a part is recognised before it is read."""
+
+    def test_a_prefix_comes_before_a_match_in_the_middle(self):
+        prefix = nand.suggest('K5A4')
+        middle = nand.suggest('RB6302')
+        self.assertTrue(prefix and middle)
+        self.assertTrue(prefix[0]['code'].startswith('K5A4'))
+        self.assertIn('RB6302', middle[0]['code'])
+
+    def test_every_suggestion_carries_what_tells_two_parts_apart(self):
+        rows = nand.suggest('K5A4')
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertTrue(row['code'])
+            self.assertIn('capacity_gb', row)
+            self.assertIn('package', row)
+
+    def test_a_confirmed_part_comes_before_one_the_record_only_lists(self):
+        # The first row is the one a technician will take, so it is the one with an answer.
+        rows = nand.suggest('K5A4')
+        kinds = [row['kind'] for row in rows]
+        self.assertIn('code', kinds)
+        self.assertEqual(kinds, sorted(kinds, key=lambda kind: kind == 'unconfirmed'))
+
+    def test_the_list_is_capped(self):
+        self.assertLessEqual(len(nand.suggest('K', 8)), 8)
+        self.assertLessEqual(len(nand.suggest('K', 500)), 20)
+
+    def test_case_and_spaces_in_what_he_types_do_not_matter(self):
+        self.assertEqual([row['code'] for row in nand.suggest('k5a4rb6')],
+                         [row['code'] for row in nand.suggest('K5A4 RB6')])
+
+    def test_nothing_typed_suggests_nothing(self):
+        self.assertEqual(nand.suggest('   '), [])
+
+    def test_nothing_is_offered_that_the_record_does_not_hold(self):
+        known = {(row.get('code') or '').replace(' ', '').upper() for row in DATA['codes']}
+        known |= {(row.get('code') or '').replace(' ', '').upper() for row in DATA['unresolved']}
+        known |= {(row.get('apn') or '').upper() for row in (DATA.get('apple_apn_map') or {}).get('rows', [])}
+        rows = nand.suggest('SDM') + nand.suggest('5A4') + nand.suggest('335S0')
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertIn(row['code'], known)
+
+    def test_a_record_that_did_not_ship_suggests_nothing_instead_of_raising(self):
+        with patch.object(nand, 'DATA', Path(tempfile.gettempdir()) / 'hd-recovery-no-such-nand.json'):
+            nand._INDEX.clear()
+            self.assertFalse(nand.available())
+            self.assertEqual(nand.suggest('K5A4'), [])
+        nand._INDEX.clear()

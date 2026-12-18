@@ -1274,6 +1274,19 @@ class Studio:
                     'reason': 'Чтение кода остановилось на ошибке: {error}'.replace(
                         '{error}', str(error)[:200])}
 
+    def nand_suggest(self, text, limit=8):
+        """The part numbers that match what has been typed so far, for the field's own list.
+
+        Read only and offline like the lookup: the record is the one that ships with the
+        program and the code stays on this computer. An entry is offered because the record
+        holds it, with the capacity and the package, so two similar part numbers can be told
+        apart before either is read.
+        """
+        if not nand.available():
+            return {'status': 'unavailable', 'items': [],
+                    'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
+        return {'status': 'ok', 'items': nand.suggest(text, limit)}
+
     def panic_export(self, text):
         """Save the customer-facing report the interface composed.
 
