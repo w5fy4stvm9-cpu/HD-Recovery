@@ -34,6 +34,20 @@ import session
 import report
 import diagnostics_matrix
 import matrix_readings
+import arduino_a5
+import displayrecord
+import camerarecord
+import audiorecord
+import radiosrecord
+import batteryrecord
+import sensorsrecord
+import storagerecord
+import socrecord
+import checkparts
+import schematic
+import models
+import picoboard
+import panicrecord
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -122,7 +136,8 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._schematic=None;self._models=None;self._model=None
+        self._arduino=None;self._arduino_stop=False
         self._details_retry_at=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
@@ -165,7 +180,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -204,6 +219,7 @@ class Studio:
             return {'ok':True}
         if kind=='sysdiagnose':kw['file_types']=('Sysdiagnose (*.tar.gz;*.tgz;*.tar;*.zip)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
+        if kind=='schematic':kw['file_types']=('Schematic (*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.json)', 'All files (*.*)')
         if kind=='capture':kw['file_types']=('Console capture (*.log;*.txt;*.uart)', 'All files (*.*)')
         if save:kw.update(save_filename='HD-Recovery-summary.txt',file_types=('Text (*.txt)',))
         r=self._window.create_file_dialog(mode,**kw)
@@ -1121,6 +1137,310 @@ class Studio:
         except Exception as error:  # noqa: BLE001 - the reason goes to the technician
             return {'ok': False, 'error': str(error)[:300]}
         return {'ok': True, 'path': str(path)}
+
+    def display_record(self):
+        """The display identity record: four fields, each with the node and key it came from.
+
+        Read only. Nothing is written to the phone, and no vendor data is held here: a field the
+        phone does not publish says so, with the nodes that were tried.
+        """
+        try:
+            return displayrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'payloads': displayrecord.payload_map(),
+                    'error': str(error)[:300]}
+
+    def camera_record(self):
+        """The camera identity record: serials by position, the phone's flags, read only.
+
+        Nothing is written to the phone and no verdict is made: a flag is printed as the phone
+        published it, and a position the phone does not publish says so with the nodes tried.
+        """
+        try:
+            return camerarecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'positions': [], 'error': str(error)[:300]}
+
+    def audio_record(self):
+        """The audio card: the amplifier node if it answers, and what to do instead for the rest."""
+        try:
+            return audiorecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def panic_record(self):
+        """The fault analyzer card: what this session can obtain from the PC, row by row.
+
+        Read only, and no verdict: the rows that no computer can answer say why and what to do
+        on the device instead.
+        """
+        with self._lock:
+            reader = dict(self._panic_reader) if self._panic_reader else None
+            pulled = len(self._panic_files or [])
+        if reader:
+            reader.pop('raw', None)
+        try:
+            return panicrecord.record(reader, pulled)
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'report': {}, 'error': str(error)[:300]}
+
+    def battery_record(self):
+        """The battery card: twelve rows, each with its number and source, or its absence."""
+        try:
+            return batteryrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def check_parts(self):
+        """The check-parts screen: a status per part with the Note that explains it, and the raw strings."""
+        root = self._paths['engine']
+        try:
+            udid = x.normal_id(root)
+            history = x.parts.History(c.DATA / 'parts-history.json')
+            record = checkparts.record(root, history=history.get(udid))
+            # What this phone reports now is stored under the same part names the parts screen
+            # uses, so a later visit on this bench has a date to compare against.
+            serials = {}
+            for row in record['rows']:
+                if row['state'] == 'read' and row['part'] in checkparts.MG_KEY:
+                    serials[checkparts.MG_KEY[row['part']]] = row['value']
+            if serials:
+                history.record(udid, serials)
+            entry = history.get(udid) or {}
+            return {'ok': True, 'rows': record['rows'], 'raw': record['raw'],
+                    'seen': entry.get('seen') or ''}
+        except Exception as error:  # noqa: BLE001 - the screen names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300], 'rows': [], 'raw': []}
+
+    def models_list(self):
+        """The kit's supported-models list, as the pick-list shows it.
+
+        A tier one row can be chosen; a tier two row is shown and cannot; anything not in the list
+        is absent. No file and no rows: the card says the list is not installed.
+        """
+        try:
+            result = models.load_any(c.DATA)
+            with self._lock:
+                self._models = result
+            return result
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300], 'models': []}
+
+    def model_select(self, key):
+        """One choice from the list: the row it names, or why it cannot be chosen."""
+        try:
+            with self._lock:
+                result = self._models
+            if not result:
+                result = models.load_any(c.DATA)
+            choice = models.choose(result, str(key or '').strip())
+            if choice.get('ok'):
+                with self._lock:
+                    self._models = result
+                    self._model = choice['model']
+            return choice
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def _schematic_store(self):
+        return schematic.Store(c.DATA / 'schematic-points.json')
+
+    def schematic_load(self):
+        """The board pane: the user's own schematic and the positions it has for the parts.
+
+        Nothing is drawn here and no position is guessed. A marker appears only where a position was
+        clicked on this exact picture (or came from a JSON beside it); a part with no position keeps
+        its row and says so.
+        """
+        try:
+            path = self._dialog('schematic')
+            if not path:
+                return {'ok': False, 'error': 'cancelled'}
+            result = schematic.load(path, store=self._schematic_store())
+            if result.get('ok'):
+                with self._lock:
+                    self._schematic = result
+            return result
+        except Exception as error:  # noqa: BLE001 - the pane names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def schematic_place(self, part, x, y):
+        """One click on the picture: the position of one part, stored for the next run.
+
+        A click outside the picture, or a name that has no row, stores nothing and says so.
+        """
+        try:
+            with self._lock:
+                current = self._schematic
+            if not current or not current.get('ok'):
+                return {'ok': False, 'error': 'no-schematic'}
+            if part not in schematic.PARTS:
+                return {'ok': False, 'error': 'unknown-part'}
+            spot = schematic.point(x, y)
+            if spot is None:
+                return {'ok': False, 'error': 'not-a-point'}
+            points = self._schematic_store().put(current['key'], part, spot[0], spot[1])
+            if points is None:
+                return {'ok': False, 'error': 'not-saved'}
+            with self._lock:
+                current['points'] = points
+                current['source'] = 'clicked'
+                self._schematic = current
+            return {'ok': True, 'points': points, 'source': 'clicked'}
+        except Exception as error:  # noqa: BLE001 - the pane names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def schematic_clear(self):
+        """Forget the clicked positions for the loaded picture, so it can be marked again."""
+        try:
+            with self._lock:
+                current = self._schematic
+            if not current or not current.get('ok'):
+                return {'ok': False, 'error': 'no-schematic'}
+            points = self._schematic_store().clear(current['key'])
+            if points is None:
+                return {'ok': False, 'error': 'not-saved'}
+            with self._lock:
+                current['points'] = points
+                current['source'] = 'clicked'
+                self._schematic = current
+            return {'ok': True, 'points': points, 'source': 'clicked'}
+        except Exception as error:  # noqa: BLE001 - the pane names the fault instead of emptying
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def schematic_state(self):
+        """The schematic already loaded, so the pane survives a redraw of its page."""
+        with self._lock:
+            return self._schematic or {'ok': False, 'error': 'none'}
+
+    def storage_record(self):
+        """The storage card: the two real numbers, the raw NAND group, and the absences."""
+        try:
+            return storagerecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def soc_record(self):
+        """The SoC card: identity and build from the device card's own read, and the rest said out loud."""
+        try:
+            with self._lock:
+                fields = dict((self._device_details or {}).get('fields') or {})
+            return socrecord.record(fields)
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def sensors_record(self):
+        """The sensors and buttons card: two presence reads, three honest absences."""
+        try:
+            return sensorsrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def radios_record(self):
+        """The radios card: five rows read from the phone, two no PC can measure."""
+        try:
+            return radiosrecord.record(self._paths['engine'])
+        except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
+            return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def arduino_ports(self):
+        """The COM ports this machine has, and the five models the sketch knows.
+
+        Nothing is opened here: the list is read from Windows, so a port that is in use
+        elsewhere still appears and the failure comes when it is opened, with its own reason.
+        """
+        return {'ports': arduino_a5.ports(), 'models': arduino_a5.models(),
+                'boards': picoboard.boards(), 'baud': arduino_a5.BAUD}
+
+    def arduino_start(self, port, model, board='arduino'):
+        """Open the port and follow whichever rig is on it: the sketch, or a Pico running usbliter8."""
+        port = str(port or '').strip()
+        model = str(model or '').strip()
+        board = str(board or 'arduino').strip()
+        pico = board != 'arduino'
+        with self._lock:
+            if not port:
+                return {'ok': False, 'error': self._tr('Выберите COM-порт.')}
+            if pico and board not in picoboard.BY_KEY:
+                return {'ok': False, 'error': self._tr('Выберите плату.')}
+            if not pico and model not in arduino_a5.BY_KEY:
+                return {'ok': False, 'error': self._tr('Выберите модель телефона.')}
+            if self._arduino and self._arduino.get('state') == 'running':
+                return {'ok': False, 'error': self._tr('Проверка уже идёт: дождитесь её конца.')}
+            self._arduino_stop = False
+            self._arduino = {'state': 'running', 'port': port, 'model': model, 'steps': [],
+                             'log': [], 'verdict': '', 'sent': ''}
+        import threading
+        if pico:
+            self._arduino['board'] = board
+            threading.Thread(target=self._pico_worker, args=(port, board), daemon=True).start()
+        else:
+            threading.Thread(target=self._arduino_worker, args=(port, model), daemon=True).start()
+        return {'ok': True}
+
+    def _pico_worker(self, port, board):
+        """Follow a Pico running usbliter8. Nothing is written to that board."""
+        def emit(kind, payload):
+            with self._lock:
+                if not self._arduino:
+                    return
+                if kind == 'step':
+                    self._arduino['steps'].append(payload)
+                elif kind == 'line':
+                    log = self._arduino['log']
+                    log.append(payload.get('text', ''))
+                    if len(log) > 400:
+                        del log[:100]
+        try:
+            result = picoboard.run(port, board, on_event=emit,
+                                   should_stop=lambda: bool(self._arduino_stop))
+        except Exception as error:  # noqa: BLE001 - the page shows the sentence, not a trace
+            result = {'ok': False, 'verdict': 'error', 'error': str(error)[:300],
+                      'steps': [], 'details': []}
+        with self._lock:
+            if self._arduino:
+                self._arduino['state'] = 'done' if result.get('ok') else 'failed'
+                self._arduino['verdict'] = result.get('verdict', '')
+                self._arduino['details'] = result.get('details') or []
+                self._arduino['pico'] = True
+
+    def _arduino_worker(self, port, model):
+        def emit(kind, payload):
+            with self._lock:
+                if not self._arduino:
+                    return
+                if kind == 'step':
+                    self._arduino['steps'].append(payload)
+                elif kind == 'line':
+                    log = self._arduino['log']
+                    log.append(payload.get('text', ''))
+                    if len(log) > 400:
+                        del log[:100]
+                elif kind == 'sent':
+                    self._arduino['sent'] = payload.get('bytes', '')
+        result = arduino_a5.run(port, model, on_event=emit,
+                                should_stop=lambda: self._arduino_stop)
+        with self._lock:
+            if not self._arduino:
+                return
+            self._arduino.update({'state': 'done' if result.get('ok') else 'failed',
+                                  'verdict': result.get('verdict', ''),
+                                  'steps': result.get('steps') or [],
+                                  'details': result.get('details') or [],
+                                  'cpid': result.get('cpid', '')})
+
+    def arduino_state(self):
+        with self._lock:
+            if not self._arduino:
+                return {'state': 'idle', 'steps': [], 'log': [], 'verdict': ''}
+            return {**self._arduino, 'steps': list(self._arduino['steps']),
+                    'log': list(self._arduino['log'])}
+
+    def arduino_cancel(self):
+        """Ask the run to stop. The port is closed by the worker, not here."""
+        with self._lock:
+            self._arduino_stop = True
+        return {'ok': True}
 
     def diagnostics_start(self):
         """Run the device checks once, in the background, reporting each as it finishes.

@@ -39,10 +39,60 @@
 .verdict .v-ev{margin-top:6px;font:11px/1.5 Consolas,monospace;color:#bdb2d7;word-break:break-word;overflow-wrap:anywhere}.device-facts{margin-top:12px;display:grid;gap:6px;border-top:1px solid #382b5a;padding-top:10px}
 .fact{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px}
 .fact-k{color:#b9aee0}
-.fact-v{font-variant-numeric:tabular-nums;word-break:break-word;overflow-wrap:anywhere;text-align:end;flex:1 1 auto;min-width:0}.rd-cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:12px;padding:7px 0;border-bottom:1px solid #5b497744}.rd-cap:last-child{border-bottom:0}.rd-cap b{font-weight:600;color:#e5d7ff;min-width:96px}.rd-cap span{flex:1 1 auto;min-width:0;color:#b9aed4;overflow-wrap:anywhere}.rd-cap .rd-pill{flex:0 0 auto}.rd-pill{font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #574279;white-space:nowrap}.rd-planned{border-color:#73efc4;color:#73efc4}.rd-blocked{border-color:#f0b46a;color:#f0b46a}.rd-unknown{border-style:dashed;color:#c9b9ec}.rd-line{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:12px;color:#b9aed4;padding:4px 0;border-bottom:1px solid #5b497733}.rd-line:last-child{border-bottom:0}.rd-line bdi{flex:1 1 auto;min-width:0;color:#e5d7ff;overflow-wrap:anywhere;text-align:end}.mx-card{margin:10px 0 4px;font-size:13px;font-weight:700;color:#e5d7ff;display:flex;gap:10px;align-items:baseline}.mx-count{font-size:10px;font-weight:500;color:#b9a9d1}.mx-row{display:flex;gap:10px;align-items:baseline;font-size:12px;padding:5px 0;border-bottom:1px solid #5b497733}.mx-row:last-child{border-bottom:0}.mx-cap{flex:1 1 auto;min-width:0;color:#e5d7ff}.mx-why{display:block;font-size:11px;color:#b9a9d1;margin-top:2px}.mx-mode{flex:0 0 auto;font:11px Consolas,monospace;color:#c8a9ff}.mx-pill{flex:0 0 auto;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #574279;white-space:nowrap}.mx-head{text-align:start;margin:2px 0 6px}
+.fact-v{font-variant-numeric:tabular-nums;word-break:break-word;overflow-wrap:anywhere;text-align:end;flex:1 1 auto;min-width:0}
+.fact-n{color:#8f83b8;min-width:1.2em;text-align:center;flex:0 0 auto}.rd-cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:12px;padding:7px 0;border-bottom:1px solid #5b497744}.rd-cap:last-child{border-bottom:0}.rd-cap b{font-weight:600;color:#e5d7ff;min-width:96px}.rd-cap span{flex:1 1 auto;min-width:0;color:#b9aed4;overflow-wrap:anywhere}.rd-cap .rd-pill{flex:0 0 auto}.rd-pill{font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #574279;white-space:nowrap}.rd-planned{border-color:#73efc4;color:#73efc4}.rd-blocked{border-color:#f0b46a;color:#f0b46a}.rd-unknown{border-style:dashed;color:#c9b9ec}.rd-line{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:12px;color:#b9aed4;padding:4px 0;border-bottom:1px solid #5b497733}.rd-line:last-child{border-bottom:0}.rd-line bdi{flex:1 1 auto;min-width:0;color:#e5d7ff;overflow-wrap:anywhere;text-align:end}.mx-card{margin:10px 0 4px;font-size:13px;font-weight:700;color:#e5d7ff;display:flex;gap:10px;align-items:baseline}.mx-count{font-size:10px;font-weight:500;color:#b9a9d1}.mx-row{display:flex;gap:10px;align-items:baseline;font-size:12px;padding:5px 0;border-bottom:1px solid #5b497733}.mx-row:last-child{border-bottom:0}.mx-cap{flex:1 1 auto;min-width:0;color:#e5d7ff}.mx-why{display:block;font-size:11px;color:#b9a9d1;margin-top:2px}.mx-mode{flex:0 0 auto;font:11px Consolas,monospace;color:#c8a9ff}.mx-pill{flex:0 0 auto;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #574279;white-space:nowrap}.mx-head{text-align:start;margin:2px 0 6px}
 .mx-val{font-size:13px;font-weight:700;color:#fff;margin-top:2px}
 .mx-src{font-size:10px;font-weight:400;color:#b9a9d1}
 .mx-en{unicode-bidi:isolate;color:#b9a9d1}
+.cp-row{display:grid;gap:0 10px;align-items:baseline;padding:5px 0;border-bottom:1px solid #5b497733;font-size:12px}
+.cp-row:last-child{border-bottom:0}
+.cp-parts{grid-template-columns:2.2em minmax(92px,.9fr) minmax(96px,max-content) minmax(190px,2.4fr)}
+.cp-raw{grid-template-columns:3.4em minmax(110px,1fr) minmax(140px,2fr) minmax(100px,1.2fr);font-size:11px}
+.cp-head{border-bottom:1px solid #5b4977;padding-bottom:4px}
+.cp-h{font-size:11px;color:#b9aee0}
+.cp-num{font:11px Consolas,monospace;color:#b9a9d1;min-width:0;overflow-wrap:anywhere}
+.cp-name{color:#e5d7ff;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.cp-st{justify-self:stretch;text-align:center;font-size:11px;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.cp-st.read{color:var(--green,#73efc4);background:rgba(115,239,196,.16)}
+.cp-st.not-reported{color:var(--amber,#ffd0a1);background:rgba(255,208,161,.16)}
+.cp-st.not-applicable{color:var(--muted,#a9a0c4);background:rgba(169,160,196,.14)}
+.cp-note{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.cp-val{font-weight:700;color:#fff;word-break:break-all;overflow-wrap:anywhere}
+.cp-src{font:10px Consolas,monospace;color:#b9a9d1;word-break:break-all;overflow-wrap:anywhere}
+.cp-sub{font-size:11px;color:#cbc0e6}
+.cp-status-note{display:block;margin:10px 0 0;padding-top:8px;border-top:1px solid #5b497733;color:#b9a9d1}
+.cp-hex{font:11px Consolas,monospace;color:#e5d7ff;word-break:break-all;overflow-wrap:anywhere}
+.cp-cap{margin:14px 0 6px;font-size:11px;color:#b9aee0}
+.cp-rffe{margin:6px 0 0;font-size:11px;color:#b9a9d1}
+.cp-wrap{display:grid;grid-template-columns:minmax(240px,360px) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px}
+@media(max-width:900px){.cp-wrap{grid-template-columns:minmax(0,1fr)}}
+.cp-side{border:1px solid #443568;border-radius:10px;padding:10px;background:#171230;min-width:0}
+.cp-side-title{font-size:11px;color:#b9aee0;margin-bottom:6px}
+.cp-canvas{position:relative;margin-top:8px;min-height:1px;max-height:560px;overflow:auto}
+.cp-frame{position:relative}
+.cp-canvas img{display:block;width:100%;height:auto;border-radius:6px}
+.cp-canvas.cp-placing img{cursor:crosshair;outline:1px dashed #b28bff;outline-offset:2px}
+.cp-side-prompt{margin:6px 0 0;font-size:11px;color:#e5d7ff}
+.md-warn{margin:8px 0 0;padding:8px 10px;border:1px solid #8a520066;border-radius:8px;background:#8a520014}
+.md-warn-label{color:var(--amber,#ffd0a1);font-size:11px}
+.md-warn-text{margin:4px 0 0;font-size:11px;color:#cbc0e6;line-height:1.45}
+.md-board{margin:4px 0;padding:6px 8px;border:1px solid #44356888;border-radius:8px;background:#171230}
+.md-board-head{font:11px Consolas,monospace;color:#e5d7ff;margin-bottom:3px}
+.md-file{font:10px Consolas,monospace;color:#b9a9d1;word-break:break-all;overflow-wrap:anywhere}
+.md-promise{margin:8px 0 0;font-size:11px;color:#b9a9d1;font-style:italic}
+.md-tier{display:block;margin:14px 0 0}
+.md-files-head{display:block;margin:10px 0 2px}
+.md-tier-meaning{display:block;margin:3px 0 8px;color:#b9a9d1}
+.cp-mark{position:absolute;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;font:10px/1 Consolas,monospace;color:#100c24;
+  border:2px solid #100c24;box-shadow:0 0 0 1px #ffffff22}
+.cp-mark.read{background:#3ddc97}
+.cp-mark.not-reported{background:#ffb020}
+.cp-mark.not-applicable{background:#9a93b8}
+.cp-side-note{margin:8px 0 0;font-size:11px;color:#b9a9d1}
+.cp-main{min-width:0}
+
+
 .mx-unread{border-color:#8d7aa8;color:#c3b2dd}
 .mx-measured{border-color:#73efc4;color:#73efc4}.mx-caveat{border-color:#f0b46a;color:#f0b46a}.mx-cannot,.mx-unknown-mode{border-style:dashed;color:#c9b9ec}.mx-not-measurable{color:#8a8299;border-color:#4a4460}@keyframes move{from{transform:translateX(-100%)}to{transform:translateX(300%)}}.log{height:148px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.6 Consolas,monospace;background:#100c21;border:1px solid #49365f;border-radius:10px;padding:10px;color:#bdb2d7}.log div{padding:1px 0}.foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #553d7960;padding:0 25px;background:#19112de0;font-size:11px;color:#b9a9d2}.page[hidden]{display:none!important}.big{padding:22px}.page>.card{margin-bottom:14px}.list{display:flex;flex-direction:column;gap:8px}.logchoice{text-align:left;overflow-wrap:anywhere}.logchoice .logchoice-head{display:block}.logchoice .logchoice-path{display:block;font-weight:400;color:#b9a9d1;font-size:11px;margin-top:5px}.history-lines{white-space:normal}.history-line,.history-detail{white-space:normal}.history-detail{font-size:11px;color:var(--muted);margin:2px 0 8px}[dir=rtl] .history-lines{direction:rtl;text-align:right}[dir=rtl] .history-detail{text-align:right}.notice{font-size:12px;color:#d0bbeb;line-height:1.6}.data-label{margin-bottom:8px;color:#b9a9d1;font-size:11px}.notice strong{color:var(--amber)}.no-bridge{color:#ffd0a1}.icon svg{flex-shrink:0}@media(max-width:1180px){.shell{grid-template-columns:248px minmax(0,1fr)}.main{padding:18px 15px}.grid{grid-template-columns:minmax(0,1fr) 210px;gap:12px}.pair{gap:10px}.card{padding:13px}.heading h1{font-size:24px}.row button{padding:8px 10px}.brand{font-size:19px}.device-title{font-size:19px}}@media(max-width:1000px){.grid{grid-template-columns:1fr}.right{display:grid;grid-template-columns:1fr 1fr}.shell{grid-template-columns:248px minmax(0,1fr)}.nav{font-size:13px;gap:9px}}
 
@@ -301,7 +351,7 @@ html[data-theme=light] .boot-line[data-kind=host] .boot-text{color:#6b6188}
 .nand-row[data-tone=idle]{border-color:#4b3a70;background:#17112b}
 .iboot-more{margin:6px 0 0}.iboot-more summary{cursor:pointer;color:#b9a9d1;font-size:12px}
 </style></head><body><div class="shell"><header class="top"><div class="mark">HD</div><div class="brand">HD Recovery <small>iOS RECOVERY / PROFESSIONAL TOOLS</small></div><div class="spacer"></div><div class="langpick"><button class="langbtn" id="lang-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Language"><span id="lang-current">EN</span><span class="chev" aria-hidden="true"></span></button><ul class="langmenu" id="lang-menu" role="listbox" aria-label="Language" hidden></ul></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme">☀</button><button class="theme-toggle" id="motion-toggle" type="button">⏸</button><span class="pill" id="top-status"><i class="dot"></i><span id="top-label" data-key="Ожидание">Ожидание</span></span></header>
-<aside class="side"><div class="navlabel">WORKSPACE</div><button class="nav active" data-page="dashboard"><span data-icon="home"></span>Обзор</button><button class="nav" data-page="device"><span data-icon="phone"></span>Устройство</button><button class="nav" data-page="nand"><span data-icon="layers"></span>NAND</button><button class="nav" data-page="firmware"><span data-icon="box"></span>Прошивка</button><button class="nav" data-page="logs"><span data-icon="file"></span>Журналы</button><button class="nav" data-page="recovery"><span data-icon="rotate"></span>Восстановление</button><button class="nav" data-page="ramdisk">Boot RAM disk</button><button class="nav" data-page="settings"><span data-icon="settings"></span>Настройки</button><button class="nav" data-page="diagnostics"><span data-icon="activity"></span>Smart Diagnostics</button><button class="nav" data-page="panic"><span data-icon="activity"></span>Panic Analyzer</button><button class="nav" data-page="errors"><span data-icon="activity"></span>Ошибки</button><button class="nav" data-page="logcheck"><span data-icon="activity"></span>Проверка журнала</button><button class="nav" data-page="boot"><span data-icon="activity"></span>Терминал загрузки</button><button class="nav" data-page="console"><span data-icon="settings"></span>Команды</button><button class="nav" data-page="toolbox"><span data-icon="settings"></span>Device Toolbox</button><button class="nav" data-page="apps"><span data-icon="layers"></span>Приложения</button><button class="nav" data-page="backup"><span data-icon="shield"></span>Резервные копии</button><button class="nav" data-page="parts" data-risk="read"><span data-icon="layers"></span>Детали</button><button class="nav" data-page="center"><span data-icon="box"></span>Firmware Center</button><button class="nav" data-page="history"><span data-icon="file"></span>История ремонтов</button><button class="nav" data-page="updates"><span data-icon="rotate"></span>Обновления</button><button class="nav" data-page="standard"><span data-icon="rotate"></span>Обычное обновление</button><div class="sideend"><span data-val="version">—</span><br><button id="update-alert" hidden>Доступно обновление</button>Update-only workflow<br><span style="color:#8774ad">Original engine: libimobiledevice</span></div></aside>
+<aside class="side"><div class="navlabel">WORKSPACE</div><button class="nav active" data-page="dashboard"><span data-icon="home"></span>Обзор</button><button class="nav" data-page="device"><span data-icon="phone"></span>Устройство</button><button class="nav" data-page="nand"><span data-icon="layers"></span>NAND</button><button class="nav" data-page="firmware"><span data-icon="box"></span>Прошивка</button><button class="nav" data-page="logs"><span data-icon="file"></span>Журналы</button><button class="nav" data-page="recovery"><span data-icon="rotate"></span>Восстановление</button><button class="nav" data-page="ramdisk">Boot RAM disk</button><button class="nav" data-page="arduino">Arduino checkm8 A5</button><button class="nav" data-page="settings"><span data-icon="settings"></span>Настройки</button><button class="nav" data-page="diagnostics"><span data-icon="activity"></span>Smart Diagnostics</button><button class="nav" data-page="panic"><span data-icon="activity"></span>Panic Analyzer</button><button class="nav" data-page="errors"><span data-icon="activity"></span>Ошибки</button><button class="nav" data-page="logcheck"><span data-icon="activity"></span>Проверка журнала</button><button class="nav" data-page="boot"><span data-icon="activity"></span>Терминал загрузки</button><button class="nav" data-page="console"><span data-icon="settings"></span>Команды</button><button class="nav" data-page="toolbox"><span data-icon="settings"></span>Device Toolbox</button><button class="nav" data-page="apps"><span data-icon="layers"></span>Приложения</button><button class="nav" data-page="backup"><span data-icon="shield"></span>Резервные копии</button><button class="nav" data-page="parts" data-risk="read"><span data-icon="layers"></span>Детали</button><button class="nav" data-page="center"><span data-icon="box"></span>Firmware Center</button><button class="nav" data-page="history"><span data-icon="file"></span>История ремонтов</button><button class="nav" data-page="updates"><span data-icon="rotate"></span>Обновления</button><button class="nav" data-page="standard"><span data-icon="rotate"></span>Обычное обновление</button><div class="sideend"><span data-val="version">—</span><br><button id="update-alert" hidden>Доступно обновление</button>Update-only workflow<br><span style="color:#8774ad">Original engine: libimobiledevice</span></div></aside>
 <main class="main"><div class="heading"><div><h1><span class="slash">//</span><span id="heading">Панель восстановления</span></h1><p id="subheading">Диагностика iOS · Cryptex · восстановление после сбоя обновления</p></div><span id="mode" class="pill">LOCAL / UPDATE</span></div>
 <section class="page" data-view="dashboard"><div class="grid"><div class="left"><div class="pair"><div class="card"><h2><span class="icon" data-icon="phone"></span>Устройство</h2><div class="device-row"><div class="phone-cell"><div class="phone-art" data-phone-art></div><div class="phone-state" data-phone-label dir="ltr"></div><div data-phone-tpls hidden><template data-phone="none"><svg viewBox="0 0 150 175" class="pa"><rect x="18" y="8" width="114" height="159" rx="20" fill="none" stroke="#5b4a8f" stroke-width="3" stroke-dasharray="7 6"/><rect x="34" y="34" width="82" height="108" rx="8" fill="none" stroke="#4a3d78" stroke-width="2"/><g stroke="#8f7dd6" stroke-width="5" stroke-linecap="round" fill="none"><path d="M64 84 l24 -24"/><path d="M60 76 a9 9 0 1 0 12 12"/><path d="M88 68 l6 6"/></g></svg></template><template data-phone="connecting"><svg viewBox="0 0 150 175" class="pa"><rect x="18" y="8" width="114" height="159" rx="20" fill="none" stroke="#7c5cd6" stroke-width="3"/><rect x="34" y="34" width="82" height="108" rx="8" fill="none" stroke="#4a3d78" stroke-width="2"/><g stroke="#b48bff" stroke-width="4" stroke-linejoin="round" fill="none"><path d="M75 128 v-52"/><path d="M75 62 c10 8 14 20 12 30 c-4 -8 -12 -12 -12 -12 c0 0 -8 4 -12 12 c-2 -10 2 -22 12 -30z" fill="#b48bff" fill-opacity="0.18"/><path d="M63 118 l-9 12"/><path d="M87 118 l9 12"/></g></svg></template><template data-phone="recovery"><svg viewBox="0 0 150 175" class="pa"><rect x="18" y="8" width="114" height="159" rx="20" fill="#08060f" stroke="#7c5cd6" stroke-width="3"/><rect x="34" y="34" width="82" height="108" rx="8" fill="#0b0818" stroke="#2b2250" stroke-width="1.5"/><circle cx="75" cy="72" r="21" fill="none" stroke="#d9c9ff" stroke-width="2.4"/><g stroke="#d9c9ff" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M81 62 v18"/><path d="M81 62 c6 1.5 8 5 7 9"/></g><ellipse cx="78" cy="81" rx="3.6" ry="2.8" fill="#d9c9ff"/><path d="M58 140 C 58 124, 92 130, 92 116" fill="none" stroke="#9b8ad0" stroke-width="3.4" stroke-linecap="round"/><rect x="85" y="104" width="13" height="14" rx="3" fill="#c9b9ec"/><rect x="89" y="99" width="5" height="6" rx="1.6" fill="#c9b9ec"/></svg></template><template data-phone="dfu"><svg viewBox="0 0 150 175" class="pa"><rect x="18" y="8" width="114" height="159" rx="20" fill="#050409" stroke="#4a3d78" stroke-width="3"/><rect x="34" y="34" width="82" height="108" rx="8" fill="#000000" stroke="#1d1735" stroke-width="1.5"/></svg></template><template data-phone="normal"><svg viewBox="0 0 150 175" class="pa"><rect x="18" y="8" width="114" height="159" rx="20" fill="#0d0a1e" stroke="#7c5cd6" stroke-width="3"/><clipPath id="hdscr"><rect x="34" y="34" width="82" height="108" rx="8"/></clipPath><g clip-path="url(#hdscr)"><rect x="34" y="34" width="82" height="108" fill="#241a4d"/><circle cx="108" cy="46" r="34" fill="#3d2b73" opacity="0.85"/><circle cx="46" cy="128" r="30" fill="#1b1440" opacity="0.9"/></g><rect x="34" y="34" width="82" height="108" rx="8" fill="none" stroke="#2b2250" stroke-width="1.5"/><rect x="38" y="37.5" width="13" height="2.6" rx="1.3" fill="#cfc2f0" opacity="0.85"/><rect x="99" y="36.5" width="11" height="4.6" rx="1.4" fill="none" stroke="#cfc2f0" stroke-width="1.2" opacity="0.85"/><rect x="110.6" y="37.9" width="1.6" height="1.8" rx="0.8" fill="#cfc2f0" opacity="0.85"/><rect x="38" y="47" width="15" height="15" rx="4" fill="#4f7cf7"/><rect x="57.5" y="47" width="15" height="15" rx="4" fill="#35c46a"/><rect x="77" y="47" width="15" height="15" rx="4" fill="#ff9f43"/><rect x="96.5" y="47" width="15" height="15" rx="4" fill="#e85d9a"/><rect x="38" y="66.5" width="15" height="15" rx="4" fill="#22c1c3"/><rect x="57.5" y="66.5" width="15" height="15" rx="4" fill="#9b6bf2"/><rect x="77" y="66.5" width="15" height="15" rx="4" fill="#f2c94c"/><rect x="96.5" y="66.5" width="15" height="15" rx="4" fill="#5b6cff"/><rect x="38" y="86" width="15" height="15" rx="4" fill="#ff6b6b"/><rect x="57.5" y="86" width="15" height="15" rx="4" fill="#2fd4a7"/><rect x="77" y="86" width="15" height="15" rx="4" fill="#7a8cff"/><rect x="96.5" y="86" width="15" height="15" rx="4" fill="#ffb3c1"/><rect x="38" y="105.5" width="15" height="15" rx="4" fill="#f2994a"/><rect x="57.5" y="105.5" width="15" height="15" rx="4" fill="#56ccf2"/><rect x="77" y="105.5" width="15" height="15" rx="4" fill="#bb6bd9"/><rect x="96.5" y="105.5" width="15" height="15" rx="4" fill="#6fcf97"/><rect x="36" y="121" width="78" height="18" rx="6" fill="#ffffff" fill-opacity="0.10" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/><rect x="44" y="124" width="12" height="12" rx="3.2" fill="#4f7cf7"/><rect x="59" y="124" width="12" height="12" rx="3.2" fill="#35c46a"/><rect x="74" y="124" width="12" height="12" rx="3.2" fill="#ff9f43"/><rect x="89" y="124" width="12" height="12" rx="3.2" fill="#e85d9a"/></svg></template></div></div><div><div class="device-title" data-val="device" data-key="Не подключено">Не подключено</div><div class="small" data-val="model">—</div><div class="small" data-val="board">—</div><span class="pill conn" data-conn-pill data-kind="usb" hidden><svg class="connicon usbicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6v13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="12" cy="3.4" r="2.1" fill="currentColor"/><path d="M12 11.4l-3.6-2.6M12 14.4l3.6-2.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><rect x="6.6" y="7.4" width="3" height="3" rx=".7" fill="currentColor"/><rect x="14.4" y="10.4" width="3" height="3" rx=".7" fill="currentColor"/></svg><svg class="connicon comicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="9" cy="10.6" r="1.1"/><circle cx="12" cy="10.6" r="1.1"/><circle cx="15" cy="10.6" r="1.1"/><circle cx="10.5" cy="13.6" r="1.1"/><circle cx="13.5" cy="13.6" r="1.1"/></g></svg><span data-val="usb">USB</span></span></div></div><div class="row"><button data-action="detect">Определить iPhone</button><button data-utility="enter_recovery">Войти в Recovery</button></div><div class="small" data-enter-note hidden></div><p class="small parts-hint" style="margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)">Оригинальность деталей показывает сам iOS: «Настройки» → «Основные» → «Об этом устройстве» → «История деталей и обслуживания»; эта программа тот экран не читает.</p><div class="device-facts" data-device-facts hidden></div></div><div class="card"><h2><span class="icon" data-icon="layers"></span>Этапы восстановления</h2><div class="steps"><div class="step" data-step="0"><b>1</b>Движок</div><div class="step" data-step="1"><b>2</b>USB</div><div class="step" data-step="2"><b>3</b>Логи</div><div class="step" data-step="3"><b>4</b>IPSW</div><div class="step" data-step="4"><b>5</b>Проверка</div></div><hr class="sectionline"><div class="row"><button class="secondary" data-action="setup">Подготовить движок</button></div><div class="small" style="margin-top:8px" data-val="engine" data-key="Не проверен">Не проверен</div></div></div>
 <div class="pair"><div class="card"><h2><span class="icon" data-icon="file"></span>Анализ журналов</h2><div class="data-label">Apple / iTunes / 3uTools</div><div class="row"><div class="file" data-path="log" data-key="Не выбран">Не выбран</div><button data-browse="log">…</button></div><div class="row" style="margin-top:9px"><button data-action="logs" data-go="logs">Найти логи</button><button data-action="analyse">Анализ</button></div><div class="row" style="margin-top:9px"><button data-flash-check>Применим ли ремонт хранилища?</button></div><p class="small" data-flash-result hidden></p><div class="row" style="margin-top:9px"><button class="primary" data-flash-fix>Исправить запись</button></div><div class="metric" style="display:block"><div data-val="issue" style="font-weight:650" data-key="Нет журнала">Нет журнала</div><div class="small" data-val="reason" data-key="Нужен журнал последнего сбоя">Нужен журнал последнего сбоя</div></div><div class="row" style="margin-top:9px"><button class="ghost" data-open="logcheck">Вставить журнал вместо файла</button></div></div><div class="card"><h2><span class="icon" data-icon="box"></span>Прошивка / Cryptex</h2><div class="row"><div class="file" data-path="ipsw" data-key="Не выбрана">Не выбрана</div><button data-browse="ipsw">…</button></div><div class="row" style="margin-top:9px"><button data-action="find_ipsw">Найти IPSW</button><button data-action="download">Скачать</button></div><div class="metric"><div><div class="small">Расчёт, МиБ</div><strong data-val="cryptex">—</strong></div><div class="small wrap" data-val="formula" data-key="По полному журналу">По полному журналу</div></div></div></div>
@@ -311,11 +361,11 @@ html[data-theme=light] .boot-line[data-kind=host] .boot-text{color:#6b6188}
 <section class="page" data-view="firmware" hidden><div class="card big"><h2>Оригинальная прошивка IPSW</h2><div class="row"><div class="file" data-path="ipsw">—</div><button data-browse="ipsw">Выбрать файл</button></div><div class="row" style="margin-top:14px"><button data-action="find_ipsw">Найти на ПК</button><button data-action="download">Скачать совпадающую сборку</button><button data-action="check">Проверить IPSW</button></div><p class="notice">Загрузка с CDN Apple, проверка метаданных и хеша из IPSW.me. Подпись сборки для подключённого iPhone проверяется у Apple TSS до запуска. Неподписанные или несовпадающие сборки блокируются.</p><div class="metric"><div><div class="small">Cryptex, МиБ</div><strong data-val="cryptex">—</strong></div><div class="small" data-val="formula">—</div></div></div></section>
 <section class="page" data-view="logs" hidden><div class="card big"><h2>Поиск журналов Apple и 3uTools</h2><div class="row"><button class="primary" data-action="logs">Сканировать папки</button><button data-browse="folder">Добавить папку</button><button data-browse="log">Выбрать файл</button></div><p class="notice">Выберите последнюю неудачную попытку именно этого устройства. Лог 3uTools может указать на −100, но для расчёта необходим подробный журнал Apple. Никакие журналы не загружаются в интернет.</p><div class="file" data-path="log">—</div><p data-val="reason" class="small"></p><div id="found" class="list"></div></div></section>
 <section class="page" data-view="recovery" hidden><div class="recovery-layout"><aside class="boot-dock" data-boot-dock data-dock-open="1"><button class="boot-dock-tab" data-boot-dock-toggle>Терминал загрузки</button><div class="boot-dock-body"><div class="boot-dock-head"><h2>Терминал загрузки</h2><button data-boot-dock-toggle data-aria="Свернуть" aria-label="Свернуть">×</button></div><div data-boot-verdict></div><div class="boot-facts" data-boot-summary></div><div class="boot-term" data-boot-out dir="ltr" data-cap="400"></div></div></aside><div class="content"><div class="card big"><h2>Контролируемое обновление</h2><p class="notice">Подготовьте журнал, IPSW и выполните предварительную проверку. Ход операции отображается в журнале.</p><div class="row"><button data-action="auto">Автодиагностика</button><button data-action="check">Проверить и рассчитать</button></div><p data-val="result" class="small"></p><button style="margin-top:14px" class="primary danger" data-restore disabled>Начать восстановление</button><div class="progress"><span></span></div><p data-val="stage" class="small"></p></div><div class="card"><h2>Журнал процесса</h2><div class="log" data-console style="height:320px"></div><div class="row" style="margin-top:12px"><button data-reports>Открыть отчёты</button><button data-export>Экспорт сводки</button></div></div></div></div></section>
-<div data-nand-text hidden><span data-k="enter">Введите номер детали с чипа.</span><span data-k="capacity">Ёмкость: {gb} ГБ</span><span data-k="not_established">Ёмкость не установлена</span><span data-k="src_record">Строка записи с источником</span><span data-k="src_device">Код устройства этого семейства</span><span data-k="src_partial">Первые четыре символа: производитель и код устройства</span><span data-k="src_table">Таблица семейства</span><span data-k="src_printed">Напечатано на самом чипе</span><span data-k="k_source">Источник ответа</span><span data-k="k_vendor">Производитель</span><span data-k="k_family">Семейство</span><span data-k="k_device">Код устройства</span><span data-k="k_package">Корпус</span><span data-k="k_confidence">Уверенность</span><span data-k="k_seen">Встречается в</span><span data-k="k_sources">Источники</span><span data-k="c_confirmed">Подтверждено разборкой или даташитом.</span><span data-k="c_datasheet">Подтверждено даташитом производителя.</span><span data-k="c_derived">Выведено из кода устройства; разборкой не подтверждено.</span><span data-k="fits">Что подходит: та же генерация корпуса {pkg} и поддерживаемая ёмкость. Это не гарантия совместимости: Apple привязывает NAND к конфигурации SoC.</span><span data-k="fits_models">Модели этой генерации по записи:</span><span data-k="cap_models">С этой ёмкостью в записи: {models}</span><span data-k="cap_varies">ёмкость, с которой выпускался конкретный модeль, различается</span><span data-k="vendor_pn">Номер детали производителя</span><span data-k="src_apn">Код Apple APN: он называет номер детали производителя</span><span data-k="more">и ещё {n}</span><span data-k="package_unknown">Корпус для короткого номера не подтверждён записью.</span><span data-k="how">Ёмкость берётся из кода устройства этого семейства или из строки таблицы с источником; код, которого нет ни в правиле, ни в таблице, остаётся без ответа.</span><span data-k="device_is">Код устройства</span><span data-k="also_same">В записи есть полные номера с этим кодом устройства:</span><span data-k="would_be">Если бы код был прочитан верно, вышло бы {gb} ГБ, но это не ответ: код не подтверждён.</span></div><section class="page" data-view="nand" hidden><div class="card big"><h2>NAND Device Information</h2><p class="notice" data-key="Введите номер детали, напечатанный на чипе.">Введите номер детали, напечатанный на чипе.</p><div class="row" style="flex-wrap:wrap"><div class="nand-field"><input id="nand-input" class="error-input" data-placeholder="Номер детали NAND, например K5A4RB6302CA12304" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nand-suggest"><div class="nand-suggest" id="nand-suggest" data-nand-suggest role="listbox" aria-label="NAND" hidden></div></div><button class="primary" data-nand-read>Прочитать ёмкость</button></div><p class="small" data-nand-state hidden></p><div data-nand-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="ramdisk" hidden><div class="card big"><h2>Boot RAM disk</h2><div class="data-label">Что умеет Boot RAM disk по семействам чипов</div><div data-ramdisk-caps></div><div class="row" style="margin-top:14px"><button class="primary" data-ramdisk-read>Прочитать состояние телефона</button><button data-ramdisk-extract>Извлечь образ восстановления из IPSW</button></div><div data-ramdisk-note class="small"></div><div data-ramdisk></div></div></section><section class="page" data-view="settings" hidden><div class="card big"><h2>Движок восстановления</h2><div class="row"><div class="file" data-path="engine">—</div><button data-browse="engine">Выбрать каталог</button></div><div class="row" style="margin-top:14px"><button class="primary" data-action="setup">Подготовить / проверить</button><button data-action="build_engine" data-build-engine hidden>Собрать движок из исходников</button></div><div class="progress" data-engine-progress hidden><span></span></div><p class="small" data-engine-progress-line></p><p class="notice" data-engine-hint="ready" hidden>Движок на месте. Приложение проверяет файлы в этой папке и ничего не собирает.</p><p class="notice" data-engine-hint="missing">Движка нет. Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет. Если загрузка не удастся, приложение отдельно спросит о сборке из исходников: это установка MSYS2 и компиляция примерно на час.</p></div><div class="card big"><h2>Язык интерфейса</h2><p class="notice">Технические журналы отображаются в исходном виде.</p><div class="language"></div></div><div class="card big"><h2>О программе</h2><p>HD Recovery · <span data-val="version">—</span></p><p class="notice">Оригинальный метод и Cryptex-патч: Senne / 3SENN.<br>Движок: libimobiledevice / idevicerestore.<br></p><div class="row"><button data-reports>Папка отчётов</button><button data-export>Сохранить сводку</button><button data-agreement>Пользовательское соглашение</button></div></div></section><section class="page" data-view="diagnostics" hidden><div class="card big"><h2>Матрица возможностей</h2><div class="data-label">Что можно измерить в текущем режиме, и что нельзя</div><p class="small" data-matrix-note>Названия строк по-арабски, в скобках английский термин. Пояснения — формулировкой одобренной матрицы, без перевода.</p><div class="row" style="margin-top:8px"><button class="primary" data-matrix-read>Прочитать состояние телефона</button></div><div data-matrix></div></div><div data-verdict-text hidden><span data-k="k_ios">Версия iOS</span><span data-k="k_build">Сборка</span><span data-k="k_model">Модель</span><span data-k="k_serial">Серийный номер</span><span data-k="k_not_measured">Не измерено</span><span data-k="k_normal">Норма</span><span data-k="k_low_space">Мало места</span><span data-k="k_reported">Сообщено телефоном</span><span data-k="k_cannot">Не измеряется</span><span data-k="k_recorded">Записал мастер</span><span data-k="k_free">Свободно</span><span data-k="k_total">Всего</span><span data-k="k_charge">Заряд</span><span data-k="k_design_capacity">Ёмкость по проекту</span><span data-k="k_full_capacity">Ёмкость при полном заряде</span><span data-k="k_temperature">Температура</span><span data-k="k_raw">сырое значение</span><span data-k="k_raw_unit">единицу телефон не называет</span><span data-k="k_crash_reports">Отчёты о сбоях</span><span data-k="k_cycles">Число циклов</span><span data-k="k_voltage">Напряжение</span><span data-k="k_amperage">Мгновенный ток</span><span data-k="k_panel_serial">Серийный номер панели</span><span data-k="k_module_serial">Серийный номер модуля</span><span data-k="k_g_basic">Основные сведения</span><span data-k="k_g_motherboard">Состояние платы</span><span data-k="k_g_storage">Накопитель</span><span data-k="k_g_display">Экран</span><span data-k="k_g_battery">Аккумулятор</span><span data-k="k_g_usage_logs">Журналы использования</span><span data-k="k_g_user">Пользователь</span><span data-k="k_g_statistics">Статистика</span><span data-k="k_g_other">Прочее</span><span data-k="k_g_front_camera">Фронтальная камера</span><span data-k="k_g_rear_camera">Основная камера</span><span data-k="k_g_factory">Заводские значения</span><span data-k="k_row_storage">Объём</span><span data-k="k_row_battery">Состояние аккумулятора</span><span data-k="k_row_usage">Журналы использования</span><span data-k="k_row_user">Данные пользователя</span><span data-k="k_row_statistics">Счётчики телефона</span><span data-k="k_why_deprecated">Телефон отказал во всём запросе MobileGestalt: iOS 17.4 и новее отвечает MobileGestaltDeprecated на любой ключ.</span><span data-k="k_why_not_reported">Телефон ответил и не включил этот ключ.</span><span data-k="k_why_failed">Запрос не выполнился: {detail}</span><span data-k="k_why_no_device">Телефон для этой строки не читался.</span><span data-k="k_why_node_absent">Телефон не опубликовал этот узел: для этого поколения его нет. Запрошены: {nodes}.</span><span data-k="k_relay_no_entry">Релей ответил, что такого узла у него нет.</span><span data-k="k_relay_no_service">Служба диагностики не запустилась, поэтому запрос не прозвучал.</span><span data-k="k_relay_no_device">Телефон не найден.</span><span data-k="k_relay_empty_entry">Узел ответил без текста.</span><span data-k="k_relay_failed">Запрос не выполнился.</span><span data-k="k_why_battery_missing">Телефон не сообщил: {list}.</span><span data-k="k_why_no_cycles">Телефон не сообщил число циклов.</span><span data-k="k_why_user">У релея диагностики нет домена пользовательских данных. Аккаунты и контакты читаются из локальной копии в разделе «Локальная копия».</span><span data-k="k_no_identity">Телефон не сообщил свои идентификаторы.</span><span data-k="k_mlb_elsewhere">Серийный номер платы читается на странице деталей, здесь он не читается.</span><span data-k="k_no_storage">Телефон не сообщил объём накопителя.</span><span data-k="k_no_battery">Телефон не сообщил данные аккумулятора.</span><span data-k="k_face_manual">Результат записывает мастер: эта программа его не измеряет и не выводит сама.</span><span data-k="k_factory_unavailable">По кабелю недоступно</span><span data-k="k_factory_why">Заводское значение хранится на NAND (SysCfg): его читают программатором или из дампа, по кабелю оно недоступно.</span><span data-k="k_m_charge">заряд</span><span data-k="k_m_design_capacity">ёмкость по проекту</span><span data-k="k_m_full_charge_capacity">ёмкость при полном заряде</span><span data-k="k_m_temperature">температуру</span><span data-k="k_m_cycle_count">число циклов</span><span data-k="k_m_voltage">напряжение</span><span data-k="k_m_amperage">ток</span><span data-k="k_why_no_ratio">Соотношение не считается: телефон не сообщил ёмкости по проекту и при полном заряде.</span><span data-k="k_capacity_ratio">Соотношение ёмкостей</span><span data-k="k_battery_source">Откуда числа</span></div><div class="card big" data-verdict-card><h2>Device verdicts</h2><p class="notice" data-key="Каждая строка несёт то, что было прочитано. Строка, за которой ничего нет, говорит об этом прямо, а не показывает зелёную галочку.">Каждая строка несёт то, что было прочитано. Строка, за которой ничего нет, говорит об этом прямо, а не показывает зелёную галочку.</p><div data-verdict-rows style="margin-top:10px"></div><p class="small" style="margin:10px 0 0" data-key="Результаты справочные: они основаны на данных телефона и не являются заключением.">Результаты справочные: они основаны на данных телефона и не являются заключением.</p></div><div class="card big" data-face-card><h2>Face ID</h2><div class="face-card"><div class="face-art"><svg viewBox="0 0 120 200" width="120" height="200" role="img" aria-label="Face ID"><rect x="4" y="4" width="112" height="192" rx="18" fill="#0b0818" stroke="#5b4a8f" stroke-width="2"/><rect x="22" y="26" width="76" height="16" rx="8" fill="#1b1440"/><circle cx="60" cy="96" r="34" fill="none" stroke="#8f7dd6" stroke-width="2" stroke-dasharray="4 4"/><g stroke="#b48bff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M38 44 h8 M74 44 h8 M38 44 v8 M74 44 v8"/></g><path d="M46 92 q14 -10 28 0" stroke="#b48bff" stroke-width="3" fill="none"/><circle cx="48" cy="88" r="3" fill="#b48bff"/><circle cx="72" cy="88" r="3" fill="#b48bff"/><path d="M48 108 q12 8 24 0" stroke="#b48bff" stroke-width="3" fill="none"/></svg></div><div class="face-body"><p class="notice" data-key="Поднесите телефон к лицу, как просит экран, и нажмите кнопку питания несколько раз подряд: тест запускает сам телефон.">Поднесите телефон к лицу, как просит экран, и нажмите кнопку питания несколько раз подряд: тест запускает сам телефон.</p><ol class="face-steps" data-face-steps></ol><div class="face-run"><span class="face-dot" data-face-dot></span><span data-face-state data-key="Ожидание шага">Ожидание шага</span></div><div class="face-verdict"><button data-face-verdict="pass">Прошёл</button><button data-face-verdict="fail">Не прошёл</button><button data-face-verdict="skip">Не запускали</button></div><p class="small" data-face-record style="margin:10px 0 0" data-key="Результат записывает мастер: эта программа его не измеряет и не выводит сама.">Результат записывает мастер: эта программа его не измеряет и не выводит сама.</p></div></div></div><div class="card big" data-watch-card><h2>Watch services (debug)</h2><p class="notice" data-key="Пока переключатель включён, программа пишет журнал самого телефона и оставляет в нём строки служб: кто открылся, кто отказал. Другая программа может работать с телефоном в это же время.">Пока переключатель включён, программа пишет журнал самого телефона и оставляет в нём строки служб: кто открылся, кто отказал. Другая программа может работать с телефоном в это же время.</p><div class="row" style="flex-wrap:wrap"><label class="switch"><input type="checkbox" data-watch-toggle><span class="switch-track"><span class="switch-knob"></span></span><span class="switch-text">Включить запись</span></label><span class="small watch-line" data-watch-path></span></div><p class="small" data-watch-why hidden></p><div data-watch-lines></div></div><div class="card big"><h2>Анализ ошибок восстановления</h2><p class="notice">Заключение по журналу не заменяет аппаратную диагностику. Для Cryptex используйте исходный раздел восстановления.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="diagnostics">Открыть журнал ошибок</button><button data-utility-export="diagnostics">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="diagnostics">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="panic" hidden><div class="card big pull-card"><h2>Скачать отчёты об аварийных перезагрузках</h2><div class="pull-state"><span class="pill" data-pull-pill>Режим не проверен</span><span class="small" data-pull-state>Нажмите «Проверить снова», чтобы прочитать режим телефона.</span></div><div class="small pull-need" data-pull-need></div><div class="row"><button class="primary" data-utility="mode_check">Проверить снова</button><button class="primary" data-utility="panic_pull">Скачать отчёты с телефона</button></div><button class="pull-link" data-browse="sysdiagnose">Открыть архив sysdiagnose</button><div class="small pull-result" data-pull-result></div><div class="pull-caveat" data-pull-caveat>Связь по сеансу, а не по ECID. Файлы не удаляются с телефона.</div></div><div class="card big"><h2>Отчёты об аварийных перезагрузках</h2><p class="notice">Список показывает отчёты, уже скопированные на этот компьютер. Кнопка «Обновить с телефона» читает папку отчётов на телефоне и обновляет список. Ничего не удаляется с телефона.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-panic-refresh>Обновить с телефона</button></div><p class="small" data-panic-refresh-state hidden></p><div data-panic-list></div></div><div class="card big"><h2>Текст отчёта, вставленный вручную</h2><p class="notice">Вставьте текст panic-full, как он пришёл в сообщении. Текст остаётся на этом компьютере и читается тем же разбором, что и файл.</p><div class="row"><textarea id="panic-paste" class="log-input" data-placeholder="Вставьте сюда текст panic-full" spellcheck="false"></textarea></div><div class="row" style="margin-top:10px"><button class="primary" data-panic-paste>Показать результат</button></div><p class="small" data-panic-paste-state hidden></p></div><div class="card big"><h2>Отчёт об аварийной перезагрузке</h2><p class="notice">Открывает файл отчёта на этом компьютере: ничего не читается с телефона и ничего не отправляется.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-browse="panic">Открыть отчёт</button><button data-panic-export>Сохранить отчёт для клиента</button><div class="row" style="flex-wrap:wrap;margin-top:10px"><span class="small" data-panic-saved-count></span><button data-panic-clear>Очистить сохранённые отчёты</button></div><p class="small" data-panic-clear-state hidden></p></div><div data-panic-reader></div></div><div class="card big"><h2>Аварийные перезагрузки</h2><p class="notice">Копирование не удаляет журналы с телефона. Анализ даёт гипотезы, а не диагноз компонента.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="panic">Открыть panic-full</button><button data-utility-export="panic">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><p class="notice">Коды берутся из таблицы датчиков: сначала слой, потом серия модели. Где книга даёт два прочтения, ничего не выбирается.</p><div class="row" style="flex-wrap:wrap;margin:6px 0 10px"><input id="iboot-code" class="error-input" style="flex:1 1 180px" data-placeholder="Код iBoot: 224" autocomplete="off" spellcheck="false"><input id="iboot-model" class="error-input" style="flex:0 1 150px" data-placeholder="Модель: A15 или 0x8120" autocomplete="off" spellcheck="false"><button class="primary" data-iboot-check>Проверить код</button></div><p class="small">Код iBoot — десятичное число: 224. Значение 0x — это номер из отчёта panic-full (журнал сбоя), а не код iBoot.</p><div data-iboot-result></div><div data-panic-copy></div><div data-panic-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="errors" hidden><div class="card big"><h2>Справочник ошибок</h2><p class="notice">Показаны все кандидаты: где источник противоречит сам себе, оставлены оба</p><div class="row" style="flex-wrap:wrap"><input id="error-input" class="error-input" data-placeholder="Код ошибки или строка лога" autocomplete="off" spellcheck="false"><button class="primary" data-errors-check>Проверить</button></div><div class="small" style="margin:14px 0">Этот раздел ничего не блокирует: восстановление работает как раньше</div><div data-errors-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="logcheck" hidden><div class="card big"><h2>Проверка журнала восстановления</h2><p class="notice">Вставьте полный журнал idevicerestore, iTunes или 3uTools. Шаги идут по порядку, место остановки и последний код показаны отдельно. Журнал остаётся на этом компьютере.</p><div class="row"><textarea id="log-input" class="log-input" data-placeholder="Вставьте журнал сюда" spellcheck="false"></textarea></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="primary" data-log-check>Проверить журнал</button><button data-log-clear>Очистить</button></div><div class="small" style="margin:14px 0">Этот раздел ничего не блокирует: восстановление работает как раньше</div><div data-log-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="console" hidden><div class="card big"><h2>Команды</h2><p class="notice">Те же действия, что и кнопки: команды выполняет приложение, а не системная оболочка. Введите help, чтобы увидеть список.</p><p class="small">Команды консоли — на английском языке.</p><div class="console-out" data-console-out></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><input id="console-input" class="error-input console-input" data-placeholder="Команда" autocomplete="off" spellcheck="false"><button class="primary" data-console-run>Выполнить</button><button data-console-clear>Очистить</button></div><div class="small" style="margin:12px 0">Восстановление из командной строки требует того же подтверждения, что и кнопка.</div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="boot" hidden><div class="card big iboot-card"><h2>Консоль iBoot по USB</h2><p class="notice" data-iboot-state>—</p><div data-iboot-text hidden><span data-k="ib_not_connected">Консоли некуда отправлять: телефон не подключён.</span><span data-k="ib_normal">Консоли некуда отправлять: телефон в обычном режиме. Переведите его в Recovery.</span><span data-k="ib_dfu">В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Нужен Recovery.</span><span data-k="ib_kis">Телефон в режиме Debug USB (KIS): консоль iBoot в нём недоступна.</span><span data-k="ib_no_engine">Движок не подготовлен: инструмента консоли нет.</span><span data-k="ib_tool_missing">В движке нет iboot_console.exe: подготовьте движок заново.</span><span data-k="ib_other">Консоли некуда отправлять: сейчас режим {mode}.</span><span data-k="ib_empty_window">За {ms} мс телефон ничего не прислал.</span><span data-k="ib_blocked">Не отправлено: {why}</span></div><div class="iboot-cmds" data-iboot-cmds></div><div class="row" style="flex-wrap:wrap;margin-top:8px"><input id="iboot-line" class="error-input" style="flex:1 1 220px" data-placeholder="Команда iBoot" autocomplete="off" spellcheck="false"><button class="primary" data-iboot-send>Отправить</button><button data-iboot-clear>Очистить</button></div><pre class="iboot-out" data-iboot-out dir="ltr">—</pre><p class="small">Только USB и только Recovery. Команду, которой iBoot не знает, он отвергает сам, и ответ показывается как есть.</p><p class="small">Команда длиной 256 байт и больше не отправляется: libirecovery отклоняет её сам.</p><details class="iboot-more"><summary>Подробнее о консоли</summary><p class="small">Четыре команды iBoot отправляются другим запросом: go, bootx, reboot, memboot. Остальные идут как есть.</p><p class="small">В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.</p><p class="small">Если телефон отвергает команду, ответ приходит как сбой передачи. В Windows libirecovery сводит такие сбои к одному коду, поэтому отказ команды и сбой USB выглядят одинаково, и различить их может только текст ответа.</p></details></div><div class="card big syslog-card"><h2>Журнал системы по USB</h2><p class="notice">Читает журнал работающего iPhone: телефон включён, разблокирован и доверен этому компьютеру. В Recovery журнала нет — там работает консоль iBoot выше.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-syslog-start>Начать чтение журнала</button><button data-syslog-stop>Остановить чтение</button></div><p class="small" data-syslog-state>—</p><p class="small" data-syslog-count></p><pre class="iboot-out" data-syslog-out dir="ltr">—</pre></div><div class="card big"><h2>Терминал загрузки</h2><p class="notice">Читает последовательный порт и ничего не отправляет в телефон. Или выберите текстовый файл, который сохранила ваша консольная программа: оба источника работают по отдельности, и ни один не обязателен.</p><p class="small">В DFU телефон не печатает ничего: пустой экран здесь — норма, а не сбой.</p><div class="row" style="flex-wrap:wrap"><select id="serial-port" class="error-input" style="flex:0 1 140px"></select><input id="serial-baud" class="error-input" style="flex:0 1 110px" list="serial-rates" value="115200" inputmode="numeric" autocomplete="off"><datalist id="serial-rates"></datalist><div class="row" data-serial-rates style="flex-wrap:wrap;gap:6px"></div><button class="primary" data-serial-connect>Подключиться</button><button data-serial-disconnect>Отключиться</button><button data-serial-auto>Определить скорость</button><button data-serial-cancel>Остановить поиск</button></div><p class="small" data-serial-auto-state></p><p class="small" data-serial-state></p><p class="small" data-serial-lines></p><p class="small" data-serial-why hidden></p><div class="row" style="flex-wrap:wrap"><div class="file" data-boot-path>Запись не выбрана</div><button class="primary" data-browse="capture">Выбрать запись консоли</button><button data-serial-save>Сохранить запись</button><label class="small" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="boot-follow" checked>Следить за файлом</label><button data-boot-clear>Очистить</button></div><div data-boot-verdict></div><div class="boot-facts" data-boot-summary></div><div data-boot-worth></div></div><div class="pair"><div class="card big"><h2>Датчики</h2><div data-boot-sensors></div></div><div class="card big"><h2>Блок паники iBoot</h2><div data-boot-panic></div></div></div><div class="card big"><h2>Строки телефона</h2><div class="boot-tools"><input id="boot-search" class="error-input" data-placeholder="Поиск по строкам" autocomplete="off" spellcheck="false"><div class="boot-filters"><button data-boot-filter="all" data-active="1">Все</button><button data-boot-filter="fault">Сбои</button><button data-boot-filter="stage">Этапы</button><button data-boot-filter="warn">Внимание</button><button data-boot-filter="prompt">Запросы</button></div><button data-boot-jump>К первому сбою</button><span class="small" data-boot-count></span></div><div class="boot-term" data-boot-out dir="ltr"></div></div></section><section class="page" data-view="toolbox" hidden><div class="card big"><h2>Инструменты устройства</h2><p class="notice">Подключите один iPhone. В Normal требуется разблокировка и доверие компьютеру.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="device_info">Информация и аккумулятор</button><button class="primary" data-utility="usb">Проверить USB</button><button class="primary" data-utility="enter_recovery">Войти в Recovery</button><button class="primary" data-utility="exit_recovery">Выйти из Recovery</button><button class="primary" data-utility="restart">Перезагрузить iPhone</button><button data-utility-export="toolbox">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="toolbox">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="apps" hidden><div class="card big"><h2>Приложения</h2><p class="notice">Список читается с телефона: ничего не устанавливается, не удаляется и не меняется. Телефон разблокирован и доверен этому компьютеру.</p><p class="notice" data-apps-tool hidden>Список приложений читает ideviceinstaller. В этой сборке его нет: он под GPL-2.0, а движок под LGPL-2.1 и LGPL-3.0, поэтому в один архив он не входит. Движок при этом готов.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="apps">Прочитать список приложений</button><button data-utility-export="apps">Экспорт результата</button></div><div class="small" style="margin:16px 0" data-apps-summary>Выберите действие</div><div data-apps-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="backup" hidden><div class="card big"><h2>Локальная копия</h2><p class="notice">Программа читает файлы копии на этом компьютере. Ничего не отправляется, ничего не меняется на телефоне.</p><div class="row" style="flex-wrap:wrap"><div class="file" data-path="backup" data-key="Копия не выбрана">Копия не выбрана</div><button data-browse="backupfolder">Выбрать папку копии</button></div><div class="row" style="margin-top:10px;flex-wrap:wrap"><input id="backup-password" class="error-input" type="password" data-placeholder="Пароль копии" autocomplete="off"><button class="primary" data-backup-estimate>Оценить размер</button><button class="primary" data-backup-export>Экспортировать выбранное</button></div><div class="small" style="margin:12px 0">Копия, созданная здесь, зашифрована: нужен пароль, который задан на телефоне. Пароль не сохраняется.</div><div class="small" style="margin:14px 0 0">Что читать из копии</div><div class="type-boxes" data-backup-types></div><div data-backup-estimate-result></div><div data-backup-export-result></div></div><div class="card big"><h2>Аккаунты и контакты</h2><p class="notice">Это читает аккаунты и контакты, сохранённые на устройстве, из локальной копии на этом компьютере. Ничего не отправляется.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-accounts-read>Прочитать</button></div><div data-accounts-result></div></div><div class="card big"><h2>Зашифрованная локальная копия</h2><p class="notice">Сначала включите шифрование копии в Apple Devices или iTunes. Поддерживается только доступный и доверенный iPhone, не Recovery.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="backup">Создать резервную копию</button><button data-utility-export="backup">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="backup">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="parts" hidden><div class="card big"><h2>Детали и серийные номера</h2><p class="notice">Что телефон сообщает о своих деталях. Это серийные номера, которые сообщает сам телефон, а не заключение о том, оригинальна ли деталь.</p><div class="row"><button class="primary" data-parts-read>Прочитать серийные номера</button></div><p class="small" data-parts-state>—</p><div data-parts-rows></div><p class="small" data-parts-limit>Заключение «оригинальная» или «заменённая» требует заводского архива производителя: этой программе он недоступен.</p><p class="small" data-parts-local>История этих телефонов хранится только на этом компьютере и никуда не отправляется.</p></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="center" hidden><div class="card big"><h2>Локальные IPSW и каталог подписания</h2><p class="notice">Каталог IPSW.me справочный. Загрузка и проверка контрольной суммы доступны в разделе «Прошивка».</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="inventory">Найти локальные IPSW</button><button class="primary" data-utility="catalog">Каталог для подключённого iPhone</button><button data-utility="verify_firmware">Проверить выбранную IPSW</button><button data-utility="resume_ipsw">Скачать / продолжить IPSW</button><button data-utility-export="center">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="center">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="history" hidden><div class="card big"><h2>Локальные сеансы восстановления</h2><p class="notice">Restore Finished означает завершение прошивки, но не подтверждает сохранность данных.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="history">Обновить историю</button><button data-utility-export="history">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="history">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="updates" hidden><div class="card big"><h2>Проверка релизов GitHub</h2><p class="notice">Проверяются стабильные и предварительные релизы. Обновление ставится только после проверки подписи и хэша; вручную его можно поставить с официальной страницы GitHub.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="updates">Проверить новую версию</button><button data-release-page>Открыть страницу релиза</button><button data-utility-export="updates">Экспорт результата</button></div><p class="small" style="margin:10px 0 4px"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="update-pref">Проверять обновления при запуске</label></p><details class="iboot-more" style="margin-top:8px"><summary>Проверка файла, который уже есть на диске</summary><div class="row" style="flex-wrap:wrap;margin-top:8px"><button data-utility="inspect_installer">Проверить подпись установщика</button><button data-verify-installer>Проверить хэш установщика</button></div></details><p class="data-label" style="margin:14px 0 4px">Установка обновления</p><p class="small">Проверка — часть установки: сначала подпись файла контрольных сумм этим ключом, потом хэш скачанного файла.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-update-stage hidden>Скачать и проверить</button><button class="primary" data-update-install hidden>Установить и перезапустить</button><button data-update-cancel hidden>Позже</button></div><p class="small" data-update-state></p></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="standard" hidden><div class="card big"><h2>Обычное обновление</h2><p class="notice">Отдельный режим без подмены Cryptex. Сначала выберите журнал и IPSW; при подтверждённой или подозреваемой ошибке Cryptex запуск блокируется.</p><div class="row"><button data-utility="standard_prepare">Проверить обычное обновление</button><button class="primary danger" data-standard-restore disabled>Запустить обычное обновление</button></div><pre class="utility-result" data-tool-output="standard">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section></main><footer class="foot"><span data-val="stage" data-key="Готово">Готово</span><span class="legend"><i style="background:#f0b46a;height:9px;width:9px;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Меняет<i style="background:#ff6b6b;height:9px;width:9px;border-radius:1px"></i>Стирает<i class="legend-none"></i>Остальное только читает</span><span>HD Recovery · локальная обработка · без автоматического стирания</span></footer></div>
+<div data-nand-text hidden><span data-k="enter">Введите номер детали с чипа.</span><span data-k="capacity">Ёмкость: {gb} ГБ</span><span data-k="not_established">Ёмкость не установлена</span><span data-k="src_record">Строка записи с источником</span><span data-k="src_device">Код устройства этого семейства</span><span data-k="src_partial">Первые четыре символа: производитель и код устройства</span><span data-k="src_table">Таблица семейства</span><span data-k="src_printed">Напечатано на самом чипе</span><span data-k="k_source">Источник ответа</span><span data-k="k_vendor">Производитель</span><span data-k="k_family">Семейство</span><span data-k="k_device">Код устройства</span><span data-k="k_package">Корпус</span><span data-k="k_confidence">Уверенность</span><span data-k="k_seen">Встречается в</span><span data-k="k_sources">Источники</span><span data-k="c_confirmed">Подтверждено разборкой или даташитом.</span><span data-k="c_datasheet">Подтверждено даташитом производителя.</span><span data-k="c_derived">Выведено из кода устройства; разборкой не подтверждено.</span><span data-k="fits">Что подходит: та же генерация корпуса {pkg} и поддерживаемая ёмкость. Это не гарантия совместимости: Apple привязывает NAND к конфигурации SoC.</span><span data-k="fits_models">Модели этой генерации по записи:</span><span data-k="cap_models">С этой ёмкостью в записи: {models}</span><span data-k="cap_varies">ёмкость, с которой выпускался конкретный модeль, различается</span><span data-k="vendor_pn">Номер детали производителя</span><span data-k="src_apn">Код Apple APN: он называет номер детали производителя</span><span data-k="more">и ещё {n}</span><span data-k="package_unknown">Корпус для короткого номера не подтверждён записью.</span><span data-k="how">Ёмкость берётся из кода устройства этого семейства или из строки таблицы с источником; код, которого нет ни в правиле, ни в таблице, остаётся без ответа.</span><span data-k="device_is">Код устройства</span><span data-k="also_same">В записи есть полные номера с этим кодом устройства:</span><span data-k="would_be">Если бы код был прочитан верно, вышло бы {gb} ГБ, но это не ответ: код не подтверждён.</span></div><section class="page" data-view="nand" hidden><div class="card big"><h2>NAND Device Information</h2><p class="notice" data-key="Введите номер детали, напечатанный на чипе.">Введите номер детали, напечатанный на чипе.</p><div class="row" style="flex-wrap:wrap"><div class="nand-field"><input id="nand-input" class="error-input" data-placeholder="Номер детали NAND, например K5A4RB6302CA12304" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="nand-suggest"><div class="nand-suggest" id="nand-suggest" data-nand-suggest role="listbox" aria-label="NAND" hidden></div></div><button class="primary" data-nand-read>Прочитать ёмкость</button></div><p class="small" data-nand-state hidden></p><div data-nand-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="ramdisk" hidden><div class="card big"><h2>Boot RAM disk</h2><div class="data-label">Что умеет Boot RAM disk по семействам чипов</div><div data-ramdisk-caps></div><div class="row" style="margin-top:14px"><button class="primary" data-ramdisk-read>Прочитать состояние телефона</button><button data-ramdisk-extract>Извлечь образ восстановления из IPSW</button></div><div data-ramdisk-note class="small"></div><div data-ramdisk></div></div></section><section class="page" data-view="arduino" hidden><div class="card big"><h2>Плата на столе</h2><div class="data-label">Плата на столе: порт, плата и каждый шаг</div><p class="notice">Скетч Arduino для A5 или Pico с usbliter8: приложение открывает порт и показывает то, что плата печатает. В телефон ничего не пишется.</p><div class="row" style="flex-wrap:wrap;align-items:flex-end"><label class="small"><span>COM-порт</span><br><select data-arduino-port class="error-input" style="min-width:150px"></select></label><label class="small"><span>Плата на столе</span><br><select data-arduino-board class="error-input" style="min-width:190px"></select></label><label class="small"><span>Модель телефона</span><br><select data-arduino-model class="error-input" style="min-width:180px"></select></label><button data-arduino-refresh>Обновить порты</button><button class="primary" data-arduino-start>Начать</button><button data-arduino-stop>Остановить</button></div><p class="small" data-arduino-board-note></p><p class="small" data-arduino-state>Не запускалось</p><div data-arduino-steps></div><pre class="iboot-out" data-arduino-log dir="ltr">—</pre><p class="small">Телефон должен быть в DFU, кабель — в USB-шилде платы, а не в компьютере.</p></div></section><section class="page" data-view="settings" hidden><div class="card big"><h2>Движок восстановления</h2><div class="row"><div class="file" data-path="engine">—</div><button data-browse="engine">Выбрать каталог</button></div><div class="row" style="margin-top:14px"><button class="primary" data-action="setup">Подготовить / проверить</button><button data-action="build_engine" data-build-engine hidden>Собрать движок из исходников</button></div><div class="progress" data-engine-progress hidden><span></span></div><p class="small" data-engine-progress-line></p><p class="notice" data-engine-hint="ready" hidden>Движок на месте. Приложение проверяет файлы в этой папке и ничего не собирает.</p><p class="notice" data-engine-hint="missing">Движка нет. Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет. Если загрузка не удастся, приложение отдельно спросит о сборке из исходников: это установка MSYS2 и компиляция примерно на час.</p></div><div class="card big"><h2>Язык интерфейса</h2><p class="notice">Технические журналы отображаются в исходном виде.</p><div class="language"></div></div><div class="card big"><h2>О программе</h2><p>HD Recovery · <span data-val="version">—</span></p><p class="notice">Оригинальный метод и Cryptex-патч: Senne / 3SENN.<br>Движок: libimobiledevice / idevicerestore.<br></p><div class="row"><button data-reports>Папка отчётов</button><button data-export>Сохранить сводку</button><button data-agreement>Пользовательское соглашение</button></div></div></section><section class="page" data-view="diagnostics" hidden><div class="card big"><h2>Модель телефона</h2><div class="data-label" data-k="Модель вместо платы: выбор называет плату, чип и файлы">Модель вместо платы: выбор называет плату, чип и файлы</div><p class="notice" data-model-notice data-k="Список из таблицы поддерживаемых моделей кита: первый уровень выбирается, второй виден и не выбирается, остальных здесь нет.">Список из таблицы поддерживаемых моделей кита: первый уровень выбирается, второй виден и не выбирается, остальных здесь нет.</p><div class="row" style="flex-wrap:wrap;align-items:flex-end"><label class="small"><span>Модель</span><br><select data-model-pick class="error-input" style="min-width:300px"></select></label><button data-model-reload>Обновить список</button></div><p class="small" data-model-state>Список не загружен</p><div data-model-detail></div><div data-model-pwn></div><p class="small" data-model-source></p></div><div class="card big"><h2>Матрица возможностей</h2><div class="data-label">Что можно измерить в текущем режиме, и что нельзя</div><p class="small" data-matrix-note>Названия строк по-арабски, в скобках английский термин. Пояснения — формулировкой одобренной матрицы, без перевода.</p><div class="row" style="margin-top:8px"><button class="primary" data-matrix-read>Прочитать состояние телефона</button></div><div data-matrix></div></div><div class="card big"><h2>Аккумулятор и заряд</h2><div class="data-label">Двенадцать строк: число, ключ, из которого оно взято, и то, что матрица запрещает выводить</div><p class="notice">Только чтение. Каждое число показано с ключом, из которого оно пришло, и с оговоркой матрицы. Здоровье — посчитанное, а не значение из Settings, и рядом стоят обе ёмкости, из которых оно посчитано. Температура показана сырым числом: источники расходятся в единице, и выбирать за них мы не будем. Флаг 0 значит «не проверено», а не «не прошло».</p><div class="row"><button class="primary" data-battery-record>Прочитать аккумулятор</button></div><p class="small" data-battery-state>Не читалось</p><div data-battery-fields></div><p class="small" data-battery-nodes></p></div><div class="card big"><h2>Экран и касание</h2><div class="data-label">Семь строк матрицы: что читается с компьютера, а что делается на телефоне</div><p class="notice">Только чтение: приложение ничего не пишет в телефон и не держит чужих данных. Четыре строки читаются по узлам IORegistry, и у каждой — значение, узел и ключ. Тест пикселей и тест касания идут на самом телефоне: компьютер не может их запустить, прочитать или оценить. Снимок экрана показывает, что телефон рисует кадр, а не что панель его показывает. U — читается с компьютера, M — только на телефоне вручную, D — нужен сервис разработчика.</p><div class="row"><button class="primary" data-display-record>Прочитать экран и касание</button></div><p class="small" data-display-state>Не читалось</p><div data-display-fields></div><p class="small" data-display-nodes></p><p class="small" data-display-payloads></p></div><div class="card big"><h2>Паспорт камер</h2><div class="data-label">Серийные номера по позициям, флаги телефона и что здесь решить нельзя</div><p class="notice">Только чтение. Флаги Expected и Active печатаются так, как их опубликовал телефон, а ключи проверки — сырые: «оригинал» или «заменено» по этому чтению не выносится.</p><div class="row"><button class="primary" data-camera-record>Прочитать паспорт камер</button></div><p class="small" data-camera-state>Не читалось</p><div data-camera-fields></div><p class="small" data-camera-nodes></p></div><div class="card big"><h2>Звук и микрофон</h2><div class="data-label">Что читается с платы, а что делается на самом телефоне</div><p class="notice">Компьютер не может ни проиграть тон в телефон, ни записать с его микрофона — ни в одном режиме. Единственное, что здесь читается, — наличие узла усилителя, и это только наличие: мёртвый динамик с живым усилителем выглядит так же.</p><div class="row"><button class="primary" data-audio-record>Прочитать звук</button></div><p class="small" data-audio-state>Не читалось</p><div data-audio-fields></div><p class="small" data-audio-nodes></p></div><div class="card big"><h2>Радио и связь</h2><div class="data-label">Пять строк читаются с телефона, две не измеряются с компьютера ни в одном режиме</div><p class="notice">Только чтение. Здесь почти всё — честные пропуски: адреса Wi-Fi и Bluetooth, состояние модема и SIM читаются по ключам lockdown, данные Wi-Fi — сырые пары из диагностического реле. Сотовый сигнал и GPS-фиксацию с компьютера не измерить: полевой тест — это код в наборе на самом телефоне, а сервис разработчика умеет только подставить фиктивное местоположение, то есть обратное чтению.</p><div class="row"><button class="primary" data-radios-record>Прочитать радио</button></div><p class="small" data-radios-state>Не читалось</p><div data-radios-fields></div><p class="small" data-radios-nodes></p></div><div class="card big"><h2>Датчики и кнопки</h2><div class="data-label">Две строки — только наличие узла, три строки компьютер не может сделать ни в одном режиме</div><p class="notice">Только чтение. Наличие узла Face ID или Touch ID значит, что стек поднят, и ничего больше: оно не говорит, что Face ID разблокирует или что палец распознаётся. Значения датчиков требуют приложения на самом телефоне, кнопки на iOS с компьютера не тестируются вовсе, а тест Face ID идёт на телефоне и оценивается человеком.</p><div class="row"><button class="primary" data-sensors-record>Прочитать датчики</button></div><p class="small" data-sensors-state>Не читалось</p><div data-sensors-fields></div><p class="small" data-sensors-nodes></p></div><div class="card big"><h2>Хранилище</h2><div class="data-label">Два настоящих числа, сырая группа NAND и две строки, которых телефон не даёт</div><p class="notice">Только чтение. Свободное место — настоящее число из com.apple.disk_usage, и именно здесь виден случай «память забита», с которого начинается большинство восстановлений. Группа NAND существует как запрос, но её структура не документирована, поэтому она показана сырым текстом, а не числом. Износ, бэд-блоки и записанный объём iOS не отдаёт ни одному инструменту на компьютере.</p><div class="row"><button class="primary" data-storage-record>Прочитать хранилище</button></div><p class="small" data-storage-state>Не читалось</p><div data-storage-fields></div><p class="small" data-storage-nodes></p></div><div class="card big"><h2>Процессор, память и производительность</h2><div class="data-label">Идентификаторы чипа и сборка iOS, а четыре строки говорят, почему их не измерить</div><p class="notice">Только чтение. Идентификаторы чипа и сборки — настоящие ключи lockdown; маркетинговое имя модели здесь не выводится, его сопоставляют по своей таблице. Размер ОЗУ через MobileGestalt перестал отвечать на iOS 17.4 и новее. Загрузку процессора и GPU текущая утилита не сэмплирует, оценку даёт только приложение на телефоне, а температурных зон, как в Android, у iOS по USB нет: единственное тепловое число — температура аккумулятора, и она на карточке аккумулятора.</p><div class="row"><button class="primary" data-soc-record>Прочитать процессор и память</button></div><p class="small" data-soc-state>Не читалось</p><div data-soc-fields></div><p class="small" data-soc-nodes></p></div><div class="card big"><h2>Проверка деталей</h2><div class="data-label" data-k="Детали: статус по каждой и Note, который объясняет статус">Детали: статус по каждой и Note, который объясняет статус</div><p class="notice">Только чтение телефона. Заводского значения на телефоне нет: сервисные инструменты загружают его в свой архив при первом подключении и сравнивают на своём сервере, а второе его место — блок SysCfg на NAND, который читают программатором или из дампа. Поэтому в заводской колонке стоит не пустая клетка, а фраза о том, где значение лежит: пустая клетка читалась бы как совпадение. Результата MSG или Normal здесь нет: он требует сравнения, которого мы сделать не можем. Сравнение, которое мы делаем, — с нашим собственным первым просмотром, и у него есть дата.</p><p class="small">В том отчёте «Cellular Address» — это адрес, а не серийный номер модема. Здесь модем показан отдельно: серийный номер, версия, chip id и IMEI, а SIM — своей строкой.</p><div class="row"><button class="primary" data-checkparts-record>Прочитать детали</button></div><p class="small" data-checkparts-state>Не читалось</p><div class="cp-wrap"><div class="cp-side"><div class="cp-side-title">Схема платы</div><div class="row"><button data-checkparts-schematic>Загрузить схему</button></div><p class="small" data-checkparts-schematic-state>Схема не загружена</p><div class="row"><button data-checkparts-place>ضع مواضع القطع</button><button data-checkparts-skip hidden>تخطّي</button><button data-checkparts-clear>امسح المواضع</button></div><p class="small cp-side-prompt" data-checkparts-schematic-prompt></p><div class="cp-canvas" data-checkparts-canvas></div><p class="small cp-side-note" data-checkparts-schematic-note></p></div><div class="cp-main" data-checkparts-rows></div></div></div><div data-verdict-text hidden><span data-k="k_ios">Версия iOS</span><span data-k="k_build">Сборка</span><span data-k="k_model">Модель</span><span data-k="k_serial">Серийный номер</span><span data-k="k_not_measured">Не измерено</span><span data-k="k_normal">Норма</span><span data-k="k_low_space">Мало места</span><span data-k="k_reported">Сообщено телефоном</span><span data-k="k_cannot">Не измеряется</span><span data-k="k_recorded">Записал мастер</span><span data-k="k_free">Свободно</span><span data-k="k_total">Всего</span><span data-k="k_charge">Заряд</span><span data-k="k_design_capacity">Ёмкость по проекту</span><span data-k="k_full_capacity">Ёмкость при полном заряде</span><span data-k="k_temperature">Температура</span><span data-k="k_raw">сырое значение</span><span data-k="k_raw_unit">единицу телефон не называет</span><span data-k="k_crash_reports">Отчёты о сбоях</span><span data-k="k_cycles">Число циклов</span><span data-k="k_voltage">Напряжение</span><span data-k="k_amperage">Мгновенный ток</span><span data-k="k_panel_serial">Серийный номер панели</span><span data-k="k_module_serial">Серийный номер модуля</span><span data-k="k_g_basic">Основные сведения</span><span data-k="k_g_motherboard">Состояние платы</span><span data-k="k_g_storage">Накопитель</span><span data-k="k_g_display">Экран</span><span data-k="k_g_battery">Аккумулятор</span><span data-k="k_g_usage_logs">Журналы использования</span><span data-k="k_g_user">Пользователь</span><span data-k="k_g_statistics">Статистика</span><span data-k="k_g_other">Прочее</span><span data-k="k_g_front_camera">Фронтальная камера</span><span data-k="k_g_rear_camera">Основная камера</span><span data-k="k_g_factory">Заводские значения</span><span data-k="k_row_storage">Объём</span><span data-k="k_row_battery">Состояние аккумулятора</span><span data-k="k_row_usage">Журналы использования</span><span data-k="k_row_user">Данные пользователя</span><span data-k="k_row_statistics">Счётчики телефона</span><span data-k="k_why_deprecated">Телефон отказал во всём запросе MobileGestalt: iOS 17.4 и новее отвечает MobileGestaltDeprecated на любой ключ.</span><span data-k="k_why_not_reported">Телефон ответил и не включил этот ключ.</span><span data-k="k_why_failed">Запрос не выполнился: {detail}</span><span data-k="k_why_no_device">Телефон для этой строки не читался.</span><span data-k="k_why_node_absent">Телефон не опубликовал этот узел: для этого поколения его нет. Запрошены: {nodes}.</span><span data-k="k_relay_no_entry">Релей ответил, что такого узла у него нет.</span><span data-k="k_relay_no_service">Служба диагностики не запустилась, поэтому запрос не прозвучал.</span><span data-k="k_relay_no_device">Телефон не найден.</span><span data-k="k_relay_empty_entry">Узел ответил без текста.</span><span data-k="k_relay_failed">Запрос не выполнился.</span><span data-k="k_why_battery_missing">Телефон не сообщил: {list}.</span><span data-k="k_why_no_cycles">Телефон не сообщил число циклов.</span><span data-k="k_why_user">У релея диагностики нет домена пользовательских данных. Аккаунты и контакты читаются из локальной копии в разделе «Локальная копия».</span><span data-k="k_no_identity">Телефон не сообщил свои идентификаторы.</span><span data-k="k_mlb_elsewhere">Серийный номер платы читается на странице деталей, здесь он не читается.</span><span data-k="k_no_storage">Телефон не сообщил объём накопителя.</span><span data-k="k_no_battery">Телефон не сообщил данные аккумулятора.</span><span data-k="k_face_manual">Результат записывает мастер: эта программа его не измеряет и не выводит сама.</span><span data-k="k_factory_unavailable">По кабелю недоступно</span><span data-k="k_factory_why">Заводское значение хранится на NAND (SysCfg): его читают программатором или из дампа, по кабелю оно недоступно.</span><span data-k="k_m_charge">заряд</span><span data-k="k_m_design_capacity">ёмкость по проекту</span><span data-k="k_m_full_charge_capacity">ёмкость при полном заряде</span><span data-k="k_m_temperature">температуру</span><span data-k="k_m_cycle_count">число циклов</span><span data-k="k_m_voltage">напряжение</span><span data-k="k_m_amperage">ток</span><span data-k="k_why_no_ratio">Соотношение не считается: телефон не сообщил ёмкости по проекту и при полном заряде.</span><span data-k="k_capacity_ratio">Соотношение ёмкостей</span><span data-k="k_battery_source">Откуда числа</span></div><div class="card big" data-verdict-card><h2>Device verdicts</h2><p class="notice" data-key="Каждая строка несёт то, что было прочитано. Строка, за которой ничего нет, говорит об этом прямо, а не показывает зелёную галочку.">Каждая строка несёт то, что было прочитано. Строка, за которой ничего нет, говорит об этом прямо, а не показывает зелёную галочку.</p><div data-verdict-rows style="margin-top:10px"></div><p class="small" style="margin:10px 0 0" data-key="Результаты справочные: они основаны на данных телефона и не являются заключением.">Результаты справочные: они основаны на данных телефона и не являются заключением.</p></div><div class="card big" data-face-card><h2>Face ID</h2><div class="face-card"><div class="face-art"><svg viewBox="0 0 120 200" width="120" height="200" role="img" aria-label="Face ID"><rect x="4" y="4" width="112" height="192" rx="18" fill="#0b0818" stroke="#5b4a8f" stroke-width="2"/><rect x="22" y="26" width="76" height="16" rx="8" fill="#1b1440"/><circle cx="60" cy="96" r="34" fill="none" stroke="#8f7dd6" stroke-width="2" stroke-dasharray="4 4"/><g stroke="#b48bff" stroke-width="3" fill="none" stroke-linecap="round"><path d="M38 44 h8 M74 44 h8 M38 44 v8 M74 44 v8"/></g><path d="M46 92 q14 -10 28 0" stroke="#b48bff" stroke-width="3" fill="none"/><circle cx="48" cy="88" r="3" fill="#b48bff"/><circle cx="72" cy="88" r="3" fill="#b48bff"/><path d="M48 108 q12 8 24 0" stroke="#b48bff" stroke-width="3" fill="none"/></svg></div><div class="face-body"><p class="notice" data-key="Поднесите телефон к лицу, как просит экран, и нажмите кнопку питания несколько раз подряд: тест запускает сам телефон.">Поднесите телефон к лицу, как просит экран, и нажмите кнопку питания несколько раз подряд: тест запускает сам телефон.</p><ol class="face-steps" data-face-steps></ol><div class="face-run"><span class="face-dot" data-face-dot></span><span data-face-state data-key="Ожидание шага">Ожидание шага</span></div><div class="face-verdict"><button data-face-verdict="pass">Прошёл</button><button data-face-verdict="fail">Не прошёл</button><button data-face-verdict="skip">Не запускали</button></div><p class="small" data-face-record style="margin:10px 0 0" data-key="Результат записывает мастер: эта программа его не измеряет и не выводит сама.">Результат записывает мастер: эта программа его не измеряет и не выводит сама.</p></div></div></div><div class="card big" data-watch-card><h2>Watch services (debug)</h2><p class="notice" data-key="Пока переключатель включён, программа пишет журнал самого телефона и оставляет в нём строки служб: кто открылся, кто отказал. Другая программа может работать с телефоном в это же время.">Пока переключатель включён, программа пишет журнал самого телефона и оставляет в нём строки служб: кто открылся, кто отказал. Другая программа может работать с телефоном в это же время.</p><div class="row" style="flex-wrap:wrap"><label class="switch"><input type="checkbox" data-watch-toggle><span class="switch-track"><span class="switch-knob"></span></span><span class="switch-text">Включить запись</span></label><span class="small watch-line" data-watch-path></span></div><p class="small" data-watch-why hidden></p><div data-watch-lines></div></div><div class="card big"><h2>Анализ ошибок восстановления</h2><p class="notice">Заключение по журналу не заменяет аппаратную диагностику. Для Cryptex используйте исходный раздел восстановления.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="diagnostics">Открыть журнал ошибок</button><button data-utility-export="diagnostics">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="diagnostics">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="panic" hidden><div class="card big pull-card"><h2>Скачать отчёты об аварийных перезагрузках</h2><div class="pull-state"><span class="pill" data-pull-pill>Режим не проверен</span><span class="small" data-pull-state>Нажмите «Проверить снова», чтобы прочитать режим телефона.</span></div><div class="small pull-need" data-pull-need></div><div class="row"><button class="primary" data-utility="mode_check">Проверить снова</button><button class="primary" data-utility="panic_pull">Скачать отчёты с телефона</button></div><button class="pull-link" data-browse="sysdiagnose">Открыть архив sysdiagnose</button><div class="small pull-result" data-pull-result></div><div class="pull-caveat" data-pull-caveat>Связь по сеансу, а не по ECID. Файлы не удаляются с телефона.</div></div><div class="card big"><h2>Отчёты об аварийных перезагрузках</h2><p class="notice">Список показывает отчёты, уже скопированные на этот компьютер. Кнопка «Обновить с телефона» читает папку отчётов на телефоне и обновляет список. Ничего не удаляется с телефона.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-panic-refresh>Обновить с телефона</button></div><p class="small" data-panic-refresh-state hidden></p><div data-panic-list></div></div><div class="card big"><h2>Текст отчёта, вставленный вручную</h2><p class="notice">Вставьте текст panic-full, как он пришёл в сообщении. Текст остаётся на этом компьютере и читается тем же разбором, что и файл.</p><div class="row"><textarea id="panic-paste" class="log-input" data-placeholder="Вставьте сюда текст panic-full" spellcheck="false"></textarea></div><div class="row" style="margin-top:10px"><button class="primary" data-panic-paste>Показать результат</button></div><p class="small" data-panic-paste-state hidden></p></div><div class="card big"><h2>Отчёт об аварийной перезагрузке</h2><p class="notice">Открывает файл отчёта на этом компьютере: ничего не читается с телефона и ничего не отправляется.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-browse="panic">Открыть отчёт</button><button data-panic-export>Сохранить отчёт для клиента</button><div class="row" style="flex-wrap:wrap;margin-top:10px"><span class="small" data-panic-saved-count></span><button data-panic-clear>Очистить сохранённые отчёты</button></div><p class="small" data-panic-clear-state hidden></p></div><div data-panic-reader></div></div><div class="card big"><h2>Аварийные перезагрузки</h2><p class="notice">Копирование не удаляет журналы с телефона. Анализ даёт гипотезы, а не диагноз компонента.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="panic">Открыть panic-full</button><button data-utility-export="panic">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><p class="notice">Коды берутся из таблицы датчиков: сначала слой, потом серия модели. Где книга даёт два прочтения, ничего не выбирается.</p><div class="row" style="flex-wrap:wrap;margin:6px 0 10px"><input id="iboot-code" class="error-input" style="flex:1 1 180px" data-placeholder="Код iBoot: 224" autocomplete="off" spellcheck="false"><input id="iboot-model" class="error-input" style="flex:0 1 150px" data-placeholder="Модель: A15 или 0x8120" autocomplete="off" spellcheck="false"><button class="primary" data-iboot-check>Проверить код</button></div><p class="small">Код iBoot — десятичное число: 224. Значение 0x — это номер из отчёта panic-full (журнал сбоя), а не код iBoot.</p><div data-iboot-result></div><div class="card big"><h2>Карта анализатора</h2><div class="data-label">Что этот анализ получает с компьютера, а что — только на телефоне</div><p class="notice">Строка показывает значение только тогда, когда его действительно дал отчёт, справочник или карта датчиков, и рядом — источник. Где компьютер ответить не может, строка говорит почему и что делать на телефоне.</p><div class="row"><button class="primary" data-panic-record>Собрать карту</button></div><p class="small" data-panic-record-state>Не собиралась</p><div data-panic-record-fields></div></div><div data-panic-copy></div><div data-panic-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="errors" hidden><div class="card big"><h2>Справочник ошибок</h2><p class="notice">Показаны все кандидаты: где источник противоречит сам себе, оставлены оба</p><div class="row" style="flex-wrap:wrap"><input id="error-input" class="error-input" data-placeholder="Код ошибки или строка лога" autocomplete="off" spellcheck="false"><button class="primary" data-errors-check>Проверить</button></div><div class="small" style="margin:14px 0">Этот раздел ничего не блокирует: восстановление работает как раньше</div><div data-errors-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="logcheck" hidden><div class="card big"><h2>Проверка журнала восстановления</h2><p class="notice">Вставьте полный журнал idevicerestore, iTunes или 3uTools. Шаги идут по порядку, место остановки и последний код показаны отдельно. Журнал остаётся на этом компьютере.</p><div class="row"><textarea id="log-input" class="log-input" data-placeholder="Вставьте журнал сюда" spellcheck="false"></textarea></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="primary" data-log-check>Проверить журнал</button><button data-log-clear>Очистить</button></div><div class="small" style="margin:14px 0">Этот раздел ничего не блокирует: восстановление работает как раньше</div><div data-log-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="console" hidden><div class="card big"><h2>Команды</h2><p class="notice">Те же действия, что и кнопки: команды выполняет приложение, а не системная оболочка. Введите help, чтобы увидеть список.</p><p class="small">Команды консоли — на английском языке.</p><div class="console-out" data-console-out></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><input id="console-input" class="error-input console-input" data-placeholder="Команда" autocomplete="off" spellcheck="false"><button class="primary" data-console-run>Выполнить</button><button data-console-clear>Очистить</button></div><div class="small" style="margin:12px 0">Восстановление из командной строки требует того же подтверждения, что и кнопка.</div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="boot" hidden><div class="card big iboot-card"><h2>Консоль iBoot по USB</h2><p class="notice" data-iboot-state>—</p><div data-iboot-text hidden><span data-k="ib_not_connected">Консоли некуда отправлять: телефон не подключён.</span><span data-k="ib_normal">Консоли некуда отправлять: телефон в обычном режиме. Переведите его в Recovery.</span><span data-k="ib_dfu">В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Нужен Recovery.</span><span data-k="ib_kis">Телефон в режиме Debug USB (KIS): консоль iBoot в нём недоступна.</span><span data-k="ib_no_engine">Движок не подготовлен: инструмента консоли нет.</span><span data-k="ib_tool_missing">В движке нет iboot_console.exe: подготовьте движок заново.</span><span data-k="ib_other">Консоли некуда отправлять: сейчас режим {mode}.</span><span data-k="ib_empty_window">За {ms} мс телефон ничего не прислал.</span><span data-k="ib_blocked">Не отправлено: {why}</span></div><div class="iboot-cmds" data-iboot-cmds></div><div class="row" style="flex-wrap:wrap;margin-top:8px"><input id="iboot-line" class="error-input" style="flex:1 1 220px" data-placeholder="Команда iBoot" autocomplete="off" spellcheck="false"><button class="primary" data-iboot-send>Отправить</button><button data-iboot-clear>Очистить</button></div><pre class="iboot-out" data-iboot-out dir="ltr">—</pre><p class="small">Только USB и только Recovery. Команду, которой iBoot не знает, он отвергает сам, и ответ показывается как есть.</p><p class="small">Команда длиной 256 байт и больше не отправляется: libirecovery отклоняет её сам.</p><details class="iboot-more"><summary>Подробнее о консоли</summary><p class="small">Четыре команды iBoot отправляются другим запросом: go, bootx, reboot, memboot. Остальные идут как есть.</p><p class="small">В DFU телефон отвечает на запросы DFU, а не на команды iBoot. Это не UART и не syscfg: до последовательной консоли телефона отсюда не добраться.</p><p class="small">Если телефон отвергает команду, ответ приходит как сбой передачи. В Windows libirecovery сводит такие сбои к одному коду, поэтому отказ команды и сбой USB выглядят одинаково, и различить их может только текст ответа.</p></details></div><div class="card big syslog-card"><h2>Журнал системы по USB</h2><p class="notice">Читает журнал работающего iPhone: телефон включён, разблокирован и доверен этому компьютеру. В Recovery журнала нет — там работает консоль iBoot выше.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-syslog-start>Начать чтение журнала</button><button data-syslog-stop>Остановить чтение</button></div><p class="small" data-syslog-state>—</p><p class="small" data-syslog-count></p><pre class="iboot-out" data-syslog-out dir="ltr">—</pre></div><div class="card big"><h2>Терминал загрузки</h2><p class="notice">Читает последовательный порт и ничего не отправляет в телефон. Или выберите текстовый файл, который сохранила ваша консольная программа: оба источника работают по отдельности, и ни один не обязателен.</p><p class="small">В DFU телефон не печатает ничего: пустой экран здесь — норма, а не сбой.</p><div class="row" style="flex-wrap:wrap"><select id="serial-port" class="error-input" style="flex:0 1 140px"></select><input id="serial-baud" class="error-input" style="flex:0 1 110px" list="serial-rates" value="115200" inputmode="numeric" autocomplete="off"><datalist id="serial-rates"></datalist><div class="row" data-serial-rates style="flex-wrap:wrap;gap:6px"></div><button class="primary" data-serial-connect>Подключиться</button><button data-serial-disconnect>Отключиться</button><button data-serial-auto>Определить скорость</button><button data-serial-cancel>Остановить поиск</button></div><p class="small" data-serial-auto-state></p><p class="small" data-serial-state></p><p class="small" data-serial-lines></p><p class="small" data-serial-why hidden></p><div class="row" style="flex-wrap:wrap"><div class="file" data-boot-path>Запись не выбрана</div><button class="primary" data-browse="capture">Выбрать запись консоли</button><button data-serial-save>Сохранить запись</button><label class="small" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="boot-follow" checked>Следить за файлом</label><button data-boot-clear>Очистить</button></div><div data-boot-verdict></div><div class="boot-facts" data-boot-summary></div><div data-boot-worth></div></div><div class="pair"><div class="card big"><h2>Датчики</h2><div data-boot-sensors></div></div><div class="card big"><h2>Блок паники iBoot</h2><div data-boot-panic></div></div></div><div class="card big"><h2>Строки телефона</h2><div class="boot-tools"><input id="boot-search" class="error-input" data-placeholder="Поиск по строкам" autocomplete="off" spellcheck="false"><div class="boot-filters"><button data-boot-filter="all" data-active="1">Все</button><button data-boot-filter="fault">Сбои</button><button data-boot-filter="stage">Этапы</button><button data-boot-filter="warn">Внимание</button><button data-boot-filter="prompt">Запросы</button></div><button data-boot-jump>К первому сбою</button><span class="small" data-boot-count></span></div><div class="boot-term" data-boot-out dir="ltr"></div></div></section><section class="page" data-view="toolbox" hidden><div class="card big"><h2>Инструменты устройства</h2><p class="notice">Подключите один iPhone. В Normal требуется разблокировка и доверие компьютеру.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="device_info">Информация и аккумулятор</button><button class="primary" data-utility="usb">Проверить USB</button><button class="primary" data-utility="enter_recovery">Войти в Recovery</button><button class="primary" data-utility="exit_recovery">Выйти из Recovery</button><button class="primary" data-utility="restart">Перезагрузить iPhone</button><button data-utility-export="toolbox">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="toolbox">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="apps" hidden><div class="card big"><h2>Приложения</h2><p class="notice">Список читается с телефона: ничего не устанавливается, не удаляется и не меняется. Телефон разблокирован и доверен этому компьютеру.</p><p class="notice" data-apps-tool hidden>Список приложений читает ideviceinstaller. В этой сборке его нет: он под GPL-2.0, а движок под LGPL-2.1 и LGPL-3.0, поэтому в один архив он не входит. Движок при этом готов.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="apps">Прочитать список приложений</button><button data-utility-export="apps">Экспорт результата</button></div><div class="small" style="margin:16px 0" data-apps-summary>Выберите действие</div><div data-apps-result></div></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="backup" hidden><div class="card big"><h2>Локальная копия</h2><p class="notice">Программа читает файлы копии на этом компьютере. Ничего не отправляется, ничего не меняется на телефоне.</p><div class="row" style="flex-wrap:wrap"><div class="file" data-path="backup" data-key="Копия не выбрана">Копия не выбрана</div><button data-browse="backupfolder">Выбрать папку копии</button></div><div class="row" style="margin-top:10px;flex-wrap:wrap"><input id="backup-password" class="error-input" type="password" data-placeholder="Пароль копии" autocomplete="off"><button class="primary" data-backup-estimate>Оценить размер</button><button class="primary" data-backup-export>Экспортировать выбранное</button></div><div class="small" style="margin:12px 0">Копия, созданная здесь, зашифрована: нужен пароль, который задан на телефоне. Пароль не сохраняется.</div><div class="small" style="margin:14px 0 0">Что читать из копии</div><div class="type-boxes" data-backup-types></div><div data-backup-estimate-result></div><div data-backup-export-result></div></div><div class="card big"><h2>Аккаунты и контакты</h2><p class="notice">Это читает аккаунты и контакты, сохранённые на устройстве, из локальной копии на этом компьютере. Ничего не отправляется.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-accounts-read>Прочитать</button></div><div data-accounts-result></div></div><div class="card big"><h2>Зашифрованная локальная копия</h2><p class="notice">Сначала включите шифрование копии в Apple Devices или iTunes. Поддерживается только доступный и доверенный iPhone, не Recovery.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="backup">Создать резервную копию</button><button data-utility-export="backup">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="backup">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="parts" hidden><div class="card big"><h2>Детали и серийные номера</h2><p class="notice">Что телефон сообщает о своих деталях. Это серийные номера, которые сообщает сам телефон, а не заключение о том, оригинальна ли деталь.</p><div class="row"><button class="primary" data-parts-read>Прочитать серийные номера</button></div><p class="small" data-parts-state>—</p><div data-parts-rows></div><p class="small" data-parts-limit>Заключение «оригинальная» или «заменённая» требует заводского архива производителя: этой программе он недоступен.</p><p class="small" data-parts-local>История этих телефонов хранится только на этом компьютере и никуда не отправляется.</p></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="center" hidden><div class="card big"><h2>Локальные IPSW и каталог подписания</h2><p class="notice">Каталог IPSW.me справочный. Загрузка и проверка контрольной суммы доступны в разделе «Прошивка».</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="inventory">Найти локальные IPSW</button><button class="primary" data-utility="catalog">Каталог для подключённого iPhone</button><button data-utility="verify_firmware">Проверить выбранную IPSW</button><button data-utility="resume_ipsw">Скачать / продолжить IPSW</button><button data-utility-export="center">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="center">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="history" hidden><div class="card big"><h2>Локальные сеансы восстановления</h2><p class="notice">Restore Finished означает завершение прошивки, но не подтверждает сохранность данных.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="history">Обновить историю</button><button data-utility-export="history">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="history">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="updates" hidden><div class="card big"><h2>Проверка релизов GitHub</h2><p class="notice">Проверяются стабильные и предварительные релизы. Обновление ставится только после проверки подписи и хэша; вручную его можно поставить с официальной страницы GitHub.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="updates">Проверить новую версию</button><button data-release-page>Открыть страницу релиза</button><button data-utility-export="updates">Экспорт результата</button></div><p class="small" style="margin:10px 0 4px"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="update-pref">Проверять обновления при запуске</label></p><details class="iboot-more" style="margin-top:8px"><summary>Проверка файла, который уже есть на диске</summary><div class="row" style="flex-wrap:wrap;margin-top:8px"><button data-utility="inspect_installer">Проверить подпись установщика</button><button data-verify-installer>Проверить хэш установщика</button></div></details><p class="data-label" style="margin:14px 0 4px">Установка обновления</p><p class="small">Проверка — часть установки: сначала подпись файла контрольных сумм этим ключом, потом хэш скачанного файла.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-update-stage hidden>Скачать и проверить</button><button class="primary" data-update-install hidden>Установить и перезапустить</button><button data-update-cancel hidden>Позже</button></div><p class="small" data-update-state></p></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section><section class="page" data-view="standard" hidden><div class="card big"><h2>Обычное обновление</h2><p class="notice">Отдельный режим без подмены Cryptex. Сначала выберите журнал и IPSW; при подтверждённой или подозреваемой ошибке Cryptex запуск блокируется.</p><div class="row"><button data-utility="standard_prepare">Проверить обычное обновление</button><button class="primary danger" data-standard-restore disabled>Запустить обычное обновление</button></div><pre class="utility-result" data-tool-output="standard">—</pre></div><div class="card"><h2>Журналы</h2><div class="console" data-console></div></div></section></main><footer class="foot"><span data-val="stage" data-key="Готово">Готово</span><span class="legend"><i style="background:#f0b46a;height:9px;width:9px;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Меняет<i style="background:#ff6b6b;height:9px;width:9px;border-radius:1px"></i>Стирает<i class="legend-none"></i>Остальное только читает</span><span>HD Recovery · локальная обработка · без автоматического стирания</span></footer></div>
 <dialog class="agreement-dialog" id="agreement"><h2>Пользовательское соглашение</h2><p class="small">HD Recovery · условия использования</p><div id="agreement-copy" class="agreement-copy" tabindex="0"></div><label id="agreement-confirm" class="consent"><input type="checkbox" id="agreement-check">Я прочитал соглашение, принимаю его условия и подтверждаю согласие владельца.</label><div class="row"><button id="agreement-close">Закрыть</button><button id="agreement-accept" class="primary" disabled>Принять и продолжить</button></div></dialog><script>/*__I18N__*/</script>
 <script>
 const shapes={home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>',box:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',file:'<path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7m-7 4h7"/>',rotate:'<path d="M20 7a9 9 0 1 0 1 9M20 2v6h-6"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m10 2 4 0 1 3 3 1 3 3-2 3 2 3-3 3-3 1-1 3h-4l-1-3-3-1-3-3 2-3-2-3 3-3 3-1z"/>',layers:'<path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/>',terminal:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/>',activity:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',shield:'<path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6zM8 12l3 3 5-6"/>'};document.querySelectorAll('[data-icon]').forEach(x=>{x.classList.add('icon');x.innerHTML='<svg viewBox="0 0 24 24">'+shapes[x.dataset.icon]+'</svg>'});
-const titles={ramdisk:['Boot RAM disk','Что умеет Boot RAM disk по семействам чипов'],nand:['NAND Device Information','Номер детали с чипа: ёмкость и что подходит'],parts:['Детали','Серийные номера деталей, которые сообщает сам телефон'],dashboard:['Панель восстановления','Диагностика iOS · Cryptex · восстановление после сбоя обновления'],device:['Устройство','USB · Recovery Mode · определение модели'],firmware:['Прошивка','Оригинальный IPSW · проверка совместимости'],logs:['Журналы','Локальный анализ Apple и 3uTools'],recovery:['Восстановление','Обновление iOS · Cryptex Engine'],settings:['Настройки','Движок, отчёты и информация о проекте']};
+const titles={ramdisk:['Boot RAM disk','Что умеет Boot RAM disk по семействам чипов'],arduino:['Arduino checkm8 A5','checkm8 для A5 через плату Arduino и COM-порт'],nand:['NAND Device Information','Номер детали с чипа: ёмкость и что подходит'],parts:['Детали','Серийные номера деталей, которые сообщает сам телефон'],dashboard:['Панель восстановления','Диагностика iOS · Cryptex · восстановление после сбоя обновления'],device:['Устройство','USB · Recovery Mode · определение модели'],firmware:['Прошивка','Оригинальный IPSW · проверка совместимости'],logs:['Журналы','Локальный анализ Apple и 3uTools'],recovery:['Восстановление','Обновление iOS · Cryptex Engine'],settings:['Настройки','Движок, отчёты и информация о проекте']};
 
 titles.standard=["Обычное обновление","Обычное обновление"];Object.assign(titles,{"diagnostics": ["Smart Diagnostics", "Анализ ошибок восстановления"], "panic": ["Panic Analyzer", "Аварийные перезагрузки"], "errors": ["Справочник ошибок", "Анализ ошибок восстановления"], "logcheck": ["Проверка журнала", "Где остановилось восстановление и на каком коде"], "console": ["Команды", "Те же действия, что и кнопки, в виде команд"], "toolbox": ["Device Toolbox", "Инструменты устройства"], "backup": ["Резервные копии", "Зашифрованная локальная копия"], "center": ["Firmware Center", "Локальные IPSW и каталог подписания"], "history": ["История ремонтов", "Локальные сеансы восстановления"], "updates": ["Обновления", "Проверка релизов GitHub"]});titles.apps=["Приложения","Место на телефоне по каждому приложению"];titles.boot=["Терминал загрузки","Консоль телефона от включения до восстановления"];
 const I18N=window.__i18n||{source:'en',strings:{},languages:[{code:'en',name:'English',short:'EN',lang:'en',dir:'ltr'}]};const dictionary=I18N.strings;const LANGUAGES=I18N.languages;window.__langPick=(function(){const box=document.querySelector('.langpick'),btn=document.getElementById('lang-button'),menu=document.getElementById('lang-menu'),cur=document.getElementById('lang-current');if(!box||!btn||!menu||!cur)return null;const items=[];
@@ -467,6 +517,283 @@ function mxText(spec){
   if(spec.parts)return spec.parts.map(mxText).filter(Boolean).join(spec.join||' · ');
   if(spec.key){let out=T(spec.key);for(const [k,v] of Object.entries(spec.params||{}))out=out.split('{'+k+'}').join(v);return out}
   return spec.text||''}
+const ARDUINO_STEPS={'waiting':'ждёт телефон',dfu:'телефон в DFU',pwned:'телефон прошёл pwn','failed':'не сработало','not-dfu':'не DFU',handshake:'Рукопожатие с платой',reset:'Сброс телефона (пин 6)',model:'Модель принята',cpid:'CPID выбран',thanks:'Плата подтвердила',done:'checkm8 прошёл',failed:'Ошибка', 'non-apple-dfu':'Не Apple DFU',stage1:'1. heap feng-shui',stage2:'2. set global state',stage3:'3. heap occupation',overwrite:'overwrite sending ...',payload:'payload sending ...'};
+const ARDUINO_VERDICT={pwned:'Готово: плата провела телефон через pwn.','failed':'Прошивка сообщила, что эксплойт не прошёл.','not-dfu':'Устройство на порту не в DFU: прошивка так и сказала. Переведите телефон в DFU и повторите.','silent':'Плата молчит: за это время она не напечатала ни строки. Проверьте, что прошивка загружена и что телефон в DFU.',done:'Готово: плата провела телефон через checkm8.','no-reply':'Плата не ответила на имя модели. Проверьте, что скетч загружен и что имя модели уходит без перевода строки.','silent-after-handshake':'Плата замолчала посреди работы: смотрите, на каком шаге это случилось, в списке ниже.','non-apple-dfu':'Плата нашла USB-устройство, которое не является Apple DFU: телефон не в DFU или кабель не в шилде.','sending-error':'Плата не смогла отправить данные в телефон и остановилась.','usb-init-error':'USB-шилд не инициализировался. Переподключите плату к компьютеру.','port-lost':'Порт пропал во время работы: плату отключили или она перезагрузилась.','timeout':'Время вышло: плата не закончила работу.','cancelled':'Остановлено вручную.','port_busy':'Порт занят другой программой.','port_missing':'Такого порта нет.','port_failed':'Порт не открылся.','bad-model':'Модель не выбрана.'};
+function arduinoStepText(step){
+  if(!step)return '';
+  const base=T(ARDUINO_STEPS[step.key]||step.key);
+  const p=step.params||{};
+  if(step.key==='cpid')return base+': '+p.cpid+(p.expected&&p.cpid!==p.expected?' ('+T('ожидался')+' '+p.expected+')':'');
+  if(step.key==='reset')return base+' '+p.pulse;
+  if(step.key==='model')return base+': '+p.model;
+  if(step.key==='non-apple-dfu')return base+' (vendorId/productId: '+p.ids+')';
+  if(step.key==='failed'&&p.reason)return base+': '+T(ARDUINO_VERDICT[p.reason]||p.reason);
+  return base}
+function renderArduino(r){
+  const box=document.querySelector('[data-arduino-steps]');
+  const state=document.querySelector('[data-arduino-state]');
+  const log=document.querySelector('[data-arduino-log]');
+  if(state){
+    const running=r&&r.state==='running';
+    let text=T('Не запускалось');
+    if(running)text=T('Идёт')+(r.port?' · '+r.port:'');
+    else if(r&&r.state==='done')text=T(ARDUINO_VERDICT[r.verdict]||ARDUINO_VERDICT.done);
+    else if(r&&r.state==='failed')text=T(ARDUINO_VERDICT[r.verdict]||r.verdict||'');
+    state.textContent=text;
+    state.dataset.state=(r&&r.state)||'idle';
+  }
+  if(box){
+    box.replaceChildren();
+    for(const step of (r&&r.steps)||[]){
+      const line=document.createElement('div');line.className='fact';
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';k.textContent=arduinoStepText(step);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+      v.textContent=step.level==='fail'?'✕':step.level==='warn'?'!':'✓';
+      line.append(k,v);box.append(line)}
+  }
+  if(log){
+    const lines=(r&&r.log)||[];
+    log.textContent=lines.length?lines.join('\n'):'—';
+    log.scrollTop=log.scrollHeight;
+  }
+  const start=document.querySelector('[data-arduino-start]');
+  const stop=document.querySelector('[data-arduino-stop]');
+  if(start)start.disabled=!!(r&&r.state==='running');
+  if(stop)stop.disabled=!(r&&r.state==='running');
+}
+async function loadArduinoPorts(){
+  if(!api())return;
+  try{
+    const r=await api().arduino_ports();
+    const portSel=document.querySelector('[data-arduino-port]');
+    const modelSel=document.querySelector('[data-arduino-model]');
+    if(portSel){
+      const names=(r&&r.ports)||[];const keep=portSel.value;
+      portSel.replaceChildren();
+      if(!names.length){const o=document.createElement('option');o.value='';o.textContent=T('Портов нет');portSel.append(o)}
+      for(const p of names){const o=document.createElement('option');o.value=p.name;
+        o.textContent=p.name+(p.label?' · '+p.label:'');portSel.append(o)}
+      if(keep&&names.some(p=>p.name===keep))portSel.value=keep}
+    if(modelSel&&!(modelSel.options||[]).length){
+      for(const m of (r&&r.models)||[]){const o=document.createElement('option');o.value=m.key;
+        o.textContent=m.label+' · '+m.cpid;modelSel.append(o)}}
+    const boardSel=document.querySelector('[data-arduino-board]');
+    if(boardSel&&!(boardSel.options||[]).length){
+      const sketch=document.createElement('option');sketch.value='arduino';
+      sketch.textContent=T('Arduino (скетч checkm8 A5)');boardSel.append(sketch);
+      for(const b of (r&&r.boards)||[]){const o=document.createElement('option');o.value=b.key;
+        o.textContent=b.label+' · '+b.chip;boardSel.append(o)}
+      boardSel.onchange=()=>renderBoardNote(r);
+      renderBoardNote(r)}
+  }catch(e){log({text:String(e),level:'warn'})}
+}
+let ARDUINO_BOARDS={};
+function renderBoardNote(r){
+  if(r&&r.boards)for(const b of r.boards)ARDUINO_BOARDS[b.key]=b;
+  const sel=document.querySelector('[data-arduino-board]');
+  const note=document.querySelector('[data-arduino-board-note]');
+  const modelSel=document.querySelector('[data-arduino-model]');
+  const key=sel?sel.value:'arduino';
+  const board=ARDUINO_BOARDS[key];
+  if(modelSel)modelSel.disabled=!!board;
+  if(!note)return;
+  if(!board){note.textContent='';return}
+  const parts=[T('чип')+': '+board.chip, T('образ')+': '+board.image,
+               T('Прошить плату: скопировать образ на неё, когда она подключена как накопитель. Приложение этого не делает.'),
+               T('Pico на этом порту: прошивка делает всё сама, и приложение в неё ничего не пишет. Оно только читает строки, которые она печатает, и ждёт маркер PWND.')];
+  if(board.chip==='RP2040')parts.push(T('RP2040: прошивка сама предупреждает, что надёжность на RP2040 низкая и что T8030 (A13) на ней не поддерживается. Для A13 нужна плата на RP2350.'));
+  if(board.note==='same-image-as-pico2')parts.push(T('Pico 2 и Pico 2 W прошиваются одним и тем же образом, так что Pico 2 W здесь не отдельная плата.'));
+  note.textContent=parts.join(' · ')}
+let arduinoTimer=null;
+function arduinoPoll(){
+  if(arduinoTimer){clearTimeout(arduinoTimer);arduinoTimer=null}
+  const tick=async()=>{
+    if(!api())return;
+    try{const r=await api().arduino_state();renderArduino(r);
+      if(r&&r.state==='running')arduinoTimer=setTimeout(tick,400)}catch(e){log({text:String(e),level:'warn'})}
+  };
+  tick();
+}
+const DISPLAY_LABELS={module_serial:'Серийный номер панели',display_ic:'Результат авторизации дисплея',driver_presence:'Драйвер дисплея',touch_presence:'Контроллер касания',touch_ic:'Код чипа касания',pixel_test:'Тест пикселей',multitouch_test:'Тест мультитача',screen_capture:'Снимок экрана',lcd_string:'Строка LCD'};
+const DISPLAY_STATES={read:'прочитано','not-reported':'телефон не сообщил','no-node':'узла нет','no-serial-key':'в узле нет ключа с серийным номером','no-auth-flag':'в узле нет флага авторизации','no-lcd-key':'в узле нет ключа LCD','key-not-named-by-any-source':'какой ключ здесь — не названо ни одним источником','on-device':'только на телефоне','not-in-this-build':'в этой сборке не делается'};
+const DISPLAY_NOTES={'weak-evidence':'Это слабое доказательство: телефон без узла драйвера — это серьёзная проблема пути дисплея, а не отсутствующая панель.','presence-only':'Это только наличие стека: о том, сообщает ли сенсор касания, оно не говорит.','auth-passed':'1 — панель и её чип ответили проверке Apple.','auth-failed':'0 — панель и её чип не ответили проверке Apple. Это тот же флаг, на котором стоит предупреждение iOS об «Unknown Part».','auth-attribution':'Откуда это: строка 2 согласованной матрицы. Имена узла и флага взяты из исходников PanicAnalyzer-iOSVN; страница Apple об «Unknown Part» перечисляет причины метки, но не связывает их с этим флагом — так что это формулировка матрицы, а не документ Apple.'};
+const DISPLAY_INSTEAD={'pixel-test-on-device':'Сделайте на телефоне: тест экрана в диагностике Apple (iPhone 14 и новее) показывает цвета и узоры, а вы отмечаете то, что видите. Компьютер этот тест не запускает и не оценивает.','multitouch-test-on-device':'Сделайте на телефоне: тест касания в диагностике Apple — проведите пальцем по всей площади, синие прямоугольники показывают, где сенсор отвечает.','capture-needs-developer-service':'Снимок экрана возможен только через сервис разработчика (dvt) или старый screenshotr, и в этой сборке его нет. Он показывает, что телефон рисует кадр: у телефона с мёртвой панелью снимок всё равно идеальный.'};
+function renderDisplayRecord(r){
+  const state=document.querySelector('[data-display-state]');
+  const box=document.querySelector('[data-display-fields]');
+  const nodes=document.querySelector('[data-display-nodes]');
+  const payloads=document.querySelector('[data-display-payloads]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Экран и касание прочитаны: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      /* The matrix's own mode letter, on its own at the start of the row, so it reads as a badge
+         and not as part of the label. */
+      if(f.mode){const badge=document.createElement('span');badge.className='fact-n';badge.dir='ltr';
+        badge.textContent=f.mode;line.append(badge)}
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(DISPLAY_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+      v.textContent=f.state==='read'?(f.value||'—'):T(DISPLAY_STATES[f.reason]||DISPLAY_STATES[f.state]||f.reason||'—');
+      line.append(k,v);box.append(line);
+      if(f.source){const src=document.createElement('div');src.className='small';src.dir='ltr';src.textContent=f.source;box.append(src)}
+      const ex=f.extra||{};
+      if(ex.note){const note=document.createElement('div');note.className='small';note.dir='auto';
+        note.textContent=T(DISPLAY_NOTES[ex.note]||'');box.append(note)}
+      if(ex.attribution){const note=document.createElement('div');note.className='small';note.dir='auto';
+        note.textContent=T(DISPLAY_NOTES[ex.attribution]||'');box.append(note)}
+      if(ex.instead){const note=document.createElement('div');note.className='small';note.dir='auto';
+        note.textContent=T(DISPLAY_INSTEAD[ex.instead]||'');box.append(note)}
+      if(ex.published){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
+        pub.textContent=ex.published.join(' · ');box.append(pub)}
+      for(const cand of ex.candidates||[]){
+        /* A candidate, labelled as one: Apple renames these sub-keys between generations, so a
+           key that looks like the chip id is shown beside its raw string, never instead of it. */
+        const c=document.createElement('div');c.className='small';c.dir='auto';
+        c.textContent=T('кандидат, не ответ')+': '+cand.key+' = '+cand.value+(cand.chip_shaped?(' · '+T('похоже на код чипа')):'');
+        box.append(c)}
+      if(ex.tried){const tried=document.createElement('div');tried.className='small';tried.dir='ltr';
+        tried.textContent=T('пробовали')+': '+ex.tried.join(', ');box.append(tried)}
+      if(ex.keys){const keys=document.createElement('div');keys.className='small';keys.dir='ltr';
+        keys.textContent=T('ключи в узле')+': '+ex.keys.join(', ');box.append(keys)}
+    }
+  }
+  if(nodes){
+    const n=r.nodes||{};
+    const parts=[];
+    for(const [kind,info] of Object.entries(n)){
+      if(!info)continue;
+      parts.push(kind+': '+(info.node||'—')+(info.state==='reported'?'':' ('+(info.reason||info.state)+')'))}
+    nodes.textContent=parts.join(' · ');
+  }
+  if(payloads){
+    const p=r.payloads||{};
+    const lines=[];
+    if(p.state==='node-exposed')lines.push(T('Эта модель показывает узел авторизации дисплея: ')+p.node+' — '+T('это то, что видно с телефона, а не утверждение, что для неё есть payload.'));
+    else if(p.state==='no-node')lines.push(T('Узел авторизации дисплея не ответил: по этому телефону сказать нечего.'));
+    lines.push(T('Список моделей, для которых существует payload, в этой сборке отсутствует: приложение не держит ничьих данных и не выдумывает список.'));
+    payloads.textContent=lines.join(' ');
+  }
+}
+const CAMERA_LABELS={module_serials:'Модули по позициям',depth_serials:'TrueDepth и LiDAR',flags:'Флаги Expected / Active',validation:'Ключи проверки (сырые)',image_quality:'Качество снимка'};
+const CAMERA_STATES={read:'прочитано','not-reported':'телефон не сообщил','no-node':'узла нет','no-serial-key':'в узле нет ключа с серийным номером','no-depth-serial':'в узле нет глубинного модуля','no-flag-key':'в узле нет флагов','no-validation-key':'в узле нет ключей проверки','human-judged':'судья — человек на телефоне','no_entry':'узел не ответил'};
+function renderCameraRecord(r){
+  const state=document.querySelector('[data-camera-state]');
+  const box=document.querySelector('[data-camera-fields]');
+  const nodes=document.querySelector('[data-camera-nodes]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Паспорт камер прочитан: {n} поля').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(CAMERA_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+      v.textContent=f.state==='read'?'✓':T(CAMERA_STATES[f.reason]||f.reason||'—');
+      line.append(k,v);box.append(line);
+      const ex=f.extra||{};
+      if(ex.positions){for(const item of ex.positions){
+        const row=document.createElement('div');row.className='small';row.dir='ltr';
+        row.textContent=item.position+': '+item.serial+'  ·  '+item.source;box.append(row)}}
+      if(ex.depth){for(const [kind,item] of Object.entries(ex.depth)){
+        const row=document.createElement('div');row.className='small';row.dir='ltr';
+        row.textContent=kind+': '+item.serial+'  ·  '+item.source;box.append(row)}}
+      if(ex.published){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
+        pub.textContent=ex.published.join(' · ');box.append(pub)}
+      if(ex.keys){const keys=document.createElement('div');keys.className='small';keys.dir='ltr';
+        keys.textContent=T('ключи в узле')+': '+ex.keys.join(', ');box.append(keys)}
+      if(ex.tried){const tried=document.createElement('div');tried.className='small';tried.dir='ltr';
+        tried.textContent=T('пробовали')+': '+ex.tried.join(', ');box.append(tried)}
+      if(f.key==='validation'&&f.state==='read'){const note=document.createElement('div');note.className='small';
+        note.textContent=T('Это сырые ключи телефона, а не заключение: приложение по ним ничего не решает.');box.append(note)}
+      if(f.key==='image_quality'){const note=document.createElement('div');note.className='small';
+        note.textContent=T('Качество снимка смотрится глазами на самом телефоне: с компьютера это не измерить.');box.append(note)}
+    }
+  }
+  if(nodes){
+    const info=(r.nodes||{}).camera||{};
+    nodes.textContent='camera: '+(info.node||'—')+(info.state==='reported'?'':' ('+(info.reason||info.state)+')')
+      +' · '+T('пробовали')+': '+((info.tried||[]).join(', ')||'—');
+  }
+}
+const AUDIO_LABELS={amplifier:'Усилитель динамика',tone_from_pc:'Тон с компьютера',record_from_pc:'Запись с микрофона на компьютере',speaker_test:'Тест динамика',mic_test:'Тест микрофона',factory_loopback:'Заводская петля'};
+const AUDIO_STATES={read:'узел есть','no-node':'узла нет','not-measurable':'с компьютера не измерить','on-device':'только на телефоне','not-reachable':'нужен подписанный диагностический образ'};
+const AUDIO_INSTEAD={'speaker-test-on-device':'Сделайте на телефоне: тест динамика в диагностике Apple. Он громкий — предупредите тех, кто рядом.','mic-test-on-device':'Сделайте на телефоне: тест микрофона в диагностике Apple, по короткой записи на каждый микрофон. Запись после теста удаляется.','needs-signed-diag-image':'Нужен подписанный диагностический образ Apple и эксплойт загрузчика: с обычного компьютера это недостижимо.'};
+function renderAudioRecord(r){
+  const state=document.querySelector('[data-audio-state]');
+  const box=document.querySelector('[data-audio-fields]');
+  const nodes=document.querySelector('[data-audio-nodes]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Звук прочитан: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(AUDIO_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+      v.textContent=T(AUDIO_STATES[f.state]||f.state);
+      line.append(k,v);box.append(line);
+      if(f.source){const src=document.createElement('div');src.className='small';src.dir='ltr';src.textContent=f.source;box.append(src)}
+      const ex=f.extra||{};
+      if(ex.published&&ex.published.length){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
+        pub.textContent=ex.published.join(' · ');box.append(pub)}
+      if(ex.tried){const tried=document.createElement('div');tried.className='small';tried.dir='ltr';
+        tried.textContent=T('пробовали')+': '+ex.tried.join(', ');box.append(tried)}
+      if(f.key==='amplifier'&&f.state==='read'){const note=document.createElement('div');note.className='small';
+        note.textContent=T('Это только наличие узла: мёртвый динамик с живым усилителем выглядит точно так же.');box.append(note)}
+      if(ex.instead){const note=document.createElement('div');note.className='small';note.dir='auto';
+        note.textContent=T(AUDIO_INSTEAD[ex.instead]||'');box.append(note)}
+    }
+  }
+  if(nodes){
+    const info=(r.nodes||{}).amp||{};
+    nodes.textContent='amp: '+(info.node||'—')+(info.state==='reported'?'':' ('+(info.reason||info.state)+')');
+  }
+}
+const PANICREC_LABELS={report:'Отчёт',fields:'Поля отчёта',reason:'Причина из отчёта',signature:'Известная подпись',codes:'Коды по справочнику',sensors:'Датчики из журнала',state_at_panic:'Состояние в момент сбоя',symbols:'Символы адресов',hardware_or_software:'Железо или софт'};
+const PANICREC_STATES={read:'есть','not-reported':'в отчёте этого нет','not-obtainable':'с компьютера не получить','read-failed':'отчёт не прочитан'};
+const PANICREC_REASONS={'no-report-open':'отчёт не открыт','read-failed':'отчёт не читается','no-header-fields':'в шапке отчёта нет полей','no-panic-line':'в отчёте нет строки паники','no-known-signature':'справочник не знает такой подписи — причина не называется','no-known-code':'в отчёте нет кода, который знает справочник','no-sensor-lines':'в журнале нет строк о датчиках','happened-in-the-past':'сбой был раньше: сейчас его состояние не прочитать','needs-the-matching-kernelcache':'нужен kernelcache той же сборки','no-verdict-this-reading-does-not-make':'по этому чтению такой вывод не делается'};
+const PANICREC_INSTEAD={'reproduce-on-device':'Повторите на телефоне и смотрите питание, нагрев и нагрузку в тот момент: с компьютера это состояние уже не достать.','keep-the-kernelcache':'Оставьте kernelcache от той же сборки рядом с отчётом: без него адреса остаются адресами.','no-verdict-note':'Приложение не говорит «железо» или «софт»: то же предложение должно быть верно и для исправного телефона, который завис.'};
+function renderPanicRecord(r){
+  const state=document.querySelector('[data-panic-record-state]');
+  const box=document.querySelector('[data-panic-record-fields]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Карта собрана: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(!box)return;
+  box.replaceChildren();
+  for(const f of r.fields||[]){
+    const line=document.createElement('div');line.className='fact';
+    const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+    k.textContent=T(PANICREC_LABELS[f.key]||f.key);
+    const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+    v.textContent=f.state==='read'?(f.value||'✓'):T(PANICREC_REASONS[f.reason]||PANICREC_STATES[f.state]||f.state);
+    line.append(k,v);box.append(line);
+    if(f.source){const src=document.createElement('div');src.className='small';src.dir='auto';src.textContent=T(f.source);box.append(src)}
+    const ex=f.extra||{};
+    if(ex.path){const row=document.createElement('div');row.className='small';row.dir='ltr';row.textContent=ex.path;box.append(row)}
+    if(ex.evidence){const row=document.createElement('div');row.className='small';row.dir='ltr';row.textContent=ex.evidence;box.append(row)}
+    if(ex.codes){for(const item of ex.codes){
+      const row=document.createElement('div');row.className='small';row.dir='auto';
+      row.textContent=(item.code||'')+' — '+(item.answer||item.text||'');box.append(row)}}
+    if(ex.named&&ex.named.length){const row=document.createElement('div');row.className='small';row.dir='ltr';
+      row.textContent=ex.named.join(', ');box.append(row)}
+    if(ex.array&&ex.array.length){const row=document.createElement('div');row.className='small';row.dir='ltr';
+      row.textContent='sensor array: '+ex.array.join(', ');box.append(row)}
+    if(ex.iboot&&ex.iboot.length){const row=document.createElement('div');row.className='small';row.dir='ltr';
+      row.textContent='iBoot panic: '+ex.iboot.join(', ');box.append(row)}
+    if(ex.series){const row=document.createElement('div');row.className='small';row.dir='ltr';
+      row.textContent='series: '+ex.series;box.append(row)}
+    if(ex.missing&&ex.missing.length){const row=document.createElement('div');row.className='small';row.dir='ltr';
+      row.textContent=T('нет в отчёте')+': '+ex.missing.join(', ');box.append(row)}
+    if(ex.message){const row=document.createElement('div');row.className='small';row.dir='auto';row.textContent=ex.message;box.append(row)}
+    if(ex.instead){const note=document.createElement('div');note.className='small';note.dir='auto';
+      note.textContent=T(PANICREC_INSTEAD[ex.instead]||'');box.append(note)}
+  }
+}
 function renderMatrix(r){
   /* The approved matrix, row by row: what can be measured in this mode, and what cannot with the
      matrix's own reason. Grey is never a reading. */
@@ -600,6 +927,595 @@ document.querySelectorAll('[data-matrix-read]').forEach(b=>b.onclick=async()=>{
   try{const r=await api().diagnostics_matrix_view();renderMatrix(r)}
   catch(e){log({text:String(e),level:'warn'})}
   finally{working=false;updateButtons()}});
+document.querySelectorAll('[data-panic-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().panic_record();renderPanicRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+const RADIO_LABELS={wifi_address:'Адрес Wi-Fi',bluetooth_address:'Адрес Bluetooth',wifi_interface:'Данные Wi-Fi интерфейса',baseband:'Модем',sim_state:'SIM',cellular_test:'Сотовый сигнал и регистрация',gps_fix:'GPS-фиксация'};
+const RADIO_STATES={read:'прочитано','not-reported':'телефон не сообщил','not-applicable':'к этому телефону не относится','not-measurable':'с компьютера не измерить','no-answer':'нет ответа'};
+const RADIO_NOTES={'absent-is-not-missing':'Ключ не вернулся — значит эта версия iOS его не сообщила, а не то, что радио отсутствует. Списки опубликованных ключей стары.','raw-evidence':'Сырые пары из реле, без оценки качества связи.','baseband-caveat':'Отсутствие раздела модема на сотовой модели — реальная находка; NoTelephonyCapabilty означает устройство без сотовой связи, а не мёртвый модем.','wifi-only':'Телефон сам сообщает, что у него нет сотовой связи: это устройство без модема, а не мёртвый модем.','sim-caveat':'Только вставлена ли SIM и читается ли она. Ни оператор, ни сигнал, ни регистрация здесь не видны.'};
+const RADIO_INSTEAD={'field-test-on-device':'Сделайте на телефоне: полевой тест открывается кодом в наборе номера, на самом устройстве. Согласованная матрица называет этот режим, но кода не даёт, поэтому мы его не печатаем.','gps-on-device':'Смотрите фиксацию на телефоне: с компьютера её не прочитать, а сервис разработчика умеет только подставить фиктивное местоположение — это обратное чтению настоящего.'};
+function renderRadiosRecord(r){
+  const state=document.querySelector('[data-radios-state]');
+  const box=document.querySelector('[data-radios-fields]');
+  const nodes=document.querySelector('[data-radios-nodes]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Радио прочитано: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      /* The matrix writes '-' for the rows with no host path at all; a dash badge would read as
+         a missing value, so those rows carry no badge. */
+      if(f.mode&&f.mode!=='-'){const badge=document.createElement('span');badge.className='fact-n';badge.dir='ltr';
+        badge.textContent=f.mode;line.append(badge)}
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(RADIO_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+      /* A read row that has no single value (the Wi-Fi group answers pairs, not one figure) says
+         that it was read, and the pairs below are the evidence. A dash would look like a failure. */
+      v.textContent=f.state==='read'?((f.value||'')||T(RADIO_STATES['read'])):T(RADIO_STATES[f.state]||f.reason||'—');
+      line.append(k,v);box.append(line);
+      if(f.source){const src=document.createElement('div');src.className='small';src.dir='ltr';src.textContent=f.source;box.append(src)}
+      const ex=f.extra||{};
+      if(ex.published&&ex.published.length){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
+        pub.textContent=ex.published.join(' · ');box.append(pub)}
+      if(ex.note){const note=document.createElement('div');note.className='small';note.dir='auto';
+        note.textContent=T(RADIO_NOTES[ex.note]||'');box.append(note)}
+      if(ex.instead){const note=document.createElement('div');note.className='small';note.dir='auto';
+        note.textContent=T(RADIO_INSTEAD[ex.instead]||'');box.append(note)}
+      if(ex.key){const key=document.createElement('div');key.className='small';key.dir='ltr';
+        key.textContent=T('ключ в узле')+': '+ex.key;box.append(key)}
+      if(ex.keys){const keys=document.createElement('div');keys.className='small';keys.dir='ltr';
+        keys.textContent=T('ключи в узле')+': '+ex.keys.join(', ');box.append(keys)}
+      if(ex.group){const g=document.createElement('div');g.className='small';g.dir='ltr';
+        g.textContent='relay: '+ex.group;box.append(g)}
+    }
+  }
+  if(nodes){
+    const n=r.nodes||{};
+    const parts=[];
+    for(const [kind,info] of Object.entries(n)){
+      if(!info)continue;
+      parts.push(kind+': '+(info.state||'—'))}
+    nodes.textContent=parts.join(' · ');
+  }
+}
+const BATTERY_LABELS={design_capacity:'Ёмкость по проекту',full_charge_capacity:'Ёмкость полного заряда',nominal_capacity:'Номинальная ёмкость',health:'Здоровье (посчитано)',cycle_count:'Число циклов',current_draw:'Мгновенный ток',voltage:'Напряжение',temperature:'Температура',charging_state:'Состояние зарядки',charge_level:'Уровень заряда',battery_serial:'Серийный номер аккумулятора',battery_auth:'Проверка аккумулятора'};
+const BATTERY_STATES={read:'прочитано','not-reported':'телефон не сообщил','no-answer':'источник не ответил'};
+function renderBatteryRecord(r){
+  const state=document.querySelector('[data-battery-state]');
+  const box=document.querySelector('[data-battery-fields]');
+  const nodes=document.querySelector('[data-battery-nodes]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Аккумулятор прочитан: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      if(f.mode){const badge=document.createElement('span');badge.className='fact-n';badge.dir='ltr';
+        badge.textContent=f.mode;line.append(badge)}
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(BATTERY_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='auto';v.className='fact-v';
+      /* The value and the note are reading specs, not sentences: mxText turns a literal, a
+         catalogue key with parameters, or joined parts into the text for this language. */
+      v.textContent=f.state==='read'?(mxText(f.value)||'—'):T(BATTERY_STATES[f.state]||f.reason||'—');
+      line.append(k,v);box.append(line);
+      const note=mxText(f.note);
+      if(note){const n=document.createElement('div');n.className='small';n.dir='auto';n.textContent=note;box.append(n)}
+      if(f.caveat){const c=document.createElement('div');c.className='small';c.dir='auto';c.textContent=T('сырое значение');box.append(c)}
+      if(f.state!=='read'&&f.sought){const s=document.createElement('div');s.className='small';s.dir='ltr';
+        s.textContent=T('искали')+': '+f.sought;box.append(s)}
+    }
+  }
+  if(nodes){
+    const n=r.nodes||{};
+    const parts=[];
+    for(const [kind,info] of Object.entries(n)){
+      if(!info)continue;
+      parts.push(kind+': '+(info.state||'—')+((info.answered&&info.answered.length)?(' ('+info.answered.join(', ')+')'):''))}
+    nodes.textContent=parts.join(' · ');
+  }
+}
+const SENSOR_LABELS={sensor_values:'Значения датчиков',button_test:'Тест кнопок',faceid_presence:'Наличие Face ID',touchid_presence:'Наличие Touch ID',faceid_test:'Тест Face ID'};
+const SENSOR_STATES={read:'прочитано','no-node':'узел не ответил','not-measurable':'с компьютера не измерить','on-device':'только на телефоне'};
+const SENSOR_NOTES={'presence-only':'только наличие','not-this-model':'не эта модель'};
+const SENSOR_INSTEAD={'sensor-app-on-device':'Значения датчиков с компьютера не прочитать: нужны проекты вроде SensorStream — приложение на телефоне, которое отдаёт поток по USB. Это отдельный продукт, и здесь его нет.','button-checklist-on-device':'Кнопки на iOS с компьютера не тестируются. Сделайте на телефоне: нажмите каждую кнопку по очереди и отметьте ту, которая не срабатывает.','faceid-test-on-device':'Сделайте на телефоне: тест Face ID в диагностике Apple — держите телефон на расстоянии вытянутой руки около минуты. Фотография не делается и не сохраняется.'};
+function renderSensorsRecord(r){
+  const state=document.querySelector('[data-sensors-state]');
+  const box=document.querySelector('[data-sensors-fields]');
+  const nodes=document.querySelector('[data-sensors-nodes]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Датчики прочитаны: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      if(f.mode&&f.mode!=='-'){const badge=document.createElement('span');badge.className='fact-n';badge.dir='ltr';
+        badge.textContent=f.mode;line.append(badge)}
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(SENSOR_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+      v.textContent=f.state==='read'?(f.value||'—'):T(SENSOR_STATES[f.state]||f.reason||'—');
+      line.append(k,v);box.append(line);
+      if(f.source){const src=document.createElement('div');src.className='small';src.dir='ltr';src.textContent=f.source;box.append(src)}
+      const ex=f.extra||{};
+      if(ex.note){const n=document.createElement('div');n.className='small';n.dir='auto';
+        n.textContent=T(SENSOR_NOTES[ex.note]||'');box.append(n)}
+      if(ex.instead){const n=document.createElement('div');n.className='small';n.dir='auto';
+        n.textContent=T(SENSOR_INSTEAD[ex.instead]||'');box.append(n)}
+      if(ex.published&&ex.published.length){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
+        pub.textContent=ex.published.join(' · ');box.append(pub)}
+      if(ex.tried){const tried=document.createElement('div');tried.className='small';tried.dir='ltr';
+        tried.textContent=T('пробовали')+': '+ex.tried.join(', ');box.append(tried)}
+    }
+  }
+  if(nodes){
+    const n=r.nodes||{};
+    const parts=[];
+    for(const [kind,info] of Object.entries(n)){
+      if(!info)continue;
+      parts.push(kind+': '+(info.node||'—'))}
+    nodes.textContent=parts.join(' · ');
+  }
+}
+const STORAGE_LABELS={capacity:'Объём и свободное место',per_app:'Приложения и медиа',nand_group:'Группа NAND',nand_maker:'Производитель NAND',wear:'Износ и бэд-блоки'};
+const STORAGE_STATES={read:'прочитано','not-reported':'телефон не сообщил','no-answer':'нет ответа',elsewhere:'читается на странице приложений','not-measured-here':'нужен sysdiagnose','not-measurable':'с компьютера не измерить'};
+const STORAGE_NOTES={'structure-undocumented':'структура не документирована'};
+const STORAGE_INSTEAD={'per-app-on-apps-page':'Разбивка по приложениям читается на странице приложений: она приходит из installation_proxy, и второй такой запрос здесь не нужен.','nand-maker-needs-sysdiagnose':'Производитель NAND берётся из sysdiagnose: это тяжёлая выгрузка с приватными данными, и на восстановленных устройствах с iOS 26.4 и новее она не проходит. Здесь её нет.','wear-not-exposed':'Износ, бэд-блоки и записанный объём iOS не отдаёт ни одному инструменту на компьютере. К ним подбираются только заводская диагностика и отчёты паники.'};
+function renderStorageRecord(r){
+  const state=document.querySelector('[data-storage-state]');
+  const box=document.querySelector('[data-storage-fields]');
+  const nodes=document.querySelector('[data-storage-nodes]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Хранилище прочитано: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      if(f.mode&&f.mode!=='-'){const badge=document.createElement('span');badge.className='fact-n';badge.dir='ltr';
+        badge.textContent=f.mode;line.append(badge)}
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(STORAGE_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='auto';v.className='fact-v';
+      /* The NAND group answers raw text, not one value: that row says it was read, and the raw
+         answer is printed under it. */
+      v.textContent=f.state==='read'?(mxText((f.extra||{}).value)||T(STORAGE_STATES['read'])):T(STORAGE_STATES[f.state]||f.reason||'—');
+      line.append(k,v);box.append(line);
+      const ex=f.extra||{};
+      if(f.source){const src=document.createElement('div');src.className='small';src.dir='ltr';src.textContent=f.source;box.append(src)}
+      const note=mxText(ex.note);
+      if(note){const n=document.createElement('div');n.className='small';n.dir='auto';n.textContent=note;box.append(n)}
+      if(ex.published&&ex.published.length){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
+        pub.textContent=ex.published.join(' · ');box.append(pub)}
+      if(ex.raw){const raw=document.createElement('pre');raw.className='small';raw.dir='ltr';
+        raw.textContent=ex.raw.slice(0,600);box.append(raw)}
+      if(ex.instead){const n=document.createElement('div');n.className='small';n.dir='auto';
+        n.textContent=T(STORAGE_INSTEAD[ex.instead]||'');box.append(n)}
+      if(ex.keys){const keys=document.createElement('div');keys.className='small';keys.dir='ltr';
+        keys.textContent=T('ключи в узле')+': '+ex.keys.join(', ');box.append(keys)}
+    }
+  }
+  if(nodes){const n=r.nodes||{};nodes.textContent=Object.entries(n).map(([k,v])=>k+': '+(v.state||'—')).join(' · ')}
+}
+const SOC_LABELS={soc_identity:'Чип и плата',ios_build:'Сборка iOS',ram:'Размер ОЗУ',load:'Загрузка процессора',benchmark:'Оценка производительности',thermals:'Температура SoC'};
+const SOC_STATES={read:'прочитано','not-reported':'телефон не сообщил','not-measurable':'с компьютера не измерить'};
+const SOC_NOTES={'identifiers-only':'только идентификаторы','mobilegestalt-17-4':'MobileGestalt на 17.4 и новее не отвечает'};
+const SOC_INSTEAD={'load-needs-sampling-command':'Загрузку процессора и GPU текущая утилита не сэмплирует. Есть энергия и трафик по процессам, и это не оценка производительности.','benchmark-on-device':'Оценку даёт только приложение на телефоне: запустите его и впишите результат. С компьютера это не измеряется.','battery-temperature-only':'Температурных зон, как в Android, у iOS по USB нет. Единственное тепловое число — температура аккумулятора, и она на карточке аккумулятора: это температура батареи, а не процессора.'};
+function renderSocRecord(r){
+  const state=document.querySelector('[data-soc-state]');
+  const box=document.querySelector('[data-soc-fields]');
+  const nodes=document.querySelector('[data-soc-nodes]');
+  if(!r)return;
+  if(state)state.textContent=r.error?String(r.error):T('Прочитано: {n} строк').replace('{n}',String((r.fields||[]).length));
+  if(box){
+    box.replaceChildren();
+    for(const f of r.fields||[]){
+      const line=document.createElement('div');line.className='fact';
+      if(f.mode&&f.mode!=='-'){const badge=document.createElement('span');badge.className='fact-n';badge.dir='ltr';
+        badge.textContent=f.mode;line.append(badge)}
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=T(SOC_LABELS[f.key]||f.key);
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
+      /* The identity row answers a list of identifiers, not one value: it says it was read and the
+         list is printed under it. */
+      v.textContent=f.state==='read'?((f.value||'')||T(SOC_STATES['read'])):T(SOC_STATES[f.state]||f.reason||'—');
+      line.append(k,v);box.append(line);
+      const ex=f.extra||{};
+      if(f.source){const src=document.createElement('div');src.className='small';src.dir='ltr';src.textContent=f.source;box.append(src)}
+      if(ex.published&&ex.published.length){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
+        pub.textContent=ex.published.join(' · ');box.append(pub)}
+      if(ex.note){const n=document.createElement('div');n.className='small';n.dir='auto';
+        n.textContent=T(SOC_NOTES[ex.note]||'');box.append(n)}
+      if(ex.instead){const n=document.createElement('div');n.className='small';n.dir='auto';
+        n.textContent=T(SOC_INSTEAD[ex.instead]||'');box.append(n)}
+      if(ex.keys){const keys=document.createElement('div');keys.className='small';keys.dir='ltr';
+        keys.textContent=T('ключи в узле')+': '+ex.keys.join(', ');box.append(keys)}
+    }
+  }
+  if(nodes){const n=r.nodes||{};nodes.textContent=Object.entries(n).map(([k,v])=>k+': '+(v.state||'—')).join(' · ')}
+}
+const PART_LABELS={display:'Экран',battery:'Аккумулятор',rear_camera:'Основная камера',front_camera:'Фронтальная камера',main_board:'Плата',modem:'Модем',sim:'SIM',wifi:'Wi-Fi адрес',bluetooth:'Bluetooth адрес'};
+const PART_STATES={read:'прочитано','not-reported':'телефон не сообщил','not-applicable':'не относится к этой модели'};
+const FIRST_STATES={'no-record':'нет записи',first:'первый раз',same:'не изменился',changed:'изменился','not-reported-now':'сейчас не сообщается',unknown:'нет записи'};
+const FACTORY_WHERE={'vendor-archive':'В архиве сервисного инструмента, с телефона не получить.','nand-syscfg':'Блок SysCfg на NAND, по кабелю не читается.'};
+const MODEL_WHY={'pwn-only':'не выбирается: только pwn, после него нечего отправлять',
+  'no-board':'в списке нет платы','unknown-tier':'уровень не указан','duplicate':'дубль в списке'};
+let MODEL_ROWS={}, MODEL_META=null;
+function modelFact(box,name,value){
+  const line=document.createElement('div');line.className='fact';
+  const k=document.createElement('span');k.className='fact-k';k.dir='auto';k.textContent=T(name);
+  const v=document.createElement('bdi');v.className='fact-v';v.dir='ltr';v.textContent=value;
+  line.append(k,v);box.append(line);
+}
+function mdLang(ar,en){return language==='ar'?(ar||en||''):(en||ar||'')}
+function renderModelDetail(row,state){
+  const st=document.querySelector('[data-model-state]');
+  const box=document.querySelector('[data-model-detail]');
+  if(st&&state!==undefined)st.textContent=state||'';
+  if(!box)return;
+  box.replaceChildren();
+  if(!row)return;
+  const none=T('в списке не указан');
+  modelFact(box,'Номера моделей',row.model_numbers_text||none);
+  const chip=[row.chip||'',row.cpid?(row.cpid+(row.cpid_hex?' · '+row.cpid_hex:'')):''].filter(Boolean).join(' · ');
+  modelFact(box,'Чип',chip||none);
+  const files=document.createElement('div');files.className='cp-cap md-files-head';files.dir='auto';
+  files.textContent=T('Файлы по платам');box.append(files);
+  if(!(row.bootchain||[]).length){
+    const none2=document.createElement('div');none2.className='cp-sub';none2.dir='auto';
+    none2.textContent=T('Файлы не указаны');box.append(none2);
+  }
+  for(const entry of row.bootchain||[]){
+    const line=document.createElement('div');line.className='md-board';
+    const head=document.createElement('div');head.className='md-board-head';
+    head.dir='ltr';head.textContent=entry.board+(entry.soc?' · '+entry.soc:'');
+    line.append(head);
+    for(const [label,path] of [['iBSS',entry.ibss],['diag',entry.diag]]){
+      const file=document.createElement('div');file.className='md-file';file.dir='ltr';
+      file.textContent=label+': '+(path||T('Файлы не указаны'));
+      line.append(file);
+    }
+    box.append(line);
+  }
+  for(const w of row.warnings||[]){
+    const wrap=document.createElement('div');wrap.className='md-warn';
+    const label=document.createElement('div');label.className='small md-warn-label';label.dir='auto';
+    label.textContent=mdLang(w.label_ar,w.label)||T('Предупреждение');
+    const text=document.createElement('p');text.className='small md-warn-text';text.dir='auto';
+    text.textContent=mdLang(w.text_ar,w.text);
+    wrap.append(label,text);box.append(wrap);
+  }
+  const meta=((MODEL_META&&MODEL_META.tiers_meta)||[]).find(t=>t.tier===row.tier);
+  if(meta){const promise=document.createElement('p');promise.className='small md-promise';promise.dir='auto';
+    promise.textContent=mdLang(meta.can_promise_ar,meta.can_promise);box.append(promise)}
+  if(!row.selectable&&row.reason){const why=document.createElement('p');why.className='small';why.dir='auto';
+    why.textContent=T(MODEL_WHY[row.reason]||row.reason);box.append(why)}
+}
+function renderModelPwn(rows){
+  const box=document.querySelector('[data-model-pwn]');
+  if(!box)return;
+  box.replaceChildren();
+  const pwn=(rows||[]).filter(r=>!r.selectable);
+  if(!pwn.length)return;
+  const meta=((MODEL_META&&MODEL_META.tiers_meta)||[]).find(t=>t.tier===2);
+  const head=(meta&&mdLang(meta.name_ar,meta.name))||T('Не выбираются: только pwn');
+  /* These lines start with a Latin word, so dir=auto would flip them to LTR inside an Arabic
+     screen. They take the page's own direction instead. */
+  const title=document.createElement('div');title.className='cp-cap md-tier';
+  title.textContent=head;box.append(title);
+  const meaning=meta?mdLang(meta.meaning_ar,meta.meaning):'';
+  if(meaning){
+    const line=document.createElement('div');line.className='cp-sub md-tier-meaning';
+    line.textContent=meaning;box.append(line);
+  }
+  for(const row of pwn){
+    const line=document.createElement('div');line.className='fact';
+    const name=document.createElement('span');name.className='fact-k';name.dir='auto';name.textContent=row.model;
+    const detail=document.createElement('bdi');detail.className='fact-v';detail.dir='ltr';
+    detail.textContent=[row.model_numbers_text,row.chip].filter(Boolean).join(' · ');
+    line.append(name,detail);box.append(line);
+    const w=(row.warnings||[])[0];
+    const why=document.createElement('p');why.className='small';
+    why.textContent=w?(mdLang(w.label_ar,w.label)||mdLang(w.text_ar,w.text)):T(MODEL_WHY[row.reason]||row.reason||'');
+    box.append(why);
+  }
+}
+async function loadModels(){
+  if(!api())return;
+  const sel=document.querySelector('[data-model-pick]');
+  const st=document.querySelector('[data-model-state]');
+  const src=document.querySelector('[data-model-source]');
+  try{
+    const r=await api().models_list();
+    MODEL_ROWS={};
+    if(sel)sel.replaceChildren();
+    if(!r||!r.ok){
+      if(st)st.textContent=T('Список моделей не установлен: положите supported-models.json или документ в папку данных');
+      if(src)src.textContent=(r&&r.source)?r.source:'';
+      renderModelDetail(null,'');
+      renderModelPwn([]);
+      return;
+    }
+    if(sel){
+      const none=document.createElement('option');none.value='';none.textContent='—';sel.append(none);
+      for(const row of r.models||[]){
+        MODEL_ROWS[row.key]=row;
+        if(!row.selectable)continue;
+        const o=document.createElement('option');o.value=row.key;
+        o.textContent=row.model+((row.boards&&row.boards.length)?' · '+row.boards.join(' / '):'')+(row.chip?' · '+row.chip:'');
+        sel.append(o);
+      }
+      sel.value='';
+    }
+    MODEL_META=r;
+    const notice=document.querySelector('[data-model-notice]');
+    const meta1=((r.tiers_meta)||[]).find(t=>t.tier===1);
+    if(notice&&meta1&&mdLang(meta1.meaning_ar,meta1.meaning))notice.textContent=mdLang(meta1.meaning_ar,meta1.meaning);
+    renderModelPwn(r.models||[]);
+    if(st)st.textContent=T('Модель не выбрана');
+    if(src){
+      const counts=r.counts||{};
+      const n=counts.tier1_models||((r.tier_counts||{})['1']||0);
+      const m=counts.tier2_models||((r.tier_counts||{})['2']||0);
+      const b=counts.tier1_boards||r.boards||0;
+      src.textContent=T('Список: {n} моделей, {b} плат, {m} только pwn')
+        .replace('{n}',String(n)).replace('{b}',String(b)).replace('{m}',String(m))
+        +' · '+(r.kind==='document'?'supported-models.md':'supported-models.json');
+    }
+  }catch(e){log({text:String(e),level:'warn'})}
+}
+const CP_STATUS={'read':'read','not-reported':'not-reported','not-applicable':'not-applicable'};
+const CP_ERRORS={'cancelled':'файл не выбран','sidecar-unreadable':'файл координат не читается',
+  'image-not-found':'картинка не найдена','not-an-image':'это не картинка','too-large':'файл больше 12 МБ'};
+const CP_WHY={'out-of-picture':'точка вне картинки','unknown-part':'нет такой детали','not-a-point':'не точка'};
+let CP_LAST=null, CP_SCHEMATIC=null, CP_PLACING=null, CP_QUEUE=[];
+function cpPrompt(text){const el=document.querySelector('[data-checkparts-schematic-prompt]');
+  if(el){el.dir='auto';el.textContent=text||''}}
+function cpLoaded(){return !!(CP_SCHEMATIC&&CP_SCHEMATIC.ok&&CP_SCHEMATIC.image)}
+function cpRows(){return (CP_LAST&&CP_LAST.rows)||[]}
+function cpUnplaced(){return cpRows().filter(r=>!((CP_SCHEMATIC&&CP_SCHEMATIC.points||{})[r.part]))}
+function cpAdvance(){
+  CP_PLACING=CP_QUEUE.length?CP_QUEUE.shift():null;
+  renderCheckParts(CP_LAST||{rows:[],raw:[]});
+}
+function cpStartPlacing(){
+  if(!cpLoaded()){cpPrompt(T('حمّل صورة الأول'));return}
+  CP_QUEUE=cpUnplaced().map(r=>r.part);
+  if(!CP_QUEUE.length){CP_PLACING=null;cpPrompt(T('كل القطع ليها موضع'));renderSchematic();return}
+  CP_PLACING=CP_QUEUE.shift();
+  renderCheckParts(CP_LAST||{rows:[],raw:[]});
+}
+function renderSchematic(){
+  const st=document.querySelector('[data-checkparts-schematic-state]');
+  const canvas=document.querySelector('[data-checkparts-canvas]');
+  const note=document.querySelector('[data-checkparts-schematic-note]');
+  if(!canvas)return;
+  const s=CP_SCHEMATIC||{};
+  const rows=(CP_LAST&&CP_LAST.rows)||[];
+  if(!cpLoaded()){
+    if(st)st.textContent=T(CP_ERRORS[s.error]||'Схема не загружена');
+    canvas.replaceChildren();
+    if(note)note.textContent=T('Ничего не нарисовано и ни одна точка не угадана: файл схемы — ваш.');
+    return;
+  }
+  if(st)st.textContent=T('Схема: {name}').replace('{name}',String(s.name||''));
+  const img=document.createElement('img');
+  img.src=s.image;img.alt='';img.dir='ltr';
+  const frame=document.createElement('div');frame.className='cp-frame';
+  frame.append(img);canvas.replaceChildren(frame);
+  const points=s.points||{};
+  rows.forEach((row,i)=>{
+    const p=points[row.part];
+    if(!p)return;
+    const m=document.createElement('div');
+    m.className='cp-mark '+(CP_STATUS[row.state]||'');
+    m.style.left=(p[0]*100).toFixed(2)+'%';
+    m.style.top=(p[1]*100).toFixed(2)+'%';
+    m.dir='ltr';m.textContent=String(i+1);
+    m.title=T(PART_LABELS[row.part]||row.part);
+    frame.append(m);
+  });
+  const lines=[];
+  lines.push(T('размещено {n} из {total}').replace('{n}',String(Object.keys(points).filter(k=>rows.some(r=>r.part===k)).length)).replace('{total}',String(rows.length)));
+  if(s.source==='clicked')lines.push(T('المواضع من دوساتك على الملف ده'));
+  if(s.source==='sidecar')lines.push(T('المواضع من ملف JSON جنب الصورة'));
+  if(s.note==='sidecar-unreadable')lines.push(T('файл координат не читается'));
+  if((s.rejected||[]).length){
+    const list=s.rejected.map(r=>r.part+' ('+T(CP_WHY[r.why]||r.why)+')').join(', ');
+    lines.push(T('не принято из файла: {list}').replace('{list}',list));
+  }
+  if(note){note.dir='auto';note.textContent=lines.join(' · ')}
+  canvas.classList.toggle('cp-placing',!!CP_PLACING);
+  const skip=document.querySelector('[data-checkparts-skip]');
+  if(skip)skip.hidden=!CP_PLACING;
+  if(CP_PLACING){
+    cpPrompt(T('دوس على مكان: {part}').replace('{part}',T(PART_LABELS[CP_PLACING]||CP_PLACING)));
+  }else if(cpLoaded()){
+    cpPrompt(T('دوس على «ضع مواضع القطع» وبعدين على مكان كل قطعة في الصورة'));
+  }else{
+    cpPrompt('');
+  }
+  /* One click is one position: it is turned into a fraction of the picture here, and stored by the
+     app against this exact file, so the next run opens with the markers already in place. */
+  img.onclick=(ev)=>{
+    if(!CP_PLACING||!api())return;
+    const box=img.getBoundingClientRect();
+    const x=(ev.clientX-box.left)/box.width, y=(ev.clientY-box.top)/box.height;
+    if(!(x>=0&&x<=1&&y>=0&&y<=1)){cpPrompt(T('نقطة بره الصورة، جرّب تاني'));return}
+    const part=CP_PLACING;
+    Promise.resolve(api().schematic_place(part,x,y)).then(res=>{
+      if(res&&res.ok){CP_SCHEMATIC.points=res.points||{};CP_SCHEMATIC.source=res.source||'clicked';cpAdvance()}
+      else{cpPrompt(T('نقطة بره الصورة، جرّب تاني'))}
+    }).catch(e=>log({text:String(e),level:'warn'}));
+  };
+}
+function cpText(cls,text,dir){const el=document.createElement('span');el.className=cls;
+  if(dir)el.dir=dir;
+  el.textContent=text;return el}
+function cpHead(cls,names){const line=document.createElement('div');line.className=cls+' cp-head';
+  for(const name of names){line.append(cpText('cp-h',T(name)))}
+  return line}
+function renderCheckParts(r){
+  const state=document.querySelector('[data-checkparts-state]');
+  const box=document.querySelector('[data-checkparts-rows]');
+  if(!r)return;
+  CP_LAST=r;
+  if(state)state.textContent=r.error?String(r.error):T('Детали прочитаны: {n} строк').replace('{n}',String((r.rows||[]).length));
+  if(!box)return;
+  box.replaceChildren();
+
+  /* Table one: the status of every part, and the Note that explains it. Colour is on the status
+     cell alone, so a row that did not read is not confused with a row that is missing. */
+  const parts='cp-row cp-parts';
+  box.append(cpHead(parts,['№','Деталь','Статус','ملاحظة']));
+  (r.rows||[]).forEach((row,i)=>{
+    const line=document.createElement('div');line.className=parts;
+    line.append(cpText('cp-num',String(i+1),'ltr'));
+    line.append(cpText('cp-name',T(PART_LABELS[row.part]||row.part)));
+    const st=cpText('cp-st '+(CP_STATUS[row.state]||''),T(PART_STATES[row.state]||row.reason||'—'));
+    line.append(st);
+    const note=document.createElement('span');note.className='cp-note';
+    if(row.state==='read'&&row.value){const v=document.createElement('bdi');v.className='cp-val';
+      v.dir='ltr';v.textContent=row.value;note.append(v)}
+    if(row.source){const src=document.createElement('span');src.className='cp-src';src.dir='ltr';
+      src.textContent=row.source;note.append(src)}
+    if(row.state==='read'){
+      const f=row.first||{};
+      /* The record stores a full timestamp; a bench row needs the day it was seen, and the earlier
+         serial when the serial changed. */
+      const when=(f.when||'').slice(0,10);
+      note.append(cpText('cp-sub',T(FIRST_STATES[f.state]||f.state||'—')+(when?(' · '+when):'')+((f.state==='changed'&&f.before)?(' · '+f.before):'')));
+      note.append(cpText('cp-sub',T(FACTORY_WHERE[(row.factory||{}).where]||'')));
+    }else if(row.reason){
+      note.append(cpText('cp-sub',T('ключ не ответил')));
+    }
+    const ex=row.extra||{};
+    if(ex.tried&&ex.tried.length){note.append(cpText('cp-src',T('пробовали')+': '+ex.tried.join(', '),'ltr'))}
+    if(ex.note==='wifi-only'){note.append(cpText('cp-sub',T('У модели без сотовой связи модема и SIM нет: это не неисправность.')))}
+    if(cpLoaded()&&!((CP_SCHEMATIC.points||{})[row.part])){
+      note.append(cpText('cp-sub',T('нет координат этой детали в загруженной схеме')));
+    }
+    line.append(note);box.append(line);
+  });
+
+  /* Table two: the strings the phone actually returned, character for character. This is not the
+     register dump the service tools show - the RFFE read path does not exist in this build - and
+     the sentence under the table says exactly that instead of leaving the reader to guess. */
+  box.append(cpText('cp-sub cp-status-note',T('الحالة هنا معناها إن القطعة ردّت ولا لأ، مش إنها سليمة. Normal و MSG محتاجين قيمة مصنع في بلوك SysCfg على NAND، ومش بتتجاب من الكابل.')));
+  box.append(cpText('cp-cap',T('Сырые строки, как их отдал телефон')));
+  const raw=r.raw||[];
+  const rawcls='cp-row cp-raw';
+  box.append(cpHead(rawcls,['Индекс','Ключ','Строка как её отдал телефон','Источник']));
+  if(!raw.length){
+    const empty=document.createElement('div');empty.className=rawcls;
+    const msg=cpText('cp-sub',T('телефон не отдал ни одной строки'));
+    msg.style.gridColumn='1 / -1';
+    empty.append(msg);
+    box.append(empty);
+  }
+  for(const item of raw){
+    const line=document.createElement('div');line.className=rawcls;
+    line.append(cpText('cp-num',item.index,'ltr'));
+    line.append(cpText('cp-name',item.key,'ltr'));
+    line.append(cpText('cp-hex',item.value,'ltr'));
+    line.append(cpText('cp-src',item.source,'ltr'));
+    box.append(line);
+  }
+  box.append(cpText('cp-rffe',T('Дамп регистров RFFE в этой сборке не существует: путь чтения RFFE не построен. Здесь то, что телефон действительно отдал, — строка и ключ, чтобы редкий серийный номер можно было посмотреть по символам.')));
+  renderSchematic();
+}
+document.querySelectorAll('[data-checkparts-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().check_parts();renderCheckParts(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-model-reload]').forEach(b=>b.onclick=()=>loadModels());
+document.querySelectorAll('[data-model-pick]').forEach(sel=>sel.onchange=async()=>{
+  const key=sel.value;
+  if(!key){renderModelDetail(null,T('Модель не выбрана'));return}
+  const row=MODEL_ROWS[key]||null;
+  if(!api()){renderModelDetail(row,'');return}
+  try{
+    const r=await api().model_select(key);
+    if(r&&r.ok)renderModelDetail(r.model,T('Выбрано: {model}').replace('{model}',r.model.model));
+    else renderModelDetail(row,T('Модель не выбрана'));
+  }catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-checkparts-place]').forEach(b=>b.onclick=()=>cpStartPlacing());
+document.querySelectorAll('[data-checkparts-skip]').forEach(b=>b.onclick=()=>{
+  if(CP_PLACING)cpAdvance();
+});
+document.querySelectorAll('[data-checkparts-clear]').forEach(b=>b.onclick=async()=>{
+  if(!api()||!cpLoaded())return;
+  try{
+    const r=await api().schematic_clear();
+    if(r&&r.ok){CP_SCHEMATIC.points=r.points||{};CP_SCHEMATIC.source=r.source||'clicked';CP_PLACING=null;CP_QUEUE=[];renderCheckParts(CP_LAST||{rows:[],raw:[]})}
+  }catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-checkparts-schematic]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{
+    const r=await api().schematic_load();
+    if(r&&r.ok){CP_SCHEMATIC=r;renderCheckParts(CP_LAST||{rows:[],raw:[]})}
+    else{CP_SCHEMATIC=r||{ok:false,error:'cancelled'};renderSchematic()}
+  }catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-storage-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().storage_record();renderStorageRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-soc-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().soc_record();renderSocRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-sensors-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().sensors_record();renderSensorsRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-battery-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().battery_record();renderBatteryRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-radios-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().radios_record();renderRadiosRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-audio-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().audio_record();renderAudioRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-camera-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().camera_record();renderCameraRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-display-record]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().display_record();renderDisplayRecord(r)}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-arduino-refresh]').forEach(b=>b.onclick=()=>loadArduinoPorts());
+document.querySelectorAll('[data-arduino-start]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  const port=document.querySelector('[data-arduino-port]');
+  const model=document.querySelector('[data-arduino-model]');
+  const board=document.querySelector('[data-arduino-board]');
+  try{const r=await api().arduino_start(port?port.value:'',model?model.value:'',board?board.value:'arduino');
+    if(r&&r.error)log({text:r.error,level:'warn'});arduinoPoll()}
+  catch(e){log({text:String(e),level:'warn'})}
+});
+document.querySelectorAll('[data-arduino-stop]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;try{await api().arduino_cancel()}catch(e){log({text:String(e),level:'warn'})}
+});
 document.querySelectorAll('[data-ramdisk-read]').forEach(b=>b.onclick=async()=>{
   if(!api()||working)return;
   working=true;updateButtons();
@@ -1971,7 +2887,7 @@ function renderParts(r){
     box.append(note);
   }
 }
-document.getElementById('update-alert').onclick=()=>page('updates');document.getElementById('update-pref').onchange=e=>call('set_update_check',e.target.checked);document.querySelector('[data-update-stage]').onclick=async()=>{const out=document.querySelector('[data-update-state]');if(!api())return;out.textContent=T('Скачиваем и проверяем…');const r=await api().update_stage();const st=await api().state();if(st)render(st);};document.querySelector('[data-update-install]').onclick=async()=>{if(!api())return;await api().update_install();};document.querySelector('[data-update-cancel]').onclick=async()=>{if(!api())return;await api().update_cancel();const st=await api().state();if(st)render(st);};document.querySelector('[data-panic-clear]').onclick=async()=>{const line=document.querySelector('[data-panic-clear-state]');if(!api())return;const r=await api().panic_clear();if(line){line.hidden=false;line.textContent=r&&r.ok?T('Удалено {n} файлов с этого компьютера. С телефона ничего не удалено.').replace('{n}',String(r.removed||0)):T('Ничего не удалено.');}const st=await api().state();if(st)render(st);};document.querySelector('[data-verify-installer]').onclick=async()=>{const out=document.getElementById('installer-summary');if(!api()||working)return;out.hidden=false;out.textContent=T('Проверка обновлений…');try{const r=await api().verify_installer();out.textContent=r?.ok?(r.match?T('Хэш совпадает с опубликованным')+' · '+String(r.actual).slice(0,16):(r.note||T('Хэш не совпадает'))):(r?.error||T('Не выбран'))}catch(e){out.textContent=String(e)}};document.querySelector('[data-release-page]').onclick=()=>call('open_release_page');window.addEventListener('pywebviewready',tick);setInterval(tick,500);setTimeout(()=>{if(!api()){document.getElementById('top-label').textContent=T('Нет связи с движком');log({text:T('Не удалось подключить интерфейс к Python. Запускайте START.cmd, а не ui.html.'),level:'warn'})}},5000);(function(){const root=document.documentElement;const btn=document.getElementById('theme-toggle');const apply=(t)=>{root.dataset.theme=t;if(btn)btn.textContent=t==='light'?'☾':'☀';try{localStorage.setItem('hd-theme',t)}catch(e){}};let saved='dark';try{saved=localStorage.getItem('hd-theme')||'dark'}catch(e){}apply(saved);if(btn)btn.onclick=()=>apply(root.dataset.theme==='light'?'dark':'light');const mb=document.getElementById('motion-toggle');const applyMotion=(off)=>{root.dataset.motion=off?'off':'on';if(mb){mb.textContent=off?'▶':'⏸';mb.title=T('Движение')}try{localStorage.setItem('hd-motion',off?'off':'on')}catch(e){}};let motionOff=false;try{motionOff=localStorage.getItem('hd-motion')==='off'||(!localStorage.getItem('hd-motion')&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}applyMotion(motionOff);if(mb)mb.onclick=()=>applyMotion(root.dataset.motion!=='off')})();setLanguage(LANGUAGES.some(l=>l.code==='en')?'en':(LANGUAGES[0]?.code||'en'));updateButtons();
+document.getElementById('update-alert').onclick=()=>page('updates');document.getElementById('update-pref').onchange=e=>call('set_update_check',e.target.checked);document.querySelector('[data-update-stage]').onclick=async()=>{const out=document.querySelector('[data-update-state]');if(!api())return;out.textContent=T('Скачиваем и проверяем…');const r=await api().update_stage();const st=await api().state();if(st)render(st);};document.querySelector('[data-update-install]').onclick=async()=>{if(!api())return;await api().update_install();};document.querySelector('[data-update-cancel]').onclick=async()=>{if(!api())return;await api().update_cancel();const st=await api().state();if(st)render(st);};document.querySelector('[data-panic-clear]').onclick=async()=>{const line=document.querySelector('[data-panic-clear-state]');if(!api())return;const r=await api().panic_clear();if(line){line.hidden=false;line.textContent=r&&r.ok?T('Удалено {n} файлов с этого компьютера. С телефона ничего не удалено.').replace('{n}',String(r.removed||0)):T('Ничего не удалено.');}const st=await api().state();if(st)render(st);};document.querySelector('[data-verify-installer]').onclick=async()=>{const out=document.getElementById('installer-summary');if(!api()||working)return;out.hidden=false;out.textContent=T('Проверка обновлений…');try{const r=await api().verify_installer();out.textContent=r?.ok?(r.match?T('Хэш совпадает с опубликованным')+' · '+String(r.actual).slice(0,16):(r.note||T('Хэш не совпадает'))):(r?.error||T('Не выбран'))}catch(e){out.textContent=String(e)}};document.querySelector('[data-release-page]').onclick=()=>call('open_release_page');window.addEventListener('pywebviewready',tick);window.addEventListener('pywebviewready',()=>{loadModels()});setInterval(tick,500);setTimeout(()=>{if(!api()){document.getElementById('top-label').textContent=T('Нет связи с движком');log({text:T('Не удалось подключить интерфейс к Python. Запускайте START.cmd, а не ui.html.'),level:'warn'})}},5000);(function(){const root=document.documentElement;const btn=document.getElementById('theme-toggle');const apply=(t)=>{root.dataset.theme=t;if(btn)btn.textContent=t==='light'?'☾':'☀';try{localStorage.setItem('hd-theme',t)}catch(e){}};let saved='dark';try{saved=localStorage.getItem('hd-theme')||'dark'}catch(e){}apply(saved);if(btn)btn.onclick=()=>apply(root.dataset.theme==='light'?'dark':'light');const mb=document.getElementById('motion-toggle');const applyMotion=(off)=>{root.dataset.motion=off?'off':'on';if(mb){mb.textContent=off?'▶':'⏸';mb.title=T('Движение')}try{localStorage.setItem('hd-motion',off?'off':'on')}catch(e){}};let motionOff=false;try{motionOff=localStorage.getItem('hd-motion')==='off'||(!localStorage.getItem('hd-motion')&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}applyMotion(motionOff);if(mb)mb.onclick=()=>applyMotion(root.dataset.motion!=='off')})();setLanguage(LANGUAGES.some(l=>l.code==='en')?'en':(LANGUAGES[0]?.code||'en'));updateButtons();
 
 /* NAND Device Information: the part number in, the capacity out, and nothing invented in
    between. A resolved answer shows where the number came from and how sure the record is; a

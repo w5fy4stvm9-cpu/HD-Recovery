@@ -36,9 +36,78 @@ that is missing a file the program opens.
 
 ## 1.21.0 - December 18, 2026
 
+The diagnostics screen becomes the eight cards the approved matrix describes, and each one keeps
+the same rule: a value only where the phone answered, with the node and key it came from.
+
 Setup can now put the Apple drivers on a clean machine itself, and the engine moves to a
 libplist that carries the parser hardening. The recovery method, the patch and the flags
 are unchanged.
+
+- Eight cards on the diagnostics page, one per matrix card, each with its own read button:
+  battery, display and touch, cameras, audio, radios, sensors and buttons, storage, and SoC, RAM
+  and performance. Each is printed in the matrix's row order with the mode letter it carries.
+- A row that did not answer says which source was silent or which key was missing, and never
+  shows a zero or a blank that reads like a reading.
+- The rows a computer cannot produce say so and give the device step instead: the pixel and touch
+  tests, the Face ID test, sensor values, the button checklist, the benchmark, thermals, and the
+  screen capture that needs the developer service.
+- Battery: twelve rows with the matrix's caveats - health labelled computed with both capacities
+  beside it, temperature left raw because two sources disagree about the unit, and a
+  trusted-battery flag of 0 reading "not verified" rather than "failed".
+- Display and touch: the panel serial, the authentication result with the matrix's meaning for 1
+  and 0 and where that sentence comes from, the driver and touch nodes as presence only, and the
+  touch chip's keys offered as candidates.
+- Cameras: serials by position from the camera nodes, the phone's own flags printed raw, and no
+  original-or-replaced verdict anywhere.
+- Audio: the amplifier node as presence only, and the on-device test named for every other row.
+- Radios: Wi-Fi and Bluetooth addresses, the baseband section, the SIM state, the relay's Wi-Fi
+  group as raw pairs, and cellular signal and GPS named as unmeasurable with the device step.
+- Storage: total and free space with the four keys behind them, the NAND group as raw text
+  because its structure is undocumented, and the NAND maker and wear rows stating why they are
+  not here.
+- SoC: chip and board identifiers and the iOS build, with RAM, load, benchmark and thermals saying
+  what they cannot do and where the number would have to come from.
+- The fault analyzer card reads a log as an iBoot panic, an iOS panic or neither, and shows what
+  the panic reference says about the block's own code.
+- The Arduino checkm8 page lists the COM ports, sends the sketch's five model strings, and shows
+  the sketch's own steps as they arrive.
+- The MID table build refuses a workbook whose headers moved, naming the sheet and the header it
+  lacks instead of writing a short table under a fresh hash.
+- A check-parts screen laid out the way the bench report reads: a status per part with a separate
+  Note column, colour on the status cell alone so an outlier is what catches the eye, and the
+  strings the phone returned in a monospace table underneath, so an odd serial can be read
+  character by character. The Note carries what the older columns carried: the serial, the node or
+  lockdown key it came from, our own first sighting with its date, and, for the factory value, the
+  sentence saying where that value lives and that it is not obtainable from the phone. There is no
+  MSG or Normal, because that needs a comparison against an archive we do not have - the report
+  itself prints factory NA beside result Normal for two addresses, which is exactly how a blank
+  comes to read as a match. Cellular is three rows: modem, SIM, and the sentence that a Wi-Fi-only
+  model has neither. There is no RFFE register dump in this build, and the caption under the raw
+  table says so instead of printing rows nobody read.
+
+- The board pane beside the tables holds the technician's own schematic file. He loads a picture and
+  clicks once on each part's position; the click is stored against that exact picture, by name and
+  byte size, so the next run opens with the markers already in place. A picture that already
+  carries a small JSON of positions is read as a fallback, and a JSON without a picture is refused
+  rather than guessed at. Each marker is numbered to match its row and coloured by that row's
+  status. No schematic art ships with the app - Apple's board drawings are not ours to distribute,
+  and a drawing of our own would be wrong for every model we did not draw. A part with no position
+  yet gets no marker and its row says so, because a marker at a guessed spot points a technician at
+  the wrong component.
+
+- A model pick-list on the diagnostics page, read from the kit's supported-models table. A tier one
+  model is selectable and resolves to its board, its model numbers and its files; a tier two row is
+  listed with the reason it cannot be chosen, that the pwn is where it stops and there is nothing to
+  send after it; a model that is not in the table is absent, with no nearest-match fallback
+  anywhere in the resolution path, because a wrong board sends the wrong images to a phone. The
+  list is a file the app reads - `supported-models.json` in its data folder, or the published
+  document until that file exists - and with neither present the card says the list is not
+  installed and offers nothing rather than falling back to a list typed into the program.
+
+- Under the status table the card says, in plain words, that the status is whether the part
+  answered and not whether it is healthy: MSG and Normal need a factory value from the SysCfg block
+  on the NAND, and that cannot be read over the cable. A real per-part verdict needs a NAND
+  comparison, and there is none in this build.
 
 - Setup offers an "Install Apple iPhone drivers" step, on by default. It installs Apple
   Mobile Device Support from Apple's own iTunes package without installing iTunes, and the
