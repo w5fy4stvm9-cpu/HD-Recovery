@@ -124,9 +124,13 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
 
     rows.append(_row('product', 'Идентификатор модели', f.get('product', ''), 'read' if f.get('product') else 'refused',
                      '' if f.get('product') else 'not_published'))
+    # The build beside the version, and the domain the version came from when the global answer
+    # carried no separator: the row never rebuilds the number, it names where it was read.
+    note = ('(%s)' % f.get('build')) if f.get('build') else ''
+    if f.get('version_source'):
+        note = (note + ' · ' + f['version_source']).strip()
     rows.append(_row('firmware', 'Версия iOS', f.get('version', ''), 'read' if f.get('version') else 'refused',
-                     '' if f.get('version') else 'not_published',
-                     note=('(%s)' % f.get('build')) if f.get('build') else ''))
+                     '' if f.get('version') else 'not_published', note=note))
     rows.append(_row('model_number', 'Номер модели', f.get('model_number', ''), 'read' if f.get('model_number') else 'refused',
                      '' if f.get('model_number') else 'not_published'))
     rows.append(_row('sales_region', 'Регион продажи', f.get('region', ''), 'read' if f.get('region') else 'refused',

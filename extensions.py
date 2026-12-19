@@ -352,6 +352,22 @@ def device_details(root):
         rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid,'-q','com.apple.mobile.device','-k','UniqueChipID'],c.env_for(root),20)
         value=(out or '').strip() if rc==0 else ''
         if re.fullmatch(r'\d{1,25}',value):result['fields']['ecid']=value[:120]
+    # The version can arrive without its separator, and the row prints whatever the phone
+    # answered either way. When the global answer carries no dot, the domains that own the key
+    # are asked directly: a dotted answer there is still the phone's own answer, not a value
+    # this program rebuilt, and the row says which source it came from.
+    if result['fields'].get('version') and '.' not in result['fields']['version']:
+        for domain in ('com.apple.mobile.build','com.apple.mobile.lockdown_cache'):
+            try:
+                rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid,'-q',domain,'-k','ProductVersion'],c.env_for(root),20)
+            except (OSError,subprocess.SubprocessError):
+                continue
+            value=(out or '').strip() if rc==0 else ''
+            if re.fullmatch(r'[0-9]{1,3}(\.[0-9]{1,3}){1,3}',value):
+                result['fields']['version']=value[:120]
+                result['fields']['version_source']=domain
+                break
+
     # Which slot is the eSIM. IMEI 2 and ICCID 2 belong to the second slot, and on every iPhone
     # that has an eSIM that slot is the eSIM, so the card says which identifier is whose rather
     # than printing two bare numbers. The phone states it in these two keys; when it does not,

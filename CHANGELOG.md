@@ -1,3 +1,18 @@
+## 1.23.5 - December 19, 2026
+
+The version row asks the phone a second time instead of leaving the question open.
+
+- Fixed, as far as a reading can: when the iOS version arrives from the global answer without
+  its separator, the domains that own that key are asked directly, and a dotted answer there is
+  taken as the phone's own. Nothing rebuilds the number: a dot this program invented would turn
+  27.2 into 2.72 on a bench tool. The row names the domain it read when the second question is
+  the one that answered.
+- Checked and ruled out, so it is written down rather than assumed: the formatter prints the
+  string verbatim, the parser turns a dotted answer into a dotted string, no code in this tree
+  replaces, splits, parses or rebuilds the version, and the 1.23.1 row was the raw value too.
+  What is left is what the engine's ideviceinfo prints for that key on his machine, and the
+  second question is the way to settle it without asking him to run anything.
+
 ## 1.23.4 - December 19, 2026
 
 The details page drawn right: every row fills its three cells.

@@ -440,3 +440,41 @@ class TestDeviceInfoAnswersWithOneShape(unittest.TestCase):
         self.assertEqual(info['product'], 'iPhone13,2')
         self.assertEqual(info['board'], 'D53gAP')
         self.assertEqual(info['ProductType'], 'iPhone13,2')
+
+
+class TestAVersionThatArrivesWithoutItsSeparator(unittest.TestCase):
+    """The phone's own answer from the domain that owns the key, never a rebuilt number.
+
+    The global answer can carry the version without its dot. Asking the domains that own the
+    key is still a reading; inventing the dot would be a guess, and a wrong dot turns 27.2 into
+    2.72 on a bench tool.
+    """
+
+    def test_a_dotted_answer_from_the_owning_domain_is_taken(self):
+        import extensions as x
+        dump = 'ProductType: iPhone13,2\nProductVersion: 272\nBuildVersion: 24B119\n'
+        calls = []
+
+        def fake(cmd, env, timeout):
+            calls.append(cmd)
+            if '-q' in cmd:
+                return 0, '27.2\n'
+            return 0, dump
+
+        with patch.object(x.c, 'command', fake), patch.object(x, 'normal_id', lambda root: 'u' * 40), \
+                patch.object(x.c, 'env_for', lambda root: {}), patch.object(x, 'tool', lambda root, name: name):
+            got = x.device_details('/tmp')
+        self.assertEqual(got['fields']['version'], '27.2')
+        self.assertEqual(got['fields']['version_source'], 'com.apple.mobile.build')
+        self.assertTrue(any('-q' in c for c in calls))
+
+    def test_an_answer_without_a_dot_is_left_as_it_arrived(self):
+        import extensions as x
+        dump = 'ProductType: iPhone13,2\nProductVersion: 272\nBuildVersion: 24B119\n'
+
+        with patch.object(x.c, 'command', lambda cmd, env, timeout: (0, dump)), \
+                patch.object(x, 'normal_id', lambda root: 'u' * 40), \
+                patch.object(x.c, 'env_for', lambda root: {}), patch.object(x, 'tool', lambda root, name: name):
+            got = x.device_details('/tmp')
+        self.assertEqual(got['fields']['version'], '272')
+        self.assertNotIn('version_source', got['fields'])
