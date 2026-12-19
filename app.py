@@ -245,24 +245,27 @@ class Studio:
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
         if kind=='panic_text':kw.update(save_filename='panic-report.txt',file_types=('Text (*.txt)',))
         if kind=='console_text':kw.update(save_filename='console-capture.txt',file_types=('Text (*.txt)',))
-        if kind=='panic':
-            # Opening the report is the whole action: the file is read and shown, and a file
-            # with fields missing says which ones rather than showing a blank card.
-            try:
-                reader=self._panic_read(path=p)
-            except OSError as error:
-                with self._lock:self._panic_reader={'state':'failed','message':str(error)[:300]}
-                return {'ok':True}
-            reader['state']='ok'
-            with self._lock:self._panic_reader=reader
-            return {'ok':True}
         if kind=='sysdiagnose':kw['file_types']=('Sysdiagnose (*.tar.gz;*.tgz;*.tar;*.zip)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
         if kind=='schematic':kw['file_types']=('Schematic (*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.json)', 'All files (*.*)')
         if kind=='capture':kw['file_types']=('Console capture (*.log;*.txt;*.uart)', 'All files (*.*)')
         if save:kw.update(save_filename='HD-Recovery-summary.txt',file_types=('Text (*.txt)',))
         r=self._window.create_file_dialog(mode,**kw)
-        return (r[0] if isinstance(r,(tuple,list)) else r) if r else None
+        chosen=(r[0] if isinstance(r,(tuple,list)) else r) if r else None
+        if kind=='panic' and chosen:
+            # Opening the report is the whole action: the file is read and shown, and a file
+            # with fields missing says which ones rather than showing a blank card. It has to
+            # happen after the dialog: the branch above used to read a name that was never
+            # bound, so choosing a panic report raised NameError instead of showing it.
+            try:
+                reader=self._panic_read(path=chosen)
+            except OSError as error:
+                with self._lock:self._panic_reader={'state':'failed','message':str(error)[:300]}
+                return {'ok':True}
+            reader['state']='ok'
+            with self._lock:self._panic_reader=reader
+            return {'ok':True}
+        return chosen
     def browse(self,kind):
         if kind not in ('engine','log','ipsw','folder','backupfolder','capture','sysdiagnose','panic'):return {'ok':False}
         if kind=='capture':return self.boot_attach()
@@ -1354,7 +1357,7 @@ class Studio:
         file on this computer, and it changes nothing on the device.
         """
         try:
-            path = extensions.ioregistry_dump(self._paths['engine'])
+            path = x.ioregistry_dump(self._paths['engine'])
         except Exception as error:  # noqa: BLE001 - the reason goes to the technician
             return {'ok': False, 'error': str(error)[:300]}
         return {'ok': True, 'path': str(path)}
