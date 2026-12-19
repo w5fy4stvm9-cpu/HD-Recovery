@@ -4999,14 +4999,14 @@
    "code": "H23BFG8127AEQ",
    "vendor": "SK Hynix",
    "family": "",
-   "capacity_gb": null,
+   "capacity_gb": 64,
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
    "aliases": [
     "H23BFG8127AEQ-BC"
    ],
-   "notes": "Capacity not established. His sheet's Capacity cell (row 306) reads 64G, and this record's own H2/H23 rule reads the 5th character F as 64 GB, but his decode of the marking reads FG as the 128 GB density of that generation, so the two readings disagree and no capacity is answered until he settles it. Package BGA110 -S4E per the base compatibility tables; he notes it can be S5E depending on the board, so this is the base reading and not a promise for every board. His decode of the marking: H23 is the SK Hynix Apple PCIe NAND family, B is the 3D TLC generation used across BGA110 from iPhone 8 to iPhone 13 and iPad Pro M1, FG is the density of that generation, and AEQ is the package and stepping. The -BC spelling answers from this row as an alias.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 306: capacity 64G, package BGA110 -S4E, with the -BC spelling kept as an alias. Owner decision 2026-12-19: 64 GB, settled, and there is no conflict left. His decode of the marking: H23 is the family, B the generation, the fifth character F is the capacity and F is 64 GB in the H23 table, while 1 or G in that position is 128 GB; G8 is the internal die and channel configuration, not a multiplier. His rule, kept here because it decides the next one of these: when a three-letter reading disagrees with a programmer reading recorded in the sheet, the sheet wins as long as the row does not contradict itself.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]

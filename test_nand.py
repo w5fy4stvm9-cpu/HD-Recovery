@@ -116,15 +116,14 @@ class TestHisDecisionsOf20261219(unittest.TestCase):
             self.assertEqual(whole['capacity_gb'], blank['capacity_gb'], plain)
             self.assertEqual(whole['package'], blank['package'], plain)
 
-    def test_the_part_that_had_no_package_has_a_row_but_no_capacity(self):
-        # The sheet and the code rule read 64G; his decode of the marking reads 128G. Until he
-        # settles it the row carries the part, the package and the alias, and no capacity.
+    def test_the_part_that_had_no_package_answers_at_his_settled_capacity(self):
+        # He settled it on 2026-12-19: the fifth character F is 64 GB in the H23 table, and the
+        # sheet's programmer reading wins over a three-letter reading when the row is consistent.
         for code in ('H23BFG8127AEQ', 'H23BFG8127AEQ-BC'):
             got = nand.lookup(code)
-            self.assertEqual(got['status'], 'unresolved', code)
-            self.assertIsNone(got['capacity_gb'], code)
+            self.assertEqual(got['status'], 'resolved', code)
+            self.assertEqual(got['capacity_gb'], 64, code)
             self.assertEqual(got['package'], 'BGA110 -S4E', code)
-            self.assertIn('128', got['detail'], code)
 
     def test_a_part_whose_capacity_is_not_established_says_so(self):
         got = nand.lookup('SDMVGJLKH')
