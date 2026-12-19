@@ -1,3 +1,50 @@
+## 1.23.2 - December 19, 2026
+
+The build that makes the program read the phone again, and says what it is doing while it does.
+
+- Fixed: the engine download that never started. The function that builds the download address
+  used a name the program never defined, so every attempt died before the first byte and the log
+  showed a line of Python instead of a reason. It now downloads. This is the "engine is
+  downloading, 0.0 MB" line that sat there for a day: it was never slow, it was dead.
+- Fixed: the firmware page said the connected model could not be read while the device card beside
+  it was reading the same phone. The page asked for the model under one of the two names the phone
+  answers with; it now accepts either, and when it truly cannot read the model it names what it
+  read and in which mode.
+- Fixed: the device card's storage figures. One phone read as 51.6 GB on the card, 55.4 GB on the
+  storage card next to it and as a raw byte count in the details panel. All three now print the
+  same number, and the charge row carries its percent.
+- Fixed: the log in Arabic. Every line was drawn as one piece of text, so a phone name or a path
+  inside an Arabic sentence reordered the whole line and it read broken. Each Latin run is now
+  isolated, the way the rest of the page already did it.
+- Fixed: the NAND matrix drew an unknown cell as nothing, while its own legend promised a dash. An
+  unknown cell now shows the dash, so a row of unknowns reads as unknown rather than as a column
+  the page failed to fill. The header row also stays visible while the body scrolls, and a click on
+  a row opens that code's own answer: what it is, and the model families it fits by name, grouped
+  as reads and formats, reads only, not compatible, and unknown.
+- Fixed: two strings that never reached the translation file, so they stayed English and Russian
+  inside an Arabic page: the raw-key card's "Device verdicts" title, and the display card's notice
+  that carries the meaning of the U, M and D markers.
+- Fixed: a click that answered with silence. Cancelling the folder picker or declining the owner
+  confirmation on the backup and copy buttons returned nothing at all, so the button looked dead.
+  Each now says what happened in the log.
+- Fixed: the parts page said the phone gives none of these numbers. What is closed on iOS 17.4 and
+  newer is MobileGestalt, which is where the logic board's own serial lives; the battery, camera,
+  panel and baseband serials come over lockdown and are read. The card now says which is which.
+- Fixed: the diagnostics page carried the error guide's subtitle in its header, and its model list
+  only loaded after a second press. Both corrected.
+- Fixed: two internal names that were never defined, so the IORegistry dump button and opening a
+  panic report answered with a line of Python. A test now fails the build if any module uses a
+  name it never bound.
+- New: ECID is on the identity card as a reading of its own, with a second question to the phone
+  when the first answer does not carry it. EID and SEID are not readings this program can make, and
+  the rows now say so in their own words - the eUICC and the Secure Element - instead of
+  "unavailable in this mode".
+- Not fixed, and said plainly: the iOS version can still print as 272 instead of 27.2. The value
+  reaches the page without its separator and nothing here removes it; what the phone answers to a
+  direct question will settle whether the phone or the read is responsible.
+- Known and unchanged: the engine payload still contains ideviceinstaller.exe, the GPL tool the
+  apps card says cannot ship. That decision is open and this build does not change it.
+
 ## 1.23.1 - December 19, 2026
 
 The updater that could not download, the firmware page that only took a journal's answer, and the
