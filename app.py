@@ -345,7 +345,7 @@ class Studio:
             # is still unusable. An optional tool that this build does not ship is not a
             # reason to compile anything.
             try:
-                root,count=self._download_payload()
+                root,count=self._download_payload('no_engine')
                 detail=c.check_engine(root)
                 with self._lock:self._paths['engine']=str(root);self._engine_ready=True;self._build_offered=False
                 self._write(self._tr('Готовый движок на месте: файлов {n}.',n=count),'ok')
@@ -373,7 +373,7 @@ class Studio:
         gaps=c.engine_missing(root)
         if gaps and str(root)==str(c.payload_engine()):
             try:
-                root,count=self._download_payload()
+                root,count=self._download_payload('missing_tools',gaps)
                 ok,detail=self._engine_ok(root)
                 gaps=c.engine_missing(root)
                 self._write(self._tr('Движок обновлён: файлов {n}.',n=count),'ok')
@@ -385,8 +385,13 @@ class Studio:
         self._write(detail,'ok')
         for name in c.missing_tools(root):
             self._write(self._tr('Нет инструмента: {name}. Эта сборка его не поставляет, список приложений недоступен.',name=name),'warn')
-    def _download_payload(self):
+    def _download_payload(self,reason='no_engine',tools=()):
         """Fetch, verify and unpack the release payload. Returns (folder, file count).
+
+        `reason` travels with the progress so the page can say why a download is running while
+        the engine folder is already there: an engine that answers and is short a tool is
+        fetched again, and without the reason the card showed "the engine is here" and
+        "downloading, 0.0 MB" at the same time, which reads as two contradicting states.
 
         One implementation for two callers: the first time there is no usable engine, and
         when the engine on this machine is older than the payload this build expects. The
@@ -395,9 +400,12 @@ class Studio:
         """
         cfg=json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8'))
         self._write(self._tr('Скачиваем готовый движок.'))
-        with self._lock:self._engine_progress={'phase':'download','done':0,'total':None,'state':'running'}
+        started=time.time()
+        with self._lock:self._engine_progress={'phase':'download','done':0,'total':None,'state':'running',
+                                               'reason':reason,'tools':list(tools),'started_at':started}
         def progress(info):
-            with self._lock:self._engine_progress={**info,'state':'running'}
+            with self._lock:self._engine_progress={**info,'state':'running','reason':reason,
+                                                   'tools':list(tools),'started_at':started}
         # The checksums name the engine's hash, so they are checked against the release
         # signature before the download is measured against them.
         signed_sums,_role=x.verified_latest_sums()

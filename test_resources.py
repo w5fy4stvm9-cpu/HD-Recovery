@@ -206,6 +206,23 @@ class TheEnginePayload(unittest.TestCase):
         self.assertNotIn('idevicerestore', gaps)
         self.assertNotIn('ideviceinstaller', gaps, 'an optional tool is not a broken payload')
 
+    def test_a_zero_byte_tool_is_not_a_tool(self):
+        """An interrupted unpack leaves the right name and nothing in it.
+
+        `is_file()` called that present, so the card said the engine was complete and the first
+        spawn failed on a zero-byte exe. Presence is a file with bytes in it.
+        """
+        required = [name for name, needed in c.engine_tools() if needed]
+        self.assertTrue(required)
+        with tempfile.TemporaryDirectory() as tmp:
+            bin_dir = Path(tmp) / 'deps' / 'bin'
+            bin_dir.mkdir(parents=True)
+            for name in required:
+                (bin_dir / f'{name}.exe').write_bytes(b'x')
+            (bin_dir / f'{required[0]}.exe').write_bytes(b'')
+            gaps = c.engine_missing(tmp)
+        self.assertEqual(gaps, (required[0],), 'a zero-byte tool must be named as missing')
+
 
 if __name__ == '__main__':
     unittest.main()

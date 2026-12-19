@@ -419,6 +419,19 @@ def engine_tools():
         tools.append((line.lstrip('?').strip(),not optional))
     return tuple(tools)
 
+def usable_file(path):
+    """A tool is present when the file has bytes in it.
+
+    An interrupted download, a killed unpack or a disk that filled up leaves a file with the
+    right name and nothing in it, and `is_file()` calls that present: the card then says the
+    engine is complete and the first spawn fails on a zero-byte exe. A name is not a tool.
+    """
+    try:
+        return path.is_file() and path.stat().st_size > 0
+    except OSError:
+        return False
+
+
 def engine_missing(root):
     """Names of the required payload tools this engine folder does not have.
 
@@ -431,11 +444,7 @@ def engine_missing(root):
     for name,required in engine_tools():
         if not required:
             continue
-        try:
-            present=(bin_dir/f'{name}.exe').is_file()
-        except OSError:
-            present=False
-        if not present:
+        if not usable_file(bin_dir/f'{name}.exe'):
             missing.append(name)
     return tuple(missing)
 
@@ -461,7 +470,7 @@ OPTIONAL_TOOLS=('ideviceinstaller',)
 def missing_tools(root):
     """Optional tools the Apps page needs. The restore engine works without them,
     so this is a separate question from whether the engine itself is ready."""
-    return tuple(name for name in OPTIONAL_TOOLS if not (Path(root)/'deps/bin'/f'{name}.exe').is_file())
+    return tuple(name for name in OPTIONAL_TOOLS if not usable_file(Path(root)/'deps/bin'/f'{name}.exe'))
 
 def get_device(root):
     rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),30)

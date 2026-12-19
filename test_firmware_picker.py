@@ -455,3 +455,39 @@ class TestTheModelIsReadTheSameWayAsTheDeviceCard(Base):
         catalog.assert_called_once_with('iPhone13,2')
         self.assertEqual(self.s._fw_model_name, 'iPhone13,2')
         self.assertEqual(len(self.s._fw_rows), 3)
+
+
+class TestTheEngineDownloadCarriesItsReason(Base):
+    """The card showed "the engine is here" above "downloading, 0.0 MB".
+
+    Both lines were true and neither said why: an engine that answers and is short a tool is
+    downloaded again, and the progress carried no reason, so the page could not tell that
+    download apart from a first install.
+    """
+
+    def test_the_progress_says_why_it_is_downloading(self):
+        seen = {}
+
+        def payload(repo, dest, progress=None, sums_text=None):
+            progress({'phase': 'download', 'done': 0, 'total': None})
+            seen.update(self.s._engine_progress)
+            return 7
+
+        with patch.object(x, 'verified_latest_sums', return_value=('sums', 'primary')), \
+             patch.object(x, 'engine_payload', side_effect=payload), \
+             patch.object(c, 'payload_engine', return_value=Path('/engine')):
+            self.s._download_payload('missing_tools', ['idevicesyslog'])
+        self.assertEqual(seen.get('reason'), 'missing_tools')
+        self.assertEqual(seen.get('tools'), ['idevicesyslog'])
+        self.assertEqual(self.s._engine_progress['state'], 'ok')
+
+    def test_a_first_install_says_it_is_a_first_install(self):
+        def payload(repo, dest, progress=None, sums_text=None):
+            progress({'phase': 'download', 'done': 0, 'total': None})
+            return 7
+
+        with patch.object(x, 'verified_latest_sums', return_value=('sums', 'primary')), \
+             patch.object(x, 'engine_payload', side_effect=payload), \
+             patch.object(c, 'payload_engine', return_value=Path('/engine')):
+            self.s._download_payload()
+        self.assertEqual(self.s._engine_progress['state'], 'ok')

@@ -19854,6 +19854,24 @@
       "es": "No se pudo leer el modelo del teléfono conectado: respondió «{read}» en {mode}, y la lista de compilaciones se construye a partir de un modelo como iPhone13,2. Conecta el teléfono y vuelve a intentarlo.",
       "pt": "Não foi possível ler o modelo do telefone conectado: respondeu «{read}» em {mode}, e a lista de compilações é construída a partir de um modelo como iPhone13,2. Conecte o telefone e tente de novo.",
       "vi": "Không đọc được kiểu máy của điện thoại đang kết nối: nhận được «{read}» ở chế độ {mode}, còn danh sách bản dựng dựa trên kiểu máy như iPhone13,2. Hãy kết nối điện thoại và thử lại."
+    },
+    "Движок на месте, но в нём нет: {tools}. Скачиваем движок заново.": {
+      "ru": "Движок на месте, но в нём нет: {tools}. Скачиваем движок заново.",
+      "en": "The engine is here, but it has no {tools}. Downloading it again.",
+      "zh": "引擎已在，但缺少 {tools}。正在重新下载引擎。",
+      "ar": "المحرك موجود، لكن ناقصه {tools}. بننزّل المحرك من جديد.",
+      "es": "El motor está, pero le falta {tools}. Se descarga de nuevo.",
+      "pt": "O motor está aqui, mas falta {tools}. Baixando o motor de novo.",
+      "vi": "Engine đã có nhưng thiếu {tools}. Đang tải lại engine."
+    },
+    "Скачивание началось, байтов пока нет.": {
+      "ru": "Скачивание началось, байтов пока нет.",
+      "en": "The download has started; no bytes yet.",
+      "zh": "下载已开始，但还没有收到数据。",
+      "ar": "التنزيل بدأ، ولسه مفيش بيانات.",
+      "es": "La descarga ha empezado; todavía no hay datos.",
+      "pt": "O download começou; ainda sem dados.",
+      "vi": "Đã bắt đầu tải; chưa có dữ liệu."
     }
   }
 }
