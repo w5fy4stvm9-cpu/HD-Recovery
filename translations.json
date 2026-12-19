@@ -19917,6 +19917,15 @@
       "es": "un error interno del programa ({kind})",
       "pt": "um erro interno do programa ({kind})",
       "vi": "lỗi nội bộ của chương trình ({kind})"
+    },
+    "Здесь появится результат. Ничего ещё не запускалось.": {
+      "ru": "Здесь появится результат. Ничего ещё не запускалось.",
+      "en": "The result appears here. Nothing has been run yet.",
+      "zh": "结果显示在这里。还没有运行任何操作。",
+      "ar": "النتيجة هتظهر هنا. لسه مفيش حاجة اتشغّلت.",
+      "es": "El resultado aparece aquí. Todavía no se ha ejecutado nada.",
+      "pt": "O resultado aparece aqui. Ainda não foi executado nada.",
+      "vi": "Kết quả sẽ hiện ở đây. Chưa chạy gì cả."
     }
   }
 }
