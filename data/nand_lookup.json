@@ -4994,6 +4994,22 @@
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
+  },
+  {
+   "code": "H23BFG8127AEQ",
+   "vendor": "SK Hynix",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [
+    "H23BFG8127AEQ-BC"
+   ],
+   "notes": "From his NAND_Compatibility_Master sheet, row 306: capacity 64G, package BGA110 -S4E, with the -BC spelling kept as an alias. Owner decode 2026-12-19: H23 is the SK Hynix Apple PCIe NAND family, B is the 3D TLC generation used across BGA110 from iPhone 8 to iPhone 13 and iPad Pro M1, FG is the 128 Gbit density of that generation, and AEQ is the package and stepping. He notes it can be S5E depending on the board, so this is the base reading and not a promise for every board.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
   }
  ],
  "parser_spec": {

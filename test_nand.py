@@ -107,6 +107,16 @@ class TestHisDecisionsOf20261219(unittest.TestCase):
             self.assertEqual(whole['capacity_gb'], blank['capacity_gb'], plain)
             self.assertEqual(whole['package'], blank['package'], plain)
 
+    def test_the_part_that_had_no_package_now_has_a_row(self):
+        # It had no row at all because neither of its sheet rows carried a package.
+        got = nand.lookup('H23BFG8127AEQ')
+        self.assertEqual(got['status'], 'resolved')
+        self.assertEqual(got['capacity_gb'], 64)
+        self.assertEqual(got['package'], 'BGA110 -S4E')
+        blank = nand.lookup('H23BFG8127AEQ-BC')
+        self.assertEqual(blank['capacity_gb'], 64)
+        self.assertEqual(blank['package'], 'BGA110 -S4E')
+
     def test_a_part_whose_capacity_is_not_established_says_so(self):
         got = nand.lookup('SDMVGJLKH')
         self.assertEqual(got['status'], 'unresolved')
