@@ -1577,6 +1577,3326 @@
     "https://www.dnzp.com/jy/202305/145086.html"
    ],
    "notes": "4th char E = 256GB."
+  },
+  {
+   "code": "H2301T80K2MYS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 8: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H230EG8VG2ACS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 9: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B1T82D6ADQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 29: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B1T82D6ADQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B1T82D7AEQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 30: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B1T82D7AEQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B2588H7AEJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 46: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B258BH7AEQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 47: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2588H7AEQ-BC, H23B258BH7AEQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B2T83G6ADQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 48: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2T83G6ADQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B2T83G7AEQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 49: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2T83G7AEQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B4689K7AFJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 75: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4689K7AFJ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B4T84K6AEQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 76: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4T84K6AEQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B4T84K7AEQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 77: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4T84K7AEQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B8T85K6AFJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E(Thick）",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 90: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B8T85K6AFJ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23B8T85K7AFJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E(Thick）",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 92: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B8T85K7AFJ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23BFG8127AED",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 16: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23BFG8127AED-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q1586J6AEQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 31: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1586J6AEQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q1T83G6ADQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 32: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q1T83G6ADS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 33: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADS-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q1T83G6ADY",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 34: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADY-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q1T8QK2BYS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 36: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q1T8QK2MYS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 37: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q2587K6AFJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 50: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2587K6AFJ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q2T84K6AEQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 51: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AEQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q2T84K6AES",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 52: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AES-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q2T84K6AEY",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 53: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AEY-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q2T8PG6MDS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 54: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T8PG6MDS-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q2T8QK3MYS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 55: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q2T8QK6MES",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 56: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T8QK6MES-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q4689K7AFJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 78: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4689K7AFJ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q4T85K6AFJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 79: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T85K6AFJ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q4T85K6AFS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 80: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T85K6AFS-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q4T8QK6BB0",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 81: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T8QK6BB0-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23Q4T8QK6MES",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 82: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T8QK6MES-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QDG8UD1ACS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 16,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 4: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QEG8I26ADQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 10: capacity 32G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QEG8I26ADQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QEG8VG2ACS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 11: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QFG82D6ADJ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 18: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADJ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QFG82D6ADQ",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 19: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADQ-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QFG82D6ADS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 20: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADS-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QFG82D6ADY",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 21: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADY-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H23QFG8ND6MDS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 22: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG8ND6MDS-BC.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2DTDG8UD1MY",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 16,
+   "package": "BGA52",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 5: capacity 16G, package BGA52, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2DTEG8VDMYR",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA52",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 12: capacity 32G, package BGA52, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2JTDG8UD1BMS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 16,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 6: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2JTDG8UD2MBR",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 16,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 7: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2JTEG8V01CMS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 13: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2JTEG8VD1MBR",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 14: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2JTEG8VD2MBR",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 32,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 15: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "H2JTFG8P01MMS",
+   "vendor": "SK hynix",
+   "family": "hynix_legacy_h2j",
+   "capacity_gb": 64,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 24: capacity 64G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN23B1T82D7AEQ",
+   "vendor": "SK hynix",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 38: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3G0BA5CAX268",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 57: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3G9BT1CAX372",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 64,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 27: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3G9BT1CAX392",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 64,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 28: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3GQBA5CAX268",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 58: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3GQBT5CAX376",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 59: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3GQBT5CAX382",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 60: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3GQBT5CAX396",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 61: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3GQDT5CAX376",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 62: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T0AA2AX129",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 128,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 40: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T0AA2CAX12",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 128,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 41: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T0BA2CA178",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 42: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T0BA2CAX166",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 43: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T0BA2CAX178",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 44: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1BA4CAX167",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 64: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1BA4CAX170",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 65: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1BT4CAX359",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 66: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1BT4CAX381",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 67: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1BT4CAX388",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 68: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1BT4CAX395",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 69: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1DT4375",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 70: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1DT4CAX381",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 72: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T1DT4CAX395",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 73: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T2BA8CAX168",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 84: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T2BA8CAX169",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 85: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T2DT8CAX383",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 512,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 86: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T2FT8CAX383",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 512,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 87: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T2HT4DAX436",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 512,
+   "package": "BGA315 -S6E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 88: capacity 512G, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3BAGCAX172",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 94: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3BTGCAX377",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 95: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3BTGCAX391",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 96: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3BTGCAX405",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 97: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3CA8CAX284",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 98: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3CT8CAX371",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 99: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3CTBCAX371",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 100: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3DTGCAX377",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 101: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3DTGCAX4",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 102: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3DTGCAX41",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 103: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "HN3T3FTGCAX410",
+   "vendor": "SK hynix",
+   "family": "hynix_e3nand",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 104: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "JH3T3DTGCAX410",
+   "vendor": "SK hynix",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 105: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A2J14423TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 64,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 212: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A2J55122TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 64,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 213: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A2JE7601TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 64,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 214: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A3QZ9180TA12303",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 128,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 229: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A3RC0418CA12312",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 128,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 230: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A3X16431TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 128,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 231: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part K5A3XI6431TA.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A5DZ7061TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 512,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 268: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A5JF9851TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 512,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 269: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A5VM1726CA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 512,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 270: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A7U03152JA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 247: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A7U03155JA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 248: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A7VC4167CA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 249: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A8K89349JA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 1024,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 280: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A8R15286JA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 281: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A8U21602JA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 1024,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 282: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5B3",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 250: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5B3RC5600CA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 283: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5B3UV9101TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 284: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5B4",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 271: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5B5",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 320,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 266: capacity 320G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K6A5",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 285: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K6B2SP2159TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 286: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. The bare code K6B2 answers from this row: his sheet records K6B2_1TB with no capacity of its own (row 440), and both full markings, K6B2SP2159TA and K6B2UT6423TA, are 1TB BGA315 -S5E (rows 286 and 287).",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "K6B2"
+   ]
+  },
+  {
+   "code": "K6B2UT6423TA",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 287: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K6B3",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 2048,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 297: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K8A3",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 251: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K8A4",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 272: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K8A5",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 288: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K8A9FY6177TAI2520",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s6e_bics8_mcp",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S6E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 289: capacity 1TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K8A9U24919JA02413",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_s6e_bics8_mcp",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S6E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 290: capacity 1TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KIC5222",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kic5xx",
+   "capacity_gb": 64,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 215: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KIC5223",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kic5xx",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 232: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KIC5224",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kic5xx",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 253: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KIC5226",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kic5xx",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 274: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KIC5228",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kic5xx",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E(Thick）",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 291: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KIC5233",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kic5xx",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 292: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM222",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 275: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM223",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E(Thick）",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 293: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM223K",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E(Thick）",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 294: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM223R",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S5E(Thick）",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 295: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM224",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 64,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 216: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM226",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 254: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM229",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 276: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM233",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 256: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KICM233R",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_kicm2xx",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E(Thick）",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 257: capacity 256G, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLACG2UWCAE0T3",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 106: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLACG4VWAD",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 64,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 107: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLADG8VWAD",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 108: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLAEG8KWAM",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 256,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 113: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLAEG8KWCAE0T2",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 114: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLAEG8KYAM",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 256,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 115: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLAEG8UWCAE0T3",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 116: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLAFG8RWCME0T3",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 120: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBDG1N5DBE0U3A1TPES",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 128,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 109: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBDG4UWCBE0T3",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 110: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBEG2N5DBE0U3A1TP",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 117: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBEG4R5DBE0U3A1TP",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 118: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBFG8R5DBE0U3A1TP",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 512,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 121: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part KLBFG8R5DBEOU3A1TP.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBFGAUWCBE0T3",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 122: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBGG8N5DBE0U3A1",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 123: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBIGAN5DBE0U3A1",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 2048,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 125: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBIGAN5EBF0V3A0",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 2048,
+   "package": "BGA315 -S6E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 126: capacity 2TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KLBIGAN5EBF1V3A1",
+   "vendor": "Samsung",
+   "family": "samsung_s5e_s6e_bdie",
+   "capacity_gb": 2048,
+   "package": "BGA315 -S6E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 127: capacity 2TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part KLB1GAN5EBF1V3A1.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "KS38",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 296: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMFLBCB",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 16,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 128: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMILBCF8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 140: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMKLEDG2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 129: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMLSEDF4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 133: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMLSEDF8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 141: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMMSEDFH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 159: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMNSEEI4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 142: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMNSEEI8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 161: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGFI2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 134: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGFI4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 143: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGFI8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 162: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGFIH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 180: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGGI2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 135: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGGI4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 144: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGGI8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 163: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGGK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 145: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGGK4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 164: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMPEGGK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 181: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMRSEDF8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 146: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMRSEDFH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 165: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMRSEFI4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 147: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMRSEFI8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 166: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMRSEFJ2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 130: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMRSEFJ4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 136: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMV6KLK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 183: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVGJLK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 148: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVGJLK4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 167: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVGJLK5",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 320,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 176: capacity 320G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVGJLK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 184: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVGKLK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 185: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVIKI02",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 168: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMV1K102.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVIKI04",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 182: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMVIKI04-512G.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVIKI08",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 192: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMV1K108.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDREGJHI2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 137: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDREGJHI4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 150: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDREGJHI5",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 160,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 200: capacity 160G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDREGJHI8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 169: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDREGJHIH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 186: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBEGGKH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 193: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBFBGI1",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 32,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 131: capacity 32G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBFBGI2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 138: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBFBGI4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 152: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBFBGI6",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 153: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. Owner decision 2026-12-19: 128G, not 192G. SanDisk makes no single 192G part in this family for an iPhone or iPad; the 192 in maintenance sheets comes from a two-chip (Dual-Die/Combo) upgrade configuration or a manual entry, and the 16 or I6 at the end of the code is the die generation and channel configuration of the 128G BGA110 part. The -192G form is a sheet suffix, not a marking, and is kept here as an alias only.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "SDSBFBG16",
+    "SDSBFBG16-192G",
+    "SDSBFBGI6-192G"
+   ]
+  },
+  {
+   "code": "SDSBFBGI8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 170: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBFBGIH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 187: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBFBGIJ",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 320,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 177: capacity 320G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSBFBGK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 188: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEEGGKH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 194: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHI4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 154: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHI5",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 160,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 201: capacity 160G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHI8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 171: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHI9",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 288,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 202: capacity 288G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 155: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHK4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 172: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 189: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSEGJHKH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 195: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGJLK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 156: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGJLK4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 173: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGJLK5",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 320,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 178: capacity 320G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGJLK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 190: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGKLK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 157: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGKLK4",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 174: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGKLK5",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 320,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 179: capacity 320G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGKLK8",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 512,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 191: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGKLKH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 197: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGLJ0H",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 2048,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 199: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDSFGLJOH.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSGFBFID",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 175: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSMGKLK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 158: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TH58XGT0JILLDVK",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 234: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THBGX4G9T4KLF0C",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 64,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 217: capacity 64G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBH5G7D2KLFXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 16,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 203: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX2G8B4JLA01",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 32,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 207: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part THGBX2G8B4JLAO1.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX3G7D2KLFXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 16,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 204: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX5G7D2KLFXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 16,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 205: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX5G7D2LLFXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 16,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 206: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX5G8D4LLDXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 208: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX5G9D8KLFXF",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 64,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 219: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX5T0T8LLFXF",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 128,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 235: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX6G8D2LLFXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 209: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX6G9D4LLDXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 64,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 221: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX6T0T42LFXG",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 236: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX6T0T8LLFXF",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 237: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX6T1TBLLDXI",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 256,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 259: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX6T2TB2LDXI",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 512,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 277: capacity 512G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3223",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 260: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3226",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 222: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3227VE6728",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 238: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. The bare code TSB3227 is the same part in his sheet (row 378, 128G) and answers from this row.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "TSB3227"
+   ]
+  },
+  {
+   "code": "TSB3228",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 261: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3234",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 223: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3236",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 32,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 210: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3238",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 239: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3243",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 224: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3244",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 240: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB3247",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 225: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB4226",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 64,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 226: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB4227",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 128,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 241: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB4229",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "derived",
+   "notes": "From his NAND_Compatibility_Master sheet, row 263: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB4232",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 256,
+   "package": "BGA110 -S4E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 264: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "TSB4239",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_tsb",
+   "capacity_gb": 128,
+   "package": "BGA70 -S3E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 243: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "YMCT851A1B",
+   "vendor": "YMTC",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "notes": "From his NAND_Compatibility_Master sheet, row 300: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDSFGJLKH",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 1024,
+   "package": "",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [],
+   "notes": "From his NAND_Compatibility_Master sheet, row 196: capacity 1TB, type S5E. The package is not recorded there, so none is given here. Row 449 of the same sheet pairs this code with SDMVGJLKH and records no capacity for either. Imported from his sheet, not a teardown.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGBX4T0T8KLF0E",
+   "vendor": "Kioxia/Toshiba",
+   "family": "kioxia_thgb_emmc",
+   "capacity_gb": 128,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [
+    "THGBX4TOT8KLF0E"
+   ],
+   "notes": "From his NAND_Compatibility_Master sheet, row 377: capacity 128G, package BGA60 (eMMC for iPhone 5/5S/6/6 Plus and iPad 2/3/4/Air 1/2/mini 1-4). The sheet merged the THGBX4TOT8KLF0E spelling into this one: bga60_nand_info.txt lists THGBX4T0T8KLF0E and no source carries the TOT form, so it is kept as an alias and answers from this row.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "THGVX1G8D4GLA08",
+   "vendor": "Kioxia/Toshiba",
+   "family": "",
+   "capacity_gb": 32,
+   "package": "BGA60",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [
+    "THGVX1G8D4GLA0B"
+   ],
+   "notes": "From his NAND_Compatibility_Master sheet, row 325: capacity 32G, package BGA60 (eMMC for iPhone 5/5S/6/6 Plus and iPad 2/3/4/Air 1/2/mini 1-4). The sheet merged the THGVX1G8D4GLA0B spelling into this one: bga60_nand_info.txt lists THGVX1G8D4GLA08 and no source carries the 0B form, so it is kept as an alias and answers from this row.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
   }
  ],
  "parser_spec": {
