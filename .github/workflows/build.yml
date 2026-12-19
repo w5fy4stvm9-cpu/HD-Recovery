@@ -332,9 +332,16 @@ jobs:
           $tag = '${{ steps.version.outputs.tag }}'
           gh release edit $tag --prerelease=false --latest
           if ($LASTEXITCODE -ne 0) { throw "the release could not be made latest" }
-          gh release view $tag --json isPrerelease,isLatest | Tee-Object -Variable seen | Out-Null
-          $state = $seen | ConvertFrom-Json
-          if ($state.isPrerelease -ne $false -or $state.isLatest -ne $true) {
-            throw "release $tag is still prerelease=$($state.isPrerelease) latest=$($state.isLatest)"
-          }
+          # The read-back asks the two endpoints that answer: the release's own object for
+          # prerelease, and releases/latest for what the download page will serve. gh release
+          # view has no isLatest field, and asking for one failed this step on v1.23.10 after
+          # the edit itself had already worked - a green release reported as red.
+          $repo = '${{ github.repository }}'
+          $pre = (gh api "repos/$repo/releases/tags/$tag" --jq '.prerelease').Trim()
+          if ($LASTEXITCODE -ne 0) { throw "the release $tag could not be read back" }
+          $latest = (gh api "repos/$repo/releases/latest" --jq '.tag_name').Trim()
+          if ($LASTEXITCODE -ne 0) { throw "releases/latest could not be read" }
+          Write-Host "release ${tag}: prerelease=$pre, releases/latest=$latest"
+          if ($pre -ne 'false') { throw "release $tag is still prerelease=$pre" }
+          if ($latest -ne $tag) { throw "releases/latest is $latest, not $tag" }
           Write-Host "release $tag is latest and not a prerelease"
