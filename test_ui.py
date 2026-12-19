@@ -458,7 +458,13 @@ with sync_playwright() as pw:
         p.locator('[data-page=panic]').click()
         p.locator('[data-utility=mode_check]').first.click()
         p.wait_for_function("document.querySelector('[data-pull-pill]').textContent.trim()===" + repr(tr('Режим Normal', 'en')), timeout=10000)
-        p.wait_for_function("!document.querySelector('[data-utility=panic_pull]').disabled", timeout=10000)
+        # Two attributes, two meanings: disabled follows a call in flight, aria-disabled says
+        # whether the app will act on the press at all. The wait above clears with the first,
+        # and the mode that clears the second lands in a later render, so the assertion reads
+        # whatever that frame left behind. Wait for the page to say the press is live, then
+        # assert it: the markup starts the button at aria-disabled="true", so "live" is always
+        # the word false and never an absent attribute.
+        p.wait_for_function("()=>{const b=document.querySelector('[data-utility=panic_pull]');return !!b&&b.getAttribute('aria-disabled')==='false'}", timeout=10000)
         assert p.evaluate("document.querySelector('[data-utility=panic_pull]').getAttribute('aria-disabled')")=='false', 'a booted phone must leave the pull button live'
         assert 'mode_check' not in s._tools, 'the reading must land under tools.mode, not under the action name'
         s._paths['engine'] = ''
