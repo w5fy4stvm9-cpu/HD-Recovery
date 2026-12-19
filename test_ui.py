@@ -541,6 +541,55 @@ with sync_playwright() as pw:
     p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('1.2.3')")
     p.evaluate("window.releaseOpened=false;window.pywebview.api.open_release_page=async()=>{window.releaseOpened=true;return {ok:true}}")
     p.locator('[data-release-page]').click();p.wait_for_function('window.releaseOpened===true')
+    # The download has to show itself: a bar from the bytes that arrive, the sentence and the
+    # exception when it breaks, and the button still there to continue. Before this, the page
+    # said "downloading" and then nothing at all, which is what he photographed.
+    from app import Studio as _Studio
+    failed_key=_Studio.UPDATE_REASONS['download_failed']
+    p.evaluate("""window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),
+      tools:{updates:{latest:'v1.2.3',current:'1.19.0',newer:true,verified:true,status:'update_available'}},
+      update_progress:{phase:'download',state:'running',done:9*1024*1024,total:18*1024*1024,resumed_from:1024*1024},
+      update_result:null,busy:false})""")
+    pick_language(p,'ar')
+    p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('9.0')")
+    assert p.locator('[data-update-progress]').is_visible()
+    width=p.evaluate("()=>document.querySelector('[data-update-progress] span').style.width")
+    assert width=='50%',width
+    running=p.evaluate("()=>document.querySelector('[data-update-state]').textContent")
+    assert 'م.ب' in running and '50' not in running.replace('50%',''),running
+    assert p.locator('[data-update-stage]').is_visible(), 'the button left while the bytes were arriving'
+    assert p.locator('[data-update-stage]').is_disabled(), 'the button is pressable twice during a download'
+    assert p.locator('[data-update-detail]').is_hidden()
+    # The failure: the sentence in his language, the exception under it, the bar red, and the
+    # button that continues the download where it stopped.
+    p.evaluate("""([key,detail])=>window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),
+      tools:{updates:{latest:'v1.2.3',current:'1.19.0',newer:true,verified:true,status:'update_available'}},
+      update_progress:{phase:'download',state:'failed',done:9*1024*1024,total:18*1024*1024,resumed_from:0,reason:'download_failed',detail:detail},
+      update_result:{ok:false,reason:'download_failed',reason_key:key,reason_fields:{},detail:detail},busy:false})""",
+      [failed_key,'HTTP Error 504: Gateway Timeout'])
+    p.wait_for_function("document.querySelector('[data-update-detail]').textContent.includes('504')")
+    assert 'bad' in (p.locator('[data-update-progress]').get_attribute('class') or ''), 'the failed bar is not red'
+    detail=p.evaluate("()=>document.querySelector('[data-update-detail]').textContent")
+    assert 'HTTP Error 504' in detail and detail.startswith('السبب'),detail
+    failed=p.evaluate("()=>document.querySelector('[data-update-state]').textContent")
+    assert 'التنزيل انقطع' in failed,failed
+    assert p.locator('[data-update-stage]').is_visible() and not p.locator('[data-update-stage]').is_disabled()
+    assert p.locator('[data-update-stage]').text_content().strip()=='أعد التنزيل'
+    assert p.locator('[data-update-install]').is_hidden(), 'a failed download offered an install'
+    # The same failure in English, so the words are the catalogue's and not one language's.
+    pick_language(p,'en')
+    p.wait_for_function("document.querySelector('[data-update-state]').textContent.includes('The download stopped')")
+    # And the success that follows it: the bar goes away and the install is offered.
+    p.evaluate("""window.pywebview.api.state=async()=>({...await window.bridge('state',[0]),
+      tools:{updates:{latest:'v1.2.3',current:'1.19.0',newer:true,verified:true,status:'update_available'}},
+      update_progress:{phase:'done',state:'ok',done:18*1024*1024,total:18*1024*1024,resumed_from:0},
+      update_result:{ok:true,reason:'',detail:'',tag:'v1.2.3'},
+      update_pending:{tag:'v1.2.3',sha256:'a'*64,path:'/tmp/x/HDRecovery_Setup.exe'},busy:false})""")
+    p.wait_for_function("()=>{const b=document.querySelector('[data-update-install]');return b&&!b.hidden}")
+    assert p.locator('[data-update-progress]').is_hidden()
+    assert p.locator('[data-update-stage]').is_hidden()
+    assert p.locator('[data-update-detail]').is_hidden()
+    pick_language(p,'ru')
     # Nothing may still read Russian in the Arabic UI before the first state arrives: the markup's
     # own placeholders are wired to the catalogue rather than left in the source language.
     fresh=browser.new_context(viewport={'width':1400,'height':1000},bypass_csp=True).new_page()
@@ -560,4 +609,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()
-print('UI integration: PASS — 18 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')
+print('UI integration: PASS — 19 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')

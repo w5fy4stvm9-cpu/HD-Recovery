@@ -1,5 +1,5 @@
 """Independent optional tools; never change the Cryptex plan or invoke erase."""
-import re, json, os, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfile, tempfile, urllib.request
+import re, json, os, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfile, tempfile, http.client, urllib.request, urllib.error
 from pathlib import Path
 from datetime import datetime
 import core as c
@@ -710,6 +710,119 @@ def update_check(repo,key_set_path=None):
     result.update({'verified':True,'signed_by':role})
     return result
 
+def _stated_length(response):
+    """The body length the server stated, or None when it did not say."""
+    try:
+        length=response.headers.get('Content-Length')
+        return int(length) if length and str(length).isdigit() else None
+    except (AttributeError,TypeError,ValueError): return None
+
+
+def _content_range(value):
+    """(first byte, total) from a Content-Range header, (None, None) when it is unreadable."""
+    m=re.fullmatch(r'\s*bytes\s+(\d+)-(\d+)/(\d+|\*)\s*',str(value or ''))
+    if not m:return None,None
+    return int(m.group(1)),(int(m.group(3)) if m.group(3)!='*' else None)
+
+
+def sha256_file(path):
+    """The digest of a file on disk, read in chunks so a large file is never held whole."""
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+    return h.hexdigest()
+
+
+class DownloadError(OSError):
+    """A transfer that stopped before its last byte. Whatever arrived stays on disk."""
+
+
+def fetch_spool(url,limit,phase=None,report=None,opener=None):
+    """Stream a URL to a temp file and hash it on the way.
+
+    `report(phase,done,total)` is called as the bytes arrive. A server that states no length
+    leaves `total` as None, and the caller shows bytes rather than invent a percentage.
+    """
+    req=urllib.request.Request(url,headers={'User-Agent':c.USER_AGENT})
+    spool=tempfile.TemporaryFile();h=hashlib.sha256();done=0
+    try:
+        with (opener or urllib.request.urlopen)(req,timeout=180) as response:
+            total=_stated_length(response)
+            if phase and report:report(phase,0,total)
+            while True:
+                chunk=response.read(64*1024)
+                if not chunk:break
+                done+=len(chunk)
+                c.require(done<=limit,t('Файл больше, чем выпуск может весить.'))
+                spool.write(chunk);h.update(chunk)
+                if phase and report:report(phase,done,total)
+    except BaseException:
+        spool.close();raise
+    spool.seek(0)
+    return spool,h.hexdigest(),done
+
+
+def download_to(url,path,limit,report=None,resume=True,opener=None):
+    """Stream `url` into `path`, continuing a partial file instead of starting over.
+
+    `path` is the partial file itself. When it already holds bytes the request asks for the
+    rest with `Range: bytes=N-`, and a 206 that starts where the file ends is appended to. A
+    200 is taken at its word: the whole body is coming, so the partial file is dropped and
+    written from zero rather than spliced. A transfer that breaks raises DownloadError and
+    leaves the bytes it did receive on disk, so the next attempt has somewhere to continue
+    from. Returns {'bytes','resumed_from','sha256'}.
+    """
+    target=Path(path);target.parent.mkdir(parents=True,exist_ok=True)
+    have=target.stat().st_size if (resume and target.is_file()) else 0
+    if have>limit:
+        target.unlink(missing_ok=True);have=0
+    resumed_from=have
+    headers={'User-Agent':c.USER_AGENT}
+    if have:headers['Range']='bytes=%d-'%have
+    request=urllib.request.Request(url,headers=headers)
+    try:
+        reply=(opener or urllib.request.urlopen)(request,timeout=60)
+    except urllib.error.HTTPError as error:
+        if error.code==416 and have:
+            # Nothing left to ask for: either the file is complete or the partial is wrong.
+            # Fetching the whole file again is cheaper than guessing which.
+            target.unlink(missing_ok=True)
+            return download_to(url,path,limit,report=report,resume=False,opener=opener)
+        raise DownloadError(str(error)) from None
+    except (OSError,http.client.HTTPException) as error:
+        raise DownloadError(str(error)) from None
+    total=None
+    try:
+        with reply:
+            status=getattr(reply,'status',None) or 200
+            if status==206:
+                start,total=_content_range(reply.headers.get('Content-Range'))
+                if start is None or start!=have:
+                    # Not the bytes that were asked for: start over rather than splice two files.
+                    target.unlink(missing_ok=True)
+                    return download_to(url,path,limit,report=report,resume=False,opener=opener)
+            else:
+                have=0;resumed_from=0
+                total=_stated_length(reply)
+            if report:report('download',have,total,resumed_from=resumed_from)
+            with open(target,'ab' if have else 'wb') as out:
+                while True:
+                    chunk=reply.read(64*1024)
+                    if not chunk:break
+                    have+=len(chunk)
+                    try:c.require(have<=limit,t('Файл больше, чем выпуск может весить.'))
+                    except ValueError:
+                        out.close();target.unlink(missing_ok=True);raise
+                    out.write(chunk)
+                    if report:report('download',have,total,resumed_from=resumed_from)
+    except (OSError,http.client.HTTPException) as error:
+        raise DownloadError(str(error)) from None
+    size=target.stat().st_size
+    if total is not None and size<total:
+        raise DownloadError(t('Файл оборвался: получено {have} из {total} байт.').format(have=size,total=total))
+    return {'bytes':size,'resumed_from':resumed_from,'sha256':sha256_file(target)}
+
+
 ENGINE_ASSET='HDRecovery-engine.zip'
 
 def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
@@ -728,37 +841,14 @@ def engine_payload(repo,dest,opener=None,sums_text=None,progress=None):
     def report(phase,done=0,total=None,**extra):
         if progress:
             progress({'phase':phase,'done':done,'total':total,**extra})
-    def fetch_spool(url,limit,phase=None):
-        # Streams to a temp file and hashes on the way, so a large engine never sits whole in memory.
-        req=urllib.request.Request(url,headers={'User-Agent':c.USER_AGENT})
-        spool=tempfile.TemporaryFile();h=hashlib.sha256();done=0
-        try:
-            with (opener or urllib.request.urlopen)(req,timeout=180) as response:
-                total=None
-                try:
-                    length=response.headers.get('Content-Length')
-                    total=int(length) if length and str(length).isdigit() else None
-                except (AttributeError,TypeError,ValueError): total=None
-                if phase: report(phase,0,total)
-                while True:
-                    chunk=response.read(64*1024)
-                    if not chunk: break
-                    done+=len(chunk)
-                    c.require(done<=limit,t('Файл больше, чем выпуск может весить.'))
-                    spool.write(chunk);h.update(chunk)
-                    if phase: report(phase,done,total)
-        except BaseException:
-            spool.close();raise
-        spool.seek(0)
-        return spool,h.hexdigest(),done
     def fetch_bytes(url,limit,phase=None):
-        spool,_,_=fetch_spool(url,limit,phase)
+        spool,_,_=fetch_spool(url,limit,phase,report,opener)
         with spool:return spool.read()
     report('sums')
     text=sums_text if isinstance(sums_text,str) else fetch_bytes(base+'SHA256SUMS.txt',64*1024).decode('utf-8','replace')
     want=sums_entry(text,ENGINE_ASSET)
     c.require(bool(want),t('В выпуске нет подготовленного движка.'))
-    spool,digest,size=fetch_spool(base+ENGINE_ASSET,512*1024*1024,'download')
+    spool,digest,size=fetch_spool(base+ENGINE_ASSET,512*1024*1024,'download',report,opener)
     try:
         report('verify',size,size)
         c.require(digest==want,t('Контрольная сумма движка не совпала. Ничего не распаковано.'))

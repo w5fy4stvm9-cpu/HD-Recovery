@@ -43,20 +43,31 @@ def _marker_path(root):
     return update_dir(root) / MARKER
 
 
-def stage(root, tag, repo=c.OFFICIAL_REPO, sums_reader=None, spool=None):
+def stage(root, tag, repo=c.OFFICIAL_REPO, sums_reader=None, downloader=None, progress=None):
     """Verify the release, download it, verify the bytes, and stage them.
 
-    `sums_reader(tag)` returns (sums_text, role) for a release whose signature checked out, and
-    `spool(url, limit)` returns (file_object, sha256_hex, size). Both are injectable so the
-    refusals can be tested without a network, and both default to the real functions.
+    `sums_reader(tag)` returns (sums_text, role) for a release whose signature checked out.
+    `downloader(url, path, limit, report)` streams the asset into `path`, continuing a
+    partial file it finds there, and returns {'bytes','resumed_from','sha256'}. Both are
+    injectable so the refusals can be tested without a network, and both default to the real
+    functions.
+
+    `progress(info)` is called with the phase and the bytes as the work moves, which is what
+    the page draws its bar from. A download that breaks keeps its partial file, so pressing
+    the button again asks the server for the rest instead of the whole installer.
     """
     import extensions as x
+
+    def say(phase, done=0, total=None, **extra):
+        if progress:
+            progress({'phase': phase, 'done': done, 'total': total, **extra})
 
     if not tag or not str(tag).strip():
         return {'ok': False, 'reason': 'no_release', 'detail': ''}
     tag = str(tag).strip()
     sums_reader = sums_reader or (lambda t: x.verified_release_sums(t))
-    spool = spool or (lambda url, limit: x.fetch_spool(url, limit, 'download'))
+    downloader = downloader or x.download_to
+    say('sums')
     try:
         sums_text, role = sums_reader(tag)
     except Exception as error:  # noqa: BLE001 - a signature that does not check out is a refusal
@@ -65,37 +76,54 @@ def stage(root, tag, repo=c.OFFICIAL_REPO, sums_reader=None, spool=None):
     if not expected:
         return {'ok': False, 'reason': 'no_asset_in_sums', 'detail': ASSET}
     url = asset_url(repo, tag)
-    try:
-        handle, digest, size = spool(url, LIMIT)
-    except Exception as error:  # noqa: BLE001 - a failed download is a refusal, not a crash
-        return {'ok': False, 'reason': 'download_failed', 'detail': str(error)[:200]}
-    if digest != expected:
-        return {'ok': False, 'reason': 'digest_mismatch', 'detail': '%s != %s' % (digest, expected)}
     folder = update_dir(root)
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / ASSET
-    staging = folder / (ASSET + '.part')
+    part = folder / (ASSET + '.part')
+    sidecar = folder / (ASSET + '.part.json')
+    # A tail left by a different release is not this file's beginning, so it is not kept.
     try:
-        handle.seek(0)
-        with open(staging, 'wb') as out:
-            while True:
-                chunk = handle.read(1024 * 1024)
-                if not chunk:
-                    break
-                out.write(chunk)
-        written = hashlib.sha256(staging.read_bytes()).hexdigest()
-        if written != expected:
-            staging.unlink(missing_ok=True)
-            return {'ok': False, 'reason': 'digest_mismatch', 'detail': '%s != %s' % (written, expected)}
-        os.replace(staging, target)
-    except Exception as error:  # noqa: BLE001
-        staging.unlink(missing_ok=True)
+        previous = json.loads(sidecar.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        previous = {}
+    if not isinstance(previous, dict) or previous.get('url') != url:
+        part.unlink(missing_ok=True)
+    try:
+        sidecar.write_text(json.dumps({'url': url, 'tag': tag}), encoding='utf-8')
+    except OSError:
+        pass
+    try:
+        got = downloader(url, part, LIMIT, report=say)
+    except Exception as error:  # noqa: BLE001 - a failed download is a refusal, not a crash
+        return {'ok': False, 'reason': 'download_failed', 'detail': str(error)[:200]}
+    if got.get('sha256') != expected:
+        # A resumed file can be a splice of two builds, so a mismatch after a resume gets one
+        # clean fetch of the whole file before the release is refused.
+        if got.get('resumed_from'):
+            part.unlink(missing_ok=True)
+            say('restart')
+            try:
+                got = downloader(url, part, LIMIT, report=say)
+            except Exception as error:  # noqa: BLE001
+                return {'ok': False, 'reason': 'download_failed', 'detail': str(error)[:200]}
+        if got.get('sha256') != expected:
+            part.unlink(missing_ok=True)
+            sidecar.unlink(missing_ok=True)
+            return {'ok': False, 'reason': 'digest_mismatch',
+                    'detail': '%s != %s' % (got.get('sha256'), expected)}
+    size = got.get('bytes') or 0
+    say('verify', size, size)
+    try:
+        os.replace(part, target)
+        sidecar.unlink(missing_ok=True)
+    except OSError as error:
+        part.unlink(missing_ok=True)
         return {'ok': False, 'reason': 'stage_failed', 'detail': str(error)[:200]}
     marker = {'tag': tag, 'path': str(target), 'sha256': expected, 'size': size,
               'signed_by': role, 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
     _marker_path(root).write_text(json.dumps(marker, ensure_ascii=False, indent=1), encoding='utf-8')
     return {'ok': True, 'reason': '', 'tag': tag, 'path': str(target), 'sha256': expected,
-            'size': size, 'signed_by': role}
+            'size': size, 'signed_by': role, 'resumed_from': got.get('resumed_from') or 0}
 
 
 def pending(root):
@@ -120,7 +148,7 @@ def pending(root):
 
 
 def clear_pending(root):
-    """Forget the staged update and remove the copy. The install is untouched."""
+    """Forget the staged update, the copy, and any half-downloaded part. The install is untouched."""
     data = pending(root)
     folder = update_dir(root)
     removed = []
@@ -131,6 +159,13 @@ def clear_pending(root):
         except OSError:
             pass
     _marker_path(root).unlink(missing_ok=True)
+    # The part file is a download in progress or a download that broke. "Later" means forget
+    # it, so the next attempt starts from zero and nothing half-arrived is left on the disk.
+    for leftover in (folder / (ASSET + '.part'), folder / (ASSET + '.part.json')):
+        try:
+            leftover.unlink(missing_ok=True)
+        except OSError:
+            pass
     try:
         folder.rmdir()
     except OSError:

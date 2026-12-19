@@ -19331,6 +19331,159 @@
       "es": "No se calcula: necesita la capacidad de diseño y la capacidad máxima.",
       "pt": "Não calculado: precisa da capacidade de projeto e da capacidade máxima.",
       "vi": "Không tính được: cần dung lượng thiết kế và dung lượng tối đa."
+    },
+    "Проверяем подпись списка контрольных сумм.": {
+      "ru": "Проверяем подпись списка контрольных сумм.",
+      "en": "Checking the signature of the checksums file.",
+      "zh": "正在校验校验和文件的签名。",
+      "ar": "نتحقق من توقيع ملف قوائم التحقق.",
+      "es": "Comprobando la firma del archivo de sumas de comprobación.",
+      "pt": "A verificar a assinatura do ficheiro de somas de verificação.",
+      "vi": "Đang kiểm tra chữ ký của tệp danh sách mã kiểm tra."
+    },
+    "Проверяем скачанный файл.": {
+      "ru": "Проверяем скачанный файл.",
+      "en": "Checking the downloaded file.",
+      "zh": "正在校验已下载的文件。",
+      "ar": "نتحقق من الملف الذي تم تنزيله.",
+      "es": "Comprobando el archivo descargado.",
+      "pt": "A verificar o ficheiro transferido.",
+      "vi": "Đang kiểm tra tệp đã tải về."
+    },
+    "Сервер не принял докачку: файл скачивается заново.": {
+      "ru": "Сервер не принял докачку: файл скачивается заново.",
+      "en": "The server did not accept the resume, so the file is downloading again from the start.",
+      "zh": "服务器未接受续传，正在从头重新下载文件。",
+      "ar": "الخادم لم يقبل استكمال التنزيل، فالتنزيل يبدأ من الأول.",
+      "es": "El servidor no aceptó la reanudación, así que el archivo se descarga otra vez desde el principio.",
+      "pt": "O servidor não aceitou a retoma, por isso o ficheiro está a ser transferido de novo desde o início.",
+      "vi": "Máy chủ không nhận tải tiếp, nên tệp đang được tải lại từ đầu."
+    },
+    "Продолжаем с {done} МБ: файл уже был скачан частично.": {
+      "ru": "Продолжаем с {done} МБ: файл уже был скачан частично.",
+      "en": "Continuing from {done} MB: part of the file was already downloaded.",
+      "zh": "从 {done} MB 继续：文件之前已下载了一部分。",
+      "ar": "نكمل من {done} م.ب: جزء من الملف كان قد نزل بالفعل.",
+      "es": "Continuando desde {done} MB: parte del archivo ya se había descargado.",
+      "pt": "A continuar a partir de {done} MB: parte do ficheiro já tinha sido transferida.",
+      "vi": "Tiếp tục từ {done} MB: một phần tệp đã được tải trước đó."
+    },
+    "Повторить скачивание": {
+      "ru": "Повторить скачивание",
+      "en": "Download again",
+      "zh": "重新下载",
+      "ar": "أعد التنزيل",
+      "es": "Descargar otra vez",
+      "pt": "Transferir de novo",
+      "vi": "Tải lại"
+    },
+    "Номер выпуска не передан, скачивать нечего.": {
+      "ru": "Номер выпуска не передан, скачивать нечего.",
+      "en": "No release number was given, so there is nothing to download.",
+      "zh": "没有给出发布版本号，没有可下载的内容。",
+      "ar": "لم يُحدَّد رقم الإصدار، فلا يوجد ما يُنزَّل.",
+      "es": "No se indicó ningún número de versión, así que no hay nada que descargar.",
+      "pt": "Não foi indicado nenhum número de versão, por isso não há nada para transferir.",
+      "vi": "Không có số bản phát hành nên không có gì để tải."
+    },
+    "Выпуск не прошёл проверку подписи, поэтому файл не скачивался.": {
+      "ru": "Выпуск не прошёл проверку подписи, поэтому файл не скачивался.",
+      "en": "The release did not pass the signature check, so the file was not downloaded.",
+      "zh": "该版本未通过签名校验，因此没有下载文件。",
+      "ar": "الإصدار لم يتجاوز فحص التوقيع، لذلك لم يُنزَّل الملف.",
+      "es": "La versión no superó la comprobación de firma, así que el archivo no se descargó.",
+      "pt": "A versão não passou a verificação de assinatura, por isso o ficheiro não foi transferido.",
+      "vi": "Bản phát hành không đạt kiểm tra chữ ký nên tệp đã không được tải về."
+    },
+    "В подписанном списке контрольных сумм нет установщика.": {
+      "ru": "В подписанном списке контрольных сумм нет установщика.",
+      "en": "The signed checksums file does not list the installer.",
+      "zh": "已签名的校验和文件中没有安装程序。",
+      "ar": "ملف قوائم التحقق الموقَّع لا يحتوي على برنامج التثبيت.",
+      "es": "El archivo firmado de sumas de comprobación no incluye el instalador.",
+      "pt": "O ficheiro assinado de somas de verificação não inclui o instalador.",
+      "vi": "Tệp danh sách mã kiểm tra đã ký không có trình cài đặt."
+    },
+    "Скачивание прервалось. Нажмите кнопку ещё раз: загрузка продолжится с того места, где оборвалась. Если так и не выйдет, установщик можно скачать со страницы релиза.": {
+      "ru": "Скачивание прервалось. Нажмите кнопку ещё раз: загрузка продолжится с того места, где оборвалась. Если так и не выйдет, установщик можно скачать со страницы релиза.",
+      "en": "The download stopped. Press the button again: it continues from where it stopped. If it still does not finish, the installer can be downloaded from the release page.",
+      "zh": "下载中断了。再按一次按钮：下载会从断开的地方继续。如果仍然不行，可以从发布页面下载安装程序。",
+      "ar": "التنزيل انقطع. اضغط الزر مرة أخرى: سيكمل من حيث توقّف. وإذا لم ينجح، يمكنك تنزيل برنامج التثبيت من صفحة الإصدار.",
+      "es": "La descarga se interrumpió. Pulsa el botón otra vez: continúa desde donde se cortó. Si aun así no termina, el instalador se puede descargar desde la página de la versión.",
+      "pt": "A transferência interrompeu-se. Carregue no botão outra vez: continua a partir do ponto onde parou. Se mesmo assim não terminar, o instalador pode ser transferido da página da versão.",
+      "vi": "Quá trình tải đã dừng. Hãy bấm lại nút: quá trình sẽ tiếp tục từ chỗ đã dừng. Nếu vẫn không xong, có thể tải trình cài đặt từ trang phát hành."
+    },
+    "Скачанный файл не совпал с контрольной суммой из подписанного списка, поэтому он удалён и установлен не будет.": {
+      "ru": "Скачанный файл не совпал с контрольной суммой из подписанного списка, поэтому он удалён и установлен не будет.",
+      "en": "The downloaded file did not match the checksum in the signed list, so it has been deleted and will not be installed.",
+      "zh": "下载的文件与已签名列表中的校验和不一致，因此已被删除，不会安装。",
+      "ar": "الملف الذي نزل لا يطابق بصمة التحقق في القائمة الموقَّعة، لذلك حُذف ولن يُثبَّت.",
+      "es": "El archivo descargado no coincidió con la suma de comprobación de la lista firmada, así que se ha borrado y no se instalará.",
+      "pt": "O ficheiro transferido não correspondeu à soma de verificação da lista assinada, por isso foi apagado e não será instalado.",
+      "vi": "Tệp đã tải không khớp với mã kiểm tra trong danh sách đã ký nên đã bị xoá và sẽ không được cài."
+    },
+    "Не удалось записать файл обновления на диск.": {
+      "ru": "Не удалось записать файл обновления на диск.",
+      "en": "The update file could not be written to disk.",
+      "zh": "无法将更新文件写入磁盘。",
+      "ar": "تعذّر كتابة ملف التحديث على القرص.",
+      "es": "No se pudo escribir el archivo de actualización en el disco.",
+      "pt": "Não foi possível escrever o ficheiro de atualização no disco.",
+      "vi": "Không ghi được tệp cập nhật lên đĩa."
+    },
+    "Скачивание обновления уже идёт.": {
+      "ru": "Скачивание обновления уже идёт.",
+      "en": "The update download is already running.",
+      "zh": "更新下载已在进行中。",
+      "ar": "تنزيل التحديث جارٍ بالفعل.",
+      "es": "La descarga de la actualización ya está en marcha.",
+      "pt": "A transferência da atualização já está a decorrer.",
+      "vi": "Bản cập nhật đang được tải."
+    },
+    "Не удалось запустить установщик.": {
+      "ru": "Не удалось запустить установщик.",
+      "en": "The installer could not be started.",
+      "zh": "无法启动安装程序。",
+      "ar": "تعذّر تشغيل برنامج التثبيت.",
+      "es": "No se pudo iniciar el instalador.",
+      "pt": "Não foi possível iniciar o instalador.",
+      "vi": "Không khởi chạy được trình cài đặt."
+    },
+    "Файл оборвался: получено {have} из {total} байт.": {
+      "ru": "Файл оборвался: получено {have} из {total} байт.",
+      "en": "The file stopped short: {have} of {total} bytes arrived.",
+      "zh": "文件未传完：已收到 {have} 字节，共 {total} 字节。",
+      "ar": "الملف لم يكتمل: وصل {have} بايت من {total}.",
+      "es": "El archivo quedó incompleto: llegaron {have} de {total} bytes.",
+      "pt": "O ficheiro ficou incompleto: chegaram {have} de {total} bytes.",
+      "vi": "Tệp bị thiếu: đã nhận {have} trên {total} byte."
+    },
+    "Причина: ": {
+      "ru": "Причина: ",
+      "en": "Reason: ",
+      "zh": "原因：",
+      "ar": "السبب: ",
+      "es": "Motivo: ",
+      "pt": "Motivo: ",
+      "vi": "Lý do: "
+    },
+    "Скачивание обновления {tag}: сервер не сообщил размер, скачано {done} МБ": {
+      "ru": "Скачивание обновления {tag}: сервер не сообщил размер, скачано {done} МБ",
+      "en": "Downloading update {tag}: the server stated no size, {done} MB downloaded",
+      "zh": "正在下载更新 {tag}：服务器未告知大小，已下载 {done} MB",
+      "ar": "تنزيل التحديث {tag}: الخادم لم يذكر الحجم، تم تنزيل {done} م.ب",
+      "es": "Descargando la actualización {tag}: el servidor no indicó el tamaño, {done} MB descargados",
+      "pt": "A transferir a atualização {tag}: o servidor não indicou o tamanho, {done} MB transferidos",
+      "vi": "Đang tải bản cập nhật {tag}: máy chủ không cho biết dung lượng, đã tải {done} MB"
+    },
+    "Скачивание обновления {tag}: {done} МБ из {total} МБ": {
+      "ru": "Скачивание обновления {tag}: {done} МБ из {total} МБ",
+      "en": "Downloading update {tag}: {done} MB of {total} MB",
+      "zh": "正在下载更新 {tag}：已下载 {done} MB，共 {total} MB",
+      "ar": "تنزيل التحديث {tag}: {done} م.ب من {total} م.ب",
+      "es": "Descargando la actualización {tag}: {done} MB de {total} MB",
+      "pt": "A transferir a atualização {tag}: {done} MB de {total} MB",
+      "vi": "Đang tải bản cập nhật {tag}: {done} MB trong {total} MB"
     }
   }
 }

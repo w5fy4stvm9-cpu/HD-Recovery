@@ -137,6 +137,9 @@ class Studio:
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
         self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._schematic=None;self._models=None;self._model=None
+        # The update that installs itself: the download runs on its own thread and reports
+        # here, the same way the engine payload does, so the page can draw a bar from state.
+        self._update_progress=None;self._update_result=None;self._update_running=False;self._update_thread=None
         self._arduino=None;self._arduino_stop=False
         self._details_retry_at=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
@@ -180,7 +183,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -1528,19 +1531,97 @@ class Studio:
     # The verification is the feature: selfupdate refuses before anything is downloaded, and
     # the app never replaces its own running exe. It stages, and the swap happens after exit.
 
+    # Every refusal has a sentence, and the sentence is a catalogue key so the page reads it
+    # in the technician's language. The exception text travels beside it as the detail.
+    UPDATE_REASONS = {
+        'nothing_to_install': 'Сначала проверьте обновления: подтверждённого нового выпуска нет.',
+        'no_release': 'Номер выпуска не передан, скачивать нечего.',
+        'not_verified': 'Выпуск не прошёл проверку подписи, поэтому файл не скачивался.',
+        'no_asset_in_sums': 'В подписанном списке контрольных сумм нет установщика.',
+        'download_failed': 'Скачивание прервалось. Нажмите кнопку ещё раз: загрузка продолжится с того места, где оборвалась. Если так и не выйдет, установщик можно скачать со страницы релиза.',
+        'digest_mismatch': 'Скачанный файл не совпал с контрольной суммой из подписанного списка, поэтому он удалён и установлен не будет.',
+        'stage_failed': 'Не удалось записать файл обновления на диск.',
+        'busy': 'Скачивание обновления уже идёт.',
+        'not_staged': 'Подготовленного обновления нет: сначала скачайте и проверьте его.',
+        'spawn_failed': 'Не удалось запустить установщик.',
+    }
+
+    def _update_describe(self, result):
+        """The result the page shows: the code, its sentence, and the exception behind it."""
+        reason = str(result.get('reason') or '')
+        described = dict(result)
+        if described.get('ok'):
+            described['reason_key'] = ''
+            described['reason_fields'] = {}
+            return described
+        described['reason_key'] = self.UPDATE_REASONS.get(reason, 'Обновление не установлено: {why}')
+        described['reason_fields'] = {'why': reason} if reason not in self.UPDATE_REASONS else {}
+        return described
+
     def update_stage(self):
-        """Download and verify the newer release, and stage it. Nothing is installed here."""
+        """Start the verified download and stage it. Nothing is installed here.
+
+        The download runs on its own thread: the page keeps polling state() and draws the bar
+        from update_progress, and it keeps its buttons while the bytes arrive. The result stays
+        in update_result until the next attempt, so a failure is still on the page afterwards.
+        """
         with self._lock:
+            if self._update_running:
+                return self._update_describe({'ok': False, 'reason': 'busy', 'detail': ''})
             check = dict(self._tools.get('updates') or {})
-        tag = check.get('latest') if check.get('newer') and check.get('verified') else None
-        if not tag:
-            return {'ok': False, 'reason': 'nothing_to_install',
-                    'detail': self._tr('Сначала проверьте обновления: подтверждённого нового выпуска нет.')}
-        result = selfupdate.stage(c.DATA, tag)
-        self._write(self._tr('Обновление {tag}: проверено и подготовлено.', tag=tag) if result.get('ok')
-                    else self._tr('Обновление не установлено: {why}', why=result.get('reason', '')),
-                    'ok' if result.get('ok') else 'warn')
-        return result
+            tag = check.get('latest') if check.get('newer') and check.get('verified') else None
+            if not tag:
+                result = self._update_describe({'ok': False, 'reason': 'nothing_to_install', 'detail': ''})
+                self._update_result = result
+                self._update_progress = {'phase': 'idle', 'state': 'failed', 'done': 0, 'total': None,
+                                         'resumed_from': 0, 'reason': 'nothing_to_install', 'detail': ''}
+                return dict(result)
+            self._update_running = True
+            self._update_result = None
+            self._update_progress = {'phase': 'sums', 'state': 'running', 'done': 0, 'total': None,
+                                     'resumed_from': 0, 'tag': tag}
+        self._update_thread = threading.Thread(target=self._update_worker, args=(tag,), daemon=True)
+        self._update_thread.start()
+        return {'ok': True, 'started': True, 'tag': tag}
+
+    def _update_worker(self, tag):
+        """The download itself, off the page's thread. Its only output is state."""
+        def progress(info):
+            with self._lock:
+                self._update_progress = {**info, 'tag': tag, 'state': 'running'}
+        try:
+            result = selfupdate.stage(c.DATA, tag, progress=progress)
+        except Exception as error:  # noqa: BLE001 - a crash here is still a refusal with a reason
+            result = {'ok': False, 'reason': 'stage_failed', 'detail': str(error)[:200]}
+        described = self._update_describe(result)
+        with self._lock:
+            self._update_running = False
+            self._update_result = described
+            if result.get('ok'):
+                size = int(result.get('size') or 0)
+                self._update_progress = {'phase': 'done', 'state': 'ok', 'done': size, 'total': size,
+                                         'resumed_from': int(result.get('resumed_from') or 0),
+                                         'tag': result.get('tag') or tag}
+            else:
+                before = dict(self._update_progress or {})
+                self._update_progress = {'phase': before.get('phase', 'download'), 'state': 'failed',
+                                         'done': int(before.get('done') or 0),
+                                         'total': before.get('total'),
+                                         'resumed_from': int(before.get('resumed_from') or 0),
+                                         'tag': before.get('tag') or tag,
+                                         'reason': described.get('reason', ''),
+                                         'detail': described.get('detail', '')}
+        if result.get('ok'):
+            self._write(self._tr('Обновление {tag}: проверено и подготовлено.', tag=tag), 'ok')
+            return
+        key = described['reason_key']
+        self._write(self._tr(key, **described['reason_fields']), 'warn',
+                    key=key if not described['reason_fields'] else None)
+        detail = str(described.get('detail') or '')
+        if detail and detail != self._tr(key, **described['reason_fields']):
+            # The exception text, verbatim and on its own line: a code the technician cannot
+            # look up is what made the last failure unreadable.
+            self._write(detail, 'warn')
 
     def update_pending(self):
         """The staged update the page may offer, or nothing."""
