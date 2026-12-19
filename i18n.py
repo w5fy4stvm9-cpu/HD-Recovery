@@ -10,7 +10,7 @@ Adding a language is a data change: append it to `languages`, fill its values
 in `strings`, and the interface shows the new language button, switches the
 direction from the data, and stores the choice like any other.
 """
-import json
+import json, re
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
@@ -67,25 +67,65 @@ class Catalog:
         return {'source': self.source, 'languages': self.languages, 'strings': self.strings}
 
 
+def _template_fields(template, text):
+    """The values a sentence carries, when it is this template with its placeholders filled.
+
+    The program substitutes a value into a catalogue sentence before anyone sees it, so the
+    stored string is not equal to the entry: it is the entry with `{name}` replaced. Matching
+    the template with each placeholder as a capture is what recovers the key and the values,
+    and it is done with a full match on both ends so an unrelated sentence cannot slip in.
+    """
+    parts = re.split(r'(\{\w+\})', template)
+    if len(parts) == 1:
+        return None
+    pattern, names = '', []
+    for index, part in enumerate(parts):
+        if part.startswith('{') and part.endswith('}') and len(part) > 2:
+            names.append(part[1:-1])
+            pattern += '(.+?)'
+        else:
+            pattern += re.escape(part)
+    match = re.fullmatch(pattern, text, re.S)
+    if not match:
+        return None
+    return dict(zip(names, match.groups()))
+
+
 def key_for(text):
-    """The catalogue key a sentence came from, in whatever language it was built in.
+    """(key, fields) for a sentence the catalogue produced, in any language it produced it.
 
     A sentence translated before it was stored cannot be translated again later: it is a
-    string in one language with nothing left to say which. Anything that keeps a sentence
-    for a later render has to keep its key instead, and this is how a caller that was handed
-    the sentence can still find it. An exact source-language match wins, so a Russian wording
-    is never mapped through another entry's translation.
+    string in one language with nothing left to say which. Anything that keeps a sentence for
+    a later render has to keep its key and the values it carried, and this is how a caller that
+    was handed the finished sentence finds them. An exact source-language match wins; after
+    that, a template with its placeholders filled is matched, so a sentence built three layers
+    down in core still comes back as its key.
     """
     if not isinstance(text, str) or not text.strip():
-        return None
+        return None, {}
     text = text.strip()
     if text in _catalog.strings:
-        return text
+        return text, {}
+    best = None
     for key, values in _catalog.strings.items():
         for value in values.values():
-            if isinstance(value, str) and value.strip() == text:
-                return key
-    return None
+            if not isinstance(value, str):
+                continue
+            if '{' not in value:
+                # A sentence with no values in it: the translation is the whole sentence.
+                if value.strip() == text:
+                    return key, {}
+                continue
+            fields = _template_fields(value, text)
+            if fields is None:
+                continue
+            # The most specific template wins: the one whose fixed text is longest.
+            literal = len(re.sub(r'\{\w+\}', '', value))
+            if best is None or literal > best[0]:
+                best = (literal, key, fields)
+    if best:
+        return best[1], best[2]
+    return None, {}
 
 
 _catalog = Catalog()

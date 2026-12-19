@@ -307,6 +307,42 @@ class TestTheNoteFollowsTheLanguage(Base):
         self.assertEqual(note['text'], _i18n.catalog().t(key, 'ar'))
         self.assertNotEqual(note['text'], built)
 
+    def test_a_refusal_with_a_value_in_it_keeps_the_value_in_every_language(self):
+        # The sentence he keeps catching, with the model in it. The catalogue client raises it
+        # built in the language that was on screen, the page keeps it under the button, and it
+        # is read again in whatever language is on screen later. An exact-string match cannot
+        # find it: no catalogue string carries this model. The template can, and the value has
+        # to survive the trip, because the model is the only fact in the sentence.
+        key = 'Каталог IPSW.me не вернул ни одной сборки для модели {model}.'
+        raised = i18n.t(key, model='iPhone12,3')
+        self.assertIn('iPhone12,3', raised)
+        with patch.object(self.s, '_fw_model', return_value='iPhone12,3'), \
+                patch.object(x, 'catalog', side_effect=ValueError(raised)), run_now(self.s):
+            self.assertRaises(ValueError, self.s.firmware_builds)
+        english = self.s.state()['fw_pick_note']
+        self.assertEqual(english['text'], raised)
+        for language in ('ru', 'ar', 'zh'):
+            self.s.set_language(language)
+            note = self.s.state()['fw_pick_note']
+            self.assertIsNotNone(note, language)
+            self.assertEqual(note['text'], i18n.t(key, model='iPhone12,3'), language)
+            self.assertIn('iPhone12,3', note['text'], language)
+            self.assertNotEqual(note['text'], raised, language)
+
+    def test_the_engine_refusal_kept_on_the_page_is_read_in_the_language_on_screen(self):
+        # The exact sentence from his report, arriving the way it arrives: raised in English by
+        # the core, kept as the note under the button, then read in Russian and Arabic.
+        import core as _c
+        self.s.set_language('en')
+        raised = _c.mode_payload_text('noengine')
+        self.s._fw_say('main', text=raised, level='warn')
+        for language in ('ru', 'ar'):
+            self.s.set_language(language)
+            note = self.s.state()['fw_note']
+            self.assertIsNotNone(note, language)
+            self.assertEqual(note['text'], _c.mode_payload_text('noengine'), language)
+            self.assertNotEqual(note['text'], raised, language)
+
     def test_a_sentence_the_code_wrote_goes_instead_of_going_stale(self):
         self.s._fw_say('main', text='translated when it was written', level='warn')
         self.s.set_language('ar')
