@@ -67,6 +67,27 @@ class Catalog:
         return {'source': self.source, 'languages': self.languages, 'strings': self.strings}
 
 
+def key_for(text):
+    """The catalogue key a sentence came from, in whatever language it was built in.
+
+    A sentence translated before it was stored cannot be translated again later: it is a
+    string in one language with nothing left to say which. Anything that keeps a sentence
+    for a later render has to keep its key instead, and this is how a caller that was handed
+    the sentence can still find it. An exact source-language match wins, so a Russian wording
+    is never mapped through another entry's translation.
+    """
+    if not isinstance(text, str) or not text.strip():
+        return None
+    text = text.strip()
+    if text in _catalog.strings:
+        return text
+    for key, values in _catalog.strings.items():
+        for value in values.values():
+            if isinstance(value, str) and value.strip() == text:
+                return key
+    return None
+
+
 _catalog = Catalog()
 _language = _catalog.source
 

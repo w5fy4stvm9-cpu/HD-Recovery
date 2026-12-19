@@ -292,6 +292,21 @@ class TestTheNoteFollowsTheLanguage(Base):
         self.assertNotEqual(english, arabic)
         self.assertTrue(any('\u0600' <= ch <= '\u06ff' for ch in arabic), arabic)
 
+    def test_a_note_built_in_one_language_is_read_back_in_another(self):
+        # The refusal core raises for a missing engine, built in Chinese, kept as a note, then
+        # read in Arabic. The sentence is the same one he saw in a Chinese window, and the note
+        # has to come back in the language on screen rather than the one it was made in.
+        import i18n as _i18n
+        key = 'Движок не подготовлен: без irecovery режим телефона не прочитать. Подготовьте движок и нажмите «Проверить снова».'
+        self.s.set_language('zh')
+        built = _i18n.catalog().t(key, 'zh')
+        self.assertNotEqual(built, _i18n.catalog().t(key, 'ru'))
+        self.s._fw_say('pick', text=built, level='warn')
+        self.s.set_language('ar')
+        note = self.s.state()['fw_pick_note']
+        self.assertEqual(note['text'], _i18n.catalog().t(key, 'ar'))
+        self.assertNotEqual(note['text'], built)
+
     def test_a_sentence_the_code_wrote_goes_instead_of_going_stale(self):
         self.s._fw_say('main', text='translated when it was written', level='warn')
         self.s.set_language('ar')

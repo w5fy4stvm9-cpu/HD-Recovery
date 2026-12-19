@@ -483,12 +483,16 @@ class Studio:
         was produced and cannot be, which is why set_language drops that kind instead of
         leaving it in the old language.
         """
-        if key is None and text and text in i18n.catalog().strings:
-            # A refusal that is a catalogue sentence was translated when it was produced, so it
-            # would stay in that language for every render after it. Stored as its key it is
-            # read again each time, like every other sentence the page shows. Anything that is
-            # not a catalogue key is a technical message and stays as the text it arrived as.
-            key, text = text, None
+        if key is None and text:
+            # A refusal that is a catalogue sentence was translated when it was produced - in
+            # whatever language was on screen then - so keeping the string would keep that
+            # language for every render after it. The key is found from the sentence itself, in
+            # any language, and stored instead: the note is then read again on every render like
+            # every other sentence the page shows. A message that is in no language of the
+            # catalogue is a technical string and stays the text it arrived as.
+            found = i18n.key_for(text)
+            if found:
+                key, text = found, None
         entry={'key':key,'text':text,'level':level,'fields':fields}
         with self._lock:
             if slot=='pick':self._fw_pick_data=entry
