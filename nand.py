@@ -237,7 +237,8 @@ def _source_note(sources, code):
 
 def _as_row(data, row):
     """A record row shaped like an answer, so the page can print it beside another answer."""
-    out = {'input': row['code'], 'status': 'resolved', 'capacity_gb': row['capacity_gb'],
+    out = {'input': row['code'], 'status': 'resolved' if row.get('capacity_gb') else 'unresolved',
+           'capacity_gb': row['capacity_gb'],
            'capacity_source': 'record', 'vendor': row['vendor'], 'family': row['family'],
            'family_label': FAMILY.get(row['family'], row['family']),
            'device_code': row.get('device_code') or '', 'package': row.get('package') or '',
@@ -300,6 +301,17 @@ def lookup(raw):
 
     # A row in the record is the strongest answer: it carries a source and a confidence.
     row = _row(data, code)
+    if row and row.get('capacity_gb') is None:
+        # A row that carries the part but no capacity is not an answer: the marking is known,
+        # the capacity is not, and the note says why. It answers the way an unresolved code
+        # does, so the page never prints a figure the record does not hold.
+        out.update(status='unresolved', capacity_gb=None, capacity_source='',
+                   vendor=row.get('vendor') or '', family=row.get('family') or '',
+                   family_label=FAMILY.get(row.get('family'), row.get('family') or ''),
+                   device_code=row.get('device_code') or '', package=row.get('package') or '',
+                   confidence='unverified', reason=NOT_CONFIRMED, detail=row.get('notes') or '',
+                   row=row, sources=list(row.get('sources') or []))
+        return out
     if row:
         out.update(status='resolved', capacity_gb=row['capacity_gb'], capacity_source='record',
                    vendor=row['vendor'], family=row['family'],

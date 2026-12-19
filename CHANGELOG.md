@@ -13,8 +13,9 @@ NAND page that now carries his own sheet.
   model can take, each with its version, its build and whether Apple still signs it, and downloads
   the one he chooses. When there is no phone or no engine, the reason appears next to the button
   instead of in the log card on another page.
-- New: the NAND table answers from his own sheet: 306 parts, the codes that answer under more than
-  one spelling, and SDSBFBG16 at 128 GB.
+- New: the NAND table answers from his own sheet: 307 parts, the codes that answer under more than
+  one spelling, SDSBFBG16 at 128 GB, and one part recorded as known with its capacity not yet
+  settled, which the page says in those words instead of showing a figure nobody confirmed.
 - New: the NAND_Query compatibility matrix sits under the part lookup on the same page: 454 rows, a
   column per model family, R and F in each cell, with his search and four filters, a sticky header
   and the part column pinned, so he no longer opens a separate page to ask whether a chip fits.
