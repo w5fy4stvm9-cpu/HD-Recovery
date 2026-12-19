@@ -26,6 +26,55 @@ class TestTheRecordIsRederived(unittest.TestCase):
             self.assertTrue(got['confidence'], row['code'])
 
 
+class TestOnePartUnderEverySpelling(unittest.TestCase):
+    """A part has one row and answers under every spelling it is printed or written with."""
+
+    def test_every_spelling_in_the_record_answers(self):
+        for row in DATA['codes']:
+            for alias in row.get('aliases') or []:
+                got = nand.lookup(alias)
+                self.assertEqual(got['status'], 'resolved', alias)
+                self.assertEqual(got['capacity_gb'], row['capacity_gb'], alias)
+                self.assertTrue(got['sources'], alias)
+
+    def test_an_alias_never_shadows_another_parts_own_number(self):
+        own = {row['code'] for row in DATA['codes']}
+        for row in DATA['codes']:
+            for alias in row.get('aliases') or []:
+                self.assertNotIn(alias, own, alias)
+
+    def test_the_code_on_the_chip_answers_at_the_recorded_capacity(self):
+        got = nand.lookup('SDSBFBG16')
+        self.assertEqual(got['status'], 'resolved')
+        self.assertEqual(got['capacity_gb'], 128)
+        self.assertEqual(got['package'], 'BGA110 -S4E')
+
+    def test_a_capacity_suffix_from_an_older_sheet_is_not_the_answer(self):
+        # The sheet wrote this part as SDSBFBG16-192G. The owner settled it on 2026-12-19:
+        # 128 GB, and the -192G is a suffix in the sheet, not a capacity on the chip.
+        for code in ('SDSBFBG16-192G', 'SDSBFBGI6-192G'):
+            got = nand.lookup(code)
+            self.assertEqual(got['status'], 'resolved', code)
+            self.assertEqual(got['capacity_gb'], 128, code)
+
+    def test_a_bare_code_answers_from_the_full_markings_it_belongs_to(self):
+        self.assertEqual(nand.lookup('TSB3227')['capacity_gb'], 128)
+        self.assertEqual(nand.lookup('K6B2')['capacity_gb'], 1024)
+
+    def test_a_merged_spelling_still_answers(self):
+        for code, gb in (('THGBX4TOT8KLF0E', 128), ('THGVX1G8D4GLA0B', 32)):
+            got = nand.lookup(code)
+            self.assertEqual(got['status'], 'resolved', code)
+            self.assertEqual(got['capacity_gb'], gb, code)
+
+    def test_a_capacity_without_a_recorded_package_is_still_an_answer(self):
+        got = nand.lookup('SDSFGJLKH')
+        self.assertEqual(got['status'], 'resolved')
+        self.assertEqual(got['capacity_gb'], 1024)
+        self.assertEqual(got['package'], '')
+        self.assertIsNone(got['fits'])
+
+
 class TestOneFamilyIsNotAnother(unittest.TestCase):
     def test_a_device_code_is_read_in_its_own_family_only(self):
         # 5A4 is 256 GB in S5E and means nothing in S6E; 8A7 is the S6E code for 256 GB.

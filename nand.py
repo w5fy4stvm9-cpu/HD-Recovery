@@ -95,12 +95,15 @@ def _index():
     data = _load()
     rows = []
     for row in data.get('codes') or []:
-        code = (row.get('code') or '').replace(' ', '').upper()
-        if code:
-            rows.append({'code': code, 'capacity_gb': row.get('capacity_gb'),
-                         'package': row.get('package') or '', 'vendor': row.get('vendor') or '',
-                         'family_label': FAMILY.get(row.get('family'), row.get('family') or ''),
-                         'vendor_pn': row.get('vendor_pn') or '', 'kind': 'code'})
+        # A row answers under its own part number and under every spelling it accepts, so a
+        # code copied from an older sheet still finds the part it names.
+        for code in [row.get('code')] + list(row.get('aliases') or []):
+            code = (code or '').replace(' ', '').upper()
+            if code:
+                rows.append({'code': code, 'capacity_gb': row.get('capacity_gb'),
+                             'package': row.get('package') or '', 'vendor': row.get('vendor') or '',
+                             'family_label': FAMILY.get(row.get('family'), row.get('family') or ''),
+                             'vendor_pn': row.get('vendor_pn') or '', 'kind': 'code'})
     # A code the record carries but has not confirmed is listed too: the field should
     # recognise a part the record knows, and the list says the capacity is not established,
     # which is the same answer the read gives. The record also files notes in this list
@@ -168,9 +171,18 @@ def suggest(raw, limit=8):
 
 
 def _row(data, code):
-    for row in data.get('codes', []):
-        if (row.get('code') or '').replace(' ', '').upper() == code.replace(' ', '').upper():
+    """The row this marking names: its own part number first, then a spelling it accepts."""
+    wanted = code.replace(' ', '').upper()
+    rows = data.get('codes', [])
+    for row in rows:
+        if (row.get('code') or '').replace(' ', '').upper() == wanted:
             return row
+    # A part's own number always wins: an alias is a spelling of one row, never a claim on
+    # another row's number.
+    for row in rows:
+        for alias in row.get('aliases') or []:
+            if (alias or '').replace(' ', '').upper() == wanted:
+                return row
     return None
 
 
@@ -202,7 +214,8 @@ def _capacity_models(data, capacity, *keys):
     for row in data.get('codes', []):
         code = (row.get('code') or '').replace(' ', '').upper()
         pn = (row.get('vendor_pn') or '').replace(' ', '').upper()
-        if code not in wanted and pn not in wanted:
+        aliases = {(a or '').replace(' ', '').upper() for a in row.get('aliases') or []}
+        if code not in wanted and pn not in wanted and not (aliases & wanted):
             continue
         if row.get('capacity_gb') != capacity:
             continue
