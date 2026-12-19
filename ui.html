@@ -2967,7 +2967,7 @@ function renderDetailsPage(r){
       copy.disabled=!(row.state==='read'&&row.value);
       /* A row with no value has nothing to copy, and an icon that is only disabled still draws:
          it is emptied as well as hidden, so a refused row carries no copy button at all. */
-      if(copy.disabled){copy.style.visibility='hidden';copy.textContent='';copy.tabIndex=-1}
+      if(copy.disabled){copy.style.display='none';copy.textContent='';copy.tabIndex=-1}
       line.append(k,v,copy);rows.append(line);
       if(row.note&&row.state==='read'&&row.key!=='firmware'&&row.key!=='ecid'){
         /* A note is either a catalogue sentence or a raw source name: the first is translated,
