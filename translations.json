@@ -3077,14 +3077,6 @@
       "pt": "Diagnóstico necessário",
       "vi": "Cần chẩn đoán"
     },
-    "Требуется подтверждённая ошибка и сборка из журнала.": {
-      "en": "A confirmed error and a build from the log are required.",
-      "zh": "需要已确认的错误和日志中的构建号。",
-      "ar": "يلزم خطأ مؤكد وبنية من السجل.",
-      "es": "Se necesita un error confirmado y una compilación del registro.",
-      "pt": "É necessário um erro confirmado e uma compilação do log.",
-      "vi": "Cần lỗi đã xác nhận và số bản dựng từ nhật ký."
-    },
     "Требуется проверка": {
       "en": "Check required",
       "zh": "需要检查",
@@ -19331,6 +19323,186 @@
       "es": "No se calcula: necesita la capacidad de diseño y la capacidad máxima.",
       "pt": "Não calculado: precisa da capacidade de projeto e da capacidade máxima.",
       "vi": "Không tính được: cần dung lượng thiết kế và dung lượng tối đa."
+    },
+    "Сборки для подключённого iPhone": {
+      "ru": "Сборки для подключённого iPhone",
+      "en": "Builds for the connected iPhone",
+      "zh": "已连接 iPhone 的版本",
+      "ar": "البنى المتاحة للآيفون الموصول",
+      "es": "Compilaciones para el iPhone conectado",
+      "pt": "Compilações para o iPhone ligado",
+      "vi": "Bản dựng cho iPhone đang kết nối"
+    },
+    "Каталог IPSW.me для модели подключённого телефона — тот же список, что читает Firmware Center. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.": {
+      "ru": "Каталог IPSW.me для модели подключённого телефона — тот же список, что читает Firmware Center. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.",
+      "en": "The IPSW.me catalogue for the connected phone's model, the same list Firmware Center reads. Each build says whether Apple signs it right now. The download checks the size and the checksum against the catalogue; an unsigned build cannot be installed on this phone.",
+      "zh": "目录来自 IPSW.me，按已连接手机的型号列出，与 Firmware Center 读取的是同一份列表。每个版本都注明 Apple 现在是否为它签名。下载时按目录核对大小和校验和；未签名的版本无法安装到这台手机。",
+      "ar": "الفهرس من IPSW.me لطراز الهاتف الموصول، وهو نفس القائمة التي يقرأها Firmware Center. كل بنية مكتوب أمامها هل توقّعها Apple الآن. التنزيل يطابق الحجم والتحقّق مع الفهرس، والبنية غير الموقّعة لا يمكن تثبيتها على هذا الهاتف.",
+      "es": "El catálogo de IPSW.me para el modelo del teléfono conectado, la misma lista que lee Firmware Center. Cada compilación indica si Apple la firma ahora. La descarga comprueba el tamaño y la suma de verificación con el catálogo; una compilación sin firma no se puede instalar en este teléfono.",
+      "pt": "O catálogo do IPSW.me para o modelo do telefone ligado, a mesma lista que o Firmware Center lê. Cada compilação indica se a Apple a assina agora. O download confere o tamanho e a soma de verificação com o catálogo; uma compilação sem assinatura não pode ser instalada neste telefone.",
+      "vi": "Danh mục IPSW.me cho kiểu máy của điện thoại đang kết nối, cùng danh sách mà Firmware Center đọc. Mỗi bản dựng ghi rõ Apple có ký hay không ở thời điểm này. Khi tải, ứng dụng đối chiếu kích thước và mã kiểm tra với danh mục; bản dựng chưa được ký không cài được lên điện thoại này."
+    },
+    "Показать сборки": {
+      "ru": "Показать сборки",
+      "en": "Show builds",
+      "zh": "显示版本",
+      "ar": "اعرض البنى",
+      "es": "Mostrar compilaciones",
+      "pt": "Mostrar compilações",
+      "vi": "Hiện bản dựng"
+    },
+    "Скачать выбранную сборку": {
+      "ru": "Скачать выбранную сборку",
+      "en": "Download the chosen build",
+      "zh": "下载所选版本",
+      "ar": "نزّل البنية المختارة",
+      "es": "Descargar la compilación elegida",
+      "pt": "Baixar a compilação escolhida",
+      "vi": "Tải bản dựng đã chọn"
+    },
+    "Подписывается": {
+      "ru": "Подписывается",
+      "en": "Signed by Apple",
+      "zh": "Apple 已签名",
+      "ar": "موقّعة من Apple",
+      "es": "Firmada por Apple",
+      "pt": "Assinada pela Apple",
+      "vi": "Apple có ký"
+    },
+    "Сборка не выбрана": {
+      "ru": "Сборка не выбрана",
+      "en": "No build chosen",
+      "zh": "未选择版本",
+      "ar": "لم تُختَر بنية",
+      "es": "Ninguna compilación elegida",
+      "pt": "Nenhuma compilação escolhida",
+      "vi": "Chưa chọn bản dựng"
+    },
+    "Список сборок не загружен": {
+      "ru": "Список сборок не загружен",
+      "en": "Build list not loaded",
+      "zh": "版本列表未加载",
+      "ar": "قائمة البنى لم تُحمَّل",
+      "es": "Lista de compilaciones no cargada",
+      "pt": "Lista de compilações não carregada",
+      "vi": "Danh sách bản dựng chưa tải"
+    },
+    "Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.": {
+      "ru": "Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.",
+      "en": "The connected phone's model could not be read, and the build list is built from the model. Connect the phone and try again.",
+      "zh": "读不到已连接手机的型号，而版本列表按型号生成。请连接手机后重试。",
+      "ar": "لم يُقرأ طراز الهاتف الموصول، وقائمة البنى تُبنى على الطراز. وصّل الهاتف وأعد المحاولة.",
+      "es": "No se pudo leer el modelo del teléfono conectado, y la lista de compilaciones se construye a partir del modelo. Conecta el teléfono y repite.",
+      "pt": "Não foi possível ler o modelo do telefone ligado, e a lista de compilações é construída a partir do modelo. Ligue o telefone e repita.",
+      "vi": "Không đọc được kiểu máy của điện thoại đang kết nối, mà danh sách bản dựng lại dựng theo kiểu máy. Hãy kết nối điện thoại và thử lại."
+    },
+    "Каталог IPSW.me не вернул ни одной сборки для модели {model}.": {
+      "ru": "Каталог IPSW.me не вернул ни одной сборки для модели {model}.",
+      "en": "The IPSW.me catalogue returned no builds for model {model}.",
+      "zh": "IPSW.me 目录没有返回型号 {model} 的任何版本。",
+      "ar": "فهرس IPSW.me لم يُرجع أي بنية للطراز {model}.",
+      "es": "El catálogo de IPSW.me no devolvió ninguna compilación para el modelo {model}.",
+      "pt": "O catálogo do IPSW.me não devolveu nenhuma compilação para o modelo {model}.",
+      "vi": "Danh mục IPSW.me không trả về bản dựng nào cho kiểu máy {model}."
+    },
+    "Сборки для модели {model}: {count}. Выберите версию и скачайте её.": {
+      "ru": "Сборки для модели {model}: {count}. Выберите версию и скачайте её.",
+      "en": "Builds for model {model}: {count}. Choose a version and download it.",
+      "zh": "型号 {model} 的版本：{count} 个。请选择版本并下载。",
+      "ar": "بنى الطراز {model}: {count}. اختر إصدارًا ونزّله.",
+      "es": "Compilaciones para el modelo {model}: {count}. Elige una versión y descárgala.",
+      "pt": "Compilações para o modelo {model}: {count}. Escolha uma versão e baixe-a.",
+      "vi": "Bản dựng cho kiểu máy {model}: {count}. Chọn một phiên bản và tải về."
+    },
+    "Список сборок не загружен: нажмите «Показать сборки», затем выберите версию.": {
+      "ru": "Список сборок не загружен: нажмите «Показать сборки», затем выберите версию.",
+      "en": "The build list is not loaded: press \"Show builds\", then choose a version.",
+      "zh": "版本列表未加载：请按「显示版本」，然后选择版本。",
+      "ar": "قائمة البنى لم تُحمَّل: اضغط «اعرض البنى» ثم اختر إصدارًا.",
+      "es": "La lista de compilaciones no está cargada: pulse \"Mostrar compilaciones\" y elija una versión.",
+      "pt": "A lista de compilações não está carregada: prima \"Mostrar compilações\" e escolha uma versão.",
+      "vi": "Danh sách bản dựng chưa tải: bấm \"Hiện bản dựng\" rồi chọn phiên bản."
+    },
+    "Выберите сборку из списка для подключённой модели.": {
+      "ru": "Выберите сборку из списка для подключённой модели.",
+      "en": "Choose a build from the list for the connected model.",
+      "zh": "请从列表中为该型号选择一个版本。",
+      "ar": "اختر بنية من القائمة الخاصة بالطراز الموصول.",
+      "es": "Elige una compilación de la lista del modelo conectado.",
+      "pt": "Escolha uma compilação da lista do modelo ligado.",
+      "vi": "Chọn một bản dựng trong danh sách của kiểu máy đang kết nối."
+    },
+    "Скачать iOS {version} ({build}) для модели {model}? Файл занимает {size}.": {
+      "ru": "Скачать iOS {version} ({build}) для модели {model}? Файл занимает {size}.",
+      "en": "Download iOS {version} ({build}) for model {model}? The file is {size}.",
+      "zh": "为型号 {model} 下载 iOS {version}（{build}）？文件大小 {size}。",
+      "ar": "أنزّل iOS {version} ({build}) للطراز {model}؟ حجم الملف {size}.",
+      "es": "¿Descargar iOS {version} ({build}) para el modelo {model}? El archivo ocupa {size}.",
+      "pt": "Baixar o iOS {version} ({build}) para o modelo {model}? O ficheiro ocupa {size}.",
+      "vi": "Tải iOS {version} ({build}) cho kiểu máy {model}? Tệp có kích thước {size}."
+    },
+    "Скачивание не завершилось: {error}": {
+      "ru": "Скачивание не завершилось: {error}",
+      "en": "The download did not finish: {error}",
+      "zh": "下载未完成：{error}",
+      "ar": "التنزيل لم يكتمل: {error}",
+      "es": "La descarga no terminó: {error}",
+      "pt": "O download não terminou: {error}",
+      "vi": "Tải xuống chưa xong: {error}"
+    },
+    "Сборка iOS {version} ({build}) скачана: размер и контрольная сумма совпали с каталогом.": {
+      "ru": "Сборка iOS {version} ({build}) скачана: размер и контрольная сумма совпали с каталогом.",
+      "en": "iOS {version} ({build}) downloaded: the size and the checksum match the catalogue.",
+      "zh": "iOS {version}（{build}）已下载：大小和校验和与目录一致。",
+      "ar": "تم تنزيل iOS {version} ({build}): الحجم والتحقّق مطابقان للفهرس.",
+      "es": "iOS {version} ({build}) descargado: el tamaño y la suma de verificación coinciden con el catálogo.",
+      "pt": "iOS {version} ({build}) transferido: o tamanho e a soma de verificação coincidem com o catálogo.",
+      "vi": "Đã tải iOS {version} ({build}): kích thước và mã kiểm tra khớp với danh mục."
+    },
+    "Сборка iOS {version} ({build}) скачана: размер и контрольная сумма совпали с каталогом. Apple её не подписывает, поэтому установить её на этот телефон сейчас нельзя.": {
+      "ru": "Сборка iOS {version} ({build}) скачана: размер и контрольная сумма совпали с каталогом. Apple её не подписывает, поэтому установить её на этот телефон сейчас нельзя.",
+      "en": "iOS {version} ({build}) downloaded: the size and the checksum match the catalogue. Apple does not sign it, so it cannot be installed on this phone now.",
+      "zh": "iOS {version}（{build}）已下载：大小和校验和与目录一致。Apple 未为它签名，所以现在无法安装到这台手机。",
+      "ar": "تم تنزيل iOS {version} ({build}): الحجم والتحقّق مطابقان للفهرس. Apple لا توقّعها، لذلك لا يمكن تثبيتها على هذا الهاتف الآن.",
+      "es": "iOS {version} ({build}) descargado: el tamaño y la suma de verificación coinciden con el catálogo. Apple no lo firma, así que ahora no se puede instalar en este teléfono.",
+      "pt": "iOS {version} ({build}) transferido: o tamanho e a soma de verificação coincidem com o catálogo. A Apple não o assina, por isso não pode ser instalado neste telefone agora.",
+      "vi": "Đã tải iOS {version} ({build}): kích thước và mã kiểm tra khớp với danh mục. Apple không ký bản này, nên hiện không thể cài lên điện thoại này."
+    },
+    "Каталог сборок": {
+      "ru": "Каталог сборок",
+      "en": "Build catalogue",
+      "zh": "版本目录",
+      "ar": "فهرس البنى",
+      "es": "Catálogo de compilaciones",
+      "pt": "Catálogo de compilações",
+      "vi": "Danh mục bản dựng"
+    },
+    "Каталог IPSW.me не знает эту сборку для этой модели.": {
+      "ru": "Каталог IPSW.me не знает эту сборку для этой модели.",
+      "en": "The IPSW.me catalogue does not know this build for this model.",
+      "zh": "IPSW.me 目录中没有该型号的这个版本。",
+      "ar": "فهرس IPSW.me لا يعرف هذه البنية لهذا الطراز.",
+      "es": "El catálogo de IPSW.me no conoce esta compilación para este modelo.",
+      "pt": "O catálogo do IPSW.me não conhece esta compilação para este modelo.",
+      "vi": "Danh mục IPSW.me không biết bản dựng này cho kiểu máy này."
+    },
+    "Список сборок прочитан для модели {list}, а подключён {attached}. Нажмите «Показать сборки» и выберите заново.": {
+      "ru": "Список сборок прочитан для модели {list}, а подключён {attached}. Нажмите «Показать сборки» и выберите заново.",
+      "en": "The list was read for model {list} and the connected phone is {attached}. Press \"Show builds\" and choose again.",
+      "zh": "列表是按型号 {list} 读取的，而现在连接的是 {attached}。请按「显示版本」重新选择。",
+      "ar": "القائمة قُرئت للطراز {list} والموصول الآن {attached}. اضغط «اعرض البنى» واختر من جديد.",
+      "es": "La lista se leyó para el modelo {list} y el teléfono conectado es {attached}. Pulse \"Mostrar compilaciones\" y elija de nuevo.",
+      "pt": "A lista foi lida para o modelo {list} e o telefone ligado é {attached}. Prima \"Mostrar compilações\" e escolha de novo.",
+      "vi": "Danh sách được đọc cho kiểu máy {list} còn điện thoại đang kết nối là {attached}. Bấm \"Hiện bản dựng\" và chọn lại."
+    },
+    "Нужен журнал с подтверждённой ошибкой и сборкой: эта кнопка берёт сборку из журнала. Чтобы выбрать версию самому, нажмите «Показать сборки» в списке для подключённого iPhone.": {
+      "ru": "Нужен журнал с подтверждённой ошибкой и сборкой: эта кнопка берёт сборку из журнала. Чтобы выбрать версию самому, нажмите «Показать сборки» в списке для подключённого iPhone.",
+      "en": "This button takes its build from the journal, so it needs a journal with a confirmed error and a build in it. To choose a version yourself, press \"Show builds\" in the list for the connected iPhone.",
+      "zh": "这个按钮的版本来自日志，所以需要一份确认了错误和版本的日志。要自己选版本，请按已连接 iPhone 列表中的「显示版本」。",
+      "ar": "هذا الزر يأخذ البنية من السجل، لذلك يحتاج سجلًا فيه خطأ مؤكَّد وبنية. لاختيار الإصدار بنفسك اضغط «اعرض البنى» في قائمة الآيفون الموصول.",
+      "es": "Este botón toma la compilación del registro, así que necesita un registro con un error confirmado y una compilación. Para elegir una versión tú mismo, pulse \"Mostrar compilaciones\" en la lista del iPhone conectado.",
+      "pt": "Este botão tira a compilação do registo, por isso precisa de um registo com um erro confirmado e uma compilação. Para escolher uma versão você mesmo, prima \"Mostrar compilações\" na lista do iPhone ligado.",
+      "vi": "Nút này lấy bản dựng từ nhật ký, nên cần một nhật ký có lỗi đã xác nhận và bản dựng. Muốn tự chọn phiên bản, bấm \"Hiện bản dựng\" trong danh sách cho iPhone đang kết nối."
     }
   }
 }

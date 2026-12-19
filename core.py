@@ -473,13 +473,27 @@ def ipsw_catalog(product,timeout=18):
     req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':USER_AGENT})
     with urllib.request.urlopen(req,timeout=timeout) as res:return json.loads(res.read(4*1024*1024))
 
-def sign_info(product,build):
+def catalog_row(product,build,signed_only=True):
+    """The catalogue's own row for one build of one model. Nothing about the device is sent.
+
+    `signed_only` is the difference between the two questions a technician can ask. A
+    restore needs Apple to sign the build now, so it asks for a signed row. A download
+    only needs the build to exist for this model: the size and the hash he is promised
+    come from the same row, and an old build that Apple stopped signing is still a file
+    worth having on the bench. Whichever he picks, the row is read here and not taken
+    from the page, so a build the page listed and the catalogue no longer carries is
+    refused instead of downloaded.
+    """
     # Public third-party catalog; no ECID, serial, or logs are sent.
     require(re.fullmatch(r'iPhone\d+,\d+',product),t('Неверная модель.'))
     data=ipsw_catalog(product)
     rows=[f for f in data.get('firmwares',[]) if str(f.get('buildid','')).lower()==build.lower()]
-    require(len(rows)==1 and rows[0].get('signed') is True,t('Каталог IPSW.me не подтверждает, что эта сборка подписывается. Запуск заблокирован.'))
+    require(len(rows)==1,t('Каталог IPSW.me не знает эту сборку для этой модели.'))
+    if signed_only:require(rows[0].get('signed') is True,t('Каталог IPSW.me не подтверждает, что эта сборка подписывается. Запуск заблокирован.'))
     return rows[0]
+
+def sign_info(product,build):
+    return catalog_row(product,build,True)
 
 def verify_local_ipsw(path,row):
     p=Path(path); size=int(row.get('filesize',0)); require(size>0 and p.stat().st_size==size,t('Размер IPSW не совпадает с каталогом.'))
@@ -575,9 +589,17 @@ def apple_opener():
     """An opener that refuses any redirect leaving the Apple CDN."""
     return urllib.request.build_opener(_AppleRedirect())
 
-def download_firmware(device,build,notify=lambda x:None):
+def download_build(product,build,notify=lambda x:None,signed_only=True):
+    """Download one build of one model, checked against the catalogue's size and hash.
+
+    The same body the restore path uses: the Apple CDN host, the expected size and the
+    checksum all come from the catalogue row, the bytes are counted as they arrive, and
+    the file is renamed into place only after both match. The last check reads the
+    BuildManifest inside the download, so the file on disk is the build and the model
+    the catalogue promised rather than a name that looks right.
+    """
     import tempfile
-    row=sign_info(device.product,build)
+    row=catalog_row(product,build,signed_only)
     url=row.get('url',''); u=apple_url(url)
     filename=u.path.rsplit('/',1)[-1]; require(re.fullmatch(r'[A-Za-z0-9_,.\-]+\.ipsw',filename,re.I),t('Неожиданное имя IPSW.'))
     size=int(row.get('filesize',0)); require(0<size<40*1024**3,t('Неизвестный или необычный размер IPSW.'))
@@ -600,8 +622,18 @@ def download_firmware(device,build,notify=lambda x:None):
         require(total==size and h.hexdigest()==expected,t('Размер или контрольная сумма IPSW не совпадают.'))
         require(not final.exists(),t('Файл появился во время загрузки. Перезапись запрещена.'))
         os.rename(tmp,final)
-        try:require(firmware(final,device).build.lower()==build.lower(),t('Загружена другая сборка.'))
+        try:
+            manifest=read_manifest(final)
+            require(str(manifest.get('ProductBuildVersion','')).lower()==build.lower()
+                    and product in manifest.get('SupportedProductTypes',[]),t('Загружена другая сборка.'))
         except Exception:final.unlink();raise
         return final
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
+
+def download_firmware(device,build,notify=lambda x:None):
+    """The matching build for a plan: the same download, plus the board's own identity."""
+    final=download_build(device.product,build,notify)
+    try:require(firmware(final,device).build.lower()==build.lower(),t('Загружена другая сборка.'))
+    except Exception:final.unlink();raise
+    return final
