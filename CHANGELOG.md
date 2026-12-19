@@ -1,3 +1,15 @@
+## 1.23.6 - December 19, 2026
+
+The NAND table says its status in the page's language.
+
+- Fixed: every row's status column, the status filter and the open row's own header line printed
+  the sheet's English word "Expected" inside an Arabic page. It reads متوقع now, and the one row
+  the sheet marks as a class C candidate reads غير مؤكد — مرشّح من الفئة C. A status word this
+  table does not know is printed exactly as the sheet has it rather than guessed at; brands,
+  capacities, types, modules and part numbers stay Latin, because they are identifiers.
+- Checked while there: the other word-shaped values in that table are brands (SK Hynix, Samsung,
+  SanDisk, Toshiba/KIOXIA, YMTC) and types (S3E to S6E), which are names and stay as they are.
+
 ## 1.23.5 - December 19, 2026
 
 The version row asks the phone a second time instead of leaving the question open.

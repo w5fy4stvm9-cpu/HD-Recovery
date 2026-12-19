@@ -3582,6 +3582,19 @@ function nmSentence(key,vars){
   return out;
 }
 function nmGloss(code){return code==='rf'?T('читает и форматирует'):code==='r'?T('читает, форматировать нельзя'):T('несовместимо')}
+/* The sheet's own status words. A brand, a capacity, a type and a module are identifiers and
+   keep their Latin spelling; a status is a word a technician reads, so it is translated like
+   every other word on the page. A value this table does not know is printed as the sheet has
+   it rather than guessed at. */
+/* The sheet writes its status in English, and one row in a mix of Arabic and English. Matching
+   is done on the sheet's own Latin words, so no sheet text is copied into this script: a status
+   the sheet writes differently is printed exactly as the sheet has it. */
+function nmStatus(value){
+  const text=String(value==null?'':value).trim();
+  if(/^expected$/i.test(text))return T('Ожидается');
+  if(/class\s*c/i.test(text))return T('Не подтверждено — кандидат класса C');
+  return value;
+}
 function nmCell(code){
   /* One cell, two answers: R is reading, F is formatting. The letters stay Latin and the
      cell reads left to right, so an Arabic page shows the same order the sheet does. */
@@ -3608,7 +3621,10 @@ function nmBuildFilters(){
       /* A brand, a capacity and a type are Latin identifiers and keep their own direction;
          a status can be a sentence, so it is read in its own. */
       const option=document.createElement('option');option.value=value;
-      option.dir=name==='status'?'auto':'ltr';option.textContent=value;select.append(option);
+      option.dir=name==='status'?'auto':'ltr';
+      /* The option's value stays the sheet's own string so the filter still matches the row;
+         only the word shown is translated. */
+      option.textContent=name==='status'?nmStatus(value):value;select.append(option);
     }
     select.value=current;
   });
@@ -3627,7 +3643,7 @@ function nmRenderBody(generations){
         /* A part number, a capacity and a type are Latin identifiers: they keep their own
            direction. A status can be a sentence, so it is read in its own direction. */
         td.dir=name==='status'?'auto':'ltr';
-        td.textContent=value;
+        td.textContent=name==='status'?nmStatus(value):value;
         if(name==='type'&&row.type_note){
           const note=document.createElement('span');note.className='nm-note';note.textContent=' *';
           note.title=T('Тип этой строки не подтверждён источником');td.append(note);
@@ -3703,7 +3719,7 @@ function nmShowDetail(row,generations,tr){
      drawn, and nothing is filled in from the family or from a neighbouring part. */
   const facts=document.createElement('div');facts.className='nm-detail-facts';
   for(const [label,value] of [['Производитель',row.brand],['Ёмкость',row.capacity],
-                              ['Тип',row.type],['Модуль',row.module],['Статус',row.status]]){
+                              ['Тип',row.type],['Модуль',row.module],['Статус',nmStatus(row.status)]]){
     if(!value)continue;
     const item=document.createElement('span');
     const name=document.createElement('b');name.textContent=T(label)+': ';

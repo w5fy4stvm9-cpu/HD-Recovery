@@ -20627,6 +20627,22 @@
       "es": "El archivo no se pudo escribir en el disco: comprueba el espacio libre y los permisos de la carpeta de actualización. El error exacto está en la línea de abajo.",
       "pt": "O ficheiro não foi escrito no disco: verifique o espaço livre e as permissões da pasta de atualização. O erro exato está na linha abaixo.",
       "vi": "Không ghi được tệp lên đĩa: hãy kiểm tra dung lượng trống và quyền trên thư mục cập nhật. Lỗi chính xác ở dòng bên dưới."
+    },
+    "Ожидается": {
+      "en": "Expected",
+      "zh": "预期",
+      "ar": "متوقع",
+      "es": "Esperado",
+      "pt": "Esperado",
+      "vi": "Dự kiến"
+    },
+    "Не подтверждено — кандидат класса C": {
+      "en": "Not confirmed — class C candidate",
+      "zh": "未确认 — C 类候选",
+      "ar": "غير مؤكد — مرشّح من الفئة C",
+      "es": "Sin confirmar — candidato clase C",
+      "pt": "Não confirmado — candidato classe C",
+      "vi": "Chưa xác nhận — ứng viên lớp C"
     }
   }
 }
