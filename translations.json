@@ -19676,7 +19676,6 @@
       "vi": "Tìm theo mã, dung lượng, loại hoặc ghi chú"
     },
     "Ёмкость": {
-      "ru": "Ёмкость",
       "en": "Capacity",
       "zh": "容量",
       "ar": "السعة",
@@ -20120,7 +20119,7 @@
     "Все поля телефона на одной странице: значение или причина, почему его нет.": {
       "en": "Every field of the phone on one page: the value, or the reason there is none.",
       "zh": "一页显示手机的全部字段：值，或没有值的原因。",
-      "ar": "كل حقول الهاتف في صفحة واحدة: القيمة أو سبب عدم وجودها.",
+      "ar": "كل حقول الهاتف في صفحة واحدة: القيمة أو سبب عدم توفّرها.",
       "es": "Todos los campos del teléfono en una página: el valor o el motivo por el que no lo hay.",
       "pt": "Todos os campos do telemóvel numa página: o valor ou o motivo de não haver.",
       "vi": "Mọi trường của điện thoại trên một trang: giá trị hoặc lý do không có."
@@ -20192,7 +20191,7 @@
     "Каждая строка — значение или причина, почему значения нет. Строка не исчезает.": {
       "en": "Every row is a value or the reason there is none. No row disappears.",
       "zh": "每一行都是值或没有值的原因。行不会消失。",
-      "ar": "كل سطر قيمة أو سبب عدم وجودها. مفيش سطر بيختفي.",
+      "ar": "كل سطر قيمة أو سبب عدم توفّرها. مفيش سطر بيختفي.",
       "es": "Cada fila es un valor o el motivo por el que no lo hay. Ninguna fila desaparece.",
       "pt": "Cada linha é um valor ou o motivo de não haver. Nenhuma linha desaparece.",
       "vi": "Mỗi dòng là một giá trị hoặc lý do không có. Không dòng nào biến mất."
@@ -20256,7 +20255,7 @@
     "Прочитано {read} из {total}: у остальных написана причина.": {
       "en": "{read} of {total} read: the rest state their reason.",
       "zh": "已读取 {read}/{total}：其余均写明原因。",
-      "ar": "اتقرأ {read} من {total}: والباقي مكتوب سببها.",
+      "ar": "اتقرأ {read} من {total}، والباقي مكتوب سببه.",
       "es": "Leídos {read} de {total}: el resto indica su motivo.",
       "pt": "Lidos {read} de {total}: os restantes indicam o motivo.",
       "vi": "Đã đọc {read}/{total}: phần còn lại ghi rõ lý do."
@@ -20496,7 +20495,7 @@
     "Телефон не публикует это по кабелю.": {
       "en": "The phone does not publish this over the cable.",
       "zh": "手机不通过数据线发布此项。",
-      "ar": "الهاتف مش بينشر ده على الكابل.",
+      "ar": "الهاتف مش بيبعته على الكابل.",
       "es": "El teléfono no publica esto por el cable.",
       "pt": "O telemóvel não publica isto por cabo.",
       "vi": "Điện thoại không công bố mục này qua cáp."
@@ -20532,6 +20531,46 @@
       "es": "La fuente respondió sin esta clave.",
       "pt": "A fonte respondeu sem esta chave.",
       "vi": "Nguồn trả lời mà không có khóa này."
+    },
+    "Прочитано {read} из {total}": {
+      "en": "{read} of {total}",
+      "zh": "已读取 {read}/{total}",
+      "ar": "{read} من {total}",
+      "es": "{read} de {total}",
+      "pt": "{read} de {total}",
+      "vi": "{read}/{total}"
+    },
+    "Активирован": {
+      "en": "Activated",
+      "zh": "已激活",
+      "ar": "مفعّل",
+      "es": "Activado",
+      "pt": "Ativado",
+      "vi": "Đã kích hoạt"
+    },
+    "Не активирован": {
+      "en": "Not activated",
+      "zh": "未激活",
+      "ar": "غير مفعّل",
+      "es": "No activado",
+      "pt": "Não ativado",
+      "vi": "Chưa kích hoạt"
+    },
+    "Не активирован (телефон заблокирован)": {
+      "en": "Not activated (phone is locked)",
+      "zh": "未激活（手机已锁定）",
+      "ar": "غير مفعّل (الهاتف مقفول)",
+      "es": "No activado (teléfono bloqueado)",
+      "pt": "Não ativado (telemóvel bloqueado)",
+      "vi": "Chưa kích hoạt (điện thoại đang khóa)"
+    },
+    "Активирован на заводе": {
+      "en": "Factory activated",
+      "zh": "出厂已激活",
+      "ar": "مفعّل من المصنع",
+      "es": "Activado en fábrica",
+      "pt": "Ativado de fábrica",
+      "vi": "Kích hoạt tại nhà máy"
     }
   }
 }

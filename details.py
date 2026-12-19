@@ -46,14 +46,21 @@ REASONS = {
     'no_answer': 'Источник ответил без этого ключа.',
 }
 
+# The activation states the phone answers with, as catalogue keys. A phone that answers
+# something else keeps the row with that answer rather than a word this program made up.
+ACTIVATION = {'Activated': 'Активирован', 'Unactivated': 'Не активирован',
+              'Unactivated (device is locked)': 'Не активирован (телефон заблокирован)',
+              'FactoryActivated': 'Активирован на заводе'}
+
 # Labels that are names rather than words: they read the same in every language.
 LITERAL_LABELS = {'ecid': 'ECID', 'udid': 'UDID', 'imsi': 'IMSI', 'imei1': 'IMEI 1',
                   'imei2': 'IMEI 2', 'dot_matrix': 'Dot Matrix'}
 
 
-def _row(key, label, value='', state='read', reason='', note='', copy=True):
+def _row(key, label, value='', state='read', reason='', note='', copy=True, translate=False):
     return {'key': key, 'label': label, 'value': str(value or '').strip(),
-            'state': state, 'reason': reason, 'note': note, 'copy': copy}
+            'state': state, 'reason': reason, 'note': note, 'copy': copy,
+            'translate': bool(translate)}
 
 
 def _empty(key, label, reason, note=''):
@@ -104,11 +111,14 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      '' if (udid or f.get('udid')) else 'not_published'))
     # Capacity and colour are one row in the reference and two different facts here: the
     # capacity is read from the volume, the colour is not on the phone at all.
-    rows.append(_row('capacity', 'Ёмкость и цвет', _gb(f.get('storage_total', '')), 'read' if _gb(f.get('storage_total', '')) else 'refused',
-                     '' if _gb(f.get('storage_total', '')) else 'not_published',
-                     note='' if _gb(f.get('storage_total', '')) else ''))
-    rows.append(_row('activation', 'Состояние активации', f.get('activation', ''), 'read' if f.get('activation') else 'refused',
-                     '' if f.get('activation') else 'not_published'))
+    # The reference's row is "Capacity & Color" and the colour is not on the phone at all, so
+    # the label says what the row carries. A row that promises a colour and shows none is the
+    # same fault as a row that disappears.
+    rows.append(_row('capacity', 'Ёмкость', _gb(f.get('storage_total', '')), 'read' if _gb(f.get('storage_total', '')) else 'refused',
+                     '' if _gb(f.get('storage_total', '')) else 'not_published'))
+    activation = ACTIVATION.get(str(f.get('activation', '')).strip(), '')
+    rows.append(_row('activation', 'Состояние активации', activation, 'read' if activation else 'refused',
+                     '' if activation else 'not_published', translate=True))
     rows.append(_empty('jailbreak', 'Джейлбрейк', 'not_published',
                        note='Эта сборка не проверяет джейлбрейк: строку она оставляет, значения не выдумывает.'))
 
