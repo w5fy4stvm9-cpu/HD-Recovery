@@ -76,6 +76,48 @@ class Details(unittest.TestCase):
         self.assertEqual(out['fields']['serial'], '')
         self.assertEqual(out['fields']['cycles'], '')
 
+    def test_the_ecid_is_asked_for_in_the_domain_that_carries_it(self):
+        """A global answer without UniqueChipID is not the end of the read.
+
+        The card said "not available in this mode" about an identifier the phone has, because
+        the only domain asked was the global one. The device domain owns the key, so it is
+        asked once more before the row gives up.
+        """
+        calls = []
+
+        def fake(args, env=None, timeout=60):
+            call = [str(a) for a in args]
+            calls.append(call)
+            if '-q' in call:
+                if call[call.index('-q') + 1] == 'com.apple.mobile.device':
+                    return 0, '2712345678901234'
+                return 0, ''
+            return 0, 'DeviceName: Hamedo iPhone'
+
+        with patch.object(x, 'normal_id', return_value='a' * 40), \
+             patch.object(x, 'tool', return_value=Path('ideviceinfo.exe')), \
+             patch.object(x.c, 'command', side_effect=fake):
+            out = x.device_details('/engine')
+        self.assertEqual(out['fields']['ecid'], '2712345678901234')
+        self.assertIn('com.apple.mobile.device', [c[c.index('-q') + 1] for c in calls if '-q' in c])
+
+    def test_an_ecid_neither_domain_reports_stays_empty(self):
+        out, _ = self.read('DeviceName: Hamedo iPhone')
+        self.assertEqual(out['fields']['ecid'], '')
+
+    def test_a_refusal_is_not_read_as_a_chip_id(self):
+        def fake(args, env=None, timeout=60):
+            call = [str(a) for a in args]
+            if '-q' in call:
+                return 0, 'ERROR: Could not connect to lockdownd'
+            return 0, 'DeviceName: Hamedo iPhone'
+
+        with patch.object(x, 'normal_id', return_value='a' * 40), \
+             patch.object(x, 'tool', return_value=Path('ideviceinfo.exe')), \
+             patch.object(x.c, 'command', side_effect=fake):
+            out = x.device_details('/engine')
+        self.assertEqual(out['fields']['ecid'], '')
+
     def test_an_untrusted_phone_is_its_own_sentence(self):
         with self.assertRaises(ValueError) as caught:
             self.read('ERROR: Could not connect to lockdownd, error code -3: the device has not trusted this computer', rc=1)

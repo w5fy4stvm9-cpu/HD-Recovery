@@ -328,6 +328,16 @@ def device_details(root):
     for field,key in CELLULAR_KEYS:
         value=lines.get(key,'')[:120]
         if value:result['fields'][field]=value
+    # ECID. The global answer carries it as UniqueChipID on the builds this was tested against,
+    # but that key is not promised to be there: when it is missing the row said "not available
+    # in this mode" about an identifier the phone does have. One more question, to the domain
+    # that owns the key, settles it without reading anything else. Only a run of digits is
+    # taken: an error sentence from ideviceinfo is not a chip ID, and the row stays empty and
+    # says so when neither domain answers.
+    if not result['fields'].get('ecid'):
+        rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid,'-q','com.apple.mobile.device','-k','UniqueChipID'],c.env_for(root),20)
+        value=(out or '').strip() if rc==0 else ''
+        if re.fullmatch(r'\d{1,25}',value):result['fields']['ecid']=value[:120]
     # Which slot is the eSIM. IMEI 2 and ICCID 2 belong to the second slot, and on every iPhone
     # that has an eSIM that slot is the eSIM, so the card says which identifier is whose rather
     # than printing two bare numbers. The phone states it in these two keys; when it does not,
