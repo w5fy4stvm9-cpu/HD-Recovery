@@ -1,3 +1,24 @@
+## 1.23.10 - December 20, 2026
+
+The page can hand over the registry it read.
+
+Every row on the device details page already names the entry and key behind it. That name is
+only useful if the technician can open the same entry, so the page now writes it to a file.
+
+- New: «Сохранить IORegistry в файл», beside Copy all and Read again. It writes the whole
+  registry as the relay answers it, then every entry the page reads, by name, as `key = value`
+  lines nested the way the registry nests. Nothing is truncated, and nothing on the phone
+  changes.
+- The file is named after the serial and the moment - ioregistry-<serial>-<YYYYMMDD-HHMMSS>.txt,
+  in the app's own logs folder - so two dumps never overwrite each other. After a press the page
+  shows the size, the name and the folder, with two buttons: copy the path, open the folder.
+- A call that fails is written in the file as the reason it failed, so one bad call does not
+  cost the rest; the whole-registry request is the one that comes back empty on newer iOS. If
+  nothing answered at all, no file is left behind and the card says why.
+- Fixed in the build: a verified release now marks itself latest. The workflow published every
+  release as a prerelease, so releases/latest kept serving an older version, and the download
+  page an older Setup, until someone ticked the box by hand.
+
 ## 1.23.9 - December 19, 2026
 
 The rows that pointed at a node now read it, and name the entry they read.
