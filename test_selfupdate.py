@@ -82,7 +82,8 @@ class TestStaging(unittest.TestCase):
         got = selfupdate.stage(self.root, 'v1.19.1', sums_reader=lambda tag: (SUMS, 'primary'),
                                downloader=writer(GOOD, fail_after=8))
         self.assertFalse(got['ok'])
-        self.assertEqual(got['reason'], 'download_failed')
+        # A refused connection names its kind now, not the one word that covered every failure.
+        self.assertEqual(got['reason'], 'download_offline')
         self.assertIn('connection reset', got['detail'])
         self.assertFalse((selfupdate.update_dir(self.root) / selfupdate.ASSET).exists())
         part = selfupdate.update_dir(self.root) / (selfupdate.ASSET + '.part')

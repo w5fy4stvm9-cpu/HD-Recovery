@@ -15,6 +15,9 @@ written outside the update folder.
 
 import hashlib
 import json
+import socket
+import ssl
+import urllib.error
 import os
 import subprocess
 import time
@@ -33,6 +36,50 @@ SILENT = ('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
 
 def update_dir(root):
     return Path(root or c.DATA) / 'update'
+
+
+# A disk that cannot take the file is its own answer, not a network failure.
+DISK_ERRNOS = {28: 'ENOSPC', 13: 'EACCES', 30: 'EROFS', 1: 'EPERM'}
+
+
+def x_download_error():
+    """The transfer error type, without importing extensions at module load."""
+    import extensions
+    return extensions.DownloadError
+
+
+def refusal(error):
+    """(reason, detail) for a download that raised.
+
+    One word, download_failed, used to cover every one of these: no DNS, a refused or reset
+    connection, a certificate that did not verify, an HTTP error, a timeout, a body that stopped
+    halfway, a file over the ceiling and a disk that filled. The kind is what tells the technician
+    whether to check his proxy, press the button again, or go to the release page, so the kind is
+    the code now, and the exception's own name and text travel beside it in the detail.
+    """
+    def line(exc):
+        text = str(exc).strip()
+        return text.splitlines()[0][:200] if text else ''
+
+    cause = error.__cause__ or error
+    detail = ('%s: %s' % (type(cause).__name__, line(cause))) if line(cause) else type(cause).__name__
+    if isinstance(cause, urllib.error.HTTPError):
+        return 'download_http', '%s (HTTP %s %s)' % (detail, cause.code, cause.reason)
+    if isinstance(cause, (ssl.SSLError, ssl.CertificateError)):
+        return 'download_tls', detail
+    if isinstance(cause, (socket.timeout, TimeoutError)):
+        return 'download_timeout', detail
+    if isinstance(cause, socket.gaierror):
+        return 'download_offline', detail
+    if isinstance(cause, ValueError):
+        return 'download_too_large', ('%s (%s)' % (detail, line(error)) if line(error) else detail)
+    if isinstance(cause, x_download_error()):
+        return 'download_incomplete', detail
+    if isinstance(cause, OSError) and cause.errno in DISK_ERRNOS:
+        return 'download_disk', detail
+    if isinstance(cause, OSError):
+        return 'download_offline', detail
+    return 'download_failed', detail
 
 
 def asset_url(repo, tag, name=ASSET):
@@ -95,7 +142,8 @@ def stage(root, tag, repo=c.OFFICIAL_REPO, sums_reader=None, downloader=None, pr
     try:
         got = downloader(url, part, LIMIT, report=say)
     except Exception as error:  # noqa: BLE001 - a failed download is a refusal, not a crash
-        return {'ok': False, 'reason': 'download_failed', 'detail': str(error)[:200]}
+        reason, detail = refusal(error)
+        return {'ok': False, 'reason': reason, 'detail': detail}
     if got.get('sha256') != expected:
         # A resumed file can be a splice of two builds, so a mismatch after a resume gets one
         # clean fetch of the whole file before the release is refused.
@@ -105,7 +153,8 @@ def stage(root, tag, repo=c.OFFICIAL_REPO, sums_reader=None, downloader=None, pr
             try:
                 got = downloader(url, part, LIMIT, report=say)
             except Exception as error:  # noqa: BLE001
-                return {'ok': False, 'reason': 'download_failed', 'detail': str(error)[:200]}
+                reason, detail = refusal(error)
+                return {'ok': False, 'reason': reason, 'detail': detail}
         if got.get('sha256') != expected:
             part.unlink(missing_ok=True)
             sidecar.unlink(missing_ok=True)

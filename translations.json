@@ -20571,6 +20571,62 @@
       "es": "Activado en fábrica",
       "pt": "Ativado de fábrica",
       "vi": "Kích hoạt tại nhà máy"
+    },
+    "Скачивание не дошло до сервера: соединение не открылось или оборвалось. Точная ошибка в строке ниже. Проверьте интернет, прокси или VPN и нажмите кнопку ещё раз: загрузка продолжится с того места, где остановилась.": {
+      "en": "The download never reached the server: the connection did not open or it broke. The exact error is in the line below. Check the internet, proxy or VPN and press the button again: the download continues from where it stopped.",
+      "zh": "下载没有连到服务器：连接没有建立或已中断。确切错误在下一行。请检查网络、代理或 VPN，然后再次按按钮：下载会从停止的地方继续。",
+      "ar": "لم يصل التنزيل إلى الخادم: الاتصال لم يُفتح أو انقطع. الخطأ الدقيق في السطر أدناه. تحقق من الإنترنت أو الوكيل أو VPN واضغط الزر مرة أخرى: يتتابع التنزيل من حيث توقف.",
+      "es": "La descarga no llegó al servidor: la conexión no se abrió o se cortó. El error exacto está en la línea de abajo. Comprueba internet, el proxy o la VPN y pulsa el botón otra vez: la descarga continúa desde donde se detuvo.",
+      "pt": "A transferência não chegou ao servidor: a ligação não abriu ou quebrou. O erro exato está na linha abaixo. Verifique a internet, o proxy ou a VPN e pressione o botão outra vez: a transferência continua de onde parou.",
+      "vi": "Bản tải không tới được máy chủ: kết nối không mở được hoặc đã đứt. Lỗi chính xác ở dòng bên dưới. Hãy kiểm tra internet, proxy hoặc VPN rồi nhấn nút lần nữa: bản tải sẽ tiếp tục từ chỗ đã dừng."
+    },
+    "Сервер не ответил вовремя, и загрузка остановилась по тайм-ауту. Нажмите кнопку ещё раз: она продолжится с того места, где остановилась.": {
+      "en": "The server did not answer in time, so the download stopped on a timeout. Press the button again: it continues from where it stopped.",
+      "zh": "服务器没有及时响应，下载因超时停止。请再次按按钮：下载会从停止的地方继续。",
+      "ar": "لم يستجب الخادم في الوقت المحدد، فتوقف التنزيل بسبب المهلة. اضغط الزر مرة أخرى: يتتابع من حيث توقف.",
+      "es": "El servidor no respondió a tiempo, así que la descarga se detuvo por tiempo de espera. Pulsa el botón otra vez: continúa desde donde se detuvo.",
+      "pt": "O servidor não respondeu a tempo, por isso a transferência parou por limite de tempo. Pressione o botão outra vez: continua de onde parou.",
+      "vi": "Máy chủ không trả lời kịp nên bản tải dừng vì hết thời gian chờ. Nhấn nút lần nữa: nó tiếp tục từ chỗ đã dừng."
+    },
+    "Соединение не прошло проверку TLS. Так бывает при подмене сертификата, антивирусе с проверкой трафика или прокси. Нажмите кнопку ещё раз или скачайте установщик со страницы релиза.": {
+      "en": "The connection did not pass the TLS check. That happens with an intercepted certificate, an antivirus that inspects traffic, or a proxy. Press the button again, or download the installer from the release page.",
+      "zh": "连接没有通过 TLS 检查。证书被替换、带流量检查的杀毒软件或代理都会这样。请再次按按钮，或从发布页面下载安装程序。",
+      "ar": "لم يمر الاتصال بفحص TLS. يحدث ذلك عند اعتراض الشهادة أو وجود برنامج حماية يفحص حركة الشبكة أو وكيل. اضغط الزر مرة أخرى أو نزّل المثبّت من صفحة الإصدار.",
+      "es": "La conexión no pasó la comprobación TLS. Eso ocurre con un certificado interceptado, un antivirus que inspecciona el tráfico o un proxy. Pulsa el botón otra vez, o descarga el instalador desde la página de la versión.",
+      "pt": "A ligação não passou a verificação TLS. Acontece com um certificado intercetado, um antivírus que inspeciona o tráfego ou um proxy. Pressione o botão outra vez, ou transfira o instalador da página da versão.",
+      "vi": "Kết nối không qua được kiểm tra TLS. Điều đó xảy ra khi chứng chỉ bị chặn giữa, phần mềm diệt virus soi lưu lượng, hoặc có proxy. Nhấn nút lần nữa, hoặc tải bộ cài từ trang phát hành."
+    },
+    "Сервер ответил ошибкой на запрос файла. Код ответа в строке ниже: 404 значит, что файла или выпуска нет, 403 — что доступ закрыт.": {
+      "en": "The server answered the request for the file with an error. The response code is in the line below: 404 means the file or the release is not there, 403 that access is closed.",
+      "zh": "服务器对该文件的请求返回了错误。响应码在下一行：404 表示文件或发布不存在，403 表示访问被关闭。",
+      "ar": "أجاب الخادم على طلب الملف بخطأ. رمز الاستجابة في السطر أدناه: 404 يعني أن الملف أو الإصدار غير موجود، و403 أن الوصول مغلق.",
+      "es": "El servidor respondió a la petición del archivo con un error. El código de respuesta está en la línea de abajo: 404 significa que el archivo o la versión no está, 403 que el acceso está cerrado.",
+      "pt": "O servidor respondeu ao pedido do ficheiro com um erro. O código de resposta está na linha abaixo: 404 significa que o ficheiro ou a versão não existe, 403 que o acesso está fechado.",
+      "vi": "Máy chủ trả lời yêu cầu tệp bằng một lỗi. Mã phản hồi ở dòng bên dưới: 404 nghĩa là không có tệp hoặc bản phát hành, 403 nghĩa là quyền truy cập bị đóng."
+    },
+    "Файл пришёл не целиком. Нажмите кнопку ещё раз: загрузка продолжится с полученного места.": {
+      "en": "The file did not arrive whole. Press the button again: the download continues from what was received.",
+      "zh": "文件没有完整到达。请再次按按钮：下载会从已收到的位置继续。",
+      "ar": "لم يصل الملف كاملًا. اضغط الزر مرة أخرى: يتتابع التنزيل من الجزء الذي وصل.",
+      "es": "El archivo no llegó entero. Pulsa el botón otra vez: la descarga continúa desde lo recibido.",
+      "pt": "O ficheiro não chegou inteiro. Pressione o botão outra vez: a transferência continua a partir do que foi recebido.",
+      "vi": "Tệp không đến đầy đủ. Nhấn nút lần nữa: bản tải tiếp tục từ phần đã nhận."
+    },
+    "Сервер прислал файл больше, чем выпуск может весить. Загрузка остановлена, ничего не записано.": {
+      "en": "The server sent a file larger than a release can weigh. The download was stopped and nothing was written.",
+      "zh": "服务器发来的文件超过了发布允许的大小。下载已停止，没有写入任何内容。",
+      "ar": "أرسل الخادم ملفًا أكبر مما يمكن أن يزنه إصدار. أُوقف التنزيل ولم يُكتب شيء.",
+      "es": "El servidor envió un archivo mayor de lo que puede pesar una versión. La descarga se detuvo y no se escribió nada.",
+      "pt": "O servidor enviou um ficheiro maior do que uma versão pode pesar. A transferência parou e nada foi escrito.",
+      "vi": "Máy chủ gửi tệp lớn hơn mức một bản phát hành có thể nặng. Bản tải đã dừng và không ghi gì."
+    },
+    "Файл не записался на диск: проверьте свободное место и права на папку обновления. Точная ошибка в строке ниже.": {
+      "en": "The file could not be written to disk: check free space and the permissions on the update folder. The exact error is in the line below.",
+      "zh": "文件无法写入磁盘：请检查可用空间和更新文件夹的权限。确切错误在下一行。",
+      "ar": "لم يُكتب الملف على القرص: تحقق من المساحة الحرة وأذونات مجلد التحديث. الخطأ الدقيق في السطر أدناه.",
+      "es": "El archivo no se pudo escribir en el disco: comprueba el espacio libre y los permisos de la carpeta de actualización. El error exacto está en la línea de abajo.",
+      "pt": "O ficheiro não foi escrito no disco: verifique o espaço livre e as permissões da pasta de atualização. O erro exato está na linha abaixo.",
+      "vi": "Không ghi được tệp lên đĩa: hãy kiểm tra dung lượng trống và quyền trên thư mục cập nhật. Lỗi chính xác ở dòng bên dưới."
     }
   }
 }

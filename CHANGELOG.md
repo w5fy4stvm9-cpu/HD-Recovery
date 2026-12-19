@@ -7,6 +7,11 @@ The details page drawn right: every row fills its three cells.
   were squeezed into a sliver at the edge. The note now sits inside the value's own cell and a
   refused row keeps an empty third cell, so the page is one straight column all the way down.
   Found by rendering the whole page and looking at it, not by reading the code.
+- Fixed: a failed update download says what failed. Every network failure - no DNS, a refused
+  or reset connection, a certificate that did not verify, an HTTP status, a timeout, a body that
+  stopped short, a file over the ceiling, a full disk - arrived as the single word
+  download_failed with nothing behind it. Each kind has its own code, its own sentence in all
+  seven languages, and the exception's own name and text beside it.
 
 ## 1.23.3 - December 19, 2026
 
