@@ -528,6 +528,12 @@ with sync_playwright() as pw:
     # normal-mode reading to land before clicking anything: a click that races the render
     # waits on a button that is about to be enabled and times out.
     p.wait_for_function("document.querySelector('[data-utility=enter_recovery]')&&!document.querySelector('[data-utility=enter_recovery]').disabled")
+    # One slow answer is enough to gate every control for longer than any fixed guess: call()
+    # ends with a state round-trip, and the page disables its controls for the length of the
+    # call. This loop failed one run in three on exactly that, so the case is made certain
+    # here instead of being left to the machine's mood: the next answer is held for five
+    # seconds, longer than the four the old wait allowed.
+    p.evaluate("()=>{const real=window.pywebview.api.state;let slow=1;window.pywebview.api.state=async()=>{if(slow-->0)await new Promise(r=>setTimeout(r,5000));return real()}}")
     skipped=[]
     # The two installer-file checks live behind one folded line on the updates page. Open every
     # folded section before the loop, so a button inside one is reachable and the loop still
@@ -543,10 +549,15 @@ with sync_playwright() as pw:
             # while a call is in flight, so a button read between two renders looks gated when
             # it is only busy. Give the loop its own frame before deciding, and a button that
             # stays disabled is still a skip and still fails the run below.
+            # The page says when a call is in flight: updateButtons marks the body aria-busy
+            # and disables every control from the same value, and call() ends with a state
+            # round-trip. Wait for that statement to clear and read the gate after it. The
+            # four seconds this used to allow were a guess at how long a round-trip takes;
+            # one slow answer made the loop call a live button gated and fail the run.
             try:
-                p.wait_for_function("n=>{const e=document.querySelector('[data-utility=\"'+n+'\"]');return e&&!e.disabled}",arg=name,timeout=4000)
-            except Exception:
-                pass
+                p.wait_for_function("n=>document.body.getAttribute('aria-busy')!=='true'&&(()=>{const e=document.querySelector('[data-utility=\"'+n+'\"]');return !!e&&!e.disabled})()",arg=name,timeout=20000)
+            except Exception as error:
+                raise AssertionError('%s never came live; the page says %s'%(name,p.evaluate("()=>({busy:document.body.getAttribute('aria-busy'),working:(typeof working==='undefined'?null:working),state:!!state,state_busy:state?state.busy:null})"))) from error
             if not b.is_enabled():
                 # A button the app refuses in this state must say why in its own words, and
                 # clicking it would only hang: the gate is the behaviour, not an accident.

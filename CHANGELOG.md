@@ -1,3 +1,24 @@
+## 1.23.1 - December 19, 2026
+
+The updater that could not download, the firmware page that only took a journal's answer, and the
+NAND page that now carries his own sheet.
+
+- Fixed: the update that installs itself. The download never started: the function it called was
+  not in the program, so every press failed at once and the page showed nothing but a code. It now
+  downloads with a bar that moves from the bytes that arrive, says in the technician's language
+  what stopped it and the error behind it, keeps its buttons where they were, and continues a
+  broken transfer from the byte it stopped at instead of pulling the eighteen megabytes again. A
+  second press while a download runs is refused instead of starting a second one.
+- New: the firmware page picks the build. Under the phone's model it lists the iOS builds that
+  model can take, each with its version, its build and whether Apple still signs it, and downloads
+  the one he chooses. When there is no phone or no engine, the reason appears next to the button
+  instead of in the log card on another page.
+- New: the NAND table answers from his own sheet: 306 parts, the codes that answer under more than
+  one spelling, and SDSBFBG16 at 128 GB.
+- New: the NAND_Query compatibility matrix sits under the part lookup on the same page: 454 rows, a
+  column per model family, R and F in each cell, with his search and four filters, a sticky header
+  and the part column pinned, so he no longer opens a separate page to ask whether a chip fits.
+
 ## 1.23.0 - December 19, 2026
 
 One build with everything the last few weeks produced: the check-parts screen and the per-part
