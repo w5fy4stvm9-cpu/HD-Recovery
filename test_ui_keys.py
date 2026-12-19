@@ -110,18 +110,11 @@ DATA_LITERALS = {
     'KernelCache UUID': 'a field label with no verb: the identifier follows it',
     'Kernel slide': 'a field label with no verb',
     'Kernel text base': 'a field label with no verb',
-    'Model number': 'a field label with no verb',
-    'Hardware model': 'a field label with no verb',
-    'Modem firmware': 'a field label with no verb',
     'Build tag': 'a field label with no verb',
     'Build style': 'a field label with no verb',
     'Board rev': 'a field label with no verb',
     'Chip rev': 'a field label with no verb',
-    'Time zone': 'a field label with no verb',
-    'Password protected': 'a state label of two words, no verb',
     'Update only': 'a state label of two words, no verb',
-    'Bluetooth address': 'a field label with no verb',
-    'Wi-Fi address': 'a field label with no verb',
     'N/A': 'the placeholder a value shows when it was not read, the same in every language',
 }
 

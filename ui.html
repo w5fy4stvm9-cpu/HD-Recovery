@@ -1048,7 +1048,7 @@ function renderCameraRecord(r){
         row.textContent=kind+' ('+item.position+'): '+item.serial+'  ·  '+item.source;box.append(row);
         /* The depth camera is the same module as the position above it, not a second reading:
            saying so keeps one serial from looking like two parts. */
-        if(item.same_row){const note=document.createElement('div');note.className='small';
+        if(item.same_row&&kind==='truedepth'){const note=document.createElement('div');note.className='small';
           note.textContent=T('TrueDepth — это модуль FrontIR: отдельного ключа у него нет, и эта строка не второе чтение.');
           box.append(note)}}}
       if(ex.published){const pub=document.createElement('div');pub.className='small';pub.dir='ltr';
@@ -2810,14 +2810,14 @@ function renderDetailsPanel(s){
      side. A row this program cannot read says so and why; a row the phone did not report is left
      out only where the hardware may simply not have it, which is the optional set below. */
   const rows=[['name',T('Имя')],['model_name',T('Название модели')],['version',T('Версия iOS')],
-    ['build',T('Сборка')],['product',T('Идентификатор модели')],['model_number','Model number'],
-    ['serial',T('Серийный номер')],['eid','EID'],['seid','SEID'],['baseband','Modem firmware'],
-    ['wifi','Wi-Fi address'],['bluetooth','Bluetooth address'],['network',T('Сеть (MCC-MNC)')],
+    ['build',T('Сборка')],['product',T('Идентификатор модели')],['model_number',T('Номер модели')],
+    ['serial',T('Серийный номер')],['eid','EID'],['seid','SEID'],['baseband',T('Прошивка модема')],
+    ['wifi',T('Адрес Wi-Fi')],['bluetooth',T('Адрес Bluetooth')],['network',T('Сеть (MCC-MNC)')],
     ['carrier',T('Оператор')],['imei',T('IMEI 1')],['imei2',T('IMEI 2')],['meid','MEID'],
     ['iccid','ICCID'],['iccid2','ICCID 2'],['sim_status',T('Статус сим-карты')],
     ['carrier_lock',T('Блокировка оператора')],['ecid','ECID'],['region',T('Регион продажи')],
-    ['activation',T('Активация')],['timezone','Time zone'],['cpu','CPU'],['hardware','Hardware model'],
-    ['password_protected','Password protected'],['storage_total',T('Общее')],
+    ['activation',T('Активация')],['timezone',T('Часовой пояс')],['cpu','CPU'],['hardware',T('Модель платы')],
+    ['password_protected',T('Защищено паролем')],['storage_total',T('Общее')],
     ['storage_free',T('Свободно')],['battery',T('Заряд')]];
   const optional=new Set(['imei2','iccid','iccid2','meid','network','carrier']);
   /* Two identifiers that look alike are told apart by their slot: IMEI 2 and ICCID 2 are the
@@ -2841,9 +2841,14 @@ function renderDetailsPanel(s){
        same GB the storage card prints, and the charge becomes the same percentage the ring
        prints. A raw byte count beside a translated label is a number the technician has to
        divide in his head, and two formats for one reading read as two different readings. */
+    /* ECID is one number in two spellings: this program prints the decimal the phone answers
+       with, and every other tool prints the same value in hex, so the row carries both and the
+       two screens can be read against each other without a conversion on paper. */
+    const hex=(/^\d{1,20}$/.test(String(said||'')))?'0x'+BigInt(String(said)).toString(16).toUpperCase().padStart(16,'0'):'';
     const shown=(key==='storage_total'||key==='storage_free')&&said?fmtGB(said)
       :(key==='version'?versionText(said)
-      :(key==='battery'&&said&&Number.isFinite(Number(said))?said+'%':said));
+      :(key==='ecid'&&said&&hex?said+' · '+hex
+      :(key==='battery'&&said&&Number.isFinite(Number(said))?said+'%':said)));
     const value=key==='model_name'?((dd&&dd.model_name)||na):(shown||(closed[key]?T(closed[key]):na));
     box.append(identityRow(slotOf[key]?label+simTag(slotOf[key]):label,value,note,dir));
   }
@@ -2851,7 +2856,8 @@ function renderDetailsPanel(s){
 
 const DIAG_NAMES={basic:'Основные сведения',storage:'Хранилище',battery:'Аккумулятор',
   usage_logs:'Журналы использования',display:'Экран',front_camera:'Передняя камера',
-  rear_camera:'Задняя камера',face_id:'Face ID'};
+  rear_camera:'Задняя камера',face_id:'Face ID',user:'Данные пользователя',
+  statistics:'Счётчики телефона'};
 function diagReason(code){
   const map={relay_not_wired:'Пока не реализовано в этой сборке: проверка ещё не написана.',
     no_storage_reading:'Нет чтения хранилища.',no_battery_reading:'Нет чтения аккумулятора.',
@@ -2866,6 +2872,13 @@ function diagValue(row){
     if(parts.length)return parts.join(' · ');}
   if(row.id==='storage'&&v.total)return T('Свободно: {free} из {total}').replace('{free}',fmtGB(v.free)||'—').replace('{total}',fmtGB(v.total)||'—');
   if(row.id==='usage_logs')return T('Отчётов сбоев: {count}').replace('{count}',String(v.reports||0));
+  /* A component row whose serial was read is not an empty row: the dash it drew before was the
+     same drawing as a reading that failed, on the page that had just read the number. */
+  if(row.id==='display'&&v.serial)return nandTextV('k_panel_serial')+': '+v.serial;
+  if((row.id==='front_camera'||row.id==='rear_camera')&&v.serial)return nandTextV('k_module_serial')+': '+v.serial;
+  if(row.id==='statistics'&&v.cycle_count!==null&&v.cycle_count!==undefined){
+    const src=v.cycle_source?(' · '+v.cycle_source):'';
+    return nandTextV('k_cycles')+': '+String(v.cycle_count)+src;}
   if(row.id==='basic')return [v.product,v.version,v.build].filter(Boolean).join(' · ');
   return '';
 }
@@ -3767,7 +3780,10 @@ function renderVerdicts(s){
   const chk=id=>checks[id]||{state:'not_run',reason:''};
   const val=id=>chk(id).value||{};
   const ok=id=>chk(id).state==='ok';
-  const gb=n=>(Number(n||0)/1073741824).toFixed(1);
+  /* One formatter for a size on the whole page: the diagnostics list beside this card prints
+     decimal gigabytes, and a verdicts row that divided by 2^30 called the same phone 59.6 GB
+     where every other row called it 64.0 GB. */
+  const gb=n=>fmtGB(n)||'—';
   const notMeasured=nandTextV('k_not_measured'),reported=nandTextV('k_reported'),normal=nandTextV('k_normal'),cannot=nandTextV('k_cannot');
   const row=(group,label,tone,verdict,measured,why)=>({group,label,tone,verdict,measured:measured||[],why:why||''});
   const rows=[];

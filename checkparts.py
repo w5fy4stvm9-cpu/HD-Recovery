@@ -22,6 +22,9 @@ Address" is an address, not the baseband serial, so the modem row prints the bas
 version, chip id and IMEI separately and says so; and a Wi-Fi-only model has no modem and no SIM,
 which is said per row instead of showing an empty box.
 """
+import re
+
+import core as c
 import parts
 import radiosrecord
 
@@ -126,7 +129,11 @@ def build(values=None, lines=None, nodes=None, history=None):
         if wifi_only:
             rows.append(_row(part, 'not-applicable', extra={'note': 'wifi-only'}))
         elif published:
-            rows.append(_row(part, 'read', lines[LOCKDOWN[part][0]], 'lockdown/%s' % LOCKDOWN[part][0],
+            # The baseband serial arrives base64: the phone answers '7hb2yQ==' where every other
+            # tool prints ee16f6c9 for the same bytes. The row shows the hex, and the raw string
+            # stays in the row's published list.
+            shown = c.decoded_serial(lines[LOCKDOWN[part][0]]) if part == 'modem' else lines[LOCKDOWN[part][0]]
+            rows.append(_row(part, 'read', shown, 'lockdown/%s' % LOCKDOWN[part][0],
                              {'published': published}))
         else:
             rows.append(_row(part, 'not-reported', reason='key-not-returned',
@@ -203,4 +210,13 @@ def record(root, history=None):
     cameras = iornodes.cameras(root)
     if cameras.get('state') == 'reported':
         nodes['cameras'] = dict(cameras.get('values') or {})
+    # The logic board's serial lives in MobileGestalt, which iOS 17.4 closed. Another tool on
+    # the same phone prints it, so a route exists: the lockdown cache is the one other place the
+    # system keeps values it has already answered with, and it is asked here rather than claimed
+    # to be impossible. A phone that does not answer it leaves the row as it was.
+    if not (values.get(MG_KEY['main_board']) or '').strip():
+        cached = x.lockdown_value(root, 'com.apple.mobile.lockdown_cache', MG_KEY['main_board'])
+        if re.fullmatch(r'[A-Z0-9]{8,20}', cached or ''):
+            nodes['board_serial'] = cached
+            nodes['board_source'] = 'lockdown_cache/%s' % MG_KEY['main_board']
     return build(values, lines, nodes, history or {})

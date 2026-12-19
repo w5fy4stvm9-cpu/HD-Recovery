@@ -109,7 +109,10 @@ def gauge_ratio(design, full):
 def check_statistics(gauge=None):
     """What the phone's own counters say: charge cycles, and the live power figures."""
     values = (gauge or {}).get('values') or {}
+    # The row names the key it read, because two tools can print two different cycle counts for
+    # one phone: which field each of them reads is the only way to settle that.
     read = {'cycle_count': values.get('cycle_count'),
+            'cycle_source': ((gauge or {}).get('keys') or {}).get('cycle_count', ''),
             'voltage': values.get('voltage'),
             'amperage': values.get('amperage'),
             'source': values.get('source', '')}

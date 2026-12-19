@@ -116,6 +116,10 @@ def record(root):
     """Five rows read from the phone, two that no PC can measure, each saying which it is."""
     answer = info(root)
     values = lines(answer.get('text') or '') if not answer.get('rc') else {}
+    # BasebandSerialNumber is base64 of the raw bytes; the card shows the hex every other tool
+    # shows for the same phone, and the encoded string stays in the published list.
+    if values.get('BasebandSerialNumber'):
+        values['BasebandSerialNumber'] = c.decoded_serial(values['BasebandSerialNumber'])
     group = wifi_group(root)
     fields = {}
 

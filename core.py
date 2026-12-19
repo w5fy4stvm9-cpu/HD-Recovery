@@ -1,6 +1,6 @@
 """HD Recovery — local Windows workflow; no erase or automatic retries."""
 from pathlib import Path
-import os, re, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time
+import os, re, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time, base64
 from dataclasses import dataclass
 import tss
 from i18n import t, said
@@ -653,3 +653,25 @@ def download_firmware(device,build,notify=lambda x:None):
     try:require(firmware(final,device).build.lower()==build.lower(),t('Загружена другая сборка.'))
     except Exception:final.unlink();raise
     return final
+
+
+def decoded_serial(value):
+    """A serial the phone sends as base64, printed as the hex the other tools print.
+
+    BasebandSerialNumber arrives encoded: the phone answers "7hb2yQ==" where 3uTools shows
+    ee16f6c9 for the same phone and the same field, which is exactly the bytes that string
+    decodes to. Only a value that really is base64 of raw bytes is converted, and only where
+    the caller knows the key is binary, so an ordinary serial is never mangled into hex.
+    """
+    text = str(value or '').strip()
+    if len(text) < 4 or len(text) % 4:
+        return text
+    if '=' not in text:
+        return text
+    try:
+        raw = base64.b64decode(text, validate=True)
+    except Exception:  # noqa: BLE001 - not base64 is not an error here
+        return text
+    if not raw or base64.b64encode(raw).decode('ascii') != text:
+        return text
+    return raw.hex()

@@ -19980,6 +19980,46 @@
       "es": "No se eligió ningún archivo ni carpeta: nada cambió.",
       "pt": "Não foi escolhido nenhum ficheiro ou pasta: nada mudou.",
       "vi": "Chưa chọn tệp hay thư mục: không có gì thay đổi."
+    },
+    "Номер модели": {
+      "en": "Model number",
+      "zh": "型号编号",
+      "ar": "رقم الطراز",
+      "es": "Número de modelo",
+      "pt": "Número do modelo",
+      "vi": "Số kiểu máy"
+    },
+    "Прошивка модема": {
+      "en": "Modem firmware",
+      "zh": "调制解调器固件",
+      "ar": "برنامج المودم",
+      "es": "Firmware del módem",
+      "pt": "Firmware do modem",
+      "vi": "Phần sụn modem"
+    },
+    "Часовой пояс": {
+      "en": "Time zone",
+      "zh": "时区",
+      "ar": "المنطقة الزمنية",
+      "es": "Zona horaria",
+      "pt": "Fuso horário",
+      "vi": "Múi giờ"
+    },
+    "Модель платы": {
+      "en": "Hardware model",
+      "zh": "硬件型号",
+      "ar": "طراز العتاد",
+      "es": "Modelo de hardware",
+      "pt": "Modelo de hardware",
+      "vi": "Mẫu phần cứng"
+    },
+    "Защищено паролем": {
+      "en": "Password protected",
+      "zh": "密码保护",
+      "ar": "محمي بكلمة سر",
+      "es": "Protegido con contraseña",
+      "pt": "Protegido por palavra-passe",
+      "vi": "Được bảo vệ bằng mật khẩu"
     }
   }
 }

@@ -538,6 +538,23 @@ def part_serials(root):
     rc,out=c.command([tool(root,'idevicediagnostics'),'-u',u,'mobilegestalt',*parts.KEYS],c.env_for(root),60)
     return u,parts.classify(out,rc)
 
+def lockdown_value(root,domain,key):
+    """One value from one lockdown domain, or '' when the phone does not answer it.
+
+    The same shape as the ECID's second question: a key that the global answer does not carry
+    is asked for in the domain that owns it, and only a plausible answer is taken.
+    """
+    try:
+        u=normal_id(root)
+    except ValueError:
+        return ''
+    try:
+        rc,out=c.command([tool(root,'ideviceinfo'),'-u',u,'-q',domain,'-k',key],c.env_for(root),20)
+    except (OSError,subprocess.SubprocessError):
+        return ''
+    return (out or '').strip() if rc==0 else ''
+
+
 def panic_reports(dest):
     """The panic reports a copy left behind, newest first. Read only, no device."""
     # A panic report is named panic-full-... or panic-base-... . A file that merely
