@@ -57,3 +57,37 @@ class TestTheBootTerminalSaysWhyItIsEmpty(unittest.TestCase):
 
     def test_a_loaded_record_takes_the_sentence_away(self):
         self.assertIn("const bootEmpty=document.querySelector('[data-boot-empty]');if(bootEmpty)bootEmpty.hidden=true;", page())
+
+
+class TestEachPageNamesItself(unittest.TestCase):
+    """A page's subtitle belongs to that page.
+
+    The diagnostics page carried the error guide's subtitle, so the header said "restore error
+    analysis" over a page of model, capability, battery and charging cards while the menu said
+    Smart Diagnostics.
+    """
+
+    def titles(self):
+        html = page()
+        start = html.find('Object.assign(titles,{')
+        return html[start:html.find('});', start)]
+
+    def test_no_two_pages_share_a_subtitle(self):
+        block = self.titles()
+        pairs = re.findall(r'"(\w+)":\s*\["([^"]*)",\s*"([^"]*)"\]', block)
+        self.assertTrue(pairs)
+        seen = {}
+        for name, title, subtitle in pairs:
+            self.assertNotIn(subtitle, seen, f'{name} reuses the subtitle of {seen.get(subtitle)}')
+            seen[subtitle] = name
+
+    def test_the_diagnostics_page_names_its_own_content(self):
+        block = self.titles()
+        self.assertIn('"diagnostics": ["Smart Diagnostics", "Возможности телефона, батарея и зарядка"]', block)
+
+
+class TestTheModelListLoadsWithThePage(unittest.TestCase):
+    """The pick-list is a local file: the page asks for it when it opens, not on a second press."""
+
+    def test_opening_the_page_loads_the_list(self):
+        self.assertIn("if(p==='diagnostics'&&api())setTimeout(()=>loadModels(),50);", page())

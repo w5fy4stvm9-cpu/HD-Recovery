@@ -19872,6 +19872,15 @@
       "es": "La descarga ha empezado; todavía no hay datos.",
       "pt": "O download começou; ainda sem dados.",
       "vi": "Đã bắt đầu tải; chưa có dữ liệu."
+    },
+    "Возможности телефона, батарея и зарядка": {
+      "ru": "Возможности телефона, батарея и зарядка",
+      "en": "Phone capabilities, battery and charging.",
+      "zh": "手机能力、电池与充电。",
+      "ar": "قدرات التليفون، البطارية والشحن.",
+      "es": "Capacidades del teléfono, batería y carga.",
+      "pt": "Capacidades do telefone, bateria e carregamento.",
+      "vi": "Khả năng của điện thoại, pin và sạc."
     }
   }
 }
