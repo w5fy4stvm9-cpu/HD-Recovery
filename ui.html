@@ -3438,6 +3438,12 @@ function nmRenderBody(generations){
       const td=document.createElement('td');td.className='nm-gen';
       const code=(row.gen||{})[generation.id];
       if(code)td.append(nmCell(code));
+      /* The legend promises a dash for a cell no source states, and an empty cell is that same
+         state: leaving it empty is the one drawing the legend does not describe. A technician
+         reading a row of blanks cannot tell an unknown cell from a column the page failed to
+         fill, so the unknown cell says so in the legend's own symbol. */
+      else{const dash=document.createElement('bdi');dash.dir='ltr';dash.className='nm-dash';
+        dash.textContent='—';dash.title=T('неизвестно');td.append(dash)}
       tr.append(td);
     }
     frag.append(tr);
