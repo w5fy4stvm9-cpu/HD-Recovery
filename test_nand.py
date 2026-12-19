@@ -15,9 +15,14 @@ class TestTheRecordIsRederived(unittest.TestCase):
     def test_every_row_in_the_record_comes_back_from_its_code(self):
         for row in DATA['codes']:
             got = nand.lookup(row['code'])
+            self.assertEqual(got['vendor'], row['vendor'], row['code'])
+            if row.get('capacity_gb') is None:
+                # A row that holds the part but no capacity is not an answer.
+                self.assertEqual(got['status'], 'unresolved', row['code'])
+                self.assertIsNone(got['capacity_gb'], row['code'])
+                continue
             self.assertEqual(got['status'], 'resolved', row['code'])
             self.assertEqual(got['capacity_gb'], row['capacity_gb'], row['code'])
-            self.assertEqual(got['vendor'], row['vendor'], row['code'])
 
     def test_every_resolved_row_carries_its_source(self):
         for row in DATA['codes']:
@@ -33,9 +38,13 @@ class TestOnePartUnderEverySpelling(unittest.TestCase):
         for row in DATA['codes']:
             for alias in row.get('aliases') or []:
                 got = nand.lookup(alias)
+                self.assertTrue(got['sources'], alias)
+                if row.get('capacity_gb') is None:
+                    self.assertEqual(got['status'], 'unresolved', alias)
+                    self.assertIsNone(got['capacity_gb'], alias)
+                    continue
                 self.assertEqual(got['status'], 'resolved', alias)
                 self.assertEqual(got['capacity_gb'], row['capacity_gb'], alias)
-                self.assertTrue(got['sources'], alias)
 
     def test_an_alias_never_shadows_another_parts_own_number(self):
         own = {row['code'] for row in DATA['codes']}
@@ -107,15 +116,15 @@ class TestHisDecisionsOf20261219(unittest.TestCase):
             self.assertEqual(whole['capacity_gb'], blank['capacity_gb'], plain)
             self.assertEqual(whole['package'], blank['package'], plain)
 
-    def test_the_part_that_had_no_package_now_has_a_row(self):
-        # It had no row at all because neither of its sheet rows carried a package.
-        got = nand.lookup('H23BFG8127AEQ')
-        self.assertEqual(got['status'], 'resolved')
-        self.assertEqual(got['capacity_gb'], 64)
-        self.assertEqual(got['package'], 'BGA110 -S4E')
-        blank = nand.lookup('H23BFG8127AEQ-BC')
-        self.assertEqual(blank['capacity_gb'], 64)
-        self.assertEqual(blank['package'], 'BGA110 -S4E')
+    def test_the_part_that_had_no_package_has_a_row_but_no_capacity(self):
+        # The sheet and the code rule read 64G; his decode of the marking reads 128G. Until he
+        # settles it the row carries the part, the package and the alias, and no capacity.
+        for code in ('H23BFG8127AEQ', 'H23BFG8127AEQ-BC'):
+            got = nand.lookup(code)
+            self.assertEqual(got['status'], 'unresolved', code)
+            self.assertIsNone(got['capacity_gb'], code)
+            self.assertEqual(got['package'], 'BGA110 -S4E', code)
+            self.assertIn('128', got['detail'], code)
 
     def test_a_part_whose_capacity_is_not_established_says_so(self):
         got = nand.lookup('SDMVGJLKH')
