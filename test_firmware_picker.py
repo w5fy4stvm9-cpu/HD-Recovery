@@ -491,3 +491,21 @@ class TestTheEngineDownloadCarriesItsReason(Base):
              patch.object(c, 'payload_engine', return_value=Path('/engine')):
             self.s._download_payload()
         self.assertEqual(self.s._engine_progress['state'], 'ok')
+
+
+class TestTheCatalogShowsHumanSizes(unittest.TestCase):
+    """The catalogue's own JSON printed raw byte counts beside build ids.
+
+    Every other place in the app prints the same file as 11.7 GB; a number like 11708773936 is
+    one a technician has to divide in his head before he can compare two builds.
+    """
+
+    def test_the_size_uses_the_pages_own_units(self):
+        from app import fw_size
+        self.assertEqual(fw_size(11708773936), '11.7 GB')
+        self.assertEqual(fw_size(11505867154), '11.5 GB')
+
+    def test_the_catalog_branch_prints_it_beside_the_bytes(self):
+        source = (c.BASE / 'app.py').read_text(encoding='utf-8')
+        self.assertIn("result=[{**row,'size_text':fw_size(row.get('size'))} for row in rows]", source,
+                      'the catalogue rows must carry the readable size as well as the byte count')

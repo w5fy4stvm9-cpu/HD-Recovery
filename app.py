@@ -842,7 +842,13 @@ class Studio:
                 with self._lock:self._standard_plan=p
                 result={'device':p.device.name,'build':p.fw.build,'mode':'Standard Update','cryptex_override':False}
             elif name=='catalog':
-                d=x.device_info(root);result=x.catalog(d.get('product') or d.get('ProductType',''))
+                # The model comes from device_info under whichever name the mode uses, and the
+                # size is printed in the units the rest of the page prints: a raw byte count
+                # beside a build id is a number nobody reads at a glance, and the card behind
+                # this box already says 10.9 GB for the same file. The bytes stay beside it.
+                d=x.device_info(root)
+                rows=x.catalog(d.get('product') or d.get('ProductType',''))
+                result=[{**row,'size_text':fw_size(row.get('size'))} for row in rows]
             elif name=='history':result=x.session_history()
             elif name=='mode_check':
                 # The card asks what the phone is doing right now, so its state line is a
