@@ -1,5 +1,5 @@
 """Independent optional tools; never change the Cryptex plan or invoke erase."""
-import re, json, os, time, hashlib, subprocess, plistlib, zipfile, shutil, tarfile, tempfile, http.client, urllib.request, urllib.error
+import re, json, os, time, hashlib, base64, subprocess, plistlib, zipfile, shutil, tarfile, tempfile, http.client, urllib.request, urllib.error
 from pathlib import Path
 from datetime import datetime
 import core as c
@@ -1144,21 +1144,141 @@ def inspect_installer(path):
     return {'sha256':c.sha(p),'authenticode':json.loads(out),'note':t('Сравните хеш и отпечаток подписи с независимым доверенным источником издателя. Ничего не устанавливается.')}
 
 
-def ioregistry_dump(root):
-    """Save the phone's IORegistry next to the logs, as a diagnostic aid.
+# The entries the details page reads, so the file it writes can be traced back from any value
+# on the page. The camera node is added by the caller, because which one answers depends on the
+# model and the probe is the only thing that knows.
+IOREG_ENTRIES = ('AppleSmartBattery', 'AppleSmartBatteryPack', 'IOPMPowerSource',
+                 'AppleARMPMUCharger', 'ASPStorage', 'AppleBCMWLANCore', 'AppleSPU',
+                 'ApplePearlSEPDriver', 'AppleMultitouchDevice',
+                 'AppleEmbeddedTouchEEPROMDriver', 'AppleCLCD2', 'AppleCLCD', 'AppleDCP')
 
-    Read only. This is the file that lets us match a component record to the node that carries
-    it, so it is offered as an aid and not as a feature: it writes nothing to the phone and
-    nothing is changed by reading it.
+
+def _scalar(value):
+    """One value as the text a person reads, without hiding what it is."""
+    if isinstance(value, bool):
+        return 'true' if value else 'false'
+    if isinstance(value, (bytes, bytearray)):
+        return '<%d bytes> %s' % (len(value), base64.b64encode(bytes(value)).decode('ascii'))
+    if isinstance(value, float):
+        return repr(value)
+    return str(value)
+
+
+def _lines(node, depth, out):
+    """One property list as `key = value` lines, nested the way the registry nests."""
+    pad = '  ' * depth
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if isinstance(value, (dict, list)):
+                out.append('%s%s' % (pad, key))
+                _lines(value, depth + 1, out)
+            else:
+                out.append('%s%s = %s' % (pad, key, _scalar(value)))
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            if isinstance(value, (dict, list)):
+                out.append('%s[%d]' % (pad, index))
+                _lines(value, depth + 1, out)
+            else:
+                out.append('%s[%d] = %s' % (pad, index, _scalar(value)))
+    else:
+        out.append('%s%s' % (pad, _scalar(node)))
+
+
+def ioregistry_folder():
+    """Where the registry dumps are written."""
+    folder = c.DATA / 'logs'
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
+def ioregistry_file(root, serial='', extra=()):
+    """The phone's IORegistry as one readable file, so a value on the page can be traced to a line.
+
+    The page names the entry and key beside every value it reads, and this is the other half of
+    that answer: the same entries, as the phone published them, in a text file a technician can
+    open and read. Plain `key = value` lines nested the way the registry nests, because he is
+    reading it and not parsing it.
+
+    Two parts, in this order: the whole registry as the relay answers it, then each entry by
+    name. The named entries are there because the whole-registry request has been empty on some
+    iOS versions since iOS 12 (libimobiledevice issue 1255) while a single entry still answers,
+    and because the page's values come from those entries: with both in the file, a value can be
+    followed from the page to the line it came from even when the big dump is empty.
+
+    Nothing is truncated: a large dump is written whole, and a file that cannot be written
+    raises with the reason instead of leaving a half file behind.
     """
     import time
     udid = normal_id(root)
-    # The tool's command is 'ioreg': 'ioregistry' is not a command idevicediagnostics
-    # accepts, and it answers one line of usage instead of the registry, which is how a
-    # dump that never worked could look like a phone that said nothing.
-    out = run(root, 'idevicediagnostics', ['-u', udid, 'ioreg'], 120)
-    folder = c.DATA / 'logs'
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / time.strftime('ioregistry-%Y%m%d-%H%M%S.txt')
-    path.write_text(out, encoding='utf-8', errors='replace')
-    return path
+    folder = ioregistry_folder()
+    safe = re.sub(r'[^A-Za-z0-9-]', '', str(serial or '')) or 'nophone'
+    path = folder / ('ioregistry-%s-%s.txt' % (safe, time.strftime('%Y%m%d-%H%M%S')))
+    lines = ["# HD Recovery - the phone's IORegistry as the phone published it",
+             '# serial: %s' % (serial or 'not read'),
+             '# udid: %s' % udid,
+             '# written: %s' % time.strftime('%Y-%m-%d %H:%M:%S %z'),
+             '# every entry the details page reads is in here, by name, after the whole registry',
+             '']
+    sections = 0
+    reasons = []
+
+    def ask(node=None):
+        """One call's answer and the reason it did not come.
+
+        A call that fails is written in the file as the reason it failed, because the file is
+        still worth having: the whole-registry request is the one that has come back empty on
+        newer iOS (libimobiledevice issue 1255) while a named entry still answers, and one bad
+        call must not cost the rest.
+        """
+        try:
+            if node is None:
+                return run(root, 'idevicediagnostics', ['-u', udid, 'ioreg'], 300), ''
+            return run(root, 'idevicediagnostics', ['-u', udid, 'ioregentry', node], 120), ''
+        except Exception as error:  # noqa: BLE001 - the reason goes in the file, not up the stack
+            return None, str(error)[:200]
+
+    whole, reason = ask()
+    lines.append('=== ioreg (the whole registry) ===')
+    if reason:
+        lines.append('(the call did not answer: %s)' % reason)
+        reasons.append(reason)
+    parsed = _plist_text(whole)
+    if parsed:
+        _lines(parsed, 0, lines)
+        sections += 1
+    else:
+        lines.append('(the relay answered without a registry: %d characters)' % len(whole or ''))
+    seen = []
+    for node in list(IOREG_ENTRIES) + [name for name in extra if name and name not in IOREG_ENTRIES]:
+        if node in seen:
+            continue
+        seen.append(node)
+        answer, reason = ask(node)
+        lines.append('')
+        lines.append('=== entry: %s (ioregentry %s) ===' % (node, node))
+        if reason:
+            lines.append('(the call did not answer: %s)' % reason)
+            reasons.append('%s: %s' % (node, reason))
+        parsed = _plist_text(answer)
+        if parsed:
+            _lines(parsed, 0, lines)
+            sections += 1
+        else:
+            lines.append('(no answer: %d characters)' % len(answer or ''))
+    c.require(sections > 0, t('IORegistry не прочитан: {reason}',
+                              reason=reasons[0] if reasons else t('телефон не ответил ни на один запрос')))
+    text = '\n'.join(lines) + '\n'
+    partial = path.with_suffix('.part')
+    partial.write_text(text, encoding='utf-8', errors='replace')
+    os.replace(partial, path)
+    return {'path': str(path), 'name': path.name, 'bytes': len(text.encode('utf-8')),
+            'entries': sections, 'folder': str(folder)}
+
+
+def _plist_text(text):
+    """The property list in an answer, or None when the answer is not one."""
+    try:
+        return plistlib.loads((text or '').encode('utf-8'))
+    except Exception:  # noqa: BLE001 - an answer that is not a plist is written as its length
+        return None

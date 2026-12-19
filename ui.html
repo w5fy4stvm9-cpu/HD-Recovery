@@ -676,9 +676,10 @@ html[data-theme=light] [data-egypt-set][data-on="1"]{background:rgba(70,187,236,
   <div class="card big">
     <div class="row" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap">
       <div><h2 data-details-heading>Детали устройства</h2><p class="small" data-details-count>—</p></div>
-      <div class="row"><button class="primary" data-details-copy-all>Скопировать всё</button><button data-details-refresh>Прочитать заново</button></div>
+      <div class="row"><button class="primary" data-details-copy-all>Скопировать всё</button><button data-details-refresh>Прочитать заново</button><button data-ioreg-save>Сохранить IORegistry в файл</button></div>
     </div>
     <p class="small" data-details-said>Каждая строка — значение или причина, почему значения нет. Строка не исчезает.</p>
+    <div class="row" data-ioreg-file hidden style="margin-top:8px;flex-wrap:wrap;align-items:center;gap:8px"><div style="display:flex;flex-direction:column;gap:2px;flex:1 1 320px;min-width:0"><span class="small" data-ioreg-file-line dir="auto"></span><span class="small" data-ioreg-file-path dir="ltr" style="font-family:ui-monospace,Consolas,monospace;word-break:break-all" hidden></span></div><button data-ioreg-copy hidden>Скопировать путь</button><button data-ioreg-open hidden>Открыть папку</button></div>
     <div class="detail-groups" data-details-groups></div>
     <p class="small" data-details-copied hidden></p>
   </div>
@@ -1974,6 +1975,52 @@ document.querySelectorAll('[data-ioreg-dump]').forEach(b=>b.onclick=async()=>{
     if(out){out.hidden=false;out.textContent=(r&&r.ok)?T('Сохранено: {path}').replace('{path}',r.path):((r&&r.error)||'')}}
   catch(e){if(out){out.hidden=false;out.textContent=String(e)}}
   finally{working=false;updateButtons()}
+});
+/* The same read, offered where the values are: the page names the entry and key beside every
+   row it read, and this writes those entries as the phone published them, so any value on the
+   page can be followed to the line it came from. The file is named after the serial and the
+   moment, so two dumps never overwrite each other, and nothing is truncated. */
+function ioregSay(text,path){const line=document.querySelector('[data-ioreg-file-line]');
+  const box=document.querySelector('[data-ioreg-file]');
+  const folder=document.querySelector('[data-ioreg-file-path]');
+  const copy=document.querySelector('[data-ioreg-copy]');
+  const open=document.querySelector('[data-ioreg-open]');
+  const at=String(path||'');
+  if(line){line.textContent=text||'';line.dataset.path=at}
+  if(folder){folder.textContent=at?at.replace(/[\\/][^\\/]*$/,''):'';folder.hidden=!at}
+  if(copy)copy.hidden=!at;if(open)open.hidden=!at;
+  if(box)box.hidden=!text}
+function ioregSize(bytes){const n=Number(bytes)||0;
+  if(n>=1048576)return (n/1048576).toFixed(1)+' MB';
+  if(n>=1024)return Math.round(n/1024)+' KB';
+  return n+' B'}
+document.querySelectorAll('[data-ioreg-save]').forEach(b=>b.onclick=async()=>{
+  if(!api()||working)return;
+  working=true;updateButtons();
+  try{const r=await api().ioregistry_dump();
+    if(r&&r.ok){
+      const size=ioregSize(r.bytes);
+      const name=r.name||'';
+      ioregSay(T('Записан файл: {size} · {name}').replace('{size}',size).replace('{name}',name),r.path||'');
+    }else{
+      ioregSay(T('Не удалось записать файл: {error}').replace('{error}',(r&&r.error)||''),'');
+    }
+  }catch(e){ioregSay(T('Не удалось записать файл: {error}').replace('{error}',String(e)))}
+  finally{working=false;updateButtons()}
+});
+document.querySelectorAll('[data-ioreg-copy]').forEach(b=>b.onclick=async()=>{
+  const line=document.querySelector('[data-ioreg-file-line]');
+  const path=(line&&line.dataset.path)||'';
+  if(!path)return;
+  const ok=await copyPlain(path);
+  b.textContent=ok?T('Скопировано'):T('Скопировать путь');
+  setTimeout(()=>{b.textContent=T('Скопировать путь')},1200)
+});
+document.querySelectorAll('[data-ioreg-open]').forEach(b=>b.onclick=async()=>{
+  if(!api())return;
+  try{const r=await api().ioregistry_open_folder();
+    if(!(r&&r.ok))ioregSay(T('Не удалось открыть папку: {error}').replace('{error}',(r&&r.error)||''))}
+  catch(e){ioregSay(T('Не удалось открыть папку: {error}').replace('{error}',String(e)))}
 });
 document.querySelectorAll('[data-diag-start]').forEach(b=>b.onclick=async()=>{
   if(!api()||working)return;

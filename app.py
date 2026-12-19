@@ -159,7 +159,7 @@ class Studio:
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._schematic=None;self._models=None;self._model=None
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._schematic=None;self._models=None;self._model=None
         # The update that installs itself: the download runs on its own thread and reports
         # here, the same way the engine payload does, so the page can draw a bar from state.
         self._update_progress=None;self._update_result=None;self._update_running=False;self._update_thread=None
@@ -1359,16 +1359,36 @@ class Studio:
         return result
 
     def ioregistry_dump(self):
-        """Save the phone's IORegistry for us to match component records against.
+        """Save the phone's IORegistry as one readable file, and say where it went.
 
-        A diagnostic aid, offered on the diagnostics page: it reads the phone and writes a
-        file on this computer, and it changes nothing on the device.
+        The details page names the entry and key beside every value it reads; this writes the
+        same entries as the phone published them, so a technician can follow any value on the
+        page to the line it came from instead of taking the page's word for it. It reads the
+        phone and writes a file on this computer, and it changes nothing on the device.
         """
         try:
-            path = x.ioregistry_dump(self._paths['engine'])
+            with self._lock:
+                serial = str(((self._device_details or {}).get('fields') or {}).get('serial') or '')
+                extra = list(self._ioreg_nodes or [])
+            info = x.ioregistry_file(self._paths['engine'], serial, extra)
         except Exception as error:  # noqa: BLE001 - the reason goes to the technician
             return {'ok': False, 'error': str(error)[:300]}
-        return {'ok': True, 'path': str(path)}
+        return dict(info, ok=True)
+
+    def ioregistry_open_folder(self):
+        """Open the folder the registry dumps are written to, or say why it could not open."""
+        try:
+            folder = str(x.ioregistry_folder())
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:200]}
+        try:
+            if os.name == 'nt':
+                os.startfile(folder)  # noqa: S606 - the technician asked for this folder
+            else:
+                webbrowser.open('file://' + folder)
+        except Exception as error:  # noqa: BLE001 - the card says the folder did not open
+            return {'ok': False, 'error': str(error)[:200], 'folder': folder}
+        return {'ok': True, 'folder': folder}
 
     def display_record(self):
         """The display identity record: four fields, each with the node and key it came from.
@@ -1486,6 +1506,10 @@ class Studio:
         except Exception as error:  # noqa: BLE001 - a probe that fails leaves its rows refused
             nodes = {}
             self._write(str(error)[:200], 'warn')
+        # The entries this page actually read, so the registry file it can write carries the
+        # camera node that answered on this model rather than a list of names guessed here.
+        self._ioreg_nodes = sorted({str((answer or {}).get('source') or '').split('/')[0]
+                                    for answer in (nodes or {}).values()} - {''})
         try:
             display = iornodes.display(root)
             parts['display'] = ((display or {}).get('values') or {}).get('panel', '')

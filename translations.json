@@ -21087,6 +21087,84 @@
       "es": "El nodo AppleSmartBattery dice {entry}: la fila muestra el contador de la propia batería.",
       "pt": "O nó AppleSmartBattery indica {entry}: a linha mostra o contador da própria bateria.",
       "vi": "Node AppleSmartBattery ghi {entry}: dòng này hiện bộ đếm của chính pin."
+    },
+    "Сохранить IORegistry в файл": {
+      "ru": "Сохранить IORegistry в файл",
+      "en": "Save the IORegistry to a file",
+      "zh": "把 IORegistry 保存到文件",
+      "ar": "احفظ الـIORegistry في ملف",
+      "es": "Guardar el IORegistry en un archivo",
+      "pt": "Guardar o IORegistry num ficheiro",
+      "vi": "Lưu IORegistry ra tệp"
+    }
+,
+    "Записан файл: {size} · {name}": {
+      "ru": "Записан файл: {size} · {name}",
+      "en": "File written: {size} · {name}",
+      "zh": "已写入文件：{size} · {name}",
+      "ar": "اتكتب الملف: {size} · {name}",
+      "es": "Archivo escrito: {size} · {name}",
+      "pt": "Ficheiro escrito: {size} · {name}",
+      "vi": "Đã ghi tệp: {size} · {name}"
+    }
+,
+    "Не удалось записать файл: {error}": {
+      "ru": "Не удалось записать файл: {error}",
+      "en": "The file could not be written: {error}",
+      "zh": "无法写入文件：{error}",
+      "ar": "الملف ما اتكتبش: {error}",
+      "es": "No se pudo escribir el archivo: {error}",
+      "pt": "Não foi possível escrever o ficheiro: {error}",
+      "vi": "Không ghi được tệp: {error}"
+    }
+,
+    "Скопировать путь": {
+      "ru": "Скопировать путь",
+      "en": "Copy the path",
+      "zh": "复制路径",
+      "ar": "انسخ المسار",
+      "es": "Copiar la ruta",
+      "pt": "Copiar o caminho",
+      "vi": "Sao chép đường dẫn"
+    }
+,
+    "Открыть папку": {
+      "ru": "Открыть папку",
+      "en": "Open the folder",
+      "zh": "打开文件夹",
+      "ar": "افتح المجلد",
+      "es": "Abrir la carpeta",
+      "pt": "Abrir a pasta",
+      "vi": "Mở thư mục"
+    }
+,
+    "Не удалось открыть папку: {error}": {
+      "ru": "Не удалось открыть папку: {error}",
+      "en": "The folder could not be opened: {error}",
+      "zh": "无法打开文件夹：{error}",
+      "ar": "المجلد ما اتفتحش: {error}",
+      "es": "No se pudo abrir la carpeta: {error}",
+      "pt": "Não foi possível abrir a pasta: {error}",
+      "vi": "Không mở được thư mục: {error}"
+    }
+,
+    "IORegistry не прочитан: {reason}": {
+      "ru": "IORegistry не прочитан: {reason}",
+      "en": "The IORegistry could not be read: {reason}",
+      "zh": "未读取到 IORegistry：{reason}",
+      "ar": "ما اتقرأش الـIORegistry: {reason}",
+      "es": "No se pudo leer el IORegistry: {reason}",
+      "pt": "Não foi possível ler o IORegistry: {reason}",
+      "vi": "Không đọc được IORegistry: {reason}"
+    },
+    "телефон не ответил ни на один запрос": {
+      "ru": "телефон не ответил ни на один запрос",
+      "en": "the phone answered no request",
+      "zh": "手机没有回应任何请求",
+      "ar": "التليفون ما ردّش على أي طلب",
+      "es": "el teléfono no respondió a ninguna solicitud",
+      "pt": "o telefone não respondeu a nenhum pedido",
+      "vi": "điện thoại không trả lời yêu cầu nào"
     }
   }
 }
