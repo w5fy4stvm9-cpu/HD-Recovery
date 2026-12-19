@@ -114,6 +114,19 @@ NOTES = {
     'mdm_summary_unknown': 'Наблюдение прочитать не удалось, поэтому строка ничего не утверждает. Профиль управления видно на самом телефоне: Настройки → Основные → VPN и управление устройством.',
 }
 
+# The strip above the groups: the two questions a technician asks before he takes a device in.
+# It reuses the sentences the cards below already write, so the strip and the card never say
+# the same thing in two different ways.
+PRE_INTAKE = 'Проверка перед приёмкой'
+STRIP_MDM = 'MDM'
+STRIP_IMEI = 'تليفوني'
+STRIP_OPEN = 'Открыть карточку'
+STRIP_SUPERVISED = 'Под наблюдением'
+STRIP_NOT_SUPERVISED = 'Не под наблюдением'
+STRIP_MOVED = 'Номер изменился'
+STRIP_UNRECORDED = 'Ещё не записан'
+STRIP_UNSAVED = 'Запись не сохранилась: {error}'
+
 
 def _row(key, label, value='', state='read', reason='', note='', copy=True, translate=False,
          fields=None, written=False):
@@ -179,8 +192,67 @@ def _fact_row(key, label, value, product, announced=''):
                 fields={'model': product or '—'})
 
 
+def _strip_cell(cid, title, word, tone, line, fields=None, target=''):
+    return {'id': cid, 'title': title, 'word': word, 'tone': tone, 'line': line,
+            'fields': dict(fields or {}), 'target': target}
+
+
+def pre_intake(mdm=None, egypt=None):
+    """The two verdicts a technician needs before he takes a device in.
+
+    Both cells are built from what the cards below already computed, never re-derived: the
+    MDM cell reads the same answers the management group reads, and the IMEI cell reads the
+    record the تليفوني card keeps. Neither cell claims a check this program cannot run: the
+    IMEI word is the status a technician typed, and when there is none the cell says so.
+    """
+    m = dict(mdm or {})
+    e = dict(egypt or {})
+    sup = dict(m.get('supervised') or {})
+    org = dict(m.get('organization') or {})
+    if sup.get('state') == 'read' and sup.get('value') == 'true':
+        if org.get('state') == 'read':
+            cell = _strip_cell('mdm', STRIP_MDM, STRIP_SUPERVISED, 'warn', NOTES['mdm_summary_org'],
+                               {'org': org.get('value', '')}, 'mdm')
+        else:
+            cell = _strip_cell('mdm', STRIP_MDM, STRIP_SUPERVISED, 'warn',
+                               NOTES['mdm_summary_supervised'], {}, 'mdm')
+    elif sup.get('state') == 'read':
+        cell = _strip_cell('mdm', STRIP_MDM, STRIP_NOT_SUPERVISED, 'idle',
+                           NOTES['mdm_summary_clear'], {}, 'mdm')
+    else:
+        cell = _strip_cell('mdm', STRIP_MDM, 'Неизвестно', 'warn', NOTES['mdm_summary_unknown'],
+                           {}, 'mdm')
+
+    # The IMEI cell. The status is the technician's answer and the card says so; nothing here
+    # can be read from a service, so a cell with no answer says it has none.
+    status = str(e.get('status') or '')
+    changed = bool(e.get('change'))
+    if e.get('saved') is False:
+        imei = _strip_cell('imei', STRIP_IMEI, 'Неизвестно', 'bad', STRIP_UNSAVED,
+                           {'error': str(e.get('error') or '')[:120]}, 'egypt')
+    elif changed:
+        imei = _strip_cell('imei', STRIP_IMEI, STRIP_MOVED, 'bad',
+                           'У клиента 90 дней с момента активации египетской SIM на сети, чтобы '
+                           'зарегистрировать новый номер. Если не зарегистрирует, в строке '
+                           'состояния появится «Нет сети».', {}, 'egypt')
+    elif status == 'registered':
+        imei = _strip_cell('imei', STRIP_IMEI, 'Зарегистрирован', 'good',
+                           'Ты поставил этот статус сам. Программа его не проверяла.', {}, 'egypt')
+    elif status == 'unregistered':
+        imei = _strip_cell('imei', STRIP_IMEI, 'Не зарегистрирован', 'bad',
+                           'Ты поставил этот статус сам. Программа его не проверяла.', {}, 'egypt')
+    elif status == 'unchecked':
+        imei = _strip_cell('imei', STRIP_IMEI, 'Не проверялся', 'idle',
+                           'Ты поставил этот статус сам. Программа его не проверяла.', {}, 'egypt')
+    else:
+        imei = _strip_cell('imei', STRIP_IMEI, STRIP_UNRECORDED, 'idle',
+                           'Статус не записан: ты его ещё не ставил, а программа его не '
+                           'запрашивает.', {}, 'egypt')
+    return {'title': PRE_INTAKE, 'cells': [cell, imei], 'open': STRIP_OPEN}
+
+
 def build(fields=None, model_name='', chip='', battery=None, parts=None, udid='', nodes=None,
-          mdm=None):
+          mdm=None, egypt=None):
     """The page: eight groups, every row present, each with a value or its reason.
 
     Every argument is an answer that was actually read. Nothing here invents a value: a row
@@ -467,4 +539,5 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
             if row.get('written'):
                 continue
             counts['read' if row['state'] == 'read' else 'refused'] += 1
-    return {'groups': out, 'reasons': dict(REASONS), 'counts': counts}
+    return {'groups': out, 'reasons': dict(REASONS), 'counts': counts,
+            'pre_intake': pre_intake(mdm=mdm, egypt=egypt)}

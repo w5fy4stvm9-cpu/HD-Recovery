@@ -1533,9 +1533,16 @@ class Studio:
         except Exception as error:  # noqa: BLE001 - a failed read leaves its rows refused
             management = {}
             self._write(str(error)[:200], 'warn')
+        # The تليفوني record, so the strip above the groups can show the answer a technician
+        # typed beside the management verdict. Same read the card below takes.
+        try:
+            egypt = self._egypt()
+        except Exception as error:  # noqa: BLE001 - a failed record leaves its cell with none
+            egypt = {}
+            self._write(str(error)[:200], 'warn')
         return details.build(fields=fields, model_name=cached.get('model_name') or devicenames.marketing_name(fields.get('product', '')),
                              chip=chip, battery=battery, parts=parts, udid=udid, nodes=nodes,
-                             mdm=management)
+                             mdm=management, egypt=egypt)
 
     def egypt_card(self):
         """The registration card for the phone on the bench.

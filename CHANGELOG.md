@@ -1,3 +1,26 @@
+## 1.23.12 - December 20, 2026
+
+Two verdicts before the phone is taken in, side by side at the top of the details page.
+
+A technician asks two questions before he accepts a device: is it managed, and is its IMEI
+registered. Both answers already existed on this page, in two cards further down. The strip
+puts them where the decision is made, and each cell opens the card it came from.
+
+- New: «Проверка перед приёмкой», two cells above the groups. Both are built from what the
+  cards below computed - the same management read, the same تليفوني record - so the strip is
+  never a second opinion.
+- MDM: supervised with the organization named, supervised with the organization not published,
+  not supervised, or unknown when the read failed. Unknown is never a No, and "not supervised"
+  says the management profile could not be read rather than implying a clean bill.
+- تليفوني: the status a technician recorded - registered, not registered, looked at and not
+  decided - or that nothing is recorded yet. There is no API for that service and the strip
+  says so in the line under the word; no cell can show a tick nobody typed.
+- When the IMEI on the cable is no longer the number in the record, the cell leads with that and
+  carries the 90-day warning, because that is the fault that costs a customer his signal.
+- Every state is a word, a colour and a sentence, and the word is what changes colour: amber for
+  supervised, red for a moved number or an unregistered one, green only for a status the
+  technician typed, grey for not supervised and for nothing recorded yet.
+
 ## 1.23.11 - December 20, 2026
 
 The page says whether the phone is managed, and who to ask about it.

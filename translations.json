@@ -21291,6 +21291,87 @@
       "es": "La lista de perfiles está en el teléfono; por cable, esta versión no la lee.",
       "pt": "A lista de perfis está no telefone; por cabo, esta versão não a lê.",
       "vi": "Danh sách hồ sơ nằm trên điện thoại; qua cáp, bản dựng này không đọc nó."
+    },
+    "Проверка перед приёмкой": {
+      "ru": "Проверка перед приёмкой",
+      "en": "Check before intake",
+      "zh": "接收前检查",
+      "ar": "فحص قبل الاستلام",
+      "es": "Comprobación antes de recibir",
+      "pt": "Verificação antes de receber",
+      "vi": "Kiểm tra trước khi nhận"
+    },
+    "MDM": {
+      "ru": "MDM",
+      "en": "MDM",
+      "zh": "MDM",
+      "ar": "MDM",
+      "es": "MDM",
+      "pt": "MDM",
+      "vi": "MDM"
+    },
+    "تليفوني": {
+      "ru": "تليفوني",
+      "en": "تليفوني",
+      "zh": "تليفوني",
+      "ar": "تليفوني",
+      "es": "تليفوني",
+      "pt": "تليفوني",
+      "vi": "تليفوني"
+    },
+    "Под наблюдением": {
+      "ru": "Под наблюдением",
+      "en": "Supervised",
+      "zh": "受监管",
+      "ar": "تحت الرقابة",
+      "es": "Supervisado",
+      "pt": "Sob supervisão",
+      "vi": "Bị giám sát"
+    },
+    "Не под наблюдением": {
+      "ru": "Не под наблюдением",
+      "en": "Not supervised",
+      "zh": "未受监管",
+      "ar": "مش تحت الرقابة",
+      "es": "No supervisado",
+      "pt": "Sem supervisão",
+      "vi": "Không bị giám sát"
+    },
+    "Номер изменился": {
+      "ru": "Номер изменился",
+      "en": "The number changed",
+      "zh": "号码已更改",
+      "ar": "الرقم اتغيّر",
+      "es": "El número cambió",
+      "pt": "O número mudou",
+      "vi": "Số đã thay đổi"
+    },
+    "Ещё не записан": {
+      "ru": "Ещё не записан",
+      "en": "Not recorded yet",
+      "zh": "尚未记录",
+      "ar": "لسه متسجلش",
+      "es": "Aún sin registrar",
+      "pt": "Ainda não registado",
+      "vi": "Chưa ghi nhận"
+    },
+    "Открыть карточку": {
+      "ru": "Открыть карточку",
+      "en": "Open the card",
+      "zh": "打开卡片",
+      "ar": "افتح الكارت",
+      "es": "Abrir la tarjeta",
+      "pt": "Abrir o cartão",
+      "vi": "Mở thẻ"
+    },
+    "Запись не сохранилась: {error}": {
+      "ru": "Запись не сохранилась: {error}",
+      "en": "The record was not saved: {error}",
+      "zh": "记录没有保存：{error}",
+      "ar": "الملف ما اتسجّلش: {error}",
+      "es": "El registro no se guardó: {error}",
+      "pt": "O registo não foi guardado: {error}",
+      "vi": "Không lưu được bản ghi: {error}"
     }
   }
 }

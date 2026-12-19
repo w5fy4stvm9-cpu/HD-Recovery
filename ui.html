@@ -643,6 +643,21 @@ html[data-theme=light] .detail-v .detail-note{color:#5d7d97}
 .detail-group[data-tone="compute"]>h3{background:#5b6bd6}
 .detail-group[data-tone="parts"]>h3{background:#a03f7a}
 .detail-group[data-tone="mdm"]>h3{background:#37506b}
+.pre-intake{margin-top:12px}
+.pre-intake-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.pre-intake-cell{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid rgba(56,85,111,.18);border-radius:12px;background:rgba(255,255,255,.66)}
+.pre-intake-cell[data-tone="good"]{border-color:rgba(11,111,82,.42);background:rgba(233,247,239,.85)}
+.pre-intake-cell[data-tone="bad"]{border-color:rgba(168,39,59,.42);background:rgba(253,238,242,.85)}
+.pre-intake-cell[data-tone="warn"]{border-color:rgba(138,82,0,.42);background:rgba(253,244,232,.85)}
+.pre-intake-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pre-intake-head strong{font-size:13px;color:#5b7186;font-weight:600}
+.pre-intake-word{font-size:15px;font-weight:700;color:#12263a}
+.pre-intake-cell[data-tone="good"] .pre-intake-word{color:#0b6f52}
+.pre-intake-cell[data-tone="bad"] .pre-intake-word{color:#a8273b}
+.pre-intake-cell[data-tone="warn"] .pre-intake-word{color:#8a5200}
+.pre-intake-cell p{margin:0;color:#5d7d97}
+.pre-intake-cell button{align-self:flex-start;margin-top:2px}
+@media (max-width:900px){.pre-intake-grid{grid-template-columns:1fr}}
 .detail-group[data-tone="egypt"]>h3{background:#17795b}
 /* The one row on the page that is a warning rather than a reading: it is drawn in the
    amber the rest of the program uses for a phone that will stop working, and it sits above
@@ -681,6 +696,7 @@ html[data-theme=light] [data-egypt-set][data-on="1"]{background:rgba(70,187,236,
     </div>
     <p class="small" data-details-said>Каждая строка — значение или причина, почему значения нет. Строка не исчезает.</p>
     <div class="row" data-ioreg-file hidden style="margin-top:8px;flex-wrap:wrap;align-items:center;gap:8px"><div style="display:flex;flex-direction:column;gap:2px;flex:1 1 320px;min-width:0"><span class="small" data-ioreg-file-line dir="auto"></span><span class="small" data-ioreg-file-path dir="ltr" style="font-family:ui-monospace,Consolas,monospace;word-break:break-all" hidden></span></div><button data-ioreg-copy hidden>Скопировать путь</button><button data-ioreg-open hidden>Открыть папку</button></div>
+    <div class="card pre-intake" data-pre-intake hidden><h2 data-pre-intake-title>Проверка перед приёмкой</h2><div class="pre-intake-grid" data-pre-intake-cells></div></div>
     <div class="detail-groups" data-details-groups></div>
     <p class="small" data-details-copied hidden></p>
   </div>
@@ -3055,7 +3071,38 @@ function detailRow(row,reasons){
     note.textContent=fillKey(row.note,row.fields||{});v.append(note)}
   return line;
 }
+/* The strip above the groups: the two questions a technician asks before he takes a device
+   in. Both cells come from the same answers the cards below show, so nothing here is a
+   second opinion. A cell with no answer says so; no cell can show a check nobody ran. */
+function renderPreIntake(r){
+  const box=document.querySelector('[data-pre-intake]');
+  const host=document.querySelector('[data-pre-intake-cells]');
+  if(!box||!host)return;
+  const strip=(r&&r.pre_intake)||{};
+  const cells=strip.cells||[];
+  if(!cells.length){box.hidden=true;host.replaceChildren();return}
+  box.hidden=false;
+  const title=document.querySelector('[data-pre-intake-title]');
+  if(title)title.textContent=T(strip.title||'');
+  host.replaceChildren();
+  for(const cell of cells){
+    const el=document.createElement('div');el.className='pre-intake-cell';el.dataset.tone=cell.tone||'idle';
+    el.dataset.cell=cell.id;
+    const head=document.createElement('div');head.className='pre-intake-head';
+    const name=document.createElement('strong');name.textContent=T(cell.title||'');
+    const word=document.createElement('span');word.className='pre-intake-word';word.textContent=T(cell.word||'');
+    head.append(name,word);
+    const line=document.createElement('p');line.className='small';line.textContent=fillKey(cell.line||'',cell.fields||{});
+    const go=document.createElement('button');go.type='button';go.textContent=T(strip.open||'');
+    go.onclick=()=>{
+      const target=document.querySelector(cell.target==='mdm'?'[data-tone="mdm"]':'[data-egypt-body]');
+      if(target)target.scrollIntoView({block:'center'});
+    };
+    el.append(head,line,go);host.append(el);
+  }
+}
 function renderDetailsPage(r){
+  renderPreIntake(r);
   const host=document.querySelector('[data-details-groups]');
   if(!host)return;
   if(!r){host.replaceChildren();return}

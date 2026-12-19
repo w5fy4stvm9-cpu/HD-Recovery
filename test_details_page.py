@@ -355,3 +355,90 @@ class TheManagementCard(unittest.TestCase):
                 if row['state'] == 'read' and not row.get('written')]
         self.assertEqual(built['counts']['read'], len(read))
 
+
+class ThePreIntakeStrip(unittest.TestCase):
+    """Two verdicts before the technician takes the device in, both from the cards below."""
+
+    def strip(self, **kwargs):
+        return page(**kwargs)['pre_intake']
+
+    def cell(self, strip, cid):
+        return next(cell for cell in strip['cells'] if cell['id'] == cid)
+
+    def test_it_sits_above_the_groups_with_two_cells(self):
+        built = page()
+        self.assertEqual(built['pre_intake']['title'], 'Проверка перед приёмкой')
+        self.assertEqual([cell['id'] for cell in built['pre_intake']['cells']], ['mdm', 'imei'])
+        self.assertEqual([cell['target'] for cell in built['pre_intake']['cells']], ['mdm', 'egypt'])
+
+    def test_a_supervised_phone_names_the_organization_when_it_is_known(self):
+        cell = self.cell(self.strip(mdm=MDM_ORG), 'mdm')
+        self.assertEqual(cell['word'], 'Под наблюдением')
+        self.assertEqual(cell['tone'], 'warn')
+        self.assertEqual(cell['fields']['org'], 'Acme Manufacturing')
+        self.assertIn('{org}', cell['line'])
+
+    def test_a_supervised_phone_without_the_organization_says_where_it_lives(self):
+        cell = self.cell(self.strip(), 'mdm')
+        self.assertEqual(cell['word'], 'Под наблюдением')
+        self.assertEqual(cell['fields'], {})
+        self.assertIn('профиле управления', cell['line'])
+
+    def test_a_phone_that_is_not_supervised_is_not_a_clean_bill(self):
+        mdm = {'supervised': {'state': 'read', 'value': 'false', 'source': ''}}
+        cell = self.cell(self.strip(mdm=mdm), 'mdm')
+        self.assertEqual(cell['word'], 'Не под наблюдением')
+        self.assertEqual(cell['tone'], 'idle')
+        self.assertIn('VPN', cell['line'])
+
+    def test_a_failed_read_is_unknown_and_never_a_no(self):
+        mdm = {'supervised': {'state': 'failed', 'value': '', 'source': ''}}
+        cell = self.cell(self.strip(mdm=mdm), 'mdm')
+        self.assertEqual(cell['word'], 'Неизвестно')
+        self.assertNotIn(cell['word'], ('Не под наблюдением', 'Нет'))
+
+    def test_a_status_the_technician_recorded_is_shown_as_his(self):
+        for status, word, tone in (('registered', 'Зарегистрирован', 'good'),
+                                   ('unregistered', 'Не зарегистрирован', 'bad'),
+                                   ('unchecked', 'Не проверялся', 'idle')):
+            cell = self.cell(self.strip(egypt={'status': status, 'saved': True}), 'imei')
+            self.assertEqual(cell['word'], word, status)
+            self.assertEqual(cell['tone'], tone, status)
+            self.assertIn('Программа его не проверяла', cell['line'], status)
+
+    def test_no_record_is_said_rather_than_guessed(self):
+        cell = self.cell(self.strip(egypt={'status': '', 'saved': True}), 'imei')
+        self.assertEqual(cell['word'], 'Ещё не записан')
+        self.assertEqual(cell['tone'], 'idle')
+        self.assertIn('не записан', cell['line'])
+
+    def test_a_moved_number_leads_and_carries_the_ninety_days(self):
+        cell = self.cell(self.strip(egypt={'status': 'registered', 'saved': True,
+                                           'change': {'from': {}, 'to': {}}}), 'imei')
+        self.assertEqual(cell['word'], 'Номер изменился')
+        self.assertEqual(cell['tone'], 'bad')
+        self.assertIn('90', cell['line'])
+
+    def test_a_record_that_could_not_be_saved_is_not_a_verdict(self):
+        cell = self.cell(self.strip(egypt={'status': 'registered', 'saved': False,
+                                           'error': 'disk full'}), 'imei')
+        self.assertEqual(cell['word'], 'Неизвестно')
+        self.assertEqual(cell['fields']['error'], 'disk full')
+
+    def test_every_word_and_line_is_in_the_catalogue(self):
+        states = [page(), page(mdm=MDM_ORG),
+                  page(mdm={'supervised': {'state': 'read', 'value': 'false', 'source': ''}}),
+                  page(mdm={'supervised': {'state': 'failed', 'value': '', 'source': ''}})]
+        for egypt in ({'status': ''}, {'status': 'registered'}, {'status': 'unregistered'},
+                      {'status': 'unchecked'}, {'change': {'from': {}, 'to': {}}},
+                      {'status': 'registered', 'saved': False, 'error': 'x'}):
+            states.append(page(egypt=egypt))
+        for built in states:
+            strip = built['pre_intake']
+            self.assertIn(strip['title'], CATALOG)
+            self.assertIn(strip['open'], CATALOG)
+            for cell in strip['cells']:
+                self.assertIn(cell['title'], CATALOG, cell['title'])
+                self.assertIn(cell['word'], CATALOG, cell['word'])
+                self.assertIn(cell['line'], CATALOG, cell['line'][:40])
+
