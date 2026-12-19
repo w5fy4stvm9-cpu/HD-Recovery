@@ -19908,6 +19908,15 @@
       "es": "U — lectura por el enlace: el teléfono está emparejado y desbloqueado. M — la prueba se ejecuta en el teléfono y la juzga una persona. D — necesita el servicio de desarrollador.",
       "pt": "U — leitura pelo link: o telefone está emparelhado e desbloqueado. M — o teste corre no telefone e uma pessoa avalia. D — precisa do serviço de desenvolvedor.",
       "vi": "U — đọc qua kết nối: điện thoại đã ghép đôi và mở khoá. M — bài kiểm tra chạy trên điện thoại và do người đánh giá. D — cần dịch vụ nhà phát triển."
+    },
+    "внутренняя ошибка программы ({kind})": {
+      "ru": "внутренняя ошибка программы ({kind})",
+      "en": "an internal program error ({kind})",
+      "zh": "程序内部错误（{kind}）",
+      "ar": "خطأ داخلي في البرنامج ({kind})",
+      "es": "un error interno del programa ({kind})",
+      "pt": "um erro interno do programa ({kind})",
+      "vi": "lỗi nội bộ của chương trình ({kind})"
     }
   }
 }

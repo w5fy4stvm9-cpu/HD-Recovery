@@ -91,3 +91,18 @@ class TestTheModelListLoadsWithThePage(unittest.TestCase):
 
     def test_opening_the_page_loads_the_list(self):
         self.assertIn("if(p==='diagnostics'&&api())setTimeout(()=>loadModels(),50);", page())
+
+
+class TestTheLogKeepsItsDirection(unittest.TestCase):
+    """A log line is Arabic with Latin identifiers inside it, and a plain text node reorders them."""
+
+    def test_a_log_line_isolates_its_latin_runs(self):
+        html = page()
+        start = html.find('function log(line){')
+        body = html[start:start + 1400]
+        self.assertIn('ltrText(fillKey(line.key,line.fields))', body)
+        self.assertIn('ltrText(line.text)', body)
+        self.assertNotIn('d.textContent=line.text', body)
+
+    def test_a_language_switch_keeps_them_isolated(self):
+        self.assertIn("el.replaceChildren(ltrText(el.dataset.fields?fillKey(", page())

@@ -94,9 +94,13 @@ class TestTheSecondPress(SetupBase):
         self.assertTrue(self.studio._engine_ready)
 
     def test_an_optional_tool_is_reported_without_blaming_the_engine(self):
+        # The optional list is named here rather than read from whatever payload the network
+        # happens to serve: a test that downloads the real archive changes meaning the day the
+        # archive does, and this one is about the sentence, not about the archive.
         make_engine(c.payload_engine())
         self.studio._paths['engine'] = str(c.payload_engine())
-        self.studio._setup()
+        with patch.object(c, 'missing_tools', return_value=('ideviceinstaller',)):
+            self.studio._setup()
         lines = [line for line in self.warn_lines() if 'ideviceinstaller' in line]
         self.assertTrue(lines, self.warn_lines())
         self.assertFalse(any('Подготовьте движок' in line for line in lines), lines)

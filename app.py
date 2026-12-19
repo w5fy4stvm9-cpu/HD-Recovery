@@ -359,7 +359,16 @@ class Studio:
                     self._build_offered=True
                 # Returning here left the job to stamp "Operation complete" over a run that
                 # produced no engine at all. The job ends as a failure now, with the reason.
-                c.require(False,self._tr('Готовый движок скачать не удалось: {error}. Сборку из исходников можно запустить отдельно.',error=str(error)[:200]))
+                #
+                # A fault in this program is not a download failure, and its text is a Python
+                # name, not something a technician can act on: a missing variable reached the
+                # log as "name 'repo' is not defined" and read like his connection failing.
+                # The kinds this code raises on purpose keep their own words; anything else is
+                # named as an internal fault, with the raw text kept in the log for us.
+                known=isinstance(error,(ValueError,OSError,subprocess.SubprocessError))
+                detail=str(error)[:200] if known else self._tr('внутренняя ошибка программы ({kind})',kind=type(error).__name__)
+                if not known:self._write('engine setup: %r' % (error,),'warn')
+                c.require(False,self._tr('Готовый движок скачать не удалось: {error}. Сборку из исходников можно запустить отдельно.',error=detail))
         if not ok:
             root=Path(self._paths['engine'])
             ok,detail=self._engine_ok(root)

@@ -934,7 +934,15 @@ def verified_release_sums(tag,key_set_path=None):
     return verified_sums(release_sums(tag),release_sums_signature(tag),key_set_path)
 
 def verified_latest_sums(key_set_path=None):
-    """The same check against releases/latest, for the engine the app downloads."""
+    """The same check against releases/latest, for the engine the app downloads.
+
+    The repository is the official one, the same constant the release check pins itself to:
+    this line used a name that was never defined, so every engine download died with
+    "name 'repo' is not defined" before the first byte was asked for. Every test patched this
+    function, so the fault never reached a test - and it reached the technician as a Python
+    error in the log.
+    """
+    repo=c.OFFICIAL_REPO
     base='https://github.com/'+repo+'/releases/latest/download/'
     text=_fetch_small(base+'SHA256SUMS.txt',64*1024).decode('utf-8','replace')
     signature_text=_fetch_small(base+SUMS_SIGNATURE_ASSET,8*1024).decode('utf-8','replace')
