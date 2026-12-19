@@ -363,6 +363,18 @@ class TestThePageIsWired(Base):
         self.assertIn("call('firmware_builds')", self.html)
         self.assertIn("call('download_build'", self.html)
 
+    def test_the_card_paints_a_cached_reading_through_the_catalogue(self):
+        # The mode reading, the pull refusal and the archive refusal are cached in tools and
+        # shown for as long as the window lives. Painted as plain strings they stayed in the
+        # language they were read in, which is how an Arabic window showed a Chinese sentence.
+        for call in ("sayText(mode,'text')", "sayText(mode,'need')",
+                     "sayText(pull,'error')", "sayText(archive,'error')"):
+            self.assertIn(call, self.html, call)
+        for raw in ('state.textContent=mode.text', 'state.textContent=pull.error',
+                    'state.textContent=archive.error'):
+            self.assertNotIn(raw, self.html, raw)
+        self.assertIn("function sayText(o,name)", self.html)
+
     def test_the_page_holds_no_catalogue_of_its_own(self):
         # The source may be named in a sentence; a URL, a field of its JSON or a build
         # written into the page would be a second answer to the same question.

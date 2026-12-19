@@ -3,7 +3,7 @@ from pathlib import Path
 import os, re, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time
 from dataclasses import dataclass
 import tss
-from i18n import t
+from i18n import t, said
 
 VERSION='1.23.1'
 # The one place the official release repository is written down. Everything that builds a
@@ -265,7 +265,14 @@ def mode_payload(root):
     signing request, which is what keeps a pwned reading out of those decisions.
     """
     mode,pwnd=attached_state(root)
-    return {'mode':mode,'pwnd':pwnd,'text':mode_payload_text(mode,pwnd),'need':mode_payload_need(mode,pwnd)}
+    text=mode_payload_text(mode,pwnd);need=mode_payload_need(mode,pwnd)
+    # The reading is cached in the window for as long as the phone stays in that mode, so the
+    # sentence cannot be the only thing carried: a string read in one language would stay in
+    # that language for every repaint. The key and its values travel with it.
+    told=said(text);told_need=said(need)
+    return {'mode':mode,'pwnd':pwnd,'text':text,'need':need,
+            'text_key':told['key'],'text_fields':told['fields'],
+            'need_key':told_need['key'],'need_fields':told_need['fields']}
 
 
 def mode_error(found,needed='recovery'):

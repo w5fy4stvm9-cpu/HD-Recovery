@@ -91,6 +91,17 @@ def _template_fields(template, text):
     return dict(zip(names, match.groups()))
 
 
+def said(text):
+    """A sentence with the key and values it came from, for anything cached and repainted.
+
+    A reading is taken once and shown for as long as the window lives, so a sentence kept as
+    plain text freezes the language it was read in. The key and its values are what let the
+    page paint it again in whatever language is on screen.
+    """
+    key, fields = key_for(str(text or ''))
+    return {'text': str(text or ''), 'key': key, 'fields': fields}
+
+
 def key_for(text):
     """(key, fields) for a sentence the catalogue produced, in any language it produced it.
 
@@ -108,7 +119,10 @@ def key_for(text):
         return text, {}
     best = None
     for key, values in _catalog.strings.items():
-        for value in values.values():
+        # The source sentence is the key itself, and it is not repeated in the translations,
+        # so it has to be tried as well: a template built in the source language is the one
+        # that arrives most often, straight out of the core.
+        for value in (key, *values.values()):
             if not isinstance(value, str):
                 continue
             if '{' not in value:

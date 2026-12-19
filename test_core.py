@@ -3,6 +3,7 @@ from pathlib import Path
 from dataclasses import replace
 from unittest.mock import patch
 import core as c
+import i18n
 
 class TestCore(unittest.TestCase):
     def setUp(self):
@@ -115,6 +116,32 @@ class TestModes(unittest.TestCase):
             self.assertTrue(payload['text'])
         self.assertIn('Normal', c.mode_payload_text('booted'))
         self.assertIn('DFU', c.mode_payload_text('dfu'))
+    def test_a_cached_reading_is_painted_in_the_language_on_screen(self):
+        # The reading is taken once and cached for as long as the phone stays in that mode, so
+        # the sentence it carried was frozen in the language of the moment: a Chinese window
+        # that switched to Arabic went on showing Chinese. The key and its values are what the
+        # card paints, and they come back in the language on screen with the value intact.
+        import i18n
+        was = i18n.catalog().source
+        try:
+            i18n.set_language('zh')
+            with tempfile.TemporaryDirectory() as d:
+                self._engine(d)
+                out='MODE: DFU\nCPID: 0x8015\nECID: 0x123456\nPWND: checkm8'
+                with patch.object(c,'command',return_value=(0,out)):
+                    payload=c.mode_payload(d)
+            chinese=payload['text']
+            self.assertIn('checkm8',chinese)
+            i18n.set_language('ar')
+            painted=i18n.t(payload['text_key'],**payload['text_fields'])
+            self.assertNotEqual(painted,chinese)
+            self.assertTrue(any('\u0600'<=ch<='\u06ff' for ch in painted),painted)
+            self.assertIn('checkm8',painted)
+            need=i18n.t(payload['need_key'],**payload['need_fields'])
+            self.assertEqual(need,i18n.t('Для скачивания отчётов нужен режим Normal: выйдите из DFU и включите телефон.'))
+        finally:
+            i18n.set_language(was)
+
     def _engine(self,directory):
         (Path(directory)/'deps/bin').mkdir(parents=True)
         (Path(directory)/'deps/bin/irecovery.exe').write_bytes(b'')
@@ -147,8 +174,15 @@ class TestModes(unittest.TestCase):
             self._engine(d)
             with patch.object(c,'command',return_value=(0,'MODE: DFU\nECID: 0x123456\nPRODUCT: iPhone12,1\nMODEL: n104ap\nPWND: checkm8')):
                 payload=c.mode_payload(d)
-        # Three keys, none of which a model lookup, a build choice or a signing request can use.
-        self.assertEqual(set(payload),{'mode','pwnd','text','need'})
+        # Only the reading and the words: nothing a model lookup, a build choice or a signing
+        # request can use. The keys and values travel with the sentences so the card can paint
+        # them again in another language, and they are catalogue text, not phone facts.
+        self.assertEqual(set(payload),{'mode','pwnd','text','need','text_key','text_fields',
+                                       'need_key','need_fields'})
+        for name in ('text_key','need_key'):
+            self.assertIn(payload[name],i18n.catalog().strings)
+        # The only value in the sentence is the exploit tag itself, which the pill already says.
+        self.assertEqual(payload['text_fields'],{'pwnd':'checkm8'})
     def test_the_pwnd_tag_is_read_in_both_forms(self):
         self.assertEqual(c.pwnd_tag('MODE: DFU\nPWND: checkm8'),'checkm8')
         self.assertEqual(c.pwnd_tag('CPID:8015 PWND:[checkm8] SRTG:[iBoot-1]'),'checkm8')

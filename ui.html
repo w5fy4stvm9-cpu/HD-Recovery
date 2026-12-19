@@ -629,6 +629,10 @@ document.addEventListener('click',e=>{if(!box.contains(e.target))close(false)});
 return {sync,close,open};})();let language='en',languageLoaded=false,currentPage='dashboard';const T=(s)=>dictionary[s]?.[language]??s;
 /* A sentence stored as its key plus the values it carried: read in the language on screen and
    the values put back, so a line written before a switch is not left in the old language. */
+/* A reading cached in tools is painted from its key, not from the sentence it arrived as:
+   the reading is taken once and shown for as long as the window lives, so the text alone
+   would stay in the language it was read in. */
+function sayText(o,name){const k=o&&o[name+'_key'];if(k)return fillKey(k,o[name+'_fields']||{});return String((o&&o[name])||'')}
 const fillKey=(key,fields)=>{let out=T(key);if(fields)for(const name in fields)out=out.split('{'+name+'}').join(String(fields[name]));return out};
 /* The one label a technician reads under the phone drawing. Keys, not words: the label under
    the drawing was English in every language. */
@@ -2603,14 +2607,14 @@ const wrongMode=mode&&!['booted','absent'].includes(mode.mode);
 // so this line talks about the file and never about the phone.
 if(archive&&!archive.error){pill.className='pill';pill.textContent=T('Архив с диска');
   state.replaceChildren(document.createTextNode(T('Архив открыт с диска')+': '),codeMark(archive.archive_name||archive.member||''))}
-else if(wrongMode){pill.className='pill warn';pill.textContent=(mode.mode==='dfu'&&mode.pwnd)?T('pwned DFU'):modeLabel(mode.mode);state.textContent=mode.text}
-else if(pull&&pull.error){pill.className='pill warn';pill.textContent=pull.mode?modeLabel(pull.mode):T('Не удалось');state.textContent=pull.error}
-else if(archive&&archive.error){pill.className='pill warn';pill.textContent=T('Не удалось');state.textContent=archive.error}
-else if(mode&&mode.mode==='booted'){pill.className='pill good';pill.textContent=modeLabel('booted');state.textContent=mode.text}
-else if(mode&&mode.mode==='absent'){pill.className='pill';pill.textContent=modeLabel('absent');state.textContent=mode.text}
+else if(wrongMode){pill.className='pill warn';pill.textContent=(mode.mode==='dfu'&&mode.pwnd)?T('pwned DFU'):modeLabel(mode.mode);state.textContent=sayText(mode,'text')}
+else if(pull&&pull.error){pill.className='pill warn';pill.textContent=pull.mode?modeLabel(pull.mode):T('Не удалось');state.textContent=sayText(pull,'error')}
+else if(archive&&archive.error){pill.className='pill warn';pill.textContent=T('Не удалось');state.textContent=sayText(archive,'error')}
+else if(mode&&mode.mode==='booted'){pill.className='pill good';pill.textContent=modeLabel('booted');state.textContent=sayText(mode,'text')}
+else if(mode&&mode.mode==='absent'){pill.className='pill';pill.textContent=modeLabel('absent');state.textContent=sayText(mode,'text')}
 else{pill.className='pill';pill.textContent=T('Режим не проверен');state.textContent=T('Нажмите «Проверить снова», чтобы прочитать режим телефона.')}
 // The requirement is a separate line, so the reason is read before the instruction.
-if(need)need.textContent=(wrongMode&&mode.need)?mode.need:''
+if(need)need.textContent=wrongMode?sayText(mode,'need'):''
 // An archive from disk is its own case: no phone was involved, so nothing about the
 // phone is claimed here and the note talks about the file.
 if(note)note.textContent=archive?T('Файл взят с диска: ничто не подтверждает, с какого телефона он снят.'):T('Связь по сеансу, а не по ECID. Файлы не удаляются с телефона.');

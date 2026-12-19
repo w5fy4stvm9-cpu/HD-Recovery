@@ -772,7 +772,9 @@ class Studio:
                     # The card names the state (locked, untrusted, DFU, absent) instead of leaving
                     # an empty page, so the message is kept as the answer as well as logged.
                     if name=='copy_panics':raise
-                    self._write(str(error),'warn');result={'error':str(error)}
+                    told=i18n.said(str(error))
+                    self._write(str(error),'warn')
+                    result={'error':told['text'],'error_key':told['key'],'error_fields':told['fields']}
                     if isinstance(error,c.ModeError):result['mode']=error.mode
                 else:
                     # The copy is only half the job: he pressed one button to get the fault and
@@ -789,7 +791,9 @@ class Studio:
                 try:
                     info=x.sysdiagnose_panic(self._paths['sysdiagnose'])
                 except ValueError as error:
-                    self._write(str(error),'warn');result={'error':str(error)}
+                    told=i18n.said(str(error))
+                    self._write(str(error),'warn')
+                    result={'error':told['text'],'error_key':told['key'],'error_fields':told['fields']}
                 else:
                     data=info.pop('data')
                     with self._lock:
