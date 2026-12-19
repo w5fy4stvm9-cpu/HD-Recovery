@@ -5,6 +5,7 @@ from pathlib import Path
 from dataclasses import asdict
 import core as c
 import nand
+import nandmatrix
 import servicewatch
 import selfupdate
 import extensions as x
@@ -1682,6 +1683,16 @@ class Studio:
             return {'status': 'unavailable', 'items': [],
                     'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
         return {'status': 'ok', 'items': nand.suggest(text, limit)}
+
+    def nand_matrix(self):
+        """The NAND_Query table: every chip his sheet holds, per model family.
+
+        Read only and offline like the lookup above. The page asks for it once, the first
+        time the NAND page opens, because the table is 454 rows and most starts never open
+        that page. A copy that did not ship answers with the file it looked for, so the
+        page can say that instead of drawing an empty table.
+        """
+        return nandmatrix.payload()
 
     def panic_export(self, text):
         """Save the customer-facing report the interface composed.

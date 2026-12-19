@@ -131,6 +131,42 @@ with sync_playwright() as pw:
     p.wait_for_function("document.querySelector('[data-nand-result] .nand-row').textContent.includes('K5A4CG1685')",timeout=5000)
     typed=p.locator('[data-nand-result] .nand-row').first.inner_text()
     assert '256 GB' in typed, typed
+    # The NAND_Query matrix: his own table, inside the page, with its key under it. It is
+    # asked for once, the first time the NAND page opens, and drawn from the file the build
+    # ships; a copy without that file says which file it looked for instead of drawing an
+    # empty table, which would read as "no chip fits anything".
+    p.wait_for_function("document.querySelectorAll('[data-nm-table] tbody tr').length>400",timeout=15000)
+    assert p.locator('[data-nm-table] tbody tr').count()==454, 'every row his sheet holds'
+    assert p.locator('[data-nm-table] thead th').count()==20, 'six chip columns and the fourteen phone/iPad families'
+    assert p.locator('[data-nm-table] tbody .nm-cell').count()==970, 'the cells his sheet fills'
+    cell=''.join(p.locator('[data-nm-table] tbody .nm-cell').first.inner_text().split())
+    assert cell in ('R✓F✓','R✓F✗','R✗F✗'), cell
+    assert '454' in p.locator('[data-nm-count]').inner_text()
+    # A part number narrows the table to the rows that carry it, and the count says how many.
+    p.fill('#nm-search','H23Q'); p.wait_for_timeout(400)
+    narrowed=p.evaluate("()=>[...document.querySelectorAll('[data-nm-table] tbody tr')].filter(r=>!r.hidden).length")
+    assert 0<narrowed<454, narrowed
+    assert str(narrowed) in p.locator('[data-nm-count]').inner_text()
+    # One of the filters the page offers, then the reset that puts every row back.
+    p.fill('#nm-search',''); p.locator('[data-nm-filter=type]').select_option('S6E'); p.wait_for_timeout(300)
+    types=set(p.evaluate("()=>[...document.querySelectorAll('[data-nm-table] tbody tr')].filter(r=>!r.hidden).map(r=>r.children[3].textContent.trim())"))
+    assert types=={'S6E'}, types
+    p.locator('[data-nm-reset]').click(); p.wait_for_timeout(300)
+    assert p.evaluate("()=>[...document.querySelectorAll('[data-nm-table] tbody tr')].filter(r=>!r.hidden).length")==454
+    # "Only rows with matrix data" is exactly that: a row that would arrive with every cell
+    # empty is not offered as a row with a matrix.
+    p.locator('[data-nm-only]').check(); p.wait_for_timeout(300)
+    assert p.evaluate("()=>[...document.querySelectorAll('[data-nm-table] tbody tr')].filter(r=>!r.hidden&&!r.querySelector('.nm-cell')).length")==0
+    assert p.evaluate("()=>[...document.querySelectorAll('[data-nm-table] tbody tr')].filter(r=>!r.hidden).length")>100
+    p.locator('[data-nm-only]').uncheck(); p.wait_for_timeout(300)
+    # The Mac families are the same table's other group, one checkbox away.
+    p.locator('[data-nm-mac]').check(); p.wait_for_timeout(600)
+    assert p.locator('[data-nm-table] thead th').count()==25
+    p.locator('[data-nm-mac]').uncheck(); p.wait_for_timeout(600)
+    assert p.locator('[data-nm-table] thead th').count()==20
+    # The key under the table names both marks and the empty cell.
+    legend=p.locator('[data-nm-legend]').inner_text()
+    assert 'R ✓' in legend and 'F ✓' in legend and tr('неизвестно','en') in legend, legend
     # Log check view: a pasted log is walked in order, and the restore stays gated by the plan only.
     p.locator('[data-page=logcheck]').click()
     assert p.locator('[data-view=logcheck]').is_visible()
@@ -355,6 +391,19 @@ with sync_playwright() as pw:
                "while(w.nextNode()){const text=w.currentNode.textContent;const m=text.match(re);if(m)bad.push(text.trim().slice(0,50))}return bad}")
     pick_language(p, 'ar')
     p.wait_for_function("document.documentElement.dir==='rtl'")
+    # The matrix in Arabic: the headings and the key are the catalogue's, a count stays its
+    # own run, and no Latin cell reorders the table.
+    p.locator('[data-page=nand]').click()
+    p.wait_for_function("document.querySelectorAll('[data-nm-table] tbody tr').length>400",timeout=15000)
+    matrix=p.locator('[data-nand-matrix]').inner_text()
+    assert tr('читает и форматирует','ar') in matrix and tr('несовместимо','ar') in matrix, matrix[-400:]
+    assert tr('Обозначения','ar') in matrix, matrix[-400:]
+    leaks=p.evaluate("window.__bidiLeaks('[data-nand-matrix]')")
+    assert leaks==[], leaks
+    if os.environ.get('NAND_MATRIX_SHOT'):
+        p.fill('#nm-search','H23Q'); p.wait_for_timeout(500)
+        p.locator('[data-nand-matrix]').screenshot(path=os.environ['NAND_MATRIX_SHOT'])
+        p.fill('#nm-search',''); p.wait_for_timeout(400)
     p.locator('[data-page=backup]').click()
     p.wait_for_selector('.contact-row')
     leaks=p.evaluate("window.__bidiLeaks('[data-accounts-result]')")
@@ -560,4 +609,4 @@ with sync_playwright() as pw:
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()
-print('UI integration: PASS — 18 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')
+print('UI integration: PASS — 19 sections, live Python bridge, no demo controls, blocked initial restore, agreement view and explicit opt-in, no JS errors')
