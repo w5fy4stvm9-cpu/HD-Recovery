@@ -19953,6 +19953,33 @@
       "es": "El SEID pertenece al elemento seguro, al que solo se admite Apple Pay. Ningún modo de este programa lo lee.",
       "pt": "O SEID pertence ao elemento seguro, ao qual só o Apple Pay é admitido. Nenhum modo deste programa o lê.",
       "vi": "SEID thuộc về Secure Element, nơi chỉ Apple Pay được phép. Không chế độ nào của chương trình này đọc được nó."
+    },
+    "Папка не выбрана: ничего не создавалось и не читалось.": {
+      "ru": "Папка не выбрана: ничего не создавалось и не читалось.",
+      "en": "No folder was chosen: nothing was created and nothing was read.",
+      "zh": "没有选择文件夹：没有创建任何内容，也没有读取任何内容。",
+      "ar": "مفيش فولدر اتختار: مفيش حاجة اتعملت ولا اتقرت.",
+      "es": "No se eligió ninguna carpeta: no se creó ni se leyó nada.",
+      "pt": "Não foi escolhida nenhuma pasta: nada foi criado nem lido.",
+      "vi": "Chưa chọn thư mục: không có gì được tạo và không có gì được đọc."
+    },
+    "Операция не подтверждена: ничего не запускалось.": {
+      "ru": "Операция не подтверждена: ничего не запускалось.",
+      "en": "The operation was not confirmed: nothing was started.",
+      "zh": "操作未确认：没有启动任何内容。",
+      "ar": "العملية ما اتأكدتش: مفيش حاجة اشتغلت.",
+      "es": "La operación no se confirmó: no se inició nada.",
+      "pt": "A operação não foi confirmada: nada foi iniciado.",
+      "vi": "Thao tác chưa được xác nhận: không có gì được khởi chạy."
+    },
+    "Файл или папка не выбраны: ничего не изменилось.": {
+      "ru": "Файл или папка не выбраны: ничего не изменилось.",
+      "en": "No file or folder was chosen: nothing changed.",
+      "zh": "没有选择文件或文件夹：没有任何改变。",
+      "ar": "مفيش ملف ولا فولدر اتختار: مفيش حاجة اتغيرت.",
+      "es": "No se eligió ningún archivo ni carpeta: nada cambió.",
+      "pt": "Não foi escolhido nenhum ficheiro ou pasta: nada mudou.",
+      "vi": "Chưa chọn tệp hay thư mục: không có gì thay đổi."
     }
   }
 }

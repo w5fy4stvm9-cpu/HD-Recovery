@@ -272,7 +272,7 @@ class Studio:
         with self._lock:
             if self._busy:return {'ok':False}
         p=self._dialog(kind)
-        if not p:return {'ok':False}
+        if not p:return {'ok':False,'error':self._tr('Файл или папка не выбраны: ничего не изменилось.')}
         if kind=='sysdiagnose':
             # Picking the archive is the whole action: the report inside it is read at once,
             # so a technician holding a sysdiagnose with no phone attached gets an answer.
@@ -769,13 +769,16 @@ class Studio:
             if not path:return {'ok':False}
         if name in ('backup','copy_panics'):
             path=path or self._dialog('folder')
-            if not path:return {'ok':False}
+            # A cancelled picker is an answer, not silence: the page logs what the call returns,
+            # and a bare {'ok':False} leaves the technician with a button that did nothing.
+            if not path:return {'ok':False,'error':self._tr('Папка не выбрана: ничего не создавалось и не читалось.')}
         if name in ('enter_recovery','exit_recovery','restart','backup','copy_panics','panic_pull','resume_ipsw'):
             # The question says what the phone will do, not only that a human agreed: this
             # button takes a customer's phone out of normal mode.
             question=('Поставить телефон в Recovery Mode? Он перезагрузится и выйдет из обычного режима.'
                       if name=='enter_recovery' else 'Подтвердите согласие владельца устройства. Продолжить операцию?')
-            if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr(question)):return {'ok':False}
+            if not self._window or not self._window.create_confirmation_dialog('HD Recovery',self._tr(question)):
+                return {'ok':False,'error':self._tr('Операция не подтверждена: ничего не запускалось.')}
         def task():
             root=self._paths['engine']
             if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))

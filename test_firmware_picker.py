@@ -509,3 +509,27 @@ class TestTheCatalogShowsHumanSizes(unittest.TestCase):
         source = (c.BASE / 'app.py').read_text(encoding='utf-8')
         self.assertIn("result=[{**row,'size_text':fw_size(row.get('size'))} for row in rows]", source,
                       'the catalogue rows must carry the readable size as well as the byte count')
+
+
+class TestACancelledDialogStillAnswers(Base):
+    """A click that produces nothing is the defect, whatever the cause turns out to be.
+
+    `utility` returned a bare {'ok':False} when the folder picker was cancelled or the owner
+    confirmation was declined, and the page logs only what a call returns as an error - so the
+    button looked dead with no line anywhere.
+    """
+
+    def test_a_cancelled_folder_picker_says_so(self):
+        with patch.object(self.s, '_dialog', return_value=None):
+            answer = self.s.utility('backup')
+        self.assertFalse(answer['ok'])
+        self.assertIn('No folder was chosen', answer.get('error') or '')
+
+    def test_a_declined_confirmation_says_so(self):
+        window = Mock()
+        window.create_confirmation_dialog.return_value = False
+        self.s._window = window
+        with patch.object(self.s, '_dialog', return_value='/tmp/somewhere'):
+            answer = self.s.utility('backup')
+        self.assertFalse(answer['ok'])
+        self.assertIn('not confirmed', answer.get('error') or '')
