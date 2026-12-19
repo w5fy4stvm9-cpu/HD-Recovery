@@ -1,3 +1,36 @@
+## 1.23.3 - December 19, 2026
+
+The page that shows the whole phone at once, and the five faults the screenshots found.
+
+- New: one Device Details page. Every field the other tools show is on one screen, grouped in
+  their order - identity, dates, battery, SIM, baseband, radio, processor and storage, parts -
+  each group with its own colour. Every value copies with one press, and one button copies the
+  page. A field the phone does not give keeps its row and says why: not published over the
+  cable, a record in Apple's database rather than a reading, an IORegistry node this build does
+  not read, or MobileGestalt, closed since iOS 17.4. No row is hidden and no value is invented.
+- Fixed: the diagnostics list drew a dash for the display serial and both camera serials it had
+  just read, while the verdicts card beside it printed them.
+- Fixed: one page printed two sizes for one phone. The verdicts card divided by 2^30 while the
+  diagnostics list and the device card print decimal gigabytes, so the same phone read 59.6 GB
+  on one row and 64.0 GB on the row above it.
+- Fixed: two check names reached an Arabic screen as the raw words "user" and "statistics".
+- Fixed: seven labels on the details panel were English inside an Arabic page: Model number,
+  Modem firmware, Wi-Fi address, Bluetooth address, Time zone, Hardware model, Password
+  protected. They are translated in all seven languages now.
+- Fixed: the TrueDepth note - this row is the FrontIR module, not a second reading - was drawn
+  under the LiDAR row too, where it named the wrong module above the right serial.
+- Fixed: the baseband serial is base64 as the phone sends it. The card printed 7hb2yQ== where
+  every other tool prints ee16f6c9, which is exactly the bytes that string carries. It is
+  decoded now, on the parts page and the radios card.
+- New: ECID is shown in both spellings, the decimal the phone answers with and the hex every
+  other tool prints, so the two screens can be read against each other.
+- New: the logic board serial is asked for in the lockdown cache before the parts row says the
+  key did not answer, and the row names the source it came from.
+- Not fixed, and said plainly: the iOS version can still print without its separator. The
+  page prints what the phone answered; the value the phone returns is what has to settle it.
+- Known and unchanged: the engine payload still contains ideviceinstaller.exe, the GPL tool the
+  apps card says cannot ship. That decision is open and this build does not change it.
+
 ## 1.23.2 - December 19, 2026
 
 The build that makes the program read the phone again, and says what it is doing while it does.

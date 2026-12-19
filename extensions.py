@@ -218,7 +218,14 @@ IDENTITY_KEYS=(('ecid','UniqueChipID'),('model_number','ModelNumber'),('region',
 CELLULAR_KEYS=(('iccid','IntegratedCircuitCardIdentity'),('iccid2','IntegratedCircuitCardIdentity2'),
                ('meid','MobileEquipmentIdentifier'),('imei2','InternationalMobileEquipmentIdentity2'),
                ('mcc','MobileSubscriberCountryCode'),('mnc','MobileSubscriberNetworkCode'),
-               ('sim_status','SIMStatus'),('sim1_esim','SIM1IsEmbedded'),('sim2_esim','SIM2IsEmbedded'))
+               ('sim_status','SIMStatus'),('sim1_esim','SIM1IsEmbedded'),('sim2_esim','SIM2IsEmbedded'),
+               # The rest of the reference dialog's rows, from the same one answer. A key this
+               # phone does not publish stays out of the fields and the details page says why,
+               # which is the difference between "not on the phone" and "we did not look".
+               ('sim_tray','SIMTrayStatus'),('imsi','InternationalMobileSubscriberIdentity'),
+               ('baseband_status','BasebandStatus'),('baseband_serial','BasebandSerialNumber'),
+               ('baseband_activation','BasebandActivationVersion'),
+               ('protocol','ProtocolVersion'))
 OPTIONAL_KEYS=('iccid','iccid2','meid','imei2','network','carrier','carrier_id','carrier_lock',
                'sim_status_code','sim1','sim2')
 
@@ -371,6 +378,10 @@ def device_details(root):
         result['fields']['sim_status_code']=locked[:120]
         result['fields']['carrier_lock']='Заблокирован: телефон не принимает эту сим-карту'
     result['closed']=dict(CLOSED_FIELDS)
+    # The baseband serial arrives base64 of the raw bytes; the page prints the hex the other
+    # tools print for the same phone, and the encoded string stays in the raw answer.
+    if result['fields'].get('baseband_serial'):
+        result['fields']['baseband_serial']=c.decoded_serial(result['fields']['baseband_serial'])
     # The two addresses print in upper case on the phone's own About screen, and one field
     # may not appear in two casings depending on where it was read.
     for field in ('wifi','bluetooth'):

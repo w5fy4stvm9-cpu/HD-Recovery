@@ -34,6 +34,7 @@ import devicestate
 import session
 import report
 import diagnostics_matrix
+import details
 import matrix_readings
 import arduino_a5
 import displayrecord
@@ -1438,6 +1439,74 @@ class Studio:
                     'seen': entry.get('seen') or ''}
         except Exception as error:  # noqa: BLE001 - the screen names the fault instead of emptying
             return {'ok': False, 'error': str(error)[:300], 'rows': [], 'raw': []}
+
+    def details_page(self):
+        """Every field the reference dialog shows, on one page, each with a value or a reason.
+
+        One gather for one screen: the identity from the same lockdown answer the card uses,
+        the battery counters from the gauge, the part serials from the nodes the parts page
+        already reads. Every source is optional and a source that fails leaves its rows with
+        their own reason rather than emptying the page.
+        """
+        root = self._paths.get('engine') or ''
+        with self._lock:
+            cached = dict(self._device_details or {})
+        fields = dict(cached.get('fields') or {})
+        udid = cached.get('udid') or ''
+        battery = {}
+        parts = {}
+        chip = cached.get('chip') or ''
+        try:
+            if not fields:
+                read = x.device_details(root)
+                fields = dict(read.get('fields') or {})
+                udid = read.get('udid') or ''
+                row = devicetable.by_product(fields.get('product', ''))
+                named = (devicetable.chip_name(row.get('chip', '')) if row else None) or {}
+                chip = named.get('name', '') or ''
+        except Exception as error:  # noqa: BLE001 - the page states the fault per row
+            self._write(str(error)[:200], 'warn')
+        try:
+            answer = gauge.read(root)
+            battery = battery_brief(root)
+            battery['cycle_source'] = ((answer or {}).get('keys') or {}).get('cycle_count', '')
+        except Exception:  # noqa: BLE001 - no battery answer is a state, not a page failure
+            battery = {}
+        try:
+            camera = iornodes.cameras(root)
+            values = dict((camera or {}).get('values') or {})
+            parts['front_ir'] = self._serial_by(values, ('FrontIR',))
+            parts['proximity'] = self._serial_by(values, ('Proximity',))
+            parts['ambient'] = self._serial_by(values, ('Ambient',))
+            parts['dot_matrix'] = self._serial_by(values, ('DotMatrix', 'Dot'))
+            parts['vibrator'] = self._serial_by(values, ('Vibrator',))
+            parts['cover'] = self._serial_by(values, ('Cover',))
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            display = iornodes.display(root)
+            parts['display'] = ((display or {}).get('values') or {}).get('panel', '')
+        except Exception:  # noqa: BLE001
+            pass
+        parts['battery'] = battery.get('battery_serial') or ''
+        if not parts.get('board'):
+            cached_board = ''
+            try:
+                cached_board = x.lockdown_value(root, 'com.apple.mobile.lockdown_cache', 'MLBSerialNumber')
+            except Exception:  # noqa: BLE001
+                cached_board = ''
+            if re.fullmatch(r'[A-Z0-9]{8,20}', cached_board or ''):
+                parts['board'] = cached_board
+        return details.build(fields=fields, model_name=cached.get('model_name') or devicenames.marketing_name(fields.get('product', '')),
+                             chip=chip, battery=battery, parts=parts, udid=udid)
+
+    @staticmethod
+    def _serial_by(values, words):
+        """The first published value whose key names one of these positions, or ''."""
+        for key, value in (values or {}).items():
+            if any(word.lower() in str(key).lower() for word in words) and str(value).strip():
+                return str(value).strip()
+        return ''
 
     def models_list(self):
         """The kit's supported-models list, as the pick-list shows it.

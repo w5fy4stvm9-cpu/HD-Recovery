@@ -20020,6 +20020,518 @@
       "es": "Protegido con contraseña",
       "pt": "Protegido por palavra-passe",
       "vi": "Được bảo vệ bằng mật khẩu"
+    },
+    "24-часовой формат": {
+      "en": "24-hour format",
+      "zh": "24 小时制",
+      "ar": "صيغة 24 ساعة",
+      "es": "Formato de 24 horas",
+      "pt": "Formato de 24 horas",
+      "vi": "Định dạng 24 giờ"
+    },
+    "Dot Matrix": {
+      "en": "Dot Matrix",
+      "zh": "Dot Matrix",
+      "ar": "Dot Matrix",
+      "es": "Dot Matrix",
+      "pt": "Dot Matrix",
+      "vi": "Dot Matrix"
+    },
+    "ECID": {
+      "en": "ECID",
+      "zh": "ECID",
+      "ar": "ECID",
+      "es": "ECID",
+      "pt": "ECID",
+      "vi": "ECID"
+    },
+    "IMEI 2": {
+      "en": "IMEI 2",
+      "zh": "IMEI 2",
+      "ar": "IMEI 2",
+      "es": "IMEI 2",
+      "pt": "IMEI 2",
+      "vi": "IMEI 2"
+    },
+    "IMSI": {
+      "en": "IMSI",
+      "zh": "IMSI",
+      "ar": "IMSI",
+      "es": "IMSI",
+      "pt": "IMSI",
+      "vi": "IMSI"
+    },
+    "UDID": {
+      "en": "UDID",
+      "zh": "UDID",
+      "ar": "UDID",
+      "es": "UDID",
+      "pt": "UDID",
+      "vi": "UDID"
+    },
+    "Ёмкость и цвет": {
+      "en": "Capacity and colour",
+      "zh": "容量与颜色",
+      "ar": "السعة واللون",
+      "es": "Capacidad y color",
+      "pt": "Capacidade e cor",
+      "vi": "Dung lượng và màu"
+    },
+    "Беспроводная технология": {
+      "en": "Wireless technology",
+      "zh": "无线技术",
+      "ar": "تقنية اللاسلكي",
+      "es": "Tecnología inalámbrica",
+      "pt": "Tecnologia sem fios",
+      "vi": "Công nghệ không dây"
+    },
+    "Версия активации модема": {
+      "en": "Baseband activation version",
+      "zh": "基带激活版本",
+      "ar": "إصدار تنشيط المودم",
+      "es": "Versión de activación del módem",
+      "pt": "Versão de ativação do modem",
+      "vi": "Phiên bản kích hoạt modem"
+    },
+    "Версия модема": {
+      "en": "Baseband version",
+      "zh": "基带版本",
+      "ar": "إصدار المودم",
+      "es": "Versión del módem",
+      "pt": "Versão do modem",
+      "vi": "Phiên bản modem"
+    },
+    "Версия платы": {
+      "en": "Hardware version",
+      "zh": "硬件版本",
+      "ar": "إصدار العتاد",
+      "es": "Versión de hardware",
+      "pt": "Versão de hardware",
+      "vi": "Phiên bản phần cứng"
+    },
+    "Версия протокола": {
+      "en": "Protocol version",
+      "zh": "协议版本",
+      "ar": "إصدار البروتوكول",
+      "es": "Versión del protocolo",
+      "pt": "Versão do protocolo",
+      "vi": "Phiên bản giao thức"
+    },
+    "Все поля телефона на одной странице: значение или причина, почему его нет.": {
+      "en": "Every field of the phone on one page: the value, or the reason there is none.",
+      "zh": "一页显示手机的全部字段：值，或没有值的原因。",
+      "ar": "كل حقول الهاتف في صفحة واحدة: القيمة أو سبب عدم وجودها.",
+      "es": "Todos los campos del teléfono en una página: el valor o el motivo por el que no lo hay.",
+      "pt": "Todos os campos do telemóvel numa página: o valor ou o motivo de não haver.",
+      "vi": "Mọi trường của điện thoại trên một trang: giá trị hoặc lý do không có."
+    },
+    "Дата выпуска": {
+      "en": "Release date",
+      "zh": "发布日期",
+      "ar": "تاريخ الإصدار",
+      "es": "Fecha de lanzamiento",
+      "pt": "Data de lançamento",
+      "vi": "Ngày phát hành"
+    },
+    "Датчик приближения": {
+      "en": "Proximity sensor",
+      "zh": "距离传感器",
+      "ar": "حساس القرب",
+      "es": "Sensor de proximidad",
+      "pt": "Sensor de proximidade",
+      "vi": "Cảm biến tiệm cận"
+    },
+    "Датчик света": {
+      "en": "Ambient light sensor",
+      "zh": "环境光传感器",
+      "ar": "حساس الضوء",
+      "es": "Sensor de luz ambiental",
+      "pt": "Sensor de luz ambiente",
+      "vi": "Cảm biến ánh sáng"
+    },
+    "Даты": {
+      "en": "Dates",
+      "zh": "日期",
+      "ar": "التواريخ",
+      "es": "Fechas",
+      "pt": "Datas",
+      "vi": "Ngày tháng"
+    },
+    "Детали устройства": {
+      "en": "Device details",
+      "zh": "设备详情",
+      "ar": "تفاصيل الجهاز",
+      "es": "Detalles del dispositivo",
+      "pt": "Detalhes do dispositivo",
+      "vi": "Chi tiết thiết bị"
+    },
+    "Имя устройства": {
+      "en": "Device name",
+      "zh": "设备名称",
+      "ar": "اسم الجهاز",
+      "es": "Nombre del dispositivo",
+      "pt": "Nome do dispositivo",
+      "vi": "Tên thiết bị"
+    },
+    "Информация о сим-карте": {
+      "en": "SIM card information",
+      "zh": "SIM 卡信息",
+      "ar": "معلومات الشريحة",
+      "es": "Información de la tarjeta SIM",
+      "pt": "Informação do cartão SIM",
+      "vi": "Thông tin thẻ SIM"
+    },
+    "Инфракрасная камера": {
+      "en": "Infrared camera",
+      "zh": "红外相机",
+      "ar": "كاميرا الأشعة تحت الحمراء",
+      "es": "Cámara infrarroja",
+      "pt": "Câmara infravermelha",
+      "vi": "Camera hồng ngoại"
+    },
+    "Каждая строка — значение или причина, почему значения нет. Строка не исчезает.": {
+      "en": "Every row is a value or the reason there is none. No row disappears.",
+      "zh": "每一行都是值或没有值的原因。行不会消失。",
+      "ar": "كل سطر قيمة أو سبب عدم وجودها. مفيش سطر بيختفي.",
+      "es": "Cada fila es un valor o el motivo por el que no lo hay. Ninguna fila desaparece.",
+      "pt": "Cada linha é um valor ou o motivo de não haver. Nenhuma linha desaparece.",
+      "vi": "Mỗi dòng là một giá trị hoặc lý do không có. Không dòng nào biến mất."
+    },
+    "Код вибромотора": {
+      "en": "Vibrator code",
+      "zh": "振动器代码",
+      "ar": "كود الهزاز",
+      "es": "Código del vibrador",
+      "pt": "Código do vibrador",
+      "vi": "Mã động cơ rung"
+    },
+    "Код крышки": {
+      "en": "Cover code",
+      "zh": "盖板代码",
+      "ar": "كود الغطاء",
+      "es": "Código de la tapa",
+      "pt": "Código da tampa",
+      "vi": "Mã nắp"
+    },
+    "Модуль Wi-Fi": {
+      "en": "Wi-Fi module",
+      "zh": "Wi-Fi 模块",
+      "ar": "موديول Wi-Fi",
+      "es": "Módulo Wi-Fi",
+      "pt": "Módulo Wi-Fi",
+      "vi": "Mô-đun Wi-Fi"
+    },
+    "Не удалось скопировать: выделите текст и скопируйте вручную.": {
+      "en": "Could not copy: select the text and copy it by hand.",
+      "zh": "复制失败：请选中文本手动复制。",
+      "ar": "ما قدرناش ننسخ: حدّد النص وانسخه بإيدك.",
+      "es": "No se pudo copiar: seleccione el texto y cópielo a mano.",
+      "pt": "Não foi possível copiar: selecione o texto e copie à mão.",
+      "vi": "Không sao chép được: hãy chọn văn bản và sao chép thủ công."
+    },
+    "Опознание": {
+      "en": "Identity",
+      "zh": "身份信息",
+      "ar": "الهوية",
+      "es": "Identificación",
+      "pt": "Identificação",
+      "vi": "Nhận dạng"
+    },
+    "Остаток заряда": {
+      "en": "Battery charge",
+      "zh": "剩余电量",
+      "ar": "نسبة الشحن",
+      "es": "Carga de la batería",
+      "pt": "Carga da bateria",
+      "vi": "Mức pin"
+    },
+    "Процессор и накопитель": {
+      "en": "Processor and storage",
+      "zh": "处理器与存储",
+      "ar": "المعالج والتخزين",
+      "es": "Procesador y almacenamiento",
+      "pt": "Processador e armazenamento",
+      "vi": "Bộ xử lý và lưu trữ"
+    },
+    "Прочитано {read} из {total}: у остальных написана причина.": {
+      "en": "{read} of {total} read: the rest state their reason.",
+      "zh": "已读取 {read}/{total}：其余均写明原因。",
+      "ar": "اتقرأ {read} من {total}: والباقي مكتوب سببها.",
+      "es": "Leídos {read} de {total}: el resto indica su motivo.",
+      "pt": "Lidos {read} de {total}: os restantes indicam o motivo.",
+      "vi": "Đã đọc {read}/{total}: phần còn lại ghi rõ lý do."
+    },
+    "Прочитать заново": {
+      "en": "Read again",
+      "zh": "重新读取",
+      "ar": "اقرا تاني",
+      "es": "Leer de nuevo",
+      "pt": "Ler novamente",
+      "vi": "Đọc lại"
+    },
+    "Радио": {
+      "en": "Radio",
+      "zh": "无线电",
+      "ar": "اللاسلكي",
+      "es": "Radio",
+      "pt": "Rádio",
+      "vi": "Vô tuyến"
+    },
+    "Размер экрана": {
+      "en": "Screen size",
+      "zh": "屏幕尺寸",
+      "ar": "مقاس الشاشة",
+      "es": "Tamaño de pantalla",
+      "pt": "Tamanho do ecrã",
+      "vi": "Kích thước màn hình"
+    },
+    "Разрешение экрана": {
+      "en": "Screen resolution",
+      "zh": "屏幕分辨率",
+      "ar": "دقة الشاشة",
+      "es": "Resolución de pantalla",
+      "pt": "Resolução do ecrã",
+      "vi": "Độ phân giải màn hình"
+    },
+    "Регион": {
+      "en": "Region",
+      "zh": "地区",
+      "ar": "المنطقة",
+      "es": "Región",
+      "pt": "Região",
+      "vi": "Khu vực"
+    },
+    "Ресурс аккумулятора": {
+      "en": "Battery health",
+      "zh": "电池健康",
+      "ar": "حالة البطارية",
+      "es": "Salud de la batería",
+      "pt": "Saúde da bateria",
+      "vi": "Sức khỏe pin"
+    },
+    "Розничная единица": {
+      "en": "Retail unit",
+      "zh": "零售机型",
+      "ar": "وحدة البيع",
+      "es": "Unidad de venta",
+      "pt": "Unidade de venda",
+      "vi": "Đơn vị bán lẻ"
+    },
+    "Серийный номер Wi-Fi": {
+      "en": "Wi-Fi serial number",
+      "zh": "Wi-Fi 序列号",
+      "ar": "الرقم التسلسلي لـ Wi-Fi",
+      "es": "Número de serie Wi-Fi",
+      "pt": "Número de série Wi-Fi",
+      "vi": "Số sê-ri Wi-Fi"
+    },
+    "Серийный номер модема": {
+      "en": "Baseband serial number",
+      "zh": "基带序列号",
+      "ar": "الرقم التسلسلي للمودم",
+      "es": "Número de serie del módem",
+      "pt": "Número de série do modem",
+      "vi": "Số sê-ri modem"
+    },
+    "Серийный номер платы": {
+      "en": "Logic board serial number",
+      "zh": "逻辑板序列号",
+      "ar": "الرقم التسلسلي للوحة",
+      "es": "Número de serie de la placa",
+      "pt": "Número de série da placa",
+      "vi": "Số sê-ri bo mạch"
+    },
+    "Серийный номер экрана": {
+      "en": "Screen serial number",
+      "zh": "屏幕序列号",
+      "ar": "الرقم التسلسلي للشاشة",
+      "es": "Número de serie de la pantalla",
+      "pt": "Número de série do ecrã",
+      "vi": "Số sê-ri màn hình"
+    },
+    "Сим-карта": {
+      "en": "SIM card",
+      "zh": "SIM 卡",
+      "ar": "الشريحة",
+      "es": "Tarjeta SIM",
+      "pt": "Cartão SIM",
+      "vi": "Thẻ SIM"
+    },
+    "Скачать значение": {
+      "en": "Copy the value",
+      "zh": "复制该值",
+      "ar": "انسخ القيمة",
+      "es": "Copiar el valor",
+      "pt": "Copiar o valor",
+      "vi": "Sao chép giá trị"
+    },
+    "Скопировано: все строки этой страницы.": {
+      "en": "Copied: every row on this page.",
+      "zh": "已复制：本页所有行。",
+      "ar": "اتنسخ: كل سطور الصفحة دي.",
+      "es": "Copiado: todas las filas de esta página.",
+      "pt": "Copiado: todas as linhas desta página.",
+      "vi": "Đã sao chép: mọi dòng của trang này."
+    },
+    "Скопировать всё": {
+      "en": "Copy all",
+      "zh": "全部复制",
+      "ar": "انسخ الكل",
+      "es": "Copiar todo",
+      "pt": "Copiar tudo",
+      "vi": "Sao chép tất cả"
+    },
+    "Скопировать значение": {
+      "en": "Copy the value",
+      "zh": "复制该值",
+      "ar": "انسخ القيمة",
+      "es": "Copiar el valor",
+      "pt": "Copiar o valor",
+      "vi": "Sao chép giá trị"
+    },
+    "Состояние активации": {
+      "en": "Activation state",
+      "zh": "激活状态",
+      "ar": "حالة التنشيط",
+      "es": "Estado de activación",
+      "pt": "Estado de ativação",
+      "vi": "Trạng thái kích hoạt"
+    },
+    "Сотовый адрес": {
+      "en": "Cellular address",
+      "zh": "蜂窝地址",
+      "ar": "عنوان الشبكة الخلوية",
+      "es": "Dirección celular",
+      "pt": "Endereço celular",
+      "vi": "Địa chỉ di động"
+    },
+    "Статус лотка SIM": {
+      "en": "SIM tray status",
+      "zh": "SIM 卡托状态",
+      "ar": "حالة درج الشريحة",
+      "es": "Estado de la bandeja SIM",
+      "pt": "Estado da bandeja SIM",
+      "vi": "Trạng thái khay SIM"
+    },
+    "Статус модема": {
+      "en": "Baseband status",
+      "zh": "基带状态",
+      "ar": "حالة المودم",
+      "es": "Estado del módem",
+      "pt": "Estado do modem",
+      "vi": "Trạng thái modem"
+    },
+    "Тип накопителя": {
+      "en": "Storage type",
+      "zh": "存储类型",
+      "ar": "نوع التخزين",
+      "es": "Tipo de almacenamiento",
+      "pt": "Tipo de armazenamento",
+      "vi": "Loại lưu trữ"
+    },
+    "Тип процессора": {
+      "en": "CPU type",
+      "zh": "处理器型号",
+      "ar": "نوع المعالج",
+      "es": "Tipo de CPU",
+      "pt": "Tipo de CPU",
+      "vi": "Loại CPU"
+    },
+    "Тип раздела": {
+      "en": "Partition type",
+      "zh": "分区类型",
+      "ar": "نوع القسم",
+      "es": "Tipo de partición",
+      "pt": "Tipo de partição",
+      "vi": "Loại phân vùng"
+    },
+    "Тип слота SIM": {
+      "en": "SIM slot type",
+      "zh": "SIM 卡槽类型",
+      "ar": "نوع فتحة الشريحة",
+      "es": "Tipo de ranura SIM",
+      "pt": "Tipo de ranhura SIM",
+      "vi": "Loại khe SIM"
+    },
+    "Функция звонка": {
+      "en": "Call function",
+      "zh": "通话功能",
+      "ar": "وظيفة الاتصال",
+      "es": "Función de llamada",
+      "pt": "Função de chamada",
+      "vi": "Chức năng gọi"
+    },
+    "Частота процессора": {
+      "en": "CPU frequency",
+      "zh": "处理器频率",
+      "ar": "تردد المعالج",
+      "es": "Frecuencia de la CPU",
+      "pt": "Frequência da CPU",
+      "vi": "Xung nhịp CPU"
+    },
+    "Ядра процессора": {
+      "en": "CPU cores",
+      "zh": "处理器核心数",
+      "ar": "أنوية المعالج",
+      "es": "Núcleos de CPU",
+      "pt": "Núcleos de CPU",
+      "vi": "Số nhân CPU"
+    },
+    "Эта сборка не проверяет джейлбрейк: строку она оставляет, значения не выдумывает.": {
+      "en": "This build does not check for a jailbreak: the row stays and no value is invented for it.",
+      "zh": "此版本不检查越狱：该行保留，不会编造值。",
+      "ar": "النسخة دي مش بتفحص الجيلبريك: السطر بيفضل ومفيش قيمة بتتخترع.",
+      "es": "Esta versión no comprueba el jailbreak: la fila se queda y no se inventa ningún valor.",
+      "pt": "Esta versão não verifica o jailbreak: a linha fica e não se inventa nenhum valor.",
+      "vi": "Bản này không kiểm tra jailbreak: dòng vẫn giữ và không bịa giá trị."
+    },
+    "Отношение ёмкости полного заряда к проектной, а не то число, которое Apple называет Maximum Capacity.": {
+      "en": "The capacity it holds when full against the capacity it was designed for, not the number Apple calls Maximum Capacity.",
+      "zh": "满电容量与设计容量之比，不是 Apple 所称的最大容量。",
+      "ar": "سعة الشحن الكامل بالنسبة للسعة التصميمية، مش الرقم اللي Apple بتسميه أقصى سعة.",
+      "es": "La capacidad a plena carga frente a la de diseño, no el número que Apple llama capacidad máxima.",
+      "pt": "A capacidade com carga completa face à de projeto, não o número que a Apple chama capacidade máxima.",
+      "vi": "Dung lượng khi sạc đầy so với dung lượng thiết kế, không phải con số Apple gọi là dung lượng tối đa."
+    },
+    "Телефон не публикует это по кабелю.": {
+      "en": "The phone does not publish this over the cable.",
+      "zh": "手机不通过数据线发布此项。",
+      "ar": "الهاتف مش بينشر ده على الكابل.",
+      "es": "El teléfono no publica esto por el cable.",
+      "pt": "O telemóvel não publica isto por cabo.",
+      "vi": "Điện thoại không công bố mục này qua cáp."
+    },
+    "Запись Apple по серийному номеру, не чтение с телефона.": {
+      "en": "Apple's record for this serial, not a reading from the phone.",
+      "zh": "Apple 针对该序列号的记录，不是从手机读取。",
+      "ar": "سجل Apple عن السيريال ده، مش قراية من الهاتف.",
+      "es": "Registro de Apple para este número de serie, no una lectura del teléfono.",
+      "pt": "Registo da Apple para este número de série, não uma leitura do telemóvel.",
+      "vi": "Bản ghi của Apple cho số sê-ri này, không phải đọc từ điện thoại."
+    },
+    "Живёт в узле IORegistry, который эта сборка не читает.": {
+      "en": "Lives in an IORegistry node this build does not read.",
+      "zh": "位于此版本不读取的 IORegistry 节点中。",
+      "ar": "موجود في عقدة IORegistry والنسخة دي مش بتقراها.",
+      "es": "Está en un nodo IORegistry que esta versión no lee.",
+      "pt": "Está num nó IORegistry que esta versão não lê.",
+      "vi": "Nằm trong một nút IORegistry mà bản này không đọc."
+    },
+    "MobileGestalt закрыт с iOS 17.4.": {
+      "en": "MobileGestalt is closed since iOS 17.4.",
+      "zh": "MobileGestalt 自 iOS 17.4 起关闭。",
+      "ar": "MobileGestalt مقفول من iOS 17.4.",
+      "es": "MobileGestalt está cerrado desde iOS 17.4.",
+      "pt": "O MobileGestalt está fechado desde o iOS 17.4.",
+      "vi": "MobileGestalt đã đóng từ iOS 17.4."
+    },
+    "Источник ответил без этого ключа.": {
+      "en": "The source answered without this key.",
+      "zh": "来源有回应，但没有这个键。",
+      "ar": "المصدر رد من غير المفتاح ده.",
+      "es": "La fuente respondió sin esta clave.",
+      "pt": "A fonte respondeu sem esta chave.",
+      "vi": "Nguồn trả lời mà không có khóa này."
     }
   }
 }
