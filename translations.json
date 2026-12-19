@@ -19926,6 +19926,15 @@
       "es": "El resultado aparece aquí. Todavía no se ha ejecutado nada.",
       "pt": "O resultado aparece aqui. Ainda não foi executado nada.",
       "vi": "Kết quả sẽ hiện ở đây. Chưa chạy gì cả."
+    },
+    "MobileGestalt закрыт с iOS 17.4 и новее: серийный номер платы и объём ОЗУ этим путём не читаются. Остальные детали читаются по ключам lockdown, и они на странице диагностики.": {
+      "ru": "MobileGestalt закрыт с iOS 17.4 и новее: серийный номер платы и объём ОЗУ этим путём не читаются. Остальные детали читаются по ключам lockdown, и они на странице диагностики.",
+      "en": "MobileGestalt is closed on iOS 17.4 and newer: the logic board serial and the RAM size cannot be read this way. The other parts are read over lockdown keys, and they are on the diagnostics page.",
+      "zh": "从 iOS 17.4 起 MobileGestalt 已关闭：主板序列号和内存容量无法通过此途径读取。其余部件通过 lockdown 键读取，它们在诊断页面上。",
+      "ar": "MobileGestalt مقفول من iOS 17.4 وأحدث: سيريال اللوحة وحجم الرام مش بيتقروا بالطريق ده. باقي القطع بتتقرا بمفاتيح lockdown، وهي موجودة في صفحة التشخيص.",
+      "es": "MobileGestalt está cerrado desde iOS 17.4: el número de serie de la placa y el tamaño de la RAM no se leen por esta vía. Las demás piezas se leen por claves lockdown, y están en la página de diagnóstico.",
+      "pt": "O MobileGestalt está fechado desde o iOS 17.4: o número de série da placa e o tamanho da RAM não são lidos por esta via. As restantes peças são lidas por chaves lockdown, e estão na página de diagnóstico.",
+      "vi": "MobileGestalt đã đóng từ iOS 17.4: số sê-ri bo mạch và dung lượng RAM không đọc được theo cách này. Các bộ phận khác đọc qua khoá lockdown, và chúng ở trang chẩn đoán."
     }
   }
 }

@@ -3195,7 +3195,11 @@ const PARTS_LABEL={battery:'Аккумулятор',screen:'Экран',screen_r
 function partsStateLine(r){
   if(!r)return T('Данные ещё не читались.');
   if(!r.ok)return r.error||T('Не удалось прочитать.');
-  if(r.state==='refused')return T('Телефон не отдаёт эти данные: MobileGestalt отключён в iOS 17.4 и новее.');
+  /* The phone gives most of these over lockdown - the battery, camera, panel and baseband
+     serials all answer on 17.4 and newer. What iOS 17.4 closed is MobileGestalt, which is
+     where the logic board's own serial and the RAM size live. One sentence for both read as
+     "the phone tells us nothing", which the diagnostics page beside it contradicts. */
+  if(r.state==='refused')return T('MobileGestalt закрыт с iOS 17.4 и новее: серийный номер платы и объём ОЗУ этим путём не читаются. Остальные детали читаются по ключам lockdown, и они на странице диагностики.');
   if(r.state==='failed')return T('Чтение не удалось: {reason}').replace('{reason}',r.reason||'');
   if(r.state==='empty')return T('Телефон ответил, но ни одного серийного номера не сообщил.');
   const seen=r.seen?(' · '+T('Первый раз на этом стенде')+': '+String(r.seen).slice(0,10)):'';
