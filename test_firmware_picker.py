@@ -414,3 +414,44 @@ class TestTheCatalogueRow(Base):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestTheModelIsReadTheSameWayAsTheDeviceCard(Base):
+    """The page said the model could not be read while the device card showed it.
+
+    device_info answers with the loader's names (product, board) in Recovery and DFU and with
+    the phone's own names (ProductType, HardwareModel) in Normal mode. The picker asked only
+    for `product`, so on a booted phone it found nothing and reported a read failure about a
+    phone the dashboard beside it was reading correctly.
+    """
+
+    def test_a_phone_in_normal_mode_gives_its_model(self):
+        info = {'mode': 'Normal', 'ProductType': 'iPhone13,2', 'ProductVersion': '27.2',
+                'BuildVersion': '24B119', 'HardwareModel': 'D53gAP',
+                'product': 'iPhone13,2', 'board': 'D53gAP'}
+        with patch.object(x, 'device_info', return_value=info), patch.object(c, 'check_engine'):
+            self.assertEqual(self.s._fw_model('/engine'), 'iPhone13,2')
+
+    def test_the_phones_own_key_name_is_enough_on_its_own(self):
+        # Even a device_info that carries only the phone's own names answers the question.
+        info = {'mode': 'Normal', 'ProductType': 'iPhone13,2'}
+        with patch.object(x, 'device_info', return_value=info), patch.object(c, 'check_engine'):
+            self.assertEqual(self.s._fw_model('/engine'), 'iPhone13,2')
+
+    def test_a_refusal_says_what_the_read_produced(self):
+        info = {'mode': 'Normal', 'product': '', 'ProductType': ''}
+        with patch.object(x, 'device_info', return_value=info), patch.object(c, 'check_engine'):
+            with self.assertRaises(ValueError) as caught:
+                self.s._fw_model('/engine')
+        self.assertIn('Normal', str(caught.exception))
+        self.assertNotIn('{read}', str(caught.exception))
+        self.assertNotIn('{mode}', str(caught.exception))
+
+    def test_the_list_is_built_for_the_model_the_phone_gave(self):
+        info = {'mode': 'Normal', 'ProductType': 'iPhone13,2'}
+        with patch.object(x, 'device_info', return_value=info), patch.object(c, 'check_engine'), \
+                patch.object(x, 'catalog', return_value=list(ROWS)) as catalog, run_now(self.s):
+            self.s.firmware_builds()
+        catalog.assert_called_once_with('iPhone13,2')
+        self.assertEqual(self.s._fw_model_name, 'iPhone13,2')
+        self.assertEqual(len(self.s._fw_rows), 3)

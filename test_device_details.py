@@ -414,3 +414,29 @@ class HardwareAddresses(unittest.TestCase):
         out = self.read(DUMP)
         for key in ('sim1', 'sim2'):
             self.assertIn(key, x.OPTIONAL_KEYS)
+
+
+class TestDeviceInfoAnswersWithOneShape(unittest.TestCase):
+    """device_info is one function with two branches, and a caller must not have to know which.
+
+    The recovery branch answers with the loader's names, product and board; the normal branch
+    answered with the phone's own names only, so the firmware page's model read found nothing
+    on a booted phone.
+    """
+
+    def test_a_phone_in_normal_mode_answers_with_product_and_board(self):
+        values = {'ProductType': 'iPhone13,2', 'ProductVersion': '27.2',
+                  'BuildVersion': '24B119', 'HardwareModel': 'D53gAP'}
+
+        def fake(root, name, args, timeout=60):
+            if '-k' in args:
+                return values.get(args[args.index('-k') + 1], '')
+            return ''
+
+        with patch.object(x, 'normal_id', return_value='a' * 40), \
+             patch.object(x, 'run', side_effect=fake):
+            info = x.device_info('/engine')
+        self.assertEqual(info['mode'], 'Normal')
+        self.assertEqual(info['product'], 'iPhone13,2')
+        self.assertEqual(info['board'], 'D53gAP')
+        self.assertEqual(info['ProductType'], 'iPhone13,2')

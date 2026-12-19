@@ -44,3 +44,16 @@ class TestOneReadingOneNumber(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestTheBootTerminalSaysWhyItIsEmpty(unittest.TestCase):
+    """An empty box under a title reads as a broken panel, not as an unopened file."""
+
+    def test_the_dock_names_the_missing_record(self):
+        html = page()
+        dock = html[html.find('data-boot-dock'):html.find('data-boot-dock') + 900]
+        self.assertIn('data-boot-empty', dock)
+        self.assertIn('Запись не выбрана', dock)
+
+    def test_a_loaded_record_takes_the_sentence_away(self):
+        self.assertIn("const bootEmpty=document.querySelector('[data-boot-empty]');if(bootEmpty)bootEmpty.hidden=true;", page())

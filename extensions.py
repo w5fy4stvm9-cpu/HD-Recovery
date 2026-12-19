@@ -132,6 +132,13 @@ def normal_info(root):
     for key in ('ProductType','ProductVersion','BuildVersion','HardwareModel'):
         try:result[key]=run(root,'ideviceinfo',['-u',u,'-k',key])[:100]
         except (OSError,ValueError,subprocess.SubprocessError):result[key]=t('Недоступно')
+    # The recovery branch answers with the loader's own names, lowercase: product, board, name.
+    # A phone in Normal mode answered with the phone's names instead, so a caller that asked
+    # device_info for its model got nothing and said the model could not be read, on the very
+    # phone the device card was showing. One function, one shape: the model and the board are
+    # the same two facts in both modes, under the names the callers already use.
+    result['product']=result.get('ProductType') or t('Недоступно')
+    result['board']=result.get('HardwareModel') or t('Недоступно')
     for domain,key in [('com.apple.mobile.battery','BatteryCurrentCapacity'),('com.apple.disk_usage','AmountDataAvailable'),('com.apple.disk_usage','TotalDataCapacity')]:
         try:
             value=run(root,'ideviceinfo',['-u',u,'-q',domain,'-k',key]);result[key]=int(value) if value.isdigit() else t('Недоступно')

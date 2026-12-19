@@ -523,8 +523,16 @@ class Studio:
         """The model of the phone attached now, in any mode, or a refusal naming what to fix."""
         c.check_engine(root)
         info=x.device_info(root)
-        product=str(info.get('product') or '')
-        c.require(re.fullmatch(r'iPhone\d+,\d+',product),self._tr('Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.'))
+        # device_info answers with the loader's names in Recovery and DFU and with the phone's
+        # own names in Normal mode. The model is the same fact under both, and asking for only
+        # one of the two names is what made this page say the model could not be read while the
+        # device card beside it was showing iPhone13,2 from the same phone.
+        product=str(info.get('product') or info.get('ProductType') or '')
+        if not re.fullmatch(r'iPhone\d+,\d+',product):
+            # The refusal carries what the read did produce: a sentence that says only "could
+            # not be read" cannot be told apart from a page that asked the wrong question.
+            raise ValueError(self._tr('Модель подключённого телефона не определена: прочитано «{read}» в режиме {mode}, а список сборок строится по модели вида iPhone13,2. Подключите телефон и повторите.',
+                                      read=product or '—',mode=str(info.get('mode') or '—')))
         return product
     def firmware_builds(self):
         """The builds the connected model can take, from the catalogue the Firmware Center reads.

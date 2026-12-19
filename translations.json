@@ -19540,15 +19540,6 @@
       "pt": "Lista de compilações não carregada",
       "vi": "Danh sách bản dựng chưa tải"
     },
-    "Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.": {
-      "ru": "Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.",
-      "en": "The connected phone's model could not be read, and the build list is built from the model. Connect the phone and try again.",
-      "zh": "读不到已连接手机的型号，而版本列表按型号生成。请连接手机后重试。",
-      "ar": "لم يُقرأ طراز الهاتف الموصول، وقائمة البنى تُبنى على الطراز. وصّل الهاتف وأعد المحاولة.",
-      "es": "No se pudo leer el modelo del teléfono conectado, y la lista de compilaciones se construye a partir del modelo. Conecta el teléfono y repite.",
-      "pt": "Não foi possível ler o modelo do telefone ligado, e a lista de compilações é construída a partir do modelo. Ligue o telefone e repita.",
-      "vi": "Không đọc được kiểu máy của điện thoại đang kết nối, mà danh sách bản dựng lại dựng theo kiểu máy. Hãy kết nối điện thoại và thử lại."
-    },
     "Каталог IPSW.me не вернул ни одной сборки для модели {model}.": {
       "ru": "Каталог IPSW.me не вернул ни одной сборки для модели {model}.",
       "en": "The IPSW.me catalogue returned no builds for model {model}.",
@@ -19854,6 +19845,15 @@
       "es": "Una raya significa desconocido, no incompatible.",
       "pt": "Um traço significa desconhecido, não incompatível.",
       "vi": "Dấu gạch ngang nghĩa là chưa biết, không phải không tương thích."
+    },
+    "Модель подключённого телефона не определена: прочитано «{read}» в режиме {mode}, а список сборок строится по модели вида iPhone13,2. Подключите телефон и повторите.": {
+      "ru": "Модель подключённого телефона не определена: прочитано «{read}» в режиме {mode}, а список сборок строится по модели вида iPhone13,2. Подключите телефон и повторите.",
+      "en": "The connected phone's model could not be read: it answered \"{read}\" in {mode}, and the build list is built from a model like iPhone13,2. Connect the phone and try again.",
+      "zh": "读不到已连接手机的型号：在 {mode} 下读到的是「{read}」，而版本列表按 iPhone13,2 这样的型号生成。请连接手机后重试。",
+      "ar": "لم يُقرأ طراز الهاتف الموصول: قرأنا «{read}» في الوضع {mode}، وقائمة البنى تُبنى على طراز مثل iPhone13,2. وصّل الهاتف وأعد المحاولة.",
+      "es": "No se pudo leer el modelo del teléfono conectado: respondió «{read}» en {mode}, y la lista de compilaciones se construye a partir de un modelo como iPhone13,2. Conecta el teléfono y vuelve a intentarlo.",
+      "pt": "Não foi possível ler o modelo do telefone conectado: respondeu «{read}» em {mode}, e a lista de compilações é construída a partir de um modelo como iPhone13,2. Conecte o telefone e tente de novo.",
+      "vi": "Không đọc được kiểu máy của điện thoại đang kết nối: nhận được «{read}» ở chế độ {mode}, còn danh sách bản dựng dựa trên kiểu máy như iPhone13,2. Hãy kết nối điện thoại và thử lại."
     }
   }
 }
