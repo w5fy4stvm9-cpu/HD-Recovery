@@ -35,6 +35,7 @@ import session
 import report
 import diagnostics_matrix
 import details
+import egyptreg
 import matrix_readings
 import arduino_a5
 import displayrecord
@@ -1499,6 +1500,48 @@ class Studio:
                 parts['board'] = cached_board
         return details.build(fields=fields, model_name=cached.get('model_name') or devicenames.marketing_name(fields.get('product', '')),
                              chip=chip, battery=battery, parts=parts, udid=udid)
+
+    def egypt_card(self):
+        """The registration card for the phone on the bench.
+
+        It is the same read the details page takes, plus one file on this computer: the
+        answer a technician typed, and the IMEIs the phone carried when he typed it. No
+        service is asked anything, because there is no service to ask.
+        """
+        return self._egypt()
+
+    def egypt_set_status(self, status):
+        """Store the answer the technician gave, and return the card that shows it."""
+        return self._egypt(action=str(status or ''))
+
+    def egypt_acknowledge(self):
+        """Accept the IMEI the phone reports now as the number this record is about."""
+        return self._egypt(action='acknowledge')
+
+    def egypt_open_telephony(self):
+        """Open NTRA's «تليفوني» in the default browser. The program never queries it."""
+        try:
+            opened = webbrowser.open(egyptreg.URL)
+        except Exception as error:  # noqa: BLE001 - the card says the browser did not open
+            return {'ok': False, 'url': egyptreg.URL, 'error': str(error)[:200]}
+        return {'ok': bool(opened), 'url': egyptreg.URL}
+
+    def _egypt(self, action=None):
+        """The card, after an action the technician pressed, or as it stands."""
+        root = self._paths.get('engine') or ''
+        with self._lock:
+            cached = dict(self._device_details or {})
+        fields = dict(cached.get('fields') or {})
+        model = cached.get('model_name') or ''
+        if not fields:
+            try:
+                read = x.device_details(root)
+                fields = dict(read.get('fields') or {})
+                model = devicenames.marketing_name(fields.get('product', '')) or ''
+            except Exception as error:  # noqa: BLE001 - the card states the fault per row
+                self._write(str(error)[:200], 'warn')
+        return egyptreg.card(fields=fields, model=model, path=c.DATA / egyptreg.FILENAME,
+                             action=action)
 
     @staticmethod
     def _serial_by(values, words):

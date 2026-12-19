@@ -10,6 +10,7 @@ from test_backupdata import build_backup
 from test_backup_types import add_rows, make_sms, make_calls
 import json as _json
 from extensions import panic_analysis
+import egyptreg
 import os
 import tempfile
 _tmp=tempfile.TemporaryDirectory()
@@ -700,6 +701,33 @@ with sync_playwright() as pw:
         fresh.wait_for_timeout(80)
         leftover=fresh.evaluate(CYRILLIC)
         assert not leftover,(page_name,leftover[:5])
+    # The IMEI registration card. Two things have to hold on the page itself: the warning
+    # appears when the number in the phone is not the number in the record, and it stays out
+    # of the way when they agree. The status buttons go dead while the warning is up, because
+    # an answer typed then would be filed against the number that is no longer in the phone.
+    _reg=tempfile.TemporaryDirectory()
+    _regpath=Path(_reg.name)/egyptreg.FILENAME
+    _phone={'serial':'F17ABCDEFGHI','imei':'353045111597868','imei2':'353045111599999','product':'iPhone13,2'}
+    egyptreg.card(fields=_phone,model='iPhone 12',path=_regpath,action='registered')
+    _same=egyptreg.card(fields=_phone,model='iPhone 12',path=_regpath)
+    _moved=egyptreg.card(fields=dict(_phone,imei='353045118880011',imei2='353045118880022'),
+                         model='iPhone 12',path=_regpath)
+    fresh.evaluate("(v)=>{page('devicefull');renderEgyptCard(v)}",_same)
+    assert fresh.locator('[data-egypt-warning]').is_hidden(), 'the warning is up on an unchanged phone'
+    assert fresh.locator('[data-egypt-set=registered]').is_enabled()
+    assert fresh.locator('[data-egypt-ack]').is_hidden()
+    assert fresh.locator('[data-egypt-body] .detail-row').count()==8,_regpath
+    fresh.evaluate("(v)=>{renderEgyptCard(v)}",_moved)
+    assert fresh.locator('[data-egypt-warning]').is_visible(), 'the change was not shown'
+    _warn=fresh.locator('[data-egypt-warning]').inner_text()
+    assert '353045111597868' in _warn and '353045118880011' in _warn,_warn
+    assert '124645' in _warn, 'the warning must cite the page that states the rule'
+    for _name in ('registered','unregistered','unchecked'):
+        assert fresh.locator('[data-egypt-set=%s]'%_name).is_disabled(), _name
+    assert fresh.locator('[data-egypt-ack]').is_visible()
+    # Every row that carries a value meant to be pasted has one copy button, and no row has two.
+    assert fresh.evaluate("()=>document.querySelectorAll('[data-egypt-body] .detail-copy').length")==4
+    _reg.cleanup()
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()

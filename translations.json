@@ -20643,6 +20643,312 @@
       "es": "Sin confirmar — candidato clase C",
       "pt": "Não confirmado — candidato classe C",
       "vi": "Chưa xác nhận — ứng viên lớp C"
+    },
+    "Регистрация IMEI в Египте": {
+      "en": "IMEI registration in Egypt",
+      "zh": "埃及 IMEI 登记",
+      "ar": "تسجيل الـIMEI في مصر",
+      "es": "Registro de IMEI en Egipto",
+      "pt": "Registo de IMEI no Egito",
+      "vi": "Đăng ký IMEI tại Ai Cập",
+      "ru": "Регистрация IMEI в Египте"
+    },
+    "Проверку делает человек": {
+      "en": "A person does the check",
+      "zh": "由人来核查",
+      "ar": "الفحص بيد واحد مش البرنامج",
+      "es": "La comprobación la hace una persona",
+      "pt": "A verificação é feita por uma pessoa",
+      "vi": "Việc kiểm tra do người làm",
+      "ru": "Проверку делает человек"
+    },
+    "Открыть страницу Telephony (تليفوني)": {
+      "en": "Open the Telephony page (تليفوني)",
+      "zh": "打开 Telephony 页面（تليفوني）",
+      "ar": "افتح صفحة تليفوني",
+      "es": "Abrir la página de Telephony (تليفوني)",
+      "pt": "Abrir a página Telephony (تليفوني)",
+      "vi": "Mở trang Telephony (تليفوني)",
+      "ru": "Открыть страницу Telephony (تليفوني)"
+    },
+    "Статус регистрации": {
+      "en": "Registration status",
+      "zh": "登记状态",
+      "ar": "حالة التسجيل",
+      "es": "Estado del registro",
+      "pt": "Estado do registo",
+      "vi": "Trạng thái đăng ký",
+      "ru": "Статус регистрации"
+    },
+    "Зарегистрирован": {
+      "en": "Registered",
+      "zh": "已登记",
+      "ar": "مسجل",
+      "es": "Registrado",
+      "pt": "Registado",
+      "vi": "Đã đăng ký",
+      "ru": "Зарегистрирован"
+    },
+    "Не зарегистрирован": {
+      "en": "Not registered",
+      "zh": "未登记",
+      "ar": "غير مسجل",
+      "es": "Sin registrar",
+      "pt": "Não registado",
+      "vi": "Chưa đăng ký",
+      "ru": "Не зарегистрирован"
+    },
+    "Не проверялся": {
+      "en": "Not checked",
+      "zh": "未核查",
+      "ar": "لم يُفحص",
+      "es": "Sin comprobar",
+      "pt": "Não verificado",
+      "vi": "Chưa kiểm tra",
+      "ru": "Не проверялся"
+    },
+    "Серийный номер не прочитан: запись вести не по чему.": {
+      "en": "The serial number was not read: there is nothing to keep a record against.",
+      "zh": "未读取序列号：没有可以记录的对象。",
+      "ar": "السيريال ما اتقراش: مفيش حاجة نسجّل عليها.",
+      "es": "No se leyó el número de serie: no hay nada sobre lo que llevar registro.",
+      "pt": "O número de série não foi lido: não há nada sobre que manter registo.",
+      "vi": "Chưa đọc được số sê-ri: không có gì để ghi lại.",
+      "ru": "Серийный номер не прочитан: запись вести не по чему."
+    },
+    "Телефон не сообщает IMEI 1 по кабелю.": {
+      "en": "The phone does not report IMEI 1 over the cable.",
+      "zh": "手机不通过数据线提供 IMEI 1。",
+      "ar": "التليفون مش بيقول IMEI 1 على الكابل.",
+      "es": "El teléfono no informa del IMEI 1 por el cable.",
+      "pt": "O telefone não informa o IMEI 1 pelo cabo.",
+      "vi": "Điện thoại không báo IMEI 1 qua cáp.",
+      "ru": "Телефон не сообщает IMEI 1 по кабелю."
+    },
+    "Телефон не сообщает IMEI 2 по кабелю.": {
+      "en": "The phone does not report IMEI 2 over the cable.",
+      "zh": "手机不通过数据线提供 IMEI 2。",
+      "ar": "التليفون مش بيقول IMEI 2 على الكابل.",
+      "es": "El teléfono no informa del IMEI 2 por el cable.",
+      "pt": "O telefone não informa o IMEI 2 pelo cabo.",
+      "vi": "Điện thoại không báo IMEI 2 qua cáp.",
+      "ru": "Телефон не сообщает IMEI 2 по кабелю."
+    },
+    "Статус не записан: ты его ещё не ставил, а программа его не запрашивает.": {
+      "en": "No status recorded: you have not set one yet, and the program does not ask for one.",
+      "zh": "未记录状态：你还没有设置，程序也不会去查询。",
+      "ar": "مفيش حالة مسجّلة: إنت ما حطّتهاش لسه، والبرنامج ما بيسألش عنها.",
+      "es": "No hay estado registrado: aún no lo has puesto, y el programa no lo consulta.",
+      "pt": "Não há estado registado: ainda não o definiste, e o programa não o consulta.",
+      "vi": "Chưa ghi trạng thái: bạn chưa đặt, và chương trình không tự hỏi.",
+      "ru": "Статус не записан: ты его ещё не ставил, а программа его не запрашивает."
+    },
+    "Статус в записи относится к прежнему номеру, а не к тому, что сейчас в телефоне.": {
+      "en": "The status in the record is about the old number, not the one in the phone now.",
+      "zh": "记录中的状态针对旧号码，不是手机现在的号码。",
+      "ar": "الحالة اللي في السجل عن الرقم القديم، مش عن اللي في التليفون دلوقتي.",
+      "es": "El estado del registro es del número anterior, no del que tiene el teléfono ahora.",
+      "pt": "O estado no registo é do número anterior, não do que o telefone tem agora.",
+      "vi": "Trạng thái trong bản ghi là của số cũ, không phải số trong máy hiện giờ.",
+      "ru": "Статус в записи относится к прежнему номеру, а не к тому, что сейчас в телефоне."
+    },
+    "Первый раз этот серийный номер записан": {
+      "en": "This serial number was first recorded",
+      "zh": "该序列号首次记录于",
+      "ar": "أول مرة السيريال ده اتسجّل",
+      "es": "Primera vez que se registró este número de serie",
+      "pt": "Primeira vez que este número de série foi registado",
+      "vi": "Lần đầu số sê-ri này được ghi lại",
+      "ru": "Первый раз этот серийный номер записан"
+    },
+    "Последняя запись": {
+      "en": "Last recorded",
+      "zh": "最近记录",
+      "ar": "آخر تسجيل",
+      "es": "Último registro",
+      "pt": "Último registo",
+      "vi": "Lần ghi gần nhất",
+      "ru": "Последняя запись"
+    },
+    "Где хранится запись": {
+      "en": "Where the record is kept",
+      "zh": "记录保存位置",
+      "ar": "السجل محفوظ فين",
+      "es": "Dónde se guarda el registro",
+      "pt": "Onde fica o registo",
+      "vi": "Bản ghi được lưu ở đâu",
+      "ru": "Где хранится запись"
+    },
+    "IMEI изменился на том же серийном номере": {
+      "en": "The IMEI changed on the same serial number",
+      "zh": "同一序列号下的 IMEI 变了",
+      "ar": "الـIMEI اتغيّر على نفس السيريال",
+      "es": "El IMEI cambió en el mismo número de serie",
+      "pt": "O IMEI mudou no mesmo número de série",
+      "vi": "IMEI đã thay đổi trên cùng số sê-ri",
+      "ru": "IMEI изменился на том же серийном номере"
+    },
+    "Так выглядит замена платы: новый модем приносит новый IMEI, а серийный номер остаётся прежним.": {
+      "en": "This is what a board replacement looks like: a new modem brings a new IMEI while the serial number stays the same.",
+      "zh": "这就是换主板的样子：新基带带来新的 IMEI，而序列号保持不变。",
+      "ar": "ده شكل تبديل البوردة: مودم جديد بيجيب IMEI جديد، والسيريال بيفضل زي ما هو.",
+      "es": "Así se ve un cambio de placa: un módem nuevo trae un IMEI nuevo y el número de serie no cambia.",
+      "pt": "É assim que se vê uma troca de placa: um modem novo traz um IMEI novo e o número de série fica igual.",
+      "vi": "Đây là dấu hiệu của việc thay bo mạch: modem mới mang IMEI mới còn số sê-ri giữ nguyên.",
+      "ru": "Так выглядит замена платы: новый модем приносит новый IMEI, а серийный номер остаётся прежним."
+    },
+    "У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если не зарегистрирует, в строке состояния появится «Нет сети».": {
+      "en": "The customer has 90 days from the moment the Egyptian SIM is activated on the network to register the new number. If it is not registered, the status bar will show \"No Service\".",
+      "zh": "客户从埃及 SIM 卡在网络上激活起有 90 天登记新号码。未登记的话，状态栏会显示“无服务”。",
+      "ar": "العميل عنده 90 يوم من لحظة تفعيل شريحة مصرية على الشبكة يسجّل الرقم الجديد. ولو ما سجّلش، شريط الحالة هيقول «لا خدمة».",
+      "es": "El cliente tiene 90 días desde que la SIM egipcia se activa en la red para registrar el número nuevo. Si no lo registra, la barra de estado mostrará «Sin servicio».",
+      "pt": "O cliente tem 90 dias desde a ativação do SIM egípcio na rede para registar o número novo. Se não o registar, a barra de estado mostrará «Sem serviço».",
+      "vi": "Khách hàng có 90 ngày kể từ khi SIM Ai Cập được kích hoạt trên mạng để đăng ký số mới. Nếu không đăng ký, thanh trạng thái sẽ hiện “Không có dịch vụ”.",
+      "ru": "У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если не зарегистрирует, в строке состояния появится «Нет сети»."
+    },
+    "Страница Apple об этом:": {
+      "en": "Apple's page on it:",
+      "zh": "Apple 的相关页面：",
+      "ar": "صفحة آبل عن الحكاية دي:",
+      "es": "La página de Apple sobre esto:",
+      "pt": "A página da Apple sobre isto:",
+      "vi": "Trang của Apple về việc này:",
+      "ru": "Страница Apple об этом:"
+    },
+    "Записать новый IMEI как текущий": {
+      "en": "Record the new IMEI as the current one",
+      "zh": "把新 IMEI 记为当前号码",
+      "ar": "اعتمد الـIMEI الجديد",
+      "es": "Dar el IMEI nuevo por actual",
+      "pt": "Dar o novo IMEI como atual",
+      "vi": "Ghi IMEI mới là hiện tại",
+      "ru": "Записать новый IMEI как текущий"
+    },
+    "После этого статус снова «Не проверялся»: прежний ответ был про старый номер.": {
+      "en": "After this the status is «Not checked» again: the earlier answer was about the old number.",
+      "zh": "之后状态会回到“未核查”：之前的答案是针对旧号码的。",
+      "ar": "بعد كده الحالة هترجع «لم يُفحص»: اللي كان محفوظ كان عن الرقم القديم.",
+      "es": "Después de esto el estado vuelve a «Sin comprobar»: la respuesta anterior era del número viejo.",
+      "pt": "Depois disto o estado volta a «Não verificado»: a resposta anterior era do número antigo.",
+      "vi": "Sau đó trạng thái quay lại «Chưa kiểm tra»: câu trả lời trước là về số cũ.",
+      "ru": "После этого статус снова «Не проверялся»: прежний ответ был про старый номер."
+    },
+    "Записи по этому серийному номеру не было: она появилась сейчас, с этими IMEI.": {
+      "en": "There was no record for this serial number: it appeared now, with these IMEIs.",
+      "zh": "此前没有这个序列号的记录：刚刚以这两个 IMEI 建立。",
+      "ar": "ما كانش فيه سجل للسيريال ده: اتكتب دلوقتي بالـIMEI اللي فوق.",
+      "es": "No había registro de este número de serie: acaba de crearse, con estos IMEI.",
+      "pt": "Não havia registo deste número de série: apareceu agora, com estes IMEI.",
+      "vi": "Chưa có bản ghi cho số sê-ri này: nó vừa được tạo, với các IMEI này.",
+      "ru": "Записи по этому серийному номеру не было: она появилась сейчас, с этими IMEI."
+    },
+    "Телефон не подключён или не отдал серийный номер: записывать нечего.": {
+      "en": "No phone is connected, or it did not give its serial number: there is nothing to record.",
+      "zh": "没有连接手机，或手机没有给出序列号：没有可记录的内容。",
+      "ar": "مفيش تليفون موصول أو ما أدّاش السيريال: مفيش حاجة نسجّلها.",
+      "es": "No hay teléfono conectado, o no dio su número de serie: no hay nada que registrar.",
+      "pt": "Não há telefone ligado, ou não deu o número de série: não há nada para registar.",
+      "vi": "Không có điện thoại kết nối, hoặc máy không đưa số sê-ri: không có gì để ghi.",
+      "ru": "Телефон не подключён или не отдал серийный номер: записывать нечего."
+    },
+    "Пока новый IMEI не подтверждён, статус поставить нельзя.": {
+      "en": "The status cannot be set until the new IMEI is confirmed.",
+      "zh": "在新 IMEI 确认之前，不能设置状态。",
+      "ar": "ما ينفعش تحط حالة قبل ما تعتمد الرقم الجديد.",
+      "es": "No se puede poner el estado hasta confirmar el IMEI nuevo.",
+      "pt": "Não é possível definir o estado enquanto o novo IMEI não for confirmado.",
+      "vi": "Chưa thể đặt trạng thái cho đến khi xác nhận IMEI mới.",
+      "ru": "Пока новый IMEI не подтверждён, статус поставить нельзя."
+    },
+    "Запись хранится на этом компьютере, по серийному номеру.": {
+      "en": "The record is kept on this computer, keyed by serial number.",
+      "zh": "记录保存在这台电脑上，按序列号对应。",
+      "ar": "السجل محفوظ على الكمبيوتر ده، بالسيريال.",
+      "es": "El registro se guarda en este ordenador, por número de serie.",
+      "pt": "O registo fica neste computador, pelo número de série.",
+      "vi": "Bản ghi được lưu trên máy tính này, theo số sê-ri.",
+      "ru": "Запись хранится на этом компьютере, по серийному номеру."
+    },
+    "Страница открывается в браузере. Программа не запрашивает статус: у Telephony нет открытого API, и выдавать догадку за проверку она не будет.": {
+      "en": "The page opens in the browser. The program does not query the status: Telephony has no public API, and it will not pass a guess off as a check.",
+      "zh": "页面在浏览器中打开。程序不查询状态：Telephony 没有公开 API，也不会把猜测当成核查。",
+      "ar": "الصفحة بتتفتح في المتصفح. البرنامج ما بيستعلمش عن الحالة: تليفوني مالهاش API متاح، ومش هيعرض تخمين على إنه فحص.",
+      "es": "La página se abre en el navegador. El programa no consulta el estado: Telephony no tiene API pública, y no va a presentar una suposición como comprobación.",
+      "pt": "A página abre no navegador. O programa não consulta o estado: a Telephony não tem API pública, e não vai apresentar um palpite como verificação.",
+      "vi": "Trang mở trong trình duyệt. Chương trình không truy vấn trạng thái: Telephony không có API công khai, và sẽ không đưa phỏng đoán ra như một lần kiểm tra.",
+      "ru": "Страница открывается в браузере. Программа не запрашивает статус: у Telephony нет открытого API, и выдавать догадку за проверку она не будет."
+    },
+    "Сравнение идёт по серийному номеру. Если новая плата принесла и новый серийный номер, записи здесь нет, и карточка так и скажет.": {
+      "en": "The comparison goes by serial number. If the new board also brought a new serial number, there is no record here, and the card says so.",
+      "zh": "比较是按序列号进行的。如果新主板连序列号也换了，这里就没有记录，卡片会直说。",
+      "ar": "المقارنة بالسيريال. لو البوردة الجديدة جابت سيريال جديد كمان، مفيش سجل هنا، والكارت هيقول كده.",
+      "es": "La comparación va por número de serie. Si la placa nueva también trajo un número de serie nuevo, aquí no hay registro, y la tarjeta lo dice.",
+      "pt": "A comparação é pelo número de série. Se a placa nova também trouxe um número de série novo, aqui não há registo, e o cartão diz isso.",
+      "vi": "So sánh dựa trên số sê-ri. Nếu bo mạch mới mang cả số sê-ri mới, ở đây không có bản ghi, và thẻ sẽ nói rõ.",
+      "ru": "Сравнение идёт по серийному номеру. Если новая плата принесла и новый серийный номер, записи здесь нет, и карточка так и скажет."
+    },
+    "Страница открыта в браузере.": {
+      "en": "The page was opened in the browser.",
+      "zh": "已在浏览器中打开该页面。",
+      "ar": "الصفحة اتفتحت في المتصفح.",
+      "es": "La página se abrió en el navegador.",
+      "pt": "A página foi aberta no navegador.",
+      "vi": "Trang đã được mở trong trình duyệt.",
+      "ru": "Страница открыта в браузере."
+    },
+    "Браузер не открылся. Открой адрес сам: https://telephony.gov.eg/": {
+      "en": "The browser did not open. Open the address yourself: https://telephony.gov.eg/",
+      "zh": "浏览器没有打开。请自己打开地址：https://telephony.gov.eg/",
+      "ar": "المتصفح ما فتحش. افتح العنوان بنفسك: https://telephony.gov.eg/",
+      "es": "El navegador no se abrió. Abre la dirección tú mismo: https://telephony.gov.eg/",
+      "pt": "O navegador não abriu. Abre o endereço tu mesmo: https://telephony.gov.eg/",
+      "vi": "Trình duyệt không mở. Bạn tự mở địa chỉ: https://telephony.gov.eg/",
+      "ru": "Браузер не открылся. Открой адрес сам: https://telephony.gov.eg/"
+    },
+    "Запись не удалось сохранить: {error}.": {
+      "en": "The record could not be saved: {error}.",
+      "zh": "记录保存失败：{error}。",
+      "ar": "السجل ما اتحفظش: {error}.",
+      "es": "No se pudo guardar el registro: {error}.",
+      "pt": "Não foi possível guardar o registo: {error}.",
+      "vi": "Không lưu được bản ghi: {error}.",
+      "ru": "Запись не удалось сохранить: {error}."
+    },
+    "Ты поставил этот статус сам. Программа его не проверяла.": {
+      "ru": "Ты поставил этот статус сам. Программа его не проверяла.",
+      "en": "You set this status yourself. The program did not check it.",
+      "zh": "该状态由你本人设置。程序没有核查过。",
+      "ar": "إنت اللي حطّيت الحالة دي بنفسك، والبرنامج ما استعلمش عنها.",
+      "es": "Pusiste este estado tú mismo. El programa no lo ha comprobado.",
+      "pt": "Definiste este estado tu próprio. O programa não o verificou.",
+      "vi": "Bạn tự đặt trạng thái này. Chương trình không kiểm tra nó."
+    },
+    "Ты поставил его до замены номера.": {
+      "ru": "Ты поставил его до замены номера.",
+      "en": "You set it before the number changed.",
+      "zh": "这是换号之前设置的。",
+      "ar": "إنت اللي حطّيتها قبل ما الرقم يتغيّر.",
+      "es": "Lo pusiste antes de que cambiara el número.",
+      "pt": "Puseste-o antes de o número mudar.",
+      "vi": "Bạn đặt nó trước khi số thay đổi."
+    },
+    "IMEI не менялся с последней записи.": {
+      "ru": "IMEI не менялся с последней записи.",
+      "en": "The IMEI has not changed since the last record.",
+      "zh": "自上次记录以来 IMEI 没有变化。",
+      "ar": "الـIMEI ما اتغيّرش من آخر تسجيل.",
+      "es": "El IMEI no ha cambiado desde el último registro.",
+      "pt": "O IMEI não mudou desde o último registo.",
+      "vi": "IMEI không đổi kể từ lần ghi cuối."
+    },
+    "Статус поставлен": {
+      "ru": "Статус поставлен",
+      "en": "Status set",
+      "zh": "状态设置于",
+      "ar": "الحالة اتحطّت في",
+      "es": "Estado puesto el",
+      "pt": "Estado definido em",
+      "vi": "Trạng thái đặt lúc"
     }
   }
 }

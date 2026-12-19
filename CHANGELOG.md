@@ -1,3 +1,29 @@
+## 1.23.7 - December 19, 2026
+
+The card that tells a technician the phone he is about to hand back may lose its signal.
+
+- New: an IMEI registration card on the Device Details page. It reads IMEI 1 and IMEI 2 from
+  the phone, each with its own copy button, and a button that opens NTRA's «تليفوني» page in
+  the browser. The program does not query the service: it has no public API, and a guess
+  dressed up as a check is worse than a row that says who did the checking.
+- New: the board-swap warning, which is the reason for the card. The IMEI the phone reports is
+  compared with the IMEI recorded for the same serial the last time it was on this bench. When
+  they differ, the card says so above the rows with both numbers, and cites Apple's page on the
+  90 days (support.apple.com/en-us/124645, published 14 December 2026): the customer has 90
+  days from the moment the Egyptian SIM is activated on the network to register the new number,
+  and if it is not registered the status bar shows "No Service".
+- New: the status is the technician's answer and never the program's. Registered, not
+  registered or not checked is stored per serial number with the moment he set it, in
+  %LOCALAPPDATA%\HDRecovery\imei-registration.json, and the card prints that path. A record
+  with no answer says so rather than defaulting to registered, and a status set before the
+  number changed is marked as belonging to the old number instead of being shown as the
+  current one.
+- Fixed: a note under a row on the details page ran on inside the value cell in the value's own
+  weight. It is its own line in the small grey type now, and it reads in the direction of its
+  own first letter, so an Arabic note is not laid out as if it were Russian.
+- Fixed: a row whose value is not meant to be pasted somewhere else offered a copy button for
+  it. A refused row keeps its empty third cell, so the column stays straight.
+
 ## 1.23.6 - December 19, 2026
 
 The NAND table says its status in the page's language.
