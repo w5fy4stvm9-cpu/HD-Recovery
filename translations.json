@@ -21041,15 +21041,6 @@
       "pt": "Consultados: {nodes}",
       "vi": "Đã hỏi: {nodes}"
     },
-    "Узел батареи (AppleSmartBatteryPack) называет {pack}: в строке число из AppleSmartBattery.": {
-      "ru": "Узел батареи (AppleSmartBatteryPack) называет {pack}: в строке число из AppleSmartBattery.",
-      "en": "The battery node (AppleSmartBatteryPack) says {pack}: the row shows the number from AppleSmartBattery.",
-      "zh": "电池节点（AppleSmartBatteryPack）给出 {pack}：本行显示 AppleSmartBattery 的数字。",
-      "ar": "عقدة البطارية (AppleSmartBatteryPack) بتقول {pack}: والسطر بيعرض الرقم اللي في AppleSmartBattery.",
-      "es": "El nodo de la batería (AppleSmartBatteryPack) dice {pack}: la fila muestra el número de AppleSmartBattery.",
-      "pt": "O nó da bateria (AppleSmartBatteryPack) indica {pack}: a linha mostra o número de AppleSmartBattery.",
-      "vi": "Node pin (AppleSmartBatteryPack) ghi {pack}: dòng này hiện số từ AppleSmartBattery."
-    },
     "Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.": {
       "ru": "Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.",
       "en": "The number the phone itself gives: the same one Settings calls Maximum Capacity.",
@@ -21086,6 +21077,16 @@
       "es": "Ver el jailbreak requiere leer el sistema en el propio teléfono, y el programa no lo hace por el cable.",
       "pt": "Ver o jailbreak exige ler o sistema no próprio telefone, e o programa não o faz por cabo.",
       "vi": "Muốn thấy jailbreak phải đọc hệ thống trên chính điện thoại, và chương trình không làm việc đó qua cáp."
+    }
+,
+    "Узел AppleSmartBattery называет {entry}: в строке счётчик самой батареи.": {
+      "ru": "Узел AppleSmartBattery называет {entry}: в строке счётчик самой батареи.",
+      "en": "The AppleSmartBattery entry says {entry}: the row shows the battery's own counter.",
+      "zh": "AppleSmartBattery 节点给出 {entry}：本行显示电池自身的计数。",
+      "ar": "عقدة AppleSmartBattery بتقول {entry}: والسطر بيعرض عدّاد البطارية نفسها.",
+      "es": "El nodo AppleSmartBattery dice {entry}: la fila muestra el contador de la propia batería.",
+      "pt": "O nó AppleSmartBattery indica {entry}: a linha mostra o contador da própria bateria.",
+      "vi": "Node AppleSmartBattery ghi {entry}: dòng này hiện bộ đếm của chính pin."
     }
   }
 }

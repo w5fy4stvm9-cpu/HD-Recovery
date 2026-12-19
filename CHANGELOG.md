@@ -1,3 +1,44 @@
+## 1.23.9 - December 19, 2026
+
+The rows that pointed at a node now read it, and name the entry they read.
+
+Nine rows on the device details page answered with one sentence: the value lives in an
+IORegistry node this build does not read. That sentence was the program admitting it had not
+looked, and it was wrong in both directions: two of those values are not in a node at all, and
+several are published where the same relay can read them.
+
+- New: a probe that reads each entry once and answers every row that needs it. A row that read
+  a value now carries the entry and the key beside it, so a technician can open the same entry
+  himself; a row that read nothing names the entries it asked, which is a different sentence
+  from a row nobody asked.
+- Read now, each with its source: the NAND cell width (TLC) from ASPStorage
+  default-bits-per-cell, the partition scheme from PartitionType, the radio the phone is
+  registered on from ActiveWirelessTechnology, the IMSI from the phone's own carrier block, the
+  SIM tray constant, the telephony capability, the Wi-Fi module from the controller entry, and
+  the component serials the camera node publishes. A serial is taken only from a key that ends
+  the way the phone ends a serial key and names the part, so the IR camera and the dot
+  projector no longer compete for the same key.
+- Kept refused, with where the value actually lives: the Wi-Fi serial number is factory data on
+  the NAND, read with a programmer or from a dump. The row says that instead of claiming a node
+  it never asked, and the vibrator and cover codes name the entries that did not have them.
+- Fixed: the region row showed the region the phone was sold in. RegionInfo (VC/A) is the sales
+  region and the phone's own Locale (en_EG) is the region it is set to; each has its own row
+  with its own name.
+- Fixed: the hardware-version row showed the board's name. HardwareModel (D53gAP) is the board,
+  and the hardware version is the SoC's own chip id, which every other tool prints as the hex
+  CPID (8101 on this model). Two rows, two names.
+- New: three facts Apple publishes about the model rather than about this phone - screen size,
+  screen resolution and the release date - from a model table that carries the page each row
+  was read from. They are labelled as model facts. The manufacturing date stays refused: that
+  one is Apple's record for this serial.
+- Investigated, not tuned: the charge-cycle count and the battery's health. Two counters exist
+  on one phone - the entry's top level and the pack's own BatteryData - so both are read, and
+  when they disagree the row keeps the number it showed and names the other one. The phone's
+  own maximum-capacity percentage now has its own row beside the capacity ratio, which is what
+  two tools showing 100% and 91% on the same battery are actually reading.
+- Fixed: the jailbreak row said the same thing as a field the phone withholds. It says not
+  checked now and names the read that would settle it, and it never prints No.
+
 ## 1.23.8 - December 19, 2026
 
 The two numbers in the warning are labelled, not joined by an arrow.

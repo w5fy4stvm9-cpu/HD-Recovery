@@ -15,6 +15,7 @@ FIELDS = {
     'region': 'VC/A', 'locale': 'en_EG', 'timezone': 'Africa/Cairo',
     'wifi': 'FC:66:CF:18:66:B7', 'bluetooth': 'FC:66:CF:10:AD:63',
     'imei': '353045111597868', 'imei2': '353045112130651', 'baseband': '8.10.01',
+    'baseband_status': 'BBInfoAvailable', 'baseband_serial': 'ee16f6c9',
     'activation': 'Activated', 'sim1': 'physical', 'sim2': 'esim',
     'cpu': 'arm64', 'hardware': 'D53gAP', 'hardware_version': '8101',
     'storage_total': '64000000000', 'storage_free': '1060000000', 'battery': '82',
@@ -47,8 +48,8 @@ NODES = {
                  'reason': 'not_in_nodes', 'source': ''},
 }
 
-BATTERY = {'cycle_count': 132, 'cycle_count_pack': 125,
-           'cycle_source': 'AppleSmartBattery.CycleCount', 'design_capacity': 3254,
+BATTERY = {'cycle_count': 125, 'cycle_count_entry': 132,
+           'cycle_source': 'AppleSmartBatteryPack.BatteryData.CycleCount', 'design_capacity': 3254,
            'full_charge_capacity': 2960, 'capacity_ratio': 91, 'max_capacity_percent': 100}
 
 PARTS = {'battery': 'F8Y0095128LM6YMA6', 'display': 'LPT5N-2841', 'board': 'F3Y03660MK4P5577'}

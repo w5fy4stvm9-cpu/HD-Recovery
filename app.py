@@ -128,6 +128,7 @@ def battery_brief(root):
         'state': answer.get('state', 'empty'),
         'cycle_count': values.get('cycle_count'),
         'cycle_count_pack': values.get('cycle_count_pack'),
+        'cycle_count_entry': values.get('cycle_count_entry'),
         'design_capacity': values.get('design_capacity'),
         'full_charge_capacity': values.get('full_charge_capacity'),
         'capacity_ratio': values.get('capacity_ratio'),

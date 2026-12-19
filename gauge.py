@@ -363,9 +363,22 @@ def read(root):
         if pack_values is None:
             pack_values = read_pack()
         if pack_values.get('cycle_count') is not None:
-            values['cycle_count_pack'] = pack_values['cycle_count']
+            # The pack's counter is the battery's own: it is the cell's gauge, and it is the
+            # number the phone's own battery screen and every reference tool show. When the
+            # entry's top level says something else, that number keeps its own name instead of
+            # being averaged away, so the row can lead with the battery's count and still show
+            # what the other counter says.
+            pack_count = pack_values['cycle_count']
+            values['cycle_count_pack'] = pack_count
             sources['cycle_count_pack'] = PACK[0]
             keys['cycle_count_pack'] = (pack_values.get('keys') or {}).get('cycle_count', '')
+            if values.get('cycle_count') is not None and values['cycle_count'] != pack_count:
+                values['cycle_count_entry'] = values['cycle_count']
+                sources['cycle_count_entry'] = sources.get('cycle_count', '')
+                keys['cycle_count_entry'] = keys.get('cycle_count', '')
+                values['cycle_count'] = pack_count
+                sources['cycle_count'] = PACK[0]
+                keys['cycle_count'] = keys.get('cycle_count_pack', '')
             if PACK[0] not in answered:
                 answered.append(PACK[0])
     if not values:

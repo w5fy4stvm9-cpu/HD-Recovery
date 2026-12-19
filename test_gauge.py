@@ -186,9 +186,11 @@ class TheReadingOnIos27(unittest.TestCase):
         with patch.object(gauge, '_ask', side_effect=[(0, smart), (0, ''), (0, ''), (0, ''),
                                                       (0, pack)]):
             result = gauge.read('/engine')
-        self.assertEqual(result['values']['cycle_count'], 132)
+        self.assertEqual(result['values']['cycle_count'], 125)
         self.assertEqual(result['values']['cycle_count_pack'], 125)
-        self.assertEqual(result['sources']['cycle_count_pack'], 'entry:AppleSmartBatteryPack')
+        self.assertEqual(result['values']['cycle_count_entry'], 132)
+        self.assertEqual(result['sources']['cycle_count'], 'entry:AppleSmartBatteryPack')
+        self.assertEqual(result['sources']['cycle_count_entry'], 'entry:AppleSmartBattery')
 
     def test_the_pack_entry_is_asked_once_for_both_of_its_answers(self):
         asked = []
@@ -205,7 +207,7 @@ class TheReadingOnIos27(unittest.TestCase):
             result = gauge.read('/engine')
         self.assertEqual(asked.count('AppleSmartBatteryPack'), 1)
         self.assertEqual(result['values']['temperature'], 2410)
-        self.assertEqual(result['values']['cycle_count_pack'], 125)
+        self.assertEqual(result['values']['cycle_count'], 125)
 
     def test_the_fields_the_entry_did_not_carry_are_named_one_by_one(self):
         with patch.object(gauge, '_ask', return_value=(0, answer(IOS27_NO_MAH))):

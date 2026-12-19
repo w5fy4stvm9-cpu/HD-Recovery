@@ -7,7 +7,7 @@ set "PY="
 set "LOG=%CD%\build-exe.log"
 set "VENV=%CD%\.build-venv"
 set "EXE=%CD%\dist\HDRecovery.exe"
-echo HD Recovery 1.23.8 - Windows x64 build
+echo HD Recovery 1.23.9 - Windows x64 build
 where py >nul 2>nul
 if not errorlevel 1 (
   py -3.13 -c "import sys,struct; assert sys.platform=='win32' and struct.calcsize('P')==8" >nul 2>nul

@@ -47,8 +47,8 @@ NODES = {'storage_type': {'state': 'read', 'value': 'TLC', 'source': 'ASPStorage
          'vibrator': {'state': 'absent', 'value': '', 'source': '', 'tried': ['AppleH13CamIn'],
                       'reason': 'not_in_nodes'}}
 
-BATTERY = {'cycle_count': 132, 'cycle_count_pack': 125,
-           'cycle_source': 'AppleSmartBattery.CycleCount',
+BATTERY = {'cycle_count': 125, 'cycle_count_entry': 132,
+           'cycle_source': 'AppleSmartBatteryPack.BatteryData.CycleCount',
            'design_capacity': 3254, 'full_charge_capacity': 3003, 'capacity_ratio': 92,
            'max_capacity_percent': 100}
 
@@ -127,16 +127,16 @@ class TheModelFacts(unittest.TestCase):
 
 
 class TheBattery(unittest.TestCase):
-    def test_the_row_shows_the_count_it_always_showed_and_names_the_other_one(self):
+    def test_the_row_leads_with_the_batterys_own_counter_and_names_the_other(self):
         found = rows(page())['cycles']
-        self.assertEqual(found['value'], '132')
-        self.assertEqual(found['note'], details_note('Узел батареи'))
-        self.assertEqual(found['fields']['pack'], 125)
+        self.assertEqual(found['value'], '125')
+        self.assertEqual(found['note'], details.NOTES['cycles_entry'])
+        self.assertEqual(found['fields']['entry'], 132)
 
     def test_one_counter_keeps_the_row_plain(self):
-        found = rows(page(battery=dict(BATTERY, cycle_count_pack=132)))['cycles']
+        found = rows(page(battery={'cycle_count': 132, 'cycle_source': 'AppleSmartBattery.CycleCount'}))['cycles']
         self.assertEqual(found['value'], '132')
-        self.assertNotIn('pack', found['fields'])
+        self.assertNotIn('entry', found['fields'])
 
     def test_the_phones_own_health_percentage_has_its_own_row(self):
         found = rows(page())
@@ -149,13 +149,6 @@ class TheBattery(unittest.TestCase):
                                    'capacity_ratio': 92}))['battery_max']
         self.assertEqual(found['state'], 'refused')
         self.assertEqual(found['reason'], 'no_answer')
-
-
-def details_note(prefix):
-    for key in CATALOG:
-        if key.startswith(prefix):
-            return key
-    raise AssertionError(prefix)
 
 
 class TheEntryRows(unittest.TestCase):

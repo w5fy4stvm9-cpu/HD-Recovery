@@ -92,7 +92,7 @@ NOTES = {
     'model_announced': MODEL_AND_ANNOUNCED,
     'tried': TRIED_NOTE,
     'ratio': 'Отношение ёмкости полного заряда к проектной, а не то число, которое Apple называет Maximum Capacity.',
-    'cycles_pack': 'Узел батареи (AppleSmartBatteryPack) называет {pack}: в строке число из AppleSmartBattery.',
+    'cycles_entry': 'Узел AppleSmartBattery называет {entry}: в строке счётчик самой батареи.',
     'battery_max': 'Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.',
     'call_function': 'TelephonyCapability: телефон поддерживает сотовую связь. Это не значит, что сим-карта активна.',
     'jailbreak': 'Чтобы увидеть джейлбрейк, программе нужно прочитать систему на самом телефоне, а по кабелю она этого не делает.',
@@ -244,20 +244,22 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     # ---- battery
     rows = []
     cycles = b.get('cycle_count')
-    pack = b.get('cycle_count_pack')
+    entry = b.get('cycle_count_entry')
     note = b.get('cycle_source', '')
     fields = {}
-    # Two counters on one phone: the entry's top level and the pack's own BatteryData. When they
-    # disagree the row shows the number it has always shown and names the other one, because
-    # that disagreement is exactly what two tools quoting one battery look like.
-    if cycles is not None and pack is not None:
+    # Two counters on one phone: the pack's own BatteryData, which is the cell's gauge and what
+    # the phone's battery screen shows, and the entry's top level. The row leads with the
+    # battery's own count and names the other one, because a technician comparing this page
+    # with another tool needs to see that the two numbers exist, not just the one this program
+    # happened to read first.
+    if cycles is not None and entry is not None:
         try:
-            differs = int(pack) != int(cycles)
+            differs = int(entry) != int(cycles)
         except (TypeError, ValueError):
-            differs = str(pack) != str(cycles)
+            differs = str(entry) != str(cycles)
         if differs:
-            note = NOTES['cycles_pack']
-            fields = {'pack': pack}
+            note = NOTES['cycles_entry']
+            fields = {'entry': entry}
     rows.append(_row('cycles', 'Циклы заряда', '' if cycles is None else str(cycles),
                      'read' if cycles is not None else 'refused',
                      '' if cycles is not None else 'no_answer', note=note, fields=fields))
