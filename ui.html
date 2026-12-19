@@ -3164,7 +3164,7 @@ function renderEgyptCard(r){
         wrap.append(grid);box.append(wrap);
       }
       const why=document.createElement('p');why.textContent=T('Так выглядит замена платы: новый модем приносит новый IMEI, а серийный номер остаётся прежним.');box.append(why);
-      const days=document.createElement('p');days.textContent=T('У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если не зарегистрирует, в строке состояния появится «Нет сети».');box.append(days);
+      const days=document.createElement('p');days.textContent=T('У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если новый номер не зарегистрируют, линию отключают.');box.append(days);
       const source=document.createElement('p');source.className='small';
       source.append(document.createTextNode(T('Страница Apple об этом:')+' '));
       const link=document.createElement('a');link.href=r.apple;link.target='_blank';link.rel='noreferrer';link.dir='ltr';

@@ -231,10 +231,13 @@ def pre_intake(mdm=None, egypt=None):
         imei = _strip_cell('imei', STRIP_IMEI, 'Неизвестно', 'bad', STRIP_UNSAVED,
                            {'error': str(e.get('error') or '')[:120]}, 'egypt')
     elif changed:
+        # What the rule says, and only that: the line is cut after 90 days unless the new
+        # number is registered. What the handset's status bar shows when it is cut is not
+        # something this program has read anywhere, so it is not predicted here.
         imei = _strip_cell('imei', STRIP_IMEI, STRIP_MOVED, 'bad',
                            'У клиента 90 дней с момента активации египетской SIM на сети, чтобы '
-                           'зарегистрировать новый номер. Если не зарегистрирует, в строке '
-                           'состояния появится «Нет сети».', {}, 'egypt')
+                           'зарегистрировать новый номер. Если новый номер не зарегистрируют, '
+                           'линию отключают.', {}, 'egypt')
     elif status == 'registered':
         imei = _strip_cell('imei', STRIP_IMEI, 'Зарегистрирован', 'good',
                            'Ты поставил этот статус сам. Программа его не проверяла.', {}, 'egypt')

@@ -20797,14 +20797,14 @@
       "vi": "Đây là dấu hiệu của việc thay bo mạch: modem mới mang IMEI mới còn số sê-ri giữ nguyên.",
       "ru": "Так выглядит замена платы: новый модем приносит новый IMEI, а серийный номер остаётся прежним."
     },
-    "У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если не зарегистрирует, в строке состояния появится «Нет сети».": {
-      "en": "The customer has 90 days from the moment the Egyptian SIM is activated on the network to register the new number. If it is not registered, the status bar will show \"No Service\".",
-      "zh": "客户从埃及 SIM 卡在网络上激活起有 90 天登记新号码。未登记的话，状态栏会显示“无服务”。",
-      "ar": "العميل عنده 90 يوم من لحظة تفعيل شريحة مصرية على الشبكة يسجّل الرقم الجديد. ولو ما سجّلش، شريط الحالة هيقول «لا خدمة».",
-      "es": "El cliente tiene 90 días desde que la SIM egipcia se activa en la red para registrar el número nuevo. Si no lo registra, la barra de estado mostrará «Sin servicio».",
-      "pt": "O cliente tem 90 dias desde a ativação do SIM egípcio na rede para registar o número novo. Se não o registar, a barra de estado mostrará «Sem serviço».",
-      "vi": "Khách hàng có 90 ngày kể từ khi SIM Ai Cập được kích hoạt trên mạng để đăng ký số mới. Nếu không đăng ký, thanh trạng thái sẽ hiện “Không có dịch vụ”.",
-      "ru": "У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если не зарегистрирует, в строке состояния появится «Нет сети»."
+    "У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если новый номер не зарегистрируют, линию отключают.": {
+      "ru": "У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если новый номер не зарегистрируют, линию отключают.",
+      "en": "The customer has 90 days from the moment the Egyptian SIM is activated on the network to register the new number. If the new number is not registered, the line is cut.",
+      "zh": "从埃及 SIM 卡在网络激活起，客户有 90 天时间登记新号码。如果没有登记新号码，线路会被切断。",
+      "ar": "عند العميل 90 يوم من لحظة تفعيل شريحة مصرية على الشبكة عشان يسجّل الرقم الجديد. ولو الرقم الجديد ما اتسجّلش، الخط بيتقطع.",
+      "es": "El cliente tiene 90 días desde la activación de la SIM egipcia en la red para registrar el número nuevo. Si no se registra el número nuevo, se corta la línea.",
+      "pt": "O cliente tem 90 dias desde a ativação do SIM egípcio na rede para registar o número novo. Se o número novo não for registado, a linha é cortada.",
+      "vi": "Khách có 90 ngày kể từ khi SIM Ai Cập được kích hoạt trên mạng để đăng ký số mới. Nếu số mới không được đăng ký, đường dây sẽ bị cắt."
     },
     "Страница Apple об этом:": {
       "en": "Apple's page on it:",
