@@ -5010,6 +5010,34 @@
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
+  },
+  {
+   "code": "SDMVGKLK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [],
+   "notes": "Owner decision 2026-12-19: 128 GB, BGA315. Two independent teardowns read SDMVGKLK2 128G and his sheet records it at row 129 as 128G BGA315; the WD datasheet lists SDMVGJLK2-128G and SDSMGKLK2-128G, which confirms the family and the capacity and leaves the letter difference as a revision, not a different capacity.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A4V95947TA",
+   "vendor": "Kioxia",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [],
+   "notes": "From his NAND_Compatibility_Master sheet, row 225: capacity 256G, package BGA315 -S5E. Owner decision 2026-12-19: the package is the sheet's BGA315 -S5E rather than the program's general BGA315, so the answer carries the suffix the iPhone 14 and 15 generation needs. The K5A4V85947TA spelling was a misread of this code, an 8 where a 9 belongs, and is not a part.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
   }
  ],
  "parser_spec": {
@@ -5111,22 +5139,6 @@
    "code": "SDMVGJLKH",
    "why": "Owner decision 2026-12-19: this is a SanDisk S5E part whose capacity no public table establishes - probably 128G or 256G depending on the die count. It must not be filled in until someone reads the chip on a programmer. His sheet pairs it with SDSFGJLKH in one programmer row that records no capacity for either.",
    "confidence": "unverified"
-  },
-  {
-   "code": "K5A4CF0085TA",
-   "why": "From the video frame only; not found in any public source. Structure would parse as K | 5A4 | CF0085 | T | ... i.e. 256GB, but the 12-character length does not match the full 17-character marking and the last characters may be misread. Not usable as a verified answer.",
-   "would_be_gb": 256,
-   "confidence": "unverified"
-  },
-  {
-   "code": "K5A4V85947TA",
-   "why": "Same as above: parses to device code 5A4 (256GB) but unverified and probably truncated/misread.",
-   "would_be_gb": 256,
-   "confidence": "unverified"
-  },
-  {
-   "code": "TSB4232",
-   "why": "Appears as 320G and as 256G on different boards in the Mac list; no datasheet or parts listing found to settle it."
   },
   {
    "models_without_a_published_code": [
