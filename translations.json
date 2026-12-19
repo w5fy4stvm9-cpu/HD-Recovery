@@ -21165,6 +21165,132 @@
       "es": "el teléfono no respondió a ninguna solicitud",
       "pt": "o telefone não respondeu a nenhum pedido",
       "vi": "điện thoại không trả lời yêu cầu nào"
+    },
+    "MDM и управление": {
+      "ru": "MDM и управление",
+      "en": "MDM and management",
+      "zh": "MDM 与设备管理",
+      "ar": "MDM وإدارة الجهاز",
+      "es": "MDM y gestión",
+      "pt": "MDM e gestão",
+      "vi": "MDM và quản lý"
+    },
+    "Наблюдение (supervised)": {
+      "ru": "Наблюдение (supervised)",
+      "en": "Supervision",
+      "zh": "监管（supervised）",
+      "ar": "الرقابة (supervised)",
+      "es": "Supervisión",
+      "pt": "Supervisão",
+      "vi": "Giám sát (supervised)"
+    },
+    "Регистрация в MDM": {
+      "ru": "Регистрация в MDM",
+      "en": "Enrolled in MDM",
+      "zh": "已注册 MDM",
+      "ar": "مسجّل في MDM",
+      "es": "Inscrito en MDM",
+      "pt": "Inscrito em MDM",
+      "vi": "Đã đăng ký MDM"
+    },
+    "Идентификатор регистрации": {
+      "ru": "Идентификатор регистрации",
+      "en": "Enrollment ID",
+      "zh": "注册标识符",
+      "ar": "معرّف التسجيل",
+      "es": "Identificador de inscripción",
+      "pt": "Identificador de inscrição",
+      "vi": "Mã đăng ký"
+    },
+    "Организация": {
+      "ru": "Организация",
+      "en": "Organization",
+      "zh": "组织",
+      "ar": "المؤسسة",
+      "es": "Organización",
+      "pt": "Organização",
+      "vi": "Tổ chức"
+    },
+    "Идентификатор организации": {
+      "ru": "Идентификатор организации",
+      "en": "Organization ID",
+      "zh": "组织标识符",
+      "ar": "معرّف المؤسسة",
+      "es": "Identificador de la organización",
+      "pt": "Identificador da organização",
+      "vi": "Mã tổ chức"
+    },
+    "Строка для клиента": {
+      "ru": "Строка для клиента",
+      "en": "Line for the customer",
+      "zh": "给客户的一句话",
+      "ar": "سطر للعميل",
+      "es": "Línea para el cliente",
+      "pt": "Linha para o cliente",
+      "vi": "Câu cho khách"
+    },
+    "Телефон не ответил на этот запрос по кабелю.": {
+      "ru": "Телефон не ответил на этот запрос по кабелю.",
+      "en": "The phone did not answer this request over the cable.",
+      "zh": "手机没有通过数据线回应这个请求。",
+      "ar": "التليفون ما ردّش على الطلب ده عبر الكابل.",
+      "es": "El teléfono no respondió a esta solicitud por el cable.",
+      "pt": "O telefone não respondeu a este pedido pelo cabo.",
+      "vi": "Điện thoại không trả lời yêu cầu này qua cáp."
+    },
+    "Профиль управления и организация живут в списке профилей на самом телефоне: Настройки → Основные → VPN и управление устройством. По кабелю эта сборка список профилей не читает.": {
+      "ru": "Профиль управления и организация живут в списке профилей на самом телефоне: Настройки → Основные → VPN и управление устройством. По кабелю эта сборка список профилей не читает.",
+      "en": "The management profile and the organization live in the profile list on the phone: Settings → General → VPN & Device Management. Over the cable this build does not read the profile list.",
+      "zh": "管理描述文件和组织在手机上的描述文件列表里：设置 → 通用 → VPN 与设备管理。通过数据线，本版本不读取描述文件列表。",
+      "ar": "بروفايل الإدارة والمؤسسة موجودين في ليستة البروفايلات على التليفون نفسه: الإعدادات → عام → VPN وإدارة الجهاز. وعن طريق الكابل النسخة دي ما بتقراش ليستة البروفايلات.",
+      "es": "El perfil de gestión y la organización están en la lista de perfiles del propio teléfono: Ajustes → General → VPN y gestión de dispositivos. Por cable, esta versión no lee la lista de perfiles.",
+      "pt": "O perfil de gestão e a organização estão na lista de perfis do próprio telefone: Definições → Geral → VPN e gestão de dispositivos. Por cabo, esta versão não lê a lista de perfis.",
+      "vi": "Hồ sơ quản lý và tổ chức nằm trong danh sách hồ sơ trên chính điện thoại: Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị. Qua cáp, bản dựng này không đọc danh sách hồ sơ."
+    },
+    "Устройство под наблюдением организации {org}. Снять управление может только она — через Apple Business Manager. Другого пути нет.": {
+      "ru": "Устройство под наблюдением организации {org}. Снять управление может только она — через Apple Business Manager. Другого пути нет.",
+      "en": "This device is supervised by {org}. Only they can release it, through Apple Business Manager. There is no other route.",
+      "zh": "此设备由 {org} 监管。只有该组织可以通过 Apple Business Manager 释放设备，没有别的途径。",
+      "ar": "الجهاز تحت رقابة {org}. ما فيش غيرهم يقدر يفكّ الإدارة، عن طريق Apple Business Manager. ومفيش طريق تاني.",
+      "es": "Este dispositivo está supervisado por {org}. Solo esa organización puede liberarlo, mediante Apple Business Manager. No hay otra vía.",
+      "pt": "Este dispositivo está sob supervisão de {org}. Só essa organização o pode libertar, através do Apple Business Manager. Não há outra via.",
+      "vi": "Thiết bị này do {org} giám sát. Chỉ tổ chức đó có thể gỡ quản lý, qua Apple Business Manager. Không có cách nào khác."
+    },
+    "Устройство под наблюдением (supervised). Организация указана в профиле управления на самом телефоне. Снять управление может только организация — через Apple Business Manager.": {
+      "ru": "Устройство под наблюдением (supervised). Организация указана в профиле управления на самом телефоне. Снять управление может только организация — через Apple Business Manager.",
+      "en": "This device is supervised. The organization is named in the management profile on the phone itself. Only that organization can release it, through Apple Business Manager.",
+      "zh": "此设备处于监管状态。组织名称写在手机上的管理描述文件里。只有该组织可以通过 Apple Business Manager 释放设备。",
+      "ar": "الجهاز تحت الرقابة (supervised). اسم المؤسسة مكتوب في بروفايل الإدارة على التليفون نفسه. وما فيش غير المؤسسة تقدر تفكّ الإدارة، عن طريق Apple Business Manager.",
+      "es": "Este dispositivo está supervisado. La organización figura en el perfil de gestión del propio teléfono. Solo esa organización puede liberarlo, mediante Apple Business Manager.",
+      "pt": "Este dispositivo está sob supervisão. A organização está indicada no perfil de gestão do próprio telefone. Só essa organização o pode libertar, através do Apple Business Manager.",
+      "vi": "Thiết bị này đang bị giám sát. Tổ chức được ghi trong hồ sơ quản lý trên chính điện thoại. Chỉ tổ chức đó có thể gỡ quản lý, qua Apple Business Manager."
+    },
+    "По ответу телефона наблюдения нет. Профиль управления по кабелю не читается — посмотрите Настройки → Основные → VPN и управление устройством. Если профиль там есть, снять его может только организация — через Apple Business Manager.": {
+      "ru": "По ответу телефона наблюдения нет. Профиль управления по кабелю не читается — посмотрите Настройки → Основные → VPN и управление устройством. Если профиль там есть, снять его может только организация — через Apple Business Manager.",
+      "en": "The phone answers that it is not supervised. The management profile cannot be read over the cable, so check Settings → General → VPN & Device Management. If a profile is there, only the organization can release the device, through Apple Business Manager.",
+      "zh": "手机的答复是未受监管。管理描述文件无法通过数据线读取，请看 设置 → 通用 → VPN 与设备管理。如果那里有描述文件，只有组织能通过 Apple Business Manager 释放设备。",
+      "ar": "التليفون بيقول إنه مش تحت الرقابة. وبروفايل الإدارة ما بيتقراش عن طريق الكابل، فبصّ في الإعدادات → عام → VPN وإدارة الجهاز. ولو فيه بروفايل هناك، ما فيش غير المؤسسة تقدر تفكّه عن طريق Apple Business Manager.",
+      "es": "El teléfono responde que no está supervisado. El perfil de gestión no se puede leer por cable, así que mire Ajustes → General → VPN y gestión de dispositivos. Si hay un perfil, solo la organización puede liberar el dispositivo, mediante Apple Business Manager.",
+      "pt": "O telefone responde que não está sob supervisão. O perfil de gestão não se lê por cabo, por isso veja Definições → Geral → VPN e gestão de dispositivos. Se houver um perfil, só a organização pode libertar o dispositivo, através do Apple Business Manager.",
+      "vi": "Điện thoại trả lời là không bị giám sát. Hồ sơ quản lý không đọc được qua cáp, nên xem Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị. Nếu có hồ sơ ở đó, chỉ tổ chức mới gỡ được, qua Apple Business Manager."
+    },
+    "Наблюдение прочитать не удалось, поэтому строка ничего не утверждает. Профиль управления видно на самом телефоне: Настройки → Основные → VPN и управление устройством.": {
+      "ru": "Наблюдение прочитать не удалось, поэтому строка ничего не утверждает. Профиль управления видно на самом телефоне: Настройки → Основные → VPN и управление устройством.",
+      "en": "Supervision could not be read, so this line claims nothing. The management profile is visible on the phone: Settings → General → VPN & Device Management.",
+      "zh": "无法读取监管状态，所以这句话不做任何断言。管理描述文件在手机上看：设置 → 通用 → VPN 与设备管理。",
+      "ar": "ما قدرناش نقرا حالة الرقابة، فالسطر ده ما بيأكدش حاجة. بروفايل الإدارة بيبان على التليفون نفسه: الإعدادات → عام → VPN وإدارة الجهاز.",
+      "es": "No se pudo leer la supervisión, así que esta línea no afirma nada. El perfil de gestión se ve en el teléfono: Ajustes → General → VPN y gestión de dispositivos.",
+      "pt": "Não foi possível ler a supervisão, por isso esta linha não afirma nada. O perfil de gestão vê-se no telefone: Definições → Geral → VPN e gestão de dispositivos.",
+      "vi": "Không đọc được trạng thái giám sát, nên dòng này không khẳng định gì. Hồ sơ quản lý xem trên điện thoại: Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị."
+    },
+    "Список профилей на самом телефоне; по кабелю эта сборка его не читает.": {
+      "ru": "Список профилей на самом телефоне; по кабелю эта сборка его не читает.",
+      "en": "The profile list is on the phone; over the cable this build does not read it.",
+      "zh": "描述文件列表在手机上；通过数据线，本版本不读取它。",
+      "ar": "ليستة البروفايلات على التليفون نفسه؛ وعن طريق الكابل النسخة دي ما بتقراهاش.",
+      "es": "La lista de perfiles está en el teléfono; por cable, esta versión no la lee.",
+      "pt": "A lista de perfis está no telefone; por cabo, esta versão não a lê.",
+      "vi": "Danh sách hồ sơ nằm trên điện thoại; qua cáp, bản dựng này không đọc nó."
     }
   }
 }

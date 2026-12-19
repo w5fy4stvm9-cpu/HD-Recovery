@@ -625,7 +625,7 @@ html[dir=rtl] .power-line b,html[dir=rtl] .fact-v{text-align:left}
 .detail-row{display:contents}
 .detail-row>span{padding:7px 14px;border-top:1px solid #eef4fa;font-size:13px;display:flex;align-items:center;gap:6px}
 .detail-row>span.detail-k{color:#5b7186}
-.detail-row>span.detail-v{color:#12263a;font-weight:600;word-break:break-all;flex-wrap:wrap}
+.detail-row>span.detail-v{color:#12263a;font-weight:600;overflow-wrap:anywhere;flex-wrap:wrap}
 .detail-row>span.detail-v.closed{color:#8a6a2f;font-weight:400;font-size:12px}
 .detail-row>span.detail-note{grid-column:2;color:#7b8ea0;font-size:12px;padding-top:0;border-top:0}
 /* The note lives inside the value cell, so the rule above cannot reach it: it is a block of
@@ -642,6 +642,7 @@ html[data-theme=light] .detail-v .detail-note{color:#5d7d97}
 .detail-group[data-tone="radio"]>h3{background:#0f8f96}
 .detail-group[data-tone="compute"]>h3{background:#5b6bd6}
 .detail-group[data-tone="parts"]>h3{background:#a03f7a}
+.detail-group[data-tone="mdm"]>h3{background:#37506b}
 .detail-group[data-tone="egypt"]>h3{background:#17795b}
 /* The one row on the page that is a warning rather than a reading: it is drawn in the
    amber the rest of the program uses for a phone that will stop working, and it sits above
@@ -3025,7 +3026,7 @@ function detailRow(row,reasons){
   if(read){
     /* A status word is translated; a name, a serial or a constant the phone printed stays
        exactly as the phone printed it. */
-    const b=document.createElement('bdi');b.dir='ltr';b.textContent=row.translate?T(row.value):row.value;v.append(b);
+    const b=document.createElement('bdi');b.dir='ltr';b.textContent=row.translate?fillKey(row.value,row.fields||{}):row.value;v.append(b);
     if(row.key==='ecid'&&/^\d{1,20}$/.test(row.value)){
       const hex='0x'+BigInt(row.value).toString(16).toUpperCase().padStart(16,'0');
       const alt=document.createElement('bdi');alt.dir='ltr';alt.className='small';alt.style.fontWeight='400';alt.textContent='  '+hex;v.append(alt)}
@@ -3068,7 +3069,7 @@ function renderDetailsPage(r){
     const head=document.createElement('h3');
     const title=document.createElement('span');title.textContent=T(group.title);
     const mark=document.createElement('small');
-    const read=(group.rows||[]).filter(row=>row.state==='read').length;
+    const read=(group.rows||[]).filter(row=>row.state==='read'&&!row.written).length;
     /* In words, not a slash: a slash between two numbers reads in either direction in an RTL
        page, and a bare "13 / 12" said the numerator was larger than the total. */
     mark.textContent=T('Прочитано {read} из {total}').replace('{read}',String(read)).replace('{total}',String((group.rows||[]).length));

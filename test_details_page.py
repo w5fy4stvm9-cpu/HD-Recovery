@@ -56,9 +56,28 @@ PARTS = {'front_ir': '', 'battery': 'F8Y0095128LM6YMA6', 'display': 'LPT5N-2841'
          'board': 'F3Y03660MK4P5577'}
 
 
+# The management answer: a supervised phone whose organization is not on the cable, and the
+# same phone when the cloud configuration does carry it. Detection, never a change.
+MDM = {'supervised': {'state': 'read', 'value': 'true',
+                      'source': 'lockdown/com.apple.mobile.chaperone/DeviceIsChaperoned'},
+       'organization': {'state': 'absent', 'value': '',
+                        'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails'},
+       'organization_id': {'state': 'absent', 'value': '',
+                           'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails'},
+       'enrollment_id': {'state': 'absent', 'value': '', 'source': 'lockdown/com.apple.mgmt.ExternalId'}}
+
+MDM_ORG = {'supervised': {'state': 'read', 'value': 'true',
+                          'source': 'lockdown/com.apple.mobile.chaperone/DeviceIsChaperoned'},
+           'organization': {'state': 'read', 'value': 'Acme Manufacturing',
+                            'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails/OrganizationName'},
+           'organization_id': {'state': 'read', 'value': 'A1B2C3D4',
+                               'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails/OrganizationUUID'},
+           'enrollment_id': {'state': 'read', 'value': 'E-9F3A21',
+                             'source': 'lockdown/com.apple.mgmt.ExternalId/ExternalId'}}
+
 def page(**overrides):
     arguments = dict(fields=FIELDS, model_name='iPhone 12', chip='A14', battery=BATTERY,
-                     parts=PARTS, udid='00008101-000A1B2C3D4E5F6G', nodes=NODES)
+                     parts=PARTS, udid='00008101-000A1B2C3D4E5F6G', nodes=NODES, mdm=MDM)
     arguments.update(overrides)
     return details.build(**arguments)
 
@@ -240,3 +259,99 @@ class TheCatalogue(unittest.TestCase):
         empty = {'state': 'absent', 'value': '', 'source': '', 'tried': [], 'reason': 'no_entry'}
         self.assert_in_catalogue(page(fields={}, model_name='', chip='', battery={}, parts={},
                                       nodes={key: empty for key in NODES}, udid=''))
+
+class TheManagementCard(unittest.TestCase):
+    """Detection and evidence: the phone's own answer, or the place the answer lives."""
+
+    def test_it_is_its_own_group_at_the_end_of_the_page(self):
+        built = page()
+        self.assertEqual(built['groups'][-1]['id'], 'mdm')
+        self.assertEqual([group['id'] for group in built['groups']].count('mdm'), 1)
+
+    def test_a_supervised_phone_says_yes_and_names_the_query(self):
+        row = rows(page())['mdm_supervised']
+        self.assertEqual(row['state'], 'read')
+        self.assertEqual(row['value'], 'Да')
+        self.assertTrue(row['translate'])
+        self.assertEqual(row['note'],
+                         'lockdown/com.apple.mobile.chaperone/DeviceIsChaperoned')
+
+    def test_a_phone_that_is_not_supervised_says_no_from_its_own_answer(self):
+        built = page(mdm={'supervised': {'state': 'read', 'value': 'false',
+                                        'source': 'lockdown/com.apple.mobile.chaperone/DeviceIsChaperoned'}})
+        row = rows(built)['mdm_supervised']
+        self.assertEqual(row['state'], 'read')
+        self.assertEqual(row['value'], 'Нет')
+
+    def test_a_failed_call_is_not_turned_into_a_no(self):
+        built = page(mdm={'supervised': {'state': 'failed', 'value': '',
+                                        'source': 'lockdown/com.apple.mobile.chaperone',
+                                        'detail': 'ERROR: no answer'}})
+        row = rows(built)['mdm_supervised']
+        self.assertEqual(row['state'], 'refused')
+        self.assertEqual(row['reason'], 'cable_error')
+
+    def test_the_organization_says_where_it_lives_when_the_cable_cannot_carry_it(self):
+        built = page()
+        row = rows(built)['mdm_organization']
+        self.assertEqual(row['state'], 'refused')
+        self.assertEqual(row['reason'], 'device_profiles')
+        # The row read first carries the place to look; the rows under it keep the short reason.
+        self.assertEqual(rows(built)['mdm_enrolled']['reason'], 'device_profiles_where')
+        self.assertIn('VPN', built['reasons']['device_profiles_where'])
+
+    def test_the_organization_fills_from_the_cloud_configuration_when_it_answers(self):
+        row = rows(page(mdm=MDM_ORG))['mdm_organization']
+        self.assertEqual(row['state'], 'read')
+        self.assertEqual(row['value'], 'Acme Manufacturing')
+        self.assertIn('CloudConfigurationDetails/OrganizationName', row['note'])
+
+    def test_the_enrollment_id_is_copyable_when_the_phone_carries_it(self):
+        row = rows(page(mdm=MDM_ORG))['mdm_enrollment_id']
+        self.assertEqual(row['state'], 'read')
+        self.assertEqual(row['value'], 'E-9F3A21')
+        self.assertTrue(row['copy'])
+
+    def test_no_enrollment_id_does_not_become_no_enrollment(self):
+        built = page()
+        self.assertEqual(rows(built)['mdm_enrolled']['state'], 'refused')
+        self.assertEqual(rows(built)['mdm_enrolled']['reason'], 'device_profiles_where')
+        self.assertEqual(rows(built)['mdm_enrollment_id']['reason'], 'device_profiles')
+
+    def test_the_customer_line_names_the_organization_when_it_is_known(self):
+        row = rows(page(mdm=MDM_ORG))['mdm_summary']
+        self.assertEqual(row['state'], 'read')
+        self.assertIn('{org}', row['value'])
+        self.assertEqual(row['fields']['org'], 'Acme Manufacturing')
+        self.assertTrue(row['translate'])
+
+    def test_the_customer_line_names_the_only_route_when_the_organization_is_not_known(self):
+        row = rows(page())['mdm_summary']
+        self.assertIn('Apple Business Manager', row['value'])
+        self.assertEqual(row['fields'], {})
+
+    def test_an_unreadable_answer_claims_nothing(self):
+        built = page(mdm={'supervised': {'state': 'failed', 'value': '', 'source': ''}})
+        row = rows(built)['mdm_summary']
+        self.assertIn('ничего не утверждает', row['value'])
+        self.assertNotIn('{org}', row['value'])
+
+    def test_every_management_row_keeps_its_place_on_an_empty_page(self):
+        built = page(mdm={})
+        keys = [row['key'] for group in built['groups'] if group['id'] == 'mdm'
+                for row in group['rows']]
+        self.assertEqual(keys, ['mdm_supervised', 'mdm_enrolled', 'mdm_enrollment_id',
+                                'mdm_organization', 'mdm_organization_id', 'mdm_summary'])
+        for row in rows(built).values():
+            if row['key'].startswith('mdm_') and row['key'] != 'mdm_summary':
+                self.assertEqual(row['state'], 'refused', row['key'])
+
+    def test_the_group_count_stays_a_count_of_facts_read(self):
+        # The sentence for the customer is written from what was read; counting it as a fact
+        # read would make a failed read look like one row that answered.
+        built = page(mdm={'supervised': {'state': 'failed', 'value': '', 'source': ''}})
+        self.assertTrue(rows(built)['mdm_summary']['written'])
+        read = [row for group in built['groups'] for row in group['rows']
+                if row['state'] == 'read' and not row.get('written')]
+        self.assertEqual(built['counts']['read'], len(read))
+

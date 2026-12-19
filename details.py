@@ -45,6 +45,7 @@ GROUPS = (
     ('radio', 'Радио'),
     ('compute', 'Процессор и накопитель'),
     ('parts', 'Детали'),
+    ('mdm', 'MDM и управление'),
 )
 
 # The reasons, as catalogue keys.
@@ -57,6 +58,14 @@ REASONS = {
     'not_checked': 'Не проверено.',
     'mg_closed': 'MobileGestalt закрыт с iOS 17.4.',
     'no_answer': 'Источник ответил без этого ключа.',
+    'cable_error': 'Телефон не ответил на этот запрос по кабелю.',
+    # Two sentences, because four identical paragraphs under one another is a card that looks
+    # broken: the row a technician reads first says where the answer lives, and the rows under
+    # it say the short reason.
+    'device_profiles_where': 'Профиль управления и организация живут в списке профилей на самом '
+                             'телефоне: Настройки → Основные → VPN и управление устройством. По '
+                             'кабелю эта сборка список профилей не читает.',
+    'device_profiles': 'Список профилей на самом телефоне; по кабелю эта сборка его не читает.',
 }
 
 # The activation states the phone answers with, as catalogue keys. A phone that answers
@@ -96,14 +105,23 @@ NOTES = {
     'battery_max': 'Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.',
     'call_function': 'TelephonyCapability: телефон поддерживает сотовую связь. Это не значит, что сим-карта активна.',
     'jailbreak': 'Чтобы увидеть джейлбрейк, программе нужно прочитать систему на самом телефоне, а по кабелю она этого не делает.',
+    # The MDM card's one sentence for the customer. It names the only route there is - the
+    # organization releases the device in Apple Business Manager - and nothing else, because
+    # this page detects management and never removes it.
+    'mdm_summary_org': 'Устройство под наблюдением организации {org}. Снять управление может только она — через Apple Business Manager. Другого пути нет.',
+    'mdm_summary_supervised': 'Устройство под наблюдением (supervised). Организация указана в профиле управления на самом телефоне. Снять управление может только организация — через Apple Business Manager.',
+    'mdm_summary_clear': 'По ответу телефона наблюдения нет. Профиль управления по кабелю не читается — посмотрите Настройки → Основные → VPN и управление устройством. Если профиль там есть, снять его может только организация — через Apple Business Manager.',
+    'mdm_summary_unknown': 'Наблюдение прочитать не удалось, поэтому строка ничего не утверждает. Профиль управления видно на самом телефоне: Настройки → Основные → VPN и управление устройством.',
 }
 
 
 def _row(key, label, value='', state='read', reason='', note='', copy=True, translate=False,
-         fields=None):
+         fields=None, written=False):
+    # `written` marks a line this page composes from what it read - the sentence for the
+    # customer - so the group's count stays a count of facts read from the phone.
     return {'key': key, 'label': label, 'value': str(value or '').strip(),
             'state': state, 'reason': reason, 'note': note, 'copy': copy,
-            'translate': bool(translate), 'fields': dict(fields or {})}
+            'translate': bool(translate), 'fields': dict(fields or {}), 'written': bool(written)}
 
 
 def _empty(key, label, reason, note='', fields=None):
@@ -161,7 +179,8 @@ def _fact_row(key, label, value, product, announced=''):
                 fields={'model': product or '—'})
 
 
-def build(fields=None, model_name='', chip='', battery=None, parts=None, udid='', nodes=None):
+def build(fields=None, model_name='', chip='', battery=None, parts=None, udid='', nodes=None,
+          mdm=None):
     """The page: eight groups, every row present, each with a value or its reason.
 
     Every argument is an answer that was actually read. Nothing here invents a value: a row
@@ -391,8 +410,61 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      'read' if p.get('display') else 'refused', '' if p.get('display') else 'no_answer'))
     group('parts', rows)
 
+    # ---- MDM and management. Detection and evidence only: every row here is something the
+    # phone answered, and the card never removes, defeats or works around an enrollment. The
+    # one sentence for the customer names the only route there is - the organization releases
+    # the device in Apple Business Manager - and stops there.
+    m = dict(mdm or {})
+    sup = dict(m.get('supervised') or {})
+    org = dict(m.get('organization') or {})
+    orgid = dict(m.get('organization_id') or {})
+    enrol = dict(m.get('enrollment_id') or {})
+    rows = []
+    if sup.get('state') == 'read':
+        rows.append(_row('mdm_supervised', 'Наблюдение (supervised)',
+                         'Да' if sup.get('value') == 'true' else 'Нет', 'read', '',
+                         note=sup.get('source', ''), translate=True))
+    else:
+        rows.append(_empty('mdm_supervised', 'Наблюдение (supervised)',
+                           'cable_error' if sup.get('state') == 'failed' else 'no_answer',
+                           note=sup.get('source', '')))
+    if enrol.get('state') == 'read':
+        rows.append(_row('mdm_enrolled', 'Регистрация в MDM', 'Да', 'read', '',
+                         note=enrol.get('source', ''), translate=True))
+        rows.append(_row('mdm_enrollment_id', 'Идентификатор регистрации', enrol.get('value', ''),
+                         'read', '', note=enrol.get('source', '')))
+    else:
+        # No enrollment id on the phone is not "not enrolled": a management profile can be
+        # installed without one, and the profile list is the answer this build cannot read.
+        rows.append(_empty('mdm_enrolled', 'Регистрация в MDM', 'device_profiles_where'))
+        rows.append(_empty('mdm_enrollment_id', 'Идентификатор регистрации', 'device_profiles'))
+    if org.get('state') == 'read':
+        rows.append(_row('mdm_organization', 'Организация', org.get('value', ''), 'read', '',
+                         note=org.get('source', '')))
+    else:
+        rows.append(_empty('mdm_organization', 'Организация', 'device_profiles'))
+    if orgid.get('state') == 'read':
+        rows.append(_row('mdm_organization_id', 'Идентификатор организации', orgid.get('value', ''),
+                         'read', '', note=orgid.get('source', '')))
+    else:
+        rows.append(_empty('mdm_organization_id', 'Идентификатор организации', 'device_profiles'))
+    if sup.get('state') == 'read' and sup.get('value') == 'true':
+        if org.get('state') == 'read':
+            summary, summary_fields = NOTES['mdm_summary_org'], {'org': org.get('value', '')}
+        else:
+            summary, summary_fields = NOTES['mdm_summary_supervised'], {}
+    elif sup.get('state') == 'read':
+        summary, summary_fields = NOTES['mdm_summary_clear'], {}
+    else:
+        summary, summary_fields = NOTES['mdm_summary_unknown'], {}
+    rows.append(_row('mdm_summary', 'Строка для клиента', summary, 'read', '',
+                     translate=True, fields=summary_fields, written=True))
+    group('mdm', rows)
+
     counts = {'read': 0, 'refused': 0}
     for block in out:
         for row in block['rows']:
+            if row.get('written'):
+                continue
             counts['read' if row['state'] == 'read' else 'refused'] += 1
     return {'groups': out, 'reasons': dict(REASONS), 'counts': counts}

@@ -19,6 +19,7 @@ import logcheck
 import bootlog
 import diagnostics
 import gauge
+import mdm
 import iornodes
 import nodefields
 import flashfix
@@ -1524,8 +1525,17 @@ class Studio:
                 cached_board = ''
             if re.fullmatch(r'[A-Z0-9]{8,20}', cached_board or ''):
                 parts['board'] = cached_board
+        # Management, read the same way: three lockdown domains, and a row that says where the
+        # answer lives when the phone does not carry it. Detection only - nothing here changes
+        # the phone.
+        try:
+            management = mdm.read(root, udid)
+        except Exception as error:  # noqa: BLE001 - a failed read leaves its rows refused
+            management = {}
+            self._write(str(error)[:200], 'warn')
         return details.build(fields=fields, model_name=cached.get('model_name') or devicenames.marketing_name(fields.get('product', '')),
-                             chip=chip, battery=battery, parts=parts, udid=udid, nodes=nodes)
+                             chip=chip, battery=battery, parts=parts, udid=udid, nodes=nodes,
+                             mdm=management)
 
     def egypt_card(self):
         """The registration card for the phone on the bench.

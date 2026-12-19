@@ -54,3 +54,22 @@ BATTERY = {'cycle_count': 125, 'cycle_count_entry': 132,
 
 PARTS = {'battery': 'F8Y0095128LM6YMA6', 'display': 'LPT5N-2841', 'board': 'F3Y03660MK4P5577'}
 
+# The management answer: a supervised phone whose organization is not on the cable, and the
+# same phone when the cloud configuration does carry it. Detection, never a change.
+MDM = {'supervised': {'state': 'read', 'value': 'true',
+                      'source': 'lockdown/com.apple.mobile.chaperone/DeviceIsChaperoned'},
+       'organization': {'state': 'absent', 'value': '',
+                        'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails'},
+       'organization_id': {'state': 'absent', 'value': '',
+                           'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails'},
+       'enrollment_id': {'state': 'absent', 'value': '', 'source': 'lockdown/com.apple.mgmt.ExternalId'}}
+
+MDM_ORG = {'supervised': {'state': 'read', 'value': 'true',
+                          'source': 'lockdown/com.apple.mobile.chaperone/DeviceIsChaperoned'},
+           'organization': {'state': 'read', 'value': 'Acme Manufacturing',
+                            'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails/OrganizationName'},
+           'organization_id': {'state': 'read', 'value': 'A1B2C3D4',
+                               'source': 'lockdown/com.apple.mobile.cloud_configuration/CloudConfigurationDetails/OrganizationUUID'},
+           'enrollment_id': {'state': 'read', 'value': 'E-9F3A21',
+                             'source': 'lockdown/com.apple.mgmt.ExternalId/ExternalId'}}
+
