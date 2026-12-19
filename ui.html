@@ -625,7 +625,7 @@ html[dir=rtl] .power-line b,html[dir=rtl] .fact-v{text-align:left}
 .detail-row{display:contents}
 .detail-row>span{padding:7px 14px;border-top:1px solid #eef4fa;font-size:13px;display:flex;align-items:center;gap:6px}
 .detail-row>span.detail-k{color:#5b7186}
-.detail-row>span.detail-v{color:#12263a;font-weight:600;word-break:break-all}
+.detail-row>span.detail-v{color:#12263a;font-weight:600;word-break:break-all;flex-wrap:wrap}
 .detail-row>span.detail-v.closed{color:#8a6a2f;font-weight:400;font-size:12px}
 .detail-row>span.detail-note{grid-column:2;color:#7b8ea0;font-size:12px;padding-top:0;border-top:0}
 .detail-copy{border:0;background:transparent;cursor:pointer;font-size:14px;color:#2f7fd1}
@@ -2961,18 +2961,23 @@ function renderDetailsPage(r){
       }else{
         v.classList.add('closed');v.textContent=T(reasons[row.reason]||row.reason||'');
       }
-      const copy=document.createElement('button');copy.className='detail-copy';copy.type='button';copy.textContent='⧉';
-      copy.title=T('Скопировать значение');
-      copy.onclick=async()=>{const ok=await copyPlain(row.value||'');copy.textContent=ok?'✓':'⧉';setTimeout(()=>{copy.textContent='⧉'},900)};
-      copy.disabled=!(row.state==='read'&&row.value);
-      /* A row with no value has nothing to copy, and an icon that is only disabled still draws:
-         it is emptied as well as hidden, so a refused row carries no copy button at all. */
-      if(copy.disabled){copy.style.display='none';copy.textContent='';copy.tabIndex=-1}
-      line.append(k,v,copy);rows.append(line);
+      /* Every row fills the same three cells. A refused row puts an empty span where the copy
+         button would be: removing the button instead shifted every row after it one column to
+         the left, which is what squeezed the labels into a sliver. */
+      if(row.state==='read'&&row.value){
+        const copy=document.createElement('button');copy.className='detail-copy';copy.type='button';copy.textContent='⧉';
+        copy.title=T('Скопировать значение');
+        copy.onclick=async()=>{const ok=await copyPlain(row.value||'');copy.textContent=ok?'✓':'⧉';setTimeout(()=>{copy.textContent='⧉'},900)};
+        line.append(k,v,copy);
+      }else{
+        line.append(k,v,document.createElement('span'));
+      }
+      rows.append(line);
+      /* The note stays inside the value cell. As a cell of its own it claimed a grid column, and
+         every row after the first one with a note shifted a column to the left. */
       if(row.note&&row.state==='read'&&row.key!=='firmware'&&row.key!=='ecid'){
-        /* A note is either a catalogue sentence or a raw source name: the first is translated,
-           the second comes back unchanged because it is not a key. */
-        const note=document.createElement('span');note.className='detail-note';note.dir='ltr';note.textContent=T(row.note);line.append(note)}
+        const note=document.createElement('span');note.className='detail-note';note.dir='ltr';
+        note.textContent=T(row.note);v.append(note)}
     }
     card.append(rows);host.append(card);
   }

@@ -1,3 +1,13 @@
+## 1.23.4 - December 19, 2026
+
+The details page drawn right: every row fills its three cells.
+
+- Fixed: on the new details page a row with a note, and a row with no value, each left the grid
+  one cell short, so every row after the first of them slid a column to the left and the labels
+  were squeezed into a sliver at the edge. The note now sits inside the value's own cell and a
+  refused row keeps an empty third cell, so the page is one straight column all the way down.
+  Found by rendering the whole page and looking at it, not by reading the code.
+
 ## 1.23.3 - December 19, 2026
 
 The page that shows the whole phone at once, and the five faults the screenshots found.
