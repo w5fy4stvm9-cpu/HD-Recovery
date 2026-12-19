@@ -762,7 +762,7 @@ function showDeviceFacts(s){const box=document.querySelector('[data-device-facts
     const sig=JSON.stringify([rows,rec.state,rec.message,st]);
     if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.hidden=false;box.replaceChildren();
     if(rec.message){const n=document.createElement('div');n.className='notice';n.textContent=T(rec.message);box.append(n)}
-    for(const [label,value] of rows){const line=document.createElement('div');line.className='fact';
+    for(const [label,value,why] of rows){const line=document.createElement('div');line.className='fact';
       const k=document.createElement('span');k.className='fact-k';k.textContent=T(label);
       const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';v.textContent=value;line.append(k,v);box.append(line)}
     for(const label of ['iOS','Сборка','Накопитель','Аккумулятор','Циклы аккумулятора','UDID']){
@@ -2762,21 +2762,31 @@ function renderIdentity(s){
   const box=document.querySelector('[data-identity-rows]');if(!box)return;
   const dd=s&&s.device_details,f=(dd&&dd.fields)||{};
   const logs=s&&s.panic_list;
-  const sig=JSON.stringify([f.version,f.serial,f.imei,f.product,f.name,f.region,f.activation,logs?logs.length:null,dd&&dd.stale?dd.stale_message:null]);
+  const sig=JSON.stringify([f.version,f.serial,f.imei,f.product,f.name,f.region,f.activation,f.ecid,logs?logs.length:null,dd&&dd.stale?dd.stale_message:null]);
   if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
   /* With nothing attached, the reason a row is empty is that there is no phone, not that this
      mode cannot read it; the two sentences are different and the row must carry the true one. */
   const attached=!!(s&&s.device)||Object.keys(f).length>0;
   const na=T(attached?'Недоступно в этом режиме':'Телефон не подключён'), cannot=T('Эта программа этого не читает.');
+  /* ECID is a reading this card can make: the chip's own id comes over lockdown as
+     UniqueChipID, and the device domain is asked when the first answer has none. EID and SEID
+     are not readings at all - one lives in the eSIM's secure element, the other in the Secure
+     Element Apple Pay uses - and no mode of this program reaches either, so they say that in
+     their own words instead of "unavailable", which sounds like a bad day rather than a limit. */
   const rows=[[T('Версия iOS'),f.version],[T('Серийный номер'),f.serial],[T('IMEI 1'),f.imei],
     [T('Идентификатор модели'),f.product],[T('Имя'),f.name],[T('Регион продажи'),f.region],
-    [T('Активация'),f.activation],[T('Джейлбрейк'),null],[T('Блокировка по ID'),null],
+    [T('Активация'),f.activation],['ECID',f.ecid],
+    ['EID',null,T('EID живёт в eUICC (eSIM). Ни обычный режим, ни Recovery, ни DFU его не отдают: его читают только средства Apple с подписанным правом.')],
+    ['SEID',null,T('SEID принадлежит Secure Element, к которому допускают только Apple Pay. Ни один режим этой программы его не читает.')],
+    [T('Джейлбрейк'),null],[T('Блокировка по ID'),null],
     [T('Дата производства'),null],[T('Гарантия'),null]];
   for(const [label,value] of rows){
     // The four state rows are not readable by this program at all, so they say so in their own
     // words rather than borrowing a neighbour value or showing a dash.
     const isState=[T('Джейлбрейк'),T('Блокировка по ID'),T('Дата производства'),T('Гарантия')].includes(label);
-    box.append(identityRow(label, value||(isState?cannot:na), '', value?'ltr':'auto'));
+    /* A row may carry its own sentence for why it has no value; without one it falls back to
+       "this program does not read it" for the state rows and to the mode sentence for the rest. */
+    box.append(identityRow(label, value||(why||(isState?cannot:na)), '', value?'ltr':'auto'));
   }
   const stale=document.querySelector('[data-stale-line]');
   if(stale){const msg=dd&&dd.stale?(dd.stale_message||''):'';

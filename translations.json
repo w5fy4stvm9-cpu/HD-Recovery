@@ -19935,6 +19935,24 @@
       "es": "MobileGestalt está cerrado desde iOS 17.4: el número de serie de la placa y el tamaño de la RAM no se leen por esta vía. Las demás piezas se leen por claves lockdown, y están en la página de diagnóstico.",
       "pt": "O MobileGestalt está fechado desde o iOS 17.4: o número de série da placa e o tamanho da RAM não são lidos por esta via. As restantes peças são lidas por chaves lockdown, e estão na página de diagnóstico.",
       "vi": "MobileGestalt đã đóng từ iOS 17.4: số sê-ri bo mạch và dung lượng RAM không đọc được theo cách này. Các bộ phận khác đọc qua khoá lockdown, và chúng ở trang chẩn đoán."
+    },
+    "EID живёт в eUICC (eSIM). Ни обычный режим, ни Recovery, ни DFU его не отдают: его читают только средства Apple с подписанным правом.": {
+      "ru": "EID живёт в eUICC (eSIM). Ни обычный режим, ни Recovery, ни DFU его не отдают: его читают только средства Apple с подписанным правом.",
+      "en": "The EID lives in the eUICC (the eSIM). Normal mode, Recovery and DFU all withhold it: only Apple tools with a signed entitlement read it.",
+      "zh": "EID 位于 eUICC（eSIM）中。普通模式、Recovery 和 DFU 都不提供它：只有带签名授权的 Apple 工具才能读取。",
+      "ar": "EID موجود في eUICC (الشريحة الإلكترونية). لا الوضع العادي ولا Recovery ولا DFU بيدّوه: بتقراه أدوات Apple بس بصلاحية موقّعة.",
+      "es": "El EID vive en la eUICC (la eSIM). Ni el modo normal, ni Recovery, ni DFU lo entregan: solo lo leen herramientas de Apple con un permiso firmado.",
+      "pt": "O EID vive no eUICC (o eSIM). Nem o modo normal, nem o Recovery, nem o DFU o entregam: só ferramentas da Apple com uma permissão assinada o leem.",
+      "vi": "EID nằm trong eUICC (eSIM). Chế độ thường, Recovery và DFU đều không cung cấp: chỉ công cụ Apple có quyền được ký mới đọc được."
+    },
+    "SEID принадлежит Secure Element, к которому допускают только Apple Pay. Ни один режим этой программы его не читает.": {
+      "ru": "SEID принадлежит Secure Element, к которому допускают только Apple Pay. Ни один режим этой программы его не читает.",
+      "en": "The SEID belongs to the Secure Element, which only Apple Pay is admitted to. No mode of this program reads it.",
+      "zh": "SEID 属于安全元件，只有 Apple Pay 获准访问。本程序的任何模式都无法读取它。",
+      "ar": "SEID بيخص عنصر الأمان، اللي مسموح له Apple Pay بس. مفيش وضع في البرنامج ده بيقراه.",
+      "es": "El SEID pertenece al elemento seguro, al que solo se admite Apple Pay. Ningún modo de este programa lo lee.",
+      "pt": "O SEID pertence ao elemento seguro, ao qual só o Apple Pay é admitido. Nenhum modo deste programa o lê.",
+      "vi": "SEID thuộc về Secure Element, nơi chỉ Apple Pay được phép. Không chế độ nào của chương trình này đọc được nó."
     }
   }
 }
