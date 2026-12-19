@@ -807,7 +807,14 @@ class Studio:
                 self._write(self._tr('Инструмент: {name} · готово',name=name),'ok')
         with self._lock:
             if self._busy:return {'ok':False}
-            self._clear();self._tools.pop('mode' if name=='mode_check' else name,None)
+            self._clear()
+            # The mode reading is not discarded while the next one is taken. It is a reading
+            # of a phone that has not changed, and dropping it gated the pull button for the
+            # length of every re-check - including the one that opening the card starts by
+            # itself, which is how a booted phone came to look unread for half a second at a
+            # time. A new reading replaces it when it lands, and a phone that left the bus
+            # reads as absent, so nothing stale survives a check that actually ran.
+            if name!='mode_check':self._tools.pop(name,None)
             if name in ('enter_recovery','exit_recovery','restart'):
                 self._device=None
                 # The phone leaves the bus and comes back in the new mode, so the next

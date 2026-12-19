@@ -464,8 +464,22 @@ with sync_playwright() as pw:
         # whatever that frame left behind. Wait for the page to say the press is live, then
         # assert it: the markup starts the button at aria-disabled="true", so "live" is always
         # the word false and never an absent attribute.
-        p.wait_for_function("()=>{const b=document.querySelector('[data-utility=panic_pull]');return !!b&&b.getAttribute('aria-disabled')==='false'}", timeout=10000)
-        assert p.evaluate("document.querySelector('[data-utility=panic_pull]').getAttribute('aria-disabled')")=='false', 'a booted phone must leave the pull button live'
+        # Decided and read in one evaluate: the attribute is written by every render, and a
+        # render can land between a wait and a later read. The page has to be idle (aria-busy
+        # is its own statement that a call is in flight) and the button live at the same
+        # moment, and the value that decided is the value asserted, so a re-gate afterwards
+        # fails the run with both values instead of hiding behind a fresh read.
+        live = p.evaluate("""()=>new Promise(resolve=>{
+          const started=performance.now();
+          (function look(){
+            const b=document.querySelector('[data-utility=panic_pull]');
+            const busy=document.body.getAttribute('aria-busy')==='true';
+            const value=b?b.getAttribute('aria-disabled'):null;
+            if(b&&!busy&&value==='false')return resolve({ok:true,value:value,busy:busy});
+            if(performance.now()-started>10000)return resolve({ok:false,value:value,busy:busy});
+            setTimeout(look,25)})()})""")
+        assert live['ok'], ('a booted phone must leave the pull button live; the page said '
+                            'aria-disabled=%r with aria-busy=%r' % (live['value'], live['busy']))
         assert 'mode_check' not in s._tools, 'the reading must land under tools.mode, not under the action name'
         s._paths['engine'] = ''
         s._tools.pop('mode', None)
