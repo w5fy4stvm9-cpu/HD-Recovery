@@ -265,13 +265,13 @@ jobs:
           # version's notes, which happened once and would have happened again.
           python release_notes.py '${{ steps.version.outputs.version }}' CHANGELOG.md release/notes.md
           if ($LASTEXITCODE -ne 0) { throw "the release notes could not be composed" }
-          # A release cut by hand is a prerelease unless the caller says otherwise: a
-          # release missing its engine payload looks normal until a technician presses
-          # Prepare, so the public "latest" is only set after the assets are checked.
-          # Default is a prerelease, including a run started by a push: a release missing
-          # its engine payload looks normal until a technician presses Prepare, so the
-          # public "latest" is set deliberately after the assets have been downloaded and
-          # checked, never as a side effect of merging.
+          # The release is created as a prerelease and made latest later in this same run,
+          # by the step that follows the download-and-verify step. That order is the point:
+          # a release missing its engine payload looks normal until a technician presses
+          # Prepare, so the public "latest" is set only after the published files have been
+          # downloaded and checked, never as a side effect of creating the release. A caller
+          # that passes prerelease=false still gets --latest at creation, for a release cut
+          # by hand with the payload already in hand.
           $pre = '${{ inputs.prerelease }}'
           $title = "HD Recovery $($tag -replace '^v','')"
           if ($pre -eq 'false') {
@@ -314,3 +314,27 @@ jobs:
           } finally {
             Pop-Location
           }
+
+      # The latest flag is set here, after the files were downloaded and checked, and not at
+      # the moment the release was created: a release missing its engine payload looks normal
+      # until a technician presses Prepare, so the public "latest" only moves once this run has
+      # proved what a stranger would download. It used to be left to a person to tick, and the
+      # consequence was that a run started by a push published a pre-release, /releases/latest
+      # kept pointing at the previous version, and the download page went on handing customers
+      # the old Setup.
+      - name: Make this the latest release
+        if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = '${{ steps.version.outputs.tag }}'
+          gh release edit $tag --prerelease=false --latest
+          if ($LASTEXITCODE -ne 0) { throw "the release could not be made latest" }
+          gh release view $tag --json isPrerelease,isLatest | Tee-Object -Variable seen | Out-Null
+          $state = $seen | ConvertFrom-Json
+          if ($state.isPrerelease -ne $false -or $state.isLatest -ne $true) {
+            throw "release $tag is still prerelease=$($state.isPrerelease) latest=$($state.isLatest)"
+          }
+          Write-Host "release $tag is latest and not a prerelease"
