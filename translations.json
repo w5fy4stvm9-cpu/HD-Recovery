@@ -20949,6 +20949,24 @@
       "es": "Estado puesto el",
       "pt": "Estado definido em",
       "vi": "Trạng thái đặt lúc"
+    },
+    "Прежний номер": {
+      "ru": "Прежний номер",
+      "en": "Previous number",
+      "zh": "原号码",
+      "ar": "الرقم القديم",
+      "es": "Número anterior",
+      "pt": "Número anterior",
+      "vi": "Số cũ"
+    },
+    "Новый номер": {
+      "ru": "Новый номер",
+      "en": "New number",
+      "zh": "新号码",
+      "ar": "الرقم الجديد",
+      "es": "Número nuevo",
+      "pt": "Número novo",
+      "vi": "Số mới"
     }
   }
 }

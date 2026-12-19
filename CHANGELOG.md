@@ -1,3 +1,19 @@
+## 1.23.8 - December 19, 2026
+
+The two numbers in the warning are labelled, not joined by an arrow.
+
+- Fixed: the board-swap warning printed the old and the new IMEI on one line with an arrow
+  between them. In an Arabic paragraph the reader starts from the right, so he met the new
+  number first and then an arrow pointing away from it, and the pair could be read backwards.
+  Each number is now its own labelled row - «الرقم القديم» and «الرقم الجديد» - with its own
+  copy button, under an «IMEI 1» and an «IMEI 2» heading, in the same three cells as the rows
+  above it. A number he has to copy no longer shares a line with a neutral character.
+- Checked while there: no path in the program can print a date in the future. Every date on the
+  card is the moment a read happened, written by the machine's own clock as it happened. The
+  screenshots for 1.23.7 were rendered from a fixture whose second read was dated a month ahead,
+  which is what made one date look impossible; that fixture now starts in November and ends
+  today, so the evidence cannot show a date the program could not have written.
+
 ## 1.23.7 - December 19, 2026
 
 The card that tells a technician the phone he is about to hand back may lose its signal.

@@ -51,13 +51,15 @@ def rewrite(card):
 def states():
     folder = tempfile.TemporaryDirectory()
     path = Path(folder.name) / egyptreg.FILENAME
+    # A date the program could actually have written: the phone was on the bench in November,
+    # and it is back today with a different board. Nothing here is in the future.
     first = egyptreg.card(fields=FIELDS, model='iPhone 12', path=path,
-                          now=datetime(2026, 12, 19, 22, 40))
+                          now=datetime(2026, 11, 2, 10, 15))
     set_ = egyptreg.card(fields=FIELDS, model='iPhone 12', path=path, action='registered',
-                         now=datetime(2026, 12, 19, 22, 41))
+                         now=datetime(2026, 11, 2, 10, 20))
     swapped = dict(FIELDS, imei='353045118880011', imei2='353045118880022')
     changed = egyptreg.card(fields=swapped, model='iPhone 12', path=path,
-                            now=datetime(2027, 1, 18, 11, 5))
+                            now=datetime(2026, 12, 19, 21, 50))
     return folder, {'first': first, 'set': set_, 'changed': changed}
 
 
@@ -67,7 +69,7 @@ folder, cards = states()
 page_payload = details_page()
 
 for theme, code, states_to_draw in (('', 'ar', ('first', 'set', 'changed')),
-                                    ('', 'ru', ('changed',)),
+                                    ('light', 'ar', ('changed',)),
                                     ('dark', 'ar', ('changed',))):
     i18n.set_language(code)
     for name in states_to_draw:
@@ -105,11 +107,11 @@ for theme, code, states_to_draw in (('', 'ar', ('first', 'set', 'changed')),
                     "()=>Array.from(document.querySelectorAll('[data-egypt-card] button')).map(b=>({t:b.textContent.trim(),"
                     "d:b.disabled,o:getComputedStyle(b).opacity,bg:getComputedStyle(b).backgroundColor,"
                     "bi:getComputedStyle(b).backgroundImage.slice(0,44)}))")
-                theme = page.evaluate("()=>document.documentElement.dataset.theme||'(none)'")
-                print('    theme:', theme, 'buttons:', buttons)
+                page_theme = page.evaluate("()=>document.documentElement.dataset.theme||'(none)'")
+                print('    theme:', page_theme, 'buttons:', buttons)
                 print('    warning:', warn[:300])
                 print('    state:', state_line)
                 page.locator('[data-egypt-card]').screenshot(
-                    path='/downloads/egypt-%s-%s%s-%s.png' % (name, code, '-dark' if theme else '', tag))
+                    path='/downloads/egypt-%s-%s%s-%s.png' % (name, code, ('-'+theme) if theme else '', tag))
                 browser.close()
 folder.cleanup()

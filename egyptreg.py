@@ -253,7 +253,22 @@ def card(fields=None, model='', path=None, now=None, action=None):
     if store:
         rows.append(_row('store', 'Где хранится запись', str(store)))
 
+    # The two numbers, each on its own row with its own copy button, labelled rather than
+    # joined by an arrow: in an Arabic paragraph an arrow between two numbers is read from
+    # whichever end the reader starts at, and the pair can be read backwards.
+    change_rows = []
+    if change:
+        for slot in ('1', '2'):
+            before = str((change.get('from') or {}).get('imei' + slot) or '')
+            after = str((change.get('to') or {}).get('imei' + slot) or '')
+            if not before or not after or before == after:
+                continue
+            change_rows.append({'slot': 'IMEI ' + slot, 'rows': [
+                _row('old_imei' + slot, 'Прежний номер', before),
+                _row('new_imei' + slot, 'Новый номер', after)]})
+
     return {'rows': rows, 'reasons': dict(REASONS), 'status': status,
+            'change_rows': change_rows,
             'status_at': status_at, 'change': change, 'first': bool(first and record),
             'serial': serial, 'model': model, 'url': URL, 'apple': APPLE_PAGE,
             'store': str(store or ''), 'saved': saved, 'error': error,

@@ -650,13 +650,12 @@ html[data-theme=light] .detail-v .detail-note{color:#5d7d97}
 .egypt-warning strong{display:block;font-size:14.5px;margin:0 0 2px;color:#ffb894}
 .egypt-warning p{margin:7px 0 0;font-size:12px;line-height:1.55}
 .egypt-warning a{color:#ffc9a8;text-decoration:underline}
-.egypt-change{display:flex;flex-direction:column;gap:5px;margin-top:8px}
-.egypt-change-row{display:flex;gap:10px;align-items:baseline;font-size:13px}
-.egypt-change-row>span{color:#e6a988;min-width:52px}
-.egypt-change-row bdi{font-weight:700;letter-spacing:.4px;word-break:break-all}
+.egypt-change{margin-top:10px}
+.egypt-slot{display:block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#ffb894;margin-bottom:5px}
+.egypt-warning .detail-rows{background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:10px;overflow:hidden}
 html[data-theme=light] .egypt-warning{background:#fdf1ea;border-color:#e0a184;color:#7a2d12}
 html[data-theme=light] .egypt-warning strong{color:#8a3a17}
-html[data-theme=light] .egypt-change-row>span{color:#a05a38}
+html[data-theme=light] .egypt-slot{color:#8a3a17}
 html[data-theme=light] .egypt-warning a{color:#8a3a17}
 /* The status he has recorded is the one button that reads as chosen, so the row and the
    buttons cannot disagree about which answer is in force. */
@@ -3058,16 +3057,17 @@ function renderEgyptCard(r){
     if(r&&r.change){
       const change=r.change;
       const head=document.createElement('strong');head.textContent=T('IMEI изменился на том же серийном номере');box.append(head);
-      const list=document.createElement('div');list.className='egypt-change';
-      for(const slot of ['1','2']){
-        const before=((change.from||{})['imei'+slot])||'',now=((change.to||{})['imei'+slot])||'';
-        if(!before||!now||before===now)continue;
-        const line=document.createElement('div');line.className='egypt-change-row';
-        const name=document.createElement('span');name.textContent='IMEI '+slot;
-        const pair=document.createElement('bdi');pair.dir='ltr';pair.textContent=before+' → '+now;
-        line.append(name,pair);list.append(line);
+      /* The two numbers are two labelled rows, each with its own copy button, and never one
+         line joined by an arrow: in an Arabic paragraph an arrow between two numbers is read
+         from whichever end the reader starts at, so the pair can be read backwards. */
+      for(const block of ((r&&r.change_rows)||[])){
+        const wrap=document.createElement('div');wrap.className='egypt-change';
+        const slot=document.createElement('bdi');slot.dir='ltr';slot.className='egypt-slot';
+        slot.textContent=block.slot;wrap.append(slot);
+        const grid=document.createElement('div');grid.className='detail-rows';
+        for(const row of (block.rows||[]))grid.append(detailRow(row,{}));
+        wrap.append(grid);box.append(wrap);
       }
-      box.append(list);
       const why=document.createElement('p');why.textContent=T('Так выглядит замена платы: новый модем приносит новый IMEI, а серийный номер остаётся прежним.');box.append(why);
       const days=document.createElement('p');days.textContent=T('У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если не зарегистрирует, в строке состояния появится «Нет сети».');box.append(days);
       const source=document.createElement('p');source.className='small';

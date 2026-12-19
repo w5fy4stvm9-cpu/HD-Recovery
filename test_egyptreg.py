@@ -175,6 +175,21 @@ class BoardSwap(Store):
         self.assertEqual(entry['history'][0]['from']['imei1'], '353045111597868')
         self.assertTrue(entry['history'][0]['acknowledged'].startswith('2026-12-19T22:40'))
 
+    def test_the_two_numbers_are_labelled_rows_and_never_one_line_with_an_arrow(self):
+        """An arrow between two numbers is read from whichever end the reader starts at, so
+        the pair is two labelled rows, each carrying a number that can be copied on its own."""
+        card = self.swapped()
+        self.assertEqual(len(card['change_rows']), 2)
+        first = card['change_rows'][0]
+        self.assertEqual(first['slot'], 'IMEI 1')
+        self.assertEqual([row['label'] for row in first['rows']], ['Прежний номер', 'Новый номер'])
+        self.assertEqual([row['value'] for row in first['rows']],
+                         ['353045111597868', '353045119999991'])
+        for block in card['change_rows']:
+            for row in block['rows']:
+                self.assertTrue(row['copy'], 'a number he has to type out by hand')
+                self.assertNotIn('→', row['value'])
+
     def test_the_warning_carries_the_page_that_states_the_rule(self):
         card = self.swapped()
         self.assertEqual(card['apple'], 'https://support.apple.com/en-us/124645')
