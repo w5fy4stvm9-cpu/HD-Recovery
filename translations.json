@@ -19675,15 +19675,6 @@
       "pt": "A tabela tem {rows} linhas, {matrix} delas com dados de matriz.",
       "vi": "Bảng có {rows} dòng, trong đó {matrix} dòng có dữ liệu ma trận."
     },
-    "Пустая клетка значит «неизвестно», а не «несовместимо».": {
-      "ru": "Пустая клетка значит «неизвестно», а не «несовместимо».",
-      "en": "An empty cell means unknown, not incompatible.",
-      "zh": "空格表示未知，而不是不兼容。",
-      "ar": "الخانة الفاضية معناها «مش معروف»، مش «غير متوافق».",
-      "es": "Una celda vacía significa desconocido, no incompatible.",
-      "pt": "Uma célula vazia significa desconhecido, não incompatível.",
-      "vi": "Ô trống nghĩa là chưa biết, không phải không tương thích."
-    },
     "Поиск по номеру, ёмкости, типу и примечанию": {
       "ru": "Поиск по номеру, ёмкости, типу и примечанию",
       "en": "Search by part number, capacity, type or note",
@@ -19854,6 +19845,15 @@
       "es": "Generada",
       "pt": "Gerada",
       "vi": "Tạo lúc"
+    },
+    "Прочерк значит «неизвестно», а не «несовместимо».": {
+      "ru": "Прочерк значит «неизвестно», а не «несовместимо».",
+      "en": "A dash means unknown, not incompatible.",
+      "zh": "破折号表示未知，而不是不兼容。",
+      "ar": "الشرطة معناها «مش معروف»، مش «غير متوافق».",
+      "es": "Una raya significa desconocido, no incompatible.",
+      "pt": "Um traço significa desconhecido, não incompatível.",
+      "vi": "Dấu gạch ngang nghĩa là chưa biết, không phải không tương thích."
     }
   }
 }
