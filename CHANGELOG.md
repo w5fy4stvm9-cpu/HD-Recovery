@@ -30,6 +30,8 @@ The page that shows the whole phone at once, and the five faults the screenshots
   page prints what the phone answered; the value the phone returns is what has to settle it.
 - Known and unchanged: the engine payload still contains ideviceinstaller.exe, the GPL tool the
   apps card says cannot ship. That decision is open and this build does not change it.
+- Engine payload: openssl moves from 4.1.1-2 to 4.1.1-3, the revision the package mirror serves
+  now. The payload lock is updated in the same commit, so what ships and what is pinned agree.
 
 ## 1.23.2 - December 19, 2026
 

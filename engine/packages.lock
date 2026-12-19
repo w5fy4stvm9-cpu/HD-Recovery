@@ -15,7 +15,7 @@ mingw-w64-ucrt-x86_64-libzip 1.12.1-1
 mingw-w64-ucrt-x86_64-nghttp2 1.71.0-1
 mingw-w64-ucrt-x86_64-nghttp3 1.19.0-1
 mingw-w64-ucrt-x86_64-ngtcp2 1.26.0-3
-mingw-w64-ucrt-x86_64-openssl 4.1.1-2
+mingw-w64-ucrt-x86_64-openssl 4.1.1-3
 mingw-w64-ucrt-x86_64-xz 5.8.5-1
 mingw-w64-ucrt-x86_64-zlib 1.4-3
 mingw-w64-ucrt-x86_64-zstd 1.6.0-1
