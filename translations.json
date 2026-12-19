@@ -19881,6 +19881,33 @@
       "es": "Capacidades del teléfono, batería y carga.",
       "pt": "Capacidades do telefone, bateria e carregamento.",
       "vi": "Khả năng của điện thoại, pin và sạc."
+    },
+    "Вердикты устройства": {
+      "ru": "Вердикты устройства",
+      "en": "Device verdicts",
+      "zh": "设备判定",
+      "ar": "أحكام الجهاز",
+      "es": "Veredictos del dispositivo",
+      "pt": "Veredictos do dispositivo",
+      "vi": "Kết luận thiết bị"
+    },
+    "TrueDepth — это модуль FrontIR: отдельного ключа у него нет, и эта строка не второе чтение.": {
+      "ru": "TrueDepth — это модуль FrontIR: отдельного ключа у него нет, и эта строка не второе чтение.",
+      "en": "TrueDepth is the FrontIR module: it has no key of its own, and this row is not a second reading.",
+      "zh": "TrueDepth 就是 FrontIR 模块：它没有单独的键，这一行不是第二次读取。",
+      "ar": "TrueDepth هو موديول FrontIR: مفيش مفتاح خاص بيه، والسطر ده مش قراية تانية.",
+      "es": "TrueDepth es el módulo FrontIR: no tiene una clave propia, y esta fila no es una segunda lectura.",
+      "pt": "TrueDepth é o módulo FrontIR: não tem chave própria, e esta linha não é uma segunda leitura.",
+      "vi": "TrueDepth chính là mô-đun FrontIR: nó không có khoá riêng, và dòng này không phải lần đọc thứ hai."
+    },
+    "U — чтение по каналу: телефон подключён и разблокирован. M — проверка идёт на телефоне, и её оценивает человек. D — нужен сервис разработчика.": {
+      "ru": "U — чтение по каналу: телефон подключён и разблокирован. M — проверка идёт на телефоне, и её оценивает человек. D — нужен сервис разработчика.",
+      "en": "U — a read over the link: the phone is paired and unlocked. M — the test runs on the phone and a person judges it. D — needs the developer service.",
+      "zh": "U — 通过连接读取：手机已配对并解锁。M — 检测在手机上运行，由人判断。D — 需要开发者服务。",
+      "ar": "U — قراية على الوصلة: التليفون متوصل ومفتوح. M — الاختبار بيتم على التليفون وواحد بيحكم عليه. D — محتاج خدمة المطوّر.",
+      "es": "U — lectura por el enlace: el teléfono está emparejado y desbloqueado. M — la prueba se ejecuta en el teléfono y la juzga una persona. D — necesita el servicio de desarrollador.",
+      "pt": "U — leitura pelo link: o telefone está emparelhado e desbloqueado. M — o teste corre no telefone e uma pessoa avalia. D — precisa do serviço de desenvolvedor.",
+      "vi": "U — đọc qua kết nối: điện thoại đã ghép đôi và mở khoá. M — bài kiểm tra chạy trên điện thoại và do người đánh giá. D — cần dịch vụ nhà phát triển."
     }
   }
 }

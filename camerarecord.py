@@ -27,7 +27,13 @@ SERIAL_SUFFIX = 'CameraModuleSerialNumString'
 FLAG_WORDS = ('Expected', 'Active', 'Present')
 VALIDATION = re.compile(r'validat', re.I)
 # Position name to the camera it belongs to, in the phone's own position words.
-DEPTH_POSITIONS = {'Front': 'truedepth', 'BackDepth': 'lidar'}
+#
+# The TrueDepth camera is the front IR module, and the phone publishes its serial under its own
+# key, FrontIRCameraModuleSerialNumberString. Mapping the plain Front position to truedepth made
+# the page print the front camera's serial a second time under a depth heading, with the front
+# camera's own source beside it: one reading dressed as two. A position the phone does not
+# publish stays unread rather than borrowing a neighbour's value.
+DEPTH_POSITIONS = {'FrontIR': 'truedepth', 'BackDepth': 'lidar'}
 
 
 def scalars(text):
@@ -98,7 +104,8 @@ def record(root):
     for position, kind in DEPTH_POSITIONS.items():
         if position in serials:
             depth[kind] = {'position': position, 'serial': serials[position],
-                           'source': '%s/%s%s' % (node, position, SERIAL_SUFFIX)}
+                           'source': '%s/%s%s' % (node, position, SERIAL_SUFFIX),
+                           'same_row': position in serials}
     if depth:
         fields.append(_field('depth_serials', '', node, 'read', '', {'depth': depth}))
     elif answer['state'] == 'reported':

@@ -13,6 +13,7 @@ def plist(values):
 
 FULL = {
     'FrontCameraModuleSerialNumString': 'F7Q1234ABCD',
+    'FrontIRCameraModuleSerialNumString': 'F7Q9876ZYXW',
     'BackCameraModuleSerialNumString': 'B9K5678EFGH',
     'BackSuperWideCameraModuleSerialNumString': 'S1M9012IJKL',
     'BackDepthCameraModuleSerialNumString': 'D3N3456MNOP',
@@ -47,15 +48,35 @@ class TestTheRecord(unittest.TestCase):
         record = self.read()
         serials = self.field(record, 'module_serials')
         positions = {item['position']: item for item in serials['extra']['positions']}
-        self.assertEqual(sorted(positions), ['Back', 'BackDepth', 'BackSuperWide', 'Front'])
+        self.assertEqual(sorted(positions), ['Back', 'BackDepth', 'BackSuperWide', 'Front', 'FrontIR'])
         self.assertEqual(positions['Front']['serial'], 'F7Q1234ABCD')
         self.assertEqual(positions['Front']['source'], 'AppleH20CamIn/FrontCameraModuleSerialNumString')
 
     def test_the_depth_serials_are_grouped_by_position_name(self):
         record = self.read()
         depth = self.field(record, 'depth_serials')['extra']['depth']
-        self.assertEqual(depth['truedepth']['serial'], 'F7Q1234ABCD')
+        self.assertEqual(depth['truedepth']['serial'], 'F7Q9876ZYXW',
+                         'TrueDepth is the front IR module, which publishes its own serial')
         self.assertEqual(depth['lidar']['serial'], 'D3N3456MNOP')
+
+    def test_the_front_camera_serial_is_never_reported_as_the_depth_camera(self):
+        """One reading dressed as two.
+
+        The page printed the front camera's serial under a TrueDepth heading with the front
+        camera's own source beside it, so a technician saw two parts where the phone had one.
+        """
+        record = self.read()
+        depth = self.field(record, 'depth_serials')['extra']['depth']
+        self.assertNotEqual(depth['truedepth']['serial'], 'F7Q1234ABCD')
+        self.assertNotIn('FrontCameraModuleSerialNumString', depth['truedepth']['source'])
+
+    def test_a_phone_with_no_ir_serial_does_not_borrow_the_front_one(self):
+        values = {key: value for key, value in FULL.items()
+                  if key != 'FrontIRCameraModuleSerialNumString'}
+        record = self.read(values=values)
+        depth = self.field(record, 'depth_serials')
+        self.assertNotIn('truedepth', depth['extra'].get('depth', {}),
+                         "no IR serial means no TrueDepth reading, never the front camera's")
 
     def test_a_model_without_a_depth_camera_says_which_positions_it_did_publish(self):
         values = {key: value for key, value in FULL.items()
