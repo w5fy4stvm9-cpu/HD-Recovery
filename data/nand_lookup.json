@@ -5166,10 +5166,6 @@
    "note": "iFixit published the maker and capacity for several of these but not the part number, so no code row can be created."
   },
   {
-   "code": "SDMVGKLK2",
-   "why": "Two independent teardowns read 'SDMVGKLK2 128G', so the marking is real, but the WD datasheet lists SDMVGJLK2-128G and SDSMGKLK2-128G and neither matches letter for letter. Capacity confirmed at 128GB; exact SKU open."
-  },
-  {
    "code": "'G' as the 5th character on legacy SK hynix",
    "why": "One community source says G=128GB, two others put 128GB at '1'. No vendor document resolves it, so the parser does not accept G."
   }
