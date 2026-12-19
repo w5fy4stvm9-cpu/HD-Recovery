@@ -1,5 +1,6 @@
 """Every answer the lookup gives is either a rule, a sourced row, or a refusal."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -116,15 +117,14 @@ class TestHisDecisionsOf20261219(unittest.TestCase):
             self.assertEqual(whole['capacity_gb'], blank['capacity_gb'], plain)
             self.assertEqual(whole['package'], blank['package'], plain)
 
-    def test_the_part_that_had_no_package_has_a_row_but_no_capacity(self):
-        # The sheet and the code rule read 64G; his decode of the marking reads 128G. Until he
-        # settles it the row carries the part, the package and the alias, and no capacity.
+    def test_the_part_that_had_no_package_answers_at_his_settled_capacity(self):
+        # He settled it on 2026-12-19: the fifth character F is 64 GB in the H23 table, and the
+        # sheet's programmer reading wins over a three-letter reading when the row is consistent.
         for code in ('H23BFG8127AEQ', 'H23BFG8127AEQ-BC'):
             got = nand.lookup(code)
-            self.assertEqual(got['status'], 'unresolved', code)
-            self.assertIsNone(got['capacity_gb'], code)
+            self.assertEqual(got['status'], 'resolved', code)
+            self.assertEqual(got['capacity_gb'], 64, code)
             self.assertEqual(got['package'], 'BGA110 -S4E', code)
-            self.assertIn('128', got['detail'], code)
 
     def test_a_part_whose_capacity_is_not_established_says_so(self):
         got = nand.lookup('SDMVGJLKH')
@@ -161,12 +161,48 @@ class TestNothingIsGuessed(unittest.TestCase):
             self.assertIsNone(got['capacity_gb'], code)
             self.assertEqual(got['reason'], nand.NOT_IN_TABLE, code)
 
-    def test_a_code_from_the_video_is_not_answered_as_if_verified(self):
+    def test_a_code_from_the_video_is_no_longer_in_the_record(self):
+        # He struck it on 2026-12-19: a twelve-character reading off a video frame is not a
+        # documented marking. It is gone from the record, and what answers now is the device
+        # code itself (5A4), which is what any K5A4 marking answers.
+        self.assertNotIn('K5A4CF0085TA', {(row.get('code') or '') for row in DATA['unresolved']})
         got = nand.lookup('K5A4CF0085TA')
-        self.assertEqual(got['status'], 'unresolved')
-        self.assertIsNone(got['capacity_gb'])
-        self.assertEqual(got['would_be_gb'], 256)
-        self.assertTrue(got['detail'])
+        self.assertEqual(got['capacity_source'], 'device_code')
+        self.assertEqual(got['device_code'], '5A4')
+
+    def test_the_misread_spelling_is_gone_and_the_real_one_answers_the_sheets_package(self):
+        self.assertNotIn('K5A4V85947TA', {(row.get('code') or '') for row in DATA['unresolved']})
+        got = nand.lookup('K5A4V95947TA')
+        self.assertEqual(got['status'], 'resolved')
+        self.assertEqual(got['capacity_gb'], 256)
+        self.assertEqual(got['package'], 'BGA315 -S5E')
+
+    def test_a_package_suffix_keeps_the_generation_it_belongs_to(self):
+        # BGA315 -S5E must still be matched to the BGA315 generation, or the answer loses its
+        # model list and the suffix would surface later as a conflict against A15/A16 boards.
+        got = nand.lookup('K5A4V95947TA')
+        self.assertTrue(got['fits'])
+        self.assertTrue(got['fits']['models'])
+        self.assertEqual(got['fits']['package'], 'BGA315 -S5E')
+
+    def test_the_part_he_settled_at_128_is_an_answer_again(self):
+        got = nand.lookup('SDMVGKLK2')
+        self.assertEqual(got['status'], 'resolved')
+        self.assertEqual(got['capacity_gb'], 128)
+        self.assertEqual(got['package'], 'BGA315')
+
+    def test_one_part_is_left_unestablished(self):
+        # Counted, not asserted by name: every code the record still files as unresolved.
+        left = []
+        for row in DATA['unresolved']:
+            code = (row.get('code') or '').strip()
+            # The record also files prose in this list ("'G' as the 5th character"), so only a
+            # part number is counted, the same rule the suggestion field uses.
+            if not re.fullmatch(r'[0-9A-Z]{4,24}', code):
+                continue
+            if nand.lookup(code)['status'] == 'unresolved':
+                left.append(code)
+        self.assertEqual(left, ['SDMVGJLKH'])
 
     def test_an_empty_field_asks_for_a_code_rather_than_answering(self):
         got = nand.lookup('   ')
@@ -225,11 +261,11 @@ class TestTheBenchList(unittest.TestCase):
             self.assertTrue(row['sources'])
 
     def test_a_twelve_character_marking_is_read_by_its_device_code(self):
-        for code in ('K5A4CF0985TA', 'K5A4V95947TA'):
-            got = nand.lookup(code)
-            self.assertEqual(got['status'], 'resolved', code)
-            self.assertEqual(got['capacity_gb'], 256, code)
-            self.assertEqual(got['capacity_source'], 'device_code', code)
+        # K5A4V95947TA now has a row of its own, so only the other marking answers this way.
+        got = nand.lookup('K5A4CF0985TA')
+        self.assertEqual(got['status'], 'resolved')
+        self.assertEqual(got['capacity_gb'], 256)
+        self.assertEqual(got['capacity_source'], 'device_code')
 
     def test_the_package_and_models_belong_to_the_generation_not_the_chip(self):
         a = nand.lookup('K5A4RB6302CA12304')

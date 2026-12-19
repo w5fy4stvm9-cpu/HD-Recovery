@@ -4999,14 +4999,42 @@
    "code": "H23BFG8127AEQ",
    "vendor": "SK Hynix",
    "family": "",
-   "capacity_gb": null,
+   "capacity_gb": 64,
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
    "aliases": [
     "H23BFG8127AEQ-BC"
    ],
-   "notes": "Capacity not established. His sheet's Capacity cell (row 306) reads 64G, and this record's own H2/H23 rule reads the 5th character F as 64 GB, but his decode of the marking reads FG as the 128 GB density of that generation, so the two readings disagree and no capacity is answered until he settles it. Package BGA110 -S4E per the base compatibility tables; he notes it can be S5E depending on the board, so this is the base reading and not a promise for every board. His decode of the marking: H23 is the SK Hynix Apple PCIe NAND family, B is the 3D TLC generation used across BGA110 from iPhone 8 to iPhone 13 and iPad Pro M1, FG is the density of that generation, and AEQ is the package and stepping. The -BC spelling answers from this row as an alias.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 306: capacity 64G, package BGA110 -S4E, with the -BC spelling kept as an alias. Owner decision 2026-12-19: 64 GB, settled, and there is no conflict left. His decode of the marking: H23 is the family, B the generation, the fifth character F is the capacity and F is 64 GB in the H23 table, while 1 or G in that position is 128 GB; G8 is the internal die and channel configuration, not a multiplier. His rule, kept here because it decides the next one of these: when a three-letter reading disagrees with a programmer reading recorded in the sheet, the sheet wins as long as the row does not contradict itself.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "SDMVGKLK2",
+   "vendor": "SanDisk/WD",
+   "family": "",
+   "capacity_gb": 128,
+   "package": "BGA315",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [],
+   "notes": "Owner decision 2026-12-19: 128 GB, BGA315. Two independent teardowns read SDMVGKLK2 128G and his sheet records it at row 129 as 128G BGA315; the WD datasheet lists SDMVGJLK2-128G and SDSMGKLK2-128G, which confirms the family and the capacity and leaves the letter difference as a revision, not a different capacity.",
+   "sources": [
+    "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ]
+  },
+  {
+   "code": "K5A4V95947TA",
+   "vendor": "Kioxia",
+   "family": "kioxia_s5e_bics5_mcp",
+   "capacity_gb": 256,
+   "package": "BGA315 -S5E",
+   "shipped_in": [],
+   "confidence": "community",
+   "aliases": [],
+   "notes": "From his NAND_Compatibility_Master sheet, row 225: capacity 256G, package BGA315 -S5E. Owner decision 2026-12-19: the package is the sheet's BGA315 -S5E rather than the program's general BGA315, so the answer carries the suffix the iPhone 14 and 15 generation needs. The K5A4V85947TA spelling was a misread of this code, an 8 where a 9 belongs, and is not a part.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -5113,22 +5141,6 @@
    "confidence": "unverified"
   },
   {
-   "code": "K5A4CF0085TA",
-   "why": "From the video frame only; not found in any public source. Structure would parse as K | 5A4 | CF0085 | T | ... i.e. 256GB, but the 12-character length does not match the full 17-character marking and the last characters may be misread. Not usable as a verified answer.",
-   "would_be_gb": 256,
-   "confidence": "unverified"
-  },
-  {
-   "code": "K5A4V85947TA",
-   "why": "Same as above: parses to device code 5A4 (256GB) but unverified and probably truncated/misread.",
-   "would_be_gb": 256,
-   "confidence": "unverified"
-  },
-  {
-   "code": "TSB4232",
-   "why": "Appears as 320G and as 256G on different boards in the Mac list; no datasheet or parts listing found to settle it."
-  },
-  {
    "models_without_a_published_code": [
     "iPhone 11",
     "iPhone 11 Pro",
@@ -5152,10 +5164,6 @@
     "all iPads except iPad Pro 13-inch (M4)"
    ],
    "note": "iFixit published the maker and capacity for several of these but not the part number, so no code row can be created."
-  },
-  {
-   "code": "SDMVGKLK2",
-   "why": "Two independent teardowns read 'SDMVGKLK2 128G', so the marking is real, but the WD datasheet lists SDMVGJLK2-128G and SDSMGKLK2-128G and neither matches letter for letter. Capacity confirmed at 128GB; exact SKU open."
   },
   {
    "code": "'G' as the 5th character on legacy SK hynix",
