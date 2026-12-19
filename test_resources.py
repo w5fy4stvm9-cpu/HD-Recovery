@@ -116,7 +116,7 @@ class TheCode(unittest.TestCase):
         # The constants the modules resolve themselves, so a table added to a module and
         # read through its own constant cannot be missed by the scan above.
         import devicenames, devicetable, iboot, errorcodes, logcheck
-        import panicsensors, panic_terms, i18n, nand, panicref, ibootref
+        import panicsensors, panic_terms, i18n, nand, nandmatrix, panicref, ibootref
         declared = {
             'device_names.json': devicenames.TABLE,
             'device_ids.json': devicetable.DATA,
@@ -129,6 +129,7 @@ class TheCode(unittest.TestCase):
             'translations.json': i18n.CATALOG,
             'iboot_panic_reference.json': ibootref.data_path(),
             'data/nand_lookup.json': nand.DATA,
+            'data/nand_matrix.json': nandmatrix.DATA,
             'data/panic_reference.json': panicref.DATA,
             'data/panic_reference_corrections.json': panicref.CORRECTIONS,
         }

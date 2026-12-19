@@ -19656,6 +19656,204 @@
       "es": "Este botón toma la compilación del registro, así que necesita un registro con un error confirmado y una compilación. Para elegir una versión tú mismo, pulse \"Mostrar compilaciones\" en la lista del iPhone conectado.",
       "pt": "Este botão tira a compilação do registo, por isso precisa de um registo com um erro confirmado e uma compilação. Para escolher uma versão você mesmo, prima \"Mostrar compilações\" na lista do iPhone ligado.",
       "vi": "Nút này lấy bản dựng từ nhật ký, nên cần một nhật ký có lỗi đã xác nhận và bản dựng. Muốn tự chọn phiên bản, bấm \"Hiện bản dựng\" trong danh sách cho iPhone đang kết nối."
+    },
+    "NAND_Query: чипы по моделям": {
+      "ru": "NAND_Query: чипы по моделям",
+      "en": "NAND_Query: chips by model",
+      "zh": "NAND_Query：芯片与机型",
+      "ar": "NAND_Query: الشرائح حسب الموديل",
+      "es": "NAND_Query: chips por modelo",
+      "pt": "NAND_Query: chips por modelo",
+      "vi": "NAND_Query: chip theo dòng máy"
+    },
+    "В таблице {rows} строк, из них {matrix} с матрицей.": {
+      "ru": "В таблице {rows} строк, из них {matrix} с матрицей.",
+      "en": "The table holds {rows} rows, {matrix} of them with matrix data.",
+      "zh": "表中共 {rows} 行，其中 {matrix} 行带矩阵数据。",
+      "ar": "الجدول فيه {rows} صف، منها {matrix} صف فيه بيانات مصفوفة.",
+      "es": "La tabla tiene {rows} filas, {matrix} de ellas con datos de matriz.",
+      "pt": "A tabela tem {rows} linhas, {matrix} delas com dados de matriz.",
+      "vi": "Bảng có {rows} dòng, trong đó {matrix} dòng có dữ liệu ma trận."
+    },
+    "Пустая клетка значит «неизвестно», а не «несовместимо».": {
+      "ru": "Пустая клетка значит «неизвестно», а не «несовместимо».",
+      "en": "An empty cell means unknown, not incompatible.",
+      "zh": "空格表示未知，而不是不兼容。",
+      "ar": "الخانة الفاضية معناها «مش معروف»، مش «غير متوافق».",
+      "es": "Una celda vacía significa desconocido, no incompatible.",
+      "pt": "Uma célula vazia significa desconhecido, não incompatível.",
+      "vi": "Ô trống nghĩa là chưa biết, không phải không tương thích."
+    },
+    "Поиск по номеру, ёмкости, типу и примечанию": {
+      "ru": "Поиск по номеру, ёмкости, типу и примечанию",
+      "en": "Search by part number, capacity, type or note",
+      "zh": "按型号、容量、类型或备注搜索",
+      "ar": "ابحث برقم القطعة أو السعة أو النوع أو الملاحظة",
+      "es": "Buscar por número, capacidad, tipo o nota",
+      "pt": "Buscar por número, capacidade, tipo ou nota",
+      "vi": "Tìm theo mã, dung lượng, loại hoặc ghi chú"
+    },
+    "Ёмкость": {
+      "ru": "Ёмкость",
+      "en": "Capacity",
+      "zh": "容量",
+      "ar": "السعة",
+      "es": "Capacidad",
+      "pt": "Capacidade",
+      "vi": "Dung lượng"
+    },
+    "Тип": {
+      "ru": "Тип",
+      "en": "Type",
+      "zh": "类型",
+      "ar": "النوع",
+      "es": "Tipo",
+      "pt": "Tipo",
+      "vi": "Loại"
+    },
+    "Модуль": {
+      "ru": "Модуль",
+      "en": "Module",
+      "zh": "模块",
+      "ar": "الموديول",
+      "es": "Módulo",
+      "pt": "Módulo",
+      "vi": "Mô-đun"
+    },
+    "Сбросить фильтры": {
+      "ru": "Сбросить фильтры",
+      "en": "Reset filters",
+      "zh": "重置筛选",
+      "ar": "تصفير الفلاتر",
+      "es": "Restablecer filtros",
+      "pt": "Redefinir filtros",
+      "vi": "Đặt lại bộ lọc"
+    },
+    "Только строки с матрицей": {
+      "ru": "Только строки с матрицей",
+      "en": "Only rows with matrix data",
+      "zh": "只看带矩阵数据的行",
+      "ar": "صفوف فيها مصفوفة بس",
+      "es": "Solo filas con matriz",
+      "pt": "Somente linhas com matriz",
+      "vi": "Chỉ dòng có ma trận"
+    },
+    "Столбцы Mac": {
+      "ru": "Столбцы Mac",
+      "en": "Mac columns",
+      "zh": "Mac 列",
+      "ar": "أعمدة Mac",
+      "es": "Columnas Mac",
+      "pt": "Colunas Mac",
+      "vi": "Cột Mac"
+    },
+    "Показано {shown} из {total} строк": {
+      "ru": "Показано {shown} из {total} строк",
+      "en": "Showing {shown} of {total} rows",
+      "zh": "显示 {shown} / {total} 行",
+      "ar": "معروض {shown} من {total} صف",
+      "es": "Se muestran {shown} de {total} filas",
+      "pt": "Mostrando {shown} de {total} linhas",
+      "vi": "Đang hiện {shown} trên {total} dòng"
+    },
+    "Ничего не найдено": {
+      "ru": "Ничего не найдено",
+      "en": "Nothing found",
+      "zh": "没有找到",
+      "ar": "مفيش نتائج",
+      "es": "No se encontró nada",
+      "pt": "Nada encontrado",
+      "vi": "Không tìm thấy gì"
+    },
+    "Обозначения": {
+      "ru": "Обозначения",
+      "en": "Key",
+      "zh": "图例",
+      "ar": "المفتاح",
+      "es": "Leyenda",
+      "pt": "Legenda",
+      "vi": "Chú giải"
+    },
+    "читает и форматирует": {
+      "ru": "читает и форматирует",
+      "en": "reads and formats",
+      "zh": "可读取并可格式化",
+      "ar": "بيقرأ ويهيّئ",
+      "es": "lee y formatea",
+      "pt": "lê e formata",
+      "vi": "đọc và định dạng được"
+    },
+    "читает, форматировать нельзя": {
+      "ru": "читает, форматировать нельзя",
+      "en": "reads, cannot format",
+      "zh": "可读取，不能格式化",
+      "ar": "بيقرأ، ما بيهيّئش",
+      "es": "lee, no formatea",
+      "pt": "lê, não formata",
+      "vi": "đọc được, không định dạng được"
+    },
+    "несовместимо": {
+      "ru": "несовместимо",
+      "en": "not compatible",
+      "zh": "不兼容",
+      "ar": "غير متوافق",
+      "es": "no compatible",
+      "pt": "não compatível",
+      "vi": "không tương thích"
+    },
+    "R — чтение, F — форматирование": {
+      "ru": "R — чтение, F — форматирование",
+      "en": "R — read, F — format",
+      "zh": "R — 读取，F — 格式化",
+      "ar": "R قراءة، F تهيئة",
+      "es": "R lectura, F formateo",
+      "pt": "R leitura, F formatação",
+      "vi": "R đọc, F định dạng"
+    },
+    "Загружаем таблицу NAND_Query.": {
+      "ru": "Загружаем таблицу NAND_Query.",
+      "en": "Loading the NAND_Query table.",
+      "zh": "正在加载 NAND_Query 表。",
+      "ar": "بنحمّل جدول NAND_Query.",
+      "es": "Cargando la tabla NAND_Query.",
+      "pt": "Carregando a tabela NAND_Query.",
+      "vi": "Đang tải bảng NAND_Query."
+    },
+    "Файл таблицы NAND_Query отсутствует в этой установке или не читается: {path}. Переустановите программу официальным установщиком.": {
+      "ru": "Файл таблицы NAND_Query отсутствует в этой установке или не читается: {path}. Переустановите программу официальным установщиком.",
+      "en": "The NAND_Query table file is missing from this installation or cannot be read: {path}. Reinstall the program with the official installer.",
+      "zh": "本次安装中缺少 NAND_Query 表文件或无法读取：{path}。请用官方安装程序重新安装。",
+      "ar": "ملف جدول NAND_Query مش موجود في التنصيبة دي أو مش بيتقرا: {path}. ثبّت البرنامج تاني بالمنصّب الرسمي.",
+      "es": "El archivo de la tabla NAND_Query falta en esta instalación o no se puede leer: {path}. Reinstale el programa con el instalador oficial.",
+      "pt": "O arquivo da tabela NAND_Query está faltando nesta instalação ou não pode ser lido: {path}. Reinstale o programa com o instalador oficial.",
+      "vi": "Tệp bảng NAND_Query không có trong bản cài này hoặc không đọc được: {path}. Cài lại chương trình bằng bộ cài chính thức."
+    },
+    "Матрица совместимости: чип и модель": {
+      "ru": "Матрица совместимости: чип и модель",
+      "en": "Compatibility matrix: chip and model",
+      "zh": "兼容性矩阵：芯片与机型",
+      "ar": "مصفوفة التوافق: الشريحة والموديل",
+      "es": "Matriz de compatibilidad: chip y modelo",
+      "pt": "Matriz de compatibilidade: chip e modelo",
+      "vi": "Ma trận tương thích: chip và dòng máy"
+    },
+    "Тип этой строки не подтверждён источником": {
+      "ru": "Тип этой строки не подтверждён источником",
+      "en": "This row's type is not confirmed by a source",
+      "zh": "该行的类型没有来源确认",
+      "ar": "نوع الصف ده مش متأكد من مصدر",
+      "es": "El tipo de esta fila no está confirmado por una fuente",
+      "pt": "O tipo desta linha não é confirmado por uma fonte",
+      "vi": "Loại của dòng này chưa được nguồn xác nhận"
+    },
+    "Собрана": {
+      "ru": "Собрана",
+      "en": "Generated",
+      "zh": "生成时间",
+      "ar": "اتعملت",
+      "es": "Generada",
+      "pt": "Gerada",
+      "vi": "Tạo lúc"
     }
   }
 }
