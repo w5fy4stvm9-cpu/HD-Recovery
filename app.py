@@ -93,6 +93,19 @@ def engine_mb():
     return round(size/1048576,1) if size>0 else ''
 
 
+def fw_size(value):
+    """A firmware's size in the units the page shows, or a dash when the catalogue did not say.
+
+    The page draws the same row with fmtGB, which counts decimal gigabytes. Two formats for
+    one file would put 10.4 GB in the dialog and 11.1 GB on the card behind it.
+    """
+    try: n=int(value)
+    except (TypeError,ValueError): return '—'
+    if n<=0: return '—'
+    if n>=1e9: return f'{n/1e9:.1f} GB'
+    return f'{round(n/1e6)} MB'
+
+
 def battery_brief(root):
     """The battery counters, read once with the device card. Never raises.
 
@@ -129,6 +142,10 @@ class Studio:
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
         self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
+        # The firmware page's picker: the catalogue rows for one model, the model they were
+        # read for, and the line the page shows under its buttons. Kept apart from _tools
+        # because it is not a tool's answer, it is the page's own state.
+        self._fw_rows=[]; self._fw_model_name=''; self._fw_notice_data=None; self._fw_pick_data=None
         self._watch_services=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
@@ -164,6 +181,12 @@ class Studio:
         with self._lock:
             self._language=language;i18n.set_language(language)
             if self._stage_key:self._stage=self._tr(self._stage_key,**self._stage_fields)
+            # A notice the code wrote as a sentence was translated when it was written; it
+            # cannot be re-read in the new language, so it goes instead of sitting there in
+            # the old one. A notice stored as a key is re-read and stays.
+            for slot in ('_fw_notice_data','_fw_pick_data'):
+                entry=getattr(self,slot)
+                if entry and not entry.get('key'):setattr(self,slot,None)
             try:save_preferences({'language':language})
             except OSError:return {'ok':False}
         return {'ok':True}
@@ -183,7 +206,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key']} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -436,13 +459,116 @@ class Studio:
         with self._lock:self._paths['ipsw']=str(found[0])
         self._write(self._tr('Найдена IPSW: {name}',name=found[0].name),'ok')
     def _download(self):
-        if not self._device:self._detect()
-        if not self._evidence:self._analyse()
-        e=self._evidence;c.require(e and e.kind=='confirmed' and e.build,self._tr('Требуется подтверждённая ошибка и сборка из журнала.'))
-        c.require(e.ecids==(self._device.ecid,) and e.update,self._tr('Журнал не соответствует подключённому iPhone и режиму Update.'))
-        p=c.download_firmware(self._device,e.build,self._write)
+        try:
+            if not self._device:self._detect()
+            if not self._evidence:self._analyse()
+            e=self._evidence;c.require(e and e.kind=='confirmed' and e.build,self._tr('Нужен журнал с подтверждённой ошибкой и сборкой: эта кнопка берёт сборку из журнала. Чтобы выбрать версию самому, нажмите «Показать сборки» в списке для подключённого iPhone.'))
+            c.require(e.ecids==(self._device.ecid,) and e.update,self._tr('Журнал не соответствует подключённому iPhone и режиму Update.'))
+            p=c.download_firmware(self._device,e.build,lambda text:self._fw_progress('main',text))
+        except (ValueError,OSError,subprocess.SubprocessError) as error:
+            # The button is on the firmware page and the log panel is on another one, so a
+            # refusal that only went to the log read as a dead button. It is kept on the page
+            # he pressed as well, and still raised so the run ends as a refusal, not a success.
+            self._fw_say('main',text=str(error)[:300],level='warn'); raise
         with self._lock:self._paths['ipsw']=str(p)
+        self._fw_say('main',key='IPSW скачана, размер и контрольная сумма проверены.',level='ok')
         self._write(self._tr('IPSW скачана, размер и контрольная сумма проверены.'),'ok')
+    def _fw_say(self,slot,key=None,level='warn',text=None,**fields):
+        """One line under the button that produced it.
+
+        Two slots, because the firmware page has two download buttons and one line shared
+        by both would print the picker's answer under the other button. A key is re-read on
+        every render and follows the language he chose; a sentence was translated when it
+        was produced and cannot be, which is why set_language drops that kind instead of
+        leaving it in the old language.
+        """
+        entry={'key':key,'text':text,'level':level,'fields':fields}
+        with self._lock:
+            if slot=='pick':self._fw_pick_data=entry
+            else:self._fw_notice_data=entry
+    def _fw_payload(self,slot):
+        n=self._fw_pick_data if slot=='pick' else self._fw_notice_data
+        if not n:return None
+        return {'level':n['level'],'text':(self._tr(n['key'],**n['fields']) if n['key'] else n['text']) or ''}
+    def _fw_progress(self,slot,text):
+        # A multi-gigabyte download that reports nothing on the page it started from is the
+        # same dead button as a refusal nobody sees. The console line stays as well.
+        self._fw_say(slot,text=text,level='info');self._write(text)
+    def _fw_model(self,root):
+        """The model of the phone attached now, in any mode, or a refusal naming what to fix."""
+        c.check_engine(root)
+        info=x.device_info(root)
+        product=str(info.get('product') or '')
+        c.require(re.fullmatch(r'iPhone\d+,\d+',product),self._tr('Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.'))
+        return product
+    def firmware_builds(self):
+        """The builds the connected model can take, from the catalogue the Firmware Center reads.
+
+        Same source as the center page's own list: IPSW.me, per model. A second catalogue
+        here would be a second answer to the same question, and the page that offers a
+        build the phone cannot take is the one that gets someone hurt.
+        """
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            root=self._paths['engine']
+        def task():
+            try:
+                product=self._fw_model(root)
+                rows=x.catalog(product)
+            except (ValueError,OSError,subprocess.SubprocessError) as error:
+                self._fw_say('pick',text=str(error)[:300],level='warn');raise
+            with self._lock:
+                self._fw_rows=rows;self._fw_model_name=product
+            if not rows:
+                self._fw_say('pick',key='Каталог IPSW.me не вернул ни одной сборки для модели {model}.',level='warn',model=product)
+                return
+            self._fw_say('pick',key='Сборки для модели {model}: {count}. Выберите версию и скачайте её.',level='ok',model=product,count=len(rows))
+        return self._job('Каталог сборок',task)
+    def download_build(self,build):
+        """Download the build he picked, for the model the list was read for.
+
+        The build has to be one the list carried, and the catalogue is read again inside
+        the download, so the size and the checksum that are checked are the catalogue's
+        own and not a number the page handed back.
+        """
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            product=self._fw_model_name;rows=list(self._fw_rows)
+        if not rows or not product:
+            return {'ok':False,'error':self._tr('Список сборок не загружен: нажмите «Показать сборки», затем выберите версию.')}
+        row=next((r for r in rows if str(r.get('build',''))==str(build or '')),None)
+        if row is None:return {'ok':False,'error':self._tr('Выберите сборку из списка для подключённой модели.')}
+        # A list read for one model is not a list for whatever is on the bench now. With a
+        # phone attached and a different model, the wrong IPSW is one press away, so the
+        # refusal comes before the question instead of after the download.
+        try:attached=self._fw_model(self._paths['engine'])
+        except (ValueError,OSError,subprocess.SubprocessError):attached=''
+        if attached and attached!=product:
+            return {'ok':False,'error':self._tr('Список сборок прочитан для модели {list}, а подключён {attached}. Нажмите «Показать сборки» и выберите заново.',list=product,attached=attached)}
+        if self._window is not None:
+            # The same warning the matching-build button gets, with the numbers of this one:
+            # he chose it, so the dialog names what he chose instead of the general size.
+            prompt='Скачать iOS {version} ({build}) для модели {model}? Файл занимает {size}.'
+            if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt,version=str(row.get('version','')),build=row['build'],model=product,size=fw_size(row.get('size')))):return {'ok':False}
+        def task():
+            try:path=c.download_build(product,row['build'],lambda text:self._fw_progress('pick',text),signed_only=False)
+            except ValueError as error:
+                self._fw_say('pick',text=str(error)[:300],level='warn');raise
+            except (OSError,subprocess.SubprocessError) as error:
+                text=self._tr('Скачивание не завершилось: {error}',error=str(error)[:200])
+                self._fw_say('pick',text=text,level='warn');raise ValueError(text)
+            with self._lock:self._paths['ipsw']=str(path)
+            # What the catalogue said about signing when the list was read, said again next
+            # to the file he now has: an unsigned build is a file, not an install.
+            if row.get('signed'):
+                key='Сборка iOS {version} ({build}) скачана: размер и контрольная сумма совпали с каталогом.'
+                level='ok'
+            else:
+                key='Сборка iOS {version} ({build}) скачана: размер и контрольная сумма совпали с каталогом. Apple её не подписывает, поэтому установить её на этот телефон сейчас нельзя.'
+                level='warn'
+            self._fw_say('pick',key=key,level=level,version=str(row.get('version','')),build=row['build'])
+            self._write(self._tr(key,version=str(row.get('version','')),build=row['build']),level)
+        return self._job('Загрузка IPSW',task)
     def _check(self):
         c.require(all(self._paths.values()),self._tr('Нужны движок, журнал и IPSW.'))
         self._analyse();self._write(self._tr('Проверяем ECID, BuildManifest, подпись, хеш IPSW и --no-action. Это может занять время.'))

@@ -590,6 +590,20 @@ with sync_playwright() as pw:
     assert p.locator('[data-update-stage]').is_hidden()
     assert p.locator('[data-update-detail]').is_hidden()
     pick_language(p,'ru')
+    # The firmware page answers where he pressed. He pressed "download the matching build"
+    # and nothing appeared, because the refusal went to the log panel on another page. The
+    # picker needs the model of the phone, and with no engine and no phone the reason has to
+    # be on this page; a download with nothing chosen has to be dead rather than silent.
+    p.locator('[data-page=firmware]').click()
+    assert p.locator('[data-view=firmware]').is_visible()
+    assert p.locator('[data-fw-download]').is_disabled(), 'a download with no build chosen must be disabled'
+    p.locator('[data-fw-load]').click()
+    p.wait_for_function("document.querySelector('[data-fw-pick-note]').textContent.trim().length>0")
+    lang=p.evaluate("document.documentElement.lang.split('-')[0]")
+    expected=tr('Движок не готов. Нажмите «Подготовить движок».',lang)
+    got=p.locator('[data-fw-pick-note]').inner_text().strip()
+    assert got==expected,(lang,got,expected)
+    assert p.locator('[data-fw-note]').first.is_hidden(), 'the picker line must not print under the other button'
     # Nothing may still read Russian in the Arabic UI before the first state arrives: the markup's
     # own placeholders are wired to the catalogue rather than left in the source language.
     fresh=browser.new_context(viewport={'width':1400,'height':1000},bypass_csp=True).new_page()
