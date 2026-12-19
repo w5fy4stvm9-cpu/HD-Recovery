@@ -75,6 +75,45 @@ class TestOnePartUnderEverySpelling(unittest.TestCase):
         self.assertIsNone(got['fits'])
 
 
+class TestHisDecisionsOf20261219(unittest.TestCase):
+    """Each of these was a disagreement between the record and his sheet, and he settled it."""
+
+    def test_k8b2_is_two_terabytes_and_the_2024_was_a_typo(self):
+        self.assertEqual(nand.lookup('K8B2')['capacity_gb'], 2048)
+
+    def test_a_combined_capacity_is_not_read_into_a_part(self):
+        # GQ read 320 because a 256+64 combination had been written into the table; the part is 256.
+        self.assertEqual(nand.lookup('HN3GQBT5CAX368')['capacity_gb'], 256)
+        self.assertEqual(nand.lookup('HN3GQBA5CAX268')['capacity_gb'], 256)
+
+    def test_tsb4228_is_192_and_tsb4227_is_the_128_part(self):
+        self.assertEqual(nand.lookup('TSB4228')['capacity_gb'], 192)
+        self.assertEqual(nand.lookup('TSB4227')['capacity_gb'], 128)
+
+    def test_sdseegkh_is_an_s5e_part(self):
+        self.assertEqual(nand.lookup('SDSEEGGKH')['package'], 'BGA110 -S5E')
+
+    def test_i6_answers_as_an_alias_and_never_as_its_own_part(self):
+        self.assertNotIn('SDSBFBGI6', {row['code'] for row in DATA['codes']})
+        for code in ('SDSBFBGI6', 'SDSBFBGI6-192G'):
+            got = nand.lookup(code)
+            self.assertEqual(got['status'], 'resolved', code)
+            self.assertEqual(got['capacity_gb'], 128, code)
+
+    def test_a_blank_chip_code_answers_from_its_plain_part(self):
+        for plain in ('H23QEG8I26ADQ', 'H23B8T85K7AFJ', 'H23BFG8127AED'):
+            whole, blank = nand.lookup(plain), nand.lookup(plain + '-BC')
+            self.assertEqual(whole['status'], 'resolved', plain)
+            self.assertEqual(whole['capacity_gb'], blank['capacity_gb'], plain)
+            self.assertEqual(whole['package'], blank['package'], plain)
+
+    def test_a_part_whose_capacity_is_not_established_says_so(self):
+        got = nand.lookup('SDMVGJLKH')
+        self.assertEqual(got['status'], 'unresolved')
+        self.assertIsNone(got['capacity_gb'])
+        self.assertIn('programmer', got['detail'])
+
+
 class TestOneFamilyIsNotAnother(unittest.TestCase):
     def test_a_device_code_is_read_in_its_own_family_only(self):
         # 5A4 is 256 GB in S5E and means nothing in S6E; 8A7 is the S6E code for 256 GB.

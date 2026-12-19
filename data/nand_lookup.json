@@ -1317,13 +1317,14 @@
    "code": "TSB4228",
    "vendor": "Kioxia/Toshiba",
    "family": "kioxia_tsb",
-   "capacity_gb": 128,
+   "capacity_gb": 192,
    "confidence": "community",
    "sources": [
     "https://rs-etech.com/tsb4228",
     "https://logi.wiki/index.php/MacBook_NAND_List"
    ],
-   "notes": "Parts vendor sells TSB4228 as a 128G BGA110 chip. The Mac list also shows it as a 192G raw part on some boards, so 128GB is the iPhone-facing value and the Mac reading stays a separate raw-capacity fact."
+   "notes": "Owner decision 2026-12-19: TSB4228 is the 192G Toshiba T2/MacBook part and TSB4227 is the 128G part, so the earlier 128G reading was wrong and is gone. Package BGA110 -S4E and capacity 192G as his master sheet records them after the two TSB4228 rows were merged (sheet row 221).",
+   "package": "BGA110 -S4E"
   },
   {
    "code": "THGBX4G9T4KLF0C",
@@ -1612,9 +1613,12 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 29: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B1T82D6ADQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 25: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B1T82D6ADQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B1T82D6ADQ-BC"
    ]
   },
   {
@@ -1625,9 +1629,12 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 30: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B1T82D7AEQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 334: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B1T82D7AEQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B1T82D7AEQ-BC"
    ]
   },
   {
@@ -1638,7 +1645,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 46: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 39: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -1651,9 +1658,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 47: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2588H7AEQ-BC, H23B258BH7AEQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 360: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2588H7AEQ-BC, H23B258BH7AEQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B258BH7AEQ-BC"
    ]
   },
   {
@@ -1664,9 +1674,12 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 48: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2T83G6ADQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 40: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2T83G6ADQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B2T83G6ADQ-BC"
    ]
   },
   {
@@ -1677,9 +1690,12 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 49: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2T83G7AEQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 362: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B2T83G7AEQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B2T83G7AEQ-BC"
    ]
   },
   {
@@ -1690,9 +1706,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 75: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4689K7AFJ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 389: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4689K7AFJ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B4689K7AFJ-BC"
    ]
   },
   {
@@ -1703,9 +1722,12 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 76: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4T84K6AEQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 390: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4T84K6AEQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B4T84K6AEQ-BC"
    ]
   },
   {
@@ -1716,9 +1738,12 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 77: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4T84K7AEQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 391: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B4T84K7AEQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B4T84K7AEQ-BC"
    ]
   },
   {
@@ -1729,9 +1754,12 @@
    "package": "BGA110 -S5E(Thick）",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 90: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B8T85K6AFJ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 71: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B8T85K6AFJ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B8T85K6AFJ-BC"
    ]
   },
   {
@@ -1742,9 +1770,12 @@
    "package": "BGA110 -S5E(Thick）",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 92: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B8T85K7AFJ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 72: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23B8T85K7AFJ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23B8T85K7AFJ-BC"
    ]
   },
   {
@@ -1755,9 +1786,12 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 16: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23BFG8127AED-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 15: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23BFG8127AED-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23BFG8127AED-BC"
    ]
   },
   {
@@ -1768,9 +1802,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 31: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1586J6AEQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 335: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1586J6AEQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q1586J6AEQ-BC"
    ]
   },
   {
@@ -1781,9 +1818,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 32: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 336: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q1T83G6ADQ-BC"
    ]
   },
   {
@@ -1794,9 +1834,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 33: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADS-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 26: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADS-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q1T83G6ADS-BC"
    ]
   },
   {
@@ -1807,9 +1850,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 34: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADY-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 27: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q1T83G6ADY-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q1T83G6ADY-BC"
    ]
   },
   {
@@ -1820,7 +1866,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 36: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 29: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -1833,7 +1879,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 37: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 30: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -1846,9 +1892,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 50: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2587K6AFJ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 363: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2587K6AFJ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q2587K6AFJ-BC"
    ]
   },
   {
@@ -1859,9 +1908,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 51: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AEQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 364: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AEQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q2T84K6AEQ-BC"
    ]
   },
   {
@@ -1872,9 +1924,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 52: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AES-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 41: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AES-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q2T84K6AES-BC"
    ]
   },
   {
@@ -1885,9 +1940,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 53: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AEY-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 42: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T84K6AEY-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q2T84K6AEY-BC"
    ]
   },
   {
@@ -1898,9 +1956,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 54: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T8PG6MDS-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 365: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T8PG6MDS-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q2T8PG6MDS-BC"
    ]
   },
   {
@@ -1911,7 +1972,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 55: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 43: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -1924,9 +1985,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 56: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T8QK6MES-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 366: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q2T8QK6MES-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q2T8QK6MES-BC"
    ]
   },
   {
@@ -1937,9 +2001,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 78: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4689K7AFJ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 392: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4689K7AFJ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q4689K7AFJ-BC"
    ]
   },
   {
@@ -1950,9 +2017,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 79: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T85K6AFJ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 62: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T85K6AFJ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q4T85K6AFJ-BC"
    ]
   },
   {
@@ -1963,9 +2033,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 80: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T85K6AFS-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 393: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T85K6AFS-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q4T85K6AFS-BC"
    ]
   },
   {
@@ -1976,9 +2049,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 81: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T8QK6BB0-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 63: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T8QK6BB0-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q4T8QK6BB0-BC"
    ]
   },
   {
@@ -1989,9 +2065,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 82: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T8QK6MES-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 394: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23Q4T8QK6MES-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23Q4T8QK6MES-BC"
    ]
   },
   {
@@ -2015,9 +2094,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 10: capacity 32G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QEG8I26ADQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 294: capacity 32G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QEG8I26ADQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23QEG8I26ADQ-BC"
    ]
   },
   {
@@ -2028,7 +2110,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 11: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 10: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2041,9 +2123,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 18: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADJ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 16: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADJ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23QFG82D6ADJ-BC"
    ]
   },
   {
@@ -2054,9 +2139,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 19: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADQ-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 307: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADQ-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23QFG82D6ADQ-BC"
    ]
   },
   {
@@ -2067,9 +2155,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 20: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADS-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 306: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADS-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23QFG82D6ADS-BC"
    ]
   },
   {
@@ -2080,9 +2171,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 21: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADY-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 18: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG82D6ADY-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23QFG82D6ADY-BC"
    ]
   },
   {
@@ -2093,9 +2187,12 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 22: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG8ND6MDS-BC.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 308: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part H23QFG8ND6MDS-BC.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
+   ],
+   "aliases": [
+    "H23QFG8ND6MDS-BC"
    ]
   },
   {
@@ -2119,7 +2216,7 @@
    "package": "BGA52",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 12: capacity 32G, package BGA52, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 11: capacity 32G, package BGA52, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2158,7 +2255,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 13: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 12: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2171,7 +2268,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 14: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 13: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2184,7 +2281,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 15: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 14: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2197,7 +2294,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 24: capacity 64G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 20: capacity 64G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2210,7 +2307,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 38: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 31: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2223,7 +2320,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 57: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 44: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2236,7 +2333,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 27: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 23: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2249,7 +2346,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 28: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 24: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2262,7 +2359,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 58: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 45: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2275,7 +2372,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 59: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 46: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2288,7 +2385,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 60: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 47: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2301,7 +2398,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 61: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 48: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2314,7 +2411,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 62: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 49: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2327,7 +2424,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 40: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 33: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2340,7 +2437,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 41: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 34: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2353,7 +2450,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 42: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 35: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2366,7 +2463,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 43: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 36: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2379,7 +2476,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 44: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 37: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2392,7 +2489,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 64: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 51: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2405,7 +2502,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 65: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 52: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2418,7 +2515,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 66: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 53: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2431,7 +2528,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 67: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 54: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2444,7 +2541,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 68: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 55: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2457,7 +2554,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 69: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 56: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2470,7 +2567,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 70: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 57: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2483,7 +2580,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 72: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 59: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2496,7 +2593,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 73: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 60: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2509,7 +2606,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 84: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 65: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2522,7 +2619,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 85: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 66: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2535,7 +2632,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 86: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 67: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2548,7 +2645,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 87: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 68: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2561,7 +2658,7 @@
    "package": "BGA315 -S6E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 88: capacity 512G, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 69: capacity 512G, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2574,7 +2671,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 94: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 74: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2587,7 +2684,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 95: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 75: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2600,7 +2697,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 96: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 76: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2613,7 +2710,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 97: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 77: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2626,7 +2723,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 98: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 78: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2639,7 +2736,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 99: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 79: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2652,7 +2749,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 100: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 80: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2665,7 +2762,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 101: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 81: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2678,7 +2775,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 102: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 82: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2691,7 +2788,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 103: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 83: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2704,7 +2801,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 104: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 84: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2717,7 +2814,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 105: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 85: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2730,7 +2827,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 212: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 191: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2743,7 +2840,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 213: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 192: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2756,7 +2853,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 214: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 193: capacity 64G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2769,7 +2866,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 229: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 208: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2782,7 +2879,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 230: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 209: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2795,7 +2892,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 231: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part K5A3XI6431TA.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 210: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part K5A3XI6431TA.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2808,7 +2905,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 268: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 247: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2821,7 +2918,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 269: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 248: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2834,7 +2931,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 270: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 249: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2847,7 +2944,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 247: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 226: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2860,7 +2957,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 248: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 227: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2873,7 +2970,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 249: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 228: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2886,7 +2983,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 280: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 259: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2899,7 +2996,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 281: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 260: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2912,7 +3009,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 282: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 261: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2925,7 +3022,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 250: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 229: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2938,7 +3035,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 283: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 262: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2951,7 +3048,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 284: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 263: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2964,7 +3061,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 271: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 250: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2977,7 +3074,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 266: capacity 320G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 245: capacity 320G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -2990,7 +3087,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 285: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 264: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3003,7 +3100,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 286: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. The bare code K6B2 answers from this row: his sheet records K6B2_1TB with no capacity of its own (row 440), and both full markings, K6B2SP2159TA and K6B2UT6423TA, are 1TB BGA315 -S5E (rows 286 and 287).",
+   "notes": "From his NAND_Compatibility_Master sheet, row 265: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. The bare code K6B2 answers from this row: his sheet records K6B2_1TB with no capacity of its own (row 419), and both full markings, K6B2SP2159TA and K6B2UT6423TA, are 1TB BGA315 -S5E (rows 265 and 266).",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ],
@@ -3019,7 +3116,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 287: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 266: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3032,7 +3129,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 297: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 276: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3045,7 +3142,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 251: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 230: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3058,7 +3155,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 272: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 251: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3071,7 +3168,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 288: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 267: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3084,7 +3181,7 @@
    "package": "BGA315 -S6E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 289: capacity 1TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 268: capacity 1TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3097,7 +3194,7 @@
    "package": "BGA315 -S6E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 290: capacity 1TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 269: capacity 1TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3110,7 +3207,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 215: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 194: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3123,7 +3220,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 232: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 211: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3136,7 +3233,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 253: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 232: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3149,7 +3246,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 274: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 253: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3162,7 +3259,7 @@
    "package": "BGA110 -S5E(Thick）",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 291: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 270: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3175,7 +3272,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 292: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 271: capacity 1TB, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3188,7 +3285,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 275: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 254: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3201,7 +3298,7 @@
    "package": "BGA110 -S5E(Thick）",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 293: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 272: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3214,7 +3311,7 @@
    "package": "BGA110 -S5E(Thick）",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 294: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 273: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3227,7 +3324,7 @@
    "package": "BGA110 -S5E(Thick）",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 295: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 274: capacity 1TB, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3240,7 +3337,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 216: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 195: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3253,7 +3350,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 254: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 233: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3266,7 +3363,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 276: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 255: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3279,7 +3376,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 256: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 235: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3292,7 +3389,7 @@
    "package": "BGA110 -S5E(Thick）",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 257: capacity 256G, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 236: capacity 256G, package BGA110 -S5E(Thick）, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3305,7 +3402,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 106: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 86: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3318,7 +3415,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 107: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 87: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3331,7 +3428,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 108: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 88: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3344,7 +3441,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 113: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 93: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3357,7 +3454,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 114: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 94: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3370,7 +3467,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 115: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 95: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3383,7 +3480,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 116: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 96: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3396,7 +3493,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 120: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 100: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3409,7 +3506,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 109: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 89: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3422,7 +3519,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 110: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 90: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3435,7 +3532,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 117: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 97: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3448,7 +3545,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 118: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 98: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3461,7 +3558,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 121: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part KLBFG8R5DBEOU3A1TP.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 101: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part KLBFG8R5DBEOU3A1TP.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3474,7 +3571,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 122: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 102: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3487,7 +3584,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 123: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 103: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3500,7 +3597,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 125: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 105: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3513,7 +3610,7 @@
    "package": "BGA315 -S6E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 126: capacity 2TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 106: capacity 2TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3526,7 +3623,7 @@
    "package": "BGA315 -S6E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 127: capacity 2TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part KLB1GAN5EBF1V3A1.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 107: capacity 2TB, package BGA315 -S6E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part KLB1GAN5EBF1V3A1.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3539,7 +3636,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 296: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 275: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3552,7 +3649,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 128: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 108: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3565,7 +3662,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 140: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 120: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3578,7 +3675,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 129: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 109: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3591,7 +3688,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 133: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 113: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3604,7 +3701,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 141: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 121: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3617,7 +3714,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 159: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 138: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3630,7 +3727,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 142: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 122: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3643,7 +3740,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 161: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 140: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3656,7 +3753,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 134: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 114: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3669,7 +3766,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 143: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 123: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3682,7 +3779,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 162: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 141: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3695,7 +3792,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 180: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 159: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3708,7 +3805,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 135: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 115: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3721,7 +3818,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 144: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 124: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3734,7 +3831,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 163: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 142: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3747,7 +3844,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 145: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 125: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3760,7 +3857,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 164: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 143: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3773,7 +3870,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 181: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 160: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3786,7 +3883,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 146: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 126: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3799,7 +3896,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 165: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 144: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3812,7 +3909,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 147: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 127: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3825,7 +3922,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 166: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 145: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3838,7 +3935,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 130: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 110: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3851,7 +3948,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 136: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 116: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3864,7 +3961,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 183: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 162: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3877,7 +3974,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 148: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 128: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3890,7 +3987,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 167: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 146: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3903,7 +4000,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 176: capacity 320G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 155: capacity 320G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3916,7 +4013,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 184: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 163: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3929,7 +4026,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 185: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 164: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3942,7 +4039,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 168: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMV1K102.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 147: capacity 256G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMV1K102.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3955,7 +4052,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 182: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMVIKI04-512G.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 161: capacity 512G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMVIKI04-512G.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3968,7 +4065,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 192: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMV1K108.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 171: capacity 1TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDMV1K108.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3981,7 +4078,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 137: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 117: capacity 64G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -3994,7 +4091,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 150: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 130: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4007,7 +4104,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 200: capacity 160G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 179: capacity 160G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4020,7 +4117,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 169: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 148: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4033,7 +4130,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 186: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 165: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4046,7 +4143,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 193: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 172: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4059,7 +4156,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 131: capacity 32G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 111: capacity 32G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4072,7 +4169,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 138: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 118: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4085,26 +4182,26 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 152: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 132: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
   },
   {
-   "code": "SDSBFBGI6",
+   "code": "SDSBFBG16",
    "vendor": "SanDisk/WD",
    "family": "",
    "capacity_gb": 128,
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 153: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. Owner decision 2026-12-19: 128G, not 192G. SanDisk makes no single 192G part in this family for an iPhone or iPad; the 192 in maintenance sheets comes from a two-chip (Dual-Die/Combo) upgrade configuration or a manual entry, and the 16 or I6 at the end of the code is the die generation and channel configuration of the 128G BGA110 part. The -192G form is a sheet suffix, not a marking, and is kept here as an alias only.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 131: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. Owner decision 2026-12-19: 128G, not 192G. SanDisk makes no single 192G part in this family for an iPhone or iPad; the 192 in maintenance sheets comes from a two-chip (Dual-Die/Combo) upgrade configuration or a manual entry, and the 16 or I6 at the end of the code is the die generation and channel configuration of the 128G BGA110 part. The -192G form is a sheet suffix, not a marking, and is kept here as an alias only. SDSBFBG16 is the primary spelling and SDSBFBGI6 is an alias of it (owner decision 2026-12-19); the sheet row that carried I6 as its own row was merged into this one, and no part answers under I6 alone.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ],
    "aliases": [
-    "SDSBFBG16",
     "SDSBFBG16-192G",
+    "SDSBFBGI6",
     "SDSBFBGI6-192G"
    ]
   },
@@ -4116,7 +4213,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 170: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 149: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4129,7 +4226,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 187: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 166: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4142,7 +4239,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 177: capacity 320G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 156: capacity 320G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4155,7 +4252,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 188: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 167: capacity 512G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4165,10 +4262,10 @@
    "vendor": "SanDisk/WD",
    "family": "",
    "capacity_gb": 1024,
-   "package": "BGA110 -S4E",
+   "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 194: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 173: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. Owner decision 2026-12-19: the SDSEE family comes in S5E only, so the package is BGA110 -S5E, not BGA110 -S4E.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4181,7 +4278,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 154: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 133: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4194,7 +4291,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 201: capacity 160G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 180: capacity 160G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4207,7 +4304,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 171: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 150: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4220,7 +4317,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 202: capacity 288G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 181: capacity 288G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4233,7 +4330,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 155: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 134: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4246,7 +4343,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 172: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 151: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4259,7 +4356,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 189: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 168: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4272,7 +4369,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 195: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 174: capacity 1TB, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4285,7 +4382,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 156: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 135: capacity 128G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4298,7 +4395,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 173: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 152: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4311,7 +4408,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 178: capacity 320G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 157: capacity 320G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4324,7 +4421,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 190: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 169: capacity 512G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4337,7 +4434,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 157: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 136: capacity 128G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4350,7 +4447,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 174: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 153: capacity 256G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4363,7 +4460,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 179: capacity 320G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 158: capacity 320G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4376,7 +4473,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 191: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 170: capacity 512G, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4389,7 +4486,7 @@
    "package": "BGA315",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 197: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 176: capacity 1TB, package BGA315, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4402,7 +4499,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 199: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDSFGLJOH.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 178: capacity 2TB, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part SDSFGLJOH.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4415,7 +4512,7 @@
    "package": "BGA110 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 175: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 154: capacity 256G, package BGA110 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4428,7 +4525,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 158: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 137: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4441,7 +4538,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 234: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 213: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4454,7 +4551,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 217: capacity 64G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 196: capacity 64G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4467,7 +4564,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 203: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 182: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4480,7 +4577,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 207: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part THGBX2G8B4JLAO1.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 186: capacity 32G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown. His sheets also write the same part THGBX2G8B4JLAO1.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4493,7 +4590,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 204: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 183: capacity 16G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4506,7 +4603,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 205: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 184: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4519,7 +4616,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 206: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 185: capacity 16G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4532,7 +4629,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 208: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 187: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4545,7 +4642,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 219: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 198: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4558,7 +4655,7 @@
    "package": "BGA60",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 235: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 214: capacity 128G, package BGA60, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4571,7 +4668,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 209: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 188: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4584,7 +4681,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 221: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 200: capacity 64G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4597,7 +4694,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 236: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 215: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4610,7 +4707,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 237: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 216: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4623,7 +4720,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 259: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 238: capacity 256G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4636,7 +4733,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 277: capacity 512G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 256: capacity 512G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4649,7 +4746,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 260: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 239: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4662,7 +4759,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 222: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 201: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4675,7 +4772,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 238: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. The bare code TSB3227 is the same part in his sheet (row 378, 128G) and answers from this row.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 217: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown. The bare code TSB3227 is the same part in his sheet (row 357, 128G) and answers from this row.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ],
@@ -4691,7 +4788,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 261: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 240: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4704,7 +4801,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 223: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 202: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4717,7 +4814,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 210: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 189: capacity 32G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4730,7 +4827,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 239: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 218: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4743,7 +4840,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 224: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 203: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4756,7 +4853,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 240: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 219: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4769,7 +4866,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 225: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 204: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4782,7 +4879,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 226: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 205: capacity 64G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4795,7 +4892,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 241: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 220: capacity 128G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4808,7 +4905,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "derived",
-   "notes": "From his NAND_Compatibility_Master sheet, row 263: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 242: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4821,7 +4918,7 @@
    "package": "BGA110 -S4E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 264: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 243: capacity 256G, package BGA110 -S4E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4834,7 +4931,7 @@
    "package": "BGA70 -S3E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 243: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 222: capacity 128G, package BGA70 -S3E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4847,7 +4944,7 @@
    "package": "BGA315 -S5E",
    "shipped_in": [],
    "confidence": "community",
-   "notes": "From his NAND_Compatibility_Master sheet, row 300: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 279: capacity 128G, package BGA315 -S5E, as recorded there. Imported vendor/programmer data, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4861,7 +4958,7 @@
    "shipped_in": [],
    "confidence": "community",
    "aliases": [],
-   "notes": "From his NAND_Compatibility_Master sheet, row 196: capacity 1TB, type S5E. The package is not recorded there, so none is given here. Row 449 of the same sheet pairs this code with SDMVGJLKH and records no capacity for either. Imported from his sheet, not a teardown.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 175: capacity 1TB, type S5E. The package is not recorded there, so none is given here. Row 449 of the same sheet pairs this code with SDMVGJLKH and records no capacity for either. Imported from his sheet, not a teardown.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4877,7 +4974,7 @@
    "aliases": [
     "THGBX4TOT8KLF0E"
    ],
-   "notes": "From his NAND_Compatibility_Master sheet, row 377: capacity 128G, package BGA60 (eMMC for iPhone 5/5S/6/6 Plus and iPad 2/3/4/Air 1/2/mini 1-4). The sheet merged the THGBX4TOT8KLF0E spelling into this one: bga60_nand_info.txt lists THGBX4T0T8KLF0E and no source carries the TOT form, so it is kept as an alias and answers from this row.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 356: capacity 128G, package BGA60 (eMMC for iPhone 5/5S/6/6 Plus and iPad 2/3/4/Air 1/2/mini 1-4). The sheet merged the THGBX4TOT8KLF0E spelling into this one: bga60_nand_info.txt lists THGBX4T0T8KLF0E and no source carries the TOT form, so it is kept as an alias and answers from this row.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4893,7 +4990,7 @@
    "aliases": [
     "THGVX1G8D4GLA0B"
    ],
-   "notes": "From his NAND_Compatibility_Master sheet, row 325: capacity 32G, package BGA60 (eMMC for iPhone 5/5S/6/6 Plus and iPad 2/3/4/Air 1/2/mini 1-4). The sheet merged the THGVX1G8D4GLA0B spelling into this one: bga60_nand_info.txt lists THGVX1G8D4GLA08 and no source carries the 0B form, so it is kept as an alias and answers from this row.",
+   "notes": "From his NAND_Compatibility_Master sheet, row 304: capacity 32G, package BGA60 (eMMC for iPhone 5/5S/6/6 Plus and iPad 2/3/4/Air 1/2/mini 1-4). The sheet merged the THGVX1G8D4GLA0B spelling into this one: bga60_nand_info.txt lists THGVX1G8D4GLA08 and no source carries the 0B form, so it is kept as an alias and answers from this row.",
    "sources": [
     "https://docs.google.com/spreadsheets/d/1Lpg1J2F6R8ofg_uTUki5JxtInvacqE2dQrR-OusUvAQ/edit"
    ]
@@ -4994,6 +5091,11 @@
   ]
  },
  "unresolved": [
+  {
+   "code": "SDMVGJLKH",
+   "why": "Owner decision 2026-12-19: this is a SanDisk S5E part whose capacity no public table establishes - probably 128G or 256G depending on the die count. It must not be filled in until someone reads the chip on a programmer. His sheet pairs it with SDSFGJLKH in one programmer row that records no capacity for either.",
+   "confidence": "unverified"
+  },
   {
    "code": "K5A4CF0085TA",
    "why": "From the video frame only; not found in any public source. Structure would parse as K | 5A4 | CF0085 | T | ... i.e. 256GB, but the 12-character length does not match the full 17-character marking and the last characters may be misread. Not usable as a verified answer.",

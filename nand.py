@@ -16,13 +16,13 @@ DATA = Path(__file__).resolve().parent / 'data' / 'nand_lookup.json'
 # Kioxia S5E + BiCS5 MCP: device code, 512 Gbit dies, from the datasheet's marking table.
 S5E = {'5A2': 64, '5A3': 128, '5A4': 256, '5A5': 512, '5A8': 1024}
 # Kioxia S6E + BiCS8 MCP: its own device codes. The same three characters mean nothing here.
-S6E = {'8A6': 128, '8A7': 256, '8A8': 512, '8A9': 1024, '8B2': 2024}
+S6E = {'8A6': 128, '8A7': 256, '8A8': 512, '8A9': 1024, '8B2': 2048}
 KIC5 = {'KIC5223': 128, 'KIC5224': 256, 'KIC5226': 512, 'KIC5228': 1024}
 KICM = {'KICM224': 64, 'KICM225': 128, 'KICM227': 256, 'KICM229': 512,
         'KICM223': 1024, 'KICM232': 160, 'KICM233': 320}
 TSB = {'TSB3223': 256, 'TSB3234': 64, 'TSB3243': 64, 'TSB3245': 256, 'TSB4236': 512,
-       'TSB4226': 64, 'TSB4227': 128, 'TSB4228': 128, 'TSB4229': 256, 'TSBL227': 64}
-HN3 = {'G9': 64, 'T0': 128, 'GP': 192, 'T1': 256, 'GQ': 320, 'GS': 384,
+       'TSB4226': 64, 'TSB4227': 128, 'TSB4228': 192, 'TSB4229': 256, 'TSBL227': 64}
+HN3 = {'G9': 64, 'T0': 128, 'GP': 192, 'T1': 256, 'GQ': 256, 'GS': 384,
        'T2': 512, 'GV': 576, 'GT': 640, 'T3': 1024}
 # Legacy SK hynix H2J*/H23Q*: the 5th character. Sources disagree at 128 GB; a real code
 # (H23Q1T8QK1MYS, marked 1T) settles it on 1, so 'G' is not in this table on purpose.
