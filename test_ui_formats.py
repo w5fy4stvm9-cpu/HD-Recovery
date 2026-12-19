@@ -106,3 +106,27 @@ class TestTheLogKeepsItsDirection(unittest.TestCase):
 
     def test_a_language_switch_keeps_them_isolated(self):
         self.assertIn("el.replaceChildren(ltrText(el.dataset.fields?fillKey(", page())
+
+
+class TestAVersionKeepsItsSeparator(unittest.TestCase):
+    """The card showed the iOS version as 272.
+
+    No code path here removes the separator: the value is printed as the phone sent it, and
+    every row that shows it asks one function. This test pins both halves of that, so a future
+    change cannot quietly drop the dot - and so that a version arriving without one is shown as
+    it arrived rather than guessed into shape.
+    """
+
+    def test_the_version_is_printed_as_it_arrives(self):
+        html = page()
+        start = html.find('function versionText(')
+        self.assertTrue(start > 0, 'the page needs one place that decides how a version is shown')
+        body = html[start:html.find('\n', start)]
+        self.assertIn("String(v==null?'':v).trim()", body)
+        for forbidden in ('replace', 'split', 'join', 'Number(', 'parseFloat'):
+            self.assertNotIn(forbidden, body, f'versionText must not reformat the value ({forbidden})')
+
+    def test_the_device_card_and_the_details_panel_both_ask_it(self):
+        html = page()
+        self.assertIn("['iOS',versionText(f.version)]", html)
+        self.assertIn("key==='version'?versionText(said)", html)
