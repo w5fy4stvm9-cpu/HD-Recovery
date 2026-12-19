@@ -1,0 +1,46 @@
+"""One reading, one number.
+
+The booted phone's card printed the total storage as 51.6 GB while the storage card on the same
+page printed 55.4 GB for the same phone, and the details panel printed the byte count itself
+(55383068672) in a row whose label the catalogue had already translated. The card's number came
+from a second byte base kept in its own little function; the panel had no formatter at all. A
+technician reading the three has to decide which number is the phone's, and the one he would
+carry to a customer is whichever he read first.
+
+This is the ratchet for that class: the two panels that show a storage reading ask the page's own
+formatter for it, and the charge row carries the same percent the ring carries.
+"""
+import re
+import unittest
+
+import core as c
+
+
+def page():
+    return (c.BASE / 'ui.html').read_text(encoding='utf-8')
+
+
+def script(html):
+    """The page's own code with its comments removed: a format named in a comment is not on screen."""
+    code = ' '.join(re.findall(r'<script[^>]*>(.*?)</script>', html, re.S))
+    return re.sub(r'/\*.*?\*/', ' ', code, flags=re.S)
+
+
+class TestOneReadingOneNumber(unittest.TestCase):
+    def test_the_details_panel_formats_storage_and_charge(self):
+        code = script(page())
+        self.assertIn("const shown=(key==='storage_total'||key==='storage_free')&&said?fmtGB(said)", code,
+                      'the details panel must print the storage rows the way the storage card prints them')
+        self.assertIn("key==='battery'&&said&&Number.isFinite(Number(said))?said+'%'", code,
+                      'the charge row must carry the percent the battery ring carries')
+
+    def test_the_device_card_formats_storage_with_the_page_formatter(self):
+        code = script(page())
+        self.assertIn("['Накопитель',fmtGB(f.storage_total)||'']", code,
+                      'the device card must print the same GB the storage card prints')
+        self.assertNotIn("v/1073741824).toFixed(1)+' GB'", code,
+                         'a second byte base labelled GB is what made one phone read as 51.6 and 55.4 GB')
+
+
+if __name__ == '__main__':
+    unittest.main()
