@@ -34,6 +34,12 @@ has to agree with the design capacity before it is used at all, and the ratio th
 is FullChargeCapacity against DesignCapacity, which is a capacity ratio and not the number
 Settings calls Maximum Capacity. A phone that answers nothing is described as silent rather
 than shown as healthy, and the fields it did not report are named one by one.
+
+Two counters, not one. The entry's top level carries CycleCount, and the pack entry
+AppleSmartBatteryPack carries the pack's own BatteryData.CycleCount. On a phone whose battery
+or board has been through this bench the two can differ, and then two tools quote two numbers
+for one battery with equal confidence. The pack's number is read beside the first and both are
+returned, so the page can name the one it shows and the one it does not.
 """
 
 import plistlib
@@ -326,20 +332,42 @@ def read(root):
             units.pop('full_charge_capacity', None)
             problems.append('domain:GasGauge: FullChargeCapacity %s is not a capacity this phone agrees with'
                             % refused)
-    if values and sources.get('temperature') not in HUNDREDTHS_SOURCES:
+    # The pack entry answers two questions, so it is read once and both answers come from the
+    # same reply: the temperature newer iOS versions moved there, and the pack's own counter.
+    pack_values = None
+
+    def read_pack():
         tried.append(PACK[0])
         try:
             rc, out = _ask(root, PACK[1])
-            got = parse(out)
-            if 'temperature' in got:
-                values['temperature'] = got['temperature']
-                sources['temperature'] = PACK[0]
-                keys['temperature'] = (got.get('keys') or {}).get('temperature', '')
-                units['temperature'] = (got.get('units') or {}).get('temperature', UNSTATED)
-                if PACK[0] not in answered:
-                    answered.append(PACK[0])
         except Exception as e:  # noqa: BLE001
             problems.append('%s: %s' % (PACK[0], e))
+            return {}
+        return parse(out)
+
+    if values and sources.get('temperature') not in HUNDREDTHS_SOURCES:
+        pack_values = read_pack()
+        if 'temperature' in pack_values:
+            values['temperature'] = pack_values['temperature']
+            sources['temperature'] = PACK[0]
+            keys['temperature'] = (pack_values.get('keys') or {}).get('temperature', '')
+            units['temperature'] = (pack_values.get('units') or {}).get('temperature', UNSTATED)
+            if PACK[0] not in answered:
+                answered.append(PACK[0])
+    # The pack keeps a cycle counter of its own, and it is not always the number the entry's top
+    # level carries: the same phone can show one count in AppleSmartBattery and another in the
+    # pack's BatteryData, which is how two tools read two different counts off one battery and
+    # both quote the phone. Both are read, and the page names the second one beside the first
+    # instead of leaving the technician to guess which counter he is looking at.
+    if values.get('cycle_count') is not None:
+        if pack_values is None:
+            pack_values = read_pack()
+        if pack_values.get('cycle_count') is not None:
+            values['cycle_count_pack'] = pack_values['cycle_count']
+            sources['cycle_count_pack'] = PACK[0]
+            keys['cycle_count_pack'] = (pack_values.get('keys') or {}).get('cycle_count', '')
+            if PACK[0] not in answered:
+                answered.append(PACK[0])
     if not values:
         return {'state': 'empty', 'source': '', 'values': {}, 'sources': {}, 'answered': [],
                 'tried': tried, 'reason': '; '.join(problems)}

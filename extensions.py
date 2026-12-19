@@ -210,7 +210,26 @@ IDENTITY_KEYS=(('ecid','UniqueChipID'),('model_number','ModelNumber'),('region',
                ('imei','InternationalMobileEquipmentIdentity'),('baseband','BasebandVersion'),
                ('activation','ActivationState'),('timezone','TimeZone'),('cpu','CPUArchitecture'),
                ('hardware','HardwareModel'),('password_protected','PasswordProtected'),
-               ('chip_id','ChipID'),('board_id','BoardId'),('hardware_platform','HardwarePlatform'))
+               ('chip_id','ChipID'),('board_id','BoardId'),('hardware_platform','HardwarePlatform'),
+               # The four the reference dialog shows and this card did not: the partition scheme
+               # the volume uses, the radio the phone is registered on, whether the hardware
+               # supports telephony at all, and the locale region the phone is set to, which is
+               # a different fact from RegionInfo (the region the phone was sold in).
+               ('partition','PartitionType'),('wireless_technology','ActiveWirelessTechnology'),
+               ('telephony','TelephonyCapability'),('locale','Locale'))
+
+# Keys the global answer sometimes leaves out and the cached copy of the device's own values
+# still carries. One call asks for the whole domain; asking per key would be one process each.
+CACHE_DOMAIN='com.apple.mobile.lockdown_cache'
+CACHE_KEYS=(('partition','PartitionType'),('wireless_technology','ActiveWirelessTechnology'),
+            ('telephony','TelephonyCapability'),('locale','Locale'),
+            ('protocol','ProtocolVersion'),('sim_tray','SIMTrayStatus'),
+            ('imsi','InternationalMobileSubscriberIdentity'))
+
+# The domain the phone keeps its language and region settings in, asked once when the global
+# answer carried no locale. AppleLocale is the name iOS uses for the same value.
+LOCALE_DOMAIN='com.apple.international'
+LOCALE_KEYS=('Locale','AppleLocale')
 
 # The About screen's cellular rows. Every one of them is optional: a single-SIM phone has no
 # second IMEI and a phone with no SIM has no ICCID, so a key the phone does not print stays out
@@ -342,6 +361,19 @@ def device_details(root):
     for field,key in CELLULAR_KEYS:
         value=lines.get(key,'')[:120]
         if value:result['fields'][field]=value
+    # A key the global answer left out is asked for once, in the domain that keeps a cached copy
+    # of the phone's own values: one call for all of them, not one process per row. The answer is
+    # the phone's, so a row filled from here says nothing the phone did not say.
+    if any(not result['fields'].get(field) for field,_key in CACHE_KEYS):
+        try:
+            rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid,'-q',CACHE_DOMAIN],c.env_for(root),20)
+        except (OSError,subprocess.SubprocessError):
+            rc,out=1,''
+        if rc==0 and out:
+            cached=dict(re.findall(r'(?m)^([A-Za-z0-9_]+):[ \t]*(.*)$',out))
+            for field,key in CACHE_KEYS:
+                value=(cached.get(key) or '').strip()
+                if value and not result['fields'].get(field):result['fields'][field]=value[:120]
     # ECID. The global answer carries it as UniqueChipID on the builds this was tested against,
     # but that key is not promised to be there: when it is missing the row said "not available
     # in this mode" about an identifier the phone does have. One more question, to the domain
@@ -367,6 +399,20 @@ def device_details(root):
                 result['fields']['version']=value[:120]
                 result['fields']['version_source']=domain
                 break
+    # The locale region is what the phone is set to, and it is not RegionInfo: that key is the
+    # region the phone was sold in (VC/A on a Canadian model set to en_EG). The language and
+    # region settings live in their own domain, so a global answer without the key is asked
+    # there once before the row gives up. Only a value shaped like a locale is taken.
+    if not result['fields'].get('locale'):
+        for key in LOCALE_KEYS:
+            try:
+                rc,out=c.command([tool(root,'ideviceinfo'),'-u',udid,'-q',LOCALE_DOMAIN,'-k',key],c.env_for(root),20)
+            except (OSError,subprocess.SubprocessError):
+                continue
+            value=(out or '').strip() if rc==0 else ''
+            if re.fullmatch(r'[a-z]{2,3}_[A-Za-z0-9]{2,4}',value):
+                result['fields']['locale']=value[:120]
+                break
 
     # Which slot is the eSIM. IMEI 2 and ICCID 2 belong to the second slot, and on every iPhone
     # that has an eSIM that slot is the eSIM, so the card says which identifier is whose rather
@@ -385,6 +431,14 @@ def device_details(root):
         result['fields']['carrier_id']=first.get('CFBundleIdentifier','')[:120]
         label=carrier_label(first)
         if label:result['fields']['carrier']=label[:120]
+        # The bundle block carries the SIM's own identifiers too, and a real dump shows them in
+        # both places (libideviceactivation issue 37). A global answer without them still fills
+        # the rows from the phone's own block, and only a run of digits is taken.
+        for field,key,shape in (('imsi','InternationalMobileSubscriberIdentity',r'\d{6,15}'),
+                                ('iccid','IntegratedCircuitCardIdentity',r'\d{10,22}')):
+            if result['fields'].get(field):continue
+            value=(first.get(key) or '').strip()
+            if re.fullmatch(shape,value):result['fields'][field]=value[:120]
     # The About screen's carrier lock is the device's activation policy, which no lockdown key
     # carries. A SIM the phone refuses is the one direction it can be settled from here, so
     # that fills the row and the rest of the time the row states why it is closed.
@@ -402,6 +456,13 @@ def device_details(root):
     # may not appear in two casings depending on where it was read.
     for field in ('wifi','bluetooth'):
         if result['fields'].get(field):result['fields'][field]=c.mac(result['fields'][field])
+    # The reference dialog's "hardware version" is the SoC's own chip id, which every other tool
+    # prints as the hex CPID (Apple's BuildManifest for iPhone13,2 gives CPID 0x8101), while
+    # ideviceinfo prints the same number in decimal (ChipID: 32800 is 0x8020 on an A12). Both
+    # rows keep their own name: the model identifier is HardwareModel, this one is the chip.
+    chip_id=str(result['fields'].get('chip_id') or '').strip()
+    result['fields']['hardware_version']=''
+    if re.fullmatch(r'\d{1,10}',chip_id):result['fields']['hardware_version']='%04X'%int(chip_id)
     # Free space is AmountDataAvailable, not TotalDataAvailable. Total is the phone's own
     # "available" estimate: it counts the space it would have to reclaim by evicting caches
     # and purgeable data, so a phone with 280 MB actually free read 33.4 GB free here, and a

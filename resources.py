@@ -68,6 +68,9 @@ def files():
         ('.', diagnostics_matrix.DATA),
         ('.', devicetable.DATA),
         ('.', devicetable.NAMES),
+        # The three facts Apple publishes about a model, which the details page shows beside
+        # the readings from the phone: without the table those rows have no row to read.
+        ('.', devicetable.FACTS),
         ('.', iboot.DATA),
         ('.', errorcodes.DATA),
         ('.', logcheck.DATA),

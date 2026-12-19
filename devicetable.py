@@ -15,12 +15,18 @@ names live in `chip_names.json`, hand-maintained, one entry per CPID with the so
 was read from. One rule holds for every row: a name is shown only beside the source it came
 from, a CPID no source names gets no name at all, and a name only the technician's own sheet
 carries is marked unconfirmed instead of being shown as if it were sourced like the rest.
+
+A third table, `model_facts.json`, answers the three questions Apple publishes about a model
+rather than about a phone: the screen size, the resolution and the dates. They are model facts,
+so they are labelled as model facts on the page, and a model the table does not carry is told
+so rather than given the nearest model's numbers.
 """
 import json
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / 'device_ids.json'
 NAMES = Path(__file__).resolve().parent / 'chip_names.json'
+FACTS = Path(__file__).resolve().parent / 'model_facts.json'
 _cache = {}
 
 
@@ -80,6 +86,27 @@ def rows():
 
 def generated_at():
     return str(data().get('generated_at') or '')
+
+
+def model_facts():
+    """What Apple publishes about each model, as written in model_facts.json."""
+    if 'facts' not in _cache:
+        try:
+            _cache['facts'] = json.loads(FACTS.read_text(encoding='utf-8')).get('facts') or {}
+        except (OSError, ValueError, AttributeError):
+            _cache['facts'] = {}
+    return _cache['facts']
+
+
+def facts(product):
+    """The model's own published facts, or None when the table has no row for it.
+
+    None is an answer: the page then says the table carries no row for this identifier. It is
+    never filled in from the nearest model, because a screen size taken from the wrong model
+    is a wrong number on a page a technician reads as a measurement.
+    """
+    row = model_facts().get(str(product or '').strip())
+    return dict(row) if isinstance(row, dict) else None
 
 
 def by_product(product):

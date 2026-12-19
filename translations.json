@@ -20968,5 +20968,124 @@
       "pt": "Número novo",
       "vi": "Số mới"
     }
+,
+    "В таблице моделей нет строки для этого идентификатора.": {
+      "ru": "В таблице моделей нет строки для этого идентификатора.",
+      "en": "The model table has no row for this identifier.",
+      "zh": "型号表中没有这个标识符的行。",
+      "ar": "جدول الموديلات مفيهوش سطر للمعرّف ده.",
+      "es": "La tabla de modelos no tiene fila para este identificador.",
+      "pt": "A tabela de modelos não tem linha para este identificador.",
+      "vi": "Bảng mẫu máy không có dòng cho mã định danh này."
+    },
+    "Вставлен, без сим-карты": {
+      "ru": "Вставлен, без сим-карты",
+      "en": "Inserted, without a SIM",
+      "zh": "已插入，无 SIM 卡",
+      "ar": "الدرج مركّب، من غير سيم",
+      "es": "Insertado, sin SIM",
+      "pt": "Inserido, sem SIM",
+      "vi": "Đã lắp, không có SIM"
+    },
+    "Вставлен, с сим-картой": {
+      "ru": "Вставлен, с сим-картой",
+      "en": "Inserted, with a SIM",
+      "zh": "已插入，带 SIM 卡",
+      "ar": "الدرج مركّب، وفيه سيم",
+      "es": "Insertado, con SIM",
+      "pt": "Inserido, com SIM",
+      "vi": "Đã lắp, có SIM"
+    },
+    "Не вставлен": {
+      "ru": "Не вставлен",
+      "en": "Not inserted",
+      "zh": "未插入",
+      "ar": "مش مركّب",
+      "es": "No insertado",
+      "pt": "Não inserido",
+      "vi": "Chưa lắp"
+    },
+    "Ни один узел, который спросила эта сборка, не назвал это значение.": {
+      "ru": "Ни один узел, который спросила эта сборка, не назвал это значение.",
+      "en": "None of the entries this build asked named this value.",
+      "zh": "此版本查询的节点都没有给出这个值。",
+      "ar": "مفيش عقدة من اللي النسخة دي سألتها ذكرت القيمة دي.",
+      "es": "Ninguno de los nodos que consultó esta versión dio este valor.",
+      "pt": "Nenhum dos nós que esta versão consultou indicou este valor.",
+      "vi": "Không node nào mà bản này hỏi nêu ra giá trị này."
+    },
+    "Свойство модели {model}, а не чтение с этого телефона.": {
+      "ru": "Свойство модели {model}, а не чтение с этого телефона.",
+      "en": "A property of the model {model}, not a reading from this phone.",
+      "zh": "这是 {model} 型号的属性，不是从这台手机读出的值。",
+      "ar": "خاصية الموديل {model}، مش قراءة من التليفون ده.",
+      "es": "Una propiedad del modelo {model}, no una lectura de este teléfono.",
+      "pt": "Uma propriedade do modelo {model}, não uma leitura deste telefone.",
+      "vi": "Thuộc tính của mẫu {model}, không phải đọc từ điện thoại này."
+    },
+    "Свойство модели {model}. Анонс: {announced}.": {
+      "ru": "Свойство модели {model}. Анонс: {announced}.",
+      "en": "A property of the model {model}. Announced: {announced}.",
+      "zh": "这是 {model} 型号的属性。发布：{announced}。",
+      "ar": "خاصية الموديل {model}. الإعلان: {announced}.",
+      "es": "Una propiedad del modelo {model}. Anuncio: {announced}.",
+      "pt": "Uma propriedade do modelo {model}. Anúncio: {announced}.",
+      "vi": "Thuộc tính của mẫu {model}. Công bố: {announced}."
+    },
+    "Спрошены: {nodes}": {
+      "ru": "Спрошены: {nodes}",
+      "en": "Asked: {nodes}",
+      "zh": "已查询：{nodes}",
+      "ar": "اتسألت: {nodes}",
+      "es": "Consultados: {nodes}",
+      "pt": "Consultados: {nodes}",
+      "vi": "Đã hỏi: {nodes}"
+    },
+    "Узел батареи (AppleSmartBatteryPack) называет {pack}: в строке число из AppleSmartBattery.": {
+      "ru": "Узел батареи (AppleSmartBatteryPack) называет {pack}: в строке число из AppleSmartBattery.",
+      "en": "The battery node (AppleSmartBatteryPack) says {pack}: the row shows the number from AppleSmartBattery.",
+      "zh": "电池节点（AppleSmartBatteryPack）给出 {pack}：本行显示 AppleSmartBattery 的数字。",
+      "ar": "عقدة البطارية (AppleSmartBatteryPack) بتقول {pack}: والسطر بيعرض الرقم اللي في AppleSmartBattery.",
+      "es": "El nodo de la batería (AppleSmartBatteryPack) dice {pack}: la fila muestra el número de AppleSmartBattery.",
+      "pt": "O nó da bateria (AppleSmartBatteryPack) indica {pack}: a linha mostra o número de AppleSmartBattery.",
+      "vi": "Node pin (AppleSmartBatteryPack) ghi {pack}: dòng này hiện số từ AppleSmartBattery."
+    },
+    "Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.": {
+      "ru": "Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.",
+      "en": "The number the phone itself gives: the same one Settings calls Maximum Capacity.",
+      "zh": "手机自己给出的数字：与设置中的「最大容量」相同。",
+      "ar": "الرقم اللي بيقوله التليفون نفسه: نفسه «أقصى سعة» في الإعدادات.",
+      "es": "El número que da el propio teléfono: el mismo que Ajustes llama Capacidad máxima.",
+      "pt": "O número que o próprio telefone indica: o mesmo que as Definições chamam Capacidade máxima.",
+      "vi": "Con số do chính điện thoại đưa ra: cùng số mà Cài đặt gọi là Dung lượng tối đa."
+    },
+    "TelephonyCapability: телефон поддерживает сотовую связь. Это не значит, что сим-карта активна.": {
+      "ru": "TelephonyCapability: телефон поддерживает сотовую связь. Это не значит, что сим-карта активна.",
+      "en": "TelephonyCapability: the phone supports a cellular radio. It does not mean the SIM is active.",
+      "zh": "TelephonyCapability：手机支持蜂窝通信。这不代表 SIM 卡已激活。",
+      "ar": "TelephonyCapability: التليفون بيدعم الاتصال الخلوي. ده مش معناه إن السيم مفعّلة.",
+      "es": "TelephonyCapability: el teléfono admite telefonía móvil. No significa que la SIM esté activa.",
+      "pt": "TelephonyCapability: o telefone suporta telefonia móvel. Não significa que o SIM esteja ativo.",
+      "vi": "TelephonyCapability: điện thoại hỗ trợ mạng di động. Không có nghĩa là SIM đã hoạt động."
+    }
+,
+    "Не проверено.": {
+      "ru": "Не проверено.",
+      "en": "Not checked.",
+      "zh": "未检查。",
+      "ar": "لم يُفحص.",
+      "es": "No comprobado.",
+      "pt": "Não verificado.",
+      "vi": "Chưa kiểm tra."
+    },
+    "Чтобы увидеть джейлбрейк, программе нужно прочитать систему на самом телефоне, а по кабелю она этого не делает.": {
+      "ru": "Чтобы увидеть джейлбрейк, программе нужно прочитать систему на самом телефоне, а по кабелю она этого не делает.",
+      "en": "Seeing a jailbreak needs a read of the system on the phone itself, and the program does not do that over the cable.",
+      "zh": "要看到越狱，程序需要在手机本身上读取系统，而它不会通过数据线这样做。",
+      "ar": "عشان تشوف الجيلبريك، البرنامج لازم يقرا النظام على التليفون نفسه، وهو مش بيعمل ده على الكابل.",
+      "es": "Ver el jailbreak requiere leer el sistema en el propio teléfono, y el programa no lo hace por el cable.",
+      "pt": "Ver o jailbreak exige ler o sistema no próprio telefone, e o programa não o faz por cabo.",
+      "vi": "Muốn thấy jailbreak phải đọc hệ thống trên chính điện thoại, và chương trình không làm việc đó qua cáp."
+    }
   }
 }

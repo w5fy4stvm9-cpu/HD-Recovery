@@ -1,0 +1,16 @@
+{
+ "_note": "What Apple publishes about a model, as opposed to what one phone reports about itself. A screen size, a resolution and a release date are properties of the model identifier, not readings from the unit on the bench: the same iPhone13,2 has the same screen in every box. Each row carries the page it was read from and the day it was read, so a row can be re-checked against Apple instead of trusted here. A model that has no row is not filled in from a neighbouring model: the page says the table has no row for that identifier.",
+ "source": "Apple's own technical specifications page for the model, one row per page",
+ "facts": {
+  "iPhone13,2": {
+   "name": "iPhone 12",
+   "screen_inches": "6.1",
+   "resolution": "2532x1170",
+   "ppi": "460",
+   "announced": "2020-10-13",
+   "released": "2020-10-23",
+   "source": "https://support.apple.com/en-us/111876",
+   "read": "2026-12-19"
+  }
+ }
+}

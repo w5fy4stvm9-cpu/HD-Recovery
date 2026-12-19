@@ -20,6 +20,7 @@ import bootlog
 import diagnostics
 import gauge
 import iornodes
+import nodefields
 import flashfix
 import baudprobe
 import console
@@ -126,6 +127,7 @@ def battery_brief(root):
     return {
         'state': answer.get('state', 'empty'),
         'cycle_count': values.get('cycle_count'),
+        'cycle_count_pack': values.get('cycle_count_pack'),
         'design_capacity': values.get('design_capacity'),
         'full_charge_capacity': values.get('full_charge_capacity'),
         'capacity_ratio': values.get('capacity_ratio'),
@@ -1456,6 +1458,7 @@ class Studio:
         udid = cached.get('udid') or ''
         battery = {}
         parts = {}
+        nodes = {}
         chip = cached.get('chip') or ''
         try:
             if not fields:
@@ -1473,17 +1476,15 @@ class Studio:
             battery['cycle_source'] = ((answer or {}).get('keys') or {}).get('cycle_count', '')
         except Exception:  # noqa: BLE001 - no battery answer is a state, not a page failure
             battery = {}
+        # The entries behind the rows this page used to point at: the NAND's cell width, the
+        # Wi-Fi controller, and the component serials the camera, sensor and touch entries
+        # publish. Each entry is read once and every row that needs it reads the same answer;
+        # a row that read nothing names the entries that were asked.
         try:
-            camera = iornodes.cameras(root)
-            values = dict((camera or {}).get('values') or {})
-            parts['front_ir'] = self._serial_by(values, ('FrontIR',))
-            parts['proximity'] = self._serial_by(values, ('Proximity',))
-            parts['ambient'] = self._serial_by(values, ('Ambient',))
-            parts['dot_matrix'] = self._serial_by(values, ('DotMatrix', 'Dot'))
-            parts['vibrator'] = self._serial_by(values, ('Vibrator',))
-            parts['cover'] = self._serial_by(values, ('Cover',))
-        except Exception:  # noqa: BLE001
-            pass
+            nodes = nodefields.read(root)
+        except Exception as error:  # noqa: BLE001 - a probe that fails leaves its rows refused
+            nodes = {}
+            self._write(str(error)[:200], 'warn')
         try:
             display = iornodes.display(root)
             parts['display'] = ((display or {}).get('values') or {}).get('panel', '')
@@ -1499,7 +1500,7 @@ class Studio:
             if re.fullmatch(r'[A-Z0-9]{8,20}', cached_board or ''):
                 parts['board'] = cached_board
         return details.build(fields=fields, model_name=cached.get('model_name') or devicenames.marketing_name(fields.get('product', '')),
-                             chip=chip, battery=battery, parts=parts, udid=udid)
+                             chip=chip, battery=battery, parts=parts, udid=udid, nodes=nodes)
 
     def egypt_card(self):
         """The registration card for the phone on the bench.
@@ -1544,13 +1545,6 @@ class Studio:
                              action=action)
 
     @staticmethod
-    def _serial_by(values, words):
-        """The first published value whose key names one of these positions, or ''."""
-        for key, value in (values or {}).items():
-            if any(word.lower() in str(key).lower() for word in words) and str(value).strip():
-                return str(value).strip()
-        return ''
-
     def models_list(self):
         """The kit's supported-models list, as the pick-list shows it.
 

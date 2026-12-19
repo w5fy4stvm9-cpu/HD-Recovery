@@ -13,16 +13,26 @@ Two rules decide every row.
     rows those answers carry; every other row states its own reason, and no reason is a
     guess about the phone.
 
+A row that was read also names where it was read: the lockdown key, the IORegistry entry and
+key, or the model table. The page used to say "lives in an IORegistry node this build does not
+read" in nine rows, which was the program admitting it had not looked; those rows now carry
+the value and the entry it came from, or the entry that did not answer.
+
 The reasons are a small closed set, because they are about where a value lives, not about
 this phone:
 
   not_published   the phone does not publish this over the cable at all;
   apple_database  Apple's own record for this serial, which a lookup service holds and the
                   phone does not carry;
-  needs_node      it lives in an IORegistry node this build does not read;
+  nand_syscfg     factory data on the NAND (SysCfg), read with a programmer or from a dump;
+  not_in_nodes    none of the entries this build asks named it;
+  not_checked     this build does not run that check at all, and prints no default for it;
   mg_closed       MobileGestalt, which iOS 17.4 closed;
   no_answer       the source answered, without this key.
 """
+
+import devicetable
+import parts
 
 # The groups, in the reference's order, each with the colour the page gives it. The key is the
 # group's id and the sentence is its title in the catalogue's source language.
@@ -41,7 +51,10 @@ GROUPS = (
 REASONS = {
     'not_published': 'Телефон не публикует это по кабелю.',
     'apple_database': 'Запись Apple по серийному номеру, не чтение с телефона.',
-    'needs_node': 'Живёт в узле IORegistry, который эта сборка не читает.',
+    'nand_syscfg': parts.FACTORY_WHY,
+    'not_in_nodes': 'Ни один узел, который спросила эта сборка, не назвал это значение.',
+    'not_in_table': 'В таблице моделей нет строки для этого идентификатора.',
+    'not_checked': 'Не проверено.',
     'mg_closed': 'MobileGestalt закрыт с iOS 17.4.',
     'no_answer': 'Источник ответил без этого ключа.',
 }
@@ -52,19 +65,49 @@ ACTIVATION = {'Activated': 'Активирован', 'Unactivated': 'Не акт
               'Unactivated (device is locked)': 'Не активирован (телефон заблокирован)',
               'FactoryActivated': 'Активирован на заводе'}
 
+# The SIM tray's own constants, as the phone prints them. A constant this table does not know
+# is printed as the phone printed it, never turned into a yes or a no.
+TRAY = {'kCTSIMSupportSIMTrayInsertedWithSIM': 'Вставлен, с сим-картой',
+        'kCTSIMSupportSIMTrayInsertedNoSIM': 'Вставлен, без сим-карты',
+        'kCTSIMSupportSIMTrayNotInserted': 'Не вставлен'}
+
+# The SIM states the read layer answers with, as catalogue keys. A constant outside this set
+# is printed exactly as the phone printed it.
+SIM_STATES = ('Готова', 'Не готова', 'Нет сим-карты', 'Заблокирована PIN-кодом',
+              'Заблокирована PUK-кодом', 'В чёрном списке', 'Сбой памяти сим-карты',
+              'Заблокирована оператором')
+
 # Labels that are names rather than words: they read the same in every language.
 LITERAL_LABELS = {'ecid': 'ECID', 'udid': 'UDID', 'imsi': 'IMSI', 'imei1': 'IMEI 1',
                   'imei2': 'IMEI 2', 'dot_matrix': 'Dot Matrix'}
 
+# The sentences the page writes itself, as catalogue keys: a note that is a sentence has to be
+# translatable, while a note that is an identifier (the entry and key a value came from, the
+# carrier's own name) is printed exactly as the phone gave it.
+MODEL_NOTE = 'Свойство модели {model}, а не чтение с этого телефона.'
+MODEL_AND_ANNOUNCED = 'Свойство модели {model}. Анонс: {announced}.'
+TRIED_NOTE = 'Спрошены: {nodes}'
+NOTES = {
+    'model': MODEL_NOTE,
+    'model_announced': MODEL_AND_ANNOUNCED,
+    'tried': TRIED_NOTE,
+    'ratio': 'Отношение ёмкости полного заряда к проектной, а не то число, которое Apple называет Maximum Capacity.',
+    'cycles_pack': 'Узел батареи (AppleSmartBatteryPack) называет {pack}: в строке число из AppleSmartBattery.',
+    'battery_max': 'Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.',
+    'call_function': 'TelephonyCapability: телефон поддерживает сотовую связь. Это не значит, что сим-карта активна.',
+    'jailbreak': 'Чтобы увидеть джейлбрейк, программе нужно прочитать систему на самом телефоне, а по кабелю она этого не делает.',
+}
 
-def _row(key, label, value='', state='read', reason='', note='', copy=True, translate=False):
+
+def _row(key, label, value='', state='read', reason='', note='', copy=True, translate=False,
+         fields=None):
     return {'key': key, 'label': label, 'value': str(value or '').strip(),
             'state': state, 'reason': reason, 'note': note, 'copy': copy,
-            'translate': bool(translate)}
+            'translate': bool(translate), 'fields': dict(fields or {})}
 
 
-def _empty(key, label, reason, note=''):
-    return _row(key, label, '', 'refused', reason, note)
+def _empty(key, label, reason, note='', fields=None):
+    return _row(key, label, '', 'refused', reason, note, fields=fields)
 
 
 def _gb(value):
@@ -80,7 +123,45 @@ def _gb(value):
     return '%d MB' % round(number / 1e6)
 
 
-def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''):
+def _node_row(key, label, nodes, reason):
+    """One row from an entry probe: the value and the entry it came from, or why none named it.
+
+    A row that read a value keeps the entry and key in its note, so the technician can open the
+    same entry himself. A row that read nothing names the entries that were asked, which is a
+    different sentence from a row nobody asked about.
+    """
+    answer = (nodes or {}).get(key) or {}
+    value = str(answer.get('value') or '').strip()
+    if value:
+        return _row(key, label, value, 'read', '', note=answer.get('source', ''))
+    # The reason a probe reports is the page's own closed set; a probe that answers with
+    # something else (a failed call, a kind of absence this page has no sentence for) falls
+    # back to the row's own reason rather than printing an untranslated code.
+    reported = answer.get('reason') or ''
+    if reported not in REASONS:
+        reported = reason
+    tried = [str(name) for name in (answer.get('tried') or []) if str(name).strip()]
+    if tried:
+        return _empty(key, label, reported, note=TRIED_NOTE, fields={'nodes': ', '.join(tried)})
+    return _empty(key, label, reported)
+
+
+def _fact_row(key, label, value, product, announced=''):
+    """A model's published fact, with the model it belongs to on the row.
+
+    The screen reader's tool shows the same three numbers beside the readings from the phone,
+    and a technician has no way to tell which of them came off the cable. The note says so.
+    """
+    if not value:
+        return _empty(key, label, 'not_in_table', fields={'model': product or '—'})
+    if announced:
+        return _row(key, label, value, 'read', '', note=MODEL_AND_ANNOUNCED,
+                    fields={'model': product or '—', 'announced': announced})
+    return _row(key, label, value, 'read', '', note=MODEL_NOTE,
+                fields={'model': product or '—'})
+
+
+def build(fields=None, model_name='', chip='', battery=None, parts=None, udid='', nodes=None):
     """The page: eight groups, every row present, each with a value or its reason.
 
     Every argument is an answer that was actually read. Nothing here invents a value: a row
@@ -93,6 +174,8 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
 
     def group(gid, rows):
         out.append({'id': gid, 'title': dict(GROUPS)[gid], 'rows': rows})
+
+    product = f.get('product', '')
 
     # ---- identity, in the reference's order
     rows = []
@@ -119,11 +202,14 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     activation = ACTIVATION.get(str(f.get('activation', '')).strip(), '')
     rows.append(_row('activation', 'Состояние активации', activation, 'read' if activation else 'refused',
                      '' if activation else 'not_published', translate=True))
-    rows.append(_empty('jailbreak', 'Джейлбрейк', 'not_published',
-                       note='Эта сборка не проверяет джейлбрейк: строку она оставляет, значения не выдумывает.'))
+    # The row says "not checked", which is what it is. It used to carry the same sentence as a
+    # field the phone withholds ("the phone does not publish this over the cable"), which read as
+    # a phone that had refused to answer, and a reference tool's bare "No" is a claim nothing
+    # here made. The note names the check that would settle it.
+    rows.append(_empty('jailbreak', 'Джейлбрейк', 'not_checked', note=NOTES['jailbreak']))
 
-    rows.append(_row('product', 'Идентификатор модели', f.get('product', ''), 'read' if f.get('product') else 'refused',
-                     '' if f.get('product') else 'not_published'))
+    rows.append(_row('product', 'Идентификатор модели', product, 'read' if product else 'refused',
+                     '' if product else 'not_published'))
     # The build beside the version, and the domain the version came from when the global answer
     # carried no separator: the row never rebuilds the number, it names where it was read.
     note = ('(%s)' % f.get('build')) if f.get('build') else ''
@@ -133,35 +219,62 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      '' if f.get('version') else 'not_published', note=note))
     rows.append(_row('model_number', 'Номер модели', f.get('model_number', ''), 'read' if f.get('model_number') else 'refused',
                      '' if f.get('model_number') else 'not_published'))
+    # RegionInfo is the region the phone was sold in, and the card has always shown it under
+    # that name. The locale region is a different fact and has its own row in the dates group.
     rows.append(_row('sales_region', 'Регион продажи', f.get('region', ''), 'read' if f.get('region') else 'refused',
                      '' if f.get('region') else 'not_published'))
     group('identity', rows)
 
     # ---- dates
+    facts = devicetable.facts(product) or {}
     rows = []
-    rows.append(_empty('release_date', 'Дата выпуска', 'apple_database'))
+    rows.append(_fact_row('release_date', 'Дата выпуска', facts.get('released', ''), product,
+                          facts.get('announced', '')))
     rows.append(_empty('manufacture_date', 'Дата производства', 'apple_database'))
     rows.append(_empty('retail_unit', 'Розничная единица', 'apple_database'))
     rows.append(_row('timezone', 'Часовой пояс', f.get('timezone', ''), 'read' if f.get('timezone') else 'refused',
                      '' if f.get('timezone') else 'not_published'))
-    rows.append(_row('region', 'Регион', f.get('region', ''), 'read' if f.get('region') else 'refused',
-                     '' if f.get('region') else 'not_published'))
+    # The phone's own locale, which is what its settings screen calls the region: en_EG on a
+    # phone set to Egypt, while the model number still says the Canadian VC/A it was sold as.
+    rows.append(_row('region', 'Регион', f.get('locale', ''), 'read' if f.get('locale') else 'refused',
+                     '' if f.get('locale') else 'no_answer', note='lockdown/Locale'))
     rows.append(_empty('hour_format', '24-часовой формат', 'not_published'))
     group('dates', rows)
 
     # ---- battery
     rows = []
     cycles = b.get('cycle_count')
+    pack = b.get('cycle_count_pack')
+    note = b.get('cycle_source', '')
+    fields = {}
+    # Two counters on one phone: the entry's top level and the pack's own BatteryData. When they
+    # disagree the row shows the number it has always shown and names the other one, because
+    # that disagreement is exactly what two tools quoting one battery look like.
+    if cycles is not None and pack is not None:
+        try:
+            differs = int(pack) != int(cycles)
+        except (TypeError, ValueError):
+            differs = str(pack) != str(cycles)
+        if differs:
+            note = NOTES['cycles_pack']
+            fields = {'pack': pack}
     rows.append(_row('cycles', 'Циклы заряда', '' if cycles is None else str(cycles),
                      'read' if cycles is not None else 'refused',
-                     '' if cycles is not None else 'no_answer',
-                     note=b.get('cycle_source', '')))
+                     '' if cycles is not None else 'no_answer', note=note, fields=fields))
     rows.append(_row('charge', 'Остаток заряда', (str(f.get('battery', '')) + '%') if f.get('battery') else '',
                      'read' if f.get('battery') else 'refused', '' if f.get('battery') else 'no_answer'))
     ratio = b.get('capacity_ratio')
     rows.append(_row('battery_life', 'Ресурс аккумулятора', (str(ratio) + '%') if ratio is not None else '',
                      'read' if ratio is not None else 'refused', '' if ratio is not None else 'no_answer',
-                     note='Отношение ёмкости полного заряда к проектной, а не то число, которое Apple называет Maximum Capacity.' if ratio is not None else ''))
+                     note=NOTES['ratio'] if ratio is not None else ''))
+    # The number the phone itself calls the battery's health, which is the number Settings shows
+    # and the number a reference tool quotes as Battery Life. It is beside the ratio above and
+    # not instead of it: one is the phone's own percentage, the other is the arithmetic on the
+    # two capacities, and they can disagree on the same battery.
+    maxpct = b.get('max_capacity_percent')
+    rows.append(_row('battery_max', 'Максимальная ёмкость', (str(maxpct) + '%') if maxpct is not None else '',
+                     'read' if maxpct is not None else 'refused', '' if maxpct is not None else 'no_answer',
+                     note=NOTES['battery_max'] if maxpct is not None else ''))
     group('battery', rows)
 
     # ---- SIM
@@ -177,13 +290,31 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     carrier_id = f.get('carrier_id', '')
     rows.append(_row('sim_card_info', 'Информация о сим-карте', carrier_id, 'read' if carrier_id else 'refused',
                      '' if carrier_id else 'not_published', note=f.get('carrier', '')))
+    # The status comes back from the read as a catalogue key, so the page translates it here
+    # like every other word: a constant the table does not know is printed as the phone said it.
     rows.append(_row('sim_status', 'Статус сим-карты', f.get('sim_status', ''), 'read' if f.get('sim_status') else 'refused',
-                     '' if f.get('sim_status') else 'not_published', note=f.get('sim_status_code', '')))
-    rows.append(_row('sim_tray', 'Статус лотка SIM', f.get('sim_tray', ''), 'read' if f.get('sim_tray') else 'refused',
-                     '' if f.get('sim_tray') else 'not_published'))
-    rows.append(_empty('call_function', 'Функция звонка', 'not_published'))
+                     '' if f.get('sim_status') else 'not_published', note=f.get('sim_status_code', ''),
+                     translate=str(f.get('sim_status', '')) in SIM_STATES))
+    # The tray's own constant, in the phone's words. The reference tool prints a bare Yes for it;
+    # a word this program did not read is a word it does not print, so the row shows the constant
+    # translated when the table knows it and exactly as the phone printed it when it does not.
+    tray = str(f.get('sim_tray', '') or '').strip()
+    if tray:
+        rows.append(_row('sim_tray', 'Статус лотка SIM', TRAY.get(tray, tray), 'read', '',
+                         note='lockdown/SIMTrayStatus', translate=tray in TRAY))
+    else:
+        rows.append(_empty('sim_tray', 'Статус лотка SIM', 'no_answer'))
+    # TelephonyCapability says the hardware supports a cellular radio. It does not say the SIM
+    # is provisioned or that the phone can place a call, so the row is named for what it is.
+    telephony = str(f.get('telephony', '') or '').strip().lower()
+    if telephony in ('true', 'false'):
+        rows.append(_row('call_function', 'Функция звонка', 'Да' if telephony == 'true' else 'Нет',
+                         'read', '', translate=True,
+                         note=NOTES['call_function']))
+    else:
+        rows.append(_empty('call_function', 'Функция звонка', 'no_answer'))
     rows.append(_row('imsi', 'IMSI', f.get('imsi', ''), 'read' if f.get('imsi') else 'refused',
-                     '' if f.get('imsi') else 'not_published'))
+                     '' if f.get('imsi') else 'no_answer', note='lockdown/InternationalMobileSubscriberIdentity'))
     group('sim', rows)
 
     # ---- baseband
@@ -192,7 +323,7 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      '' if f.get('baseband') else 'not_published'))
     rows.append(_row('baseband_activation', 'Версия активации модема', f.get('baseband_activation', ''),
                      'read' if f.get('baseband_activation') else 'refused',
-                     '' if f.get('baseband_activation') else 'not_published'))
+                     '' if f.get('baseband_activation') else 'no_answer'))
     rows.append(_row('baseband_status', 'Статус модема', f.get('baseband_status', ''),
                      'read' if f.get('baseband_status') else 'refused',
                      '' if f.get('baseband_status') else 'not_published'))
@@ -200,7 +331,7 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      'read' if f.get('baseband_serial') else 'refused',
                      '' if f.get('baseband_serial') else 'not_published'))
     rows.append(_row('protocol', 'Версия протокола', f.get('protocol', ''), 'read' if f.get('protocol') else 'refused',
-                     '' if f.get('protocol') else 'not_published'))
+                     '' if f.get('protocol') else 'no_answer'))
     group('baseband', rows)
 
     # ---- radio
@@ -210,9 +341,14 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     rows.append(_row('bluetooth', 'Адрес Bluetooth', f.get('bluetooth', ''), 'read' if f.get('bluetooth') else 'refused',
                      '' if f.get('bluetooth') else 'not_published'))
     rows.append(_empty('cellular_address', 'Сотовый адрес', 'not_published'))
-    rows.append(_empty('wifi_module', 'Модуль Wi-Fi', 'needs_node'))
-    rows.append(_empty('wireless_technology', 'Беспроводная технология', 'needs_node'))
-    rows.append(_empty('wifi_serial', 'Серийный номер Wi-Fi', 'needs_node'))
+    rows.append(_node_row('wifi_module', 'Модуль Wi-Fi', nodes, 'not_in_nodes'))
+    # The radio the phone is registered on, as the phone names it: a CoreTelephony constant such
+    # as kCTWirelessTechnologyLTE, printed as it came rather than turned into "4G".
+    rows.append(_row('wireless_technology', 'Беспроводная технология', f.get('wireless_technology', ''),
+                     'read' if f.get('wireless_technology') else 'refused',
+                     '' if f.get('wireless_technology') else 'no_answer',
+                     note='lockdown/ActiveWirelessTechnology'))
+    rows.append(_node_row('wifi_serial', 'Серийный номер Wi-Fi', nodes, 'nand_syscfg'))
     group('radio', rows)
 
     # ---- processor and storage
@@ -221,31 +357,34 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      '' if chip else 'not_published', note=f.get('cpu', '')))
     rows.append(_empty('cpu_cores', 'Ядра процессора', 'not_published'))
     rows.append(_empty('cpu_frequency', 'Частота процессора', 'not_published'))
-    rows.append(_empty('storage_type', 'Тип накопителя', 'not_published'))
-    rows.append(_row('hardware', 'Версия платы', f.get('hardware', ''), 'read' if f.get('hardware') else 'refused',
+    rows.append(_node_row('storage_type', 'Тип накопителя', nodes, 'nand_syscfg'))
+    # Two identifiers the reference dialog keeps apart and this page had merged: HardwareModel
+    # is the board's own name (D53gAP), and the version beside it is the SoC's chip id, which
+    # every other tool prints as the hex CPID (0x8101 on this model). One row carried both, so
+    # the row said "hardware version" over a board name.
+    rows.append(_row('hardware_model', 'Модель платы', f.get('hardware', ''), 'read' if f.get('hardware') else 'refused',
                      '' if f.get('hardware') else 'not_published'))
-    rows.append(_empty('partition', 'Тип раздела', 'not_published'))
-    rows.append(_empty('screen_size', 'Размер экрана', 'apple_database'))
-    rows.append(_empty('screen_resolution', 'Разрешение экрана', 'apple_database'))
+    rows.append(_row('hardware_version', 'Версия платы', f.get('hardware_version', ''),
+                     'read' if f.get('hardware_version') else 'refused',
+                     '' if f.get('hardware_version') else 'no_answer', note='lockdown/ChipID'))
+    rows.append(_row('partition', 'Тип раздела', f.get('partition', ''), 'read' if f.get('partition') else 'refused',
+                     '' if f.get('partition') else 'no_answer', note='lockdown/PartitionType'))
+    rows.append(_fact_row('screen_size', 'Размер экрана',
+                          (facts.get('screen_inches', '') + '"') if facts.get('screen_inches') else '',
+                          product))
+    rows.append(_fact_row('screen_resolution', 'Разрешение экрана', facts.get('resolution', ''), product))
     group('compute', rows)
 
     # ---- parts
     rows = []
-    rows.append(_row('proximity', 'Датчик приближения', p.get('proximity', ''),
-                     'read' if p.get('proximity') else 'refused',
-                     '' if p.get('proximity') else 'needs_node'))
-    rows.append(_row('ambient', 'Датчик света', p.get('ambient', ''), 'read' if p.get('ambient') else 'refused',
-                     '' if p.get('ambient') else 'needs_node'))
-    rows.append(_row('dot_matrix', 'Dot Matrix', p.get('dot_matrix', ''), 'read' if p.get('dot_matrix') else 'refused',
-                     '' if p.get('dot_matrix') else 'needs_node'))
-    rows.append(_row('infrared', 'Инфракрасная камера', p.get('front_ir', ''), 'read' if p.get('front_ir') else 'refused',
-                     '' if p.get('front_ir') else 'no_answer'))
+    rows.append(_node_row('proximity', 'Датчик приближения', nodes, 'not_in_nodes'))
+    rows.append(_node_row('ambient', 'Датчик света', nodes, 'not_in_nodes'))
+    rows.append(_node_row('dot_matrix', 'Dot Matrix', nodes, 'not_in_nodes'))
+    rows.append(_node_row('front_ir', 'Инфракрасная камера', nodes, 'not_in_nodes'))
     rows.append(_row('battery_serial', 'Серийный номер аккумулятора', p.get('battery', ''),
                      'read' if p.get('battery') else 'refused', '' if p.get('battery') else 'no_answer'))
-    rows.append(_row('vibrator', 'Код вибромотора', p.get('vibrator', ''), 'read' if p.get('vibrator') else 'refused',
-                     '' if p.get('vibrator') else 'needs_node'))
-    rows.append(_row('cover', 'Код крышки', p.get('cover', ''), 'read' if p.get('cover') else 'refused',
-                     '' if p.get('cover') else 'needs_node'))
+    rows.append(_node_row('vibrator', 'Код вибромотора', nodes, 'not_in_nodes'))
+    rows.append(_node_row('cover', 'Код крышки', nodes, 'not_in_nodes'))
     rows.append(_row('screen_serial', 'Серийный номер экрана', p.get('display', ''),
                      'read' if p.get('display') else 'refused', '' if p.get('display') else 'no_answer'))
     group('parts', rows)

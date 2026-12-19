@@ -173,6 +173,40 @@ class TheReadingOnIos27(unittest.TestCase):
         self.assertEqual(result['values']['full_charge_capacity'], 2950)
         self.assertEqual(result['values']['capacity_ratio'], 92)
 
+    def test_the_pack_counter_is_read_beside_the_entrys(self):
+        """Two counters on one phone: the entry's top level and the pack's own BatteryData.
+
+        A battery that has been through a bench can carry one count in AppleSmartBattery and
+        another in the pack. Two tools then quote two numbers for one battery, so both are read
+        and the page names the one it does not show.
+        """
+        smart = answer({'CycleCount': 132, 'BatteryData': {'DesignCapacity': 3254,
+                                                           'FullChargeCapacity': 3003}})
+        pack = answer({'BatteryData': {'CycleCount': 125}})
+        with patch.object(gauge, '_ask', side_effect=[(0, smart), (0, ''), (0, ''), (0, ''),
+                                                      (0, pack)]):
+            result = gauge.read('/engine')
+        self.assertEqual(result['values']['cycle_count'], 132)
+        self.assertEqual(result['values']['cycle_count_pack'], 125)
+        self.assertEqual(result['sources']['cycle_count_pack'], 'entry:AppleSmartBatteryPack')
+
+    def test_the_pack_entry_is_asked_once_for_both_of_its_answers(self):
+        asked = []
+
+        def ask(root, args):
+            asked.append(args[1])
+            if args[1] == 'AppleSmartBattery':
+                return 0, answer({'CycleCount': 132})
+            if args[1] == 'AppleSmartBatteryPack':
+                return 0, answer({'BatteryData': {'CycleCount': 125, 'Temperature': 2410}})
+            return 0, ''
+
+        with patch.object(gauge, '_ask', side_effect=ask):
+            result = gauge.read('/engine')
+        self.assertEqual(asked.count('AppleSmartBatteryPack'), 1)
+        self.assertEqual(result['values']['temperature'], 2410)
+        self.assertEqual(result['values']['cycle_count_pack'], 125)
+
     def test_the_fields_the_entry_did_not_carry_are_named_one_by_one(self):
         with patch.object(gauge, '_ask', return_value=(0, answer(IOS27_NO_MAH))):
             result = gauge.read('/engine')

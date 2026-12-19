@@ -157,6 +157,85 @@ class Details(unittest.TestCase):
         self.assertEqual(getattr(caught.exception, 'code', ''), 'unavailable')
 
 
+class TheFieldsThePageUsedToPointAt(unittest.TestCase):
+    """The keys the details page shows and the global answer sometimes leaves out."""
+
+    def read(self, out, answers=None, rc=0):
+        answers = answers or {}
+
+        def fake(args, env=None, timeout=60):
+            call = [str(a) for a in args]
+            if '-q' in call:
+                domain = call[call.index('-q') + 1]
+                key = call[call.index('-k') + 1] if '-k' in call else ''
+                return 0, answers.get((domain, key), answers.get(domain, ''))
+            return rc, out
+
+        with patch.object(x, 'normal_id', return_value='a' * 40), \
+             patch.object(x, 'tool', return_value=Path('ideviceinfo.exe')), \
+             patch.object(x.c, 'command', side_effect=fake):
+            return x.device_details('/engine')
+
+    def test_a_key_the_global_answer_left_out_is_asked_for_in_the_cached_copy(self):
+        out = self.read('DeviceName: Hamedo iPhone',
+                        {'com.apple.mobile.lockdown_cache':
+                         'PartitionType: GUID_partition_scheme\n'
+                         'SIMTrayStatus: kCTSIMSupportSIMTrayInsertedWithSIM\n'
+                         'ProtocolVersion: 2'})
+        self.assertEqual(out['fields']['partition'], 'GUID_partition_scheme')
+        self.assertEqual(out['fields']['sim_tray'], 'kCTSIMSupportSIMTrayInsertedWithSIM')
+        self.assertEqual(out['fields']['protocol'], '2')
+
+    def test_the_cached_copy_does_not_overwrite_what_the_global_answer_said(self):
+        out = self.read('ProtocolVersion: 2',
+                        {'com.apple.mobile.lockdown_cache': 'ProtocolVersion: 9'})
+        self.assertEqual(out['fields']['protocol'], '2')
+
+    def test_the_hardware_version_is_the_chip_id_in_hex(self):
+        """The reference dialog's hardware version is the SoC's CPID, not the board name.
+
+        Apple's BuildManifest for iPhone13,2 gives CPID 0x8101, and ideviceinfo prints the same
+        number in decimal: 33025. The board keeps its own row as HardwareModel.
+        """
+        out = self.read('HardwareModel: D53gAP\nChipID: 33025')
+        self.assertEqual(out['fields']['hardware'], 'D53gAP')
+        self.assertEqual(out['fields']['hardware_version'], '8101')
+
+    def test_a_chip_id_that_is_not_a_number_is_not_turned_into_one(self):
+        out = self.read('HardwareModel: D53gAP\nChipID: unknown')
+        self.assertEqual(out['fields']['hardware_version'], '')
+
+    def test_the_locale_region_is_asked_for_in_the_settings_domain(self):
+        out = self.read('RegionInfo: VC/A',
+                        {('com.apple.international', 'Locale'): 'en_EG'})
+        self.assertEqual(out['fields']['region'], 'VC/A')
+        self.assertEqual(out['fields']['locale'], 'en_EG')
+
+    def test_a_value_that_is_not_a_locale_is_not_taken_as_one(self):
+        out = self.read('DeviceName: Hamedo iPhone',
+                        {('com.apple.international', 'Locale'): 'ERROR: no such key',
+                         ('com.apple.international', 'AppleLocale'): ''})
+        self.assertEqual(out['fields']['locale'], '')
+
+    def test_the_imsi_comes_out_of_the_carrier_block_when_the_global_answer_has_none(self):
+        out = self.read('DeviceName: Hamedo iPhone\n'
+                        'CarrierBundleInfoArray[1]:\n'
+                        ' 0: \n'
+                        '  CFBundleIdentifier: com.apple.Bell_ca\n'
+                        '  CFBundleVersion: 73.0\n'
+                        '  InternationalMobileSubscriberIdentity: 302610361615379\n')
+        self.assertEqual(out['fields']['imsi'], '302610361615379')
+        self.assertEqual(out['fields']['carrier_id'], 'com.apple.Bell_ca')
+
+    def test_the_global_answer_still_wins_over_the_block(self):
+        out = self.read('InternationalMobileSubscriberIdentity: 310410123456789\n'
+                        'CarrierBundleInfoArray[1]:\n'
+                        ' 0: \n'
+                        '  CFBundleIdentifier: com.apple.Bell_ca\n'
+                        '  InternationalMobileSubscriberIdentity: 302610361615379\n')
+        self.assertEqual(out['fields']['imsi'], '310410123456789')
+
+
 class TheWatcher(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

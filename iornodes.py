@@ -121,9 +121,13 @@ def cameras(root):
             if key.endswith(CAMERA_KEY_SUFFIX) and len(key) > len(CAMERA_KEY_SUFFIX):
                 found[key[:-len(CAMERA_KEY_SUFFIX)]] = value
         if found:
-            return {'state': 'reported', 'node': node, 'values': found, 'tried': tried, 'reason': ''}
+            # `raw` is the answer as the phone gave it, so a caller that needs a serial the
+            # position keys do not cover (the dot projector, the proximity sensor) reads it
+            # from the same answer instead of asking the phone a second time.
+            return {'state': 'reported', 'node': node, 'values': found, 'tried': tried,
+                    'reason': '', 'raw': answer.get('raw') or ''}
     return {'state': 'absent', 'node': '', 'values': {}, 'tried': tried,
-            'reason': _kind(kinds), 'detail': 'no camera node answered'}
+            'reason': _kind(kinds), 'detail': 'no camera node answered', 'raw': ''}
 
 
 def display(root):
