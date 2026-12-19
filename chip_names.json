@@ -3,6 +3,16 @@
  "rule": "One rule for every row: a name is shown only with the source it came from. A CPID no source names gets no entry here, and the interface shows the number alone rather than a guessed name. Where a source gives two names for one tag, both are shown and neither is chosen. His own working sheet (iPad_Diagnostic.xlsx, sheet 02_SoC_Master_CHIP) is never a source on its own: it may corroborate a name a public table already gives, and a name only the sheet carries is not entered at all. Two rows are filled on that basis because the public CHIP tag table names them and the sheet agrees: 0x8000 and 0x8003 both read A9, the Samsung and TSMC dies of one chip, so the family name is shown and each row keeps its own die in the source; and 0x8010 reads A10 Fusion. 0x8160 is deliberately absent: the sheet calls it A20 Pro and marks the row Future, the public tag table stops at 0x8150 and does not list it, and the model it belongs to is an unreleased iPhone19,2. A speculative name in a shipped table is worse than the number alone.",
  "source_url": "https://theapplewiki.com/wiki/CHIP",
  "names": {
+  "0x7000": {
+   "name": "A8",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T7000 (A8)",
+   "confirmed": true
+  },
+  "0x7001": {
+   "name": "A8X",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): T7001 (A8X)",
+   "confirmed": true
+  },
   "0x8000": {
    "name": "A9",
    "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): S8000 (A9, Samsung)",
@@ -61,6 +71,11 @@
   "0x8150": {
    "name": "A19 / A19 Pro",
    "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): A19 and T8150 (A19 Pro) are both 0x8150",
+   "confirmed": true
+  },
+  "0x8960": {
+   "name": "A7",
+   "source": "CHIP tag table (theapplewiki.com/wiki/CHIP): S5L8960 (A7)",
    "confirmed": true
   }
  }

@@ -1,3 +1,56 @@
+## Unreleased - purple mode, the first half
+
+From a phone in DFU to the Diags image, on the route he runs on his bench.
+
+- New: a device picker above the board table, grouped into phones and iPads, named the way a
+  technician says them (iPhone 6, iPhone 6s Plus, iPhone 7, iPhone X, iPad Air 2, iPad mini 4).
+  Each entry shows its board and chip; choosing one selects that board's row. A device whose
+  board this build does not carry is still listed and marked "not in the table". The five iPads
+  his folder carries that no public list names are named as he named them, with their model
+  numbers, and the two dies of the A9 in the 5th Gen iPad (J71S/J71T) are two boards that each
+  say which die they are.
+- New: a Purple mode page. It reads the board the phone reports in DFU (CPID, BDID, MODEL,
+  PRODUCT, ECID), reads the folder of images he points at, and shows one row per board with what
+  that board can do. A board with no image in the folder says so; a partial set names the file it
+  is missing; a board this build's Apple table does not carry is a row named by its file.
+- New: stage 1 and stage 2 come from the IPSW when the folder has none. The manifest's own
+  identity for the board names `iBSS` and `iBEC`; the page says which iOS version it sent, so a
+  version that hangs can be swapped for another. The Diags image still comes from the folder,
+  because an IPSW does not carry one.
+- New: the diag chains are ordered by die, then by board, with the CPID per board from Apple's
+  own board identities. N69 is the S8003 part, so it takes N71m and N66m first and N69u (the same
+  board, other die) after them; N71m and N66m take each other's die before their own board's
+  other die. Every borrowed row keeps its reason and "not tested".
+- New: a borrowed diag takes stage 1 and stage 2 from the oldest IPSW chosen for that board,
+  even when the folder carries its own, and the page shows the diag's build and date beside the
+  stage 1's. A gap of three years or more is a warning; a payload with no date is reported as
+  unmeasurable rather than guessed.
+- New: an exit control on the Purple mode page. It reads the phone rather than trusting the last
+  run, clears the boot-args only when its own record names this phone's ECID (otherwise it says it
+  left them alone), restores `auto-boot true`, sends `reboot`, and reads the phone again to say
+  what it answered. A phone that does not answer gets the manual combination for its own board,
+  and a board with no recorded combination is told so rather than given a generic "hold Power".
+  It never claims the phone is out of purple because a command returned without error.
+- New: the upload, step by step, with a result and a reason for each: iBSS, the wait for
+  recovery, iBEC/iBoot, `boot-args usbserial=enable` (optional, it changes NVRAM), the Diags
+  image, `go`, and what the phone reports afterwards.
+- New: a borrowed Diags image, under his rules. When a board's own diag is missing, the row may
+  borrow one: D101 takes D10's, D20 and D21 take D2X's, N66m and N71m take N66's and N71's, N69
+  takes N69u's. A borrowed row is its own state: a "diag from X" pill, the reason in the sentence
+  (same chip family, or the same board with another die), and "not tested". A switch turns it off,
+  and with it off the program refuses rather than substituting. The log records the loan before
+  the first byte is sent.
+- The image classifier reads the build banner as well as the 4CC: the A12/A13 diags are wrapped
+  as `ibec`, and a plain four-character read would have sent them as stage 2. A file named iBEC
+  that carries a factory banner now lands in the diag slot, and the row says which piece decided.
+- Purple mode is not a jailbreak and this page carries no exploit wording: the images are
+  Apple-signed and a DFU bootrom takes them for its own board. The checkm8 words stay on the
+  Arduino page.
+- No image is in this build, and no UnlockTool file; a test pins that the packaged-file list
+  carries none. The IM4P type inside each file is read before it is sent.
+- Not proven: no phone was connected and no Windows machine ran this. `docs/purple-mode.md`
+  records exactly what is unproven.
+
 ## 1.23.12 - December 20, 2026
 
 Two verdicts before the phone is taken in, side by side at the top of the details page.

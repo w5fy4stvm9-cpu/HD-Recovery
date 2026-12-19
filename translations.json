@@ -20967,8 +20967,7 @@
       "es": "Número nuevo",
       "pt": "Número novo",
       "vi": "Số mới"
-    }
-,
+    },
     "В таблице моделей нет строки для этого идентификатора.": {
       "ru": "В таблице моделей нет строки для этого идентификатора.",
       "en": "The model table has no row for this identifier.",
@@ -21058,8 +21057,7 @@
       "es": "TelephonyCapability: el teléfono admite telefonía móvil. No significa que la SIM esté activa.",
       "pt": "TelephonyCapability: o telefone suporta telefonia móvel. Não significa que o SIM esteja ativo.",
       "vi": "TelephonyCapability: điện thoại hỗ trợ mạng di động. Không có nghĩa là SIM đã hoạt động."
-    }
-,
+    },
     "Не проверено.": {
       "ru": "Не проверено.",
       "en": "Not checked.",
@@ -21077,8 +21075,7 @@
       "es": "Ver el jailbreak requiere leer el sistema en el propio teléfono, y el programa no lo hace por el cable.",
       "pt": "Ver o jailbreak exige ler o sistema no próprio telefone, e o programa não o faz por cabo.",
       "vi": "Muốn thấy jailbreak phải đọc hệ thống trên chính điện thoại, và chương trình không làm việc đó qua cáp."
-    }
-,
+    },
     "Узел AppleSmartBattery называет {entry}: в строке счётчик самой батареи.": {
       "ru": "Узел AppleSmartBattery называет {entry}: в строке счётчик самой батареи.",
       "en": "The AppleSmartBattery entry says {entry}: the row shows the battery's own counter.",
@@ -21096,8 +21093,7 @@
       "es": "Guardar el IORegistry en un archivo",
       "pt": "Guardar o IORegistry num ficheiro",
       "vi": "Lưu IORegistry ra tệp"
-    }
-,
+    },
     "Записан файл: {size} · {name}": {
       "ru": "Записан файл: {size} · {name}",
       "en": "File written: {size} · {name}",
@@ -21106,8 +21102,7 @@
       "es": "Archivo escrito: {size} · {name}",
       "pt": "Ficheiro escrito: {size} · {name}",
       "vi": "Đã ghi tệp: {size} · {name}"
-    }
-,
+    },
     "Не удалось записать файл: {error}": {
       "ru": "Не удалось записать файл: {error}",
       "en": "The file could not be written: {error}",
@@ -21116,8 +21111,7 @@
       "es": "No se pudo escribir el archivo: {error}",
       "pt": "Não foi possível escrever o ficheiro: {error}",
       "vi": "Không ghi được tệp: {error}"
-    }
-,
+    },
     "Скопировать путь": {
       "ru": "Скопировать путь",
       "en": "Copy the path",
@@ -21126,8 +21120,7 @@
       "es": "Copiar la ruta",
       "pt": "Copiar o caminho",
       "vi": "Sao chép đường dẫn"
-    }
-,
+    },
     "Открыть папку": {
       "ru": "Открыть папку",
       "en": "Open the folder",
@@ -21136,8 +21129,7 @@
       "es": "Abrir la carpeta",
       "pt": "Abrir a pasta",
       "vi": "Mở thư mục"
-    }
-,
+    },
     "Не удалось открыть папку: {error}": {
       "ru": "Не удалось открыть папку: {error}",
       "en": "The folder could not be opened: {error}",
@@ -21146,8 +21138,7 @@
       "es": "No se pudo abrir la carpeta: {error}",
       "pt": "Não foi possível abrir a pasta: {error}",
       "vi": "Không mở được thư mục: {error}"
-    }
-,
+    },
     "IORegistry не прочитан: {reason}": {
       "ru": "IORegistry не прочитан: {reason}",
       "en": "The IORegistry could not be read: {reason}",
@@ -21372,6 +21363,1059 @@
       "es": "El registro no se guardó: {error}",
       "pt": "O registo não foi guardado: {error}",
       "vi": "Không lưu được bản ghi: {error}"
+    },
+    "Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.": {
+      "ru": "Модель подключённого телефона не определена: список сборок строится по модели, а её прочитать не удалось. Подключите телефон и повторите.",
+      "en": "The connected phone's model could not be read, and the build list is built from the model. Connect the phone and try again.",
+      "zh": "读不到已连接手机的型号，而版本列表按型号生成。请连接手机后重试。",
+      "ar": "لم يُقرأ طراز الهاتف الموصول، وقائمة البنى تُبنى على الطراز. وصّل الهاتف وأعد المحاولة.",
+      "es": "No se pudo leer el modelo del teléfono conectado, y la lista de compilaciones se construye a partir del modelo. Conecta el teléfono y repite.",
+      "pt": "Não foi possível ler o modelo do telefone ligado, e a lista de compilações é construída a partir do modelo. Ligue o telefone e repita.",
+      "vi": "Không đọc được kiểu máy của điện thoại đang kết nối, mà danh sách bản dựng lại dựng theo kiểu máy. Hãy kết nối điện thoại và thử lại."
+    },
+    "Пустая клетка значит «неизвестно», а не «несовместимо».": {
+      "ru": "Пустая клетка значит «неизвестно», а не «несовместимо».",
+      "en": "An empty cell means unknown, not incompatible.",
+      "zh": "空格表示未知，而不是不兼容。",
+      "ar": "الخانة الفاضية معناها «مش معروف»، مش «غير متوافق».",
+      "es": "Una celda vacía significa desconocido, no incompatible.",
+      "pt": "Uma célula vazia significa desconhecido, não incompatível.",
+      "vi": "Ô trống nghĩa là chưa biết, không phải không tương thích."
+    },
+    "Из DFU в Diags: что делает приложение, а что нет": {
+      "ru": "Из DFU в Diags: что делает приложение, а что нет",
+      "en": "From DFU to Diags: what the program does, and what it does not",
+      "zh": "从 DFU 到 Diags：程序做什么，不做什么",
+      "ar": "من DFU إلى Diags: ما يفعله التطبيق وما لا يفعله",
+      "es": "De DFU a Diags: lo que hace el programa y lo que no",
+      "pt": "De DFU a Diags: o que o programa faz e o que não faz",
+      "vi": "Từ DFU đến Diags: chương trình làm gì và không làm gì"
+    },
+    "Первая половина маршрута: приложение читает плату в DFU, находит образы в выбранной папке и отправляет iBSS, затем Diags. Эксплойт — checkm8 или usbliter8 — приложение не запускает.": {
+      "ru": "Первая половина маршрута: приложение читает плату в DFU, находит образы в выбранной папке и отправляет iBSS, затем Diags. Эксплойт — checkm8 или usbliter8 — приложение не запускает.",
+      "en": "The first half of the route: the program reads the board in DFU, finds the images in the folder you choose, and sends iBSS, then Diags. The exploit - checkm8 or usbliter8 - is not run by this program.",
+      "zh": "路线的前半段：程序在 DFU 中读取主板，在你选择的文件夹里找到镜像，先发送 iBSS，再发送 Diags。漏洞利用（checkm8 或 usbliter8）不由本程序运行。",
+      "ar": "النصف الأول من الطريق: التطبيق يقرأ اللوحة في DFU، ويجد الصور في المجلد الذي تختاره، ويرسل iBSS ثم Diags. أما الاستغلال — checkm8 أو usbliter8 — فالتطبيق لا يشغّله.",
+      "es": "La primera mitad de la ruta: el programa lee la placa en DFU, encuentra las imágenes en la carpeta que elijas y envía iBSS y luego Diags. El exploit (checkm8 o usbliter8) no lo ejecuta este programa.",
+      "pt": "A primeira metade do caminho: o programa lê a placa em DFU, encontra as imagens na pasta que você escolher e envia o iBSS, depois o Diags. O exploit (checkm8 ou usbliter8) não é executado por este programa.",
+      "vi": "Nửa đầu của đường đi: chương trình đọc bo mạch trong DFU, tìm ảnh trong thư mục bạn chọn và gửi iBSS, rồi Diags. Phần khai thác (checkm8 hoặc usbliter8) không do chương trình này chạy."
+    },
+    "Прочитать телефон": {
+      "ru": "Прочитать телефон",
+      "en": "Read the phone",
+      "zh": "读取手机",
+      "ar": "قراءة الهاتف",
+      "es": "Leer el teléfono",
+      "pt": "Ler o telefone",
+      "vi": "Đọc điện thoại"
+    },
+    "Выбрать папку с образами": {
+      "ru": "Выбрать папку с образами",
+      "en": "Choose the image folder",
+      "zh": "选择镜像文件夹",
+      "ar": "اختيار مجلد الصور",
+      "es": "Elegir la carpeta de imágenes",
+      "pt": "Escolher a pasta de imagens",
+      "vi": "Chọn thư mục ảnh"
+    },
+    "Папка не выбрана": {
+      "ru": "Папка не выбрана",
+      "en": "No folder chosen",
+      "zh": "未选择文件夹",
+      "ar": "لم يُختر مجلد",
+      "es": "Ninguna carpeta elegida",
+      "pt": "Nenhuma pasta escolhida",
+      "vi": "Chưa chọn thư mục"
+    },
+    "Папка: {path} · файлов {n}": {
+      "ru": "Папка: {path} · файлов {n}",
+      "en": "Folder: {path} · files {n}",
+      "zh": "文件夹：{path} · 文件 {n}",
+      "ar": "المجلد: {path} · الملفات {n}",
+      "es": "Carpeta: {path} · archivos {n}",
+      "pt": "Pasta: {path} · arquivos {n}",
+      "vi": "Thư mục: {path} · tệp {n}"
+    },
+    "Образы не входят в приложение: оно читает только эту папку и ничего из неё не копирует.": {
+      "ru": "Образы не входят в приложение: оно читает только эту папку и ничего из неё не копирует.",
+      "en": "The images are not part of the program: it reads this folder only and copies nothing out of it.",
+      "zh": "镜像不属于程序：程序只读取这个文件夹，不从里面复制任何东西。",
+      "ar": "الصور ليست جزءًا من التطبيق: يقرأ هذا المجلد فقط ولا ينسخ منه شيئًا.",
+      "es": "Las imágenes no forman parte del programa: solo lee esta carpeta y no copia nada de ella.",
+      "pt": "As imagens não fazem parte do programa: ele lê apenas esta pasta e não copia nada dela.",
+      "vi": "Ảnh không thuộc về chương trình: nó chỉ đọc thư mục này và không sao chép gì từ đó."
+    },
+    "Телефон в DFU": {
+      "ru": "Телефон в DFU",
+      "en": "The phone in DFU",
+      "zh": "DFU 中的手机",
+      "ar": "الهاتف في DFU",
+      "es": "El teléfono en DFU",
+      "pt": "O telefone em DFU",
+      "vi": "Điện thoại trong DFU"
+    },
+    "Платы": {
+      "ru": "Платы",
+      "en": "Boards",
+      "zh": "主板",
+      "ar": "اللوحات",
+      "es": "Placas",
+      "pt": "Placas",
+      "vi": "Bo mạch"
+    },
+    "Плат в таблице: {n}, с полным набором: {k}.": {
+      "ru": "Плат в таблице: {n}, с полным набором: {k}.",
+      "en": "Boards in the table: {n}, with a complete set: {k}.",
+      "zh": "表中的主板：{n}，镜像齐全的：{k}。",
+      "ar": "اللوحات في الجدول: {n}، وبمجموعة كاملة: {k}.",
+      "es": "Placas en la tabla: {n}, con conjunto completo: {k}.",
+      "pt": "Placas na tabela: {n}, com conjunto completo: {k}.",
+      "vi": "Bo mạch trong bảng: {n}, có bộ đầy đủ: {k}."
+    },
+    "Файлы, которые не назвали плату: {names}": {
+      "ru": "Файлы, которые не назвали плату: {names}",
+      "en": "Files that named no board: {names}",
+      "zh": "未指明主板的文件：{names}",
+      "ar": "ملفات لم تسمِّ لوحة: {names}",
+      "es": "Archivos que no nombraron una placa: {names}",
+      "pt": "Arquivos que não nomearam uma placa: {names}",
+      "vi": "Tệp không nêu tên bo mạch: {names}"
+    },
+    "boot-args usbserial=enable (меняет NVRAM)": {
+      "ru": "boot-args usbserial=enable (меняет NVRAM)",
+      "en": "boot-args usbserial=enable (changes NVRAM)",
+      "zh": "boot-args usbserial=enable（会修改 NVRAM）",
+      "ar": "boot-args usbserial=enable (يغيّر NVRAM)",
+      "es": "boot-args usbserial=enable (cambia la NVRAM)",
+      "pt": "boot-args usbserial=enable (altera a NVRAM)",
+      "vi": "boot-args usbserial=enable (thay đổi NVRAM)"
+    },
+    "Начать загрузку": {
+      "ru": "Начать загрузку",
+      "en": "Start the upload",
+      "zh": "开始上传",
+      "ar": "بدء التحميل",
+      "es": "Iniciar la carga",
+      "pt": "Iniciar o envio",
+      "vi": "Bắt đầu gửi"
+    },
+    "Приложение не запускает pwn: для A7–A11 это checkm8, для A12/A13 — usbliter8, и его запускаете вы.": {
+      "ru": "Приложение не запускает pwn: для A7–A11 это checkm8, для A12/A13 — usbliter8, и его запускаете вы.",
+      "en": "The program does not run the pwn: checkm8 for A7-A11, usbliter8 for A12/A13, and that one is yours to run.",
+      "zh": "本程序不运行 pwn：A7–A11 用 checkm8，A12/A13 用 usbliter8，后者需要你自己运行。",
+      "ar": "التطبيق لا يشغّل pwn: من A7 إلى A11 هو checkm8، ولـ A12/A13 هو usbliter8، وأنت من يشغّله.",
+      "es": "El programa no ejecuta el pwn: checkm8 para A7-A11, usbliter8 para A12/A13, y ese lo ejecutas tú.",
+      "pt": "O programa não executa o pwn: checkm8 para A7–A11, usbliter8 para A12/A13, e esse é você quem executa.",
+      "vi": "Chương trình không chạy pwn: checkm8 cho A7–A11, usbliter8 cho A12/A13, và cái đó do bạn chạy."
+    },
+    "этот телефон": {
+      "ru": "этот телефон",
+      "en": "this phone",
+      "zh": "这台手机",
+      "ar": "هذا الهاتف",
+      "es": "este teléfono",
+      "pt": "este telefone",
+      "vi": "điện thoại này"
+    },
+    "Телефон ещё не читался.": {
+      "ru": "Телефон ещё не читался.",
+      "en": "The phone has not been read yet.",
+      "zh": "尚未读取手机。",
+      "ar": "لم يُقرأ الهاتف بعد.",
+      "es": "El teléfono aún no se ha leído.",
+      "pt": "O telefone ainda não foi lido.",
+      "vi": "Chưa đọc điện thoại."
+    },
+    "Pwned (маркер эксплойта)": {
+      "ru": "Pwned (маркер эксплойта)",
+      "en": "Pwned (the exploit marker)",
+      "zh": "Pwned（漏洞利用标记）",
+      "ar": "Pwned (علامة الاستغلال)",
+      "es": "Pwned (la marca del exploit)",
+      "pt": "Pwned (a marca do exploit)",
+      "vi": "Pwned (dấu của exploit)"
+    },
+    "чип не назван": {
+      "ru": "чип не назван",
+      "en": "chip not named",
+      "zh": "未命名芯片",
+      "ar": "الشريحة غير مسمّاة",
+      "es": "chip sin nombre",
+      "pt": "chip sem nome",
+      "vi": "chip chưa có tên"
+    },
+    "В этой папке нет образов для этой платы.": {
+      "ru": "В этой папке нет образов для этой платы.",
+      "en": "No images for this board in this folder.",
+      "zh": "这个文件夹里没有这块主板的镜像。",
+      "ar": "لا صور لهذه اللوحة في هذا المجلد.",
+      "es": "No hay imágenes para esta placa en esta carpeta.",
+      "pt": "Não há imagens para esta placa nesta pasta.",
+      "vi": "Không có ảnh cho bo mạch này trong thư mục này."
+    },
+    "Набор полный: {files}.": {
+      "ru": "Набор полный: {files}.",
+      "en": "The set is complete: {files}.",
+      "zh": "镜像齐全：{files}。",
+      "ar": "المجموعة كاملة: {files}.",
+      "es": "El conjunto está completo: {files}.",
+      "pt": "O conjunto está completo: {files}.",
+      "vi": "Bộ ảnh đầy đủ: {files}."
+    },
+    "В папке нет: {missing}. Загрузку начать нельзя.": {
+      "ru": "В папке нет: {missing}. Загрузку начать нельзя.",
+      "en": "Missing from the folder: {missing}. The upload cannot start.",
+      "zh": "文件夹中缺少：{missing}。无法开始上传。",
+      "ar": "غير موجود في المجلد: {missing}. لا يمكن بدء التحميل.",
+      "es": "Falta en la carpeta: {missing}. No se puede iniciar la carga.",
+      "pt": "Falta na pasta: {missing}. Não é possível iniciar o envio.",
+      "vi": "Thiếu trong thư mục: {missing}. Không thể bắt đầu gửi."
+    },
+    "Набор usbliter8: {files}. Stage 1 здесь грузит usbliter8ctl, и это приложение его не запускает.": {
+      "ru": "Набор usbliter8: {files}. Stage 1 здесь грузит usbliter8ctl, и это приложение его не запускает.",
+      "en": "usbliter8 set: {files}. Stage 1 here is loaded by usbliter8ctl, and this program does not run it.",
+      "zh": "usbliter8 镜像集：{files}。这里的第 1 阶段由 usbliter8ctl 加载，本程序不运行它。",
+      "ar": "مجموعة usbliter8: {files}. المرحلة الأولى هنا يحمّلها usbliter8ctl، وهذا التطبيق لا يشغّله.",
+      "es": "Conjunto usbliter8: {files}. La etapa 1 aquí la carga usbliter8ctl, y este programa no la ejecuta.",
+      "pt": "Conjunto usbliter8: {files}. O estágio 1 aqui é carregado pelo usbliter8ctl, e este programa não o executa.",
+      "vi": "Bộ usbliter8: {files}. Giai đoạn 1 ở đây do usbliter8ctl nạp, và chương trình này không chạy nó."
+    },
+    "checkm8 (патч для A8 и A9)": {
+      "ru": "checkm8 (патч для A8 и A9)",
+      "en": "checkm8 (patch for A8 and A9)",
+      "zh": "checkm8（A8 和 A9 的补丁）",
+      "ar": "checkm8 (رقعة لـ A8 وA9)",
+      "es": "checkm8 (parche para A8 y A9)",
+      "pt": "checkm8 (patch para A8 e A9)",
+      "vi": "checkm8 (bản vá cho A8 và A9)"
+    },
+    "скетч Arduino для A5": {
+      "ru": "скетч Arduino для A5",
+      "en": "Arduino sketch for A5",
+      "zh": "A5 的 Arduino 草图",
+      "ar": "سكتش Arduino لـ A5",
+      "es": "sketch de Arduino para A5",
+      "pt": "sketch de Arduino para A5",
+      "vi": "sketch Arduino cho A5"
+    },
+    "iBSS: отправка": {
+      "ru": "iBSS: отправка",
+      "en": "iBSS: sending",
+      "zh": "iBSS：发送",
+      "ar": "iBSS: الإرسال",
+      "es": "iBSS: enviando",
+      "pt": "iBSS: enviando",
+      "vi": "iBSS: đang gửi"
+    },
+    "Телефон вернулся в recovery": {
+      "ru": "Телефон вернулся в recovery",
+      "en": "The phone came back in recovery",
+      "zh": "手机回到了 recovery",
+      "ar": "الهاتف عاد إلى recovery",
+      "es": "El teléfono volvió a recovery",
+      "pt": "O telefone voltou ao recovery",
+      "vi": "Điện thoại đã trở lại recovery"
+    },
+    "iBEC/iBoot: отправка": {
+      "ru": "iBEC/iBoot: отправка",
+      "en": "iBEC/iBoot: sending",
+      "zh": "iBEC/iBoot：发送",
+      "ar": "iBEC/iBoot: الإرسال",
+      "es": "iBEC/iBoot: enviando",
+      "pt": "iBEC/iBoot: enviando",
+      "vi": "iBEC/iBoot: đang gửi"
+    },
+    "boot-args usbserial=enable": {
+      "ru": "boot-args usbserial=enable",
+      "en": "boot-args usbserial=enable",
+      "zh": "boot-args usbserial=enable",
+      "ar": "boot-args usbserial=enable",
+      "es": "boot-args usbserial=enable",
+      "pt": "boot-args usbserial=enable",
+      "vi": "boot-args usbserial=enable"
+    },
+    "Diags: отправка": {
+      "ru": "Diags: отправка",
+      "en": "Diags: sending",
+      "zh": "Diags：发送",
+      "ar": "Diags: الإرسال",
+      "es": "Diags: enviando",
+      "pt": "Diags: enviando",
+      "vi": "Diags: đang gửi"
+    },
+    "go: запуск Diags": {
+      "ru": "go: запуск Diags",
+      "en": "go: booting Diags",
+      "zh": "go：启动 Diags",
+      "ar": "go: تشغيل Diags",
+      "es": "go: arrancando Diags",
+      "pt": "go: iniciando o Diags",
+      "vi": "go: khởi động Diags"
+    },
+    "Что телефон сообщает после загрузки": {
+      "ru": "Что телефон сообщает после загрузки",
+      "en": "What the phone reports after the boot",
+      "zh": "启动后手机报告什么",
+      "ar": "ما يقوله الهاتف بعد التحميل",
+      "es": "Lo que informa el teléfono tras el arranque",
+      "pt": "O que o telefone informa após o boot",
+      "vi": "Điện thoại báo gì sau khi khởi động"
+    },
+    "Движок не подготовлен: в нём нет irecovery, поэтому телефон не читается. Подготовьте движок и повторите.": {
+      "ru": "Движок не подготовлен: в нём нет irecovery, поэтому телефон не читается. Подготовьте движок и повторите.",
+      "en": "The engine is not prepared: it has no irecovery, so the phone cannot be read. Prepare the engine and try again.",
+      "zh": "引擎未准备好：其中没有 irecovery，因此无法读取手机。请准备引擎后重试。",
+      "ar": "المحرّك غير مُجهّز: لا يوجد فيه irecovery، لذلك لا يُقرأ الهاتف. جهّز المحرّك وأعد المحاولة.",
+      "es": "El motor no está preparado: no tiene irecovery, así que el teléfono no se puede leer. Prepara el motor y vuelve a intentarlo.",
+      "pt": "O motor não está preparado: não tem o irecovery, por isso o telefone não pode ser lido. Prepare o motor e tente de novo.",
+      "vi": "Bộ máy chưa sẵn sàng: không có irecovery nên không đọc được điện thoại. Hãy chuẩn bị bộ máy và thử lại."
+    },
+    "Телефон не найден. Подключите его в DFU и нажмите «Прочитать телефон».": {
+      "ru": "Телефон не найден. Подключите его в DFU и нажмите «Прочитать телефон».",
+      "en": "The phone was not found. Connect it in DFU and press \"Read the phone\".",
+      "zh": "未找到手机。请让手机进入 DFU 并连接，然后按“读取手机”。",
+      "ar": "الهاتف غير موجود. وصّله في وضع DFU واضغط «قراءة الهاتف».",
+      "es": "No se encontró el teléfono. Conéctalo en DFU y pulsa \"Leer el teléfono\".",
+      "pt": "O telefone não foi encontrado. Ligue-o em DFU e pressione \"Ler o telefone\".",
+      "vi": "Không tìm thấy điện thoại. Kết nối ở chế độ DFU rồi nhấn \"Đọc điện thoại\"."
+    },
+    "irecovery не ответил. Проверьте кабель и повторите.": {
+      "ru": "irecovery не ответил. Проверьте кабель и повторите.",
+      "en": "irecovery did not answer. Check the cable and try again.",
+      "zh": "irecovery 没有回应。请检查数据线后重试。",
+      "ar": "irecovery لم يجب. افحص الكابل وأعد المحاولة.",
+      "es": "irecovery no respondió. Revisa el cable y vuelve a intentarlo.",
+      "pt": "O irecovery não respondeu. Verifique o cabo e tente de novo.",
+      "vi": "irecovery không trả lời. Kiểm tra cáp và thử lại."
+    },
+    "Телефон не в DFU: он в режиме {mode}. Переведите его в DFU и повторите.": {
+      "ru": "Телефон не в DFU: он в режиме {mode}. Переведите его в DFU и повторите.",
+      "en": "The phone is not in DFU: it is in {mode}. Put it in DFU and try again.",
+      "zh": "手机不在 DFU：它处于 {mode}。请让它进入 DFU 后重试。",
+      "ar": "الهاتف ليس في DFU: هو في وضع {mode}. انقله إلى DFU وأعد المحاولة.",
+      "es": "El teléfono no está en DFU: está en {mode}. Ponlo en DFU y vuelve a intentarlo.",
+      "pt": "O telefone não está em DFU: está em {mode}. Coloque-o em DFU e tente de novo.",
+      "vi": "Điện thoại không ở DFU: nó đang ở {mode}. Đưa về DFU và thử lại."
+    },
+    "Плата не выбрана.": {
+      "ru": "Плата не выбрана.",
+      "en": "No board is selected.",
+      "zh": "未选择主板。",
+      "ar": "لم تُختر لوحة.",
+      "es": "No hay placa seleccionada.",
+      "pt": "Nenhuma placa selecionada.",
+      "vi": "Chưa chọn bo mạch."
+    },
+    "Выбрана плата {board}, а телефон сообщает {device}. Выберите строку этого телефона.": {
+      "ru": "Выбрана плата {board}, а телефон сообщает {device}. Выберите строку этого телефона.",
+      "en": "The selected board is {board}, and the phone reports {device}. Select this phone's row.",
+      "zh": "选中的是 {board}，而手机报告 {device}。请选择这台手机对应的行。",
+      "ar": "اللوحة المختارة {board}، والهاتف يقول {device}. اختر سطر هذا الهاتف.",
+      "es": "La placa seleccionada es {board} y el teléfono informa {device}. Selecciona la fila de este teléfono.",
+      "pt": "A placa selecionada é {board} e o telefone informa {device}. Selecione a linha deste telefone.",
+      "vi": "Bo mạch đã chọn là {board}, còn điện thoại báo {device}. Chọn dòng của điện thoại này."
+    },
+    "Телефон не сообщил pwned DFU. Это приложение не запускает эксплойт: {route}.": {
+      "ru": "Телефон не сообщил pwned DFU. Это приложение не запускает эксплойт: {route}.",
+      "en": "The phone has not announced pwned DFU. This program does not run the exploit: {route}.",
+      "zh": "手机没有报告 pwned DFU。本程序不运行漏洞利用：{route}。",
+      "ar": "الهاتف لم يعلن pwned DFU. هذا التطبيق لا يشغّل الاستغلال: {route}.",
+      "es": "El teléfono no ha anunciado pwned DFU. Este programa no ejecuta el exploit: {route}.",
+      "pt": "O telefone não anunciou pwned DFU. Este programa não executa o exploit: {route}.",
+      "vi": "Điện thoại chưa báo pwned DFU. Chương trình này không chạy khai thác: {route}."
+    },
+    "В папке нет iBSS для этой платы.": {
+      "ru": "В папке нет iBSS для этой платы.",
+      "en": "There is no iBSS for this board in the folder.",
+      "zh": "文件夹里没有这块主板的 iBSS。",
+      "ar": "لا يوجد iBSS لهذه اللوحة في المجلد.",
+      "es": "No hay iBSS para esta placa en la carpeta.",
+      "pt": "Não há iBSS para esta placa na pasta.",
+      "vi": "Không có iBSS cho bo mạch này trong thư mục."
+    },
+    "В папке нет образа Diags для этой платы.": {
+      "ru": "В папке нет образа Diags для этой платы.",
+      "en": "There is no Diags image for this board in the folder.",
+      "zh": "文件夹里没有这块主板的 Diags 镜像。",
+      "ar": "لا توجد صورة Diags لهذه اللوحة في المجلد.",
+      "es": "No hay imagen Diags para esta placa en la carpeta.",
+      "pt": "Não há imagem Diags para esta placa na pasta.",
+      "vi": "Không có ảnh Diags cho bo mạch này trong thư mục."
+    },
+    "Этот набор грузится через usbliter8ctl, а это приложение его не запускает.": {
+      "ru": "Этот набор грузится через usbliter8ctl, а это приложение его не запускает.",
+      "en": "This set is loaded by usbliter8ctl, and this program does not run it.",
+      "zh": "这个镜像集由 usbliter8ctl 加载，本程序不运行它。",
+      "ar": "هذه المجموعة يحمّلها usbliter8ctl، وهذا التطبيق لا يشغّله.",
+      "es": "Este conjunto lo carga usbliter8ctl, y este programa no lo ejecuta.",
+      "pt": "Este conjunto é carregado pelo usbliter8ctl, e este programa não o executa.",
+      "vi": "Bộ này do usbliter8ctl nạp, và chương trình này không chạy nó."
+    },
+    "Телефон не вернулся в recovery за {seconds} с.": {
+      "ru": "Телефон не вернулся в recovery за {seconds} с.",
+      "en": "The phone did not come back in recovery within {seconds} s.",
+      "zh": "手机未在 {seconds} 秒内回到 recovery。",
+      "ar": "الهاتف لم يعد إلى recovery خلال {seconds} ث.",
+      "es": "El teléfono no volvió a recovery en {seconds} s.",
+      "pt": "O telefone não voltou ao recovery em {seconds} s.",
+      "vi": "Điện thoại không trở lại recovery trong {seconds} giây."
+    },
+    "irecovery вернул код {rc}. {detail}": {
+      "ru": "irecovery вернул код {rc}. {detail}",
+      "en": "irecovery returned code {rc}. {detail}",
+      "zh": "irecovery 返回代码 {rc}。{detail}",
+      "ar": "أعاد irecovery الرمز {rc}. {detail}",
+      "es": "irecovery devolvió el código {rc}. {detail}",
+      "pt": "O irecovery devolveu o código {rc}. {detail}",
+      "vi": "irecovery trả về mã {rc}. {detail}"
+    },
+    "Файл {file} называет себя {found}, а шаг ждёт {want}. Файл не отправлен.": {
+      "ru": "Файл {file} называет себя {found}, а шаг ждёт {want}. Файл не отправлен.",
+      "en": "The file {file} calls itself {found}, and the step expects {want}. The file was not sent.",
+      "zh": "文件 {file} 自称 {found}，而该步骤需要 {want}。文件未发送。",
+      "ar": "الملف {file} يسمّي نفسه {found}، والخطوة تنتظر {want}. لم يُرسل الملف.",
+      "es": "El archivo {file} se llama {found} y el paso espera {want}. El archivo no se envió.",
+      "pt": "O arquivo {file} chama-se {found} e o passo espera {want}. O arquivo não foi enviado.",
+      "vi": "Tệp {file} tự nhận là {found}, còn bước này cần {want}. Tệp không được gửi."
+    },
+    "Файл {file} не называет свой тип: отправлен как есть.": {
+      "ru": "Файл {file} не называет свой тип: отправлен как есть.",
+      "en": "The file {file} does not name its type: it was sent as it is.",
+      "zh": "文件 {file} 未声明类型：已按原样发送。",
+      "ar": "الملف {file} لا يسمّي نوعه: أُرسل كما هو.",
+      "es": "El archivo {file} no declara su tipo: se envió tal cual.",
+      "pt": "O arquivo {file} não declara o tipo: foi enviado como está.",
+      "vi": "Tệp {file} không nêu loại: đã gửi nguyên trạng."
+    },
+    "Команда не прошла: {detail}": {
+      "ru": "Команда не прошла: {detail}",
+      "en": "The command did not go through: {detail}",
+      "zh": "命令未通过：{detail}",
+      "ar": "لم تنجح الأوامر: {detail}",
+      "es": "El comando no pasó: {detail}",
+      "pt": "O comando não passou: {detail}",
+      "vi": "Lệnh không thành công: {detail}"
+    },
+    "Телефон всё ещё в режиме {mode}: Diags не загрузился.": {
+      "ru": "Телефон всё ещё в режиме {mode}: Diags не загрузился.",
+      "en": "The phone is still in {mode}: Diags did not boot.",
+      "zh": "手机仍在 {mode}：Diags 未启动。",
+      "ar": "الهاتف ما زال في وضع {mode}: لم يُحمّل Diags.",
+      "es": "El teléfono sigue en {mode}: Diags no arrancó.",
+      "pt": "O telefone continua em {mode}: o Diags não iniciou.",
+      "vi": "Điện thoại vẫn ở {mode}: Diags chưa khởi động."
+    },
+    "У этой платы нет полного набора образов в выбранной папке.": {
+      "ru": "У этой платы нет полного набора образов в выбранной папке.",
+      "en": "This board has no complete set of images in the chosen folder.",
+      "zh": "这块主板在所选文件夹里没有完整的镜像集。",
+      "ar": "لا مجموعة كاملة لهذه اللوحة في المجلد المختار.",
+      "es": "Esta placa no tiene un conjunto completo de imágenes en la carpeta elegida.",
+      "pt": "Esta placa não tem um conjunto completo de imagens na pasta escolhida.",
+      "vi": "Bo mạch này không có bộ ảnh đầy đủ trong thư mục đã chọn."
+    },
+    "Загрузка уже идёт: дождитесь её конца.": {
+      "ru": "Загрузка уже идёт: дождитесь её конца.",
+      "en": "An upload is already running: wait for it to finish.",
+      "zh": "上传已在进行：请等待结束。",
+      "ar": "التحميل جارٍ: انتظر انتهاءه.",
+      "es": "Ya hay una carga en curso: espera a que termine.",
+      "pt": "Já há um envio em curso: aguarde o fim.",
+      "vi": "Đang gửi: hãy chờ xong."
+    },
+    "Выберите плату в списке.": {
+      "ru": "Выберите плату в списке.",
+      "en": "Select a board in the list.",
+      "zh": "请在列表中选择主板。",
+      "ar": "اختر لوحة من القائمة.",
+      "es": "Selecciona una placa en la lista.",
+      "pt": "Selecione uma placa na lista.",
+      "vi": "Chọn một bo mạch trong danh sách."
+    },
+    "Выбранная папка не читается.": {
+      "ru": "Выбранная папка не читается.",
+      "en": "The chosen folder cannot be read.",
+      "zh": "所选文件夹无法读取。",
+      "ar": "المجلد المختار لا يُقرأ.",
+      "es": "La carpeta elegida no se puede leer.",
+      "pt": "A pasta escolhida não pode ser lida.",
+      "vi": "Không đọc được thư mục đã chọn."
+    },
+    "Загрузка завершена: каждый шаг отчитался.": {
+      "ru": "Загрузка завершена: каждый шаг отчитался.",
+      "en": "The upload finished: every step reported.",
+      "zh": "上传完成：每一步都给出了结果。",
+      "ar": "انتهى التحميل: كل خطوة أبلغت عن نتيجتها.",
+      "es": "La carga terminó: cada paso informó.",
+      "pt": "O envio terminou: cada passo informou.",
+      "vi": "Đã gửi xong: mỗi bước đều báo kết quả."
+    },
+    "Режим Purple (Diags)": {
+      "ru": "Режим Purple (Diags)",
+      "en": "Purple mode (Diags)",
+      "zh": "Purple 模式（Diags）",
+      "ar": "وضع Purple (Diags)",
+      "es": "Modo Purple (Diags)",
+      "pt": "Modo Purple (Diags)",
+      "vi": "Chế độ Purple (Diags)"
+    },
+    "Выбрать IPSW": {
+      "ru": "Выбрать IPSW",
+      "en": "Choose an IPSW",
+      "zh": "选择 IPSW",
+      "ar": "اختيار IPSW",
+      "es": "Elegir un IPSW",
+      "pt": "Escolher um IPSW",
+      "vi": "Chọn IPSW"
+    },
+    "IPSW не выбран": {
+      "ru": "IPSW не выбран",
+      "en": "No IPSW chosen",
+      "zh": "未选择 IPSW",
+      "ar": "لم يُختر IPSW",
+      "es": "Ningún IPSW elegido",
+      "pt": "Nenhum IPSW escolhido",
+      "vi": "Chưa chọn IPSW"
+    },
+    "IPSW: {path} · iOS {version} ({build})": {
+      "ru": "IPSW: {path} · iOS {version} ({build})",
+      "en": "IPSW: {path} · iOS {version} ({build})",
+      "zh": "IPSW：{path} · iOS {version}（{build}）",
+      "ar": "IPSW: {path} · iOS {version} ({build})",
+      "es": "IPSW: {path} · iOS {version} ({build})",
+      "pt": "IPSW: {path} · iOS {version} ({build})",
+      "vi": "IPSW: {path} · iOS {version} ({build})"
+    },
+    "В этом IPSW нет платы {board}.": {
+      "ru": "В этом IPSW нет платы {board}.",
+      "en": "This IPSW has no board {board}.",
+      "zh": "此 IPSW 中没有主板 {board}。",
+      "ar": "لا لوحة {board} في هذا IPSW.",
+      "es": "Este IPSW no tiene la placa {board}.",
+      "pt": "Este IPSW não tem a placa {board}.",
+      "vi": "IPSW này không có bo mạch {board}."
+    },
+    "В IPSW нет iBSS для этой платы.": {
+      "ru": "В IPSW нет iBSS для этой платы.",
+      "en": "The IPSW has no iBSS for this board.",
+      "zh": "此 IPSW 中没有这块主板的 iBSS。",
+      "ar": "لا يوجد iBSS لهذه اللوحة في IPSW.",
+      "es": "El IPSW no tiene iBSS para esta placa.",
+      "pt": "O IPSW não tem iBSS para esta placa.",
+      "vi": "IPSW không có iBSS cho bo mạch này."
+    },
+    "Это не IPSW или файл не читается.": {
+      "ru": "Это не IPSW или файл не читается.",
+      "en": "This is not an IPSW, or the file cannot be read.",
+      "zh": "这不是 IPSW，或文件无法读取。",
+      "ar": "هذا ليس IPSW أو الملف لا يُقرأ.",
+      "es": "Esto no es un IPSW, o el archivo no se puede leer.",
+      "pt": "Isto não é um IPSW, ou o arquivo não pode ser lido.",
+      "vi": "Đây không phải IPSW, hoặc không đọc được tệp."
+    },
+    "Файл iBSS из IPSW называет себя {found}, а не ibss.": {
+      "ru": "Файл iBSS из IPSW называет себя {found}, а не ibss.",
+      "en": "The iBSS file from the IPSW calls itself {found}, not ibss.",
+      "zh": "IPSW 中的 iBSS 文件自称 {found}，而不是 ibss。",
+      "ar": "ملف iBSS من IPSW يسمّي نفسه {found} وليس ibss.",
+      "es": "El archivo iBSS del IPSW se llama {found}, no ibss.",
+      "pt": "O arquivo iBSS do IPSW chama-se {found}, não ibss.",
+      "vi": "Tệp iBSS từ IPSW tự nhận là {found}, không phải ibss."
+    },
+    "Файл iBSS из IPSW не удалось записать.": {
+      "ru": "Файл iBSS из IPSW не удалось записать.",
+      "en": "The iBSS file from the IPSW could not be written.",
+      "zh": "无法写入来自 IPSW 的 iBSS 文件。",
+      "ar": "تعذّر كتابة ملف iBSS من IPSW.",
+      "es": "No se pudo escribir el archivo iBSS del IPSW.",
+      "pt": "Não foi possível gravar o arquivo iBSS do IPSW.",
+      "vi": "Không ghi được tệp iBSS từ IPSW."
+    },
+    "iBSS в IPSW больше 8 МБ: это не тот файл.": {
+      "ru": "iBSS в IPSW больше 8 МБ: это не тот файл.",
+      "en": "The iBSS in the IPSW is larger than 8 MB: that is not the file.",
+      "zh": "IPSW 中的 iBSS 超过 8 MB：这不是那个文件。",
+      "ar": "iBSS في IPSW أكبر من 8 ميغابايت: هذا ليس الملف.",
+      "es": "El iBSS del IPSW supera los 8 MB: ese no es el archivo.",
+      "pt": "O iBSS no IPSW tem mais de 8 MB: esse não é o arquivo.",
+      "vi": "iBSS trong IPSW lớn hơn 8 MB: đó không phải tệp đó."
+    },
+    "iBSS из IPSW": {
+      "ru": "iBSS из IPSW",
+      "en": "iBSS from the IPSW",
+      "zh": "iBSS 来自 IPSW",
+      "ar": "iBSS من IPSW",
+      "es": "iBSS del IPSW",
+      "pt": "iBSS do IPSW",
+      "vi": "iBSS từ IPSW"
+    },
+    "iBSS из IPSW: {file}": {
+      "ru": "iBSS из IPSW: {file}",
+      "en": "iBSS from the IPSW: {file}",
+      "zh": "来自 IPSW 的 iBSS：{file}",
+      "ar": "iBSS من IPSW: {file}",
+      "es": "iBSS del IPSW: {file}",
+      "pt": "iBSS do IPSW: {file}",
+      "vi": "iBSS từ IPSW: {file}"
+    },
+    "В папке нет iBSS: он будет взят из IPSW.": {
+      "ru": "В папке нет iBSS: он будет взят из IPSW.",
+      "en": "The folder has no iBSS: it will be taken from the IPSW.",
+      "zh": "文件夹里没有 iBSS：将从 IPSW 中提取。",
+      "ar": "لا يوجد iBSS في المجلد: سيُؤخذ من IPSW.",
+      "es": "La carpeta no tiene iBSS: se tomará del IPSW.",
+      "pt": "A pasta não tem iBSS: será retirado do IPSW.",
+      "vi": "Thư mục không có iBSS: sẽ lấy từ IPSW."
+    },
+    "В папке нет: {missing}. Из IPSW будут взяты: {from}.": {
+      "ru": "В папке нет: {missing}. Из IPSW будут взяты: {from}.",
+      "en": "Missing from the folder: {missing}. Taken from the IPSW: {from}.",
+      "zh": "文件夹中缺少：{missing}。将从 IPSW 提取：{from}。",
+      "ar": "غير موجود في المجلد: {missing}. سيُؤخذ من IPSW: {from}.",
+      "es": "Falta en la carpeta: {missing}. Se tomará del IPSW: {from}.",
+      "pt": "Falta na pasta: {missing}. Será retirado do IPSW: {from}.",
+      "vi": "Thiếu trong thư mục: {missing}. Sẽ lấy từ IPSW: {from}."
+    },
+    "iBEC из IPSW": {
+      "ru": "iBEC из IPSW",
+      "en": "iBEC from the IPSW",
+      "zh": "iBEC 来自 IPSW",
+      "ar": "iBEC من IPSW",
+      "es": "iBEC del IPSW",
+      "pt": "iBEC do IPSW",
+      "vi": "iBEC từ IPSW"
+    },
+    "В папке нет iBEC/iBoot для этой платы.": {
+      "ru": "В папке нет iBEC/iBoot для этой платы.",
+      "en": "The folder has no iBEC/iBoot for this board.",
+      "zh": "文件夹里没有这块主板的 iBEC/iBoot。",
+      "ar": "لا يوجد iBEC/iBoot لهذه اللوحة في المجلد.",
+      "es": "La carpeta no tiene iBEC/iBoot para esta placa.",
+      "pt": "A pasta não tem iBEC/iBoot para esta placa.",
+      "vi": "Thư mục không có iBEC/iBoot cho bo mạch này."
+    },
+    "В IPSW нет iBEC для этой платы.": {
+      "ru": "В IPSW нет iBEC для этой платы.",
+      "en": "The IPSW has no iBEC for this board.",
+      "zh": "此 IPSW 中没有这块主板的 iBEC。",
+      "ar": "لا يوجد iBEC لهذه اللوحة في IPSW.",
+      "es": "El IPSW no tiene iBEC para esta placa.",
+      "pt": "O IPSW não tem iBEC para esta placa.",
+      "vi": "IPSW không có iBEC cho bo mạch này."
+    },
+    "Файл iBEC из IPSW называет себя {found}, а не ibec/ibot.": {
+      "ru": "Файл iBEC из IPSW называет себя {found}, а не ibec/ibot.",
+      "en": "The iBEC file from the IPSW calls itself {found}, not ibec/ibot.",
+      "zh": "IPSW 中的 iBEC 文件自称 {found}，而不是 ibec/ibot。",
+      "ar": "ملف iBEC من IPSW يسمّي نفسه {found} وليس ibec/ibot.",
+      "es": "El archivo iBEC del IPSW se llama {found}, no ibec/ibot.",
+      "pt": "O arquivo iBEC do IPSW chama-se {found}, não ibec/ibot.",
+      "vi": "Tệp iBEC từ IPSW tự nhận là {found}, không phải ibec/ibot."
+    },
+    "Маршрут: телефон в DFU, кабель с UART, iBSS и iBEC — из папки или из IPSW, затем Diags. Образы подписаны Apple, поэтому отдельный эксплойт для этого шага не нужен.": {
+      "ru": "Маршрут: телефон в DFU, кабель с UART, iBSS и iBEC — из папки или из IPSW, затем Diags. Образы подписаны Apple, поэтому отдельный эксплойт для этого шага не нужен.",
+      "en": "The route: the phone in DFU, a cable that carries UART, iBSS and iBEC from the folder or the IPSW, then Diags. The images are Apple-signed, so this step needs no separate exploit.",
+      "zh": "路线：手机进入 DFU，用带 UART 的数据线，iBSS 和 iBEC 来自文件夹或 IPSW，然后是 Diags。镜像由 Apple 签名，因此这一步不需要额外的漏洞利用。",
+      "ar": "الطريق: الهاتف في DFU، وكابل يحمل UART، وiBSS وiBEC من المجلد أو من IPSW، ثم Diags. الصور موقّعة من Apple، لذا لا تحتاج هذه الخطوة إلى استغلال منفصل.",
+      "es": "La ruta: el teléfono en DFU, un cable con UART, iBSS e iBEC de la carpeta o del IPSW, y luego Diags. Las imágenes están firmadas por Apple, así que este paso no necesita un exploit aparte.",
+      "pt": "O caminho: o telefone em DFU, um cabo com UART, iBSS e iBEC da pasta ou do IPSW, e depois o Diags. As imagens são assinadas pela Apple, por isso este passo não precisa de um exploit separado.",
+      "vi": "Đường đi: điện thoại ở DFU, cáp có UART, iBSS và iBEC từ thư mục hoặc từ IPSW, rồi đến Diags. Ảnh do Apple ký, nên bước này không cần khai thác riêng."
+    },
+    "iBSS и iBEC берутся из папки, а если их там нет — из IPSW, который вы выбрали. Образ Diags в IPSW не лежит, поэтому он нужен в папке.": {
+      "ru": "iBSS и iBEC берутся из папки, а если их там нет — из IPSW, который вы выбрали. Образ Diags в IPSW не лежит, поэтому он нужен в папке.",
+      "en": "iBSS and iBEC come from the folder, and from the IPSW you chose when the folder has none. The Diags image is not in an IPSW, so it has to be in the folder.",
+      "zh": "iBSS 和 iBEC 来自文件夹；文件夹里没有时，来自你选择的 IPSW。Diags 镜像不在 IPSW 里，所以它必须在文件夹中。",
+      "ar": "يُؤخذ iBSS وiBEC من المجلد، وإن لم يوجدا فيه فمن IPSW الذي اخترته. صورة Diags ليست في IPSW، لذا يجب أن تكون في المجلد.",
+      "es": "iBSS e iBEC salen de la carpeta, y del IPSW que elijas cuando la carpeta no los tiene. La imagen Diags no está en un IPSW, así que tiene que estar en la carpeta.",
+      "pt": "O iBSS e o iBEC vêm da pasta, e do IPSW que você escolher quando a pasta não os tem. A imagem Diags não está num IPSW, por isso tem de estar na pasta.",
+      "vi": "iBSS và iBEC lấy từ thư mục, và từ IPSW bạn chọn khi thư mục không có. Ảnh Diags không nằm trong IPSW nên phải có trong thư mục."
+    },
+    "Набор для другого загрузчика: {files}. В нём ibss.raw, а не IMG4, и это приложение его не отправляет.": {
+      "ru": "Набор для другого загрузчика: {files}. В нём ibss.raw, а не IMG4, и это приложение его не отправляет.",
+      "en": "A set for another loader: {files}. It carries ibss.raw, not an IMG4, and this program does not send it.",
+      "zh": "另一加载器的镜像集：{files}。其中是 ibss.raw，而不是 IMG4，本程序不会发送它。",
+      "ar": "مجموعة لودر آخر: {files}. فيها ibss.raw وليس IMG4، وهذا التطبيق لا يرسلها.",
+      "es": "Un conjunto para otro cargador: {files}. Lleva ibss.raw, no un IMG4, y este programa no lo envía.",
+      "pt": "Um conjunto para outro carregador: {files}. Tem ibss.raw, não um IMG4, e este programa não o envia.",
+      "vi": "Bộ cho bộ nạp khác: {files}. Trong đó là ibss.raw, không phải IMG4, và chương trình này không gửi nó."
+    },
+    "Выберите устройство": {
+      "ru": "Выберите устройство",
+      "en": "Choose a device",
+      "zh": "选择设备",
+      "ar": "اختر جهازًا",
+      "es": "Elige un dispositivo",
+      "pt": "Escolha um dispositivo",
+      "vi": "Chọn thiết bị"
+    },
+    "Телефоны": {
+      "ru": "Телефоны",
+      "en": "Phones",
+      "zh": "手机",
+      "ar": "الهواتف",
+      "es": "Teléfonos",
+      "pt": "Telefones",
+      "vi": "Điện thoại"
+    },
+    "Планшеты": {
+      "ru": "Планшеты",
+      "en": "iPads",
+      "zh": "iPad",
+      "ar": "الأجهزة اللوحية",
+      "es": "iPad",
+      "pt": "iPads",
+      "vi": "iPad"
+    },
+    "нет в таблице": {
+      "ru": "нет в таблице",
+      "en": "not in the table",
+      "zh": "不在表中",
+      "ar": "ليس في الجدول",
+      "es": "no está en la tabla",
+      "pt": "não está na tabela",
+      "vi": "không có trong bảng"
+    },
+    "имя не подтверждено": {
+      "ru": "имя не подтверждено",
+      "en": "name not confirmed",
+      "zh": "名称未确认",
+      "ar": "الاسم غير مؤكد",
+      "es": "nombre sin confirmar",
+      "pt": "nome não confirmado",
+      "vi": "tên chưa xác nhận"
+    },
+    "Эта плата не в таблице: образам для неё некуда встать.": {
+      "ru": "Эта плата не в таблице: образам для неё некуда встать.",
+      "en": "This board is not in the table: there is no row for its images.",
+      "zh": "这块主板不在表中：它的镜像没有可放的行。",
+      "ar": "هذه اللوحة ليست في الجدول: لا سطر لصورها.",
+      "es": "Esta placa no está en la tabla: no hay fila para sus imágenes.",
+      "pt": "Esta placa não está na tabela: não há linha para as suas imagens.",
+      "vi": "Bo mạch này không có trong bảng: không có dòng cho ảnh của nó."
+    },
+    "Устройство {device}: его платы нет в таблице, поэтому выбрать нечего.": {
+      "ru": "Устройство {device}: его платы нет в таблице, поэтому выбрать нечего.",
+      "en": "Device {device}: its board is not in the table, so there is nothing to select.",
+      "zh": "设备 {device}：它的主板不在表中，因此没有可选的。",
+      "ar": "الجهاز {device}: لوحته ليست في الجدول، لذا لا شيء لاختياره.",
+      "es": "Dispositivo {device}: su placa no está en la tabla, así que no hay nada que elegir.",
+      "pt": "Dispositivo {device}: a placa não está na tabela, por isso não há nada a escolher.",
+      "vi": "Thiết bị {device}: bo mạch của nó không có trong bảng nên không có gì để chọn."
+    },
+    "Разрешить подмену Diags (помечается на строке)": {
+      "ru": "Разрешить подмену Diags (помечается на строке)",
+      "en": "Allow a borrowed Diags image (marked on the row)",
+      "zh": "允许借用 Diags 镜像（行上标注）",
+      "ar": "السماح باستعارة صورة Diags (يُعلَّم على السطر)",
+      "es": "Permitir un Diags prestado (se marca en la fila)",
+      "pt": "Permitir um Diags emprestado (marcado na linha)",
+      "vi": "Cho phép mượn ảnh Diags (ghi trên dòng)"
+    },
+    "diag от {source}": {
+      "ru": "diag от {source}",
+      "en": "diag from {source}",
+      "zh": "diag 来自 {source}",
+      "ar": "diag من {source}",
+      "es": "diag de {source}",
+      "pt": "diag de {source}",
+      "vi": "diag từ {source}"
+    },
+    "Diag взят у {source}: {why}. На телефоне не проверено.": {
+      "ru": "Diag взят у {source}: {why}. На телефоне не проверено.",
+      "en": "Diag borrowed from {source}: {why}. Not tested on a phone.",
+      "zh": "Diags 借自 {source}：{why}。未在手机上测试。",
+      "ar": "Diag مستعار من {source}: {why}. لم يُختبر على هاتف.",
+      "es": "Diags prestado de {source}: {why}. Sin probar en un teléfono.",
+      "pt": "Diags emprestado de {source}: {why}. Não testado num telefone.",
+      "vi": "Diags mượn từ {source}: {why}. Chưa thử trên điện thoại."
+    },
+    "Diag для {board} взят у {source}: {why}.": {
+      "ru": "Diag для {board} взят у {source}: {why}.",
+      "en": "Diag for {board} borrowed from {source}: {why}.",
+      "zh": "{board} 的 Diags 借自 {source}：{why}。",
+      "ar": "Diag للوحة {board} مستعار من {source}: {why}.",
+      "es": "Diags para {board} prestado de {source}: {why}.",
+      "pt": "Diags para {board} emprestado de {source}: {why}.",
+      "vi": "Diags cho {board} mượn từ {source}: {why}."
+    },
+    "тот же чип, другой модем": {
+      "ru": "тот же чип, другой модем",
+      "en": "same chip, different modem",
+      "zh": "同一芯片，不同调制解调器",
+      "ar": "نفس الشريحة، مودم مختلف",
+      "es": "mismo chip, otro módem",
+      "pt": "mesmo chip, outro modem",
+      "vi": "cùng chip, modem khác"
+    },
+    "то же семейство чипа": {
+      "ru": "то же семейство чипа",
+      "en": "same chip family",
+      "zh": "同一芯片家族",
+      "ar": "نفس عائلة الشريحة",
+      "es": "misma familia de chip",
+      "pt": "mesma família de chip",
+      "vi": "cùng họ chip"
+    },
+    "та же плата, другой кристалл": {
+      "ru": "та же плата, другой кристалл",
+      "en": "same board, different die",
+      "zh": "同一主板，不同晶片",
+      "ar": "نفس اللوحة، شريحة سيليكون مختلفة",
+      "es": "misma placa, otro dado",
+      "pt": "mesma placa, outro die",
+      "vi": "cùng bo mạch, khác die"
+    },
+    "та же плата": {
+      "ru": "та же плата",
+      "en": "same board",
+      "zh": "同一主板",
+      "ar": "نفس اللوحة",
+      "es": "misma placa",
+      "pt": "mesma placa",
+      "vi": "cùng bo mạch"
+    },
+    "Выход из purple mode": {
+      "ru": "Выход из purple mode",
+      "en": "Exit purple mode",
+      "zh": "退出 purple 模式",
+      "ar": "الخروج من وضع purple",
+      "es": "Salir del modo purple",
+      "pt": "Sair do modo purple",
+      "vi": "Thoát chế độ purple"
+    },
+    "Выйти из purple mode": {
+      "ru": "Выйти из purple mode",
+      "en": "Leave purple mode",
+      "zh": "离开 purple 模式",
+      "ar": "الخروج من وضع purple",
+      "es": "Salir del modo purple",
+      "pt": "Sair do modo purple",
+      "vi": "Rời chế độ purple"
+    },
+    "Чтение телефона": {
+      "ru": "Чтение телефона",
+      "en": "Reading the phone",
+      "zh": "读取手机",
+      "ar": "قراءة الهاتف",
+      "es": "Lectura del teléfono",
+      "pt": "Leitura do telefone",
+      "vi": "Đọc điện thoại"
+    },
+    "Очистка boot-args": {
+      "ru": "Очистка boot-args",
+      "en": "Clearing boot-args",
+      "zh": "清除 boot-args",
+      "ar": "مسح boot-args",
+      "es": "Borrado de boot-args",
+      "pt": "Limpeza dos boot-args",
+      "vi": "Xóa boot-args"
+    },
+    "Что телефон отвечает после": {
+      "ru": "Что телефон отвечает после",
+      "en": "What the phone answers afterwards",
+      "zh": "之后手机的回应",
+      "ar": "ما يجيب به الهاتف بعدها",
+      "es": "Lo que responde el teléfono después",
+      "pt": "O que o telefone responde depois",
+      "vi": "Điện thoại trả lời gì sau đó"
+    },
+    "Телефон не отвечает: ни на чтение, ни на перезагрузку.": {
+      "ru": "Телефон не отвечает: ни на чтение, ни на перезагрузку.",
+      "en": "The phone does not answer: neither the read nor the reboot.",
+      "zh": "手机没有回应：读取和重启都没有回应。",
+      "ar": "الهاتف لا يستجيب: لا للقراءة ولا لإعادة التشغيل.",
+      "es": "El teléfono no responde: ni a la lectura ni al reinicio.",
+      "pt": "O telefone não responde: nem à leitura nem ao reinício.",
+      "vi": "Điện thoại không trả lời: cả đọc lẫn khởi động lại."
+    },
+    "Телефон не принял перезагрузку.": {
+      "ru": "Телефон не принял перезагрузку.",
+      "en": "The phone did not take the reboot.",
+      "zh": "手机没有接受重启。",
+      "ar": "الهاتف لم يقبل إعادة التشغيل.",
+      "es": "El teléfono no aceptó el reinicio.",
+      "pt": "O telefone não aceitou o reinício.",
+      "vi": "Điện thoại không nhận lệnh khởi động lại."
+    },
+    "Перезагрузка принята, но телефон всё ещё отвечает в режиме {mode}.": {
+      "ru": "Перезагрузка принята, но телефон всё ещё отвечает в режиме {mode}.",
+      "en": "The reboot was accepted, but the phone still answers in mode {mode}.",
+      "zh": "重启已被接受，但手机仍以 {mode} 模式回应。",
+      "ar": "تم قبول إعادة التشغيل، لكن الهاتف ما زال يستجيب في وضع {mode}.",
+      "es": "El reinicio se aceptó, pero el teléfono sigue respondiendo en modo {mode}.",
+      "pt": "O reinício foi aceito, mas o telefone ainda responde no modo {mode}.",
+      "vi": "Đã nhận lệnh khởi động lại, nhưng điện thoại vẫn trả lời ở chế độ {mode}."
+    },
+    "Приложение не меняло boot-args в этот раз: они не тронуты.": {
+      "ru": "Приложение не меняло boot-args в этот раз: они не тронуты.",
+      "en": "The program did not change boot-args this time: they are left alone.",
+      "zh": "程序这次没有改 boot-args：它们未被改动。",
+      "ar": "لم يغيّر البرنامج boot-args هذه المرة: تُركت كما هي.",
+      "es": "El programa no cambió boot-args esta vez: se dejan como están.",
+      "pt": "O programa não mudou boot-args desta vez: ficam como estão.",
+      "vi": "Lần này chương trình không đổi boot-args: chúng được để nguyên."
+    },
+    "Перезагрузка принята. Не подтверждено: что телефон вернулся в обычный режим — это видно только по его экрану.": {
+      "ru": "Перезагрузка принята. Не подтверждено: что телефон вернулся в обычный режим — это видно только по его экрану.",
+      "en": "The reboot was accepted. Not confirmed: that the phone is back in normal mode, which only its screen shows.",
+      "zh": "重启已被接受。未确认：手机是否回到普通模式，这只有它的屏幕能显示。",
+      "ar": "تم قبول إعادة التشغيل. غير مؤكد: أن الهاتف عاد إلى الوضع العادي، وهذا لا يظهر إلا على شاشته.",
+      "es": "El reinicio se aceptó. Sin confirmar: que el teléfono haya vuelto al modo normal, eso solo lo muestra su pantalla.",
+      "pt": "O reinício foi aceito. Não confirmado: que o telefone voltou ao modo normal, isso só a tela dele mostra.",
+      "vi": "Đã nhận lệnh khởi động lại. Chưa xác nhận: điện thoại đã về chế độ thường hay chưa, điều đó chỉ màn hình của nó cho thấy."
+    },
+    "Зажмите Power и Home и держите около 10 секунд, пока экран не погаснет.": {
+      "ru": "Зажмите Power и Home и держите около 10 секунд, пока экран не погаснет.",
+      "en": "Hold Power and Home for about 10 seconds, until the screen goes dark.",
+      "zh": "同时按住 Power 和 Home 约 10 秒，直到屏幕熄灭。",
+      "ar": "اضغط Power وHome معًا نحو 10 ثوانٍ حتى تنطفئ الشاشة.",
+      "es": "Mantén Power y Home unos 10 segundos, hasta que la pantalla se apague.",
+      "pt": "Segure Power e Home por cerca de 10 segundos, até a tela apagar.",
+      "vi": "Giữ Power và Home khoảng 10 giây, đến khi màn hình tắt."
+    },
+    "Зажмите Power и Volume Down и держите около 10 секунд, пока экран не погаснет.": {
+      "ru": "Зажмите Power и Volume Down и держите около 10 секунд, пока экран не погаснет.",
+      "en": "Hold Power and Volume Down for about 10 seconds, until the screen goes dark.",
+      "zh": "同时按住 Power 和音量减约 10 秒，直到屏幕熄灭。",
+      "ar": "اضغط Power وخفض الصوت معًا نحو 10 ثوانٍ حتى تنطفئ الشاشة.",
+      "es": "Mantén Power y Volume Down unos 10 segundos, hasta que la pantalla se apague.",
+      "pt": "Segure Power e Volume Down por cerca de 10 segundos, até a tela apagar.",
+      "vi": "Giữ Power và giảm âm lượng khoảng 10 giây, đến khi màn hình tắt."
+    },
+    "Нажмите Volume Up, затем Volume Down, затем зажмите Side и держите, пока экран не погаснет.": {
+      "ru": "Нажмите Volume Up, затем Volume Down, затем зажмите Side и держите, пока экран не погаснет.",
+      "en": "Press Volume Up, then Volume Down, then hold Side until the screen goes dark.",
+      "zh": "按一下音量加，再按一下音量减，然后按住侧边键直到屏幕熄灭。",
+      "ar": "اضغط رفع الصوت، ثم خفض الصوت، ثم اضغط الزر الجانبي واستمر حتى تنطفئ الشاشة.",
+      "es": "Pulsa Volume Up, luego Volume Down, luego mantén Side hasta que la pantalla se apague.",
+      "pt": "Pressione Volume Up, depois Volume Down, depois segure Side até a tela apagar.",
+      "vi": "Nhấn tăng âm lượng, rồi giảm âm lượng, rồi giữ nút nguồn bên hông đến khi màn hình tắt."
+    },
+    "Для этой платы комбинация не записана: приложение её не показывает.": {
+      "ru": "Для этой платы комбинация не записана: приложение её не показывает.",
+      "en": "No combination is recorded for this board: the program does not show one.",
+      "zh": "这块板没有记录组合键：程序不会显示。",
+      "ar": "لا توجد تركيبة مسجّلة لهذه اللوحة: البرنامج لا يعرضها.",
+      "es": "No hay combinación registrada para esta placa: el programa no la muestra.",
+      "pt": "Não há combinação registrada para esta placa: o programa não mostra nenhuma.",
+      "vi": "Bo mạch này không có tổ hợp nào được ghi: chương trình không hiển thị."
+    },
+    "Выход вручную: ": {
+      "ru": "Выход вручную: ",
+      "en": "Way out by hand: ",
+      "zh": "手动退出：",
+      "ar": "الخروج يدويًا: ",
+      "es": "Salida a mano: ",
+      "pt": "Saída à mão: ",
+      "vi": "Cách thoát bằng tay: "
+    },
+    "Приложение записало boot-args для телефона {ecid}: выход их очистит.": {
+      "ru": "Приложение записало boot-args для телефона {ecid}: выход их очистит.",
+      "en": "The program wrote boot-args for the phone {ecid}: exit clears them.",
+      "zh": "程序为手机 {ecid} 写入了 boot-args：退出会清除它们。",
+      "ar": "كتب البرنامج boot-args للهاتف {ecid}: الخروج يمسحها.",
+      "es": "El programa escribió boot-args para el teléfono {ecid}: la salida las borra.",
+      "pt": "O programa gravou boot-args para o telefone {ecid}: a saída as limpa.",
+      "vi": "Chương trình đã ghi boot-args cho điện thoại {ecid}: thoát sẽ xóa chúng."
+    },
+    "Приложение не меняло boot-args: выход их не трогает.": {
+      "ru": "Приложение не меняло boot-args: выход их не трогает.",
+      "en": "The program has not changed boot-args: exit leaves them alone.",
+      "zh": "程序没有改过 boot-args：退出不会动它们。",
+      "ar": "لم يغيّر البرنامج boot-args: الخروج يتركها كما هي.",
+      "es": "El programa no ha cambiado boot-args: la salida las deja como están.",
+      "pt": "O programa não mudou boot-args: a saída deixa como estão.",
+      "vi": "Chương trình chưa đổi boot-args: thoát sẽ để nguyên."
+    },
+    "Выход уже идёт: дождитесь его конца.": {
+      "ru": "Выход уже идёт: дождитесь его конца.",
+      "en": "An exit is already running: wait for it to finish.",
+      "zh": "退出正在进行：请等它结束。",
+      "ar": "هناك خروج قيد التنفيذ: انتظر انتهاءه.",
+      "es": "Ya hay una salida en curso: espera a que termine.",
+      "pt": "Já há uma saída em curso: espere terminar.",
+      "vi": "Đang có một lần thoát: chờ nó xong."
+    },
+    "Diag: {diag} ({diag_date}) · iBSS: {ibss} ({ibss_date})": {
+      "ru": "Diag: {diag} ({diag_date}) · iBSS: {ibss} ({ibss_date})",
+      "en": "Diag: {diag} ({diag_date}) · iBSS: {ibss} ({ibss_date})",
+      "zh": "Diag：{diag}（{diag_date}） · iBSS：{ibss}（{ibss_date}）",
+      "ar": "Diag: {diag} ({diag_date}) · iBSS: {ibss} ({ibss_date})",
+      "es": "Diag: {diag} ({diag_date}) · iBSS: {ibss} ({ibss_date})",
+      "pt": "Diag: {diag} ({diag_date}) · iBSS: {ibss} ({ibss_date})",
+      "vi": "Diag: {diag} ({diag_date}) · iBSS: {ibss} ({ibss_date})"
+    },
+    "Поколения далеко друг от друга: между diag и iBSS {years} лет. DeviceTree может не подойти.": {
+      "ru": "Поколения далеко друг от друга: между diag и iBSS {years} лет. DeviceTree может не подойти.",
+      "en": "The generations are far apart: {years} years between the diag and the iBSS. The DeviceTree may not fit.",
+      "zh": "两代相差很远：diag 与 iBSS 之间相隔 {years} 年。DeviceTree 可能不匹配。",
+      "ar": "الجيلان متباعدان: {years} سنوات بين diag وiBSS. قد لا يناسب DeviceTree.",
+      "es": "Las generaciones están muy separadas: {years} años entre el diag y el iBSS. Puede que el DeviceTree no encaje.",
+      "pt": "As gerações estão distantes: {years} anos entre o diag e o iBSS. O DeviceTree pode não servir.",
+      "vi": "Hai thế hệ cách xa nhau: {years} năm giữa diag và iBSS. DeviceTree có thể không khớp."
+    },
+    "Поколения не измерены: в одном из образов нет даты.": {
+      "ru": "Поколения не измерены: в одном из образов нет даты.",
+      "en": "The generations cannot be measured: one of the images prints no date.",
+      "zh": "无法衡量两代差距：其中一个镜像没有日期。",
+      "ar": "لا يمكن قياس الفارق: أحد الصورين لا يحمل تاريخًا.",
+      "es": "No se pueden medir las generaciones: una de las imágenes no trae fecha.",
+      "pt": "Não dá para medir as gerações: uma das imagens não traz data.",
+      "vi": "Không đo được khoảng cách: một trong hai ảnh không có ngày."
+    },
+    "Другого IPSW для этой платы нет: iOS {version} ({build}).": {
+      "ru": "Другого IPSW для этой платы нет: iOS {version} ({build}).",
+      "en": "There is no other IPSW for this board: iOS {version} ({build}).",
+      "zh": "这块板没有其他 IPSW：iOS {version}（{build}）。",
+      "ar": "لا يوجد IPSW آخر لهذه اللوحة: iOS {version} ({build}).",
+      "es": "No hay otro IPSW para esta placa: iOS {version} ({build}).",
+      "pt": "Não há outro IPSW para esta placa: iOS {version} ({build}).",
+      "vi": "Không có IPSW nào khác cho bo mạch này: iOS {version} ({build})."
+    },
+    "Из {count} IPSW для этой платы взят самый старый: iOS {version} ({build}).": {
+      "ru": "Из {count} IPSW для этой платы взят самый старый: iOS {version} ({build}).",
+      "en": "Of {count} IPSWs for this board the oldest is used: iOS {version} ({build}).",
+      "zh": "这块板有 {count} 个 IPSW，取最旧的一个：iOS {version}（{build}）。",
+      "ar": "من بين {count} من IPSW لهذه اللوحة يُستخدم الأقدم: iOS {version} ({build}).",
+      "es": "De {count} IPSW para esta placa se usa el más antiguo: iOS {version} ({build}).",
+      "pt": "Dos {count} IPSW para esta placa usa-se o mais antigo: iOS {version} ({build}).",
+      "vi": "Trong {count} IPSW cho bo mạch này, dùng bản cũ nhất: iOS {version} ({build})."
+    },
+    "Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW для этой платы: iOS {version} ({build}), {count}.": {
+      "ru": "Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW для этой платы: iOS {version} ({build}), {count}.",
+      "en": "The diag for {board} is borrowed from {source}. Stage 1 and stage 2 come from the oldest IPSW for this board: iOS {version} ({build}), {count}.",
+      "zh": "{board} 的 diag 借自 {source}。stage 1 与 stage 2 取自这块板最旧的 IPSW：iOS {version}（{build}），共 {count} 个。",
+      "ar": "diag للوحة {board} مأخوذ من {source}. المرحلتان 1 و2 من أقدم IPSW لهذه اللوحة: iOS {version} ({build})، {count}.",
+      "es": "El diag de {board} se toma de {source}. Stage 1 y stage 2 vienen del IPSW más antiguo para esta placa: iOS {version} ({build}), {count}.",
+      "pt": "O diag de {board} vem de {source}. Stage 1 e stage 2 vêm do IPSW mais antigo para esta placa: iOS {version} ({build}), {count}.",
+      "vi": "diag của {board} lấy từ {source}. Stage 1 và stage 2 lấy từ IPSW cũ nhất cho bo mạch này: iOS {version} ({build}), {count}."
+    },
+    "IPSW для этой платы нет: stage 1 и stage 2 берутся из папки, поколения не выровнены.": {
+      "ru": "IPSW для этой платы нет: stage 1 и stage 2 берутся из папки, поколения не выровнены.",
+      "en": "There is no IPSW for this board: stage 1 and stage 2 come from the folder, and the generations are not aligned.",
+      "zh": "这块板没有 IPSW：stage 1 与 stage 2 取自文件夹，两代未对齐。",
+      "ar": "لا يوجد IPSW لهذه اللوحة: المرحلتان 1 و2 من المجلد، والجيلان غير متوافقين.",
+      "es": "No hay IPSW para esta placa: stage 1 y stage 2 vienen de la carpeta y las generaciones no están alineadas.",
+      "pt": "Não há IPSW para esta placa: stage 1 e stage 2 vêm da pasta e as gerações não estão alinhadas.",
+      "vi": "Không có IPSW cho bo mạch này: stage 1 và stage 2 lấy từ thư mục, hai thế hệ không khớp nhau."
+    },
+    "тот же кристалл A9": {
+      "ru": "тот же кристалл A9",
+      "en": "the same A9 die",
+      "zh": "同一 A9 晶粒",
+      "ar": "النواة نفسها A9",
+      "es": "el mismo dado A9",
+      "pt": "o mesmo die A9",
+      "vi": "cùng một die A9"
+    },
+    "то же поколение, другой кристалл": {
+      "ru": "то же поколение, другой кристалл",
+      "en": "the same generation, other die",
+      "zh": "同代，另一晶粒",
+      "ar": "الجيل نفسه، نواة أخرى",
+      "es": "la misma generación, otro dado",
+      "pt": "a mesma geração, outro die",
+      "vi": "cùng thế hệ, khác die"
     }
   }
 }

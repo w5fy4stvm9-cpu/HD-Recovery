@@ -53,6 +53,7 @@ import schematic
 import models
 import picoboard
 import panicrecord
+import purple
 
 AGREEMENT_VERSION='1.1'
 # The languages the app offers come from translations.json, not from this file.
@@ -165,6 +166,11 @@ class Studio:
         # here, the same way the engine payload does, so the page can draw a bar from state.
         self._update_progress=None;self._update_result=None;self._update_running=False;self._update_thread=None
         self._arduino=None;self._arduino_stop=False
+        # Purple mode: the folder he chose, what it holds, the board he picked, the last read
+        # of the phone, and the run. Kept apart from _arduino because the two rigs are
+        # different routes to different modes and must never share a state machine.
+        self._purple={'folder':'','scan':None,'selected':'','run':None,'device':None,'ipsw':'','ipsw_info':None,'fallback':True,'exit':None}
+        self._purple_stop=False
         self._details_retry_at=0.0
         threading.Thread(target=self._watch_loop,daemon=True).start()
         self._boot_error='';self._boot_watch=True
@@ -225,7 +231,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -243,7 +249,7 @@ class Studio:
     def _dialog(self,kind):
         import webview
         D=getattr(webview,'FileDialog',None)
-        folder=kind in ('engine','folder','backupfolder'); save=kind in ('report','panic_text','console_text')
+        folder=kind in ('engine','folder','backupfolder','purplefolder'); save=kind in ('report','panic_text','console_text')
         mode=(D.FOLDER if folder else D.SAVE if save else D.OPEN) if D else (webview.FOLDER_DIALOG if folder else webview.SAVE_DIALOG if save else webview.OPEN_DIALOG)
         kw={}
         if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
@@ -1829,6 +1835,545 @@ class Studio:
         """Ask the run to stop. The port is closed by the worker, not here."""
         with self._lock:
             self._arduino_stop = True
+        return {'ok': True}
+
+    # ---- Purple mode: the upload this program drives, and the pwn it never runs ----
+
+    def purple_state(self):
+        """The page's whole state: the folder, the boards, the phone and the run.
+
+        A board with no image in the folder is a row with a sentence, not a missing row: the
+        absence is what the technician needs to see. With no folder chosen there are no rows
+        at all, because a table of boards that all say "no image" would read as a fault.
+        """
+        with self._lock:
+            folder = self._purple['folder']
+            scan = self._purple['scan'] or {}
+            run = dict(self._purple['run']) if self._purple['run'] else None
+            if run:
+                run['steps'] = [dict(step) for step in run.get('steps') or []]
+            device = dict(self._purple['device']) if self._purple['device'] else None
+            row = self._purple_board(self._purple['selected'])
+            return {'folder': folder, 'files': scan.get('files', 0),
+                    'payloads': len(scan.get('payloads') or {}),
+                    'unmatched': list(scan.get('unmatched') or []),
+                    'boards': self._purple_rows(), 'selected': self._purple['selected'],
+                    'device': device, 'run': run,
+                    'ipsw': dict(self._purple['ipsw_info']) if self._purple['ipsw_info'] else None,
+                    'ipsw_path': self._purple['ipsw'],
+                    'fallback': bool(self._purple.get('fallback', True)),
+                    'devices': purple.devices(self._purple_rows()),
+                    'exit': (dict(self._purple['exit'], steps=[dict(step) for step in self._purple['exit'].get('steps') or []])
+                             if self._purple.get('exit') else None),
+                    'manual': self._purple_manual(),
+                    'record': self._purple_record(),
+                    'generation': self._purple_generation_cached(
+                        row, (self._purple_choice_cached(row) or {}).get('path') or self._purple['ipsw']),
+                    'ipsw_choice': self._purple_choice_cached(row)}
+
+    def _purple_rows(self):
+        with self._lock:
+            folder = self._purple['folder']
+            scan = self._purple['scan']
+            device = dict(self._purple['device']) if self._purple['device'] else {}
+            selected = self._purple['selected']
+        if not folder:
+            return []
+        rows = purple.table(folder, scan, allow_fallback=bool(self._purple.get('fallback', True)))
+        board = str(device.get('board') or '').lower() if device.get('ok') else ''
+        for row in rows:
+            token = str(row.get('token') or '').lower()
+            row['selected'] = row['board'] == selected
+            row['connected'] = bool(board) and (board == row['board'] or (token and board.startswith(token)))
+            row['chip_text'] = ' · '.join(part for part in (row.get('chip_name'), row.get('chip')) if part)
+            row['stage1'] = ''
+            row['stage2'] = ''
+            files = row.get('files') or {}
+            info = self._purple.get('ipsw_info') or {}
+            covered = set((info.get('members') or {}).keys()) if info.get('ok') and info.get('board') == row['board'] else set()
+            if row['selected']:
+                if 'ibss' in covered and not files.get('ibss'):
+                    row['stage1'] = 'ipsw'
+                if 'stage2' in covered and not files.get('stage2'):
+                    row['stage2'] = 'ipsw'
+            if row.get('diag_why'):
+                row['status_fields'] = {'source': row['diag_from'],
+                                        'why': self._tr(purple.WHY_TEXT.get(row['diag_why'], row['diag_why']))}
+            missing = (row.get('status_fields') or {}).get('missing', '')
+            if row['selected'] and (row['stage1'] or row['stage2']) and files.get('diag'):
+                from_ipsw = [label for label, kind in (('iBSS', 'ibss'), ('iBEC', 'stage2'))
+                             if row[kind if kind == 'stage2' else 'stage1'] == 'ipsw']
+                row['status_key'] = 'В папке нет: {missing}. Из IPSW будут взяты: {from}.'
+                row['status_fields'] = {'missing': missing, 'from': ', '.join(from_ipsw)}
+        return rows
+
+    def _purple_board(self, key=None):
+        key = str(key or '').lower()
+        for row in self._purple_rows():
+            if row['board'] == key:
+                return row
+        return None
+
+    def _purple_check_ipsw(self, board):
+        """Ask the chosen IPSW for this board's iBSS and keep the answer, so the page can say it."""
+        with self._lock:
+            path = self._purple['ipsw']
+        if not path:
+            with self._lock:
+                self._purple['ipsw_info'] = None
+            return None
+        found = purple.ipsw_images(path, board)
+        info = {'path': path, 'board': str(board or '').lower(), **{key: value for key, value in found.items() if key != 'path'}}
+        with self._lock:
+            self._purple['ipsw_info'] = info
+        return info
+
+    def _purple_ipsws_path(self):
+        return c.DATA / 'purple-ipsws.json'
+
+    def _purple_ipsws(self):
+        """The IPSWs this program has been pointed at. A borrowed diag needs the oldest of them."""
+        try:
+            data = json.loads(self._purple_ipsws_path().read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return []
+        return [str(item) for item in data if isinstance(item, str)] if isinstance(data, list) else []
+
+    def _purple_ipsws_add(self, path):
+        paths = self._purple_ipsws()
+        if path and str(path) not in paths:
+            paths.append(str(path))
+        try:
+            self._purple_ipsws_path().parent.mkdir(parents=True, exist_ok=True)
+            self._purple_ipsws_path().write_text(json.dumps(paths, ensure_ascii=False, indent=1),
+                                                 encoding='utf-8')
+        except OSError:
+            pass
+
+    def purple_ipsw(self):
+        """Pick the IPSW stage 1 comes from when the folder has none for this board."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        path = self._dialog('ipsw')
+        if not path:
+            return {'ok': False}
+        with self._lock:
+            self._purple['ipsw'] = path
+            board = self._purple['selected']
+        info = self._purple_check_ipsw(board)
+        if not info or not info.get('ok'):
+            return {'ok': False, 'reason': (info or {}).get('reason', 'not-an-ipsw')}
+        self._purple_ipsws_add(path)
+        return {'ok': True, 'version': info.get('version', ''), 'build': info.get('build', '')}
+
+    def purple_open(self):
+        """The page was opened: read the folder he used last, once, and no phone is touched."""
+        with self._lock:
+            if self._purple['folder'] or self._busy:
+                return {'ok': True}
+        saved = load_preferences().get('purple_folder')
+        if not saved:
+            return {'ok': True}
+        scan = purple.scan(saved)
+        if not scan.get('ok'):
+            return {'ok': False, 'reason': 'no-folder'}
+        with self._lock:
+            self._purple['folder'] = scan['folder']
+            self._purple['scan'] = scan
+            rows = purple.table(scan['folder'], scan)
+            complete = [row for row in rows if row['complete']]
+            self._purple['selected'] = complete[0]['board'] if complete else ''
+        return {'ok': True}
+
+    def purple_folder(self):
+        """Pick the folder the images live in. Nothing is copied out of it or into it."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        path = self._dialog('purplefolder')
+        if not path:
+            return {'ok': False}
+        scan = purple.scan(path)
+        if not scan.get('ok'):
+            return {'ok': False, 'error': self._tr('Выбранная папка не читается.')}
+        with self._lock:
+            self._purple['folder'] = scan['folder']
+            self._purple['scan'] = scan
+            self._purple['run'] = None
+            device = self._purple.get('device') or {}
+            board = str(device.get('board') or '').lower() if device.get('ok') else ''
+            rows = purple.table(scan['folder'], scan)
+            chosen = ''
+            for row in rows:
+                token = str(row.get('token') or '').lower()
+                if board and (board == row['board'] or (token and board.startswith(token))):
+                    chosen = row['board']
+                    break
+            if not chosen:
+                complete = [row for row in rows if row['complete']]
+                chosen = complete[0]['board'] if complete else ''
+            self._purple['selected'] = chosen
+        try:
+            save_preferences({'purple_folder': scan['folder']})
+        except OSError:
+            pass
+        return {'ok': True, 'folder': scan['folder'], 'files': scan['files'],
+                'boards': len(rows)}
+
+    def _purple_record_path(self):
+        return c.DATA / 'purple-bootargs.json'
+
+    def _purple_record(self):
+        """What this program wrote into NVRAM, kept on disk so a later run can undo it.
+
+        irecovery cannot read boot-args back, so the record is the only way exit knows whether
+        it may clear them. A record for another ECID is not this phone's and is not used.
+        """
+        try:
+            data = json.loads(self._purple_record_path().read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            return {'set': False, 'ecid': '', 'board': ''}
+        if not isinstance(data, dict):
+            return {'set': False, 'ecid': '', 'board': ''}
+        return {'set': bool(data.get('ecid')), 'ecid': str(data.get('ecid') or ''),
+                'board': str(data.get('board') or ''), 'at': str(data.get('at') or '')}
+
+    def _purple_record_write(self, ecid, board):
+        try:
+            path = self._purple_record_path()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({'ecid': str(ecid or ''), 'board': str(board or ''),
+                                        'at': datetime.now(timezone.utc).isoformat()}),
+                            encoding='utf-8')
+        except OSError:
+            pass
+
+    def _purple_record_clear(self):
+        try:
+            self._purple_record_path().unlink()
+        except OSError:
+            pass
+
+    def _purple_manual(self):
+        with self._lock:
+            row = self._purple_board(self._purple['selected'])
+        return purple.manual_exit(row['board'], row.get('chip', '')) if row else ''
+
+    def purple_exit(self):
+        """Out of purple mode: clear what this program set, restore auto-boot, reboot, and say
+        what the phone answered. It reads the phone rather than trusting the last run."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+            if self._purple.get('exit') and self._purple['exit'].get('state') == 'running':
+                return {'ok': False, 'error': self._tr('Выход уже идёт: дождитесь его конца.')}
+            row = self._purple_board(self._purple['selected'])
+            self._purple['exit'] = {'state': 'running', 'steps': [], 'reason': '',
+                                    'acknowledged': False, 'manual': ''}
+        threading.Thread(target=self._purple_exit_worker, args=(row,), daemon=True).start()
+        return {'ok': True}
+
+    def _purple_exit_worker(self, row):
+        root = self._paths['engine']
+
+        def emit(kind, data):
+            if kind != 'step':
+                return
+            with self._lock:
+                state = self._purple.get('exit')
+                if not state:
+                    return
+                for entry in state['steps']:
+                    if entry.get('key') == data.get('key'):
+                        entry.update(data)
+                        return
+                state['steps'].append(dict(data))
+
+        reading = purple.read_device(root)
+        with self._lock:
+            self._purple['device'] = reading
+            if row is None and reading.get('ok'):
+                row = self._purple_board(str(reading.get('board') or '').lower())
+        manual = purple.manual_exit(row['board'], row.get('chip', '')) if row else ''
+        made = purple.exit_plan(reading, self._purple_record(), row)
+        if not made['ok']:
+            with self._lock:
+                state = self._purple.get('exit')
+                if state:
+                    state.update({'state': 'failed', 'reason': made['reason'], 'manual': manual})
+            return
+        result = purple.exit_run(root, made['steps'], emit)
+        if result.get('ok') and made.get('same_phone'):
+            self._purple_record_clear()
+        with self._lock:
+            state = self._purple.get('exit')
+            if state:
+                state.update({'state': 'done' if result.get('ok') else 'failed',
+                              'reason': result.get('reason', ''),
+                              'acknowledged': bool(result.get('acknowledged')),
+                              'manual': manual})
+
+    def purple_rescan(self):
+        """Read the chosen folder again, for files he added after he chose it."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+            folder = self._purple['folder']
+        if not folder:
+            return {'ok': False, 'error': self._tr('Папка не выбрана')}
+        scan = purple.scan(folder)
+        if not scan.get('ok'):
+            return {'ok': False, 'error': self._tr('Выбранная папка не читается.')}
+        with self._lock:
+            self._purple['scan'] = scan
+            rows = purple.table(scan['folder'], scan)
+            chosen = self._purple['selected']
+            if not any(row['board'] == chosen and row['complete'] for row in rows):
+                complete = [row for row in rows if row['complete']]
+                self._purple['selected'] = complete[0]['board'] if complete else ''
+        return {'ok': True, 'files': scan['files']}
+
+    def purple_read(self):
+        """Read the phone in DFU and select the row it reports, when the table has one."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+            root = self._paths['engine']
+        reading = purple.read_device(root)
+        with self._lock:
+            self._purple['device'] = reading
+            if reading.get('ok') and reading.get('board'):
+                board = str(reading['board']).lower()
+                for row in self._purple_rows():
+                    token = str(row.get('token') or '').lower()
+                    if board == row['board'] or (token and board.startswith(token)):
+                        self._purple['selected'] = row['board']
+                        self._purple_check_ipsw(row['board'])
+                        break
+        return {'ok': bool(reading.get('ok')), 'reason': reading.get('reason', ''),
+                'device': reading}
+
+    def purple_set_fallback(self, enabled):
+        """Allow or refuse the borrowed diag. Off means the program refuses instead of lending."""
+        with self._lock:
+            self._purple['fallback'] = bool(enabled)
+        return {'ok': True, 'fallback': bool(enabled)}
+
+    def purple_pick_device(self, key):
+        """Choose a device by the name a technician uses, and select the board it stands for.
+
+        A device whose board this build's table does not carry is refused with that reason: the
+        picker lists it so the answer is "not supported", not a name that quietly does nothing.
+        When the phone in DFU is one of the device's boards, that board is the one selected.
+        """
+        key = str(key or '')
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+            rows = self._purple_rows()
+            devices = purple.devices(rows)
+            device = next((entry for entry in devices if entry['key'] == key), None)
+            if not device:
+                return {'ok': False, 'error': self._tr('Выберите устройство')}
+            if not device['supported']:
+                return {'ok': False, 'reason': 'unsupported', 'device': device['name']}
+            board = device['board']
+            reading = self._purple.get('device') or {}
+            if reading.get('ok'):
+                seen = str(reading.get('board') or '').lower()
+                for name in device['boards']:
+                    token = ''
+                    for row in rows:
+                        if row['board'] == name:
+                            token = str(row.get('token') or '').lower()
+                    if seen == name or (token and seen.startswith(token)):
+                        board = name
+                        break
+            if not any(row['board'] == board for row in rows):
+                return {'ok': False, 'reason': 'unsupported', 'device': device['name']}
+            self._purple['selected'] = board
+        self._purple_check_ipsw(board)
+        return {'ok': True, 'board': board}
+
+    def purple_select(self, key):
+        key = str(key or '').lower()
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+            if not any(row['board'] == key for row in self._purple_rows()):
+                return {'ok': False, 'error': self._tr('Выберите плату в списке.')}
+            self._purple['selected'] = key
+        self._purple_check_ipsw(key)
+        return {'ok': True}
+
+    def purple_start(self, allow_bootargs=True):
+        """Start the upload for the selected board, after the refusals that need no USB write.
+
+        The refusals are decided here as well as in the worker, because a button that starts
+        and then fails one second later is a worse answer than a button that says why now.
+        """
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+            if self._purple['run'] and self._purple['run'].get('state') == 'running':
+                return {'ok': False, 'error': self._tr('Загрузка уже идёт: дождитесь её конца.')}
+            row = self._purple_board(self._purple['selected'])
+            if not row:
+                return {'ok': False, 'error': self._tr('Выберите плату в списке.')}
+            if row.get('kind') == 'raw':
+                return {'ok': False, 'error': self._tr('Этот набор грузится через usbliter8ctl, а это приложение его не запускает.')}
+            ipsw = self._purple['ipsw']
+            self._purple_stop = False
+        borrowed_why = ((row.get('files') or {}).get('diag') or {}).get('borrowed_from')
+        choice = None
+        if borrowed_why:
+            # His rule: a borrowed diag comes from an old factory build, so stage 1 and stage 2
+            # come from the oldest IPSW available for this board rather than from the folder.
+            choice = purple.oldest_ipsw(row['board'], self._purple_ipsws())
+            if choice.get('ok'):
+                ipsw = choice['path']
+            self._write(self._tr(
+                'Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW '
+                'для этой платы: iOS {version} ({build}), {count}.',
+                board=row['board'], source=borrowed_why,
+                version=choice.get('version', '—') if choice.get('ok') else '—',
+                build=choice.get('build', '—') if choice.get('ok') else '—',
+                count=choice.get('count', 0) if choice.get('ok') else 0),
+                'warn' if not choice.get('ok') else 'info')
+            if not choice.get('ok'):
+                self._write(self._tr('IPSW для этой платы нет: stage 1 и stage 2 берутся из папки, '
+                                     'поколения не выровнены.'), 'warn')
+            else:
+                gap = purple.generation_gap(
+                    purple.image_generation(((row.get('files') or {}).get('diag') or {}).get('path', '')),
+                    purple.ipsw_stage1_generation(choice['path'], row['board']))
+                if not gap.get('known'):
+                    self._write(self._tr('Поколения не измерены: в одном из образов нет даты.'), 'warn')
+                elif gap.get('far'):
+                    self._write(self._tr('Поколения далеко друг от друга: между diag и iBSS {years} лет. '
+                                         'DeviceTree может не подойти.', years=gap['years']), 'warn')
+        # Stage 1 is decided before the thread starts, so a folder without iBSS and an IPSW
+        # without this board are answers the page shows at once, not a failed run.
+        stage = purple.stage_images(row, ipsw, c.DATA / 'purple',
+                                    prefer_ipsw=bool(borrowed_why and choice and choice.get('ok')))
+        if not stage['ok']:
+            with self._lock:
+                self._purple['run'] = {'state': 'failed', 'reason': stage['reason'],
+                                       'steps': [], 'board': row['board'],
+                                       'detail': {'board': stage.get('board', '')}}
+            return {'ok': True, 'stage': stage}
+        borrowed = ((row.get('files') or {}).get('diag') or {}).get('borrowed_from')
+        if borrowed:
+            # Written to the log before the first byte is sent, so a later failure can be read
+            # back against the image that was actually borrowed.
+            self._write(self._tr('Diag для {board} взят у {source}: {why}.',
+                                 board=row['board'], source=borrowed,
+                                 why=self._tr(purple.WHY_TEXT.get(
+                                     ((row.get('files') or {}).get('diag') or {}).get('borrowed_why', ''),
+                                     'та же плата'))), 'warn')
+        with self._lock:
+            self._purple['run'] = {'state': 'running', 'steps': [], 'reason': '',
+                                   'board': row['board'], 'bootargs': bool(allow_bootargs),
+                                   'stage': stage.get('source') or {},
+                                   'borrowed': borrowed or '',
+                                   'ipsw_choice': choice if (choice or {}).get('ok') else None,
+                                   'generation': self._purple_generation(row, ipsw, stage)}
+        threading.Thread(target=self._purple_worker, args=(row, bool(allow_bootargs), stage),
+                         daemon=True).start()
+        return {'ok': True, 'stage': stage.get('source')}
+
+    def _purple_generation_cached(self, row, ipsw):
+        """Reading an IPSW costs a zip open, and the page polls: one answer is kept per pair."""
+        key = '%s|%s' % (row.get('board', '') if row else '', ipsw or '')
+        cache = self._purple.get('gen_cache') or {}
+        if key in cache:
+            return cache[key]
+        value = self._purple_generation(row, ipsw) if row else None
+        with self._lock:
+            self._purple['gen_cache'] = {key: value}
+        return value
+
+    def _purple_choice_cached(self, row):
+        """Which IPSW a borrowed diag would use, stated before the run as well as during it."""
+        if not row or not ((row.get('files') or {}).get('diag') or {}).get('borrowed_from'):
+            return None
+        paths = tuple(self._purple_ipsws())
+        key = 'choice|%s|%s' % (row.get('board', ''), '|'.join(paths))
+        cache = self._purple.get('choice_cache') or {}
+        if key in cache:
+            return cache[key]
+        found = purple.oldest_ipsw(row.get('board', ''), list(paths))
+        value = found if found.get('ok') else None
+        with self._lock:
+            self._purple['choice_cache'] = {key: value}
+        return value
+
+    def _purple_generation(self, row, ipsw, stage=None):
+        """The borrowed diag's build beside the stage 1 that will boot it, and the distance.
+
+        Both numbers are read from the payloads themselves. A payload with no date cannot be
+        measured, and the pair is still shown so a hang can be read back against the builds.
+        """
+        diag = ((row.get('files') or {}).get('diag') or {})
+        if not diag.get('borrowed_from'):
+            return None
+        left = diag.get('generation') or purple.image_generation(diag.get('path', ''))
+        right = {}
+        if ipsw:
+            right = purple.ipsw_stage1_generation(ipsw, row.get('board', ''))
+        if not right.get('ok'):
+            right = purple.image_generation((((stage or {}).get('files') or {}).get('ibss') or {}).get('path', ''))
+        return {'diag': left, 'stage1': right, 'gap': purple.generation_gap(left, right)}
+
+    def _purple_worker(self, row, allow_bootargs, stage):
+        root = self._paths['engine']
+        wrote = []
+
+        def emit(kind, data):
+            if kind != 'step':
+                return
+            if data.get('key') == 'bootargs' and data.get('state') == 'ok':
+                wrote.append(True)
+            with self._lock:
+                run = self._purple.get('run')
+                if not run:
+                    return
+                for entry in run['steps']:
+                    if entry.get('key') == data.get('key'):
+                        entry.update(data)
+                        return
+                run['steps'].append(dict(data))
+
+        reading = purple.read_device(root)
+        with self._lock:
+            self._purple['device'] = reading
+        made = purple.plan(row, reading, allow_bootargs, files=(stage or {}).get('files'))
+        if not made['ok']:
+            with self._lock:
+                run = self._purple.get('run')
+                if run:
+                    run.update({'state': 'failed', 'reason': made['reason'],
+                                'detail': {key: value for key, value in made.items()
+                                           if key not in ('ok', 'steps')}})
+            return
+        for step in made['steps']:
+            if step.get('key') == 'ibss':
+                step['source'] = (stage or {}).get('source') or {}
+        result = purple.run(root, made['steps'], emit, should_stop=lambda: self._purple_stop)
+        if wrote:
+            self._purple_record_write(reading.get('ecid', ''), row['board'])
+        with self._lock:
+            run = self._purple.get('run')
+            if run:
+                reason = result.get('reason', '')
+                state = 'cancelled' if reason == 'cancelled' else ('done' if result.get('ok') else 'failed')
+                run.update({'state': state, 'reason': reason})
+
+    def purple_cancel(self):
+        """Ask the run to stop between steps. A step already sending finishes or times out."""
+        with self._lock:
+            self._purple_stop = True
         return {'ok': True}
 
     def diagnostics_start(self):
