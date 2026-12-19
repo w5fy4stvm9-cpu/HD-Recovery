@@ -1,3 +1,33 @@
+## 1.23.11 - December 20, 2026
+
+The page says whether the phone is managed, and who to ask about it.
+
+A customer arrives with a phone that shows an enrollment banner, or a technician needs to know
+before he sells it. The card answers what the phone answers, and names the only route there is.
+
+- New: a ninth group, MDM and management. Supervision is read from the phone's own answer -
+  `com.apple.mobile.chaperone` / `DeviceIsChaperoned` - and the row prints that path under the
+  value, like every other row on the page.
+- The organization, its identifier and the enrollment identifier are shown when the phone
+  carries them, each with the exact key it came from.
+- Kept refused, with where the value lives: the management profile list is served by the
+  MCInstall service, and this build has no client for it. The rows say the profile list is on
+  the phone - Settings → General → VPN & Device Management - rather than printing a No this
+  program did not read. No enrollment identifier is not the same as not enrolled, and the card
+  never says it is.
+- A call that does not answer is reported as a call that did not answer, so a cable problem
+  never becomes "not managed" on a customer's phone.
+- One line for the customer, copyable: supervised by whom, and that only the organization can
+  release the device, through Apple Business Manager. When the read failed, the line claims
+  nothing.
+- Detection only. Nothing in this release removes, defeats or works around an enrollment, a
+  supervision flag or a profile, and a test fails the build if any call in that module is not a
+  read-only query.
+- Fixed: a details group whose id had no colour printed an invisible white title on white. The
+  header band now has one for the new group.
+- Fixed: a row carrying a sentence broke words in half ("profil / e") because the value cell
+  broke anywhere. Long serials still break; prose now breaks at spaces.
+
 ## 1.23.10 - December 20, 2026
 
 The page can hand over the registry it read.
