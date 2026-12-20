@@ -67,10 +67,14 @@ class WebView2Detection(unittest.TestCase):
             self.assertFalse(A.runtime_missing(), 'the files are proof even when the registry is silent')
 
     def test_the_refusal_is_written_down_where_a_technician_can_send_it(self):
-        with tempfile.TemporaryDirectory() as tmp, patch.object(A.c, 'DATA', Path(tmp) / 'data'):
+        said = []
+        with tempfile.TemporaryDirectory() as tmp, patch.object(A.c, 'DATA', Path(tmp) / 'data'), \
+             patch.object(A, '_say', said.append):
             A._refuse_without_runtime()
             log = (Path(tmp) / 'data' / 'webview.log').read_text(encoding='utf-8')
         self.assertIn('WebView2', log)
+        self.assertEqual(len(said), 1, 'the refusal must be said out loud, once')
+        self.assertIn('MicrosoftEdgeWebView2RuntimeInstallerX64.exe', said[0])
 
     def test_the_check_happens_before_the_window_is_created(self):
         source = (ROOT / 'app.py').read_text(encoding='utf-8')
@@ -111,12 +115,16 @@ class PackagedChecks(unittest.TestCase):
             def wait(self, seconds):
                 return True
 
-        with tempfile.TemporaryDirectory() as tmp, patch.object(A.c, 'DATA', Path(tmp) / 'data'):
+        said = []
+        with tempfile.TemporaryDirectory() as tmp, patch.object(A.c, 'DATA', Path(tmp) / 'data'), \
+             patch.object(A, '_say', said.append):
             A._watch_first_paint(Never(), seconds=0)
             log = (Path(tmp) / 'data' / 'webview.log').read_text(encoding='utf-8')
             self.assertIn('did not load', log)
+            self.assertEqual(len(said), 1, 'a page that never arrives must say so on screen')
             A._watch_first_paint(Always(), seconds=0)
             self.assertIn('window page loaded', (Path(tmp) / 'data' / 'webview.log').read_text(encoding='utf-8'))
+            self.assertEqual(len(said), 1, 'a page that loaded must not raise a dialog')
 
     def test_a_language_switch_writes_the_page_again(self):
         studio = A.Studio()

@@ -158,9 +158,7 @@ def _refuse_without_runtime():
             log.write('WebView2 runtime not found: the window cannot be drawn\n')
     except OSError:
         pass
-    if os.name=='nt':
-        import ctypes
-        ctypes.windll.user32.MessageBoxW(None,i18n.t(MISSING_RUNTIME,file=WEBVIEW2_INSTALLER),'HD Recovery',0x30)
+    _say(i18n.t(MISSING_RUNTIME,file=WEBVIEW2_INSTALLER))
 
 
 def _log_pywebview():
@@ -188,6 +186,17 @@ PAGE_NOT_LOADED=('Окно не смогло загрузить свою стр�
                  'пришлите файл %LOCALAPPDATA%\\HDRecovery\\webview.log.')
 
 _PAGE_NAMES={}
+
+
+def _say(text):
+    """The one dialog this program shows when there is no window to say it in.
+
+    Kept in one place so a test can replace it: a modal dialog on a build machine waits for
+    a person who is not there, which is how a test suite hung a runner for half an hour.
+    """
+    if os.name=='nt':
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None,text,'HD Recovery',0x30)
 
 
 def _log_page(line):
@@ -227,9 +236,7 @@ def _watch_first_paint(loaded,seconds=25):
         _log_page('window page loaded')
         return
     _log_page('the window page did not load within %d seconds' % seconds)
-    if os.name=='nt':
-        import ctypes
-        ctypes.windll.user32.MessageBoxW(None,i18n.t(PAGE_NOT_LOADED),'HD Recovery',0x30)
+    _say(i18n.t(PAGE_NOT_LOADED))
 
 
 def engine_mb():
