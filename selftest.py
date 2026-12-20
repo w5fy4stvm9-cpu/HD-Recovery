@@ -16,12 +16,23 @@ CHECKPOINT FAILURE: install_splat (failed to install splat)
 '''
 
 def _webview_version():
-    """The renderer library's own version, for the report."""
+    """The renderer library's own version, for the report.
+
+    pywebview 6 keeps it in webview._version rather than on the package, so an empty string
+    here would be the report claiming it does not know what it was built with.
+    """
     try:
         import webview
-        return str(getattr(webview,'__version__','') or '')
+        version=getattr(webview,'__version__','') or ''
+        if not version:
+            from webview._version import __version__ as version
+        return str(version or '')
     except Exception:
-        return ''
+        try:
+            from importlib.metadata import version as dist_version
+            return str(dist_version('pywebview'))
+        except Exception:
+            return ''
 
 
 def run_selftest(output: Path):

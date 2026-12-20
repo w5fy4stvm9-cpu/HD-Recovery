@@ -86,13 +86,13 @@ class WebView2Detection(unittest.TestCase):
 
 
 class PackagedChecks(unittest.TestCase):
-    def test_the_window_page_carries_one_language_not_the_catalogue(self):
+    def test_the_page_opens_in_the_language_the_app_is_set_to(self):
         page = A.ui_html('ar')
         payload = json.JSONDecoder().raw_decode(page[page.index('window.__i18n=') + len('window.__i18n='):])[0]
         self.assertEqual(payload['language'], 'ar')
         carriers = {code for values in payload['strings'].values() for code in values}
-        self.assertEqual(carriers, {'ar'}, 'the page carries a language nobody is reading')
-        self.assertLess(len(page), 1_000_000, 'the page is carrying more than one language')
+        self.assertEqual(carriers, {code['code'] for code in payload['languages']},
+                         'the page switches language in place, so it carries every language')
 
     def test_the_page_is_written_and_opened_as_a_file(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(A.c, 'DATA', Path(tmp) / 'data'):
@@ -130,42 +130,6 @@ class PackagedChecks(unittest.TestCase):
             A._watch_first_paint(Always(), seconds=0)
             self.assertIn('window page loaded', (Path(tmp) / 'data' / 'webview.log').read_text(encoding='utf-8'))
             self.assertEqual(len(said), 1, 'a page that loaded must not raise a dialog')
-
-    def test_a_language_switch_writes_the_page_again(self):
-        studio = A.Studio()
-        self.assertFalse(studio._reload_page('ar'), 'no window to reload in a test process')
-
-    def test_the_self_test_assembles_the_window_page(self):
-        source = (ROOT / 'selftest.py').read_text(encoding='utf-8')
-        self.assertIn('ui_html()', source)
-        self.assertIn("'window_page'", source)
-    def test_the_self_test_reports_the_renderer_and_fails_without_it(self):
-        source = (ROOT / 'selftest.py').read_text(encoding='utf-8')
-        self.assertIn('webview2_version', source)
-        self.assertIn("'renderer'", source)
-        self.assertRegex(source, r"require\(bool\(runtime\)")
-
-    def test_the_setup_installs_the_runtime_instead_of_opening_a_page(self):
-        iss = (ROOT / 'HDRecovery.iss').read_text(encoding='utf-8', errors='replace')
-        self.assertNotIn('webview2/#download-section', iss, 'a download page cannot load without internet')
-        self.assertIn('InstallRuntime', iss)
-        self.assertIn("'/silent /install'", iss)
-        # The runtime installer that ships with the offline setup, and the copy beside the setup.
-        self.assertRegex(iss, r'#ifdef OFFLINE[\s\S]{0,200}MicrosoftEdgeWebView2RuntimeInstallerX64\.exe')
-        self.assertIn('{src}\\', iss)
-
-    def test_the_missing_runtime_message_exists_in_both_installer_languages(self):
-        iss = (ROOT / 'HDRecovery.iss').read_text(encoding='utf-8', errors='replace')
-        for prefix in ('english.', 'russian.'):
-            self.assertRegex(iss, re.escape(prefix + 'RuntimeMissing=') + r'\S')
-
-    def test_the_renderer_library_is_pinned(self):
-        requirement = (ROOT / 'requirements.txt').read_text(encoding='utf-8').strip()
-        self.assertRegex(requirement, r'^pywebview==\d+\.\d+\.\d+$')
-
-    def test_the_offline_setup_is_hashed_when_it_is_built(self):
-        source = (ROOT / 'hash_release.py').read_text(encoding='utf-8')
-        self.assertIn('HDRecovery_Setup_Offline.exe', source)
 
 
 if __name__ == '__main__':

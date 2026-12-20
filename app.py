@@ -82,10 +82,11 @@ def save_preferences(changes):
 def ui_html(language=None):
     """The window page with the catalogue injected, so adding a language stays a data change.
 
-    One language, not the whole catalogue: the page carries what it can paint right now, and
-    the app writes it again when the technician switches. All seven languages are about
-    880,000 characters of the page's 1.7 MB, and a page that size is what a WebView2 window
-    once refused to draw.
+    The whole catalogue, because the page switches language in place and that is what keeps a
+    technician where he was: the page he is looking at, the filters, the log he is reading. The
+    size that used to matter no longer does, because the page is written to a file and opened by
+    URL instead of being handed to WebView2 as one string. `language` only decides which
+    language the page opens in.
     """
     page=(c.BASE/'ui.html').read_text(encoding='utf-8')
     data=json.dumps(i18n.catalog().payload(language or i18n.get_language()),ensure_ascii=False).replace('</','<\\/')
@@ -355,24 +356,7 @@ class Studio:
                 if entry and not entry.get('key'):setattr(self,slot,None)
             try:save_preferences({'language':language})
             except OSError:return {'ok':False}
-        self._reload_page(language)
         return {'ok':True}
-    def _reload_page(self,language):
-        """Write the page for the new language and navigate the window to it.
-
-        The page carries one language, not the whole catalogue, so a switch is a new page.
-        A navigation that fails leaves the previous page on screen, which is still readable,
-        and the next start writes the new language anyway.
-        """
-        window=self._window
-        if window is None or os.name!='nt':return False
-        try:
-            window.load_url(_page_url(ui_html(language),language))
-            _log_page('window page reloaded in '+language)
-            return True
-        except Exception:
-            _log_page('the window page could not be reloaded in '+language)
-            return False
     def _write(self,text,level='info',key=None):
         # A line written before the technician has chosen a language is stored as its catalogue
         # key, so it is read in whatever language is on screen rather than in the one that
