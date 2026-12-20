@@ -17,6 +17,8 @@ The row he selected stays readable.
   Arduino IDE, and the TX LED has to blink after Start, else the board is unplugged and plugged
   back in; both are shown once a port is chosen, not on a page where nothing has been chosen.
   The port list now loads when the page opens, and it opens on "Choose a port".
+- Fixed: on the Arabic page the Latin words in the board sentences came out in the wrong order. `Done!`, `PWND:[checkm8]`, `payload`, the COM port and the model id are now each wrapped in an explicit left-to-right isolate, so the word reads left to right, the Arabic around it keeps its own direction, and the sentence's full stop stays at the end of the sentence. The same run keeps the token on one line, so a serial is never read as `PWND:` at the end of one line and `[checkm8]` at the start of the next. The log block is Latin from its first line to its last and stays left to right as a whole.
+- Fixed: a run whose packets came back non-zero no longer opens with `Done!`. The sentence now opens with the pwn being unconfirmed, keeps the fact that the sketch finished inside it, and puts the `PWND:[checkm8]` check next, because on a bench the first word of the line is the one that gets read.
 
 ## 1.23.15 - December 20, 2026
 

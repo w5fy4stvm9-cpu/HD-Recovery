@@ -157,15 +157,15 @@ with sync_playwright() as pw:
     p.evaluate("(r)=>{renderArduino(r)}", refused_state)
     p.wait_for_timeout(120)
     state_text = p.evaluate("()=>document.querySelector('[data-arduino-state]').textContent")
-    unconfirmed = CATALOG['strings'][sentence_starting('Done! напечатано, но плата')]['ar']
+    unconfirmed = CATALOG['strings'][sentence_starting('Pwn не подтверждён')]['ar']
     done_sentence = CATALOG['strings'][sentence_starting('Готово: плата дописала payload')]['ar']
     # The page wraps each Latin token in an isolate in RTL so the Arabic sentence keeps its
     # direction and its own final period. The marks are invisible and not part of the sentence.
-    plain = lambda text: (text or '').translate(dict.fromkeys(map(ord, '\u2066\u2069')))
+    plain = lambda text: (text or '').translate(dict.fromkeys(map(ord, '\u2066\u2069\u2060')))
     check('a Done! after a refused packet is painted as not confirmed',
           plain(state_text) == unconfirmed, state_text)
     steps_text = p.evaluate("()=>document.querySelector('[data-arduino-steps]').innerText")
-    check('the page counts the refused packets', '1 / 4' in steps_text, steps_text)
+    check('the page counts the refused packets', '1 / 4' in plain(steps_text), steps_text)
     log_text = p.evaluate("()=>document.querySelector('[data-arduino-log]').textContent")
     check('the page shows the code the board printed', 'OUT: 1F' in log_text, log_text[-200:])
     check('the success sentence is nowhere on the page', done_sentence not in p.evaluate('()=>document.body.innerText'))

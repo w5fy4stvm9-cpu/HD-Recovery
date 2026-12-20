@@ -22433,14 +22433,14 @@
       "pt": "a placa imprimiu Done!",
       "vi": "bo mạch đã in Done!"
     },
-    "Done! напечатано, но плата сообщила ненулевой статус на части пакетов payload, а скетч эти коды не проверяет. Pwn не подтверждён: проверьте телефон — в pwned DFU он отвечает серийным номером PWND:[checkm8].": {
-      "ru": "Done! напечатано, но плата сообщила ненулевой статус на части пакетов payload, а скетч эти коды не проверяет. Pwn не подтверждён: проверьте телефон — в pwned DFU он отвечает серийным номером PWND:[checkm8].",
-      "en": "Done! was printed, but the board reported a non-zero status on some payload packets, and the sketch does not check those codes. The pwn is not confirmed: check the phone, in pwned DFU it answers with the serial PWND:[checkm8].",
-      "zh": "已打印 Done!，但开发板在部分 payload 包上报了非零状态，而 sketch 不检查这些码。pwn 未确认：请检查手机，处于 pwned DFU 时它返回序列号 PWND:[checkm8]。",
-      "ar": "طُبع Done!، لكن اللوحة أبلغت عن حالة غير صفرية في بعض حزم payload، والسكتش لا يفحص هذه الأكواد. الـ pwn غير مؤكد: افحص الهاتف، في pwned DFU يعيد الرقم التسلسلي PWND:[checkm8].",
-      "es": "Se imprimió Done!, pero la placa informó un estado distinto de cero en parte de los paquetes payload, y el sketch no comprueba esos códigos. El pwn no está confirmado: revise el teléfono, en DFU pwned responde con el número de serie PWND:[checkm8].",
-      "pt": "Done! foi impresso, mas a placa informou status diferente de zero em parte dos pacotes payload, e o sketch não verifica esses códigos. O pwn não está confirmado: verifique o telefone, em DFU pwned ele responde com o número de série PWND:[checkm8].",
-      "vi": "Đã in Done!, nhưng bo mạch báo trạng thái khác 0 ở một số gói payload, và sketch không kiểm tra các mã đó. Pwn chưa được xác nhận: hãy kiểm tra điện thoại, ở pwned DFU nó trả về số sê-ri PWND:[checkm8]."
+    "Pwn не подтверждён: скетч дописал payload и напечатал Done!, но плата сообщила ненулевой статус на части пакетов, а скетч эти коды не проверяет. Проверьте телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].": {
+      "ru": "Pwn не подтверждён: скетч дописал payload и напечатал Done!, но плата сообщила ненулевой статус на части пакетов, а скетч эти коды не проверяет. Проверьте телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].",
+      "en": "The pwn is not confirmed: the sketch wrote the payload and printed Done!, but the board reported a non-zero status on some packets, and the sketch does not check those codes. Check the phone: in pwned DFU it answers with the serial PWND:[checkm8].",
+      "zh": "pwn 未确认：sketch 已写完 payload 并打印了 Done!，但开发板在部分包上报了非零状态，而 sketch 不检查这些码。请检查手机：处于 pwned DFU 时它返回序列号 PWND:[checkm8]。",
+      "ar": "الـ pwn غير مؤكد: اللوحة كتبت الـpayload وطبعت Done!، لكنها أعلنت حالة غير صفرية في بعض الحزم، والسكتش لا يفحص هذه الأكواد. افحص الهاتف: في pwned DFU يعيد الرقم التسلسلي PWND:[checkm8].",
+      "es": "El pwn no está confirmado: el sketch escribió el payload e imprimió Done!, pero la placa informó un estado distinto de cero en parte de los paquetes, y el sketch no comprueba esos códigos. Revise el teléfono: en DFU pwned responde con el número de serie PWND:[checkm8].",
+      "pt": "O pwn não está confirmado: o sketch gravou o payload e imprimiu Done!, mas a placa informou status diferente de zero em parte dos pacotes, e o sketch não verifica esses códigos. Verifique o telefone: em DFU pwned ele responde com o número de série PWND:[checkm8].",
+      "vi": "Pwn chưa được xác nhận: sketch đã ghi payload và in Done!, nhưng bo mạch báo trạng thái khác 0 ở một số gói, và sketch không kiểm tra các mã đó. Hãy kiểm tra điện thoại: ở pwned DFU nó trả về số sê-ri PWND:[checkm8]."
     },
     "Готово: плата дописала payload и напечатала Done!. Скетч не читает телефон после эксплойта, поэтому pwn подтверждает сам телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].": {
       "ru": "Готово: плата дописала payload и напечатала Done!. Скетч не читает телефон после эксплойта, поэтому pwn подтверждает сам телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].",

@@ -916,7 +916,7 @@ function mxText(spec){
   if(spec.key){let out=T(spec.key);for(const [k,v] of Object.entries(spec.params||{}))out=out.split('{'+k+'}').join(v);return out}
   return spec.text||''}
 const ARDUINO_STEPS={'waiting':'ждёт телефон',dfu:'телефон в DFU',pwned:'телефон прошёл pwn','failed':'не сработало','not-dfu':'не DFU',handshake:'Рукопожатие с платой',reset:'Сброс телефона (пин 6)',model:'Модель принята',cpid:'CPID выбран',thanks:'Плата подтвердила',done:'плата напечатала Done!',failed:'Ошибка', 'non-apple-dfu':'Не Apple DFU','payload-status':'статус пакетов payload',stage1:'1. heap feng-shui',stage2:'2. set global state',stage3:'3. heap occupation',overwrite:'overwrite sending ...',payload:'payload sending ...'};
-const ARDUINO_VERDICT={pwned:'Готово: плата провела телефон через pwn.','failed':'Прошивка сообщила, что эксплойт не прошёл.','not-dfu':'Устройство на порту не в DFU: прошивка так и сказала. Переведите телефон в DFU и повторите.','silent':'Плата молчит: за это время она не напечатала ни строки. Проверьте, что прошивка загружена и что телефон в DFU.',done:'Готово: плата дописала payload и напечатала Done!. Скетч не читает телефон после эксплойта, поэтому pwn подтверждает сам телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].','done-unconfirmed':'Done! напечатано, но плата сообщила ненулевой статус на части пакетов payload, а скетч эти коды не проверяет. Pwn не подтверждён: проверьте телефон — в pwned DFU он отвечает серийным номером PWND:[checkm8].','no-reply':'Плата не ответила на имя модели. Проверьте, что скетч загружен и что имя модели уходит без перевода строки.','silent-after-handshake':'Плата замолчала посреди работы: смотрите, на каком шаге это случилось, в списке ниже.','non-apple-dfu':'Плата нашла USB-устройство, которое не является Apple DFU: телефон не в DFU или кабель не в шилде.','sending-error':'Плата не смогла отправить данные в телефон и остановилась.','usb-init-error':'USB-шилд не инициализировался. Переподключите плату к компьютеру.','port-lost':'Порт пропал во время работы: плату отключили или она перезагрузилась.','timeout':'Время вышло: плата не закончила работу.','cancelled':'Остановлено вручную.','port_busy':'Порт занят другой программой.','port_missing':'Такого порта нет.','port_failed':'Порт не открылся.','bad-model':'Модель не выбрана.'};
+const ARDUINO_VERDICT={pwned:'Готово: плата провела телефон через pwn.','failed':'Прошивка сообщила, что эксплойт не прошёл.','not-dfu':'Устройство на порту не в DFU: прошивка так и сказала. Переведите телефон в DFU и повторите.','silent':'Плата молчит: за это время она не напечатала ни строки. Проверьте, что прошивка загружена и что телефон в DFU.',done:'Готово: плата дописала payload и напечатала Done!. Скетч не читает телефон после эксплойта, поэтому pwn подтверждает сам телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].','done-unconfirmed':'Pwn не подтверждён: скетч дописал payload и напечатал Done!, но плата сообщила ненулевой статус на части пакетов, а скетч эти коды не проверяет. Проверьте телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].','no-reply':'Плата не ответила на имя модели. Проверьте, что скетч загружен и что имя модели уходит без перевода строки.','silent-after-handshake':'Плата замолчала посреди работы: смотрите, на каком шаге это случилось, в списке ниже.','non-apple-dfu':'Плата нашла USB-устройство, которое не является Apple DFU: телефон не в DFU или кабель не в шилде.','sending-error':'Плата не смогла отправить данные в телефон и остановилась.','usb-init-error':'USB-шилд не инициализировался. Переподключите плату к компьютеру.','port-lost':'Порт пропал во время работы: плату отключили или она перезагрузилась.','timeout':'Время вышло: плата не закончила работу.','cancelled':'Остановлено вручную.','port_busy':'Порт занят другой программой.','port_missing':'Такого порта нет.','port_failed':'Порт не открылся.','bad-model':'Модель не выбрана.'};
 function arduinoStepText(step){
   if(!step)return '';
   const base=T(ARDUINO_STEPS[step.key]||step.key);
@@ -933,11 +933,15 @@ function arduinoStepText(step){
    lets the Arabic sentence keep its own direction and its own final period. The log block is
    Latin from end to end and never goes through here. */
 function isolateLatin(text){
+  /* A serial read as "PWND:" at the end of one line and "[checkm8]" at the start of the next is
+     not a serial anyone can check, and line breaking is allowed after a colon or a slash. U+2060
+     joins the token's own break points so the isolate stays on one line. */
+  const glue=s=>s.replace(/([:.\/+\-]|\[|\])/g,'$1\u2060').replace(/ /g,' \u2060');
   return String(text==null?'':text)
-    .replace(/(\d+)\s*\/\s*(\d+)/g,'\u2066$1 / $2\u2069')
+    .replace(/(\d+)\s*\/\s*(\d+)/g,(m,a,b)=>'\u2066'+glue(a+' / '+b)+'\u2069')
     .replace(/[A-Za-z][A-Za-z0-9_.:\[\]!\/+-]*/g,m=>{
       const tail=/\.+$/.exec(m),core=tail?m.slice(0,-tail[0].length):m;
-      return '\u2066'+core+'\u2069'+(tail?tail[0]:'')})}
+      return '\u2066'+glue(core)+'\u2069'+(tail?tail[0]:'')})}
 function renderArduino(r){
   const box=document.querySelector('[data-arduino-steps]');
   const state=document.querySelector('[data-arduino-state]');
