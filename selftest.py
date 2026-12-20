@@ -27,7 +27,7 @@ def _webview_version():
 def run_selftest(output: Path):
     report={'version':c.VERSION,'frozen':bool(getattr(__import__('sys'),'frozen',False)),'platform':os.name,'checks':{},'ok':False}
     try:
-        from app import Studio, LANGUAGES, AGREEMENT_VERSION, webview2_version
+        from app import Studio, LANGUAGES, AGREEMENT_VERSION, webview2_version, ui_html
         s=Studio()
         # Every file the app opens at runtime is named once, in resources.py, and this walks
         # that list inside the packaged exe. A hand-written list here is exactly how
@@ -117,6 +117,16 @@ def run_selftest(output: Path):
         report['checks']['panic_parser']=True
         c.require(all(s.agreement(l)['text'] for l in LANGUAGES),'Agreement resource missing')
         report['checks']['languages']=list(LANGUAGES)
+        # The window is a page assembled from the ui.html inside the exe. Nothing used to check
+        # that it could be assembled at all, so a build that lost or broke ui.html reported a
+        # sound install and opened a window with nothing in it.
+        page=ui_html()
+        c.require('window.__i18n=' in page and 'data-view="purple"' in page,'The window page does not assemble from the shipped ui.html')
+        report['checks']['window_page']=len(page)
+        # The page travels to WebView2 as one string, and that call fails near 2 MB. 1.72 MB
+        # today; this is the check that makes the next language a build failure instead of a
+        # window with nothing in it.
+        c.require(len(page.encode('utf-8'))<1_900_000,'The window page is past the size one WebView2 string can carry')
         c.require(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository')==c.OFFICIAL_REPO,'Official update configuration missing')
         report['checks']['update_repository']=True
         if os.name=='nt':

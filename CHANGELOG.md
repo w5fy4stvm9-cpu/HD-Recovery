@@ -1,13 +1,21 @@
-## Unreleased
+## 1.23.14 - December 20, 2026
 
-- Fixed: a machine with no WebView2 runtime no longer opens a window with nothing in it. The app
-  checks for the runtime before it creates the window and says what is missing in a dialog, and
-  Setup installs the runtime from a copy beside the setup instead of offering a download page that
-  cannot load without internet. `BUILD_SETUP.cmd /offline` builds a setup that carries Microsoft's
-  Evergreen standalone installer inside it, for a machine with no internet at all.
+A window that opens. The runtime it draws with, and the self-test that should have said so.
+
+- Fixed: a window with nothing in it. The app now checks for Microsoft Edge WebView2 Runtime before
+  it creates the window and says what is missing in a dialog, naming
+  MicrosoftEdgeWebView2RuntimeInstallerX64.exe, instead of opening an empty frame. WebView2 does not
+  raise when it cannot start: pywebview logs one line and the frame stays empty, so nothing was ever
+  shown and nothing was ever written down.
+- Fixed: Setup no longer blames the internet. When the runtime is missing it installs it from a copy
+  beside the setup, or from the copy the offline setup carries, silently and with no network; if
+  neither is there it names the exact file to copy in and stops. It used to offer a download page,
+  which on a machine that is online but missing the runtime reads as "there is no internet".
+- New: `BUILD_SETUP.cmd /offline` builds a setup that carries Microsoft's Evergreen standalone
+  installer inside it (about 150 MB), for a machine with no internet at all.
 - Fixed: the self-test now reports the renderer, the WebView2 runtime version and the pywebview
-  version, and fails when the runtime is missing, so a green report can no longer sit beside a
-  blank window.
+  version, fails when the runtime is missing, and assembles the window page from the shipped
+  ui.html. A green self-test beside a blank window is what cost an hour.
 - Changed: pywebview is pinned to 6.2.1. It was `>=5.4,<7`, so every build could ship a different
   renderer with no code change between them.
 - Added: pywebview's own error line goes to `%LOCALAPPDATA%\HDRecovery\webview.log`. A windowed

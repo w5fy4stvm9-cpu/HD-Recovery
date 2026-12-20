@@ -79,6 +79,22 @@ class WebView2Detection(unittest.TestCase):
 
 
 class PackagedChecks(unittest.TestCase):
+    def test_the_window_page_stays_inside_the_webview2_string_limit(self):
+        page = A.ui_html()
+        size = len(page.encode('utf-8'))
+        self.assertLess(size, 1_900_000,
+                        f'the page goes to WebView2 as one string, which fails near 2 MB: {size} bytes')
+
+    def test_the_page_assembles_from_the_shipped_html(self):
+        page = A.ui_html()
+        self.assertIn('window.__i18n=', page)
+        self.assertIn('data-view="purple"', page)
+        self.assertNotIn('/*__I18N__*/', page, 'the catalogue placeholder was left in the page')
+
+    def test_the_self_test_assembles_the_window_page(self):
+        source = (ROOT / 'selftest.py').read_text(encoding='utf-8')
+        self.assertIn('ui_html()', source)
+        self.assertIn("'window_page'", source)
     def test_the_self_test_reports_the_renderer_and_fails_without_it(self):
         source = (ROOT / 'selftest.py').read_text(encoding='utf-8')
         self.assertIn('webview2_version', source)

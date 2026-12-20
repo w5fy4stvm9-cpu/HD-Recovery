@@ -123,7 +123,7 @@ def webview2_version(read=None):
 
 
 def _runtime_folder():
-    """A runtime whose files are there but whose EdgeUpdate key is not.
+    r"""A runtime whose files are there but whose EdgeUpdate key is not.
 
     The Evergreen runtime lands in Program Files (x86)\Microsoft\EdgeWebView\Application,
     and a fixed-version deployment has no EdgeUpdate client at all. Refusing to open the
@@ -3306,6 +3306,11 @@ def main():
     _log_pywebview()
     try:
         api=Studio(); html=ui_html()
+        # The page travels to WebView2 as one string, which becomes NavigateToString. That call
+        # has a documented ceiling around 2 MB, and this page is 1.72 MB of it today: a 1.23.13
+        # exe paints its window on a machine that has the runtime, so the ceiling is not today's
+        # problem, but the catalogue grows with every language. The self-test refuses a page past
+        # 1.9 MB for that reason.
         w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#edf6ff')
         api._window=w;w.events.closing+=api._closing
         api.check_updates()
