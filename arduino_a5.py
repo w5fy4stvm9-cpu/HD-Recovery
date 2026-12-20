@@ -19,7 +19,15 @@ What the sketch does, in its own order:
     then `thanks: Synackuk for Arduino checkm8-a5` and `Done! Flashing Checkm8 A5`.
   * A transfer that fails prints `sending error` and then stops: the sketch clears its own
     upload flag, so it prints nothing else, and `Done!` never comes. Silence after that line is
-    a failure, not a hang.
+    a failure, not a hang. That check is only in `set_global_state`, though: the overwrite and
+    payload loops print the result of every OUT transfer (`    OUT: <hex>`) and never look at it,
+    so they run to the end and `Done!` follows even when the phone answered non-zero.
+  * So `Done!` is the sketch finishing its own writes, not proof that the phone was pwned. This
+    module reports the codes the payload loops printed instead of reading them as success, and
+    the run that carries a non-zero code ends `done-unconfirmed`, never `done`. The proof of a
+    pwn is on the phone: the payload the sketch carries writes the serial `PWND:[checkm8]` (the
+    bytes sit at the end of each `A5_89xx_payload` in the sketch), so a pwned device answers
+    with that serial and the page says so instead of claiming it.
   * A USB device that is not Apple DFU prints `Non Apple DFU found (vendorId: N, productId: N)`
     and retries every five seconds; the sketch keeps waiting rather than giving up.
 
@@ -51,6 +59,7 @@ alternative is a choice that produces nothing and explains nothing:
 So the page offers the five chips, and the four that this sketch cannot touch say so in one line
 instead of sending a model name the sketch would match against nothing.
 """
+import re
 import time
 
 import serialport
@@ -105,6 +114,14 @@ STAGES = (
     ('overwrite sending ...', 'overwrite'),
     ('payload sending ...', 'payload'),
 )
+
+# The status of one data packet, in the sketch's own shape: `Serial.print("    OUT: ")` then
+# `Serial.println(rcode, HEX)`. The two priming lines around it say `OUT (pre packet):` and are
+# not payload packets, so they are read as detail lines and not counted here.
+OUT_STATUS = re.compile(r'^\s+OUT:\s*([0-9A-Fa-f]{1,2})$')
+
+# The two stages whose OUT codes the sketch prints and does not check.
+UNCHECKED_STAGES = ('overwrite', 'payload')
 
 # Our own limits, not the sketch's: it states none. The handshake window covers readString()'s
 # one-second timeout plus the shield's initialisation; the idle window covers the longest gap
@@ -163,6 +180,10 @@ class Tracker:
         self.last_line_at = None
         self.saw_handshake = False
         self.cpid = ''
+        self.stage = ''
+        self.status_total = 0
+        self.status_bad = 0
+        self._status_reported = False
 
     def step(self, key, level='ok', **params):
         entry = {'key': key, 'level': level}
@@ -188,10 +209,14 @@ class Tracker:
             self.verdict = self.verdict or 'usb-init-error'
             return self.step('failed', 'fail', reason='usb-init-error')
         if text == DONE_LINE:
-            # The sketch prints this last and only on the path that did not fail: a run that
-            # printed `sending error` never reaches it, because it clears its own upload flag.
+            # The sketch prints this last, and only on the path where `set_global_state` did not
+            # fail. The overwrite and payload loops before it print their OUT codes and never
+            # read them, so a `Done!` that follows a non-zero code proves the writes ran, not
+            # that the phone took them: that run is `done-unconfirmed`, and only a clean one is
+            # `done`.
             if not self.verdict:
-                self.verdict = 'done'
+                self.verdict = 'done-unconfirmed' if self.status_bad else 'done'
+            self.note_status()
             return self.step('done', 'ok')
         if text == THANKS_LINE:
             return self.step('thanks', 'ok')
@@ -202,6 +227,7 @@ class Tracker:
             return self.step('reset', 'ok', pulse=text)
         for line_text, key in STAGES:
             if text == line_text:
+                self.stage = key
                 return self.step(key, 'ok')
         model = self.model
         if model and text == model.get('send'):
@@ -210,13 +236,32 @@ class Tracker:
             self.cpid = text
             level = 'ok' if text == model.get('cpid') else 'warn'
             return self.step('cpid', level, cpid=text, expected=model.get('cpid', ''))
+        match = OUT_STATUS.match(text)
+        if match:
+            # A code the sketch printed and did not check. Counted only inside the two stages
+            # that carry the exploit's own bytes, so a code from another stage's chatter does
+            # not end up in this number.
+            if self.stage in UNCHECKED_STAGES:
+                self.status_total += 1
+                if int(match.group(1), 16):
+                    self.status_bad += 1
+            self.details.append(text)
+            return None
         self.details.append(text)
         return None
+
+    def note_status(self):
+        """One line naming the packets the phone refused, once, and only when there were any."""
+        if not self.status_bad or self._status_reported:
+            return None
+        self._status_reported = True
+        return self.step('payload-status', 'warn', bad=self.status_bad, total=self.status_total)
 
     def ended(self, reason, now=None):
         """Close the run with a verdict the page can print, keeping the first real failure."""
         if not self.verdict:
             self.verdict = reason
+        self.note_status()
         return self.verdict
 
 
@@ -261,7 +306,7 @@ def run(port_name, model_key, on_event=None, should_stop=None, link=None,
             if tracker.last_line_at is None and now - started > HANDSHAKE_SECONDS:
                 tracker.ended('no-reply')
                 break
-            if tracker.verdict in ('done', 'sending-error', 'usb-init-error'):
+            if tracker.verdict in ('done', 'done-unconfirmed', 'sending-error', 'usb-init-error'):
                 break
             try:
                 chunk = opened.read(4096)

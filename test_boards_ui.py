@@ -8,6 +8,7 @@ assertions are about the JS that ships, not about a copy of it.
 import json
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 if __name__ != '__main__':
     # A browser test that runs on import; CI runs it as `python test_boards_ui.py`.
@@ -20,6 +21,7 @@ import app as A
 import arduino_a5
 import core as c
 import picoboard
+from test_arduino_a5 import REFUSED, FakeLink
 
 tmp = tempfile.TemporaryDirectory()
 c.DATA = Path(tmp.name)
@@ -124,6 +126,56 @@ with sync_playwright() as pw:
     # What the page refuses to do is also refused by the bridge, so the button is not the only guard.
     refused = studio.arduino_start('COM7', 'ipad3', 'arduino', 'a12')
     check('the bridge refuses a sketch run for A12', not refused['ok'] and 'A12' in refused.get('error', ''), refused)
+
+    # His sheet's two notes belong on the page: the sketch is uploaded by hand, and the TX LED
+    # blinking is the sign the board is talking to the PC at all.
+    p.evaluate("(l)=>{setLanguage(l)}", 'ar')
+    p.wait_for_timeout(150)
+
+    def sentence_starting(prefix):
+        return next(key for key in CATALOG['strings'] if key.startswith(prefix))
+
+    sketch_note = CATALOG['strings'][sentence_starting('Скетч уже должен быть на плате')]['ar']
+    tx_note = CATALOG['strings'][sentence_starting('После «Начать» светодиод TX')]['ar']
+    check('his two notes wait for a port to be chosen',
+          p.evaluate("()=>document.querySelector('[data-arduino-port-notes]').hidden"))
+    p.select_option('[data-arduino-port]', 'COM7')
+    p.wait_for_timeout(120)
+    check('the notes appear once a port is chosen',
+          not p.evaluate("()=>document.querySelector('[data-arduino-port-notes]').hidden"))
+    page_small = p.evaluate("()=>[...document.querySelectorAll('[data-arduino-port-notes] p.small')].map(n=>n.textContent)")
+    check('the page says the sketch is uploaded by hand, in Arabic', sketch_note in page_small, page_small)
+    check('the page says the TX LED must blink, in Arabic', tx_note in page_small, page_small)
+
+    # A run whose Done! followed a refused packet: the page must paint what the board said and
+    # must not paint the success sentence.
+    studio._arduino = {'state': 'running', 'port': 'COM7', 'model': 'ipad3',
+                       'steps': [], 'log': [], 'verdict': '', 'sent': ''}
+    with mock.patch.object(arduino_a5, 'Link', lambda name, baud=9600: FakeLink(REFUSED)):
+        studio._arduino_worker('COM7', 'ipad3')
+    refused_state = studio.arduino_state()
+    p.evaluate("(r)=>{renderArduino(r)}", refused_state)
+    p.wait_for_timeout(120)
+    state_text = p.evaluate("()=>document.querySelector('[data-arduino-state]').textContent")
+    unconfirmed = CATALOG['strings'][sentence_starting('Done! напечатано, но плата')]['ar']
+    done_sentence = CATALOG['strings'][sentence_starting('Готово: плата дописала payload')]['ar']
+    check('a Done! after a refused packet is painted as not confirmed', state_text == unconfirmed, state_text)
+    steps_text = p.evaluate("()=>document.querySelector('[data-arduino-steps]').innerText")
+    check('the page counts the refused packets', '1 / 4' in steps_text, steps_text)
+    log_text = p.evaluate("()=>document.querySelector('[data-arduino-log]').textContent")
+    check('the page shows the code the board printed', 'OUT: 1F' in log_text, log_text[-200:])
+    check('the success sentence is nowhere on the page', done_sentence not in p.evaluate('()=>document.body.innerText'))
+
+    # A machine with no board plugged in: the port list says so, and the notes go back out of the way.
+    p.evaluate("()=>{window.pywebview.api.arduino_ports=async()=>({ports:[],models:[]})}")
+    p.evaluate("async()=>{await loadArduinoPorts()}")
+    p.wait_for_timeout(120)
+    check('with no port at all the notes stay out of the way',
+          p.evaluate("()=>document.querySelector('[data-arduino-port-notes]').hidden"))
+    check('the empty port list says there is no port',
+          p.evaluate("()=>document.querySelector('[data-arduino-port]').selectedOptions[0].textContent")
+          == CATALOG['strings']['Портов нет']['ar'],
+          p.evaluate("()=>document.querySelector('[data-arduino-port]').selectedOptions[0].textContent"))
 
     b.close()
 

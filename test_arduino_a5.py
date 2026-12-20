@@ -54,6 +54,20 @@ HAPPY = [
     a.THANKS_LINE, a.DONE_LINE,
 ]
 
+# The same run with the OUT codes the sketch prints and does not check: two in the overwrite
+# stage, four in the payload stage, and one of them non-zero. `Done!` still comes at the end.
+REFUSED = [
+    a.WAIT_LINE, 'ipad3', 'A5_8945', '3', '2', '1',
+    '1. heap feng-shui', 'Stall status: 0',
+    '2. set global state', 'OUT pre-packet: 0', '    data: 0',
+    '3. heap occupation', 'overwrite sending ...',
+    '    SETUP: 0', '    OUT (pre packet): 0', '    OUT: 0',
+    'payload sending ...',
+    '    SETUP: 0', '    OUT (pre packet): 0',
+    '    OUT: 0', '    OUT: 1F', '    OUT: 0',
+    a.THANKS_LINE, a.DONE_LINE,
+]
+
 
 class TestModels(unittest.TestCase):
     def test_the_five_strings_are_the_sketchs_own(self):
@@ -116,6 +130,39 @@ class TestTracker(unittest.TestCase):
         self.assertEqual(tracker.verdict, '')
         self.assertEqual(tracker.details, ['hello from another sketch'])
 
+    def test_a_done_after_a_refused_packet_is_not_a_pwn(self):
+        """The payload loop prints every OUT code and never reads it, so `Done!` alone is not one."""
+        tracker = a.Tracker('ipad3')
+        for line in REFUSED:
+            tracker.feed(line, now=1.0)
+        self.assertEqual(tracker.verdict, 'done-unconfirmed')
+        status = [step for step in tracker.steps if step['key'] == 'payload-status']
+        self.assertEqual(len(status), 1)
+        self.assertEqual(status[0]['level'], 'warn')
+        self.assertEqual(status[0]['params'], {'bad': '1', 'total': '4'})
+
+    def test_a_done_with_every_packet_accepted_is_done(self):
+        tracker = a.Tracker('ipad3')
+        for line in HAPPY:
+            tracker.feed(line, now=1.0)
+        self.assertEqual(tracker.verdict, 'done')
+        self.assertEqual([step for step in tracker.steps if step['key'] == 'payload-status'], [])
+
+    def test_an_out_code_outside_the_payload_stages_is_not_counted(self):
+        # `    OUT: 1` before any stage line is chatter from some other sketch, not this transfer.
+        tracker = a.Tracker('ipad3')
+        tracker.feed('    OUT: 1', now=1.0)
+        self.assertEqual(tracker.status_total, 0)
+        self.assertEqual(tracker.verdict, '')
+
+    def test_a_run_that_stops_after_a_refused_packet_still_names_it(self):
+        tracker = a.Tracker('ipad3')
+        for line in REFUSED[:21]:
+            tracker.feed(line, now=1.0)
+        tracker.ended('silent-after-handshake')
+        self.assertEqual(tracker.verdict, 'silent-after-handshake')
+        self.assertEqual([step['key'] for step in tracker.steps].count('payload-status'), 1)
+
 
 class TestRun(unittest.TestCase):
     def run_board(self, lines, **kwargs):
@@ -163,6 +210,12 @@ class TestRun(unittest.TestCase):
         self.assertEqual(result['verdict'], 'bad-model')
         self.assertEqual(link.sent, b'')
         self.assertFalse(link.opened)
+
+    def test_a_run_with_a_refused_packet_is_not_reported_as_success(self):
+        result, _link, _events = self.run_board(REFUSED)
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['verdict'], 'done-unconfirmed')
+        self.assertIn('payload-status', [step['key'] for step in result['steps']])
 
 
 if __name__ == '__main__':
@@ -275,3 +328,49 @@ class TestChips(unittest.TestCase):
         self.assertEqual(a.chip('a13')['label'], 'A13')
         self.assertEqual(a.chip('')['key'], 'a5')
         self.assertEqual(a.chip('a7')['key'], 'a5')
+
+
+def page_object(name):
+    """One `const NAME={...}` table out of the real ui.html, as key to sentence."""
+    import re
+    import core as c
+    html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+    head = 'const %s={' % name
+    start = html.index(head) + len(head)
+    body = html[start:html.index('};', start)]
+    return dict(re.findall(r"'?([\w-]+)'?:'((?:[^'\\]|\\.)*)'", body))
+
+
+class TestPageSentences(unittest.TestCase):
+    """Every sentence the board page can print is a catalogue key in every language.
+
+    The step names are the sketch's own lines and stay as the sketch prints them; everything
+    else is read through T(), so a sentence missing from the catalogue reaches an Arabic page
+    in Russian.
+    """
+
+    SKETCH_LINES = ('stage1', 'stage2', 'stage3', 'overwrite', 'payload')
+
+    def test_every_arduino_sentence_is_in_the_catalogue_in_every_language(self):
+        import json
+        import core as c
+        catalog = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))
+        codes = [entry['code'] for entry in catalog['languages']
+                 if entry['code'] != catalog['source_language']]
+        for name in ('ARDUINO_STEPS', 'ARDUINO_VERDICT'):
+            for key, text in page_object(name).items():
+                if name == 'ARDUINO_STEPS' and key in self.SKETCH_LINES:
+                    continue
+                values = catalog['strings'].get(text)
+                self.assertIsNotNone(values, f'{name}.{key}: {text[:60]}')
+                for code in codes:
+                    self.assertTrue(str(values.get(code, '')).strip(), f'{name}.{key}: {code}')
+
+    def test_the_success_sentence_names_where_the_pwn_is_proved(self):
+        # The sketch's last line is its own write finishing, so the page says what proves a pwn
+        # and where: the serial the sketch's payload writes, read back from the phone.
+        verdicts = page_object('ARDUINO_VERDICT')
+        self.assertIn('PWND:[checkm8]', verdicts['done'])
+        self.assertNotIn('провела телефон через checkm8', verdicts['done'])
+        self.assertIn('PWND:[checkm8]', verdicts['done-unconfirmed'])
+        self.assertIn('не подтверждён', verdicts['done-unconfirmed'])

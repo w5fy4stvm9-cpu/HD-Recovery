@@ -8,6 +8,15 @@ The row he selected stays readable.
 - Fixed: in the dark theme the selected row keeps its navy and now draws those marks light, so
   the same row reads in either theme. The row is selected exactly when the technician is trying
   to read those marks.
+- New: the board page reports the payload OUT codes the sketch never checks. The overwrite and
+  payload loops print the status of every packet and never read it, so a run whose packets came
+  back non-zero still ends with `Done!`; that run now ends not confirmed, with a step naming how
+  many of how many, and never claims the phone was pwned. The success line says where the proof
+  is: a pwned phone answers with the serial `PWND:[checkm8]` in pwned DFU.
+- New: his two notes about the board wait for the port. The sketch is uploaded by hand in the
+  Arduino IDE, and the TX LED has to blink after Start, else the board is unplugged and plugged
+  back in; both are shown once a port is chosen, not on a page where nothing has been chosen.
+  The port list now loads when the page opens, and it opens on "Choose a port".
 
 ## 1.23.15 - December 20, 2026
 

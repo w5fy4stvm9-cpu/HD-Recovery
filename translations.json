@@ -16029,15 +16029,6 @@
       "pt": "A placa confirmou",
       "vi": "Bo mạch đã xác nhận"
     },
-    "checkm8 прошёл": {
-      "ru": "checkm8 прошёл",
-      "en": "checkm8 finished",
-      "zh": "checkm8 已完成",
-      "ar": "checkm8 نجح",
-      "es": "checkm8 terminó",
-      "pt": "checkm8 concluído",
-      "vi": "checkm8 xong"
-    },
     "Ошибка": {
       "ru": "Ошибка",
       "en": "Failed",
@@ -16082,15 +16073,6 @@
       "es": "Sin puertos",
       "pt": "Sem portas",
       "vi": "Không có cổng"
-    },
-    "Готово: плата провела телефон через checkm8.": {
-      "ru": "Готово: плата провела телефон через checkm8.",
-      "en": "Done: the board took the phone through checkm8.",
-      "zh": "完成：板子已让手机走完 checkm8。",
-      "ar": "تم: البوردة عدّت التليفون على checkm8.",
-      "es": "Hecho: la placa llevó el teléfono por checkm8.",
-      "pt": "Concluído: a placa levou o telefone pelo checkm8.",
-      "vi": "Xong: bo mạch đã đưa điện thoại qua checkm8."
     },
     "Плата не ответила на имя модели. Проверьте, что скетч загружен и что имя модели уходит без перевода строки.": {
       "ru": "Плата не ответила на имя модели. Проверьте, что скетч загружен и что имя модели уходит без перевода строки.",
@@ -22432,6 +22414,69 @@
       "es": "La ventana no pudo cargar su propia página, por eso está vacía. Es un fallo del programa, no del teléfono: cierre HD Recovery y ábralo otra vez. Si la ventana vuelve a estar vacía, envíe el archivo %LOCALAPPDATA%\\HDRecovery\\webview.log.",
       "pt": "A janela não conseguiu carregar a própria página, por isso está vazia. É uma falha do programa, não do telefone: feche o HD Recovery e abra de novo. Se a janela ficar vazia outra vez, envie o arquivo %LOCALAPPDATA%\\HDRecovery\\webview.log.",
       "vi": "Cửa sổ không tải được trang của nó nên bị trống. Đây là lỗi của chương trình, không phải của điện thoại: hãy đóng HD Recovery rồi mở lại. Nếu cửa sổ vẫn trống, hãy gửi tệp %LOCALAPPDATA%\\HDRecovery\\webview.log."
+    },
+    "Скетч уже должен быть на плате: папка checkm8-a5 на рабочем столе, checkm8-a5.ino открыт в Arduino IDE и загружен в плату. Это делается руками: приложение скетч не шьёт.": {
+      "ru": "Скетч уже должен быть на плате: папка checkm8-a5 на рабочем столе, checkm8-a5.ino открыт в Arduino IDE и загружен в плату. Это делается руками: приложение скетч не шьёт.",
+      "en": "The sketch must already be on the board: the checkm8-a5 folder on the desktop, checkm8-a5.ino open in the Arduino IDE and uploaded to the board. That is done by hand: the app does not flash the sketch.",
+      "zh": "sketch 必须已经在开发板上：桌面上的 checkm8-a5 文件夹，用 Arduino IDE 打开 checkm8-a5.ino 并上传到开发板。这一步手工完成：本程序不烧写 sketch。",
+      "ar": "يجب أن يكون السكتش على اللوحة مسبقاً: مجلد checkm8-a5 على سطح المكتب، وفتح checkm8-a5.ino في Arduino IDE ورفعه إلى اللوحة. هذا يُعمل يدوياً: البرنامج لا يحرق السكتش.",
+      "es": "El sketch ya debe estar en la placa: la carpeta checkm8-a5 en el escritorio, checkm8-a5.ino abierto en el Arduino IDE y subido a la placa. Eso se hace a mano: la aplicación no graba el sketch.",
+      "pt": "O sketch já deve estar na placa: a pasta checkm8-a5 na área de trabalho, o checkm8-a5.ino aberto no Arduino IDE e enviado para a placa. Isso é feito à mão: o aplicativo não grava o sketch.",
+      "vi": "Sketch phải có sẵn trên bo mạch: thư mục checkm8-a5 trên màn hình, mở checkm8-a5.ino trong Arduino IDE và nạp vào bo mạch. Việc này làm bằng tay: ứng dụng không nạp sketch."
+    },
+    "плата напечатала Done!": {
+      "ru": "плата напечатала Done!",
+      "en": "the board printed Done!",
+      "zh": "开发板打印了 Done!",
+      "ar": "اللوحة طبعت Done!",
+      "es": "la placa imprimió Done!",
+      "pt": "a placa imprimiu Done!",
+      "vi": "bo mạch đã in Done!"
+    },
+    "Done! напечатано, но плата сообщила ненулевой статус на части пакетов payload, а скетч эти коды не проверяет. Pwn не подтверждён: проверьте телефон — в pwned DFU он отвечает серийным номером PWND:[checkm8].": {
+      "ru": "Done! напечатано, но плата сообщила ненулевой статус на части пакетов payload, а скетч эти коды не проверяет. Pwn не подтверждён: проверьте телефон — в pwned DFU он отвечает серийным номером PWND:[checkm8].",
+      "en": "Done! was printed, but the board reported a non-zero status on some payload packets, and the sketch does not check those codes. The pwn is not confirmed: check the phone, in pwned DFU it answers with the serial PWND:[checkm8].",
+      "zh": "已打印 Done!，但开发板在部分 payload 包上报了非零状态，而 sketch 不检查这些码。pwn 未确认：请检查手机，处于 pwned DFU 时它返回序列号 PWND:[checkm8]。",
+      "ar": "طُبع Done!، لكن اللوحة أبلغت عن حالة غير صفرية في بعض حزم payload، والسكتش لا يفحص هذه الأكواد. الـ pwn غير مؤكد: افحص الهاتف، في pwned DFU يعيد الرقم التسلسلي PWND:[checkm8].",
+      "es": "Se imprimió Done!, pero la placa informó un estado distinto de cero en parte de los paquetes payload, y el sketch no comprueba esos códigos. El pwn no está confirmado: revise el teléfono, en DFU pwned responde con el número de serie PWND:[checkm8].",
+      "pt": "Done! foi impresso, mas a placa informou status diferente de zero em parte dos pacotes payload, e o sketch não verifica esses códigos. O pwn não está confirmado: verifique o telefone, em DFU pwned ele responde com o número de série PWND:[checkm8].",
+      "vi": "Đã in Done!, nhưng bo mạch báo trạng thái khác 0 ở một số gói payload, và sketch không kiểm tra các mã đó. Pwn chưa được xác nhận: hãy kiểm tra điện thoại, ở pwned DFU nó trả về số sê-ri PWND:[checkm8]."
+    },
+    "Готово: плата дописала payload и напечатала Done!. Скетч не читает телефон после эксплойта, поэтому pwn подтверждает сам телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].": {
+      "ru": "Готово: плата дописала payload и напечатала Done!. Скетч не читает телефон после эксплойта, поэтому pwn подтверждает сам телефон: в pwned DFU он отвечает серийным номером PWND:[checkm8].",
+      "en": "Done: the board finished writing the payload and printed Done!. The sketch does not read the phone after the exploit, so the pwn is confirmed by the phone itself: in pwned DFU it answers with the serial PWND:[checkm8].",
+      "zh": "完成：开发板写完 payload 并打印了 Done!。sketch 在利用后不读取手机，所以 pwn 要由手机本身确认：处于 pwned DFU 时它返回序列号 PWND:[checkm8]。",
+      "ar": "تم: اللوحة أنهت كتابة payload وطبعت Done!. السكتش لا يقرأ الهاتف بعد الاستغلال، لذا يؤكد الـ pwn الهاتف نفسه: في pwned DFU يعيد الرقم التسلسلي PWND:[checkm8].",
+      "es": "Listo: la placa terminó de escribir el payload e imprimió Done!. El sketch no lee el teléfono tras el exploit, así que el pwn lo confirma el propio teléfono: en DFU pwned responde con el número de serie PWND:[checkm8].",
+      "pt": "Pronto: a placa terminou de gravar o payload e imprimiu Done!. O sketch não lê o telefone após o exploit, então o pwn é confirmado pelo próprio telefone: em DFU pwned ele responde com o número de série PWND:[checkm8].",
+      "vi": "Xong: bo mạch đã ghi hết payload và in Done!. Sketch không đọc điện thoại sau khi chạy exploit, nên pwn do chính điện thoại xác nhận: ở pwned DFU nó trả về số sê-ri PWND:[checkm8]."
+    },
+    "После «Начать» светодиод TX на плате должен мигать. Если он не мигает, отключите плату от компьютера и подключите снова.": {
+      "ru": "После «Начать» светодиод TX на плате должен мигать. Если он не мигает, отключите плату от компьютера и подключите снова.",
+      "en": "After Start, the TX LED on the board should blink. If it does not, unplug the board from the computer and plug it in again.",
+      "zh": "按下“开始”后，开发板上的 TX 指示灯应当闪烁。如果不闪，请把开发板从电脑上拔下再插上。",
+      "ar": "بعد «ابدأ» يجب أن يومض مؤشر TX على اللوحة. إذا لم يومض، افصل اللوحة عن الكمبيوتر وأعد توصيلها.",
+      "es": "Después de «Empezar», el LED TX de la placa debe parpadear. Si no parpadea, desconecte la placa del ordenador y vuelva a conectarla.",
+      "pt": "Depois de «Iniciar», o LED TX da placa deve piscar. Se não piscar, desconecte a placa do computador e conecte de novo.",
+      "vi": "Sau khi bấm «Bắt đầu», đèn TX trên bo mạch phải nháy. Nếu không nháy, hãy rút bo mạch khỏi máy tính và cắm lại."
+    },
+    "Выберите порт": {
+      "ru": "Выберите порт",
+      "en": "Choose a port",
+      "zh": "选择端口",
+      "ar": "اختر المنفذ",
+      "es": "Elija un puerto",
+      "pt": "Escolha uma porta",
+      "vi": "Chọn cổng"
+    },
+    "статус пакетов payload": {
+      "ru": "статус пакетов payload",
+      "en": "payload packet status",
+      "zh": "payload 包状态",
+      "ar": "حالة حزم payload",
+      "es": "estado de los paquetes payload",
+      "pt": "estado dos pacotes payload",
+      "vi": "trạng thái các gói payload"
     }
   }
 }
