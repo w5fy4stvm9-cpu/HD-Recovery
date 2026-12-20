@@ -86,12 +86,11 @@ class WebView2Detection(unittest.TestCase):
 
 
 class PackagedChecks(unittest.TestCase):
-    def test_the_page_opens_in_the_language_the_app_is_set_to(self):
-        page = A.ui_html('ar')
+    def test_the_page_carries_every_language(self):
+        page = A.ui_html()
         payload = json.JSONDecoder().raw_decode(page[page.index('window.__i18n=') + len('window.__i18n='):])[0]
-        self.assertEqual(payload['language'], 'ar')
         carriers = {code for values in payload['strings'].values() for code in values}
-        self.assertEqual(carriers, {code['code'] for code in payload['languages']},
+        self.assertEqual(carriers, {entry['code'] for entry in payload['languages']},
                          'the page switches language in place, so it carries every language')
 
     def test_the_page_is_written_and_opened_as_a_file(self):

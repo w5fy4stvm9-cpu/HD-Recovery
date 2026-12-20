@@ -62,14 +62,9 @@ class Catalog:
                 pass
         return out
 
-    def payload(self, language=None):
-        """What the interface needs: the strings and the language table.
-
-        Every language, because the page switches language in place and keeps the technician
-        where he was. `language` is only the language the page opens in.
-        """
-        return {'source': self.source, 'language': language or self.source,
-                'languages': self.languages, 'strings': self.strings}
+    def payload(self):
+        """What the interface needs: the strings and the language table."""
+        return {'source': self.source, 'languages': self.languages, 'strings': self.strings}
 
 
 def _template_fields(template, text):

@@ -1,15 +1,11 @@
 ## 1.23.15 - December 20, 2026
 
-The window draws its page from a file, opens it in the language it was set to, and says so
-when it cannot.
+The window draws its page from a file, and says so when it cannot.
 
 - Fixed: the window page is written to a file and opened by URL instead of being handed to
   WebView2 as one string. A string becomes NavigateToString, which refuses a page near 2 MB and
-  fails with no error anyone can see; the page is 1,397,503 characters, 2.79 MB as UTF-16, and
+  fails with no error anyone can see; the page is 1,397,410 characters, 2.79 MB as UTF-16, and
   the window opened empty. A file has no such ceiling.
-- Fixed: the window opens in the language the program is set to. It used to boot in English
-  whatever the technician had chosen, and only settle into his language once the first state
-  arrived.
 - Fixed: a page that never reaches the renderer is said out loud. The window reports the failure
   on screen and writes the reason to %LOCALAPPDATA%\HDRecovery\webview.log, so an empty frame
   is never the only thing a technician has to send.

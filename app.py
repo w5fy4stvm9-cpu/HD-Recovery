@@ -85,11 +85,10 @@ def ui_html(language=None):
     The whole catalogue, because the page switches language in place and that is what keeps a
     technician where he was: the page he is looking at, the filters, the log he is reading. The
     size that used to matter no longer does, because the page is written to a file and opened by
-    URL instead of being handed to WebView2 as one string. `language` only decides which
-    language the page opens in.
+    URL instead of being handed to WebView2 as one string.
     """
     page=(c.BASE/'ui.html').read_text(encoding='utf-8')
-    data=json.dumps(i18n.catalog().payload(language or i18n.get_language()),ensure_ascii=False).replace('</','<\\/')
+    data=json.dumps(i18n.catalog().payload(),ensure_ascii=False).replace('</','<\\/')
     return page.replace('/*__I18N__*/','window.__i18n='+data+';',1)
 
 
