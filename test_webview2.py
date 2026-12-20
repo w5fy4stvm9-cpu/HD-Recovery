@@ -12,6 +12,8 @@ import os
 import re
 import tempfile
 import unittest
+from urllib.parse import urlparse
+from urllib.request import url2pathname
 from pathlib import Path
 from unittest.mock import patch
 
@@ -98,7 +100,10 @@ class PackagedChecks(unittest.TestCase):
             second = A._page_url('<html><body>two</body></html>', 'ar')
             self.assertTrue(first.startswith('file://'), first)
             self.assertNotEqual(first, second, 'a rewritten page must not reuse the URL it replaced')
-            self.assertIn('two', Path(second.replace('file://', '')).read_text(encoding='utf-8'))
+            # A file URL is not a path: on Windows it starts file:///C:/ and stripping the
+            # scheme leaves a leading backslash that Path cannot open.
+            written = Path(url2pathname(urlparse(second).path))
+            self.assertIn('two', written.read_text(encoding='utf-8'))
 
     def test_the_window_is_created_from_that_file(self):
         source = (ROOT / 'app.py').read_text(encoding='utf-8')
