@@ -22424,6 +22424,14 @@
       "es": "La ventana de HD Recovery la dibuja Microsoft Edge WebView2 Runtime, y este equipo no lo tiene. Ejecute {file} desde la carpeta del programa: se instala sin internet. Si ese archivo no está, descargue WebView2 Evergreen Runtime en un equipo con internet y cópielo aquí.",
       "pt": "A janela do HD Recovery é desenhada pelo Microsoft Edge WebView2 Runtime, e este computador não o tem. Execute {file} na pasta do programa: ele instala sem internet. Se o arquivo não estiver lá, baixe o WebView2 Evergreen Runtime num computador com internet e copie-o para cá.",
       "vi": "Cửa sổ HD Recovery do Microsoft Edge WebView2 Runtime vẽ ra, mà máy này không có nó. Hãy chạy {file} trong thư mục chương trình: nó cài đặt mà không cần internet. Nếu không có tệp đó, hãy tải WebView2 Evergreen Runtime trên một máy có internet rồi chép sang đây."
+    },
+    "Окно не смогло загрузить свою страницу, поэтому оно пустое. Это ошибка программы, а не телефона: закройте HD Recovery и откройте снова. Если окно снова пустое, пришлите файл %LOCALAPPDATA%\\HDRecovery\\webview.log.": {
+      "en": "The window could not load its own page, so it is empty. This is a fault in the program, not in the phone: close HD Recovery and open it again. If the window is empty again, send the file %LOCALAPPDATA%\\HDRecovery\\webview.log.",
+      "zh": "窗口没能加载自己的页面，所以是空的。这是程序的问题，不是手机的问题：请关闭 HD Recovery 再打开。如果窗口仍然是空的，请发送文件 %LOCALAPPDATA%\\HDRecovery\\webview.log。",
+      "ar": "النافذة ما قدرتش تحمّل صفحتها، عشان كده فاضية. ده عيب في البرنامج مش في التليفون: اقفل HD Recovery وافتحه تاني. ولو النافذة فضلت فاضية، ابعت ملف %LOCALAPPDATA%\\HDRecovery\\webview.log.",
+      "es": "La ventana no pudo cargar su propia página, por eso está vacía. Es un fallo del programa, no del teléfono: cierre HD Recovery y ábralo otra vez. Si la ventana vuelve a estar vacía, envíe el archivo %LOCALAPPDATA%\\HDRecovery\\webview.log.",
+      "pt": "A janela não conseguiu carregar a própria página, por isso está vazia. É uma falha do programa, não do telefone: feche o HD Recovery e abra de novo. Se a janela ficar vazia outra vez, envie o arquivo %LOCALAPPDATA%\\HDRecovery\\webview.log.",
+      "vi": "Cửa sổ không tải được trang của nó nên bị trống. Đây là lỗi của chương trình, không phải của điện thoại: hãy đóng HD Recovery rồi mở lại. Nếu cửa sổ vẫn trống, hãy gửi tệp %LOCALAPPDATA%\\HDRecovery\\webview.log."
     }
   }
 }

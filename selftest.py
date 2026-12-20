@@ -123,10 +123,10 @@ def run_selftest(output: Path):
         page=ui_html()
         c.require('window.__i18n=' in page and 'data-view="purple"' in page,'The window page does not assemble from the shipped ui.html')
         report['checks']['window_page']=len(page)
-        # The page travels to WebView2 as one string, and that call fails near 2 MB. 1.72 MB
-        # today; this is the check that makes the next language a build failure instead of a
-        # window with nothing in it.
-        c.require(len(page.encode('utf-8'))<1_900_000,'The window page is past the size one WebView2 string can carry')
+        # The page is written to disk and opened by URL, so it no longer has the string ceiling
+        # that turned a 1.7 MB page into an empty window. This keeps a runaway catalogue from
+        # turning the start into a wait.
+        c.require(len(page.encode('utf-8'))<1_900_000,'The window page is larger than this build expects to write')
         c.require(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository')==c.OFFICIAL_REPO,'Official update configuration missing')
         report['checks']['update_repository']=True
         if os.name=='nt':

@@ -62,9 +62,20 @@ class Catalog:
                 pass
         return out
 
-    def payload(self):
-        """What the interface needs: the strings and the language table."""
-        return {'source': self.source, 'languages': self.languages, 'strings': self.strings}
+    def payload(self, language=None):
+        """What the interface needs: the strings and the language table.
+
+        With `language`, the strings carry that language alone, keyed the way the page reads
+        them: `dictionary[key][language]`. The whole catalogue is about 880,000 characters and
+        the page that carried it grew past what one WebView2 call can draw, so the page carries
+        the language it opens in and the app writes it again when the technician switches.
+        """
+        strings = self.strings
+        if language:
+            strings = {key: {language: (values.get(language) or key)}
+                       for key, values in self.strings.items()}
+        return {'source': self.source, 'language': language or self.source,
+                'languages': self.languages, 'strings': strings}
 
 
 def _template_fields(template, text):

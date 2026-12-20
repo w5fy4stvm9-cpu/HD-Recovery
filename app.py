@@ -79,10 +79,16 @@ def save_preferences(changes):
     tmp=c.DATA/'preferences.tmp';tmp.write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8');tmp.replace(c.DATA/'preferences.json')
     return data
 
-def ui_html():
-    """The window page with the catalogue injected, so adding a language stays a data change."""
+def ui_html(language=None):
+    """The window page with the catalogue injected, so adding a language stays a data change.
+
+    One language, not the whole catalogue: the page carries what it can paint right now, and
+    the app writes it again when the technician switches. All seven languages are about
+    880,000 characters of the page's 1.7 MB, and a page that size is what a WebView2 window
+    once refused to draw.
+    """
     page=(c.BASE/'ui.html').read_text(encoding='utf-8')
-    data=json.dumps(i18n.catalog().payload(),ensure_ascii=False).replace('</','<\\/')
+    data=json.dumps(i18n.catalog().payload(language or i18n.get_language()),ensure_ascii=False).replace('</','<\\/')
     return page.replace('/*__I18N__*/','window.__i18n='+data+';',1)
 
 
@@ -175,6 +181,55 @@ def _log_pywebview():
         logger.setLevel(logging.INFO)
     except Exception:
         pass
+
+
+PAGE_NOT_LOADED=('Окно не смогло загрузить свою страницу, поэтому оно пустое. Это ошибка программы, '
+                 'а не телефона: закройте HD Recovery и откройте снова. Если окно снова пустое, '
+                 'пришлите файл %LOCALAPPDATA%\\HDRecovery\\webview.log.')
+
+_PAGE_NAMES={}
+
+
+def _log_page(line):
+    """One line in the file a technician can send when a window misbehaves."""
+    try:
+        c.DATA.mkdir(parents=True,exist_ok=True)
+        with (c.DATA/'webview.log').open('a',encoding='utf-8') as log:
+            log.write(datetime.now().strftime('%Y-%m-%d %H:%M:%S ')+line+'\n')
+    except OSError:
+        pass
+
+
+def _page_url(page,language=None):
+    """Write the page to disk and return its file URL.
+
+    The page reaches WebView2 as a document, not as one string. A string becomes
+    NavigateToString, which refuses anything near 2 MB and leaves the frame empty without a
+    word; a file has no such ceiling. Two alternating names per language mean a rewritten
+    page is never served out of a cache.
+    """
+    c.DATA.mkdir(parents=True,exist_ok=True)
+    language=language or 'page'
+    name='b' if _PAGE_NAMES.get(language)=='a' else 'a'
+    _PAGE_NAMES[language]=name
+    path=c.DATA/f'ui-{language}-{name}.html'
+    path.write_text(page,encoding='utf-8')
+    return path.as_uri()
+
+
+def _watch_first_paint(loaded,seconds=25):
+    """Say so on screen when the page never arrives.
+
+    A window that never painted looks exactly like a window with nothing in it, and that is
+    the one failure this program must never hand to a technician silently again.
+    """
+    if loaded.wait(seconds):
+        _log_page('window page loaded')
+        return
+    _log_page('the window page did not load within %d seconds' % seconds)
+    if os.name=='nt':
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None,i18n.t(PAGE_NOT_LOADED),'HD Recovery',0x30)
 
 
 def engine_mb():
@@ -293,7 +348,24 @@ class Studio:
                 if entry and not entry.get('key'):setattr(self,slot,None)
             try:save_preferences({'language':language})
             except OSError:return {'ok':False}
+        self._reload_page(language)
         return {'ok':True}
+    def _reload_page(self,language):
+        """Write the page for the new language and navigate the window to it.
+
+        The page carries one language, not the whole catalogue, so a switch is a new page.
+        A navigation that fails leaves the previous page on screen, which is still readable,
+        and the next start writes the new language anyway.
+        """
+        window=self._window
+        if window is None or os.name!='nt':return False
+        try:
+            window.load_url(_page_url(ui_html(language),language))
+            _log_page('window page reloaded in '+language)
+            return True
+        except Exception:
+            _log_page('the window page could not be reloaded in '+language)
+            return False
     def _write(self,text,level='info',key=None):
         # A line written before the technician has chosen a language is stored as its catalogue
         # key, so it is read in whatever language is on screen rather than in the one that
@@ -3305,16 +3377,12 @@ def main():
         return
     _log_pywebview()
     try:
-        api=Studio(); html=ui_html()
-        # The page travels to WebView2 as one string, which becomes NavigateToString. That call
-        # has a documented ceiling around 2 MB, and this page is 1.72 MB of it today: a 1.23.13
-        # exe paints its window on a machine that has the runtime, so the ceiling is not today's
-        # problem, but the catalogue grows with every language. The self-test refuses a page past
-        # 1.9 MB for that reason.
-        w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#edf6ff')
+        api=Studio(); url=_page_url(ui_html(),api._language)
+        w=webview.create_window('HD Recovery',url=url,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#edf6ff')
         api._window=w;w.events.closing+=api._closing
+        loaded=threading.Event();w.events.loaded+=lambda *_: loaded.set()
         api.check_updates()
-        webview.start(gui='edgechromium' if os.name=='nt' else None,debug=False)
+        webview.start(func=_watch_first_paint,args=(loaded,),gui='edgechromium' if os.name=='nt' else None,debug=False)
     finally:
         if mutex:kernel.CloseHandle(mutex)
 if __name__=='__main__':

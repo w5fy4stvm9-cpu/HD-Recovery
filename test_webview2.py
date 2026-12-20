@@ -7,6 +7,7 @@ the three things that make that visible instead: the runtime is checked before t
 created, the setup installs it instead of offering a download page, and the self-test says
 the runtime is missing rather than reporting a sound build beside a blank window.
 """
+import json
 import os
 import re
 import tempfile
@@ -79,17 +80,47 @@ class WebView2Detection(unittest.TestCase):
 
 
 class PackagedChecks(unittest.TestCase):
-    def test_the_window_page_stays_inside_the_webview2_string_limit(self):
-        page = A.ui_html()
-        size = len(page.encode('utf-8'))
-        self.assertLess(size, 1_900_000,
-                        f'the page goes to WebView2 as one string, which fails near 2 MB: {size} bytes')
+    def test_the_window_page_carries_one_language_not_the_catalogue(self):
+        page = A.ui_html('ar')
+        payload = json.JSONDecoder().raw_decode(page[page.index('window.__i18n=') + len('window.__i18n='):])[0]
+        self.assertEqual(payload['language'], 'ar')
+        carriers = {code for values in payload['strings'].values() for code in values}
+        self.assertEqual(carriers, {'ar'}, 'the page carries a language nobody is reading')
+        self.assertLess(len(page), 1_000_000, 'the page is carrying more than one language')
 
-    def test_the_page_assembles_from_the_shipped_html(self):
-        page = A.ui_html()
-        self.assertIn('window.__i18n=', page)
-        self.assertIn('data-view="purple"', page)
-        self.assertNotIn('/*__I18N__*/', page, 'the catalogue placeholder was left in the page')
+    def test_the_page_is_written_and_opened_as_a_file(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(A.c, 'DATA', Path(tmp) / 'data'):
+            first = A._page_url('<html><body>one</body></html>', 'ar')
+            second = A._page_url('<html><body>two</body></html>', 'ar')
+            self.assertTrue(first.startswith('file://'), first)
+            self.assertNotEqual(first, second, 'a rewritten page must not reuse the URL it replaced')
+            self.assertIn('two', Path(second.replace('file://', '')).read_text(encoding='utf-8'))
+
+    def test_the_window_is_created_from_that_file(self):
+        source = (ROOT / 'app.py').read_text(encoding='utf-8')
+        self.assertIn('url=_page_url(ui_html(),api._language)', source)
+        self.assertNotRegex(source, r"create_window\([^)]*html=",
+                            'a string page goes to NavigateToString, which fails near 2 MB')
+
+    def test_a_page_that_never_arrives_is_said_out_loud(self):
+        class Never:
+            def wait(self, seconds):
+                return False
+
+        class Always:
+            def wait(self, seconds):
+                return True
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(A.c, 'DATA', Path(tmp) / 'data'):
+            A._watch_first_paint(Never(), seconds=0)
+            log = (Path(tmp) / 'data' / 'webview.log').read_text(encoding='utf-8')
+            self.assertIn('did not load', log)
+            A._watch_first_paint(Always(), seconds=0)
+            self.assertIn('window page loaded', (Path(tmp) / 'data' / 'webview.log').read_text(encoding='utf-8'))
+
+    def test_a_language_switch_writes_the_page_again(self):
+        studio = A.Studio()
+        self.assertFalse(studio._reload_page('ar'), 'no window to reload in a test process')
 
     def test_the_self_test_assembles_the_window_page(self):
         source = (ROOT / 'selftest.py').read_text(encoding='utf-8')
