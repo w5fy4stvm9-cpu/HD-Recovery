@@ -1,3 +1,14 @@
+## 1.23.16 - December 20, 2026
+
+The row he selected stays readable.
+
+- Fixed: the selected row in the NAND matrix keeps its R and F marks legible. In the light theme
+  the selection is a pale blue tint instead of the dark navy, so the dark green and dark red
+  marks read on it.
+- Fixed: in the dark theme the selected row keeps its navy and now draws those marks light, so
+  the same row reads in either theme. The row is selected exactly when the technician is trying
+  to read those marks.
+
 ## 1.23.15 - December 20, 2026
 
 The window draws its page from a file, and says so when it cannot.

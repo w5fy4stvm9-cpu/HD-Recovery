@@ -36,7 +36,7 @@
    named either way while the body scrolls. */
 .nm-table thead{position:sticky;top:0;z-index:3}
 .nm-table tbody tr{cursor:pointer}
-.nm-table tbody tr[aria-selected=true] td{background:#1c3550}
+.nm-table tbody tr[aria-selected=true] td{background:#1c3550;color:#eaf4ff}.nm-table tbody tr[aria-selected=true] .nm-yes{color:#7df3b4}.nm-table tbody tr[aria-selected=true] .nm-no{color:#ff9fb2}.nm-table tbody tr[aria-selected=true] td.nm-part{color:#fff}/* The light theme selects with a pale tint, not the navy: the dark green and dark red marks read on a pale row and all but vanish on navy, and the row is selected exactly when the technician is trying to read it. */html[data-theme=light] .nm-table tbody tr[aria-selected=true] td,html[data-theme=light] .nm-table tbody tr[aria-selected=true]:hover td{background:#cfe4fa;color:#12293f}html[data-theme=light] .nm-table tbody tr[aria-selected=true] td.nm-part{background:#c2dbf5;color:#0b1d2e}html[data-theme=light] .nm-table tbody tr[aria-selected=true] .nm-yes{color:#0b6f52}html[data-theme=light] .nm-table tbody tr[aria-selected=true] .nm-no{color:#a8273b}
 .nm-detail{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#0e1a28}
 .nm-detail-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
 .nm-detail-code{font-size:15px;font-weight:700;color:var(--white)}
