@@ -928,6 +928,16 @@ function arduinoStepText(step){
   if(step.key==='payload-status')return base+' '+p.bad+' / '+p.total;
   if(step.key==='failed'&&p.reason)return base+': '+T(ARDUINO_VERDICT[p.reason]||p.reason);
   return base}
+/* Arabic puts a Latin run at the far end of the line and moves the full stop that follows it to
+   the other side. An explicit isolate around each Latin token keeps the token left-to-right and
+   lets the Arabic sentence keep its own direction and its own final period. The log block is
+   Latin from end to end and never goes through here. */
+function isolateLatin(text){
+  return String(text==null?'':text)
+    .replace(/(\d+)\s*\/\s*(\d+)/g,'\u2066$1 / $2\u2069')
+    .replace(/[A-Za-z][A-Za-z0-9_.:\[\]!\/+-]*/g,m=>{
+      const tail=/\.+$/.exec(m),core=tail?m.slice(0,-tail[0].length):m;
+      return '\u2066'+core+'\u2069'+(tail?tail[0]:'')})}
 function renderArduino(r){
   const box=document.querySelector('[data-arduino-steps]');
   const state=document.querySelector('[data-arduino-state]');
@@ -938,14 +948,16 @@ function renderArduino(r){
     if(running)text=T('Идёт')+(r.port?' · '+r.port:'');
     else if(r&&r.state==='done')text=T(ARDUINO_VERDICT[r.verdict]||ARDUINO_VERDICT.done);
     else if(r&&r.state==='failed')text=T(ARDUINO_VERDICT[r.verdict]||r.verdict||'');
-    state.textContent=text;
+    state.textContent=(document.documentElement.dir==='rtl')?isolateLatin(text):text;
     state.dataset.state=(r&&r.state)||'idle';
   }
   if(box){
     box.replaceChildren();
     for(const step of (r&&r.steps)||[]){
       const line=document.createElement('div');line.className='fact';
-      const k=document.createElement('span');k.className='fact-k';k.dir='auto';k.textContent=arduinoStepText(step);
+      const label=arduinoStepText(step);
+      const k=document.createElement('span');k.className='fact-k';k.dir='auto';
+      k.textContent=(document.documentElement.dir==='rtl')?isolateLatin(label):label;
       const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';
       v.textContent=step.level==='fail'?'✕':step.level==='warn'?'!':'✓';
       line.append(k,v);box.append(line)}
