@@ -2235,11 +2235,10 @@ class Studio:
                 ipsw = choice['path']
             self._write(self._tr(
                 'Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW '
-                'для этой платы: iOS {version} ({build}), {count}.',
+                'для этой платы: iOS {version} ({build}).',
                 board=row['board'], source=borrowed_why,
                 version=choice.get('version', '—') if choice.get('ok') else '—',
-                build=choice.get('build', '—') if choice.get('ok') else '—',
-                count=choice.get('count', 0) if choice.get('ok') else 0),
+                build=choice.get('build', '—') if choice.get('ok') else '—'),
                 'warn' if not choice.get('ok') else 'info')
             if not choice.get('ok'):
                 self._write(self._tr('IPSW для этой платы нет: stage 1 и stage 2 берутся из папки, '

@@ -21429,12 +21429,12 @@
     },
     "Папка: {path} · файлов {n}": {
       "ru": "Папка: {path} · файлов {n}",
-      "en": "Folder: {path} · files {n}",
-      "zh": "文件夹：{path} · 文件 {n}",
-      "ar": "المجلد: {path} · الملفات {n}",
-      "es": "Carpeta: {path} · archivos {n}",
-      "pt": "Pasta: {path} · arquivos {n}",
-      "vi": "Thư mục: {path} · tệp {n}"
+      "en": "Folder: {path} · {n} files",
+      "zh": "文件夹：{path} · {n} 个文件",
+      "ar": "المجلد: {path} · {n} ملفًا",
+      "es": "Carpeta: {path} · {n} archivos",
+      "pt": "Pasta: {path} · {n} ficheiros",
+      "vi": "Thư mục: {path} · {n} tệp"
     },
     "Образы не входят в приложение: оно читает только эту папку и ничего из неё не копирует.": {
       "ru": "Образы не входят в приложение: оно читает только эту папку и ничего из неё не копирует.",
@@ -22381,14 +22381,14 @@
       "pt": "Dos {count} IPSW para esta placa usa-se o mais antigo: iOS {version} ({build}).",
       "vi": "Trong {count} IPSW cho bo mạch này, dùng bản cũ nhất: iOS {version} ({build})."
     },
-    "Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW для этой платы: iOS {version} ({build}), {count}.": {
-      "ru": "Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW для этой платы: iOS {version} ({build}), {count}.",
-      "en": "The diag for {board} is borrowed from {source}. Stage 1 and stage 2 come from the oldest IPSW for this board: iOS {version} ({build}), {count}.",
-      "zh": "{board} 的 diag 借自 {source}。stage 1 与 stage 2 取自这块板最旧的 IPSW：iOS {version}（{build}），共 {count} 个。",
-      "ar": "diag للوحة {board} مأخوذ من {source}. المرحلتان 1 و2 من أقدم IPSW لهذه اللوحة: iOS {version} ({build})، {count}.",
-      "es": "El diag de {board} se toma de {source}. Stage 1 y stage 2 vienen del IPSW más antiguo para esta placa: iOS {version} ({build}), {count}.",
-      "pt": "O diag de {board} vem de {source}. Stage 1 e stage 2 vêm do IPSW mais antigo para esta placa: iOS {version} ({build}), {count}.",
-      "vi": "diag của {board} lấy từ {source}. Stage 1 và stage 2 lấy từ IPSW cũ nhất cho bo mạch này: iOS {version} ({build}), {count}."
+    "Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW для этой платы: iOS {version} ({build}).": {
+      "ru": "Diag для {board} взят у {source}. Stage 1 и stage 2 — из самого старого IPSW для этой платы: iOS {version} ({build}).",
+      "en": "The diag for {board} is borrowed from {source}. Stage 1 and stage 2 come from the oldest IPSW for this board: iOS {version} ({build}).",
+      "ar": "الدياج للوحة {board} مستعار من {source}. المرحلة 1 والمرحلة 2 من أقدم IPSW للوحة دي: iOS {version} ({build}).",
+      "zh": "{board} 的 Diags 借自 {source}。第 1、2 阶段取自这块板最旧的 IPSW：iOS {version}（{build}）。",
+      "es": "El diag de {board} se toma de {source}. Las etapas 1 y 2 vienen del IPSW más antiguo para esta placa: iOS {version} ({build}).",
+      "pt": "O diag de {board} vem de {source}. As etapas 1 e 2 vêm do IPSW mais antigo para esta placa: iOS {version} ({build}).",
+      "vi": "Diag của {board} lấy từ {source}. Giai đoạn 1 và 2 lấy từ IPSW cũ nhất cho bo mạch này: iOS {version} ({build})."
     },
     "IPSW для этой платы нет: stage 1 и stage 2 берутся из папки, поколения не выровнены.": {
       "ru": "IPSW для этой платы нет: stage 1 и stage 2 берутся из папки, поколения не выровнены.",
