@@ -1,4 +1,4 @@
-## Unreleased - purple mode, the first half
+## 1.23.13 - December 20, 2026
 
 From a phone in DFU to the Diags image, on the route he runs on his bench.
 

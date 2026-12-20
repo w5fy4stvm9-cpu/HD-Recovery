@@ -821,9 +821,10 @@ def read_device(root, runner=None):
 def plan(row, reading, allow_bootargs=True, files=None):
     """The steps for this board, or the refusal that says why there are none.
 
-    Every refusal names the thing that is missing and what to do about it. The pwn is the one
-    this program never does: without the marker, the bootrom rejects the stage 1 image, and
-    starting anyway would put a failed write on a phone for no answer.
+    Every refusal names the thing that is missing and what to do about it, and none of them is a
+    pwn: the images are Apple-signed for the board, so a phone that was never exploited is the
+    normal case on this page. What is refused is a phone that is not in DFU, a phone that is not
+    this board, and a folder with no stage 1 or no diag for it.
     """
     if not reading or not reading.get('ok'):
         return {'ok': False, 'reason': reading.get('reason', 'absent') if reading else 'absent'}

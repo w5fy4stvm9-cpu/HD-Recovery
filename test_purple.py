@@ -185,6 +185,15 @@ class TestPlan(unittest.TestCase):
         self.assertEqual(made['reason'], 'board-mismatch')
         self.assertEqual(made['device'], 'D22AP')
 
+    def test_no_step_asks_for_a_pwn(self):
+        """Purple mode is Apple-signed images, not an exploit: a phone that was never pwned is
+        the normal case, so nothing here may gate on a pwn marker."""
+        made = purple.plan(ROW, {**DFU, 'pwned': False})
+        self.assertTrue(made['ok'], made)
+        keys = [step['key'] for step in made['steps']]
+        self.assertNotIn('pwn', keys)
+        self.assertFalse(any('pwn' in str(step).lower() for step in made['steps']), made['steps'])
+
     def test_the_bdid_twin_of_a_board_is_the_same_phone(self):
         row = {**ROW, 'board': 'd201ap', 'token': 'D20', 'chip': '0x8015', 'route': 'checkm8',
                'files': {'ibss': {'name': 'iBSS.D20.img4', 'path': '/x/iBSS.D20.img4', 'type': 'ibss'},

@@ -64,6 +64,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "test_ui failed" }
           .\.build-venv\Scripts\python.exe test_boards_ui.py
           if ($LASTEXITCODE -ne 0) { throw "test_boards_ui failed" }
+          .\.build-venv\Scripts\python.exe test_purple_ui.py
+          if ($LASTEXITCODE -ne 0) { throw "test_purple_ui failed" }
 
       # The Windows-only calls the Linux suite cannot make: the COM port list from the
       # registry, the USB walk that names the adapter behind each port, and a port open
