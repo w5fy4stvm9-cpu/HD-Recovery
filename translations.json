@@ -22416,6 +22416,14 @@
       "es": "la misma generación, otro dado",
       "pt": "a mesma geração, outro die",
       "vi": "cùng thế hệ, khác die"
+    },
+    "Окно HD Recovery рисует Microsoft Edge WebView2 Runtime, а на этом компьютере его нет. Запустите {file} из папки установки: он ставится без интернета. Если файла нет, скачайте WebView2 Evergreen Runtime на компьютере с интернетом и перенесите его сюда.": {
+      "en": "The HD Recovery window is drawn by Microsoft Edge WebView2 Runtime, and this computer does not have it. Run {file} from the program folder: it installs without internet. If that file is not there, download the WebView2 Evergreen Runtime on a computer that has internet and copy it here.",
+      "zh": "HD Recovery 的窗口由 Microsoft Edge WebView2 运行时绘制，而这台电脑没有安装它。请从程序文件夹运行 {file}：它不需要联网即可安装。如果没有这个文件，请在一台能上网的电脑上下载 WebView2 Evergreen 运行时，再复制到这里。",
+      "ar": "نافذة HD Recovery يرسمها Microsoft Edge WebView2 Runtime، وهذا الكمبيوتر لا يملكه. شغّل {file} من مجلد البرنامج: فهو يُثبَّت دون إنترنت. وإن لم يكن الملف موجودًا، نزّل WebView2 Evergreen Runtime على حاسوب متصل بالإنترنت وانقله إلى هنا.",
+      "es": "La ventana de HD Recovery la dibuja Microsoft Edge WebView2 Runtime, y este equipo no lo tiene. Ejecute {file} desde la carpeta del programa: se instala sin internet. Si ese archivo no está, descargue WebView2 Evergreen Runtime en un equipo con internet y cópielo aquí.",
+      "pt": "A janela do HD Recovery é desenhada pelo Microsoft Edge WebView2 Runtime, e este computador não o tem. Execute {file} na pasta do programa: ele instala sem internet. Se o arquivo não estiver lá, baixe o WebView2 Evergreen Runtime num computador com internet e copie-o para cá.",
+      "vi": "Cửa sổ HD Recovery do Microsoft Edge WebView2 Runtime vẽ ra, mà máy này không có nó. Hãy chạy {file} trong thư mục chương trình: nó cài đặt mà không cần internet. Nếu không có tệp đó, hãy tải WebView2 Evergreen Runtime trên một máy có internet rồi chép sang đây."
     }
   }
 }

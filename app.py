@@ -86,6 +86,97 @@ def ui_html():
     return page.replace('/*__I18N__*/','window.__i18n='+data+';',1)
 
 
+# The runtime this program draws its window with, and the two registry views the installer
+# asks. Both read the same key the same way, so the app and the setup cannot disagree about
+# whether the runtime is there.
+WEBVIEW2_KEY=r'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+WEBVIEW2_INSTALLER='MicrosoftEdgeWebView2RuntimeInstallerX64.exe'
+MISSING_RUNTIME=('Окно HD Recovery рисует Microsoft Edge WebView2 Runtime, а на этом компьютере его нет. '
+                 'Запустите {file} из папки установки: он ставится без интернета. Если файла нет, '
+                 'скачайте WebView2 Evergreen Runtime на компьютере с интернетом и перенесите его сюда.')
+
+
+def _read_webview2(hive):
+    """One registry view: the pv value under the runtime's EdgeUpdate client key."""
+    import winreg
+    root=winreg.HKEY_LOCAL_MACHINE if hive=='HKLM32' else winreg.HKEY_CURRENT_USER
+    view=winreg.KEY_WOW64_32KEY if hive=='HKLM32' else 0
+    with winreg.OpenKey(root,WEBVIEW2_KEY,0,winreg.KEY_READ|view) as key:
+        return str(winreg.QueryValueEx(key,'pv')[0])
+
+
+def webview2_version(read=None):
+    """The installed WebView2 Evergreen runtime version, or '' when there is none.
+
+    WebView2 does not raise when it cannot start: pywebview logs one line and leaves the
+    frame empty, so from outside the program is a titled window with nothing in it. That is
+    why the check has to happen before the window is created. `read` takes a hive name, so
+    the tests answer from a dictionary instead of a registry.
+    """
+    read=read or _read_webview2
+    for hive in ('HKLM32','HKCU'):
+        try: value=read(hive)
+        except Exception: continue
+        value=str(value or '').strip()
+        if value and value!='0.0.0.0': return value
+    return ''
+
+
+def _runtime_folder():
+    """A runtime whose files are there but whose EdgeUpdate key is not.
+
+    The Evergreen runtime lands in Program Files (x86)\Microsoft\EdgeWebView\Application,
+    and a fixed-version deployment has no EdgeUpdate client at all. Refusing to open the
+    window on a machine that can draw one would be worse than the blank window, so the
+    files count as proof too.
+    """
+    for base in (os.environ.get('ProgramFiles(x86)',''),os.environ.get('ProgramFiles','')):
+        if base and (Path(base)/'Microsoft'/'EdgeWebView'/'Application').is_dir(): return True
+    return False
+
+
+def runtime_missing():
+    """True when this machine has nothing to draw the window with."""
+    return os.name=='nt' and not (webview2_version() or _runtime_folder())
+
+
+def _refuse_without_runtime():
+    """Say what is wrong in a dialog, because a window with no runtime says nothing.
+
+    The same line goes into the log: a screenshot of a dialog is not a report, and the file
+    is what a technician can send.
+    """
+    try:
+        c.DATA.mkdir(parents=True,exist_ok=True)
+        with (c.DATA/'webview.log').open('a',encoding='utf-8') as log:
+            log.write('WebView2 runtime not found: the window cannot be drawn\n')
+    except OSError:
+        pass
+    if os.name=='nt':
+        import ctypes
+        ctypes.windll.user32.MessageBoxW(None,i18n.t(MISSING_RUNTIME,file=WEBVIEW2_INSTALLER),'HD Recovery',0x30)
+
+
+def _log_pywebview():
+    """Keep the one line pywebview writes when WebView2 refuses to start.
+
+    The build has no console, so a --windowed exe drops that line on the floor and the
+    technician is left with an empty window and nothing to send.
+    """
+    try:
+        import logging
+        c.DATA.mkdir(parents=True,exist_ok=True)
+        path=str(c.DATA/'webview.log')
+        logger=logging.getLogger('pywebview')
+        if not any(getattr(handler,'baseFilename','')==path for handler in logger.handlers):
+            handler=logging.FileHandler(path,encoding='utf-8')
+            handler.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(message)s'))
+            logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+    except Exception:
+        pass
+
+
 def engine_mb():
     """The measured size of the prepared engine asset, read from the release config.
 
@@ -3209,6 +3300,10 @@ def main():
             kernel.CloseHandle(mutex)
             ctypes.windll.user32.MessageBoxW(None,i18n.t('HD Recovery уже запущен.'),'HD Recovery',0x40)
             return
+    if runtime_missing():
+        _refuse_without_runtime()
+        return
+    _log_pywebview()
     try:
         api=Studio(); html=ui_html()
         w=webview.create_window('HD Recovery',html=html,js_api=api,width=1400,height=900,min_size=(1050,720),background_color='#edf6ff')

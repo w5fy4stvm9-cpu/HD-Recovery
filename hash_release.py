@@ -14,6 +14,10 @@ def digest(path):
 # build folders rather than typed here, so a new artifact cannot be left out of
 # the checksum file by forgetting to edit this module.
 PUBLISHED = (('dist', 'HDRecovery.exe'), ('release', 'HDRecovery_Setup.exe'))
+# The offline setup only exists when this build made one, and then it is part of the release
+# like the other two: a file a technician can download without a checksum beside it is a file
+# nobody can verify.
+OPTIONAL = (('release', 'HDRecovery_Setup_Offline.exe'),)
 
 def main():
     root = Path(__file__).resolve().parent
@@ -24,6 +28,7 @@ def main():
     if sys.argv[1:]:
         raise SystemExit('Unknown arguments')
     files = [root / folder / name for folder, name in PUBLISHED]
+    files += [root / folder / name for folder, name in OPTIONAL if (root / folder / name).is_file()]
     missing = [str(p) for p in files if not p.is_file()]
     if missing:
         raise SystemExit('Nothing was built for: ' + ', '.join(missing))

@@ -156,6 +156,7 @@ class TheEnginePayload(unittest.TestCase):
         'bash': 'MSYS2 on the build machine, used only for a source build',
         'cmd': 'Windows itself, for the setup step',
         'powershell': 'Windows itself, for the driver step',
+        'MicrosoftEdgeWebView2RuntimeInstallerX64': 'named in the sentence the app shows when the WebView2 runtime is missing; the setup runs it, never the app',
     }
 
     def test_every_tool_is_named_once_and_plainly(self):

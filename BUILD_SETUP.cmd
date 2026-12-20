@@ -5,8 +5,13 @@ set "PYTHONIOENCODING=utf-8"
 cd /d "%~dp0"
 set "SETUPLOG=%CD%\build-setup.log"
 set "SETUP=%CD%\release\HDRecovery_Setup.exe"
+set "OFFLINE="
+if /i "%~1"=="/offline" set "OFFLINE=1"
+if defined OFFLINE set "SETUP=%CD%\release\HDRecovery_Setup_Offline.exe"
 echo HD Recovery 1.23.13 - Windows x64 setup build
 call "%~dp0BUILD_EXE.cmd" /batch
+if errorlevel 1 goto failed
+if defined OFFLINE call :fetchruntime
 if errorlevel 1 goto failed
 call :findcompiler
 if defined ISCC goto compile
@@ -19,7 +24,11 @@ if not defined ISCC goto failed
 echo Compiling installer with "%ISCC%"
 if exist "%SETUP%" del /q "%SETUP%"
 if exist "%SETUP%" goto failed
-"%ISCC%" "%~dp0HDRecovery.iss" >"%SETUPLOG%" 2>&1
+if defined OFFLINE (
+  "%ISCC%" /DOFFLINE "%~dp0HDRecovery.iss" >"%SETUPLOG%" 2>&1
+) else (
+  "%ISCC%" "%~dp0HDRecovery.iss" >"%SETUPLOG%" 2>&1
+)
 if errorlevel 1 goto failed
 if not exist "%SETUP%" goto failed
 "%CD%\.build-venv\Scripts\python.exe" hash_release.py
@@ -31,6 +40,20 @@ echo SETUP BUILD SUCCESS
  echo %SETUP%
 explorer.exe /select,"%SETUP%"
 pause
+exit /b 0
+:fetchruntime
+rem The offline setup carries the WebView2 Evergreen standalone installer, because a machine
+rem with no internet is exactly the machine that needs it. Downloaded once and kept, so a
+rem second build does not ask for the network again.
+set "RUNTIME=%CD%\vendor\MicrosoftEdgeWebView2RuntimeInstallerX64.exe"
+if exist "%RUNTIME%" exit /b 0
+if not exist "%CD%\vendor" mkdir "%CD%\vendor"
+echo Downloading the WebView2 Evergreen standalone installer (about 150 MB, once).
+curl.exe -L --fail --retry 3 -o "%RUNTIME%" "https://go.microsoft.com/fwlink/?linkid=2124701"
+if errorlevel 1 (
+  echo Could not download the WebView2 installer. Copy it to vendor\ by hand and run this again.
+  exit /b 1
+)
 exit /b 0
 :findcompiler
 set "ISCC="

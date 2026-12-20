@@ -15,10 +15,19 @@ Transfer: Failed preallocation due to space.
 CHECKPOINT FAILURE: install_splat (failed to install splat)
 '''
 
+def _webview_version():
+    """The renderer library's own version, for the report."""
+    try:
+        import webview
+        return str(getattr(webview,'__version__','') or '')
+    except Exception:
+        return ''
+
+
 def run_selftest(output: Path):
     report={'version':c.VERSION,'frozen':bool(getattr(__import__('sys'),'frozen',False)),'platform':os.name,'checks':{},'ok':False}
     try:
-        from app import Studio, LANGUAGES, AGREEMENT_VERSION
+        from app import Studio, LANGUAGES, AGREEMENT_VERSION, webview2_version
         s=Studio()
         # Every file the app opens at runtime is named once, in resources.py, and this walks
         # that list inside the packaged exe. A hand-written list here is exactly how
@@ -113,6 +122,11 @@ def run_selftest(output: Path):
         if os.name=='nt':
             import webview, clr_loader
             report['checks']['windows_runtime_imports']=True
+            # A green report beside a blank window is the report lying. The window is drawn
+            # by WebView2, so the runtime is part of what "this build is sound" means.
+            runtime=webview2_version()
+            report['checks']['renderer']={'webview2':runtime or 'missing','pywebview':_webview_version()}
+            c.require(bool(runtime),'WebView2 Runtime is missing: the window has nothing to draw with')
         else:report['checks']['windows_runtime_imports']='not tested (non-Windows)'
         report['ok']=True
     except Exception:

@@ -1,3 +1,19 @@
+## Unreleased
+
+- Fixed: a machine with no WebView2 runtime no longer opens a window with nothing in it. The app
+  checks for the runtime before it creates the window and says what is missing in a dialog, and
+  Setup installs the runtime from a copy beside the setup instead of offering a download page that
+  cannot load without internet. `BUILD_SETUP.cmd /offline` builds a setup that carries Microsoft's
+  Evergreen standalone installer inside it, for a machine with no internet at all.
+- Fixed: the self-test now reports the renderer, the WebView2 runtime version and the pywebview
+  version, and fails when the runtime is missing, so a green report can no longer sit beside a
+  blank window.
+- Changed: pywebview is pinned to 6.2.1. It was `>=5.4,<7`, so every build could ship a different
+  renderer with no code change between them.
+- Added: pywebview's own error line goes to `%LOCALAPPDATA%\HDRecovery\webview.log`. A windowed
+  build has no console, so that line, the only thing WebView2 says when it cannot start, was being
+  dropped.
+
 ## 1.23.13 - December 20, 2026
 
 From a phone in DFU to the Diags image, on the route he runs on his bench.
