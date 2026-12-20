@@ -438,15 +438,6 @@
       "pt": "BDID",
       "vi": "BDID"
     },
-    "Оригинальность деталей показывает сам iOS: «Настройки» → «Основные» → «Об этом устройстве» → «История деталей и обслуживания»; эта программа тот экран не читает.": {
-      "ru": "Оригинальность деталей показывает сам iOS: «Настройки» → «Основные» → «Об этом устройстве» → «История деталей и обслуживания»; эта программа тот экран не читает.",
-      "en": "iOS itself shows whether the parts are original: Settings → General → About → Parts and Service History; this program does not read that screen.",
-      "zh": "零件是否为原装由 iOS 自己显示：设置 → 通用 → 关于本机 → 零件与服务历史；本程序不读取该界面。",
-      "ar": "يعرض iOS نفسه ما إذا كانت القطع أصلية: الإعدادات ← عام ← حول ← تاريخ القطع والخدمة؛ وهذا البرنامج لا يقرأ تلك الشاشة.",
-      "es": "El propio iOS muestra si las piezas son originales: Ajustes → General → Información → Historial de piezas y servicio; este programa no lee esa pantalla.",
-      "pt": "O próprio iOS mostra se as peças são originais: Ajustes → Geral → Sobre → Histórico de peças e serviços; este programa não lê essa tela.",
-      "vi": "Chính iOS hiển thị linh kiện có phải hàng zin hay không: Cài đặt → Cài đặt chung → Giới thiệu → Lịch sử linh kiện và dịch vụ; chương trình này không đọc màn hình đó."
-    },
     "Телефон не сообщил серийные номера этих деталей: {parts}.": {
       "ru": "Телефон не сообщил серийные номера этих деталей: {parts}.",
       "en": "The phone did not report serial numbers for these parts: {parts}.",
@@ -11872,14 +11863,6 @@
       "es": "Ciclos de batería",
       "pt": "Ciclos da bateria",
       "vi": "Số chu kỳ pin"
-    },
-    "Часть полей телефон не сообщил: они показаны прочерком.": {
-      "en": "The phone did not report some fields: they are shown as a dash.",
-      "zh": "手机未报告部分字段：以短横线显示。",
-      "ar": "لم يبلّغ الهاتف عن بعض الحقول: تُعرض بشرطة.",
-      "es": "El teléfono no informó algunos campos: se muestran con una raya.",
-      "pt": "O telefone não comunicou alguns campos: são mostrados com um traço.",
-      "vi": "Điện thoại không báo một số trường: chúng được hiển thị bằng dấu gạch."
     },
     "Телефон не доверяет этому компьютеру. Разблокируйте его и нажмите «Доверять» в запросе на экране.": {
       "en": "The phone has not trusted this computer. Unlock it and press \"Trust\" in the prompt on its screen.",
