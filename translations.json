@@ -22993,6 +22993,126 @@
       "es": "El teléfono no entró en Recovery. Revisa el cable y vuelve a intentarlo.",
       "pt": "O telefone não entrou no Recovery. Verifique o cabo e tente de novo.",
       "vi": "Điện thoại không vào được Recovery. Kiểm tra cáp và thử lại."
+    },
+    "NAND по корпусу": {
+      "en": "NAND by package",
+      "zh": "按封装查看 NAND",
+      "ar": "NAND حسب العلبة",
+      "es": "NAND por encapsulado",
+      "pt": "NAND por encapsulamento",
+      "vi": "NAND theo vỏ chip"
+    },
+    "Корпус чипа: нажмите на корпус, и таблица покажет строки из файла, в которых он указан.": {
+      "en": "The chip package: press one and the table shows the rows in the file that carry it.",
+      "zh": "芯片封装：点一个封装，表格显示文件里带这个封装的行。",
+      "ar": "علبة الشريحة: اضغط على العلبة، والجدول يعرض سطور الملف اللي فيها العلبة دي.",
+      "es": "El encapsulado del chip: pulse uno y la tabla muestra las filas del archivo que lo llevan.",
+      "pt": "O encapsulamento do chip: toque um e a tabela mostra as linhas do arquivo que o trazem.",
+      "vi": "Vỏ chip: bấm một loại, bảng hiện các dòng trong tệp có vỏ đó."
+    },
+    "Загружаем таблицу корпусов.": {
+      "en": "Loading the package table.",
+      "zh": "正在加载封装表。",
+      "ar": "بنجيب جدول العللبات.",
+      "es": "Cargando la tabla de encapsulados.",
+      "pt": "Carregando a tabela de encapsulamentos.",
+      "vi": "Đang tải bảng vỏ chip."
+    },
+    "Строк: {n}": {
+      "en": "Rows: {n}",
+      "zh": "行数：{n}",
+      "ar": "عدد السطور: {n}",
+      "es": "Filas: {n}",
+      "pt": "Linhas: {n}",
+      "vi": "Số dòng: {n}"
+    },
+    "√ поддерживается, × не поддерживается, · в файле не указано": {
+      "en": "√ supported, × not supported, · not stated in the file",
+      "zh": "√ 支持，× 不支持，· 文件里没有写",
+      "ar": "√ مدعوم، × غير مدعوم، · غير مذكور في الملف",
+      "es": "√ compatible, × no compatible, · no consta en el archivo",
+      "pt": "√ suportado, × não suportado, · não consta no arquivo",
+      "vi": "√ được hỗ trợ, × không hỗ trợ, · tệp không ghi"
+    },
+    "Чтение и запись указаны отдельно; форматирование в файле не указано.": {
+      "en": "Read and write are stated separately; formatting is not stated in the file.",
+      "zh": "读和写分开写；文件里没有写格式化。",
+      "ar": "القراءة والكتابة مذكورين كل واحد لوحده، والتهيئة مش مذكورة في الملف.",
+      "es": "Lectura y escritura constan por separado; el formateo no consta en el archivo.",
+      "pt": "Leitura e escrita constam em separado; a formatação não consta no arquivo.",
+      "vi": "Đọc và ghi ghi riêng; định dạng không có trong tệp."
+    },
+    "Порядок знаков в столбце модели: чтение · запись · форматирование. Точка значит, что в файле это не указано, и это не то же самое, что «не поддерживается».": {
+      "en": "The three marks in a model column are read, write and format. A dot means the file does not state it, which is not the same as not supported.",
+      "zh": "型号列里的三个符号依次是读、写、格式化。点表示文件没有写，和不支持不是一回事。",
+      "ar": "التلات علامات في عمود الطراز: قراءة · كتابة · تهيئة. والنقطة معناها إن الملف ما ذكرش، وده مش زي «غير مدعوم».",
+      "es": "Las tres marcas de una columna son lectura, escritura y formateo. Un punto significa que el archivo no lo dice, y eso no es lo mismo que no compatible.",
+      "pt": "As três marcas de uma coluna são leitura, escrita e formatação. Um ponto significa que o arquivo não diz, e isso não é o mesmo que não suportado.",
+      "vi": "Ba dấu trong cột là đọc, ghi, định dạng. Dấu chấm nghĩa là tệp không ghi, không giống với không hỗ trợ."
+    },
+    "Кристалл": {
+      "en": "Die",
+      "zh": "晶粒",
+      "ar": "الشريحة (die)",
+      "es": "Pastilla",
+      "pt": "Die",
+      "vi": "Chip nhớ"
+    },
+    "Совместимые модели": {
+      "en": "Compatible models",
+      "zh": "兼容机型",
+      "ar": "الطرازات المتوافقة",
+      "es": "Modelos compatibles",
+      "pt": "Modelos compatíveis",
+      "vi": "Máy tương thích"
+    },
+    "Файл таблицы корпусов NAND отсутствует в этой установке или не читается: {path}. Переустановите программу официальным установщиком.": {
+      "en": "The NAND package table is missing from this installation or unreadable: {path}. Reinstall the program with the official installer.",
+      "zh": "本次安装里没有 NAND 封装表，或读不出来：{path}。请用官方安装程序重新安装。",
+      "ar": "جدول عللبات NAND مش موجود في التنصيبة دي أو مش مقروء: {path}. ثبّت البرنامج تاني بالمنصّب الرسمي.",
+      "es": "La tabla de encapsulados NAND falta en esta instalación o no se puede leer: {path}. Reinstale el programa con el instalador oficial.",
+      "pt": "A tabela de encapsulamentos NAND está ausente nesta instalação ou ilegível: {path}. Reinstale o programa com o instalador oficial.",
+      "vi": "Bảng vỏ chip NAND không có trong bản cài này hoặc không đọc được: {path}. Cài lại bằng bộ cài chính thức."
+    },
+    "SK hynix": {
+      "en": "SK hynix",
+      "zh": "SK hynix",
+      "ar": "SK hynix",
+      "es": "SK hynix",
+      "pt": "SK hynix",
+      "vi": "SK hynix"
+    },
+    "Toshiba / Kioxia": {
+      "en": "Toshiba / Kioxia",
+      "zh": "Toshiba / Kioxia",
+      "ar": "Toshiba / Kioxia",
+      "es": "Toshiba / Kioxia",
+      "pt": "Toshiba / Kioxia",
+      "vi": "Toshiba / Kioxia"
+    },
+    "SanDisk / WD": {
+      "en": "SanDisk / WD",
+      "zh": "SanDisk / WD",
+      "ar": "SanDisk / WD",
+      "es": "SanDisk / WD",
+      "pt": "SanDisk / WD",
+      "vi": "SanDisk / WD"
+    },
+    "Samsung": {
+      "en": "Samsung",
+      "zh": "Samsung",
+      "ar": "Samsung",
+      "es": "Samsung",
+      "pt": "Samsung",
+      "vi": "Samsung"
+    },
+    "Yangtze": {
+      "en": "Yangtze",
+      "zh": "Yangtze",
+      "ar": "Yangtze",
+      "es": "Yangtze",
+      "pt": "Yangtze",
+      "vi": "Yangtze"
     }
   }
 }

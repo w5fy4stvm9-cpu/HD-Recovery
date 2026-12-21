@@ -6,6 +6,7 @@ from dataclasses import asdict
 import core as c
 import nand
 import nandmatrix
+import nandpackages
 import servicewatch
 import selfupdate
 import extensions as x
@@ -2904,6 +2905,15 @@ class Studio:
             return {'status': 'unavailable', 'items': [],
                     'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
         return {'status': 'ok', 'items': nand.suggest(text, limit)}
+
+    def nand_packages(self):
+        """His IPhone_Disk workbook, grouped by package: the four buttons on the NAND page.
+
+        Read only and offline, from the table generated out of the workbook he sent. A
+        package string belongs to its base (BGA110-S5E is a BGA110 row), and the rows that
+        belong to none of the four buttons are counted rather than dropped.
+        """
+        return nandpackages.payload()
 
     def nand_matrix(self):
         """The NAND_Query table: every chip his sheet holds, per model family.
