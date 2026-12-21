@@ -1,3 +1,23 @@
+## 1.23.22 - December 21, 2026
+
+The SysCfg map has its own page, and the NAND buttons carry no numbers.
+
+- New: SysCfg_Component_Map, a reference page beside Purple (Diags). The twenty SysCfg keys with
+  what each means, its type, the UI field it corresponds to, how strong the evidence is and the
+  caveat that goes with it. It prints no value beside a key, because this program has not read
+  one, and the page says so rather than leaving an empty column to be misread. LCM#, whose type
+  the workbook marks uncertain, stays marked uncertain.
+- The page states the boundary the workbook states and no more: the map covers the devices that
+  support Purple/Diags mode, the boot evidence in the file is one device (iPhone12,1 on CPID
+  8030), and the file says the boot image is not generalised. It prints no support list the file
+  does not carry.
+- Changed: the four package buttons on the NAND page read BGA60, BGA70, BGA110 and BGA315 with
+  no count beside them; the row count stays in the line above the table.
+- Fixed: the NAND legend said the three marks were in the model column; they are in the device
+  columns, and it says so in both languages.
+- Fixed: the SysCfg card repeated the page heading and its subtitle; it starts with the boundary
+  line now.
+
 ## 1.23.21 - December 21, 2026
 
 The NAND page shows his workbook by package, from the copy he signed off.
