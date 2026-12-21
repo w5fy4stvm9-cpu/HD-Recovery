@@ -71,6 +71,16 @@ class RenderSurvivesAHole(unittest.TestCase):
                 empty.append(page)
         self.assertEqual(empty, [], 'pages that painted nothing against a state with holes')
 
+    def test_a_throw_inside_the_paint_pass_is_named_in_the_log(self):
+        # The pass over the sections is one run of statements between the renderers; a throw in it
+        # used to stop the rest silently. It runs through the same guard, so it is named too.
+        logged = self.p.evaluate(
+            "()=>{window.watchMode=()=>{throw new Error('boom inline')};"
+            "render({});return Array.from(document.querySelectorAll('.log div')).map(e=>e.textContent)"
+            ".filter(t=>t.indexOf('render paint')>=0)}")
+        self.assertTrue(logged, 'a throw in the paint pass is not named in the log')
+        self.assertIn('boom inline', logged[0])
+
     def test_a_renderer_that_throws_is_named_in_the_log(self):
         # A state that makes one renderer fail: the guard must name it and the page must survive.
         logged = self.p.evaluate(
