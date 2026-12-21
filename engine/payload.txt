@@ -20,6 +20,10 @@
 idevicerestore
 irecovery
 iboot_console
+# The phone's wallpaper: built by build_engine.sh against the same libimobiledevice. Optional
+# on purpose - an engine from before this feature still runs every other page, and the card
+# keeps its plain outline instead of calling the engine broken.
+?wallpaper_fetch
 ideviceinfo
 idevice_id
 idevicecrashreport

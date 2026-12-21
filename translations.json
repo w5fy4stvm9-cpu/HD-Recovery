@@ -22903,6 +22903,78 @@
       "es": "«Detener» cierra el puerto y deja de escuchar: la placa sigue funcionando hasta el final. Después de Done! un segundo intento necesita reiniciar la placa o volver a conectarla.",
       "pt": "«Parar» fecha a porta e para de ouvir: a placa continua até ao fim. Depois de Done! uma segunda tentativa exige reiniciar a placa ou voltar a ligá-la.",
       "vi": "«Dừng» đóng cổng và ngừng lắng nghe: bo mạch vẫn chạy đến hết. Sau Done! muốn thử lại phải khởi động lại bo mạch hoặc rút ra cắm lại."
+    },
+    "Инструмент обоев не установлен: движок старше этой возможности. Подготовьте движок заново.": {
+      "en": "No wallpaper tool: this engine is older than the feature. Prepare the engine again.",
+      "zh": "没有壁纸工具：这个引擎早于此功能。请重新准备引擎。",
+      "ar": "أداة الخلفية غير موجودة: المحرك أقدم من هذه الميزة. جهّز المحرك من جديد.",
+      "es": "No hay herramienta de fondo: este motor es anterior a la función. Prepara el motor otra vez.",
+      "pt": "Não há ferramenta de papel de parede: este motor é anterior ao recurso. Prepare o motor de novo.",
+      "vi": "Không có công cụ hình nền: bộ máy này cũ hơn tính năng. Hãy chuẩn bị lại bộ máy.",
+      "ru": "Инструмент обоев не установлен: движок старше этой возможности. Подготовьте движок заново."
+    },
+    "Обоев нет: телефон не ответил в обычном режиме.": {
+      "en": "No wallpaper: the phone did not answer in normal mode.",
+      "zh": "没有壁纸：手机没有以普通模式应答。",
+      "ar": "لا توجد خلفية: الهاتف لم يستجب في الوضع العادي.",
+      "es": "Sin fondo: el teléfono no respondió en modo normal.",
+      "pt": "Sem papel de parede: o telefone não respondeu no modo normal.",
+      "vi": "Không có hình nền: điện thoại không trả lời ở chế độ thường.",
+      "ru": "Обоев нет: телефон не ответил в обычном режиме."
+    },
+    "Обоев нет: телефон заблокирован или не доверяет этому компьютеру.": {
+      "en": "No wallpaper: the phone is locked or does not trust this computer.",
+      "zh": "没有壁纸：手机已锁定，或不信任这台电脑。",
+      "ar": "لا توجد خلفية: الهاتف مقفل أو لا يثق بهذا الحاسوب.",
+      "es": "Sin fondo: el teléfono está bloqueado o no confía en este ordenador.",
+      "pt": "Sem papel de parede: o telefone está bloqueado ou não confia neste computador.",
+      "vi": "Không có hình nền: điện thoại đang khóa hoặc không tin máy tính này.",
+      "ru": "Обоев нет: телефон заблокирован или не доверяет этому компьютеру."
+    },
+    "Обоев нет: в этом режиме у телефона нет SpringBoard.": {
+      "en": "No wallpaper: the phone has no SpringBoard in this mode.",
+      "zh": "没有壁纸：手机在此模式下没有 SpringBoard。",
+      "ar": "لا توجد خلفية: لا يوجد SpringBoard على الهاتف في هذا الوضع.",
+      "es": "Sin fondo: el teléfono no tiene SpringBoard en este modo.",
+      "pt": "Sem papel de parede: o telefone não tem SpringBoard neste modo.",
+      "vi": "Không có hình nền: ở chế độ này điện thoại không có SpringBoard.",
+      "ru": "Обоев нет: в этом режиме у телефона нет SpringBoard."
+    },
+    "Обоев нет: телефон ответил, но картинки в ответе не было.": {
+      "en": "No wallpaper: the phone answered, but the answer carried no image.",
+      "zh": "没有壁纸：手机应答了，但回应里没有图片。",
+      "ar": "لا توجد خلفية: الهاتف ردّ، لكن الرد لم يحمل صورة.",
+      "es": "Sin fondo: el teléfono respondió, pero la respuesta no traía imagen.",
+      "pt": "Sem papel de parede: o telefone respondeu, mas a resposta não trouxe imagem.",
+      "vi": "Không có hình nền: điện thoại có trả lời nhưng không kèm ảnh.",
+      "ru": "Обоев нет: телефон ответил, но картинки в ответе не было."
+    },
+    "Обоев нет: файл не записался.": {
+      "en": "No wallpaper: the file was not written.",
+      "zh": "没有壁纸：文件没有写入。",
+      "ar": "لا توجد خلفية: لم يُكتب الملف.",
+      "es": "Sin fondo: el archivo no se escribió.",
+      "pt": "Sem papel de parede: o arquivo não foi escrito.",
+      "vi": "Không có hình nền: tệp không ghi được.",
+      "ru": "Обоев нет: файл не записался."
+    },
+    "Обоев нет: инструмент вызван неправильно.": {
+      "en": "No wallpaper: the tool was called wrongly.",
+      "zh": "没有壁纸：工具调用参数有误。",
+      "ar": "لا توجد خلفية: نُودي على الأداة بمعاملات خاطئة.",
+      "es": "Sin fondo: la herramienta se llamó mal.",
+      "pt": "Sem papel de parede: a ferramenta foi chamada de forma errada.",
+      "vi": "Không có hình nền: công cụ được gọi sai.",
+      "ru": "Обоев нет: инструмент вызван неправильно."
+    },
+    "Обоев нет: инструмент завершился с ошибкой.": {
+      "en": "No wallpaper: the tool ended with an error.",
+      "zh": "没有壁纸：工具以错误结束。",
+      "ar": "لا توجد خلفية: انتهت الأداة بخطأ.",
+      "es": "Sin fondo: la herramienta terminó con un error.",
+      "pt": "Sem papel de parede: a ferramenta terminou com erro.",
+      "vi": "Không có hình nền: công cụ kết thúc với lỗi.",
+      "ru": "Обоев нет: инструмент завершился с ошибкой."
     }
   }
 }

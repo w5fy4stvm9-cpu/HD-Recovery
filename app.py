@@ -41,6 +41,7 @@ import benchrecord
 import egyptreg
 import matrix_readings
 import arduino_a5
+import wallpaper
 import displayrecord
 import camerarecord
 import audiorecord
@@ -330,6 +331,8 @@ class Studio:
         # here, the same way the engine payload does, so the page can draw a bar from state.
         self._update_progress=None;self._update_result=None;self._update_running=False;self._update_thread=None
         self._arduino=None;self._arduino_stop=False
+        # The phone's wallpaper, once per connection: the picture, and the last reason it had none.
+        self._wallpaper={};self._wallpaper_reason=''
         # Purple mode: the folder he chose, what it holds, the board he picked, the last read
         # of the phone, and the run. Kept apart from _arduino because the two rigs are
         # different routes to different modes and must never share a state machine.
@@ -1927,6 +1930,37 @@ class Studio:
             return radiosrecord.record(self._paths['engine'])
         except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
             return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def wallpaper_card(self):
+        """The connected phone's own wallpaper, or nothing at all.
+
+        Nothing here is said on the card: it either has the picture or it keeps the outline it
+        always had. The reason goes to the log, once per change, which is where an explanation
+        belongs. The answer is cached per phone so a repaint does not ask the phone again, and
+        a phone that is not in normal mode is not asked at all.
+        """
+        with self._lock:
+            root = self._paths['engine']
+            cached = self._wallpaper
+        if cached and cached.get('state') == 'ok':
+            return {'state': 'ok', 'file': cached['file'], 'bytes': cached.get('bytes', 0)}
+        try:
+            udid = x.normal_id(root)
+        except Exception:  # noqa: BLE001 - no phone in normal mode is not a fault to report
+            return {'state': 'none'}
+        card = wallpaper.card(root, udid, c.DATA)
+        reason = card.get('reason') or ''
+        with self._lock:
+            changed = reason != self._wallpaper_reason
+            self._wallpaper_reason = reason
+            if card.get('state') == 'ok':
+                self._wallpaper = card
+        if card.get('state') != 'ok':
+            key = wallpaper.REASONS.get(reason)
+            if key and changed:
+                self._write(key, 'info' if reason in ('no-tool', 'no-device') else 'warn')
+            return {'state': 'none'}
+        return {'state': 'ok', 'file': card['file'], 'bytes': card.get('bytes', 0)}
 
     def arduino_ports(self):
         """The COM ports this machine has, and the five models the sketch knows.

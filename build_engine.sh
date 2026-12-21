@@ -75,6 +75,28 @@ gcc -O2 $IR_CFLAGS -o "$PREFIX/bin/iboot_console.exe" "$SCRIPT_DIR/tools/iboot_c
 [ -f "$PREFIX/bin/iboot_console.exe" ] || { echo 'FAILED: iboot_console.exe is missing'; exit 1; }
 echo '--- iboot_console built'
 
+# The phone's own wallpaper, asked of SpringBoard itself. No CLI in the set asks for it, so
+# the app had no way to show a customer's screen; this is the same shape as iboot_console: our
+# own small tool, linked against the libimobiledevice this script just built, spawned by the
+# app. A failure here is fatal for the same reason: a card that promises a wallpaper and has
+# no tool behind it is worse than a card that never had one.
+echo '=== BUILD wallpaper_fetch ==='
+IMD_CFLAGS=$(pkg-config --cflags libimobiledevice-1.0 2>/dev/null || true)
+IMD_LIBS=$(pkg-config --libs libimobiledevice-1.0 2>/dev/null || true)
+PLIST_CFLAGS=$(pkg-config --cflags libplist-2.0 2>/dev/null || true)
+PLIST_LIBS=$(pkg-config --libs libplist-2.0 2>/dev/null || true)
+[ -n "$IMD_CFLAGS" ] || IMD_CFLAGS="-I$PREFIX/include"
+[ -n "$IMD_LIBS" ] || IMD_LIBS="-L$PREFIX/lib -limobiledevice-1.0"
+[ -n "$PLIST_CFLAGS" ] || PLIST_CFLAGS="-I$PREFIX/include"
+[ -n "$PLIST_LIBS" ] || PLIST_LIBS="-L$PREFIX/lib -lplist-2.0"
+echo "--- wallpaper cflags: $IMD_CFLAGS $PLIST_CFLAGS"
+echo "--- wallpaper libs: $IMD_LIBS $PLIST_LIBS"
+[ -f "$PREFIX/include/libimobiledevice/property_list_service.h" ] || { echo 'FAILED: property_list_service.h was not installed'; exit 1; }
+gcc -O2 $IMD_CFLAGS $PLIST_CFLAGS -o "$PREFIX/bin/wallpaper_fetch.exe" "$SCRIPT_DIR/tools/wallpaper_fetch.c" $IMD_LIBS $PLIST_LIBS \
+  || { echo 'FAILED: wallpaper_fetch did not build'; exit 1; }
+[ -f "$PREFIX/bin/wallpaper_fetch.exe" ] || { echo 'FAILED: wallpaper_fetch.exe is missing'; exit 1; }
+echo '--- wallpaper_fetch built'
+
 # Optional tool for the Apps page: per-app disk usage through installation_proxy.
 # The restore engine is complete without it, so a failure here is reported and
 # not fatal: the app then says the tool is missing instead of losing the engine.
