@@ -1487,7 +1487,7 @@
     "Копирование не удаляет журналы с телефона. Анализ даёт гипотезы, а не диагноз компонента.": {
       "en": "Copying keeps device logs. Analysis suggests hypotheses, not a component diagnosis.",
       "zh": "复制保留设备日志。分析仅提供可能原因。",
-      "ar": "النسخ يبقي سجلات الجهاز. التحليل يقدم احتمالات لا تشخيصًا للمكونات.",
+      "ar": "النسخ ما بيحذفش سجلات الجهاز. التحليل يقدم احتمالات لا تشخيصًا للمكونات.",
       "es": "Copiar no borra los registros del teléfono. El análisis da hipótesis, no un diagnóstico del componente.",
       "pt": "Copiar não apaga os registros do telefone. A análise dá hipóteses, não um diagnóstico do componente.",
       "vi": "Sao chép không xóa nhật ký trên điện thoại. Phân tích đưa ra giả thuyết, không phải chẩn đoán linh kiện."
@@ -17312,7 +17312,7 @@
       "ru": "Только чтение. Здесь почти всё — честные пропуски: адреса Wi-Fi и Bluetooth, состояние модема и SIM читаются по ключам lockdown, данные Wi-Fi — сырые пары из диагностического реле. Сотовый сигнал и GPS-фиксацию с компьютера не измерить: полевой тест — это код в наборе на самом телефоне, а сервис разработчика умеет только подставить фиктивное местоположение, то есть обратное чтению.",
       "en": "Read only. This card is mostly honest absences: the Wi-Fi and Bluetooth addresses, the modem and SIM state are read from lockdown keys, and the Wi-Fi data is the raw pairs the diagnostics relay answered. Cellular signal and a GPS fix cannot be measured from a computer: the field test is a dialer code on the phone itself, and the developer service can only set a simulated location, which is the opposite of reading.",
       "zh": "只读。这张卡片大部分是如实的空缺：Wi-Fi 与蓝牙地址、调制解调器与 SIM 状态来自 lockdown 键，Wi-Fi 数据是诊断中继返回的原始键值对。蜂窝信号与 GPS 定位无法从电脑测量：现场测试是手机拨号盘上的代码，开发者服务只能设置模拟位置，这与读取正好相反。",
-      "ar": "قراءة بس. الكارت ده أغلبه غياب أمين: عناوين Wi-Fi وBluetooth وحالة المودم وشريحة SIM بتتقرا من مفاتيح lockdown، وبيانات Wi-Fi هي أزواج خام من ريل التشخيص. إشارة الشبكة وثبات GPS ما بيتقاسوش من الكمبيوتر: الاختبار الميداني كود في لوحة الأرقام على التليفون نفسه، وخدمة المطوّر بتقدر تحطّ موقع وهمي بس، وده عكس القراءة.",
+      "ar": "قراءة بس. الكارت ده أغلبه حقول مش موجودة على الكابل: عناوين Wi-Fi وBluetooth وحالة المودم وشريحة SIM بتتقرا من مفاتيح lockdown، وبيانات Wi-Fi هي أزواج خام من ريل التشخيص. إشارة الشبكة وثبات GPS ما بيتقاسوش من الكمبيوتر: الاختبار الميداني كود في لوحة الأرقام على التليفون نفسه، وخدمة المطوّر بتقدر تحطّ موقع وهمي بس، وده عكس القراءة.",
       "es": "Solo lectura. Esta tarjeta es casi toda ausencias honestas: las direcciones Wi-Fi y Bluetooth y el estado del módem y de la SIM se leen de claves lockdown, y los datos Wi-Fi son los pares crudos que respondió el relé de diagnóstico. La señal celular y el fix de GPS no se pueden medir desde un ordenador: el test de campo es un código de marcación en el propio teléfono, y el servicio de desarrollador solo puede fijar una ubicación simulada, que es lo contrario de leer.",
       "pt": "Só leitura. Este cartão é quase todo ausências honestas: os endereços Wi-Fi e Bluetooth e o estado do modem e do SIM vêm de chaves lockdown, e os dados Wi-Fi são os pares crus que o relay de diagnóstico respondeu. O sinal celular e a fixação GPS não se medem a partir de um computador: o teste de campo é um código de marcação no próprio telefone, e o serviço de programador só consegue definir uma localização simulada, que é o contrário de ler.",
       "vi": "Chỉ đọc. Thẻ này phần lớn là những khoảng trống trung thực: địa chỉ Wi-Fi và Bluetooth, trạng thái modem và SIM đọc từ các khóa lockdown, còn dữ liệu Wi-Fi là các cặp thô do relay chẩn đoán trả về. Sóng di động và điểm GPS không đo được từ máy tính: bài kiểm tra hiện trường là một mã bấm trên chính điện thoại, còn dịch vụ nhà phát triển chỉ đặt được vị trí giả lập, tức là ngược với việc đọc."
@@ -17618,7 +17618,7 @@
       "ru": "Две строки — только наличие узла, три строки компьютер не может сделать ни в одном режиме",
       "en": "Two rows are node presence only; three rows a computer cannot produce in any mode",
       "zh": "其中两行只是节点存在，三行在任何模式下电脑都无法完成",
-      "ar": "سطرين وجود عقدة بس، وتلات سطور الكمبيوتر ما يقدرش يعملها في أي وضع",
+      "ar": "سطرين بيقولوا إن العقدة موجودة وبس، وتلات سطور الكمبيوتر ما يقدرش يعملها في أي وضع",
       "es": "Dos filas son solo presencia de nodo; tres filas no las puede producir un ordenador en ningún modo",
       "pt": "Duas linhas são apenas presença de nó; três linhas um computador não consegue produzir em nenhum modo",
       "vi": "Hai dòng chỉ là sự tồn tại của node; ba dòng máy tính không làm được ở bất kỳ chế độ nào"
@@ -19886,7 +19886,7 @@
       "ru": "Здесь появится результат. Ничего ещё не запускалось.",
       "en": "The result appears here. Nothing has been run yet.",
       "zh": "结果显示在这里。还没有运行任何操作。",
-      "ar": "النتيجة هتظهر هنا. لسه مفيش حاجة اتشغّلت.",
+      "ar": "النتيجة تظهر هنا. لم يُشغَّل شيء بعد.",
       "es": "El resultado aparece aquí. Todavía no se ha ejecutado nada.",
       "pt": "O resultado aparece aqui. Ainda não foi executado nada.",
       "vi": "Kết quả sẽ hiện ở đây. Chưa chạy gì cả."
