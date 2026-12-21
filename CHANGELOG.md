@@ -1,3 +1,25 @@
+## 1.23.19 - December 21, 2026
+
+The NAND page shows his workbook by package.
+
+- New: four buttons on the NAND page - BGA60, BGA70, BGA110, BGA315 - and pressing one shows the
+  rows in his IPhone_Disk workbook that carry that package: model, manufacturer, capacity, die
+  mark, the package as written, the NAND ID where the row has one, the twenty generation columns,
+  and the compatible-models string after them. The buttons carry their counts: 66, 39, 161 and 123.
+- The table is generated from the workbook itself by tools/build_nand_packages.py, and the
+  workbook ships beside it so the table can be rebuilt and checked. A package string belongs to
+  its base: BGA110-S4E, BGA110-S5E and BGA110-S5E(Thick) are BGA110 rows, BGA315-S5E and
+  BGA315-S6E are BGA315. The two BGA52 rows and the two rows with no package belong to none of
+  the four buttons and are counted, not dropped: 389 of 393 rows are under a button.
+- Three states stay three: √ supported, × not supported, and · for a cell the workbook leaves
+  empty. An empty cell never becomes ×, and a row with no NAND ID shows a dash instead of one.
+- The Chinese manufacturer names never reach the page: the row carries a key and the catalogue
+  holds the name in every language.
+- This build also carries 1.23.18: the details panel taking the whole page, the value sitting
+  beside its label, the ECID hex under its decimal in Arabic, the details page as a report table,
+  EID and SEID gone because no source provides them, the customer wallpaper, the Recovery exit
+  button, the startup language fix and the Updates page fix.
+
 ## 1.23.18 - December 21, 2026
 
 The details panel takes the page, and a value sits with its label.
