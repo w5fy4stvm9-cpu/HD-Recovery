@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import tss
 from i18n import t, said
 
-VERSION='1.23.17'
+VERSION='1.23.18'
 # The one place the official release repository is written down. Everything that builds a
 # release URL or checks a checksum file reads it from here, so a second copy cannot drift.
 OFFICIAL_REPO='w5fy4stvm9-cpu/HD-Recovery'

@@ -1,3 +1,24 @@
+## 1.23.18 - December 21, 2026
+
+The details panel takes the page, and a value sits with its label.
+
+- Fixed: the details panel sat in the narrow column and left an empty band down one side, which
+  reads as a page that failed to lay out. An open details or diagnostics panel now spans the whole
+  width between the nav and the window edge, in either direction, and the cards from the side
+  column become a row beneath it.
+- Fixed: the value column started at the far edge of the row. The label column is a fixed 210px -
+  the longest label the page has - and the value begins immediately after it, so label and value
+  read as one line and the rest of the width is space at the end of the row. The copy control sits
+  beside the value it copies instead of in a column of its own.
+- Fixed: the ECID's hex line was a block-level left-to-right run inside a right-to-left row, so in
+  Arabic it landed on the opposite edge from its decimal. It now hangs under the value at zero
+  offset in both languages.
+- This build carries everything in 1.23.17 as well: the details page as a report table of four
+  named groups, a value cell that holds a value or a dash and never a sentence, EID and SEID gone
+  because no source this program reads provides them, the customer's own wallpaper read from
+  SpringBoard, the Recovery exit button with lighter card buttons, the startup boxes speaking the
+  chosen language, the Updates page opening with content, and the sidebar line removed.
+
 ## 1.23.17 - December 21, 2026
 
 The details page reads as a report, and the card does more of the work.
