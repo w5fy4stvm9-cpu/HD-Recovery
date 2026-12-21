@@ -21275,6 +21275,15 @@
       "pt": "As imagens são assinadas pela Apple, por isso este passo não precisa de um exploit à parte.",
       "vi": "Các ảnh được Apple ký, nên bước này không cần một exploit riêng."
     },
+    "Устройство и платы": {
+      "ru": "Устройство и платы",
+      "en": "Device and boards",
+      "zh": "设备与主板",
+      "ar": "الجهاز واللوحات",
+      "es": "Dispositivo y placas",
+      "pt": "Dispositivo e placas",
+      "vi": "Thiết bị và bo mạch"
+    },
     "Строка для клиента": {
       "ru": "Строка для клиента",
       "en": "Line for the customer",
