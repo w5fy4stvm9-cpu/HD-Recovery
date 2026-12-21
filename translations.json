@@ -22903,6 +22903,15 @@
       "pt": "Faça os testes na tela do telefone: o telefone verifica sozinho tela, toque, câmera, som e vibração e mostra o resultado.",
       "vi": "Chạy bài kiểm tra trên màn hình điện thoại: máy tự kiểm tra màn hình, cảm ứng, camera, âm thanh và rung rồi hiện kết quả.",
       "ru": "Запустите тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог."
+    },
+    "«Остановить» закрывает порт и перестаёт слушать: плата при этом работает до конца. После Done! вторая попытка — только после сброса платы или её переподключения.": {
+      "ru": "«Остановить» закрывает порт и перестаёт слушать: плата при этом работает до конца. После Done! вторая попытка — только после сброса платы или её переподключения.",
+      "en": "Stop closes the port and stops listening: the board keeps running to the end. After Done! a second attempt needs the board reset or plugged back in.",
+      "zh": "「停止」关闭端口并停止监听：开发板仍会运行到结束。出现 Done! 之后再试一次，需要复位开发板或重新插拔。",
+      "ar": "«وقّف» يغلق المنفذ ويتوقف عن الاستماع: اللوحة مع ذلك تكمل حتى النهاية. وبعد Done! لا بد للمحاولة الثانية من إعادة تشغيل اللوحة أو فصلها وتوصيلها من جديد.",
+      "es": "«Detener» cierra el puerto y deja de escuchar: la placa sigue funcionando hasta el final. Después de Done! un segundo intento necesita reiniciar la placa o volver a conectarla.",
+      "pt": "«Parar» fecha a porta e para de ouvir: a placa continua até ao fim. Depois de Done! uma segunda tentativa exige reiniciar a placa ou voltar a ligá-la.",
+      "vi": "«Dừng» đóng cổng và ngừng lắng nghe: bo mạch vẫn chạy đến hết. Sau Done! muốn thử lại phải khởi động lại bo mạch hoặc rút ra cắm lại."
     }
   }
 }
