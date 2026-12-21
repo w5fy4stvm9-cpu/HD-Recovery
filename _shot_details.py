@@ -57,7 +57,7 @@ for code in ('ar', 'ru'):
             over = page.evaluate("()=>{const bad=[];for(const el of document.querySelectorAll('[data-details-panel] *'))"
                                  "{const r=el.getBoundingClientRect();if(r.width>0&&r.right>window.innerWidth+1)"
                                  "bad.push((el.className||el.tagName)+':'+Math.round(r.right))}return bad.slice(0,5)}")
-            rows = page.evaluate("()=>Array.from(document.querySelectorAll('[data-details-body] .fact'))"
+            rows = page.evaluate("()=>Array.from(document.querySelectorAll('[data-details-body] .idrow'))"
                                  ".map(f=>f.innerText.replace(/\\s+/g,' ').trim())")
             print(code, tag, 'overflow:', over)
             for row in rows:

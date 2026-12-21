@@ -19977,6 +19977,33 @@
       "pt": "Modelo de hardware",
       "vi": "Mẫu phần cứng"
     },
+    "Радио и сеть": {
+      "ru": "Радио и сеть",
+      "en": "Radio and network",
+      "zh": "射频与网络",
+      "ar": "الراديو والشبكة",
+      "es": "Radio y red",
+      "pt": "Rádio e rede",
+      "vi": "Vô tuyến và mạng"
+    },
+    "Активация и регион": {
+      "ru": "Активация и регион",
+      "en": "Activation and region",
+      "zh": "激活与地区",
+      "ar": "التفعيل والمنطقة",
+      "es": "Activación y región",
+      "pt": "Ativação e região",
+      "vi": "Kích hoạt và khu vực"
+    },
+    "Оборудование и память": {
+      "ru": "Оборудование и память",
+      "en": "Hardware and storage",
+      "zh": "硬件与存储",
+      "ar": "العتاد والتخزين",
+      "es": "Hardware y almacenamiento",
+      "pt": "Hardware e armazenamento",
+      "vi": "Phần cứng và bộ nhớ"
+    },
     "Защищено паролем": {
       "en": "Password protected",
       "zh": "密码保护",

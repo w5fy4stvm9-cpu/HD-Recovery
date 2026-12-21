@@ -421,7 +421,7 @@ with sync_playwright() as pw:
     # the pill names the mode, and the pull button is never a dead control that says
     # nothing. A booted phone is the only kind this card is for, so it is the case tested.
     # A theme is only done when no text sits on its own colour. This walks every visible
-    # text node on the three pages a technician lives on, in both themes, and compares the
+    # text node on the three pages a technician lives on, in every theme, and compares the
     # computed colour with the surface behind it. A gradient background counts as a surface
     # of its own, so it is skipped rather than reported as a false positive.
     p.evaluate("window.__contrastScan=(sel)=>{const root=document.querySelector(sel)||document.body;"
@@ -433,7 +433,7 @@ with sync_playwright() as pw:
                "const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none')continue;const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;"
                "const fg=parse(cs.color);const bg=eff(el);if(!fg||!bg)continue;const a=lum(fg),b=lum(bg);const ratio=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);"
                "if(ratio<1.6)bad.push(t.slice(0,40)+' :: '+ratio.toFixed(2))}return bad}")
-    for _theme in ('dark', 'light'):
+    for _theme in ('dark', 'light', 'violet'):
         p.evaluate("t=>{document.documentElement.dataset.theme=t}", _theme)
         for _page in ('dashboard', 'panic', 'logcheck'):
             p.locator('[data-page=%s]' % _page).click(); p.wait_for_timeout(350)

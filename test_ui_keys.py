@@ -110,6 +110,7 @@ DATA_LITERALS = {
     'KernelCache UUID': 'a field label with no verb: the identifier follows it',
     'Kernel slide': 'a field label with no verb',
     'Kernel text base': 'a field label with no verb',
+    'Unactivated (device is locked)': 'the phone\'s own activation constant, matched and never shown: the catalogue word replaces it',
     'Build tag': 'a field label with no verb',
     'Build style': 'a field label with no verb',
     'Board rev': 'a field label with no verb',

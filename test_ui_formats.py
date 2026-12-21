@@ -29,7 +29,7 @@ def script(html):
 class TestOneReadingOneNumber(unittest.TestCase):
     def test_the_details_panel_formats_storage_and_charge(self):
         code = script(page())
-        self.assertIn("const shown=(key==='storage_total'||key==='storage_free')&&said?fmtGB(said)", code,
+        self.assertIn("let shown=(key==='storage_total'||key==='storage_free')&&said?fmtGB(said)", code,
                       'the details panel must print the storage rows the way the storage card prints them')
         self.assertIn("key==='battery'&&said&&Number.isFinite(Number(said))?said+'%'", code,
                       'the charge row must carry the percent the battery ring carries')
