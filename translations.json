@@ -17871,7 +17871,7 @@
       "ru": "Разбивка по приложениям читается на странице приложений: она приходит из installation_proxy, и второй такой запрос здесь не нужен.",
       "en": "The per-app breakdown is read on the apps page: it comes from installation_proxy, and a second query for it here would only slow the card down.",
       "zh": "按应用划分在应用页面读取：它来自 installation_proxy，这里不必再查一次。",
-      "ar": "التقسيم حسب التطبيقات بيتقرا في صفحة التطبيقات: جاي من installation_proxy، وطلب تاني هنا مش محتاجينه.",
+      "ar": "التقسيم حسب التطبيقات يُقرأ في صفحة التطبيقات: يأتي من installation_proxy، وطلب آخر هنا لا نحتاجه.",
       "es": "El desglose por app se lee en la página de apps: viene de installation_proxy, y una segunda consulta aquí no aportaría nada.",
       "pt": "A divisão por app lê-se na página das apps: vem do installation_proxy, e uma segunda consulta aqui não acrescentaria nada.",
       "vi": "Phần chia theo ứng dụng đọc ở trang ứng dụng: nó đến từ installation_proxy, và một truy vấn thứ hai ở đây là không cần thiết."
@@ -17880,7 +17880,7 @@
       "ru": "Производитель NAND берётся из sysdiagnose: это тяжёлая выгрузка с приватными данными, и на восстановленных устройствах с iOS 26.4 и новее она не проходит. Здесь её нет.",
       "en": "The NAND maker comes from a sysdiagnose: that is a heavy pull with private data in it, and it fails on restored devices on iOS 26.4 and later. This card does not take one.",
       "zh": "NAND 厂商信息来自 sysdiagnose：那是一次重量级拉取，含私人数据，而且在 iOS 26.4 及更新版本的已恢复设备上会失败。本卡片不做这个。",
-      "ar": "مصنّع NAND بيجي من sysdiagnose: ده سحب تقيل وفيه بيانات خاصة، وبيفشل على الأجهزة المستعادة بنسخة iOS 26.4 وأحدث. الكارت ده ما بيسحبهوش.",
+      "ar": "مصنّع NAND يأتي من sysdiagnose: وهو سحب ثقيل وفيه بيانات خاصة، ويفشل على الأجهزة المستعادة بنسخة iOS 26.4 وأحدث. هذا الكارت لا يسحبه.",
       "es": "El fabricante de la NAND sale de un sysdiagnose: es una extracción pesada con datos privados, y falla en dispositivos restaurados con iOS 26.4 y posteriores. Esta tarjeta no lo hace.",
       "pt": "O fabricante da NAND vem de um sysdiagnose: é uma extração pesada com dados privados, e falha em dispositivos restaurados com iOS 26.4 e seguintes. Este cartão não a faz.",
       "vi": "Nhà sản xuất NAND lấy từ sysdiagnose: đó là một lần kéo nặng, có dữ liệu riêng tư, và thất bại trên máy đã khôi phục chạy iOS 26.4 trở lên. Thẻ này không làm việc đó."
@@ -17889,7 +17889,7 @@
       "ru": "Износ, бэд-блоки и записанный объём iOS не отдаёт ни одному инструменту на компьютере. К ним подбираются только заводская диагностика и отчёты паники.",
       "en": "Wear, bad blocks and lifetime writes are not exposed by iOS to any host tool. Only factory diagnostics and panic reports get near them.",
       "zh": "磨损、坏块和累计写入量，iOS 不会提供给任何电脑端工具。只有工厂诊断和崩溃报告能接近这些数据。",
-      "ar": "الاستهلاك والبلوكات التالفة وحجم الكتابة iOS ما بيديهومش لأي أداة على الكمبيوتر. اللي بيقرب منهم بس تشخيص المصنع وتقارير الأعطال.",
+      "ar": "الاستهلاك والبلوكات التالفة وحجم الكتابة iOS لا يعطيها لأي أداة على الحاسوب. لا يقترب منها إلا تشخيص المصنع وتقارير الأعطال.",
       "es": "El desgaste, los bloques defectuosos y las escrituras acumuladas no los expone iOS a ninguna herramienta de ordenador. Solo los diagnósticos de fábrica y los informes de pánico se acercan a ellos.",
       "pt": "O desgaste, os blocos maus e as escrituras acumuladas não são expostos pelo iOS a nenhuma ferramenta de computador. Só os diagnósticos de fábrica e os relatórios de pânico se aproximam deles.",
       "vi": "Độ mòn, block hỏng và tổng dung lượng đã ghi thì iOS không cung cấp cho bất kỳ công cụ nào trên máy tính. Chỉ chẩn đoán nhà máy và báo cáo panic mới tới gần được chúng."
@@ -17916,7 +17916,7 @@
       "ru": "Только чтение. Идентификаторы чипа и сборки — настоящие ключи lockdown; маркетинговое имя модели здесь не выводится, его сопоставляют по своей таблице. Размер ОЗУ через MobileGestalt перестал отвечать на iOS 17.4 и новее. Загрузку процессора и GPU текущая утилита не сэмплирует, оценку даёт только приложение на телефоне, а температурных зон, как в Android, у iOS по USB нет: единственное тепловое число — температура аккумулятора, и она на карточке аккумулятора.",
       "en": "Read only. The chip and build identifiers are real lockdown keys; a marketing model name is not derived here, because the matrix says to map it in your own table. RAM size stopped answering through MobileGestalt on iOS 17.4 and later. CPU and GPU load are not sampled by the current CLI, a benchmark score comes only from an app on the phone, and iOS has no thermal zones over USB like Android does: the only thermal number is the battery temperature, and that is on the battery card.",
       "zh": "只读。芯片与构建标识是真实的 lockdown 键；这里不推导营销机型名称，矩阵要求在自家表里对应。从 iOS 17.4 起，内存大小通过 MobileGestalt 已不再回应。当前命令行不采样 CPU 与 GPU 负载，跑分只来自手机上的应用，而 iOS 没有 Android 那样可通过 USB 读取的温度区：唯一的温度数字是电池温度，它在电池卡片上。",
-      "ar": "قراءة بس. معرّفات الشريحة والبناء مفاتيح lockdown حقيقية؛ اسم الموديل التسويقي مش مستنتج هنا، لأن الجدول بيقول تطابقه في جدولك. حجم الرام عن طريق MobileGestalt بطل يرد من iOS 17.4 وأحدث. حمل المعالج والـGPU الأداة الحالية ما بتاخدش عيّنات منه، والتقييم بيجي من تطبيق على التليفون بس، وiOS ماعندهاش مناطق حرارية على USB زي Android: الرقم الحراري الوحيد هو حرارة البطارية، وهي على كارت البطارية.",
+      "ar": "قراءة فقط. معرّفات الشريحة والبناء مفاتيح lockdown حقيقية؛ اسم الموديل التسويقي غير مستنتج هنا، لأن الجدول يقول تطابقه في جدولك. حجم الرام عن طريق MobileGestalt لم يعد يردّ من iOS 17.4 وأحدث. حمل المعالج والـGPU الأداة الحالية لا تأخذ منه عيّنات، والتقييم يأتي من تطبيق على الهاتف فقط، وiOS ليس فيها مناطق حرارية على USB مثل Android: الرقم الحراري الوحيد هو حرارة البطارية، وهي على كارت البطارية.",
       "es": "Solo lectura. Los identificadores del chip y de la compilación son claves lockdown reales; aquí no se deduce el nombre comercial del modelo, porque la matriz dice mapearlo en tu propia tabla. El tamaño de RAM dejó de responder por MobileGestalt en iOS 17.4 y posteriores. La carga de CPU y GPU no la muestrea la CLI actual, una puntuación de benchmark solo sale de una app en el teléfono, y iOS no tiene zonas térmicas por USB como Android: el único número térmico es la temperatura de la batería, y está en la tarjeta de la batería.",
       "pt": "Só leitura. Os identificadores do chip e da compilação são chaves lockdown reais; aqui não se deduz o nome comercial do modelo, porque a matriz diz para o mapear na tua própria tabela. O tamanho da RAM deixou de responder por MobileGestalt no iOS 17.4 e seguintes. A carga de CPU e GPU não é amostrada pela CLI atual, uma pontuação de benchmark só vem de uma app no telefone, e o iOS não tem zonas térmicas por USB como o Android: o único número térmico é a temperatura da bateria, e está no cartão da bateria.",
       "vi": "Chỉ đọc. Mã nhận dạng chip và bản dựng là các khóa lockdown thật; tên thương mại của máy không được suy ra ở đây, vì ma trận nói phải đối chiếu trong bảng của mình. Dung lượng RAM thôi trả lời qua MobileGestalt từ iOS 17.4 trở lên. Tải CPU và GPU không được CLI hiện tại lấy mẫu, điểm benchmark chỉ đến từ một ứng dụng trên điện thoại, và iOS không có vùng nhiệt qua USB như Android: con số nhiệt duy nhất là nhiệt độ pin, và nó nằm ở thẻ pin."
@@ -18015,7 +18015,7 @@
       "ru": "Загрузку процессора и GPU текущая утилита не сэмплирует. Есть энергия и трафик по процессам, и это не оценка производительности.",
       "en": "The current CLI does not sample CPU and GPU load. Per-process energy and traffic exist, and they are not a performance score.",
       "zh": "当前命令行不采样 CPU 与 GPU 负载。存在按进程的能量与流量数据，但那不是性能评分。",
-      "ar": "الأداة الحالية ما بتاخدش عيّنات من حمل المعالج والـ GPU. فيه طاقة وترافيك لكل عملية، ودول مش تقييم أداء.",
+      "ar": "الأداة الحالية لا تأخذ عيّنات من حمل المعالج والـ GPU. فيها طاقة وترافيك لكل عملية، وهذان ليسا تقييم أداء.",
       "es": "La CLI actual no muestrea la carga de CPU y GPU. Existen energía y tráfico por proceso, y no son una puntuación de rendimiento.",
       "pt": "A CLI atual não amostra a carga de CPU e GPU. Existem energia e tráfego por processo, e não são uma pontuação de desempenho.",
       "vi": "CLI hiện tại không lấy mẫu tải CPU và GPU. Có dữ liệu năng lượng và lưu lượng theo từng tiến trình, và đó không phải điểm hiệu năng."
@@ -18024,7 +18024,7 @@
       "ru": "Оценку даёт только приложение на телефоне: запустите его и впишите результат. С компьютера это не измеряется.",
       "en": "Only an app on the phone produces a score: run it and type the result in. A computer cannot measure it.",
       "zh": "跑分只能由手机上的应用产生：运行它并把结果填进来。电脑无法测量。",
-      "ar": "التقييم بيجي من تطبيق على التليفون بس: شغّله واكتب النتيجة. الكمبيوتر ما بيقيسهاش.",
+      "ar": "التقييم يأتي من تطبيق على الهاتف فقط: شغّله واكتب النتيجة. الحاسوب لا يقيسه.",
       "es": "Solo una app en el teléfono produce una puntuación: ejecútala y escribe el resultado. Un ordenador no puede medirlo.",
       "pt": "Só uma app no telefone produz uma pontuação: corre-a e escreve o resultado. Um computador não consegue medi-lo.",
       "vi": "Chỉ ứng dụng trên điện thoại mới cho điểm: chạy nó và nhập kết quả. Máy tính không đo được."
@@ -18033,7 +18033,7 @@
       "ru": "Температурных зон, как в Android, у iOS по USB нет. Единственное тепловое число — температура аккумулятора, и она на карточке аккумулятора: это температура батареи, а не процессора.",
       "en": "iOS has no thermal zones over USB like Android. The only thermal number is the battery temperature, and it is on the battery card: that is the battery, not the SoC.",
       "zh": "iOS 没有 Android 那样可通过 USB 读取的温度区。唯一的温度数字是电池温度，它在电池卡片上：那是电池的温度，不是芯片的。",
-      "ar": "iOS ماعندهاش مناطق حرارية على USB زي Android. الرقم الحراري الوحيد هو حرارة البطارية، وهو على كارت البطارية: ده حرارة البطارية مش المعالج.",
+      "ar": "iOS ليس فيها مناطق حرارية على USB مثل Android. الرقم الحراري الوحيد هو حرارة البطارية، وهو على كارت البطارية: أي حرارة البطارية لا المعالج.",
       "es": "iOS no tiene zonas térmicas por USB como Android. El único número térmico es la temperatura de la batería, y está en la tarjeta de la batería: es la batería, no el SoC.",
       "pt": "O iOS não tem zonas térmicas por USB como o Android. O único número térmico é a temperatura da bateria, e está no cartão da bateria: é a bateria, não o SoC.",
       "vi": "iOS không có vùng nhiệt qua USB như Android. Con số nhiệt duy nhất là nhiệt độ pin, và nó nằm ở thẻ pin: đó là pin, không phải SoC."
@@ -18051,7 +18051,7 @@
       "ru": "Сериал с телефона, наш собственный первый просмотр и заводское значение, которого на телефоне нет",
       "en": "The serial the phone reports, our own first sighting, and the factory value that is not on the phone",
       "zh": "手机报告的序列号、我们自己的首次记录，以及手机上并不存在的出厂值",
-      "ar": "السيريال اللي التليفون بيقوله، وأول مرة شفناها عندنا، وقيمة المصنع اللي مش على التليفون",
+      "ar": "السيريال الذي يقوله الهاتف، وأول مرة رأيناه عندنا، وقيمة المصنع التي ليست على الهاتف",
       "es": "El serial que informa el teléfono, nuestra propia primera lectura y el valor de fábrica que no está en el teléfono",
       "pt": "O serial que o telefone informa, o nosso próprio primeiro registo e o valor de fábrica que não está no telefone",
       "vi": "Số sê-ri điện thoại báo, lần ghi nhận đầu tiên của chúng tôi, và giá trị nhà máy không có trên điện thoại"
@@ -18060,7 +18060,7 @@
       "ru": "Только чтение телефона. Заводского значения на телефоне нет: сервисные инструменты загружают его в свой архив при первом подключении и сравнивают на своём сервере, а второе его место — блок SysCfg на NAND, который читают программатором или из дампа. Поэтому в заводской колонке стоит не пустая клетка, а фраза о том, где значение лежит: пустая клетка читалась бы как совпадение. Результата MSG или Normal здесь нет: он требует сравнения, которого мы сделать не можем. Сравнение, которое мы делаем, — с нашим собственным первым просмотром, и у него есть дата.",
       "en": "Reads the phone only. The factory value is not on the phone: service tools upload it to their own archive on the first connection and compare it on their server, and its other home is the NAND SysCfg block, read with a programmer or from a dump. So the factory column carries a sentence about where the value lives rather than an empty cell, because an empty cell would read as a match. There is no MSG or Normal here: that needs a comparison we cannot make. The comparison we can make is against our own first sighting, and it carries a date.",
       "zh": "只读取手机。出厂值不在手机上：服务工具在首次连接时把它上传到自己的档案，并在自己的服务器上比对；它的另一个位置是 NAND 的 SysCfg 块，需要用编程器或从转储中读取。所以出厂列写的是关于该值存放位置的一句话，而不是空格，因为空格会被读成一致。这里没有 MSG 或 Normal：那需要一次我们做不到的比对。我们能做的比对，是与我们自己的首次记录比对，并且带日期。",
-      "ar": "قراءة من التليفون بس. قيمة المصنع مش على التليفون: أدوات الخدمة بترفعها لأرشيفها أول ما التليفون يتوصل، وبتقارن على سيرفرها، ومكانها التاني بلوك SysCfg على NAND، بيتقرا ببرمجنر أو من دامب. عشان كده عمود المصنع فيه جملة بتقول القيمة فين، مش خانة فاضية، لأن الخانة الفاضية بتتقرا كإنها مطابقة. مفيش هنا MSG ولا Normal: دول محتاجين مقارنة إحنا ما نقدرش نعملها. المقارنة اللي بنعملها هي مع أول مرة شفنا فيها الجهاز، ومعاها تاريخ.",
+      "ar": "قراءة من الهاتف فقط. قيمة المصنع ليست على الهاتف: أدوات الخدمة ترفعها إلى أرشيفها أول ما يتوصل الهاتف، وتقارن على سيرفرها، ومكانها الثاني بلوك SysCfg على NAND، يُقرأ ببرمجنر أو من دامب. لذلك عمود المصنع فيه جملة تقول أين القيمة، لا خانة فارغة، لأن الخانة الفارغة تُقرأ كأنها مطابقة. لا MSG ولا Normal هنا: هذان يحتاجان مقارنة لا نستطيع إجراءها. المقارنة التي نجريها هي مع أول مرة رأينا فيها الجهاز، ومعها تاريخ.",
       "es": "Solo lectura del teléfono. El valor de fábrica no está en el teléfono: las herramientas de servicio lo suben a su propio archivo en la primera conexión y lo comparan en su servidor, y su otro sitio es el bloque SysCfg de la NAND, que se lee con un programador o desde un volcado. Por eso la columna de fábrica lleva una frase sobre dónde vive el valor y no una celda vacía, porque una celda vacía se leería como coincidencia. Aquí no hay MSG ni Normal: eso exige una comparación que no podemos hacer. La comparación que sí hacemos es con nuestra propia primera lectura, y lleva fecha.",
       "pt": "Apenas leitura do telefone. O valor de fábrica não está no telefone: as ferramentas de serviço carregam-no para o seu próprio arquivo na primeira ligação e comparam-no no seu servidor, e o outro lugar é o bloco SysCfg da NAND, que se lê com um programador ou a partir de um dump. Por isso a coluna de fábrica leva uma frase sobre onde o valor vive e não uma célula vazia, porque uma célula vazia ler-se-ia como coincidência. Aqui não há MSG nem Normal: isso exige uma comparação que não conseguimos fazer. A comparação que fazemos é com o nosso próprio primeiro registo, e leva data.",
       "vi": "Chỉ đọc từ điện thoại. Giá trị nhà máy không nằm trên điện thoại: các công cụ dịch vụ tải nó lên kho của họ ngay lần kết nối đầu và so sánh trên máy chủ của họ, còn chỗ khác của nó là khối SysCfg trên NAND, đọc bằng bộ nạp hoặc từ bản dump. Vì vậy cột nhà máy ghi một câu về nơi giá trị đó nằm chứ không để trống, vì ô trống sẽ bị đọc thành khớp. Ở đây không có MSG hay Normal: chúng cần một phép so sánh mà chúng tôi không làm được. Phép so sánh chúng tôi làm được là với lần ghi nhận đầu tiên của chính mình, và nó có ngày."
@@ -18177,7 +18177,7 @@
       "ru": "Заводское значение лежит в архиве сервисного инструмента: он загружает его туда при первом подключении телефона и сравнивает на своём сервере. С телефона его не получить.",
       "en": "The factory value lives in the service tool's own archive: it uploads it there on the phone's first connection and compares on its server. It cannot be obtained from the phone.",
       "zh": "出厂值存放在服务工具自己的档案里：手机首次连接时它把值上传到那里，并在自己的服务器上比对。无法从手机取得。",
-      "ar": "قيمة المصنع في أرشيف أداة الخدمة: بترفعها هناك أول ما التليفون يتوصل، وبتقارن على سيرفرها. مش ممكن تتجاب من التليفون.",
+      "ar": "قيمة المصنع في أرشيف أداة الخدمة: تُرفع هناك أول ما يتوصل الهاتف، وتُقارن على سيرفرها. لا يمكن الحصول عليها من الهاتف.",
       "es": "El valor de fábrica vive en el archivo de la herramienta de servicio: lo sube allí en la primera conexión del teléfono y compara en su servidor. No se puede obtener del teléfono.",
       "pt": "O valor de fábrica vive no arquivo da ferramenta de serviço: carrega-o para lá na primeira ligação do telefone e compara no seu servidor. Não se consegue obter do telefone.",
       "vi": "Giá trị nhà máy nằm trong kho của công cụ dịch vụ: nó tải lên đó ngay lần kết nối đầu của điện thoại và so sánh trên máy chủ của nó. Không lấy được từ điện thoại."
@@ -18186,7 +18186,7 @@
       "ru": "Заводское значение платы — блок SysCfg на NAND: его читают программатором или из дампа, по кабелю он недоступен.",
       "en": "The board's factory value is the SysCfg block on the NAND: it is read with a programmer or from a dump, and it is not reachable over the cable.",
       "zh": "主板的出厂值是 NAND 上的 SysCfg 块：需用编程器或从转储读取，通过数据线无法访问。",
-      "ar": "قيمة المصنع للوحة هي بلوك SysCfg على NAND: بيتقرا ببرمجنر أو من دامب، ومش متاح على الكابل.",
+      "ar": "قيمة المصنع للوحة هي بلوك SysCfg على NAND: يُقرأ ببرمجنر أو من دامب، وغير متاح على الكابل.",
       "es": "El valor de fábrica de la placa es el bloque SysCfg de la NAND: se lee con un programador o desde un volcado, y no es accesible por el cable.",
       "pt": "O valor de fábrica da placa é o bloco SysCfg da NAND: lê-se com um programador ou a partir de um dump, e não está acessível pelo cabo.",
       "vi": "Giá trị nhà máy của bo mạch là khối SysCfg trên NAND: đọc bằng bộ nạp hoặc từ bản dump, không truy cập được qua cáp."
@@ -18195,7 +18195,7 @@
       "ru": "В том отчёте «Cellular Address» — это адрес, а не серийный номер модема. Здесь модем показан отдельно: серийный номер, версия, chip id и IMEI, а SIM — своей строкой.",
       "en": "In that report \"Cellular Address\" is an address, not the modem serial. Here the modem is shown on its own: serial number, version, chip id and IMEI, and the SIM has its own row.",
       "zh": "那份报告里的「Cellular Address」是一个地址，不是调制解调器序列号。这里调制解调器单独显示：序列号、版本、chip id 与 IMEI，SIM 另有单独一行。",
-      "ar": "في التقرير ده «Cellular Address» عنوان، مش سيريال المودم. هنا المودم لوحده: السيريال والنسخة وchip id والـIMEI، والـSIM ليها سطر لوحدها.",
+      "ar": "في هذا التقرير «Cellular Address» عنوان، لا سيريال المودم. هنا المودم وحده: السيريال والنسخة وchip id والـIMEI، والـSIM لها سطر وحدها.",
       "es": "En ese informe «Cellular Address» es una dirección, no el serial del módem. Aquí el módem se muestra aparte: número de serie, versión, chip id e IMEI, y la SIM tiene su propia fila.",
       "pt": "Nesse relatório «Cellular Address» é um endereço, não o serial do modem. Aqui o modem aparece à parte: número de série, versão, chip id e IMEI, e o SIM tem a sua própria linha.",
       "vi": "Trong báo cáo đó «Cellular Address» là một địa chỉ, không phải số sê-ri modem. Ở đây modem hiện riêng: số sê-ri, phiên bản, chip id và IMEI, còn SIM có dòng riêng."
@@ -18204,7 +18204,7 @@
       "ru": "У модели без сотовой связи модема и SIM нет: это не неисправность.",
       "en": "A model without cellular has no modem and no SIM: that is not a fault.",
       "zh": "没有蜂窝功能的机型没有调制解调器和 SIM：这不是故障。",
-      "ar": "الموديل اللي مافيهوش شبكة ماعندهوش مودم ولا SIM: وده مش عيب.",
+      "ar": "الموديل الذي لا شبكة فيه ليس فيه مودم ولا SIM: وهذا ليس عيبًا.",
       "es": "Un modelo sin celular no tiene módem ni SIM: eso no es una avería.",
       "pt": "Um modelo sem celular não tem modem nem SIM: isso não é uma avaria.",
       "vi": "Mẫu không có mạng di động thì không có modem và SIM: đó không phải lỗi."
@@ -18249,7 +18249,7 @@
       "ru": "Pico на этом порту: прошивка делает всё сама, и приложение в неё ничего не пишет. Оно только читает строки, которые она печатает, и ждёт маркер PWND.",
       "en": "A Pico on this port: the firmware does everything itself, and the app writes nothing to it. It only reads the lines the firmware prints and waits for the PWND marker.",
       "zh": "此端口上的 Pico：固件自行完成全部工作，程序不向其写入任何内容，只读取固件打印的行并等待 PWND 标记。",
-      "ar": "بيكو على البورت ده: الفيرموير بيعمل كل حاجة بنفسه، والبرنامج ما بيكتبش فيه حاجة. بيقرا السطور اللي الفيرموير بيطبعها بس، ومستني علامة PWND.",
+      "ar": "بيكو على هذا المنفذ: الفيرموير يفعل كل شيء بنفسه، والبرنامج لا يكتب فيه شيئًا. يقرأ السطور التي يطبعها الفيرموير فقط، وينتظر علامة PWND.",
       "es": "Un Pico en este puerto: el firmware lo hace todo por sí mismo y la aplicación no le escribe nada. Solo lee las líneas que imprime el firmware y espera el marcador PWND.",
       "pt": "Um Pico nesta porta: o firmware faz tudo por si e a aplicação não lhe escreve nada. Apenas lê as linhas que o firmware imprime e espera o marcador PWND.",
       "vi": "Một Pico trên cổng này: firmware tự làm mọi thứ, và ứng dụng không ghi gì vào nó. Nó chỉ đọc các dòng firmware in ra và chờ dấu PWND."
@@ -18276,7 +18276,7 @@
       "ru": "Прошить плату: скопировать образ на неё, когда она подключена как накопитель. Приложение этого не делает.",
       "en": "To flash the board: copy the image onto it while it is mounted as a drive. The app does not do that.",
       "zh": "刷写板子：在它作为磁盘挂载时把镜像复制进去。本程序不做这一步。",
-      "ar": "لتحميل الصورة على اللوحة: انسخ الصورة عليها وهي متوصلة كدرايف. البرنامج ما بيعملش ده.",
+      "ar": "لتحميل الصورة على اللوحة: انسخ الصورة إليها وهي موصولة كدرايف. البرنامج لا يفعل ذلك.",
       "es": "Para grabar la placa: copia la imagen en ella mientras aparece como unidad. La aplicación no hace eso.",
       "pt": "Para gravar a placa: copia a imagem para ela enquanto aparece como unidade. A aplicação não faz isso.",
       "vi": "Nạp cho bo mạch: chép ảnh vào nó khi nó hiện ra như một ổ đĩa. Ứng dụng không làm việc đó."
@@ -18285,7 +18285,7 @@
       "ru": "RP2040: прошивка сама предупреждает, что надёжность на RP2040 низкая и что T8030 (A13) на ней не поддерживается. Для A13 нужна плата на RP2350.",
       "en": "RP2040: the firmware itself warns that RP2040 reliability is poor and that T8030 (A13) is not supported on it. An A13 needs an RP2350 board.",
       "zh": "RP2040：固件自己警告 RP2040 可靠性差，且不支持 T8030（A13）。A13 需要 RP2350 的板子。",
-      "ar": "RP2040: الفيرموير نفسه بيحذّر إن الاعتمادية على RP2040 ضعيفة وإن T8030 (A13) مش مدعوم عليها. عشان A13 محتاج لوحة RP2350.",
+      "ar": "RP2040: الفيرموير نفسه يحذّر إن الاعتمادية على RP2040 ضعيفة وإن T8030 (A13) غير مدعوم عليها. لأن A13 يحتاج لوحة RP2350.",
       "es": "RP2040: el propio firmware advierte de que la fiabilidad del RP2040 es baja y de que T8030 (A13) no está soportado en él. Un A13 necesita una placa RP2350.",
       "pt": "RP2040: o próprio firmware avisa que a fiabilidade do RP2040 é fraca e que o T8030 (A13) não é suportado nele. Um A13 precisa de uma placa RP2350.",
       "vi": "RP2040: chính firmware cảnh báo độ tin cậy của RP2040 kém và T8030 (A13) không được hỗ trợ trên nó. A13 cần bo mạch RP2350."
@@ -18294,7 +18294,7 @@
       "ru": "Pico 2 и Pico 2 W прошиваются одним и тем же образом, так что Pico 2 W здесь не отдельная плата.",
       "en": "The Pico 2 and the Pico 2 W are flashed with the same image, so the Pico 2 W is not a distinct board here.",
       "zh": "Pico 2 与 Pico 2 W 使用同一镜像，所以 Pico 2 W 在这里不是独立的板子。",
-      "ar": "Pico 2 و Pico 2 W بيتحمّلوا نفس الصورة، يعني Pico 2 W مش لوحة مختلفة هنا.",
+      "ar": "Pico 2 و Pico 2 W يحملان الصورة نفسها، أي أن Pico 2 W ليس لوحة مختلفة هنا.",
       "es": "El Pico 2 y el Pico 2 W se graban con la misma imagen, así que el Pico 2 W no es una placa distinta aquí.",
       "pt": "O Pico 2 e o Pico 2 W gravam-se com a mesma imagem, por isso o Pico 2 W não é uma placa distinta aqui.",
       "vi": "Pico 2 và Pico 2 W nạp cùng một ảnh, nên Pico 2 W không phải bo mạch riêng ở đây."
@@ -18366,7 +18366,7 @@
       "ru": "Устройство на порту не в DFU: прошивка так и сказала. Переведите телефон в DFU и повторите.",
       "en": "The device on the port is not in DFU: the firmware said so. Put the phone in DFU and try again.",
       "zh": "端口上的设备不在 DFU：固件已说明。把手机置于 DFU 后重试。",
-      "ar": "الجهاز على البورت مش في DFU: الفيرموير قال كده. دخّل التليفون DFU وجرّب تاني.",
+      "ar": "الجهاز على المنفذ ليس في DFU: الفيرموير قال ذلك. أدخل الهاتف DFU وحاول مرة أخرى.",
       "es": "El dispositivo en el puerto no está en DFU: el firmware lo ha dicho. Pon el teléfono en DFU y repite.",
       "pt": "O dispositivo na porta não está em DFU: o firmware disse-o. Coloca o telefone em DFU e repete.",
       "vi": "Thiết bị trên cổng không ở DFU: firmware đã nói vậy. Đưa điện thoại vào DFU và thử lại."
@@ -18402,7 +18402,7 @@
       "ru": "Скетч Arduino для A5 или Pico с usbliter8: приложение открывает порт и показывает то, что плата печатает.",
       "en": "An Arduino running the A5 sketch, or a Pico running usbliter8: the app opens the port and shows what the board prints.",
       "zh": "运行 A5 草图的 Arduino，或运行 usbliter8 的 Pico：程序打开端口并显示板子打印的内容。",
-      "ar": "Arduino شغال عليه سكتش A5، أو Pico شغال عليه usbliter8: البرنامج بيفتح البورت وبيعرض اللي اللوحة بتطبعه.",
+      "ar": "Arduino عليه سكتش A5، أو Pico عليه usbliter8: البرنامج يفتح المنفذ ويعرض ما تطبعه اللوحة.",
       "es": "Un Arduino con el sketch A5, o un Pico con usbliter8: la aplicación abre el puerto y muestra lo que imprime la placa.",
       "pt": "Um Arduino com o sketch A5, ou um Pico com usbliter8: a aplicação abre a porta e mostra o que a placa imprime.",
       "vi": "Arduino chạy bản phác A5, hoặc Pico chạy usbliter8: ứng dụng mở cổng và hiển thị những gì bo mạch in ra."
@@ -18411,7 +18411,7 @@
       "ru": "Скетч Arduino для A5 или Pico с usbliter8: приложение открывает порт и показывает то, что плата печатает. В телефон ничего не пишется.",
       "en": "An Arduino running the A5 sketch, or a Pico running usbliter8: the app opens the port and shows what the board prints. Nothing is written to the phone.",
       "zh": "运行 A5 草图的 Arduino，或运行 usbliter8 的 Pico：程序打开端口并显示板子打印的内容。不会向手机写入任何内容。",
-      "ar": "Arduino شغال عليه سكتش A5، أو Pico شغال عليه usbliter8: البرنامج بيفتح البورت وبيعرض اللي اللوحة بتطبعه. ومفيش حاجة بتتكتب في التليفون.",
+      "ar": "Arduino عليه سكتش A5، أو Pico عليه usbliter8: البرنامج يفتح المنفذ ويعرض ما تطبعه اللوحة. ولا شيء يُكتب في الهاتف.",
       "es": "Un Arduino con el sketch A5, o un Pico con usbliter8: la aplicación abre el puerto y muestra lo que imprime la placa. No se escribe nada en el teléfono.",
       "pt": "Um Arduino com o sketch A5, ou um Pico com usbliter8: a aplicação abre a porta e mostra o que a placa imprime. Nada é escrito no telefone.",
       "vi": "Arduino chạy bản phác A5, hoặc Pico chạy usbliter8: ứng dụng mở cổng và hiển thị những gì bo mạch in ra. Không ghi gì vào điện thoại."
@@ -18474,7 +18474,7 @@
       "ru": "Дамп регистров RFFE в этой сборке не существует: путь чтения RFFE не построен. Здесь то, что телефон действительно отдал, — строка и ключ, чтобы редкий серийный номер можно было посмотреть по символам.",
       "en": "There is no RFFE register dump in this build: the RFFE read path does not exist. What is here is what the phone actually returned - the string and its key, so an odd serial can be looked at character by character.",
       "zh": "本版本没有 RFFE 寄存器转储：RFFE 读取通路尚不存在。这里显示的是手机实际返回的内容——字符串及其键，便于逐字符查看异常的序列号。",
-      "ar": "مفيش دامب رجسترات RFFE في النسخة دي: مسار قراءة RFFE مش موجود. اللي هنا هو اللي التليفون رجّعه فعلًا — السطر والمفتاح، عشان تقدر تبص على سيريال غريب حرف حرف.",
+      "ar": "لا دامب لرجسترات RFFE في هذه النسخة: مسار قراءة RFFE غير موجود. الموجود هنا هو ما أعاده الهاتف فعلًا — السطر والمفتاح، لتنظر إلى سيريال غريب حرفًا حرفًا.",
       "es": "En esta compilación no hay volcado de registros RFFE: la vía de lectura RFFE no existe. Aquí está lo que el teléfono devolvió de verdad: la cadena y su clave, para poder mirar un serial raro carácter a carácter.",
       "pt": "Nesta compilação não há dump de registos RFFE: o caminho de leitura RFFE não existe. Aqui está o que o telefone devolveu de facto: a cadeia e a sua chave, para se poder olhar um serial estranho carácter a carácter.",
       "vi": "Bản này không có bản dump thanh ghi RFFE: đường đọc RFFE chưa tồn tại. Ở đây là những gì điện thoại thực sự trả về - chuỗi và khóa của nó, để có thể xem một số sê-ri lạ theo từng ký tự."
@@ -18672,7 +18672,7 @@
       "ru": "Ничего не нарисовано и ни одна точка не угадана: файл схемы — ваш.",
       "en": "Nothing is drawn here and no position is guessed: the schematic file is yours.",
       "zh": "这里不绘制任何图形，也不猜任何位置：示意图文件由你提供。",
-      "ar": "مفيش حاجة مرسومة هنا ومفيش مكان متخمّن: ملف السكيماتيك بتاعك انت.",
+      "ar": "لا شيء مرسوم هنا ولا مكان مخمَّن: ملف السكيماتيك الخاص بك أنت.",
       "es": "Aquí no se dibuja nada ni se adivina ninguna posición: el archivo del esquema es tuyo.",
       "pt": "Aqui não se desenha nada nem se adivinha nenhuma posição: o ficheiro do esquema é seu.",
       "vi": "Ở đây không vẽ gì và không đoán vị trí nào: tệp sơ đồ là của bạn."
@@ -18771,7 +18771,7 @@
       "ru": "الحالة هنا معناها إن القطعة ردّت ولا لأ، مش إنها سليمة. Normal و MSG محتاجين قيمة مصنع في بلوك SysCfg على NAND، ومش بتتجاب من الكابل.",
       "en": "The status here is whether the part answered, not whether it is healthy: MSG and Normal need a factory value from the SysCfg block on the NAND, and that cannot be read over the cable.",
       "zh": "这里的状态是指部件是否应答，而不是它是否正常：MSG 和 Normal 需要 NAND 上 SysCfg 区块中的出厂值，而该值无法通过数据线读取。",
-      "ar": "الحالة هنا معناها إن القطعة ردّت ولا لأ، مش إنها سليمة. Normal و MSG محتاجين قيمة مصنع في بلوك SysCfg على NAND، ومش بتتجاب من الكابل.",
+      "ar": "الحالة هنا معناها أن القطعة ردّت أم لا، لا أنها سليمة. Normal و MSG يحتاجان قيمة مصنع في بلوك SysCfg على NAND، ولا تُحصل من الكابل.",
       "es": "El estado aquí dice si la pieza respondió, no si está sana: MSG y Normal necesitan un valor de fábrica del bloque SysCfg en la NAND, y eso no se lee por el cable.",
       "pt": "O estado aqui diz se a peça respondeu, não se está sã: MSG e Normal precisam de um valor de fábrica do bloco SysCfg na NAND, e isso não se lê pelo cabo.",
       "vi": "Trạng thái ở đây là linh kiện có trả lời hay không, không phải nó có tốt hay không: MSG và Normal cần giá trị nhà máy trong khối SysCfg trên NAND, và không đọc được qua cáp."
@@ -18825,7 +18825,7 @@
       "ru": "Список моделей не установлен: положите supported-models.json или документ в папку данных",
       "en": "No model list is installed: put supported-models.json or the document in the data folder",
       "zh": "未安装型号列表：请把 supported-models.json 或文档放进数据文件夹",
-      "ar": "قائمة الموديلات مش متثبتة: حط supported-models.json أو المستند في فولدر البيانات",
+      "ar": "قائمة الموديلات غير مثبّتة: ضع supported-models.json أو المستند في مجلد البيانات",
       "es": "No hay lista de modelos instalada: pon supported-models.json o el documento en la carpeta de datos",
       "pt": "Não há lista de modelos instalada: coloque supported-models.json ou o documento na pasta de dados",
       "vi": "Chưa có danh sách mẫu: đặt supported-models.json hoặc tài liệu vào thư mục dữ liệu"
@@ -18915,7 +18915,7 @@
       "ru": "Список из таблицы поддерживаемых моделей кита: первый уровень выбирается, второй виден и не выбирается, остальных здесь нет.",
       "en": "The list comes from the kit's supported-models table: tier one can be chosen, tier two is shown and cannot be, and nothing else is here.",
       "zh": "列表来自套件的受支持型号表：第一层可选择，第二层可见但不可选，其余不在此列。",
-      "ar": "القائمة من جدول الموديلات المدعومة في المجموعة: الشريحة الأولى بتتختار، والتانية بتظهر ومش بتتختار، والباقي مش موجود هنا.",
+      "ar": "القائمة من جدول الموديلات المدعومة في المجموعة: الشريحة الأولى تُختار، والثانية تظهر ولا تُختار، والباقي غير موجود هنا.",
       "es": "La lista viene de la tabla de modelos soportados del kit: el nivel uno se puede elegir, el dos se muestra y no se puede, y el resto no está aquí.",
       "pt": "A lista vem da tabela de modelos suportados do kit: o nível um pode ser escolhido, o dois é mostrado e não pode, e o resto não está aqui.",
       "vi": "Danh sách lấy từ bảng mẫu được hỗ trợ của kit: bậc một chọn được, bậc hai hiển thị nhưng không chọn được, còn lại không có ở đây."
@@ -18986,7 +18986,7 @@
     "A5: этот скетч и есть маршрут, checkm8 для A5 и A5X. Выберите модель телефона и нажмите «Начать».": {
       "en": "A5: this sketch is the route, checkm8 for A5 and A5X. Choose the phone model and press Start.",
       "zh": "A5：这个 sketch 就是通路，用于 A5 和 A5X 的 checkm8。选择手机型号，然后按“开始”。",
-      "ar": "A5: السكتش ده هو الطريق، checkm8 لـ A5 و A5X. اختار موديل التليفون واضغط «ابدأ».",
+      "ar": "A5: هذا السكتش هو الطريق، checkm8 لـ A5 و A5X. اختر موديل الهاتف واضغط «ابدأ».",
       "es": "A5: este sketch es la ruta, checkm8 para A5 y A5X. Elige el modelo del teléfono y pulsa «Iniciar».",
       "pt": "A5: este sketch é a rota, checkm8 para A5 e A5X. Escolha o modelo do telefone e pressione «Iniciar».",
       "vi": "A5: sketch này chính là đường đi, checkm8 cho A5 và A5X. Chọn kiểu điện thoại rồi bấm «Bắt đầu»."
@@ -18994,7 +18994,7 @@
     "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12 и плата не получит ничего. Маршрут для A12 на этой странице: Pico 2 на RP2350 с прошивкой usbliter8.": {
       "en": "checkm8 stops at A11, so this sketch will not pwn A12 and the board will get nothing back. The route for A12 on this page: a Pico 2 on RP2350 with the usbliter8 firmware.",
       "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A12 完成 pwn，板子什么也收不到。这一页上 A12 的通路是：RP2350 的 Pico 2 加 usbliter8 固件。",
-      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A12 واللوحة مش هتاخد حاجة. طريق A12 في الصفحة دي: Pico 2 بـ RP2350 وعليها فيرموير usbliter8.",
+      "ar": "checkm8 يقف عند A11، فهذا السكتش لا يعمل pwn لـ A12 واللوحة لن تأخذ شيئًا. طريق A12 في هذه الصفحة: Pico 2 بـ RP2350 وعليها فيرموير usbliter8.",
       "es": "checkm8 termina en A11, así que este sketch no hará pwn en A12 y la placa no recibirá nada. La ruta para A12 en esta página: una Pico 2 con RP2350 y el firmware usbliter8.",
       "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A12 e a placa não vai receber nada. A rota para A12 nesta página: uma Pico 2 com RP2350 e o firmware usbliter8.",
       "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A12 và bo mạch sẽ không nhận được gì. Đường đi cho A12 trên trang này: Pico 2 dùng RP2350 với firmware usbliter8."
@@ -19002,7 +19002,7 @@
     "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12X и плата не получит ничего. Для A12X и A12Z нужна отдельная сборка usbliter8 (usbliter8_A12X-A12Z) на Pico 2 с RP2350.": {
       "en": "checkm8 stops at A11, so this sketch will not pwn A12X and the board will get nothing back. A12X and A12Z need their own usbliter8 build (usbliter8_A12X-A12Z) on a Pico 2 with RP2350.",
       "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A12X 完成 pwn，板子什么也收不到。A12X 和 A12Z 需要各自的 usbliter8 构建（usbliter8_A12X-A12Z），用在 RP2350 的 Pico 2 上。",
-      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A12X واللوحة مش هتاخد حاجة. A12X و A12Z ليهم بناء usbliter8 لوحده (usbliter8_A12X-A12Z) على Pico 2 بـ RP2350.",
+      "ar": "checkm8 يقف عند A11، فهذا السكتش لا يعمل pwn لـ A12X واللوحة لن تأخذ شيئًا. A12X و A12Z لهما بناء usbliter8 وحده (usbliter8_A12X-A12Z) على Pico 2 بـ RP2350.",
       "es": "checkm8 termina en A11, así que este sketch no hará pwn en A12X y la placa no recibirá nada. A12X y A12Z tienen su propia compilación de usbliter8 (usbliter8_A12X-A12Z) en una Pico 2 con RP2350.",
       "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A12X e a placa não vai receber nada. A12X e A12Z têm a própria compilação do usbliter8 (usbliter8_A12X-A12Z) numa Pico 2 com RP2350.",
       "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A12X và bo mạch sẽ không nhận được gì. A12X và A12Z có bản usbliter8 riêng (usbliter8_A12X-A12Z) trên Pico 2 dùng RP2350."
@@ -19010,7 +19010,7 @@
     "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A12Z и плата не получит ничего. Для A12X и A12Z нужна отдельная сборка usbliter8 (usbliter8_A12X-A12Z) на Pico 2 с RP2350.": {
       "en": "checkm8 stops at A11, so this sketch will not pwn A12Z and the board will get nothing back. A12X and A12Z need their own usbliter8 build (usbliter8_A12X-A12Z) on a Pico 2 with RP2350.",
       "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A12Z 完成 pwn，板子什么也收不到。A12X 和 A12Z 需要各自的 usbliter8 构建（usbliter8_A12X-A12Z），用在 RP2350 的 Pico 2 上。",
-      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A12Z واللوحة مش هتاخد حاجة. A12X و A12Z ليهم بناء usbliter8 لوحده (usbliter8_A12X-A12Z) على Pico 2 بـ RP2350.",
+      "ar": "checkm8 يقف عند A11، فهذا السكتش لا يعمل pwn لـ A12Z واللوحة لن تأخذ شيئًا. A12X و A12Z لهما بناء usbliter8 وحده (usbliter8_A12X-A12Z) على Pico 2 بـ RP2350.",
       "es": "checkm8 termina en A11, así que este sketch no hará pwn en A12Z y la placa no recibirá nada. A12X y A12Z tienen su propia compilación de usbliter8 (usbliter8_A12X-A12Z) en una Pico 2 con RP2350.",
       "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A12Z e a placa não vai receber nada. A12X e A12Z têm a própria compilação do usbliter8 (usbliter8_A12X-A12Z) numa Pico 2 com RP2350.",
       "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A12Z và bo mạch sẽ không nhận được gì. A12X và A12Z có bản usbliter8 riêng (usbliter8_A12X-A12Z) trên Pico 2 dùng RP2350."
@@ -19018,7 +19018,7 @@
     "checkm8 заканчивается на A11, поэтому этот скетч не сделает pwn для A13 и плата не получит ничего. Маршрут для A13 на этой странице: Pico 2 на RP2350 с usbliter8, потому что прошивка для RP2040 сама пишет, что T8030 на ней не поддерживается.": {
       "en": "checkm8 stops at A11, so this sketch will not pwn A13 and the board will get nothing back. The route for A13 on this page: a Pico 2 on RP2350 with usbliter8, because the RP2040 firmware itself says T8030 is not supported on it.",
       "zh": "checkm8 止于 A11，所以这个 sketch 无法对 A13 完成 pwn，板子什么也收不到。这一页上 A13 的通路是：RP2350 的 Pico 2 加 usbliter8，因为 RP2040 的固件自己写着 T8030 在它上面不受支持。",
-      "ar": "checkm8 بيقف عند A11، فالسكتش ده مش بيعمل pwn لـ A13 واللوحة مش هتاخد حاجة. طريق A13 في الصفحة دي: Pico 2 بـ RP2350 و usbliter8، لأن فيرموير RP2040 نفسه بيقول إن T8030 مش مدعومة عليها.",
+      "ar": "checkm8 يقف عند A11، فهذا السكتش لا يعمل pwn لـ A13 واللوحة لن تأخذ شيئًا. طريق A13 في هذه الصفحة: Pico 2 بـ RP2350 و usbliter8، لأن فيرموير RP2040 نفسه يقول إن T8030 غير مدعومة عليها.",
       "es": "checkm8 termina en A11, así que este sketch no hará pwn en A13 y la placa no recibirá nada. La ruta para A13 en esta página: una Pico 2 con RP2350 y usbliter8, porque el propio firmware de RP2040 dice que T8030 no está soportado en ella.",
       "pt": "o checkm8 termina no A11, então este sketch não fará pwn no A13 e a placa não vai receber nada. A rota para A13 nesta página: uma Pico 2 com RP2350 e usbliter8, porque o próprio firmware do RP2040 diz que T8030 não é suportado nela.",
       "vi": "checkm8 dừng ở A11, nên sketch này không pwn được A13 và bo mạch sẽ không nhận được gì. Đường đi cho A13 trên trang này: Pico 2 dùng RP2350 với usbliter8, vì firmware của RP2040 tự ghi rằng T8030 không được hỗ trợ trên nó."
@@ -19026,7 +19026,7 @@
     "Этот скетч не делает pwn для {chip}: checkm8 заканчивается на A11. Для этого чипа на этой странице: плата Pico 2 на RP2350 с usbliter8.": {
       "en": "This sketch will not pwn {chip}: checkm8 stops at A11. For this chip on this page: a Pico 2 board on RP2350 with usbliter8.",
       "zh": "这个 sketch 无法对 {chip} 完成 pwn：checkm8 止于 A11。这一页上这个芯片的通路是：RP2350 的 Pico 2 板加 usbliter8。",
-      "ar": "السكتش ده مش بيعمل pwn لـ {chip}: checkm8 بيقف عند A11. للشريحة دي في الصفحة: لوحة Pico 2 بـ RP2350 و usbliter8.",
+      "ar": "هذا السكتش لا يعمل pwn لـ {chip}: checkm8 يقف عند A11. لهذه الشريحة في الصفحة: لوحة Pico 2 بـ RP2350 و usbliter8.",
       "es": "Este sketch no hará pwn en {chip}: checkm8 termina en A11. Para este chip en esta página: una placa Pico 2 con RP2350 y usbliter8.",
       "pt": "Este sketch não fará pwn no {chip}: o checkm8 termina no A11. Para este chip nesta página: uma placa Pico 2 com RP2350 e usbliter8.",
       "vi": "Sketch này không pwn được {chip}: checkm8 dừng ở A11. Với chip này trên trang này: bo mạch Pico 2 dùng RP2350 với usbliter8."
@@ -19770,7 +19770,7 @@
       "ru": "Файл таблицы NAND_Query отсутствует в этой установке или не читается: {path}. Переустановите программу официальным установщиком.",
       "en": "The NAND_Query table file is missing from this installation or cannot be read: {path}. Reinstall the program with the official installer.",
       "zh": "本次安装中缺少 NAND_Query 表文件或无法读取：{path}。请用官方安装程序重新安装。",
-      "ar": "ملف جدول NAND_Query مش موجود في التنصيبة دي أو مش بيتقرا: {path}. ثبّت البرنامج تاني بالمنصّب الرسمي.",
+      "ar": "ملف جدول NAND_Query غير موجود في هذا التنصيب أو غير مقروء: {path}. ثبّت البرنامج مرة أخرى بالمنصّب الرسمي.",
       "es": "El archivo de la tabla NAND_Query falta en esta instalación o no se puede leer: {path}. Reinstale el programa con el instalador oficial.",
       "pt": "O arquivo da tabela NAND_Query está faltando nesta instalação ou não pode ser lido: {path}. Reinstale o programa com o instalador oficial.",
       "vi": "Tệp bảng NAND_Query không có trong bản cài này hoặc không đọc được: {path}. Cài lại chương trình bằng bộ cài chính thức."
