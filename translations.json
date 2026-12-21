@@ -23109,7 +23109,7 @@
     "Три знака в каждой ячейке поколения: чтение · запись · форматирование. Точка значит, что в файле это не указано, и это не то же самое, что «не поддерживается».": {
       "en": "The three marks in each generation cell are read, write and format. A dot means the file does not state it, which is not the same as not supported.",
       "zh": "每个机型列里的三个符号依次是读、写、格式化。点表示文件没有写，和不支持不是一回事。",
-      "ar": "التلات علامات في كل خانة من خانات الموديلات: قراءة · كتابة · تهيئة. والنقطة معناها إن الملف ما ذكرش، وده مش زي «غير مدعوم».",
+      "ar": "التلات علامات في كل خانة من خانات الأجهزة: قراءة · كتابة · تهيئة. والنقطة معناها إن الملف ما ذكرش، وده مش زي «غير مدعوم».",
       "es": "Las tres marcas de cada columna de modelo son lectura, escritura y formateo. Un punto significa que el archivo no lo dice, y eso no es lo mismo que no compatible.",
       "pt": "As três marcas de cada coluna de modelo são leitura, escrita e formatação. Um ponto significa que o arquivo não diz, e isso não é o mesmo que não suportado.",
       "vi": "Ba dấu trong mỗi cột máy là đọc, ghi, định dạng. Dấu chấm nghĩa là tệp không ghi, không giống với không hỗ trợ."
