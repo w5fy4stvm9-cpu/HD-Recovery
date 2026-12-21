@@ -1487,7 +1487,7 @@
     "Копирование не удаляет журналы с телефона. Анализ даёт гипотезы, а не диагноз компонента.": {
       "en": "Copying keeps device logs. Analysis suggests hypotheses, not a component diagnosis.",
       "zh": "复制保留设备日志。分析仅提供可能原因。",
-      "ar": "النسخ ما بيحذفش سجلات الجهاز. التحليل يقدم احتمالات لا تشخيصًا للمكونات.",
+      "ar": "النسخ لا يحذف سجلات الجهاز. التحليل يقدّم احتمالات لا تشخيصًا للمكوّنات.",
       "es": "Copiar no borra los registros del teléfono. El análisis da hipótesis, no un diagnóstico del componente.",
       "pt": "Copiar não apaga os registros do telefone. A análise dá hipóteses, não um diagnóstico do componente.",
       "vi": "Sao chép không xóa nhật ký trên điện thoại. Phân tích đưa ra giả thuyết, không phải chẩn đoán linh kiện."
@@ -10979,7 +10979,7 @@
     "Связь по сеансу, а не по ECID. Файлы не удаляются с телефона.": {
       "en": "The link is the session, not the ECID. Files are not deleted from the phone.",
       "zh": "关联依据是本次会话，不是 ECID。文件不会从手机删除。",
-      "ar": "الربط بالجلسة، مش بـ ECID، والملفات ما بتتحذفش من التليفون.",
+      "ar": "الربط بالجلسة، لا بـ ECID، والملفات لا تُحذف من الهاتف.",
       "es": "El vínculo es la sesión, no el ECID. Los archivos no se borran del teléfono.",
       "pt": "A ligação é a sessão, não o ECID. Os arquivos não são apagados do telefone.",
       "vi": "Liên kết là phiên làm việc, không phải ECID. Tệp không bị xóa khỏi điện thoại."
@@ -11339,7 +11339,7 @@
     "Описание записал эксплойт ({pwnd}), а не загрузчик телефона, поэтому его поля, включая CPID и ECID, могут быть не от этого телефона, и по ним нельзя выбирать модель, сборку или проверять подпись.": {
       "en": "The descriptor was written by an exploit ({pwnd}), not by the phone bootrom, so its fields, CPID and ECID included, may not belong to this phone, and they cannot be used to choose a model or a build, or to check a signature.",
       "zh": "设备描述由漏洞利用载荷（{pwnd}）写入，而不是手机的 bootrom，因此其中字段（包括 CPID、ECID）可能不属于这部手机，不能用它们选择型号或固件版本，也不能用于校验签名。",
-      "ar": "الوصف كتبه مستغِلّ ({pwnd}) مش الـ bootrom بتاع التليفون، فقد تكون حقوله، ومنها CPID وECID، ليست لهذا الهاتف، ولا يصحّ البناء عليها لاختيار طراز أو إصدار أو للتحقق من توقيع.",
+      "ar": "الوصف كتبه مستغِلّ ({pwnd}) لا الـ bootrom الخاص بالهاتف، فقد تكون حقوله، ومنها CPID وECID، ليست لهذا الهاتف، ولا يصحّ البناء عليها لاختيار طراز أو إصدار.",
       "es": "La descripción la escribió un exploit ({pwnd}), no el bootrom del teléfono, así que sus campos, CPID y ECID incluidos, pueden no ser de este teléfono, y no sirven para elegir modelo o versión ni para comprobar la firma.",
       "pt": "A descrição foi escrita por um exploit ({pwnd}), não pelo bootrom do telefone, por isso os campos, CPID e ECID incluídos, podem não ser deste telefone, e não servem para escolher modelo ou versão nem para verificar a assinatura.",
       "vi": "Phần mô tả do một exploit ({pwnd}) ghi, không phải bootrom của điện thoại, nên các trường, kể cả CPID và ECID, có thể không phải của điện thoại này, và không dùng để chọn kiểu máy hay bản dựng cũng như kiểm tra chữ ký."
@@ -15225,7 +15225,7 @@
       "ru": "Что нужно",
       "en": "What it needs",
       "zh": "需要什么",
-      "ar": "اللي محتاجينه",
+      "ar": "ما نحتاجه",
       "es": "Qué necesita",
       "pt": "O que precisa",
       "vi": "Cần gì"
@@ -15288,7 +15288,7 @@
       "ru": "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.",
       "en": "No, the device did not say. That does not mean it is not opened: it means it is silent.",
       "zh": "没有，设备没有说明。这不表示它没被打开，只表示它没有说话。",
-      "ar": "لأ، الجهاز ماقالش. ده مش معناه إنه مش مفتوح، ده معناه إنه ساكت.",
+      "ar": "لا، الجهاز لم يقل. هذا لا يعني أنه غير مفتوح، بل يعني أنه صامت.",
       "es": "No, el dispositivo no lo dijo. Eso no significa que no esté abierto: significa que calla.",
       "pt": "Não, o aparelho não disse. Isso não significa que não esteja aberto: significa que ele está calado.",
       "vi": "Không, thiết bị không nói. Điều đó không có nghĩa là nó chưa mở: nghĩa là nó im lặng."
@@ -15306,7 +15306,7 @@
       "ru": "неизвестно",
       "en": "unknown",
       "zh": "未知",
-      "ar": "مش معروف",
+      "ar": "غير معروف",
       "es": "desconocido",
       "pt": "desconhecido",
       "vi": "không rõ"
@@ -15324,7 +15324,7 @@
       "ru": "Файл IPSW не выбран: выберите его на странице прошивки.",
       "en": "No IPSW chosen: pick one on the firmware page.",
       "zh": "未选择 IPSW：请在固件页面选择。",
-      "ar": "مفيش IPSW متختار: اختاره من صفحة الفلاشة.",
+      "ar": "لا يوجد IPSW مختار: اختره من صفحة الفلاشة.",
       "es": "No hay IPSW elegido: elígelo en la página de firmware.",
       "pt": "Nenhum IPSW escolhido: escolha na página de firmware.",
       "vi": "Chưa chọn IPSW: chọn ở trang firmware."
@@ -15342,7 +15342,7 @@
       "ru": "Донгл оставляет телефон в состоянии, которое принимает неподписанный образ, затем обычный USB.",
       "en": "The dongle leaves the phone in a state that accepts an unsigned image, then ordinary USB.",
       "zh": "加密狗把手机留在接受未签名镜像的状态，然后走普通 USB。",
-      "ar": "الدونجل بيسيب التليفون في وضع بيقبل صورة غير موقّعة، وبعد كده USB عادي.",
+      "ar": "الدونجل يترك الهاتف في وضع يقبل صورة غير موقّعة، ثم USB عادي.",
       "es": "El dongle deja el teléfono en un estado que acepta una imagen sin firmar, luego USB normal.",
       "pt": "O dongle deixa o telefone num estado que aceita uma imagem não assinada, depois USB normal.",
       "vi": "Dongle để điện thoại ở trạng thái nhận ảnh không ký, sau đó USB thường."
@@ -15351,7 +15351,7 @@
       "ru": "Кабель pico2. Без кабеля способа нет.",
       "en": "The pico2 cable. Without it there is no way.",
       "zh": "pico2 线缆。没有线缆就没有办法。",
-      "ar": "كابل pico2. من غير الكابل مفيش طريقة.",
+      "ar": "كابل pico2. بدون الكابل لا توجد طريقة.",
       "es": "El cable pico2. Sin él no hay forma.",
       "pt": "O cabo pico2. Sem ele não há caminho.",
       "vi": "Cáp pico2. Không có cáp thì không có cách."
@@ -15360,7 +15360,7 @@
       "ru": "Известного способа нет. Так и написано, а не спрятано.",
       "en": "No known way. Written as it is, not hidden.",
       "zh": "没有已知方法。就这么写着，没有隐藏。",
-      "ar": "مفيش طريقة معروفة. مكتوبة كده، مش مخفية.",
+      "ar": "لا توجد طريقة معروفة. مكتوبة كذلك، وليست مخفية.",
       "es": "No hay forma conocida. Escrito así, no escondido.",
       "pt": "Não há caminho conhecido. Escrito assim, não escondido.",
       "vi": "Không có cách đã biết. Ghi đúng như vậy, không giấu."
@@ -15378,7 +15378,7 @@
       "ru": "Это не IPSW: файл не читается как zip-архив.",
       "en": "This is not an IPSW: the file does not read as a zip archive.",
       "zh": "这不是 IPSW：文件无法作为 zip 读取。",
-      "ar": "ده مش IPSW: الملف مش مقروء كأرشيف zip.",
+      "ar": "هذا ليس IPSW: الملف غير مقروء كأرشيف zip.",
       "es": "Esto no es un IPSW: el archivo no se lee como zip.",
       "pt": "Isto não é um IPSW: o arquivo não é lido como zip.",
       "vi": "Đây không phải IPSW: tệp không đọc được như zip."
@@ -15387,7 +15387,7 @@
       "ru": "В архиве нет BuildManifest.plist, поэтому взять из него нечего.",
       "en": "There is no BuildManifest.plist in the archive, so there is nothing to read.",
       "zh": "压缩包里没有 BuildManifest.plist，所以没东西可读。",
-      "ar": "مفيش BuildManifest.plist جوه الأرشيف، فمفيش حاجة نقراها.",
+      "ar": "لا يوجد BuildManifest.plist داخل الأرشيف، فلا شيء نقرأه.",
       "es": "No hay BuildManifest.plist en el archivo, así que no hay nada que leer.",
       "pt": "Não há BuildManifest.plist no arquivo, então não há o que ler.",
       "vi": "Không có BuildManifest.plist trong tệp nén nên không có gì để đọc."
@@ -15396,7 +15396,7 @@
       "ru": "В BuildManifest нет записи об образе восстановления. Ключи, которые в нём есть: {keys}.",
       "en": "BuildManifest has no restore image entry. The keys it does have: {keys}.",
       "zh": "BuildManifest 里没有恢复镜像条目。它有的键：{keys}。",
-      "ar": "BuildManifest مفيهوش صف لصورة الاستعادة. المفاتيح اللي فيه: {keys}.",
+      "ar": "BuildManifest لا يحتوي صفًا لصورة الاستعادة. المفاتيح التي فيه: {keys}.",
       "es": "BuildManifest no tiene entrada de imagen de restauración. Las claves que tiene: {keys}.",
       "pt": "BuildManifest não tem entrada de imagem de restauração. As chaves que tem: {keys}.",
       "vi": "BuildManifest không có mục ảnh khôi phục. Các khóa nó có: {keys}."
@@ -15405,7 +15405,7 @@
       "ru": "BuildManifest называет {path}, но такого файла в архиве нет.",
       "en": "BuildManifest names {path}, but there is no such file in the archive.",
       "zh": "BuildManifest 指定了 {path}，但压缩包里没有这个文件。",
-      "ar": "BuildManifest بيقول {path}، بس الملف ده مش موجود في الأرشيف.",
+      "ar": "BuildManifest يقول {path}، لكن هذا الملف غير موجود في الأرشيف.",
       "es": "BuildManifest nombra {path}, pero ese archivo no está en el paquete.",
       "pt": "BuildManifest nomeia {path}, mas esse arquivo não está no pacote.",
       "vi": "BuildManifest ghi {path}, nhưng không có tệp đó trong gói."
@@ -15414,7 +15414,7 @@
       "ru": "Хеш не совпал: в BuildManifest {expected}, у файла {actual}. Файл не записан.",
       "en": "The hash does not match: BuildManifest says {expected}, the file is {actual}. Nothing was written.",
       "zh": "哈希不匹配：BuildManifest 为 {expected}，文件为 {actual}。未写入任何文件。",
-      "ar": "الهاش مش مطابق: BuildManifest بيقول {expected}، والملف {actual}. مفيش حاجة اتكتبت.",
+      "ar": "الهاش غير مطابق: BuildManifest يقول {expected}، والملف {actual}. لم يُكتب شيء.",
       "es": "El hash no coincide: BuildManifest dice {expected}, el archivo es {actual}. No se escribió nada.",
       "pt": "O hash não confere: BuildManifest diz {expected}, o arquivo é {actual}. Nada foi escrito.",
       "vi": "Hash không khớp: BuildManifest ghi {expected}, tệp là {actual}. Không ghi gì cả."
@@ -15423,7 +15423,7 @@
       "ru": "В BuildManifest нет хеша для этого образа, поэтому проверить его нечем: файл записан без проверки.",
       "en": "BuildManifest has no hash for this image, so there is nothing to check it against: the file was written unchecked.",
       "zh": "BuildManifest 没有这个镜像的哈希，因此无法校验：文件已写入但未校验。",
-      "ar": "BuildManifest مفيهوش هاش للصورة دي، فمفيش حاجة نتحقق بيها: الملف اتكتب من غير تحقق.",
+      "ar": "BuildManifest لا يحتوي هاش لهذه الصورة، فلا شيء نتحقق به: كُتب الملف بدون تحقّق.",
       "es": "BuildManifest no tiene hash para esta imagen, así que no hay con qué comprobarla: el archivo se escribió sin comprobar.",
       "pt": "BuildManifest não tem hash para esta imagem, então não há com o que conferir: o arquivo foi gravado sem conferência.",
       "vi": "BuildManifest không có hash cho ảnh này nên không có gì để đối chiếu: tệp được ghi mà không kiểm tra."
@@ -15432,7 +15432,7 @@
       "ru": "Архив не читается: {why}.",
       "en": "The archive does not read: {why}.",
       "zh": "压缩包无法读取：{why}。",
-      "ar": "الأرشيف مش مقروء: {why}.",
+      "ar": "الأرشيف غير مقروء: {why}.",
       "es": "El paquete no se lee: {why}.",
       "pt": "O pacote não é lido: {why}.",
       "vi": "Không đọc được gói: {why}."
@@ -15468,7 +15468,7 @@
       "ru": "Отчёт ещё не собран: сначала соберите его на странице устройства.",
       "en": "No report has been built yet: build it first on the device page.",
       "zh": "尚未生成报告：请先在设备页面生成。",
-      "ar": "التقرير لسه مااتجمعش: جمعه الأول من صفحة الجهاز.",
+      "ar": "لم يُجمع التقرير بعد: اجمعْه أولًا من صفحة الجهاز.",
       "es": "Todavía no hay informe: genérelo primero en la página del dispositivo.",
       "pt": "Ainda não há relatório: gere-o primeiro na página do dispositivo.",
       "vi": "Chưa có báo cáo: hãy tạo trước ở trang thiết bị."
@@ -15486,7 +15486,7 @@
       "ru": "Что можно измерить в текущем режиме, и что нельзя",
       "en": "What can be measured in the current mode, and what cannot",
       "zh": "当前模式下能测什么，不能测什么",
-      "ar": "اللي ينفع يتقاس في الوضع الحالي، واللي ماينفعش",
+      "ar": "ما يمكن قياسه في الوضع الحالي، وما لا يمكن",
       "es": "Qué se puede medir en el modo actual y qué no",
       "pt": "O que pode ser medido no modo atual e o que não pode",
       "vi": "Đo được gì trong chế độ hiện tại và không đo được gì"
@@ -15531,7 +15531,7 @@
       "ru": "Режим не прочитан, поэтому строка не проверена",
       "en": "The mode was not read, so this row is unchecked",
       "zh": "未读取模式，因此该行未检查",
-      "ar": "الوضع مش مقروء، فالسطر مااتأكدش",
+      "ar": "الوضع غير مقروء، فلم يتأكد السطر",
       "es": "No se leyó el modo, así que la fila no se comprobó",
       "pt": "O modo não foi lido, então a linha não foi verificada",
       "vi": "Chưa đọc được chế độ nên dòng này chưa kiểm"
@@ -15549,7 +15549,7 @@
       "ru": "Пока не прочитано",
       "en": "Not read yet",
       "zh": "尚未读取",
-      "ar": "لسه ماتقراش",
+      "ar": "لم يُقرأ بعد",
       "es": "Aún no leído",
       "pt": "Ainda não lido",
       "vi": "Chưa đọc"
@@ -15594,7 +15594,7 @@
       "ru": "MaxCapacity на iOS 27 — это процент, а не ёмкость: делить нельзя.",
       "en": "On iOS 27 MaxCapacity is a percentage, not a capacity: it must not be divided.",
       "zh": "iOS 27 上 MaxCapacity 是百分比，不是容量：不能相除。",
-      "ar": "MaxCapacity على iOS 27 نسبة مئوية مش سعة، ومفيش قسمة.",
+      "ar": "MaxCapacity على iOS 27 نسبة مئوية لا سعة، ولا قسمة.",
       "es": "En iOS 27 MaxCapacity es un porcentaje, no una capacidad: no se divide.",
       "pt": "No iOS 27 o MaxCapacity é percentual, não capacidade: não se divide.",
       "vi": "Trên iOS 27 MaxCapacity là phần trăm, không phải dung lượng: không chia."
@@ -15648,7 +15648,7 @@
       "ru": "Не подключён к питанию",
       "en": "Not connected to power",
       "zh": "未接通电源",
-      "ar": "مش متوصلة بالكهرباء",
+      "ar": "غير موصولة بالكهرباء",
       "es": "Sin corriente",
       "pt": "Sem corrente",
       "vi": "Không cắm nguồn"
@@ -15684,7 +15684,7 @@
       "ru": "Значит iOS не запускает проверку на этой модели: «не проверено», а не «не прошло».",
       "en": "So iOS is not running the check on this model: \"not verified\", not \"failed\".",
       "zh": "表示 iOS 未在该机型上运行此项检查：“未验证”，而不是“未通过”。",
-      "ar": "يعني iOS مش بيشغّل الفحص على الموديل ده: «مش متحقق»، مش «فاشل».",
+      "ar": "أي أن iOS لا يشغّل الفحص على هذا الموديل: «غير متحقّق»، لا «فاشل».",
       "es": "O sea que iOS no ejecuta la comprobación en este modelo: \"no verificado\", no \"fallido\".",
       "pt": "Ou seja, o iOS não executa a verificação neste modelo: \"não verificado\", não \"falhou\".",
       "vi": "Nghĩa là iOS không chạy kiểm tra trên model này: \"chưa xác minh\", không phải \"thất bại\"."
@@ -15711,7 +15711,7 @@
       "ru": "Boot RAM disk: не прочитано",
       "en": "Boot RAM disk: not read",
       "zh": "Boot RAM disk：未读取",
-      "ar": "Boot RAM disk: مش متقرأ",
+      "ar": "Boot RAM disk: لم يُقرأ",
       "es": "Boot RAM disk: sin leer",
       "pt": "Boot RAM disk: não lido",
       "vi": "Boot RAM disk: chưa đọc"
@@ -15729,7 +15729,7 @@
       "ru": "Boot RAM disk: телефона нет",
       "en": "Boot RAM disk: no phone",
       "zh": "Boot RAM disk：没有手机",
-      "ar": "Boot RAM disk: مفيش تليفون",
+      "ar": "Boot RAM disk: لا يوجد هاتف",
       "es": "Boot RAM disk: no hay teléfono",
       "pt": "Boot RAM disk: sem telefone",
       "vi": "Boot RAM disk: không có điện thoại"
@@ -15963,7 +15963,7 @@
       "ru": "Телефон должен быть в DFU, кабель — в USB-шилде платы, а не в компьютере.",
       "en": "The phone must be in DFU, and its cable goes into the board’s USB shield, not into the computer.",
       "zh": "手机需处于 DFU，线要插在板子的 USB 扩展板上，而不是电脑。",
-      "ar": "التليفون لازم يكون في DFU، والكابل في شيل USB بتاع البوردة، مش في الكمبيوتر.",
+      "ar": "يجب أن يكون الهاتف في DFU، والكابل في شيل USB الخاص بالبوردة، لا في الحاسوب.",
       "es": "El teléfono debe estar en DFU y su cable va al shield USB de la placa, no al ordenador.",
       "pt": "O telefone tem de estar em DFU e o cabo vai para o shield USB da placa, não para o computador.",
       "vi": "Điện thoại phải ở DFU, và cáp cắm vào shield USB của bo mạch, không phải vào máy tính."
@@ -16026,7 +16026,7 @@
       "ru": "Не Apple DFU",
       "en": "Not Apple DFU",
       "zh": "不是 Apple DFU",
-      "ar": "مش Apple DFU",
+      "ar": "ليس Apple DFU",
       "es": "No es Apple DFU",
       "pt": "Não é Apple DFU",
       "vi": "Không phải Apple DFU"
@@ -16053,7 +16053,7 @@
       "ru": "Портов нет",
       "en": "No ports",
       "zh": "没有端口",
-      "ar": "مفيش بورتات",
+      "ar": "لا توجد منافذ",
       "es": "Sin puertos",
       "pt": "Sem portas",
       "vi": "Không có cổng"
@@ -16062,7 +16062,7 @@
       "ru": "Плата не ответила на имя модели. Проверьте, что скетч загружен и что имя модели уходит без перевода строки.",
       "en": "The board did not answer the model name. Check that the sketch is uploaded and that the model name goes out with no line ending.",
       "zh": "板子没有回应型号名。请确认草稿已上传，且型号名发送时不带换行。",
-      "ar": "البوردة مردتش على اسم الموديل. اتأكد إن السكتش مرفوع على البوردة، وإن اسم الموديل بيتبعت من غير سطر جديد.",
+      "ar": "البوردة لم تردّ على اسم الموديل. تأكد أن السكتش مرفوع على البوردة، وأن اسم الموديل يُرسل بدون سطر جديد.",
       "es": "La placa no respondió al nombre del modelo. Comprueba que el sketch está cargado y que el nombre sale sin salto de línea.",
       "pt": "A placa não respondeu ao nome do modelo. Verifica que o sketch está carregado e que o nome sai sem mudança de linha.",
       "vi": "Bo mạch không trả lời tên model. Kiểm tra sketch đã nạp và tên model gửi đi không kèm xuống dòng."
@@ -16080,7 +16080,7 @@
       "ru": "Плата нашла USB-устройство, которое не является Apple DFU: телефон не в DFU или кабель не в шилде.",
       "en": "The board found a USB device that is not Apple DFU: the phone is not in DFU, or its cable is not in the shield.",
       "zh": "板子找到的 USB 设备不是 Apple DFU：手机不在 DFU，或线没插在扩展板上。",
-      "ar": "البوردة لقت جهاز USB مش Apple DFU: التليفون مش في DFU، أو الكابل مش في الشيل.",
+      "ar": "البوردة وجدت جهاز USB ليس Apple DFU: الهاتف ليس في DFU، أو الكابل ليس في الشيل.",
       "es": "La placa encontró un dispositivo USB que no es Apple DFU: el teléfono no está en DFU o el cable no está en el shield.",
       "pt": "A placa encontrou um dispositivo USB que não é Apple DFU: o telefone não está em DFU ou o cabo não está no shield.",
       "vi": "Bo mạch thấy một thiết bị USB không phải Apple DFU: điện thoại chưa ở DFU, hoặc cáp không cắm vào shield."
@@ -16143,7 +16143,7 @@
       "ru": "Такого порта нет.",
       "en": "There is no such port.",
       "zh": "没有这个端口。",
-      "ar": "البورت ده مش موجود.",
+      "ar": "هذا المنفذ غير موجود.",
       "es": "Ese puerto no existe.",
       "pt": "Essa porta não existe.",
       "vi": "Không có cổng đó."
@@ -16152,7 +16152,7 @@
       "ru": "Модель не выбрана.",
       "en": "No model chosen.",
       "zh": "未选择型号。",
-      "ar": "مفيش موديل متحدد.",
+      "ar": "لا يوجد موديل محدد.",
       "es": "No hay modelo elegido.",
       "pt": "Nenhum modelo escolhido.",
       "vi": "Chưa chọn model."
@@ -16206,7 +16206,7 @@
       "ru": "Только чтение: приложение ничего не пишет в телефон и не держит чужих данных. Поле, которого телефон не публикует, говорит об этом и перечисляет узлы, которые были опрошены.",
       "en": "Read only: the app writes nothing to the phone and holds no one else’s data. A field the phone does not publish says so and lists the nodes that were asked.",
       "zh": "只读：应用不向手机写入任何内容，也不保存他人数据。手机未发布的字段会说明这一点，并列出查询过的节点。",
-      "ar": "قراءة بس: البرنامج مابيكتبش أي حاجة على التليفون ومش بيحتفظ ببيانات حد. وأي خانة التليفون مش بينشرها بتقول كده وبتذكر العُقد اللي اتسألت.",
+      "ar": "قراءة فقط: البرنامج لا يكتب شيئًا على الهاتف ولا يحتفظ ببيانات أحد. وأي خانة لا ينشرها الهاتف تقول ذلك وتذكر العُقد التي سُئلت.",
       "es": "Solo lectura: la aplicación no escribe nada en el teléfono ni guarda datos de nadie. Un campo que el teléfono no publica lo dice y enumera los nodos consultados.",
       "pt": "Só leitura: a aplicação não escreve nada no telefone nem guarda dados de ninguém. Um campo que o telefone não publica diz isso e lista os nós consultados.",
       "vi": "Chỉ đọc: ứng dụng không ghi gì vào điện thoại và không giữ dữ liệu của ai. Trường mà điện thoại không công bố sẽ nói rõ và liệt kê các node đã hỏi."
@@ -16224,7 +16224,7 @@
       "ru": "Не читалось",
       "en": "Not read yet",
       "zh": "尚未读取",
-      "ar": "لسه ماتقراش",
+      "ar": "لم يُقرأ بعد",
       "es": "Sin leer",
       "pt": "Ainda não lido",
       "vi": "Chưa đọc"
@@ -16269,7 +16269,7 @@
       "ru": "телефон не сообщил",
       "en": "the phone did not report it",
       "zh": "手机未提供",
-      "ar": "التليفون مابلّغش عنها",
+      "ar": "لم يُبلّغ عنها الهاتف",
       "es": "el teléfono no lo reportó",
       "pt": "o telefone não reportou",
       "vi": "điện thoại không báo"
@@ -16278,7 +16278,7 @@
       "ru": "узла нет",
       "en": "no such node",
       "zh": "没有该节点",
-      "ar": "العقدة مش موجودة",
+      "ar": "العقدة غير موجودة",
       "es": "no hay tal nodo",
       "pt": "não há esse nó",
       "vi": "không có node đó"
@@ -16287,7 +16287,7 @@
       "ru": "в узле нет ключа с серийным номером",
       "en": "the node has no serial key",
       "zh": "节点里没有序列号键",
-      "ar": "مفيش مفتاح سيريال في العقدة",
+      "ar": "لا يوجد مفتاح سيريال في العقدة",
       "es": "el nodo no tiene clave de serie",
       "pt": "o nó não tem chave de série",
       "vi": "node không có khóa số sê-ri"
@@ -16296,7 +16296,7 @@
       "ru": "в узле нет флага авторизации",
       "en": "the node has no authentication flag",
       "zh": "节点里没有认证标志",
-      "ar": "مفيش فلاج توثيق في العقدة",
+      "ar": "لا يوجد علم توثيق في العقدة",
       "es": "el nodo no tiene marca de autenticación",
       "pt": "o nó não tem marca de autenticação",
       "vi": "node không có cờ xác thực"
@@ -16305,7 +16305,7 @@
       "ru": "в узле нет ключа LCD",
       "en": "the node has no LCD key",
       "zh": "节点里没有 LCD 键",
-      "ar": "مفيش مفتاح LCD في العقدة",
+      "ar": "لا يوجد مفتاح LCD في العقدة",
       "es": "el nodo no tiene clave LCD",
       "pt": "o nó não tem chave LCD",
       "vi": "node không có khóa LCD"
@@ -16332,7 +16332,7 @@
       "ru": "ключи в узле",
       "en": "keys in the node",
       "zh": "节点中的键",
-      "ar": "المفاتيح اللي في العقدة",
+      "ar": "المفاتيح الموجودة في العقدة",
       "es": "claves en el nodo",
       "pt": "chaves no nó",
       "vi": "các khóa trong node"
@@ -16341,7 +16341,7 @@
       "ru": "Список моделей, для которых существует payload, в этой сборке отсутствует: приложение не держит ничьих данных и не выдумывает список.",
       "en": "This build carries no list of models a payload is known to exist for: the app holds no one else’s data and will not invent a list.",
       "zh": "此版本没有“已知存在 payload 的机型”清单：应用不保存他人数据，也不会编造清单。",
-      "ar": "النسخة دي مافيهاش لستة بالموديلات اللي ليها payload: البرنامج مش بيحتفظ ببيانات حد، ومش بيألّف لستة.",
+      "ar": "هذه النسخة لا تحتوي قائمة بالموديلات التي لها payload: البرنامج لا يحتفظ ببيانات أحد، ولا يؤلّف قائمة.",
       "es": "Esta versión no incluye una lista de modelos con payload conocido: la aplicación no guarda datos de nadie y no inventará una lista.",
       "pt": "Esta versão não inclui uma lista de modelos com payload conhecido: a aplicação não guarda dados de ninguém e não vai inventar uma lista.",
       "vi": "Bản này không có danh sách model đã biết có payload: ứng dụng không giữ dữ liệu của ai và sẽ không tự bịa danh sách."
@@ -16350,7 +16350,7 @@
       "ru": "Модели с известным payload: ",
       "en": "Models with a known payload: ",
       "zh": "已知有 payload 的机型：",
-      "ar": "الموديلات اللي لها payload معروف: ",
+      "ar": "الموديلات التي لها payload معروف:",
       "es": "Modelos con payload conocido: ",
       "pt": "Modelos com payload conhecido: ",
       "vi": "Model có payload đã biết: "
@@ -16359,7 +16359,7 @@
       "ru": "какой ключ здесь — не названо ни одним источником",
       "en": "which key this is has not been named by any source",
       "zh": "哪个键对应此项，没有任何来源说明",
-      "ar": "مفيش مصدر بيقول أي مفتاح هنا هو كود الشيب",
+      "ar": "لا مصدر يقول أي مفتاح هنا هو كود الشريحة",
       "es": "ninguna fuente dice qué clave es esta",
       "pt": "nenhuma fonte diz qual é esta chave",
       "vi": "chưa nguồn nào nói khóa nào là trường này"
@@ -16368,7 +16368,7 @@
       "ru": "кандидат, не ответ",
       "en": "a candidate, not the answer",
       "zh": "候选，不是答案",
-      "ar": "مرشح، مش الإجابة",
+      "ar": "مرشَّح، لا الإجابة",
       "es": "candidato, no la respuesta",
       "pt": "candidato, não a resposta",
       "vi": "ứng viên, không phải đáp án"
@@ -16386,7 +16386,7 @@
       "ru": "Эта модель показывает узел авторизации дисплея: ",
       "en": "This model exposes a display authentication node: ",
       "zh": "此机型公开了显示认证节点：",
-      "ar": "الموديل ده بيوري عقدة توثيق الشاشة: ",
+      "ar": "هذا الموديل يُظهر عقدة توثيق الشاشة:",
       "es": "Este modelo expone un nodo de autenticación de pantalla: ",
       "pt": "Este modelo expõe um nó de autenticação de ecrã: ",
       "vi": "Model này có node xác thực màn hình: "
@@ -16395,7 +16395,7 @@
       "ru": "это то, что видно с телефона, а не утверждение, что для неё есть payload.",
       "en": "that is what the phone shows, not a claim that a payload exists for it.",
       "zh": "这是手机显示的事实，不是“存在 payload”的断言。",
-      "ar": "ده اللي التليفون بيوريه، مش كلام إن فيه payload لها.",
+      "ar": "هذا ما يُظهره الهاتف، وليس تأكيدًا بوجود payload لها.",
       "es": "eso es lo que muestra el teléfono, no que exista un payload para él.",
       "pt": "isso é o que o telefone mostra, não que exista um payload para ele.",
       "vi": "đó là điều điện thoại cho thấy, không phải khẳng định có payload cho nó."
@@ -16404,7 +16404,7 @@
       "ru": "Узел авторизации дисплея не ответил: по этому телефону сказать нечего.",
       "en": "The display authentication node did not answer: there is nothing to say about this phone.",
       "zh": "显示认证节点没有响应：这台手机无从判断。",
-      "ar": "عقدة توثيق الشاشة مردتش: مفيش حاجة تتقال عن التليفون ده.",
+      "ar": "عقدة توثيق الشاشة لم تردّ: لا شيء يُقال عن هذا الهاتف.",
       "es": "El nodo de autenticación de pantalla no respondió: no hay nada que decir de este teléfono.",
       "pt": "O nó de autenticação de ecrã não respondeu: não há nada a dizer sobre este telefone.",
       "vi": "Node xác thực màn hình không trả lời: không có gì để nói về điện thoại này."
@@ -16422,7 +16422,7 @@
       "ru": "Серийные номера по позициям, флаги телефона и что здесь решить нельзя",
       "en": "Serials by position, the phone’s flags, and what cannot be decided here",
       "zh": "按位置的序列号、手机标志，以及这里无法判断的事",
-      "ar": "السيريالات حسب المكان، وفلاجات التليفون، واللي ماينفعش يتحسم هنا",
+      "ar": "السيريالات حسب المكان، وأعلام الهاتف، وما لا يمكن حسمه هنا",
       "es": "Series por posición, los indicadores del teléfono y lo que aquí no se puede decidir",
       "pt": "Séries por posição, os indicadores do telefone e o que aqui não se pode decidir",
       "vi": "Số sê-ri theo vị trí, cờ của điện thoại và điều không thể kết luận ở đây"
@@ -16431,7 +16431,7 @@
       "ru": "Только чтение. Флаги Expected и Active печатаются так, как их опубликовал телефон, а ключи проверки — сырые: «оригинал» или «заменено» по этому чтению не выносится.",
       "en": "Read only. The Expected and Active flags are printed as the phone published them, and the validation keys are raw: no \"original\" or \"replaced\" verdict is made from this reading.",
       "zh": "只读。Expected 和 Active 标志按手机发布原样显示，校验键为原始值：不据此判断“原装”或“更换过”。",
-      "ar": "قراءة بس. فلاجات Expected و Active بتتطبع زي ما التليفون نشرها، ومفاتيح التحقق خام: مفيش حكم «أصلي» أو «متغير» من القراءة دي.",
+      "ar": "قراءة فقط. تُطبع أعلام Expected و Active كما نشرها الهاتف، ومفاتيح التحقق خام: لا حكم «أصلي» أو «مستبدل» من هذه القراءة.",
       "es": "Solo lectura. Los indicadores Expected y Active se imprimen tal como los publicó el teléfono, y las claves de validación son crudas: no se dictamina \"original\" ni \"cambiada\".",
       "pt": "Só leitura. Os indicadores Expected e Active são impressos como o telefone os publicou, e as chaves de validação são cruas: não se conclui \"original\" nem \"substituída\".",
       "vi": "Chỉ đọc. Cờ Expected và Active được in đúng như điện thoại công bố, các khóa kiểm tra là thô: không kết luận \"zin\" hay \"đã thay\"."
@@ -16503,7 +16503,7 @@
       "ru": "в узле нет глубинного модуля",
       "en": "the node has no depth module",
       "zh": "节点里没有深度模组",
-      "ar": "مفيش موديول عمق في العقدة",
+      "ar": "لا توجد وحدة عمق في العقدة",
       "es": "el nodo no tiene módulo de profundidad",
       "pt": "o nó não tem módulo de profundidade",
       "vi": "node không có module độ sâu"
@@ -16512,7 +16512,7 @@
       "ru": "в узле нет флагов",
       "en": "the node has no flags",
       "zh": "节点里没有标志",
-      "ar": "مفيش فلاجات في العقدة",
+      "ar": "لا توجد أعلام في العقدة",
       "es": "el nodo no tiene indicadores",
       "pt": "o nó não tem indicadores",
       "vi": "node không có cờ"
@@ -16521,7 +16521,7 @@
       "ru": "в узле нет ключей проверки",
       "en": "the node has no validation keys",
       "zh": "节点里没有校验键",
-      "ar": "مفيش مفاتيح تحقق في العقدة",
+      "ar": "لا توجد مفاتيح تحقّق في العقدة",
       "es": "el nodo no tiene claves de validación",
       "pt": "o nó não tem chaves de validação",
       "vi": "node không có khóa kiểm tra"
@@ -16530,7 +16530,7 @@
       "ru": "судья — человек на телефоне",
       "en": "a person on the phone is the judge",
       "zh": "由人在手机上判断",
-      "ar": "الحكم بيرجع لواحد على التليفون نفسه",
+      "ar": "الحكم يعود لواحد على الهاتف نفسه",
       "es": "lo juzga una persona en el teléfono",
       "pt": "quem julga é uma pessoa no telefone",
       "vi": "người cầm máy là người đánh giá"
@@ -16548,7 +16548,7 @@
       "ru": "Это сырые ключи телефона, а не заключение: приложение по ним ничего не решает.",
       "en": "These are the phone’s raw keys, not a conclusion: the app decides nothing from them.",
       "zh": "这些是手机的原始键，不是结论：应用不据此做任何判断。",
-      "ar": "دي مفاتيح التليفون الخام، مش حكم: البرنامج مابيحكمش بيها.",
+      "ar": "هذه مفاتيح الهاتف الخام، وليست حكمًا: البرنامج لا يحكم بها.",
       "es": "Son las claves crudas del teléfono, no una conclusión: la aplicación no decide nada con ellas.",
       "pt": "São as chaves cruas do telefone, não uma conclusão: a aplicação não decide nada com elas.",
       "vi": "Đây là các khóa thô của điện thoại, không phải kết luận: ứng dụng không quyết định gì từ chúng."
@@ -16557,7 +16557,7 @@
       "ru": "Качество снимка смотрится глазами на самом телефоне: с компьютера это не измерить.",
       "en": "Image quality is judged by eye on the phone itself: it cannot be measured from a computer.",
       "zh": "成像质量要在手机上看：从电脑无法测量。",
-      "ar": "جودة الصورة بتتشاف بالعين على التليفون نفسه: من الكمبيوتر مفيش قياس ليها.",
+      "ar": "جودة الصورة تُرى بالعين على الهاتف نفسه: من الحاسوب لا قياس لها.",
       "es": "La calidad de imagen se juzga a ojo en el propio teléfono: desde un ordenador no se mide.",
       "pt": "A qualidade de imagem avalia-se a olho no próprio telefone: do computador não se mede.",
       "vi": "Chất lượng ảnh phải nhìn bằng mắt trên chính điện thoại: từ máy tính không đo được."
@@ -16575,7 +16575,7 @@
       "ru": "Что читается с платы, а что делается на самом телефоне",
       "en": "What can be read here, and what is done on the phone itself",
       "zh": "这里能读到什么，哪些要在手机上做",
-      "ar": "اللي بيتقرا من هنا، واللي بيتعمل على التليفون نفسه",
+      "ar": "ما يُقرأ من هنا، وما يُنفَّذ على الهاتف نفسه",
       "es": "Lo que se puede leer aquí y lo que se hace en el propio teléfono",
       "pt": "O que se pode ler aqui e o que se faz no próprio telefone",
       "vi": "Những gì đọc được ở đây và những gì phải làm trên điện thoại"
@@ -16584,7 +16584,7 @@
       "ru": "Компьютер не может ни проиграть тон в телефон, ни записать с его микрофона — ни в одном режиме. Единственное, что здесь читается, — наличие узла усилителя, и это только наличие: мёртвый динамик с живым усилителем выглядит так же.",
       "en": "A computer can neither play a tone into the phone nor record from its microphone, in any mode. The only thing read here is whether the amplifier node exists, and that is presence only: a dead speaker with a live amplifier looks exactly the same.",
       "zh": "电脑在任何模式下都无法向手机播放声音，也无法从麦克风录音。这里唯一能读到的是放大器节点是否存在，而这只是存在性：坏掉的喇叭与正常的放大器看起来完全一样。",
-      "ar": "الكمبيوتر ماينفعش يشغّل نغمة على التليفون ولا يسجّل من الميكروفون، في أي وضع. اللي بيتقرا هنا هو وجود عقدة المكبّر بس، وده وجود بس: سماعة ميتة مع مكبّر شغال بتبان زي بعض.",
+      "ar": "الحاسوب لا يستطيع تشغيل نغمة على الهاتف ولا التسجيل من الميكروفون، في أي وضع. الذي يُقرأ هنا هو وجود عقدة المكبّر فقط، وهو وجود فقط: سماعة ميتة مع مكبّر يعمل تبدوان متطابقتين.",
       "es": "Un ordenador no puede reproducir un tono en el teléfono ni grabar de su micrófono, en ningún modo. Lo único que se lee aquí es si existe el nodo del amplificador, y eso es solo presencia: un altavoz muerto con un amplificador vivo se ve exactamente igual.",
       "pt": "Um computador não consegue reproduzir um tom no telefone nem gravar do seu microfone, em nenhum modo. O único dado lido aqui é se o nó do amplificador existe, e isso é só presença: um altifalante morto com um amplificador vivo parece exatamente igual.",
       "vi": "Máy tính không thể phát âm thanh vào điện thoại hay ghi từ micro của nó, ở bất kỳ chế độ nào. Thứ duy nhất đọc được ở đây là node khuếch đại có tồn tại hay không, và đó chỉ là sự hiện diện: loa hỏng với khuếch đại còn sống trông giống hệt nhau."
@@ -16701,7 +16701,7 @@
       "ru": "Сделайте на телефоне: тест динамика в диагностике Apple. Он громкий — предупредите тех, кто рядом.",
       "en": "Do it on the phone: the speaker test in Apple diagnostics. It is loud — warn whoever is nearby.",
       "zh": "在手机上做：Apple 诊断里的扬声器测试。声音很大，提醒周围的人。",
-      "ar": "اعمله على التليفون: اختبار السماعة في تشخيص Apple. صوته عالي — نبّه اللي حواليك.",
+      "ar": "نفّذه على الهاتف: اختبار السماعة في تشخيص Apple. صوته عالٍ — نبّه من حولك.",
       "es": "Hazlo en el teléfono: la prueba del altavoz en el diagnóstico de Apple. Suena fuerte: avisa a quien esté cerca.",
       "pt": "Faz no telefone: o teste do altifalante no diagnóstico da Apple. É alto — avisa quem estiver perto.",
       "vi": "Làm trên điện thoại: bài kiểm tra loa trong chẩn đoán của Apple. Âm lượng lớn — báo cho người xung quanh."
@@ -16710,7 +16710,7 @@
       "ru": "Сделайте на телефоне: тест микрофона в диагностике Apple, по короткой записи на каждый микрофон. Запись после теста удаляется.",
       "en": "Do it on the phone: the microphone test in Apple diagnostics, a short clip per microphone. The recording is deleted after the test.",
       "zh": "在手机上做：Apple 诊断里的麦克风测试，每个麦克风录一小段。测试后录音会删除。",
-      "ar": "اعمله على التليفون: اختبار الميكروفون في تشخيص Apple، تسجيل قصير لكل ميكروفون. التسجيل بيتمسح بعد الاختبار.",
+      "ar": "نفّذه على الهاتف: اختبار الميكروفون في تشخيص Apple، تسجيل قصير لكل ميكروفون. يُحذف التسجيل بعد الاختبار.",
       "es": "Hazlo en el teléfono: la prueba del micrófono en el diagnóstico de Apple, un clip corto por micrófono. La grabación se borra tras la prueba.",
       "pt": "Faz no telefone: o teste do microfone no diagnóstico da Apple, um clipe curto por microfone. A gravação é apagada após o teste.",
       "vi": "Làm trên điện thoại: bài kiểm tra micro trong chẩn đoán của Apple, mỗi micro một đoạn ngắn. Bản ghi bị xoá sau khi kiểm tra."
@@ -16719,7 +16719,7 @@
       "ru": "Нужен подписанный диагностический образ Apple и эксплойт загрузчика: с обычного компьютера это недостижимо.",
       "en": "It needs a signed Apple diagnostic image and a bootrom exploit: not reachable from an ordinary computer.",
       "zh": "需要已签名的 Apple 诊断镜像和引导漏洞利用：普通电脑无法做到。",
-      "ar": "محتاج صورة تشخيص من Apple موقّعة وإكسبلويت للبوت روم: من كمبيوتر عادي ده مش متاح.",
+      "ar": "يحتاج صورة تشخيص من Apple موقّعة وإكسبلويت للبوت روم: من حاسوب عادي هذا غير متاح.",
       "es": "Necesita una imagen de diagnóstico de Apple firmada y un exploit del bootrom: no es alcanzable desde un ordenador normal.",
       "pt": "Precisa de uma imagem de diagnóstico da Apple assinada e de um exploit do bootrom: não é alcançável a partir de um computador comum.",
       "vi": "Cần ảnh chẩn đoán Apple đã ký và một exploit bootrom: máy tính thường không làm được."
@@ -16728,7 +16728,7 @@
       "ru": "Это только наличие узла: мёртвый динамик с живым усилителем выглядит точно так же.",
       "en": "This is presence only: a dead speaker with a live amplifier looks exactly the same.",
       "zh": "这只是节点存在：坏掉的喇叭与正常的放大器看起来完全一样。",
-      "ar": "ده وجود العقدة بس: سماعة ميتة مع مكبّر شغال بتبان زي بعض بالظبط.",
+      "ar": "هذا وجود العقدة فقط: سماعة ميتة مع مكبّر يعمل تبدوان متطابقتين تمامًا.",
       "es": "Esto es solo presencia: un altavoz muerto con un amplificador vivo se ve exactamente igual.",
       "pt": "Isto é só presença: um altifalante morto com um amplificador vivo parece exatamente igual.",
       "vi": "Đây chỉ là sự hiện diện: loa hỏng với khuếch đại còn sống trông giống hệt nhau."
@@ -16746,7 +16746,7 @@
       "ru": "Что этот анализ получает с компьютера, а что — только на телефоне",
       "en": "What this analysis gets from the computer, and what only from the phone",
       "zh": "这项分析从电脑能取得什么，哪些只能在手机上",
-      "ar": "اللي التحليل ده بيجيبه من الكمبيوتر، واللي من التليفون بس",
+      "ar": "ما يأتي به هذا التحليل من الحاسوب، وما يأتي من الهاتف فقط",
       "es": "Lo que este análisis obtiene del ordenador y lo que solo del teléfono",
       "pt": "O que esta análise obtém do computador e o que só do telefone",
       "vi": "Phân tích này lấy được gì từ máy tính và gì chỉ từ điện thoại"
@@ -16755,7 +16755,7 @@
       "ru": "Строка показывает значение только тогда, когда его действительно дал отчёт, справочник или карта датчиков, и рядом — источник. Где компьютер ответить не может, строка говорит почему и что делать на телефоне.",
       "en": "A row shows a value only when the report, the reference dataset or the sensor map actually gave it, with its source beside it. Where a computer cannot answer, the row says why and what to do on the phone.",
       "zh": "只有当报告、参考数据或传感器表确实给出时，行才显示值，并在旁边标出来源。电脑无法回答时，该行会说明原因以及在手机上该做什么。",
-      "ar": "السطر بيوري قيمة بس لما التقرير والمرجع وخريطة الحساسات يتفقوا على نفس القيمة، وجنبها مصدرها. ولما الكمبيوتر مايقدرش يجاوب، السطر بيقول ليه وإيه اللي يتعمل على التليفون.",
+      "ar": "لا يعرض السطر قيمة إلا حين يتفق التقرير والمرجع وخريطة الحساسات على القيمة نفسها، وبجانبها مصدرها. وحين لا يستطيع الحاسوب الإجابة، يقول السطر لماذا وما الذي يُنفَّذ على الهاتف.",
       "es": "Una fila muestra un valor solo cuando el informe, el conjunto de referencia o el mapa de sensores lo dan de verdad, con su fuente al lado. Donde un ordenador no puede responder, la fila dice por qué y qué hacer en el teléfono.",
       "pt": "Uma linha mostra um valor só quando o relatório, o conjunto de referência ou o mapa de sensores o dão de facto, com a fonte ao lado. Onde um computador não pode responder, a linha diz porquê e o que fazer no telefone.",
       "vi": "Một dòng chỉ hiện giá trị khi báo cáo, bộ dữ liệu tham chiếu hoặc bản đồ cảm biến thực sự cho nó, kèm nguồn bên cạnh. Khi máy tính không trả lời được, dòng đó nói vì sao và cần làm gì trên điện thoại."
@@ -16773,7 +16773,7 @@
       "ru": "Не собиралась",
       "en": "Not built yet",
       "zh": "尚未生成",
-      "ar": "لسه ماتجمعتش",
+      "ar": "لم تُجمع بعد",
       "es": "Sin generar",
       "pt": "Ainda não construído",
       "vi": "Chưa tạo"
@@ -16908,7 +16908,7 @@
       "ru": "отчёт не открыт",
       "en": "no report is open",
       "zh": "没有打开报告",
-      "ar": "مفيش تقرير مفتوح",
+      "ar": "لا يوجد تقرير مفتوح",
       "es": "no hay informe abierto",
       "pt": "não há relatório aberto",
       "vi": "chưa mở báo cáo"
@@ -16926,7 +16926,7 @@
       "ru": "в шапке отчёта нет полей",
       "en": "the report header has no fields",
       "zh": "报告头部没有字段",
-      "ar": "مفيش خانات في رأس التقرير",
+      "ar": "لا توجد خانات في رأس التقرير",
       "es": "la cabecera del informe no tiene campos",
       "pt": "o cabeçalho do relatório não tem campos",
       "vi": "phần đầu báo cáo không có trường"
@@ -16935,7 +16935,7 @@
       "ru": "в отчёте нет строки паники",
       "en": "the report has no panic line",
       "zh": "报告里没有 panic 行",
-      "ar": "مفيش سطر بانيك في التقرير",
+      "ar": "لا يوجد سطر بانيك في التقرير",
       "es": "el informe no tiene línea de pánico",
       "pt": "o relatório não tem linha de pânico",
       "vi": "báo cáo không có dòng panic"
@@ -16944,7 +16944,7 @@
       "ru": "справочник не знает такой подписи — причина не называется",
       "en": "the reference does not know this signature — no cause is named",
       "zh": "参考数据不认识此特征——不给出原因",
-      "ar": "المرجع مايعرفش البصمة دي — مفيش سبب بيتقال",
+      "ar": "المرجع لا يعرف هذه البصمة — لا يُقال سبب",
       "es": "el conjunto de referencia no conoce esta firma: no se nombra una causa",
       "pt": "o conjunto de referência não conhece esta assinatura: não se nomeia causa",
       "vi": "bộ tham chiếu không biết chữ ký này — không nêu nguyên nhân"
@@ -16953,7 +16953,7 @@
       "ru": "в отчёте нет кода, который знает справочник",
       "en": "the report has no code the reference knows",
       "zh": "报告里没有参考数据认识的代码",
-      "ar": "مفيش كود في التقرير المرجع يعرفه",
+      "ar": "لا يوجد كود في التقرير يعرفه المرجع",
       "es": "el informe no tiene ningún código que el conjunto de referencia conozca",
       "pt": "o relatório não tem nenhum código que o conjunto de referência conheça",
       "vi": "báo cáo không có mã nào mà bộ tham chiếu biết"
@@ -16962,7 +16962,7 @@
       "ru": "в журнале нет строк о датчиках",
       "en": "the log has no sensor lines",
       "zh": "日志里没有传感器行",
-      "ar": "مفيش سطور حساسات في السجل",
+      "ar": "لا توجد سطور حساسات في السجل",
       "es": "el registro no tiene líneas de sensores",
       "pt": "o registo não tem linhas de sensores",
       "vi": "log không có dòng cảm biến"
@@ -16971,7 +16971,7 @@
       "ru": "сбой был раньше: сейчас его состояние не прочитать",
       "en": "the panic already happened: its state cannot be read now",
       "zh": "故障发生在过去：现在读不到当时的状态",
-      "ar": "العطل حصل قبل كده: حالته وقتها ماتتقراش دلوقتي",
+      "ar": "وقع العطل قبل ذلك: حالته حينها لا تُقرأ الآن",
       "es": "el fallo ya ocurrió: su estado no se puede leer ahora",
       "pt": "a falha já aconteceu: o seu estado não se lê agora",
       "vi": "lỗi đã xảy ra rồi: không đọc được trạng thái lúc đó"
@@ -16989,7 +16989,7 @@
       "ru": "по этому чтению такой вывод не делается",
       "en": "this reading does not make that call",
       "zh": "这个读数不做这种判断",
-      "ar": "القراءة دي مابتحكمش بالحكم ده",
+      "ar": "هذه القراءة لا تحكم بهذا الحكم",
       "es": "esta lectura no hace esa afirmación",
       "pt": "esta leitura não faz essa afirmação",
       "vi": "cách đọc này không đưa ra kết luận đó"
@@ -16998,7 +16998,7 @@
       "ru": "Повторите на телефоне и смотрите питание, нагрев и нагрузку в тот момент: с компьютера это состояние уже не достать.",
       "en": "Reproduce it on the phone and watch power, heat and load at that moment: that state cannot be recovered from a computer afterwards.",
       "zh": "在手机上复现，并观察当时的供电、发热和负载：事后从电脑无法取得那种状态。",
-      "ar": "كررها على التليفون وراقب الكهربا والحرارة والتحميل في اللحظة دي: الحالة دي ماتتجابش من الكمبيوتر بعد كده.",
+      "ar": "أعدها على الهاتف وراقب الكهرباء والحرارة والتحميل في تلك اللحظة: هذه الحالة لا تُستخرج من الحاسوب بعد ذلك.",
       "es": "Reprodúcelo en el teléfono y observa alimentación, calor y carga en ese momento: ese estado ya no se recupera desde un ordenador.",
       "pt": "Reproduz no telefone e observa alimentação, calor e carga nesse momento: esse estado já não se recupera a partir de um computador.",
       "vi": "Tái hiện trên điện thoại và quan sát nguồn, nhiệt và tải tại lúc đó: trạng thái ấy không lấy lại được từ máy tính."
@@ -17016,7 +17016,7 @@
       "ru": "Приложение не говорит «железо» или «софт»: то же предложение должно быть верно и для исправного телефона, который завис.",
       "en": "The app does not say \"hardware\" or \"software\": the same sentence has to be true of a healthy phone that hung.",
       "zh": "应用不说“硬件”或“软件”：同一句话也必须适用于一台卡死的正常手机。",
-      "ar": "البرنامج مابيقولش «هاردوير» ولا «سوفت»: نفس الجملة لازم تكون صح على تليفون سليم اتهنج.",
+      "ar": "البرنامج لا يقول «هاردوير» ولا «سوفت»: الجملة نفسها يجب أن تصحّ على هاتف سليم تعطّل.",
       "es": "La aplicación no dice \"hardware\" ni \"software\": la misma frase tiene que ser cierta para un teléfono sano que se colgó.",
       "pt": "A aplicação não diz \"hardware\" nem \"software\": a mesma frase tem de ser verdadeira para um telefone saudável que encravou.",
       "vi": "Ứng dụng không nói \"phần cứng\" hay \"phần mềm\": cùng câu đó phải đúng với một máy khỏe mà bị treo."
@@ -17025,7 +17025,7 @@
       "ru": "нет в отчёте",
       "en": "not in the report",
       "zh": "报告中缺失",
-      "ar": "مش موجود في التقرير",
+      "ar": "غير موجود في التقرير",
       "es": "no está en el informe",
       "pt": "não está no relatório",
       "vi": "không có trong báo cáo"
@@ -17115,7 +17115,7 @@
       "ru": "Семь строк матрицы: что читается с компьютера, а что делается на телефоне",
       "en": "The matrix's seven rows: what is read from the computer, and what is done on the phone",
       "zh": "矩阵的七行：哪些从电脑读取，哪些要在手机上做",
-      "ar": "سبع سطور من الجدول: اللي بيتقرا من الكمبيوتر، واللي بيتعمل على التليفون",
+      "ar": "سبعة سطور من الجدول: ما يُقرأ من الحاسوب، وما يُنفَّذ على الهاتف",
       "es": "Las siete filas de la matriz: lo que se lee desde el ordenador y lo que se hace en el teléfono",
       "pt": "As sete linhas da matriz: o que se lê do computador e o que se faz no telefone",
       "vi": "Bảy dòng của ma trận: phần đọc từ máy tính và phần làm trên điện thoại"
@@ -17124,7 +17124,7 @@
       "ru": "Только чтение: приложение ничего не пишет в телефон и не держит чужих данных. Четыре строки читаются по узлам IORegistry, и у каждой — значение, узел и ключ. Тест пикселей и тест касания идут на самом телефоне: компьютер не может их запустить, прочитать или оценить. Снимок экрана показывает, что телефон рисует кадр, а не что панель его показывает. U — читается с компьютера, M — только на телефоне вручную, D — нужен сервис разработчика.",
       "en": "Read only: the app writes nothing to the phone and holds no one's data. Four rows are read from the IORegistry nodes, and each carries its value, node and key. The pixel test and the touch test run on the phone itself: a computer cannot start them, read them or score them. A screen capture shows that the phone renders a frame, not that the panel displays it. U is read from the computer, M is done by hand on the phone, D needs the developer service.",
       "zh": "只读：程序不会向手机写入任何内容，也不保存任何人的数据。其中四行从 IORegistry 节点读取，每一行都带值、节点和键。像素测试和触控测试在手机本身上进行：电脑无法启动、读取或评判它们。截屏只能说明手机渲染出了一帧，不能说明屏幕把它显示出来。U 表示从电脑读取，M 表示在手机上手动进行，D 表示需要开发者服务。",
-      "ar": "قراءة بس: البرنامج ما بيكتبش حاجة في التليفون وما بيحتفظش ببيانات حد. أربع سطور بتتقرا من عُقد IORegistry، وكل واحدة فيها القيمة والعقدة والمفتاح. اختبار البكسلات واختبار اللمس بيتعملوا على التليفون نفسه: الكمبيوتر ما يقدرش يشغّلهم ولا يقراهم ولا يحكم عليهم. صورة الشاشة بتوضّح إن التليفون بيرسم الكادر، مش إن الشاشة بتعرضه. U — بيتقرا من الكمبيوتر، M — على التليفون بإيدك، D — محتاج خدمة المطوّر.",
+      "ar": "قراءة فقط: البرنامج لا يكتب شيئًا في الهاتف ولا يحتفظ ببيانات أحد. أربعة سطور تُقرأ من عُقد IORegistry، وكل واحدة فيها القيمة والعقدة والمفتاح. اختبار البكسلات واختبار اللمس يُنفَّذان على الهاتف نفسه: الحاسوب لا يستطيع تشغيلهما ولا قراءتهما ولا الحكم عليهما. صورة الشاشة توضّح أن الهاتف يرسم الكادر، لا أن الشاشة تعرضه. U — يُقرأ من الحاسوب، M — على الهاتف بيدك، D — يحتاج خدمة المطوّر.",
       "es": "Solo lectura: la aplicación no escribe nada en el teléfono ni guarda datos de nadie. Cuatro filas se leen de los nodos IORegistry, y cada una lleva su valor, su nodo y su clave. El test de píxeles y el de tacto se ejecutan en el propio teléfono: un ordenador no puede iniciarlos, leerlos ni puntuarlos. Una captura de pantalla muestra que el teléfono dibuja un fotograma, no que el panel lo muestre. U se lee desde el ordenador, M se hace a mano en el teléfono, D necesita el servicio de desarrollador.",
       "pt": "Só leitura: a aplicação não escreve nada no telefone nem guarda dados de ninguém. Quatro linhas são lidas dos nós IORegistry, e cada uma leva o seu valor, nó e chave. O teste de píxeis e o teste de toque correm no próprio telefone: um computador não os inicia, lê nem avalia. Uma captura de ecrã mostra que o telefone desenha um fotograma, não que o painel o mostre. U lê-se do computador, M faz-se à mão no telefone, D precisa do serviço de programador.",
       "vi": "Chỉ đọc: ứng dụng không ghi gì vào điện thoại và không giữ dữ liệu của ai. Bốn dòng được đọc từ các node IORegistry, mỗi dòng kèm giá trị, node và khóa. Bài kiểm tra điểm ảnh và bài kiểm tra cảm ứng chạy trên chính điện thoại: máy tính không thể khởi động, đọc hay chấm chúng. Ảnh chụp màn hình cho thấy điện thoại có dựng khung hình, không cho thấy tấm nền có hiển thị nó. U là đọc từ máy tính, M là làm tay trên điện thoại, D cần dịch vụ nhà phát triển."
@@ -17214,7 +17214,7 @@
       "ru": "в этой сборке не делается",
       "en": "not in this build",
       "zh": "本版本没有",
-      "ar": "مش موجود في النسخة دي",
+      "ar": "غير موجود في هذه النسخة",
       "es": "no está en esta compilación",
       "pt": "não existe nesta compilação",
       "vi": "bản này không có"
@@ -17223,7 +17223,7 @@
       "ru": "Это слабое доказательство: телефон без узла драйвера — это серьёзная проблема пути дисплея, а не отсутствующая панель.",
       "en": "This is weak evidence: a phone with no driver node has a serious display-path problem, not a missing panel.",
       "zh": "这是弱证据：手机完全没有驱动节点说明显示通路有严重问题，而不是缺少屏幕。",
-      "ar": "ده دليل ضعيف: تليفون من غير عقدة درايفر دي مشكلة كبيرة في مسار الشاشة، مش شاشة ناقصة.",
+      "ar": "هذا دليل ضعيف: هاتف بلا عقدة درايفر مشكلة كبيرة في مسار الشاشة، لا شاشة ناقصة.",
       "es": "Es una prueba débil: un teléfono sin nodo de controlador tiene un problema serio en la vía de pantalla, no un panel ausente.",
       "pt": "É prova fraca: um telefone sem nó de controlador tem um problema sério no caminho do ecrã, não um painel em falta.",
       "vi": "Đây là bằng chứng yếu: điện thoại không có node trình điều khiển là lỗi nghiêm trọng trên đường màn hình, không phải thiếu tấm nền."
@@ -17232,7 +17232,7 @@
       "ru": "Это только наличие стека: о том, сообщает ли сенсор касания, оно не говорит.",
       "en": "This is the stack existing, nothing more: it says nothing about whether the digitiser reports touches.",
       "zh": "这只说明触控栈已实例化，不说明触摸是否被上报。",
-      "ar": "ده وجود الستاك بس: ما بيقولش إذا كان اللمس بيستجيب ولا لأ.",
+      "ar": "هذا وجود الستاك فقط: لا يقول إذا كان اللمس يستجيب أم لا.",
       "es": "Esto es solo la existencia del stack: no dice si el digitalizador informa toques.",
       "pt": "Isto é só a existência da pilha: não diz se o digitalizador comunica toques.",
       "vi": "Đây chỉ là sự tồn tại của chồng cảm ứng: nó không nói cảm biến có báo chạm hay không."
@@ -17241,7 +17241,7 @@
       "ru": "Сделайте на телефоне: тест экрана в диагностике Apple (iPhone 14 и новее) показывает цвета и узоры, а вы отмечаете то, что видите. Компьютер этот тест не запускает и не оценивает.",
       "en": "Do it on the phone: the display test in Apple diagnostics (iPhone 14 and later) shows colours and patterns, and you mark what you see. The computer neither starts nor scores that test.",
       "zh": "请在手机上做：Apple 诊断中的屏幕测试（iPhone 14 及更新机型）会显示颜色和图案，由你标记看到的问题。电脑既不启动也不评判该测试。",
-      "ar": "اعملها على التليفون: اختبار الشاشة في تشخيص Apple (iPhone 14 وأحدث) بيعرض ألوان وأشكال، وانت بتعلّم على اللي بتشوفه. الكمبيوتر ما بيشغّلش الاختبار ده ولا بيقيّمه.",
+      "ar": "نفّذه على الهاتف: اختبار الشاشة في تشخيص Apple (iPhone 14 وأحدث) يعرض ألوانًا وأشكالًا، وتعلّم على ما تراه. الحاسوب لا يشغّل هذا الاختبار ولا يقيّمه.",
       "es": "Hazlo en el teléfono: el test de pantalla de los diagnósticos de Apple (iPhone 14 y posteriores) muestra colores y patrones, y tú marcas lo que ves. El ordenador no inicia ni puntúa ese test.",
       "pt": "Faz no telefone: o teste de ecrã nos diagnósticos da Apple (iPhone 14 e seguintes) mostra cores e padrões, e tu marcas o que vês. O computador não inicia nem avalia esse teste.",
       "vi": "Hãy làm trên điện thoại: bài kiểm tra màn hình trong chẩn đoán của Apple (iPhone 14 trở lên) hiện màu và hoa văn, bạn đánh dấu điều mình thấy. Máy tính không khởi động và không chấm bài này."
@@ -17250,7 +17250,7 @@
       "ru": "Сделайте на телефоне: тест касания в диагностике Apple — проведите пальцем по всей площади, синие прямоугольники показывают, где сенсор отвечает.",
       "en": "Do it on the phone: the touch test in Apple diagnostics. Slide a finger over the whole display, and blue rectangles show where the digitiser responds.",
       "zh": "请在手机上做：Apple 诊断中的触控测试——手指在整个屏幕上滑动，蓝色矩形显示触控有响应的区域。",
-      "ar": "اعملها على التليفون: اختبار اللمس في تشخيص Apple — مرّر صباعك على الشاشة كلها، والمستطيلات الزرقا بتوضّح فين اللمس بيستجيب.",
+      "ar": "نفّذه على الهاتف: اختبار اللمس في تشخيص Apple — مرّر إصبعك على الشاشة كلها، والمستطيلات الزرقاء توضّح أين يستجيب اللمس.",
       "es": "Hazlo en el teléfono: el test táctil de los diagnósticos de Apple: pasa el dedo por toda la pantalla y los rectángulos azules muestran dónde responde el digitalizador.",
       "pt": "Faz no telefone: o teste de toque nos diagnósticos da Apple — passa o dedo por todo o ecrã e os retângulos azuis mostram onde o digitalizador responde.",
       "vi": "Hãy làm trên điện thoại: bài kiểm tra cảm ứng trong chẩn đoán của Apple — vuốt ngón tay khắp màn hình, các hình chữ nhật xanh cho thấy chỗ cảm biến phản hồi."
@@ -17259,7 +17259,7 @@
       "ru": "Снимок экрана возможен только через сервис разработчика (dvt) или старый screenshotr, и в этой сборке его нет. Он показывает, что телефон рисует кадр: у телефона с мёртвой панелью снимок всё равно идеальный.",
       "en": "A screen capture is possible only through the developer service (dvt) or the old screenshotr, and this build has neither. It shows that the phone renders a frame: a phone with a dead panel still returns a perfect capture.",
       "zh": "截屏只能通过开发者服务（dvt）或旧的 screenshotr，本版本都没有。它说明手机渲染出了一帧：屏幕坏掉的手机同样能返回完美的截屏。",
-      "ar": "صورة الشاشة مش ممكنة غير من خدمة المطوّر (dvt) أو أداة screenshotr القديمة، ومش موجودة في النسخة دي. وهي بتوضّح إن التليفون بيرسم الكادر: تليفون شاشته ميتة بيرجّع صورة سليمة برضه.",
+      "ar": "صورة الشاشة لا تُؤخذ إلا من خدمة المطوّر (dvt) أو أداة screenshotr القديمة، وهي غير موجودة في هذه النسخة. وهي توضّح أن الهاتف يرسم الكادر: هاتف شاشته ميتة يعيد صورة سليمة أيضًا.",
       "es": "La captura de pantalla solo es posible con el servicio de desarrollador (dvt) o el antiguo screenshotr, y esta compilación no tiene ninguno. Muestra que el teléfono dibuja un fotograma: un teléfono con el panel muerto devuelve una captura perfecta igualmente.",
       "pt": "A captura de ecrã só é possível pelo serviço de programador (dvt) ou pelo antigo screenshotr, e esta compilação não tem nenhum. Mostra que o telefone desenha um fotograma: um telefone com o painel morto devolve uma captura perfeita na mesma.",
       "vi": "Chụp màn hình chỉ làm được qua dịch vụ nhà phát triển (dvt) hoặc screenshotr cũ, và bản này không có cả hai. Nó cho thấy điện thoại dựng khung hình: điện thoại có tấm nền chết vẫn trả về ảnh chụp hoàn hảo."
@@ -17268,7 +17268,7 @@
       "ru": "1 — панель и её чип ответили проверке Apple.",
       "en": "1: the panel and its auth chip answered Apple's check.",
       "zh": "1 表示屏幕及其认证芯片通过了 Apple 的检查。",
-      "ar": "1 — الشاشة وشيب التوثيق بتاعها ردّوا على فحص Apple.",
+      "ar": "1 — الشاشة وشريحة توثيقها ردا على فحص Apple.",
       "es": "1: el panel y su chip de autenticación respondieron a la comprobación de Apple.",
       "pt": "1: o painel e o seu chip de autenticação responderam à verificação da Apple.",
       "vi": "1 - tấm nền và chip xác thực của nó đã trả lời bước kiểm tra của Apple."
@@ -17277,7 +17277,7 @@
       "ru": "0 — панель и её чип не ответили проверке Apple. Это тот же флаг, на котором стоит предупреждение iOS об «Unknown Part».",
       "en": "0: the panel and its auth chip did not answer Apple's check. This is the same flag iOS's \"Unknown Part\" warning rests on.",
       "zh": "0 表示屏幕及其认证芯片没有通过 Apple 的检查。iOS 的「Unknown Part」警告依据的正是这个标志。",
-      "ar": "0 — الشاشة وشيب التوثيق بتاعها ما ردّوش على فحص Apple. وده نفس العلم اللي تحذير iOS بتاع «Unknown Part» قايم عليه.",
+      "ar": "0 — الشاشة وشريحة توثيقها لم تردّا على فحص Apple. وهذا هو العلم نفسه الذي يقوم عليه تحذير iOS «Unknown Part».",
       "es": "0: el panel y su chip de autenticación no respondieron a la comprobación de Apple. Es el mismo indicador en el que se basa el aviso «Unknown Part» de iOS.",
       "pt": "0: o painel e o seu chip de autenticação não responderam à verificação da Apple. É o mesmo indicador em que se baseia o aviso «Unknown Part» do iOS.",
       "vi": "0 - tấm nền và chip xác thực của nó không trả lời bước kiểm tra của Apple. Đây cũng chính là cờ mà cảnh báo «Unknown Part» của iOS dựa vào."
@@ -17286,7 +17286,7 @@
       "ru": "Откуда это: строка 2 согласованной матрицы. Имена узла и флага взяты из исходников PanicAnalyzer-iOSVN; страница Apple об «Unknown Part» перечисляет причины метки, но не связывает их с этим флагом — так что это формулировка матрицы, а не документ Apple.",
       "en": "Where this comes from: row 2 of the approved matrix. The node and flag names come from the PanicAnalyzer-iOSVN source; Apple's \"Unknown Part\" page lists the reasons for the label but does not tie them to this flag, so this is the matrix's wording, not an Apple document.",
       "zh": "来源：已批准矩阵的第 2 行。节点名与标志名来自 PanicAnalyzer-iOSVN 源码；Apple 关于「Unknown Part」的页面列出了该标签出现的原因，但并未把它们与这个标志对应起来，所以这是矩阵的表述，不是 Apple 的文件。",
-      "ar": "مصدر الكلام ده: السطر 2 في الجدول المعتمد. أسماء العقدة والعلم من كود PanicAnalyzer-iOSVN؛ وصفحة Apple بتاعة «Unknown Part» بتعدّد أسباب العلامة بس ما بتربطهاش بالعلم ده، يعني ده كلام الجدول مش مستند من Apple.",
+      "ar": "مصدر هذا الكلام: السطر 2 في الجدول المعتمد. أسماء العقدة والعلم من كود PanicAnalyzer-iOSVN؛ وصفحة Apple عن «Unknown Part» تعدّد أسباب العلامة لكنها لا تربطها بهذا العلم، أي أن هذا كلام الجدول وليس مستندًا من Apple.",
       "es": "De dónde viene: fila 2 de la matriz aprobada. Los nombres del nodo y del indicador vienen del código de PanicAnalyzer-iOSVN; la página de Apple sobre «Unknown Part» enumera las razones de la etiqueta, pero no las vincula a este indicador, así que es la redacción de la matriz, no un documento de Apple.",
       "pt": "De onde vem: linha 2 da matriz aprovada. Os nomes do nó e do indicador vêm do código do PanicAnalyzer-iOSVN; a página da Apple sobre «Unknown Part» enumera as razões da etiqueta, mas não as liga a este indicador, por isso é a redação da matriz, não um documento da Apple.",
       "vi": "Nguồn của điều này: dòng 2 của ma trận đã duyệt. Tên node và cờ lấy từ mã nguồn PanicAnalyzer-iOSVN; trang «Unknown Part» của Apple liệt kê các lý do của nhãn nhưng không gắn chúng với cờ này, nên đây là cách diễn đạt của ma trận, không phải tài liệu của Apple."
@@ -17304,7 +17304,7 @@
       "ru": "Пять строк читаются с телефона, две не измеряются с компьютера ни в одном режиме",
       "en": "Five rows are read from the phone; two cannot be measured from a computer in any mode",
       "zh": "其中五行从手机读取，两行在任何模式下都无法从电脑测量",
-      "ar": "خمس سطور بتتقرا من التليفون، وسطرين ما بيتقاسوش من الكمبيوتر في أي وضع",
+      "ar": "خمسة سطور تُقرأ من الهاتف، وسطران لا يُقاسان من الحاسوب في أي وضع",
       "es": "Cinco filas se leen del teléfono; dos no se pueden medir desde un ordenador en ningún modo",
       "pt": "Cinco linhas leem-se do telefone; duas não se medem a partir de um computador em nenhum modo",
       "vi": "Năm dòng đọc từ điện thoại; hai dòng không đo được từ máy tính ở bất kỳ chế độ nào"
@@ -17313,7 +17313,7 @@
       "ru": "Только чтение. Здесь почти всё — честные пропуски: адреса Wi-Fi и Bluetooth, состояние модема и SIM читаются по ключам lockdown, данные Wi-Fi — сырые пары из диагностического реле. Сотовый сигнал и GPS-фиксацию с компьютера не измерить: полевой тест — это код в наборе на самом телефоне, а сервис разработчика умеет только подставить фиктивное местоположение, то есть обратное чтению.",
       "en": "Read only. This card is mostly honest absences: the Wi-Fi and Bluetooth addresses, the modem and SIM state are read from lockdown keys, and the Wi-Fi data is the raw pairs the diagnostics relay answered. Cellular signal and a GPS fix cannot be measured from a computer: the field test is a dialer code on the phone itself, and the developer service can only set a simulated location, which is the opposite of reading.",
       "zh": "只读。这张卡片大部分是如实的空缺：Wi-Fi 与蓝牙地址、调制解调器与 SIM 状态来自 lockdown 键，Wi-Fi 数据是诊断中继返回的原始键值对。蜂窝信号与 GPS 定位无法从电脑测量：现场测试是手机拨号盘上的代码，开发者服务只能设置模拟位置，这与读取正好相反。",
-      "ar": "قراءة بس. الكارت ده أغلبه حقول مش موجودة على الكابل: عناوين Wi-Fi وBluetooth وحالة المودم وشريحة SIM بتتقرا من مفاتيح lockdown، وبيانات Wi-Fi هي أزواج خام من ريل التشخيص. إشارة الشبكة وثبات GPS ما بيتقاسوش من الكمبيوتر: الاختبار الميداني كود في لوحة الأرقام على التليفون نفسه، وخدمة المطوّر بتقدر تحطّ موقع وهمي بس، وده عكس القراءة.",
+      "ar": "قراءة فقط. هذا الكارت أغلبه حقول غير موجودة على الكابل: عناوين Wi-Fi وBluetooth وحالة المودم وشريحة SIM تُقرأ من مفاتيح lockdown، وبيانات Wi-Fi أزواج خام من ريل التشخيص. إشارة الشبكة وثبات GPS لا يُقاسان من الحاسوب: الاختبار الميداني كود في لوحة الأرقام على الهاتف نفسه، وخدمة المطوّر تستطيع وضع موقع وهمي فقط، وذلك عكس القراءة.",
       "es": "Solo lectura. Esta tarjeta es casi toda ausencias honestas: las direcciones Wi-Fi y Bluetooth y el estado del módem y de la SIM se leen de claves lockdown, y los datos Wi-Fi son los pares crudos que respondió el relé de diagnóstico. La señal celular y el fix de GPS no se pueden medir desde un ordenador: el test de campo es un código de marcación en el propio teléfono, y el servicio de desarrollador solo puede fijar una ubicación simulada, que es lo contrario de leer.",
       "pt": "Só leitura. Este cartão é quase todo ausências honestas: os endereços Wi-Fi e Bluetooth e o estado do modem e do SIM vêm de chaves lockdown, e os dados Wi-Fi são os pares crus que o relay de diagnóstico respondeu. O sinal celular e a fixação GPS não se medem a partir de um computador: o teste de campo é um código de marcação no próprio telefone, e o serviço de programador só consegue definir uma localização simulada, que é o contrário de ler.",
       "vi": "Chỉ đọc. Thẻ này phần lớn là những khoảng trống trung thực: địa chỉ Wi-Fi và Bluetooth, trạng thái modem và SIM đọc từ các khóa lockdown, còn dữ liệu Wi-Fi là các cặp thô do relay chẩn đoán trả về. Sóng di động và điểm GPS không đo được từ máy tính: bài kiểm tra hiện trường là một mã bấm trên chính điện thoại, còn dịch vụ nhà phát triển chỉ đặt được vị trí giả lập, tức là ngược với việc đọc."
@@ -17394,7 +17394,7 @@
       "ru": "к этому телефону не относится",
       "en": "does not apply to this phone",
       "zh": "不适用于此手机",
-      "ar": "مش بيخص التليفون ده",
+      "ar": "لا يخص هذا الهاتف",
       "es": "no se aplica a este teléfono",
       "pt": "não se aplica a este telefone",
       "vi": "không áp dụng cho điện thoại này"
@@ -17403,7 +17403,7 @@
       "ru": "нет ответа",
       "en": "no answer",
       "zh": "没有回答",
-      "ar": "مفيش رد",
+      "ar": "لا يوجد ردّ",
       "es": "sin respuesta",
       "pt": "sem resposta",
       "vi": "không có trả lời"
@@ -17412,7 +17412,7 @@
       "ru": "Ключ не вернулся — значит эта версия iOS его не сообщила, а не то, что радио отсутствует. Списки опубликованных ключей стары.",
       "en": "The key did not come back: that is this iOS not reporting it, not a radio that is missing. Published key lists are old.",
       "zh": "该键没有返回：说明这个 iOS 版本没有报告它，而不是没有这个无线模块。已公布的键列表都比较旧。",
-      "ar": "المفتاح ما رجعش: يعني نسخة iOS دي ما بلّغتش عنه، مش إن الراديو مش موجود. قوائم المفاتيح المنشورة قديمة.",
+      "ar": "المفتاح لم يُعَد: أي أن نسخة iOS هذه لم تبلّغ عنه، لا أن الراديو غير موجود. قوائم المفاتيح المنشورة قديمة.",
       "es": "La clave no volvió: eso significa que este iOS no la informa, no que falte la radio. Las listas de claves publicadas son antiguas.",
       "pt": "A chave não voltou: isso significa que este iOS não a informa, não que falte o rádio. As listas de chaves publicadas são antigas.",
       "vi": "Khóa không trả về: nghĩa là bản iOS này không báo nó, không phải thiếu bộ vô tuyến. Các danh sách khóa công bố đều cũ."
@@ -17430,7 +17430,7 @@
       "ru": "Отсутствие раздела модема на сотовой модели — реальная находка; NoTelephonyCapabilty означает устройство без сотовой связи, а не мёртвый модем.",
       "en": "A missing modem section on a cellular model is a real finding; NoTelephonyCapabilty means a device without cellular, not a dead modem.",
       "zh": "在有蜂窝功能的机型上缺少调制解调器部分才是真正的发现；NoTelephonyCapabilty 表示这是没有蜂窝功能的设备，而不是调制解调器坏了。",
-      "ar": "غياب قسم المودم في موديل فيه شبكة دي ملاحظة حقيقية؛ أما NoTelephonyCapabilty فمعناها جهاز من غير شبكة، مش مودم ميت.",
+      "ar": "غياب قسم المودم في موديل فيه شبكة ملاحظة حقيقية؛ أما NoTelephonyCapabilty فمعناها جهاز بلا شبكة، لا مودم ميت.",
       "es": "Que falte la sección del módem en un modelo celular sí es un hallazgo real; NoTelephonyCapabilty significa un dispositivo sin celular, no un módem muerto.",
       "pt": "A falta da secção do modem num modelo celular é um achado real; NoTelephonyCapabilty significa um dispositivo sem celular, não um modem morto.",
       "vi": "Thiếu phần modem trên một mẫu có mạng di động là phát hiện thật; NoTelephonyCapabilty nghĩa là máy không có mạng di động, không phải modem chết."
@@ -17439,7 +17439,7 @@
       "ru": "Телефон сам сообщает, что у него нет сотовой связи: это устройство без модема, а не мёртвый модем.",
       "en": "The phone itself says it has no cellular: this is a device without a modem, not a dead modem.",
       "zh": "手机自己说明没有蜂窝功能：这是没有调制解调器的设备，而不是调制解调器坏了。",
-      "ar": "التليفون نفسه بيقول إن مفيش شبكة: ده جهاز من غير مودم، مش مودم ميت.",
+      "ar": "الهاتف نفسه يقول إنه بلا شبكة: هذا جهاز بلا مودم، لا مودم ميت.",
       "es": "El propio teléfono dice que no tiene celular: es un dispositivo sin módem, no un módem muerto.",
       "pt": "O próprio telefone diz que não tem celular: é um dispositivo sem modem, não um modem morto.",
       "vi": "Chính điện thoại nói nó không có mạng di động: đây là máy không có modem, không phải modem chết."
@@ -17448,7 +17448,7 @@
       "ru": "Только вставлена ли SIM и читается ли она. Ни оператор, ни сигнал, ни регистрация здесь не видны.",
       "en": "Only whether a SIM is in and readable. Carrier, signal and registration are not visible here.",
       "zh": "只说明是否插入了 SIM 以及能否读取。运营商、信号和注册在这里都看不到。",
-      "ar": "بس إذا كانت شريحة SIM موجودة وبتتقرا ولا لأ. لا الشبكة ولا الإشارة ولا التسجيل بيبانوا هنا.",
+      "ar": "فقط إذا كانت شريحة SIM موجودة وتُقرأ أم لا. لا الشبكة ولا الإشارة ولا التسجيل تظهر هنا.",
       "es": "Solo si hay una SIM y se puede leer. Operador, señal y registro no se ven aquí.",
       "pt": "Apenas se há um SIM e se é legível. Operador, sinal e registo não se vêem aqui.",
       "vi": "Chỉ cho biết có SIM và đọc được hay không. Nhà mạng, sóng và đăng ký mạng không thấy ở đây."
@@ -17457,7 +17457,7 @@
       "ru": "Сделайте на телефоне: полевой тест открывается кодом в наборе номера, на самом устройстве. Согласованная матрица называет этот режим, но кода не даёт, поэтому мы его не печатаем.",
       "en": "Do it on the phone: field-test mode opens from a dialer code on the device itself. The approved matrix names the mode and does not give the code, so this card does not print one.",
       "zh": "请在手机上做：现场测试模式通过手机拨号盘上的代码打开。已批准的矩阵提到了这个模式，但没有给出代码，所以本卡片不打印代码。",
-      "ar": "اعملها على التليفون: وضع الاختبار الميداني بيتفتح بكود في لوحة الأرقام على الجهاز نفسه. الجدول المعتمد بيسمّي الوضع بس ما بيديش الكود، فالكارت ده ما بيطبعش كود.",
+      "ar": "نفّذه على الهاتف: وضع الاختبار الميداني يُفتح بكود في لوحة الأرقام على الجهاز نفسه. الجدول المعتمد يسمّي الوضع لكنه لا يعطي الكود، فهذا الكارت لا يطبع كودًا.",
       "es": "Hazlo en el teléfono: el modo de prueba de campo se abre con un código de marcación en el propio dispositivo. La matriz aprobada nombra el modo y no da el código, así que esta tarjeta no imprime ninguno.",
       "pt": "Faz no telefone: o modo de teste de campo abre-se com um código de marcação no próprio dispositivo. A matriz aprovada nomeia o modo e não dá o código, por isso este cartão não imprime nenhum.",
       "vi": "Hãy làm trên điện thoại: chế độ kiểm tra hiện trường mở bằng một mã bấm trên chính máy. Ma trận đã duyệt nêu tên chế độ nhưng không cho mã, nên thẻ này không in mã nào."
@@ -17466,7 +17466,7 @@
       "ru": "Смотрите фиксацию на телефоне: с компьютера её не прочитать, а сервис разработчика умеет только подставить фиктивное местоположение — это обратное чтению настоящего.",
       "en": "Read the fix on the phone: a computer cannot read it, and the developer service can only set a simulated location, which is the opposite of reading the real one.",
       "zh": "在手机上看定位：电脑读不到，开发者服务只能设置模拟位置，这与读取真实位置正好相反。",
-      "ar": "بص على الثبات على التليفون: الكمبيوتر ما بيقراهوش، وخدمة المطوّر بتقدر تحطّ موقع وهمي بس، وده عكس قراءة الموقع الحقيقي.",
+      "ar": "انظر إلى الثبات على الهاتف: الحاسوب لا يقرأه، وخدمة المطوّر تستطيع وضع موقع وهمي فقط، وذلك عكس قراءة الموقع الحقيقي.",
       "es": "Mira el fix en el teléfono: un ordenador no puede leerlo, y el servicio de desarrollador solo puede fijar una ubicación simulada, que es lo contrario de leer la real.",
       "pt": "Vê a fixação no telefone: um computador não a consegue ler, e o serviço de programador só consegue definir uma localização simulada, que é o contrário de ler a real.",
       "vi": "Xem điểm định vị trên điện thoại: máy tính không đọc được, còn dịch vụ nhà phát triển chỉ đặt được vị trí giả lập, tức là ngược với việc đọc vị trí thật."
@@ -17493,7 +17493,7 @@
       "ru": "Двенадцать строк: число, ключ, из которого оно взято, и то, что матрица запрещает выводить",
       "en": "Twelve rows: the number, the key it came from, and what the matrix forbids deriving",
       "zh": "十二行：数值、它来自的键，以及矩阵禁止推导的内容",
-      "ar": "اتناشر سطر: الرقم، والمفتاح اللي جه منه، واللي الجدول مش بيسمح باستنتاجه",
+      "ar": "اثنا عشر سطرًا: الرقم، والمفتاح الذي جاء منه، وما لا يسمح الجدول باستنتاجه",
       "es": "Doce filas: el número, la clave de la que viene y lo que la matriz prohíbe deducir",
       "pt": "Doze linhas: o número, a chave de onde vem e o que a matriz proíbe deduzir",
       "vi": "Mười hai dòng: con số, khóa mà nó đến từ, và điều ma trận cấm suy ra"
@@ -17502,7 +17502,7 @@
       "ru": "Только чтение. Каждое число показано с ключом, из которого оно пришло, и с оговоркой матрицы. Здоровье — посчитанное, а не значение из Settings, и рядом стоят обе ёмкости, из которых оно посчитано. Температура показана сырым числом: источники расходятся в единице, и выбирать за них мы не будем. Флаг 0 значит «не проверено», а не «не прошло».",
       "en": "Read only. Every number is shown with the key it came from and with the matrix's caveat. Health is computed, not the Settings figure, and both capacities it is computed from are shown beside it. Temperature is the raw number: the sources disagree about its unit and this card will not pick a side. A flag of 0 means \"not verified\", not \"failed\".",
       "zh": "只读。每个数值都连同它来自的键和矩阵的注意事项一起显示。健康度是计算出来的，不是 Settings 里的数值，计算所用的两个容量并列显示。温度显示为原始数值：各来源对单位说法不一，本卡片不替它们选择。标志为 0 表示「未验证」，不是「未通过」。",
-      "ar": "قراءة بس. كل رقم بيتعرض مع المفتاح اللي جه منه ومع تحذير الجدول. الصحة محسوبة، مش رقم Settings، وجنبها الاتنين اللي اتحسبت منهم. الحرارة معروضة رقم خام: المصادر مختلفة في الوحدة وإحنا مش هنختار مكانهم. العلم 0 معناه «ما اتتحقّقش»، مش «فشل».",
+      "ar": "قراءة فقط. كل رقم يُعرض مع المفتاح الذي جاء منه ومع تحذير الجدول. الصحة محسوبة، لا رقم Settings، وبجانبها الاثنان اللذان حُسبت منهما. الحرارة معروضة رقمًا خامًّا: المصادر مختلفة في الوحدة ونحن لن نختار مكانهم. العلم 0 معناه «لم يتحقّق»، لا «فشل».",
       "es": "Solo lectura. Cada número se muestra con la clave de la que viene y con la advertencia de la matriz. La salud es calculada, no el valor de Ajustes, y al lado están las dos capacidades con las que se calcula. La temperatura es el número crudo: las fuentes no coinciden en la unidad y esta tarjeta no elige por ellas. Un indicador 0 significa «sin verificar», no «fallido».",
       "pt": "Só leitura. Cada número aparece com a chave de onde vem e com a advertência da matriz. A saúde é calculada, não o valor das Definições, e ao lado estão as duas capacidades com que é calculada. A temperatura é o número cru: as fontes divergem na unidade e este cartão não escolhe por elas. Um indicador 0 significa «não verificado», não «falhou».",
       "vi": "Chỉ đọc. Mỗi con số hiện kèm khóa mà nó đến từ và kèm lưu ý của ma trận. Sức khỏe là số tính ra, không phải số trong Cài đặt, và hai dung lượng dùng để tính được hiện ngay bên cạnh. Nhiệt độ là số thô: các nguồn không thống nhất về đơn vị và thẻ này không chọn thay. Cờ 0 nghĩa là «chưa xác minh», không phải «không đạt»."
@@ -17619,7 +17619,7 @@
       "ru": "Две строки — только наличие узла, три строки компьютер не может сделать ни в одном режиме",
       "en": "Two rows are node presence only; three rows a computer cannot produce in any mode",
       "zh": "其中两行只是节点存在，三行在任何模式下电脑都无法完成",
-      "ar": "سطرين بيقولوا إن العقدة موجودة وبس، وتلات سطور الكمبيوتر ما يقدرش يعملها في أي وضع",
+      "ar": "سطران يقولان إن العقدة موجودة فقط، وثلاثة سطور لا يستطيع الحاسوب تنفيذها في أي وضع",
       "es": "Dos filas son solo presencia de nodo; tres filas no las puede producir un ordenador en ningún modo",
       "pt": "Duas linhas são apenas presença de nó; três linhas um computador não consegue produzir em nenhum modo",
       "vi": "Hai dòng chỉ là sự tồn tại của node; ba dòng máy tính không làm được ở bất kỳ chế độ nào"
@@ -17628,7 +17628,7 @@
       "ru": "Только чтение. Наличие узла Face ID или Touch ID значит, что стек поднят, и ничего больше: оно не говорит, что Face ID разблокирует или что палец распознаётся. Значения датчиков требуют приложения на самом телефоне, кнопки на iOS с компьютера не тестируются вовсе, а тест Face ID идёт на телефоне и оценивается человеком.",
       "en": "Read only. A Face ID or Touch ID node answering means the stack is up, and nothing more: it does not say that Face ID unlocks or that a finger is recognised. Sensor values need an app on the phone itself, buttons are not tested from a computer on iOS at all, and the Face ID test runs on the phone and is judged by a person.",
       "zh": "只读。Face ID 或 Touch ID 节点有回应只说明栈已启动，仅此而已：并不表示 Face ID 能解锁或手指能被识别。传感器数值需要在手机上的应用，iOS 的按键完全无法从电脑测试，Face ID 测试在手机上运行并由人判断。",
-      "ar": "قراءة بس. إن عقدة Face ID أو Touch ID بترد معناه إن الستاك شغال، وبس: ما بتقولش إن Face ID بيفتح ولا إن الصباع بيتعرّف عليه. قيم الحساسات محتاجة تطبيق على التليفون نفسه، والأزرار على iOS ما بتتجرّبش من الكمبيوتر خالص، واختبار Face ID بيتم على التليفون وبيحكم عليه إنسان.",
+      "ar": "قراءة فقط. ردّ عقدة Face ID أو Touch ID معناه أن الستاك يعمل، لا أكثر: لا تقول إن Face ID يفتح ولا إن الإصبع يُعرَّف عليه. قيم الحساسات تحتاج تطبيقًا على الهاتف نفسه، والأزرار على iOS لا تُجرَّب من الحاسوب إطلاقًا، واختبار Face ID يتم على الهاتف ويحكم عليه إنسان.",
       "es": "Solo lectura. Que un nodo de Face ID o Touch ID responda significa que la pila está activa, y nada más: no dice que Face ID desbloquee ni que se reconozca un dedo. Los valores de los sensores necesitan una app en el propio teléfono, los botones no se prueban desde un ordenador en iOS, y el test de Face ID se ejecuta en el teléfono y lo juzga una persona.",
       "pt": "Só leitura. Que um nó de Face ID ou Touch ID responda significa que a pilha está ativa, e nada mais: não diz que o Face ID desbloqueia nem que um dedo é reconhecido. Os valores dos sensores exigem uma app no próprio telefone, os botões não se testam a partir de um computador no iOS, e o teste de Face ID corre no telefone e é julgado por uma pessoa.",
       "vi": "Chỉ đọc. Một node Face ID hay Touch ID trả lời nghĩa là chồng driver đang chạy, và chỉ thế: nó không nói Face ID mở được máy hay vân tay được nhận. Giá trị cảm biến cần một ứng dụng trên chính điện thoại, nút bấm trên iOS không kiểm tra được từ máy tính, và bài kiểm tra Face ID chạy trên điện thoại và do người đánh giá."
@@ -17709,7 +17709,7 @@
       "ru": "с компьютера пути нет",
       "en": "no path from a computer",
       "zh": "电脑没有路径",
-      "ar": "مفيش طريق من الكمبيوتر",
+      "ar": "لا يوجد طريق من الحاسوب",
       "es": "no hay camino desde un ordenador",
       "pt": "não há caminho a partir de um computador",
       "vi": "không có đường từ máy tính"
@@ -17727,7 +17727,7 @@
       "ru": "не эта модель",
       "en": "not this model",
       "zh": "不是这个机型",
-      "ar": "مش الموديل ده",
+      "ar": "ليس هذا الموديل",
       "es": "no es este modelo",
       "pt": "não é este modelo",
       "vi": "không phải mẫu này"
@@ -17736,7 +17736,7 @@
       "ru": "Значения датчиков с компьютера не прочитать: нужны проекты вроде SensorStream — приложение на телефоне, которое отдаёт поток по USB. Это отдельный продукт, и здесь его нет.",
       "en": "Sensor values cannot be read from a computer: they need a project like SensorStream, an app on the phone that streams over USB. That is a separate product, and it is not here.",
       "zh": "传感器数值无法从电脑读取：需要 SensorStream 这类项目，即手机上的应用通过 USB 推流。那是另一个产品，这里没有。",
-      "ar": "قيم الحساسات ما بتتقراش من الكمبيوتر: محتاجة حاجة زي SensorStream، تطبيق على التليفون بيبعت البيانات على USB. ده منتج تاني ومش موجود هنا.",
+      "ar": "قيم الحساسات لا تُقرأ من الحاسوب: تحتاج شيئًا مثل SensorStream، تطبيق على الهاتف يرسل البيانات على USB. هذا منتج آخر وغير موجود هنا.",
       "es": "Los valores de los sensores no se pueden leer desde un ordenador: hacen falta proyectos como SensorStream, una app en el teléfono que envía por USB. Eso es otro producto y aquí no está.",
       "pt": "Os valores dos sensores não se leem a partir de um computador: exigem projectos como o SensorStream, uma app no telefone que envia por USB. Isso é outro produto e aqui não está.",
       "vi": "Giá trị cảm biến không đọc được từ máy tính: cần những dự án như SensorStream, một ứng dụng trên điện thoại phát dữ liệu qua USB. Đó là sản phẩm khác và không có ở đây."
@@ -17745,7 +17745,7 @@
       "ru": "Кнопки на iOS с компьютера не тестируются. Сделайте на телефоне: нажмите каждую кнопку по очереди и отметьте ту, которая не срабатывает.",
       "en": "Buttons are not tested from a computer on iOS. Do it on the phone: press each button in turn and note the one that does nothing.",
       "zh": "iOS 的按键无法从电脑测试。请在手机上做：依次按下每个按键，记下没有反应的那个。",
-      "ar": "الأزرار على iOS ما بتتجرّبش من الكمبيوتر. اعملها على التليفون: دوس على كل زرار بالدور وعلّم على اللي مش بيعمل حاجة.",
+      "ar": "الأزرار على iOS لا تُجرَّب من الحاسوب. نفّذها على الهاتف: اضغط كل زر بالدور وعلّم على ما لا يفعل شيئًا.",
       "es": "Los botones no se prueban desde un ordenador en iOS. Hazlo en el teléfono: pulsa cada botón por turno y anota el que no hace nada.",
       "pt": "Os botões não se testam a partir de um computador no iOS. Faz no telefone: prime cada botão à vez e anota o que não faz nada.",
       "vi": "Nút bấm trên iOS không kiểm tra được từ máy tính. Hãy làm trên điện thoại: bấm từng nút một và ghi lại nút không phản ứng."
@@ -17754,7 +17754,7 @@
       "ru": "Сделайте на телефоне: тест Face ID в диагностике Apple — держите телефон на расстоянии вытянутой руки около минуты. Фотография не делается и не сохраняется.",
       "en": "Do it on the phone: the Face ID test in Apple diagnostics. Hold the phone at arm's length for about a minute. No photo is taken or stored.",
       "zh": "请在手机上做：Apple 诊断中的 Face ID 测试——把手机举在一臂距离约一分钟。不会拍照，也不会保存。",
-      "ar": "اعملها على التليفون: اختبار Face ID في تشخيص Apple — امسك التليفون على مسافة دراعك لمدة دقيقة تقريبًا. مفيش صورة بتتاخد ولا بتتحفظ.",
+      "ar": "نفّذه على الهاتف: اختبار Face ID في تشخيص Apple — أمسك الهاتف على مسافة ذراعك لمدة دقيقة تقريبًا. لا صورة تُؤخذ ولا تُحفظ.",
       "es": "Hazlo en el teléfono: el test de Face ID de los diagnósticos de Apple. Mantén el teléfono a la distancia de un brazo durante un minuto. No se toma ni se guarda ninguna foto.",
       "pt": "Faz no telefone: o teste de Face ID nos diagnósticos da Apple. Segura o telefone à distância de um braço durante cerca de um minuto. Não é tirada nem guardada qualquer fotografia.",
       "vi": "Hãy làm trên điện thoại: bài kiểm tra Face ID trong chẩn đoán của Apple. Giữ điện thoại cách một sải tay khoảng một phút. Không có ảnh nào được chụp hay lưu."
@@ -17763,7 +17763,7 @@
       "ru": "Два настоящих числа, сырая группа NAND и две строки, которых телефон не даёт",
       "en": "Two real numbers, the raw NAND group, and two rows the phone does not give",
       "zh": "两个真实数字、原始 NAND 组，以及手机不提供的两行",
-      "ar": "رقمين حقيقيين، ومجموعة NAND خام، وسطرين التليفون ما بيديهمش",
+      "ar": "رقمان حقيقيان، ومجموعة NAND خام، وسطرا الهاتف لا يعطيهما",
       "es": "Dos números reales, el grupo NAND en crudo y dos filas que el teléfono no da",
       "pt": "Dois números reais, o grupo NAND em cru e duas linhas que o telefone não dá",
       "vi": "Hai con số thật, nhóm NAND thô, và hai dòng điện thoại không cung cấp"
@@ -17772,7 +17772,7 @@
       "ru": "Только чтение. Свободное место — настоящее число из com.apple.disk_usage, и именно здесь виден случай «память забита», с которого начинается большинство восстановлений. Группа NAND существует как запрос, но её структура не документирована, поэтому она показана сырым текстом, а не числом. Износ, бэд-блоки и записанный объём iOS не отдаёт ни одному инструменту на компьютере.",
       "en": "Read only. Free space is a real number from com.apple.disk_usage, and this is where the \"storage full\" case that starts most recovery jobs shows up first. The NAND group exists as a query, but its structure is undocumented, so it is shown as raw text and never as a number. Wear, bad blocks and lifetime writes are not exposed by iOS to any host tool.",
       "zh": "只读。可用空间是 com.apple.disk_usage 的真实数字，多数恢复工作都是从「存储已满」在这里出现开始的。NAND 组确实是一个查询，但其结构没有文档，所以以原始文本显示，绝不当作数字。磨损、坏块和累计写入量，iOS 不会向任何电脑端工具提供。",
-      "ar": "قراءة بس. المساحة المتاحة رقم حقيقي من com.apple.disk_usage، وهنا بيبان أول حاجة حال «الذاكرة مليانة» اللي بتبدأ منه معظم عمليات الاستعادة. مجموعة NAND موجودة كطلب، بس تركيبها مش موثّق، فعشان كده بتتعرض نص خام ومش رقم. الاستهلاك والبلوكات التالفة وحجم الكتابة iOS ما بيديهومش لأي أداة على الكمبيوتر.",
+      "ar": "قراءة فقط. المساحة المتاحة رقم حقيقي من com.apple.disk_usage، وهنا يظهر أول شيء حال «الذاكرة ممتلئة» الذي تبدأ منه معظم عمليات الاستعادة. مجموعة NAND موجودة كطلب، لكن تركيبها غير موثّق، لذلك تُعرض نصًّا خامًّا لا رقمًا. الاستهلاك والبلوكات التالفة وحجم الكتابة iOS لا يعطيها لأي أداة على الحاسوب.",
       "es": "Solo lectura. El espacio libre es un número real de com.apple.disk_usage, y aquí aparece primero el caso de «almacenamiento lleno» con el que empiezan casi todas las recuperaciones. El grupo NAND existe como consulta, pero su estructura no está documentada, así que se muestra como texto crudo y nunca como un número. El desgaste, los bloques defectuosos y las escrituras acumuladas no los expone iOS a ninguna herramienta de ordenador.",
       "pt": "Só leitura. O espaço livre é um número real de com.apple.disk_usage, e é aqui que aparece primeiro o caso de «armazenamento cheio» com que começam quase todas as recuperações. O grupo NAND existe como consulta, mas a sua estrutura não está documentada, por isso aparece como texto cru e nunca como número. O desgaste, os blocos maus e as escritas acumuladas não são expostos pelo iOS a nenhuma ferramenta de computador.",
       "vi": "Chỉ đọc. Dung lượng trống là con số thật từ com.apple.disk_usage, và đây là nơi trường hợp «đầy bộ nhớ» hiện ra trước tiên, thứ khởi đầu hầu hết các ca cứu dữ liệu. Nhóm NAND có tồn tại như một truy vấn, nhưng cấu trúc của nó không được tài liệu hoá, nên nó hiện dưới dạng văn bản thô chứ không phải con số. Độ mòn, block hỏng và tổng dung lượng đã ghi thì iOS không cung cấp cho bất kỳ công cụ nào trên máy tính."
@@ -17844,7 +17844,7 @@
       "ru": "читается на странице приложений",
       "en": "read on the apps page",
       "zh": "在应用页面读取",
-      "ar": "بيتقرا في صفحة التطبيقات",
+      "ar": "يُقرأ في صفحة التطبيقات",
       "es": "se lee en la página de apps",
       "pt": "lê-se na página das apps",
       "vi": "đọc ở trang ứng dụng"
@@ -17862,7 +17862,7 @@
       "ru": "структура не документирована",
       "en": "structure not documented",
       "zh": "结构没有文档",
-      "ar": "التركيب مش موثّق",
+      "ar": "التركيب غير موثّق",
       "es": "estructura sin documentar",
       "pt": "estrutura não documentada",
       "vi": "cấu trúc không có tài liệu"
@@ -17907,7 +17907,7 @@
       "ru": "Идентификаторы чипа и сборка iOS, а четыре строки говорят, почему их не измерить",
       "en": "Chip identifiers and the iOS build; four rows say why they cannot be measured",
       "zh": "芯片标识与 iOS 构建版本；四行说明为何无法测量",
-      "ar": "معرّفات الشريحة وبناء iOS، وأربع سطور بتقول ليه ما بيتقاسوش",
+      "ar": "معرّفات الشريحة وبناء iOS، وأربعة سطور تقول لماذا لا تُقاس",
       "es": "Identificadores del chip y la compilación de iOS; cuatro filas explican por qué no se pueden medir",
       "pt": "Identificadores do chip e a compilação do iOS; quatro linhas explicam porque não se podem medir",
       "vi": "Mã nhận dạng chip và bản dựng iOS; bốn dòng nói vì sao không đo được"
@@ -18006,7 +18006,7 @@
       "ru": "MobileGestalt на 17.4 и новее не отвечает",
       "en": "MobileGestalt does not answer on 17.4 and later",
       "zh": "iOS 17.4 及更新版本上 MobileGestalt 不再回应",
-      "ar": "MobileGestalt ما بيردش على 17.4 وأحدث",
+      "ar": "MobileGestalt لا يردّ على 17.4 وأحدث",
       "es": "MobileGestalt no responde en 17.4 y posteriores",
       "pt": "O MobileGestalt não responde em 17.4 e seguintes",
       "vi": "MobileGestalt không trả lời trên 17.4 trở lên"
@@ -18123,7 +18123,7 @@
       "ru": "нет записи",
       "en": "no record yet",
       "zh": "暂无记录",
-      "ar": "مفيش سجل",
+      "ar": "لا يوجد سجل",
       "es": "sin registro",
       "pt": "sem registo",
       "vi": "chưa có ghi nhận"
@@ -18159,7 +18159,7 @@
       "ru": "сейчас не сообщается",
       "en": "not reported now",
       "zh": "当前未报告",
-      "ar": "ما بلّغش عنه دلوقتي",
+      "ar": "لم يُبلّغ عنه الآن",
       "es": "no se informa ahora",
       "pt": "não é informado agora",
       "vi": "hiện không báo"
@@ -18168,7 +18168,7 @@
       "ru": "не относится к этой модели",
       "en": "does not apply to this model",
       "zh": "不适用于此机型",
-      "ar": "مش بيخص الموديل ده",
+      "ar": "لا يخص هذا الموديل",
       "es": "no se aplica a este modelo",
       "pt": "não se aplica a este modelo",
       "vi": "không áp dụng cho mẫu này"
@@ -18213,7 +18213,7 @@
       "ru": "В архиве сервисного инструмента, с телефона не получить.",
       "en": "In the service tool's archive; not obtainable from the phone.",
       "zh": "在服务工具的档案里，无法从手机取得。",
-      "ar": "في أرشيف أداة الخدمة، مش ممكن تتجاب من التليفون.",
+      "ar": "في أرشيف أداة الخدمة، ولا يمكن الحصول عليه من الهاتف.",
       "es": "En el archivo de la herramienta de servicio; no se puede obtener del teléfono.",
       "pt": "No arquivo da ferramenta de serviço; não se obtém do telefone.",
       "vi": "Trong kho của công cụ dịch vụ; không lấy được từ điện thoại."
@@ -18222,7 +18222,7 @@
       "ru": "Блок SysCfg на NAND, по кабелю не читается.",
       "en": "The SysCfg block on the NAND; not readable over the cable.",
       "zh": "NAND 上的 SysCfg 块，无法通过数据线读取。",
-      "ar": "بلوك SysCfg على NAND، ما بيتقراش على الكابل.",
+      "ar": "بلوك SysCfg على NAND، لا يُقرأ على الكابل.",
       "es": "El bloque SysCfg de la NAND; no se lee por el cable.",
       "pt": "O bloco SysCfg da NAND; não se lê pelo cabo.",
       "vi": "Khối SysCfg trên NAND; không đọc được qua cáp."
@@ -18339,7 +18339,7 @@
       "ru": "не DFU",
       "en": "not DFU",
       "zh": "不是 DFU",
-      "ar": "مش DFU",
+      "ar": "ليس DFU",
       "es": "no es DFU",
       "pt": "não é DFU",
       "vi": "không phải DFU"
@@ -18420,7 +18420,7 @@
       "ru": "Детали: статус по каждой и Note, который объясняет статус",
       "en": "Parts: a status per part, and the Note that explains it",
       "zh": "各部件状态，以及解释状态的 Note",
-      "ar": "القطع: حالة لكل قطعة، وNote بيشرح الحالة",
+      "ar": "القطع: حالة لكل قطعة، وNote يشرح الحالة",
       "es": "Piezas: un estado por pieza, y la Nota que lo explica",
       "pt": "Peças: um estado por peça, e a Nota que o explica",
       "vi": "Linh kiện: trạng thái từng món, và Note giải thích trạng thái"
@@ -18546,7 +18546,7 @@
       "ru": "Схема не загружена",
       "en": "No schematic loaded",
       "zh": "未载入示意图",
-      "ar": "مفيش سكيماتيك متحمّل",
+      "ar": "لا يوجد سكيماتيك محمّل",
       "es": "No hay esquema cargado",
       "pt": "Nenhum esquema carregado",
       "vi": "Chưa tải sơ đồ nào"
@@ -18555,7 +18555,7 @@
       "ru": "нет координат этой детали в загруженной схеме",
       "en": "no coordinates for this part in the loaded schematic",
       "zh": "载入的示意图中没有此部件坐标",
-      "ar": "مفيش إحداثيات للقطعة دي في السكيماتيك المتحمّل",
+      "ar": "لا توجد إحداثيات لهذه القطعة في السكيماتيك المحمّل",
       "es": "no hay coordenadas de esta pieza en el esquema cargado",
       "pt": "não há coordenadas desta peça no esquema carregado",
       "vi": "sơ đồ đã tải không có tọa độ cho linh kiện này"
@@ -18564,7 +18564,7 @@
       "ru": "картинка без файла координат: маркеры поставить нечем",
       "en": "the picture has no coordinate file, so there is nothing to place markers from",
       "zh": "图片没有坐标文件，无法放置标记",
-      "ar": "الصورة من غير ملف إحداثيات، فمفيش حاجة نحدد بيها مكان القطع",
+      "ar": "الصورة بدون ملف إحداثيات، فلا شيء نحدد به مكان القطع",
       "es": "la imagen no tiene archivo de coordenadas, así que no hay con qué colocar los marcadores",
       "pt": "a imagem não tem ficheiro de coordenadas, por isso não há como colocar marcadores",
       "vi": "ảnh không có tệp tọa độ nên không có gì để đặt điểm đánh dấu"
@@ -18573,7 +18573,7 @@
       "ru": "файл координат не читается",
       "en": "the coordinate file cannot be read",
       "zh": "坐标文件读不出来",
-      "ar": "ملف الإحداثيات مش مقروء",
+      "ar": "ملف الإحداثيات غير مقروء",
       "es": "el archivo de coordenadas no se puede leer",
       "pt": "o ficheiro de coordenadas não pode ser lido",
       "vi": "không đọc được tệp tọa độ"
@@ -18582,7 +18582,7 @@
       "ru": "файл не выбран",
       "en": "no file chosen",
       "zh": "没有选择文件",
-      "ar": "مفيش ملف متختار",
+      "ar": "لا يوجد ملف مختار",
       "es": "no se eligió ningún archivo",
       "pt": "nenhum ficheiro escolhido",
       "vi": "chưa chọn tệp"
@@ -18591,7 +18591,7 @@
       "ru": "картинка не найдена",
       "en": "the picture was not found",
       "zh": "找不到图片",
-      "ar": "الصورة مش موجودة",
+      "ar": "الصورة غير موجودة",
       "es": "no se encontró la imagen",
       "pt": "a imagem não foi encontrada",
       "vi": "không tìm thấy ảnh"
@@ -18600,7 +18600,7 @@
       "ru": "это не картинка",
       "en": "that is not a picture",
       "zh": "这不是图片",
-      "ar": "ده مش صورة",
+      "ar": "هذه ليست صورة",
       "es": "eso no es una imagen",
       "pt": "isso não é uma imagem",
       "vi": "đó không phải ảnh"
@@ -18645,7 +18645,7 @@
       "ru": "нет такой детали",
       "en": "no such part",
       "zh": "没有这个部件",
-      "ar": "مفيش القطعة دي",
+      "ar": "لا توجد هذه القطعة",
       "es": "no existe esa pieza",
       "pt": "não existe essa peça",
       "vi": "không có linh kiện đó"
@@ -18654,7 +18654,7 @@
       "ru": "не точка",
       "en": "not a point",
       "zh": "不是坐标点",
-      "ar": "مش نقطة",
+      "ar": "ليست نقطة",
       "es": "no es un punto",
       "pt": "não é um ponto",
       "vi": "không phải một điểm"
@@ -18780,7 +18780,7 @@
       "ru": "Модель вместо платы: выбор называет плату, чип и файлы",
       "en": "A model instead of a board: the choice names the board, the chip and the files",
       "zh": "选型号而不是主板：选择即给出主板、芯片和文件",
-      "ar": "الموديل بدل البورد: اختيارك بيسمّي البورد والشيب والملفات",
+      "ar": "الموديل بدل البورد: اختيارك يسمّي البورد والشريحة والملفات",
       "es": "Un modelo en vez de una placa: la elección nombra la placa, el chip y los archivos",
       "pt": "Um modelo em vez de uma placa: a escolha nomeia a placa, o chip e os ficheiros",
       "vi": "Chọn mẫu thay vì bo mạch: lựa chọn nêu bo mạch, chip và tệp"
@@ -18798,7 +18798,7 @@
       "ru": "Список не загружен",
       "en": "The list is not loaded",
       "zh": "列表未载入",
-      "ar": "القائمة مش متحمّلة",
+      "ar": "القائمة غير محمّلة",
       "es": "La lista no está cargada",
       "pt": "A lista não está carregada",
       "vi": "Danh sách chưa được tải"
@@ -18816,7 +18816,7 @@
       "ru": "Только pwn — не выбирается",
       "en": "pwn only - cannot be selected",
       "zh": "仅 pwn——不可选择",
-      "ar": "pwn بس — مش بيتختار",
+      "ar": "pwn فقط — لا يُختار",
       "es": "solo pwn, no se puede elegir",
       "pt": "apenas pwn, não se pode escolher",
       "vi": "chỉ pwn - không chọn được"
@@ -18834,7 +18834,7 @@
       "ru": "Модель не выбрана",
       "en": "No model chosen",
       "zh": "未选择型号",
-      "ar": "مفيش موديل متختار",
+      "ar": "لا يوجد موديل مختار",
       "es": "No hay modelo elegido",
       "pt": "Nenhum modelo escolhido",
       "vi": "Chưa chọn mẫu"
@@ -18879,7 +18879,7 @@
       "ru": "в списке нет имён файлов",
       "en": "this list carries no file names",
       "zh": "此列表不含文件名",
-      "ar": "القائمة دي مافيهاش أسماء ملفات",
+      "ar": "هذه القائمة لا تحتوي أسماء ملفات",
       "es": "esta lista no trae nombres de archivo",
       "pt": "esta lista não traz nomes de ficheiro",
       "vi": "danh sách này không có tên tệp"
@@ -18888,7 +18888,7 @@
       "ru": "в списке не указан",
       "en": "not given in this list",
       "zh": "此列表未给出",
-      "ar": "مش مذكور في القائمة دي",
+      "ar": "غير مذكور في هذه القائمة",
       "es": "no viene en esta lista",
       "pt": "não vem nesta lista",
       "vi": "không có trong danh sách này"
@@ -18897,7 +18897,7 @@
       "ru": "не выбирается: только pwn, после него нечего отправлять",
       "en": "cannot be selected: pwn only, there is nothing to send after it",
       "zh": "不可选择：仅 pwn，之后没有可发送的内容",
-      "ar": "مش بيتختار: pwn بس، ومفيش حاجة تتبعت بعده",
+      "ar": "لا يُختار: pwn فقط، ولا شيء يُرسل بعده",
       "es": "no se puede elegir: solo pwn, después no hay nada que enviar",
       "pt": "não se pode escolher: apenas pwn, depois não há nada a enviar",
       "vi": "không chọn được: chỉ pwn, sau đó không có gì để gửi"
@@ -18924,7 +18924,7 @@
       "ru": "Не выбираются: только pwn",
       "en": "Not selectable: pwn only",
       "zh": "不可选择：仅 pwn",
-      "ar": "مش بيتختاروا: pwn بس",
+      "ar": "لا تُختار: pwn فقط",
       "es": "No se pueden elegir: solo pwn",
       "pt": "Não se podem escolher: apenas pwn",
       "vi": "Không chọn được: chỉ pwn"
@@ -18942,7 +18942,7 @@
       "ru": "уровень не указан",
       "en": "no tier given",
       "zh": "未给出层级",
-      "ar": "الشريحة مش مذكورة",
+      "ar": "الشريحة غير مذكورة",
       "es": "no viene el nivel",
       "pt": "o nível não vem",
       "vi": "không có bậc"
@@ -18969,7 +18969,7 @@
       "ru": "Файлы не указаны",
       "en": "no files given",
       "zh": "未给出文件",
-      "ar": "الملفات مش مذكورة",
+      "ar": "الملفات غير مذكورة",
       "es": "no se dan archivos",
       "pt": "não são dados ficheiros",
       "vi": "không có tệp nào"
@@ -19285,7 +19285,7 @@
       "ru": "Ресурс не считается: нужны ёмкость по проекту и максимальная ёмкость.",
       "en": "Not computed: it needs the design capacity and the maximum capacity.",
       "zh": "无法计算：需要设计容量和最大容量。",
-      "ar": "مش محسوب: محتاج السعة التصميمية وأقصى سعة.",
+      "ar": "غير محسوب: يحتاج السعة التصميمية وأقصى سعة.",
       "es": "No se calcula: necesita la capacidad de diseño y la capacidad máxima.",
       "pt": "Não calculado: precisa da capacidade de projeto e da capacidade máxima.",
       "vi": "Không tính được: cần dung lượng thiết kế và dung lượng tối đa."
@@ -19707,7 +19707,7 @@
       "ru": "Ничего не найдено",
       "en": "Nothing found",
       "zh": "没有找到",
-      "ar": "مفيش نتائج",
+      "ar": "لا توجد نتائج",
       "es": "No se encontró nada",
       "pt": "Nada encontrado",
       "vi": "Không tìm thấy gì"
@@ -19725,7 +19725,7 @@
       "ru": "читает и форматирует",
       "en": "reads and formats",
       "zh": "可读取并可格式化",
-      "ar": "بيقرأ ويهيّئ",
+      "ar": "يقرأ ويهيّئ",
       "es": "lee y formatea",
       "pt": "lê e formata",
       "vi": "đọc và định dạng được"
@@ -19734,7 +19734,7 @@
       "ru": "читает, форматировать нельзя",
       "en": "reads, cannot format",
       "zh": "可读取，不能格式化",
-      "ar": "بيقرأ، ما بيهيّئش",
+      "ar": "يقرأ، ولا يهيّئ",
       "es": "lee, no formatea",
       "pt": "lê, não formata",
       "vi": "đọc được, không định dạng được"
@@ -19788,7 +19788,7 @@
       "ru": "Тип этой строки не подтверждён источником",
       "en": "This row's type is not confirmed by a source",
       "zh": "该行的类型没有来源确认",
-      "ar": "نوع الصف ده مش متأكد من مصدر",
+      "ar": "نوع هذا الصف غير مؤكد من مصدر",
       "es": "El tipo de esta fila no está confirmado por una fuente",
       "pt": "O tipo desta linha não é confirmado por uma fonte",
       "vi": "Loại của dòng này chưa được nguồn xác nhận"
@@ -19806,7 +19806,7 @@
       "ru": "Прочерк значит «неизвестно», а не «несовместимо».",
       "en": "A dash means unknown, not incompatible.",
       "zh": "破折号表示未知，而不是不兼容。",
-      "ar": "الشرطة معناها «مش معروف»، مش «غير متوافق».",
+      "ar": "الشرطة تعني «غير معروف»، لا «غير متوافق».",
       "es": "Una raya significa desconocido, no incompatible.",
       "pt": "Um traço significa desconhecido, não incompatível.",
       "vi": "Dấu gạch ngang nghĩa là chưa biết, không phải không tương thích."
@@ -19833,7 +19833,7 @@
       "ru": "Скачивание началось, байтов пока нет.",
       "en": "The download has started; no bytes yet.",
       "zh": "下载已开始，但还没有收到数据。",
-      "ar": "التنزيل بدأ، ولسه مفيش بيانات.",
+      "ar": "بدأ التنزيل، ولا بيانات بعد.",
       "es": "La descarga ha empezado; todavía no hay datos.",
       "pt": "O download começou; ainda sem dados.",
       "vi": "Đã bắt đầu tải; chưa có dữ liệu."
@@ -19923,7 +19923,7 @@
       "ru": "Папка не выбрана: ничего не создавалось и не читалось.",
       "en": "No folder was chosen: nothing was created and nothing was read.",
       "zh": "没有选择文件夹：没有创建任何内容，也没有读取任何内容。",
-      "ar": "مفيش فولدر اتختار: مفيش حاجة اتعملت ولا اتقرت.",
+      "ar": "لم يُختَر مجلد: لم يُنفَّذ شيء ولم يُقرأ شيء.",
       "es": "No se eligió ninguna carpeta: no se creó ni se leyó nada.",
       "pt": "Não foi escolhida nenhuma pasta: nada foi criado nem lido.",
       "vi": "Chưa chọn thư mục: không có gì được tạo và không có gì được đọc."
@@ -19932,7 +19932,7 @@
       "ru": "Операция не подтверждена: ничего не запускалось.",
       "en": "The operation was not confirmed: nothing was started.",
       "zh": "操作未确认：没有启动任何内容。",
-      "ar": "العملية ما اتأكدتش: مفيش حاجة اشتغلت.",
+      "ar": "لم تتأكد العملية: لم يعمل شيء.",
       "es": "La operación no se confirmó: no se inició nada.",
       "pt": "A operação não foi confirmada: nada foi iniciado.",
       "vi": "Thao tác chưa được xác nhận: không có gì được khởi chạy."
@@ -19941,7 +19941,7 @@
       "ru": "Файл или папка не выбраны: ничего не изменилось.",
       "en": "No file or folder was chosen: nothing changed.",
       "zh": "没有选择文件或文件夹：没有任何改变。",
-      "ar": "مفيش ملف ولا فولدر اتختار: مفيش حاجة اتغيرت.",
+      "ar": "لم يُختَر ملف ولا مجلد: لم يتغير شيء.",
       "es": "No se eligió ningún archivo ni carpeta: nada cambió.",
       "pt": "Não foi escolhido nenhum ficheiro ou pasta: nada mudou.",
       "vi": "Chưa chọn tệp hay thư mục: không có gì thay đổi."
@@ -20184,7 +20184,7 @@
     "Каждая строка — значение или причина, почему значения нет. Строка не исчезает.": {
       "en": "Every row is a value or the reason there is none. No row disappears.",
       "zh": "每一行都是值或没有值的原因。行不会消失。",
-      "ar": "كل سطر قيمة أو سبب عدم توفّرها. مفيش سطر بيختفي.",
+      "ar": "كل سطر قيمة أو سبب عدم توفّرها. لا سطر يختفي.",
       "es": "Cada fila es un valor o el motivo por el que no lo hay. Ninguna fila desaparece.",
       "pt": "Cada linha é um valor ou o motivo de não haver. Nenhuma linha desaparece.",
       "vi": "Mỗi dòng là một giá trị hoặc lý do không có. Không dòng nào biến mất."
@@ -20488,7 +20488,7 @@
     "Телефон не публикует это по кабелю.": {
       "en": "The phone does not publish this over the cable.",
       "zh": "手机不通过数据线发布此项。",
-      "ar": "الهاتف مش بيبعته على الكابل.",
+      "ar": "الهاتف لا يرسله على الكابل.",
       "es": "El teléfono no publica esto por el cable.",
       "pt": "O telemóvel não publica isto por cabo.",
       "vi": "Điện thoại không công bố mục này qua cáp."
@@ -20496,7 +20496,7 @@
     "Запись Apple по серийному номеру, не чтение с телефона.": {
       "en": "Apple's record for this serial, not a reading from the phone.",
       "zh": "Apple 针对该序列号的记录，不是从手机读取。",
-      "ar": "سجل Apple عن السيريال ده، مش قراية من الهاتف.",
+      "ar": "سجل Apple عن هذا السيريال، وليس قراءة من الهاتف.",
       "es": "Registro de Apple para este número de serie, no una lectura del teléfono.",
       "pt": "Registo da Apple para este número de série, não uma leitura do telemóvel.",
       "vi": "Bản ghi của Apple cho số sê-ri này, không phải đọc từ điện thoại."
@@ -20504,7 +20504,7 @@
     "Живёт в узле IORegistry, который эта сборка не читает.": {
       "en": "Lives in an IORegistry node this build does not read.",
       "zh": "位于此版本不读取的 IORegistry 节点中。",
-      "ar": "موجود في عقدة IORegistry والنسخة دي مش بتقراها.",
+      "ar": "موجود في عقدة IORegistry وهذه النسخة لا تقرأها.",
       "es": "Está en un nodo IORegistry que esta versión no lee.",
       "pt": "Está num nó IORegistry que esta versão não lê.",
       "vi": "Nằm trong một nút IORegistry mà bản này không đọc."
@@ -20649,7 +20649,7 @@
     "Проверку делает человек": {
       "en": "A person does the check",
       "zh": "由人来核查",
-      "ar": "الفحص بيد واحد مش البرنامج",
+      "ar": "الفحص بيد واحدة، لا بالبرنامج",
       "es": "La comprobación la hace una persona",
       "pt": "A verificação é feita por uma pessoa",
       "vi": "Việc kiểm tra do người làm",
@@ -20703,7 +20703,7 @@
     "Серийный номер не прочитан: запись вести не по чему.": {
       "en": "The serial number was not read: there is nothing to keep a record against.",
       "zh": "未读取序列号：没有可以记录的对象。",
-      "ar": "السيريال ما اتقراش: مفيش حاجة نسجّل عليها.",
+      "ar": "لم يُقرأ السيريال: لا شيء نسجّل عليه.",
       "es": "No se leyó el número de serie: no hay nada sobre lo que llevar registro.",
       "pt": "O número de série não foi lido: não há nada sobre que manter registo.",
       "vi": "Chưa đọc được số sê-ri: không có gì để ghi lại.",
@@ -20712,7 +20712,7 @@
     "Телефон не сообщает IMEI 1 по кабелю.": {
       "en": "The phone does not report IMEI 1 over the cable.",
       "zh": "手机不通过数据线提供 IMEI 1。",
-      "ar": "التليفون مش بيقول IMEI 1 على الكابل.",
+      "ar": "الهاتف لا يقول IMEI 1 على الكابل.",
       "es": "El teléfono no informa del IMEI 1 por el cable.",
       "pt": "O telefone não informa o IMEI 1 pelo cabo.",
       "vi": "Điện thoại không báo IMEI 1 qua cáp.",
@@ -20721,7 +20721,7 @@
     "Телефон не сообщает IMEI 2 по кабелю.": {
       "en": "The phone does not report IMEI 2 over the cable.",
       "zh": "手机不通过数据线提供 IMEI 2。",
-      "ar": "التليفون مش بيقول IMEI 2 على الكابل.",
+      "ar": "الهاتف لا يقول IMEI 2 على الكابل.",
       "es": "El teléfono no informa del IMEI 2 por el cable.",
       "pt": "O telefone não informa o IMEI 2 pelo cabo.",
       "vi": "Điện thoại không báo IMEI 2 qua cáp.",
@@ -20748,7 +20748,7 @@
     "Первый раз этот серийный номер записан": {
       "en": "This serial number was first recorded",
       "zh": "该序列号首次记录于",
-      "ar": "أول مرة السيريال ده اتسجّل",
+      "ar": "أول مرة سُجّل هذا السيريال",
       "es": "Primera vez que se registró este número de serie",
       "pt": "Primeira vez que este número de série foi registado",
       "vi": "Lần đầu số sê-ri này được ghi lại",
@@ -20838,7 +20838,7 @@
     "Телефон не подключён или не отдал серийный номер: записывать нечего.": {
       "en": "No phone is connected, or it did not give its serial number: there is nothing to record.",
       "zh": "没有连接手机，或手机没有给出序列号：没有可记录的内容。",
-      "ar": "مفيش تليفون موصول أو ما أدّاش السيريال: مفيش حاجة نسجّلها.",
+      "ar": "لا هاتف موصول أو لم يعطِ السيريال: لا شيء نسجّله.",
       "es": "No hay teléfono conectado, o no dio su número de serie: no hay nada que registrar.",
       "pt": "Não há telefone ligado, ou não deu o número de série: não há nada para registar.",
       "vi": "Không có điện thoại kết nối, hoặc máy không đưa số sê-ri: không có gì để ghi.",
@@ -20911,7 +20911,7 @@
       "ru": "Ты поставил этот статус сам. Программа его не проверяла.",
       "en": "You set this status yourself. The program did not check it.",
       "zh": "该状态由你本人设置。程序没有核查过。",
-      "ar": "إنت اللي حطّيت الحالة دي بنفسك، والبرنامج ما استعلمش عنها.",
+      "ar": "أنت وضعت هذه الحالة بنفسك، والبرنامج لم يستعلم عنها.",
       "es": "Pusiste este estado tú mismo. El programa no lo ha comprobado.",
       "pt": "Definiste este estado tu próprio. O programa não o verificou.",
       "vi": "Bạn tự đặt trạng thái này. Chương trình không kiểm tra nó."
@@ -20920,7 +20920,7 @@
       "ru": "Ты поставил его до замены номера.",
       "en": "You set it before the number changed.",
       "zh": "这是换号之前设置的。",
-      "ar": "إنت اللي حطّيتها قبل ما الرقم يتغيّر.",
+      "ar": "أنت وضعتها قبل أن يتغيّر الرقم.",
       "es": "Lo pusiste antes de que cambiara el número.",
       "pt": "Puseste-o antes de o número mudar.",
       "vi": "Bạn đặt nó trước khi số thay đổi."
@@ -20965,7 +20965,7 @@
       "ru": "В таблице моделей нет строки для этого идентификатора.",
       "en": "The model table has no row for this identifier.",
       "zh": "型号表中没有这个标识符的行。",
-      "ar": "جدول الموديلات مفيهوش سطر للمعرّف ده.",
+      "ar": "جدول الموديلات لا يحتوي سطرًا لهذا المعرّف.",
       "es": "La tabla de modelos no tiene fila para este identificador.",
       "pt": "A tabela de modelos não tem linha para este identificador.",
       "vi": "Bảng mẫu máy không có dòng cho mã định danh này."
@@ -20992,7 +20992,7 @@
       "ru": "Не вставлен",
       "en": "Not inserted",
       "zh": "未插入",
-      "ar": "مش مركّب",
+      "ar": "غير مركّب",
       "es": "No insertado",
       "pt": "Não inserido",
       "vi": "Chưa lắp"
@@ -21001,7 +21001,7 @@
       "ru": "Ни один узел, который спросила эта сборка, не назвал это значение.",
       "en": "None of the entries this build asked named this value.",
       "zh": "此版本查询的节点都没有给出这个值。",
-      "ar": "مفيش عقدة من اللي النسخة دي سألتها ذكرت القيمة دي.",
+      "ar": "لا عقدة من التي سألتها هذه النسخة ذكرت هذه القيمة.",
       "es": "Ninguno de los nodos que consultó esta versión dio este valor.",
       "pt": "Nenhum dos nós que esta versão consultou indicou este valor.",
       "vi": "Không node nào mà bản này hỏi nêu ra giá trị này."
@@ -21010,7 +21010,7 @@
       "ru": "Свойство модели {model}, а не чтение с этого телефона.",
       "en": "A property of the model {model}, not a reading from this phone.",
       "zh": "这是 {model} 型号的属性，不是从这台手机读出的值。",
-      "ar": "خاصية الموديل {model}، مش قراءة من التليفون ده.",
+      "ar": "خاصية الموديل {model}، وليست قراءة من هذا الهاتف.",
       "es": "Una propiedad del modelo {model}, no una lectura de este teléfono.",
       "pt": "Uma propriedade do modelo {model}, não uma leitura deste telefone.",
       "vi": "Thuộc tính của mẫu {model}, không phải đọc từ điện thoại này."
@@ -21235,7 +21235,7 @@
       "ru": "Кабель с UART подключён к компьютеру.",
       "en": "A cable that carries UART, plugged into the computer.",
       "zh": "一根带 UART 的线接到电脑。",
-      "ar": "كابل بيشيل UART، موصول بالكمبيوتر.",
+      "ar": "كابل يحمل UART، موصول بالحاسوب.",
       "es": "Un cable que lleva UART, conectado al ordenador.",
       "pt": "Um cabo que leva UART, ligado ao computador.",
       "vi": "Cáp có UART, cắm vào máy tính."
@@ -21253,7 +21253,7 @@
       "ru": "Затем Diags.",
       "en": "Then Diags.",
       "zh": "然后 Diags。",
-      "ar": "بعد كده Diags.",
+      "ar": "ثم Diags.",
       "es": "Después Diags.",
       "pt": "Depois Diags.",
       "vi": "Sau đó Diags."
@@ -21262,7 +21262,7 @@
       "ru": "Образы подписаны Apple, поэтому отдельный эксплойт для этого шага не нужен.",
       "en": "The images are signed by Apple, so this step needs no separate exploit.",
       "zh": "镜像由 Apple 签名，所以这一步不需要单独的利用程序。",
-      "ar": "الصور موقّعة من Apple، فالخطوة دي مش محتاجة استغلال منفصل.",
+      "ar": "الصور موقّعة من Apple، فهذه الخطوة لا تحتاج استغلالًا منفصلًا.",
       "es": "Las imágenes están firmadas por Apple, así que este paso no necesita un exploit aparte.",
       "pt": "As imagens são assinadas pela Apple, por isso este passo não precisa de um exploit à parte.",
       "vi": "Các ảnh được Apple ký, nên bước này không cần một exploit riêng."
@@ -21289,7 +21289,7 @@
       "ru": "Телефон не ответил на этот запрос по кабелю.",
       "en": "The phone did not answer this request over the cable.",
       "zh": "手机没有通过数据线回应这个请求。",
-      "ar": "التليفون ما ردّش على الطلب ده عبر الكابل.",
+      "ar": "الهاتف لم يردّ على هذا الطلب عبر الكابل.",
       "es": "El teléfono no respondió a esta solicitud por el cable.",
       "pt": "O telefone não respondeu a este pedido pelo cabo.",
       "vi": "Điện thoại không trả lời yêu cầu này qua cáp."
@@ -21388,7 +21388,7 @@
       "ru": "Не под наблюдением",
       "en": "Not supervised",
       "zh": "未受监管",
-      "ar": "مش تحت الرقابة",
+      "ar": "غير خاضع للرقابة",
       "es": "No supervisado",
       "pt": "Sem supervisão",
       "vi": "Không bị giám sát"
@@ -21406,7 +21406,7 @@
       "ru": "Ещё не записан",
       "en": "Not recorded yet",
       "zh": "尚未记录",
-      "ar": "لسه متسجلش",
+      "ar": "لم يُسجَّل بعد",
       "es": "Aún sin registrar",
       "pt": "Ainda não registado",
       "vi": "Chưa ghi nhận"
@@ -21442,7 +21442,7 @@
       "ru": "Пустая клетка значит «неизвестно», а не «несовместимо».",
       "en": "An empty cell means unknown, not incompatible.",
       "zh": "空格表示未知，而不是不兼容。",
-      "ar": "الخانة الفاضية معناها «مش معروف»، مش «غير متوافق».",
+      "ar": "الخانة الفارغة تعني «غير معروف»، لا «غير متوافق».",
       "es": "Una celda vacía significa desconocido, no incompatible.",
       "pt": "Uma célula vazia significa desconhecido, não incompatível.",
       "vi": "Ô trống nghĩa là chưa biết, không phải không tương thích."
@@ -22543,15 +22543,6 @@
       "pt": "estado dos pacotes payload",
       "vi": "trạng thái các gói payload"
     },
-    "boot-args usbserial=enable (пишется в NVRAM телефона и остаётся после перезагрузки)": {
-      "ru": "boot-args usbserial=enable (пишется в NVRAM телефона и остаётся после перезагрузки)",
-      "en": "boot-args usbserial=enable (written to the phone's NVRAM and kept after a restart)",
-      "zh": "boot-args usbserial=enable（写入手机的 NVRAM，重启后保留）",
-      "ar": "boot-args usbserial=enable (بيتكتب في NVRAM التليفون ويفضل بعد إعادة التشغيل)",
-      "es": "boot-args usbserial=enable (se escribe en la NVRAM del teléfono y se conserva tras reiniciar)",
-      "pt": "boot-args usbserial=enable (gravado na NVRAM do telefone e mantido após reiniciar)",
-      "vi": "boot-args usbserial=enable (ghi vào NVRAM của điện thoại và giữ lại sau khi khởi động lại)"
-    },
     "Разрешить брать образ Diags у другой платы (строка этой платы получает предупреждение)": {
       "ru": "Разрешить брать образ Diags у другой платы (строка этой платы получает предупреждение)",
       "en": "Allow a Diags image from another board (its row carries a warning)",
@@ -22560,6 +22551,24 @@
       "es": "Permitir un Diags de otra placa (su fila muestra un aviso)",
       "pt": "Permitir um Diags de outra placa (a linha dessa placa mostra um aviso)",
       "vi": "Cho phép lấy ảnh Diags từ bo mạch khác (dòng của bo mạch đó có cảnh báo)"
+    },
+    "недоступно": {
+      "ru": "недоступно",
+      "en": "not available",
+      "zh": "不可用",
+      "ar": "غير متاح",
+      "es": "no disponible",
+      "pt": "não disponível",
+      "vi": "không có"
+    },
+    "Включить последовательный порт на кабеле UART: boot-args usbserial=enable (пишется в NVRAM телефона и остаётся после перезагрузки)": {
+      "ru": "Включить последовательный порт на кабеле UART: boot-args usbserial=enable (пишется в NVRAM телефона и остаётся после перезагрузки)",
+      "en": "Turn on the serial port on the UART cable: boot-args usbserial=enable (written to the phone's NVRAM and kept after a restart)",
+      "zh": "开启 UART 线上的串口：boot-args usbserial=enable（写入手机的 NVRAM，重启后保留）",
+      "ar": "تشغيل المنفذ التسلسلي على كابل UART: boot-args usbserial=enable (يُكتب في NVRAM الهاتف ويبقى بعد إعادة التشغيل)",
+      "es": "Activar el puerto serie en el cable UART: boot-args usbserial=enable (se escribe en la NVRAM del teléfono y se conserva tras reiniciar)",
+      "pt": "Ativar a porta série no cabo UART: boot-args usbserial=enable (gravado na NVRAM do telefone e mantido após reiniciar)",
+      "vi": "Bật cổng nối tiếp trên cáp UART: boot-args usbserial=enable (ghi vào NVRAM của điện thoại và giữ lại sau khi khởi động lại)"
     }
   }
 }
