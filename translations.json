@@ -13684,7 +13684,7 @@
     },
     "Не запускали": {
       "en": "Not run",
-      "ar": "لم يُشغّل",
+      "ar": "لم يُشغَّل",
       "zh": "未运行",
       "es": "No se ejecutó",
       "pt": "Não foi executado",
@@ -13711,7 +13711,7 @@
     },
     "Записано: не запускали": {
       "en": "Recorded: not run",
-      "ar": "سُجّل: لم يُشغّل",
+      "ar": "سُجّل: لم يُشغَّل",
       "zh": "已记录：未运行",
       "es": "Registrado: no se ejecutó",
       "pt": "Registado: não executado",
@@ -18385,7 +18385,7 @@
       "ru": "Скетч Arduino для A5 или Pico с usbliter8: приложение открывает порт и показывает то, что плата печатает.",
       "en": "An Arduino running the A5 sketch, or a Pico running usbliter8: the app opens the port and shows what the board prints.",
       "zh": "运行 A5 草图的 Arduino，或运行 usbliter8 的 Pico：程序打开端口并显示板子打印的内容。",
-      "ar": "Arduino عليه سكتش A5، أو Pico عليه usbliter8: البرنامج يفتح المنفذ ويعرض ما تطبعه اللوحة.",
+      "ar": "على لوحة Arduino برنامج A5، وعلى Pico برنامج usbliter8: يفتح التطبيق المنفذ ويعرض ما تطبعه اللوحة.",
       "es": "Un Arduino con el sketch A5, o un Pico con usbliter8: la aplicación abre el puerto y muestra lo que imprime la placa.",
       "pt": "Um Arduino com o sketch A5, ou um Pico com usbliter8: a aplicação abre a porta e mostra o que a placa imprime.",
       "vi": "Arduino chạy bản phác A5, hoặc Pico chạy usbliter8: ứng dụng mở cổng và hiển thị những gì bo mạch in ra."
@@ -18394,7 +18394,7 @@
       "ru": "Скетч Arduino для A5 или Pico с usbliter8: приложение открывает порт и показывает то, что плата печатает. В телефон ничего не пишется.",
       "en": "An Arduino running the A5 sketch, or a Pico running usbliter8: the app opens the port and shows what the board prints. Nothing is written to the phone.",
       "zh": "运行 A5 草图的 Arduino，或运行 usbliter8 的 Pico：程序打开端口并显示板子打印的内容。不会向手机写入任何内容。",
-      "ar": "Arduino محمَّل ببرنامج A5، أو Pico محمَّل بـ usbliter8: يفتح التطبيق المنفذ ويعرض ما تطبعه اللوحة، ولا شيء يُكتب في الهاتف.",
+      "ar": "على لوحة Arduino برنامج A5، وعلى Pico برنامج usbliter8: يفتح التطبيق المنفذ ويعرض ما تطبعه اللوحة، ولا شيء يُكتب في الهاتف.",
       "es": "Un Arduino con el sketch A5, o un Pico con usbliter8: la aplicación abre el puerto y muestra lo que imprime la placa. No se escribe nada en el teléfono.",
       "pt": "Um Arduino com o sketch A5, ou um Pico com usbliter8: a aplicação abre a porta e mostra o que a placa imprime. Nada é escrito no telefone.",
       "vi": "Arduino chạy bản phác A5, hoặc Pico chạy usbliter8: ứng dụng mở cổng và hiển thị những gì bo mạch in ra. Không ghi gì vào điện thoại."
@@ -21623,7 +21623,7 @@
       "ru": "скетч Arduino для A5",
       "en": "Arduino sketch for A5",
       "zh": "A5 的 Arduino 草图",
-      "ar": "سكتش Arduino لـ A5",
+      "ar": "برنامج Arduino لـ A5",
       "es": "sketch de Arduino para A5",
       "pt": "sketch de Arduino para A5",
       "vi": "sketch Arduino cho A5"
@@ -22458,7 +22458,7 @@
       "ru": "Скетч уже должен быть на плате: папка checkm8-a5 на рабочем столе, checkm8-a5.ino открыт в Arduino IDE и загружен в плату. Это делается руками: приложение скетч не шьёт.",
       "en": "The sketch must already be on the board: the checkm8-a5 folder on the desktop, checkm8-a5.ino open in the Arduino IDE and uploaded to the board. That is done by hand: the app does not flash the sketch.",
       "zh": "sketch 必须已经在开发板上：桌面上的 checkm8-a5 文件夹，用 Arduino IDE 打开 checkm8-a5.ino 并上传到开发板。这一步手工完成：本程序不烧写 sketch。",
-      "ar": "يجب أن يكون السكتش على اللوحة مسبقاً: مجلد checkm8-a5 على سطح المكتب، وفتح checkm8-a5.ino في Arduino IDE ورفعه إلى اللوحة. هذا يُعمل يدوياً: البرنامج لا يحرق السكتش.",
+      "ar": "يجب أن يكون البرنامج على اللوحة مسبقًا: مجلد checkm8-a5 على سطح المكتب، وفتح checkm8-a5.ino في Arduino IDE ورفعه إلى اللوحة. هذا يُعمل يدويًا: التطبيق لا يبرمج اللوحة.",
       "es": "El sketch ya debe estar en la placa: la carpeta checkm8-a5 en el escritorio, checkm8-a5.ino abierto en el Arduino IDE y subido a la placa. Eso se hace a mano: la aplicación no graba el sketch.",
       "pt": "O sketch já deve estar na placa: a pasta checkm8-a5 na área de trabalho, o checkm8-a5.ino aberto no Arduino IDE e enviado para a placa. Isso é feito à mão: o aplicativo não grava o sketch.",
       "vi": "Sketch phải có sẵn trên bo mạch: thư mục checkm8-a5 trên màn hình, mở checkm8-a5.ino trong Arduino IDE và nạp vào bo mạch. Việc này làm bằng tay: ứng dụng không nạp sketch."

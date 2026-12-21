@@ -3526,7 +3526,7 @@ function renderChargeStrip(s){
   strip.hidden=false;
   // The charge rate needs the charger node, which this build does not read yet, so the strip
   // carries the charge alone rather than a second field it cannot fill.
-  pill.textContent=T('Заряд {value}').replace('{value}',charge+'%');
+  pill.textContent=T('Заряд {value}').replace('{value}','\u2066'+charge+'%\u2069');
 }
 
 /* An identifier reads left to right whatever the page does; a sentence follows the page, so an
@@ -3722,7 +3722,7 @@ function diagReason(code){
 function diagValue(row){
   const v=row.value||{};
   if(row.id==='battery'){const parts=[];
-    if(v.charge)parts.push(T('Заряд: {value}').replace('{value}',v.charge+'%'));
+    if(v.charge)parts.push(T('Заряд: {value}').replace('{value}','\u2066'+v.charge+'%\u2069'));
     if(v.capacity_ratio!==null&&v.capacity_ratio!==undefined)parts.push(nandTextV('k_capacity_ratio')+': '+v.capacity_ratio+'%');
     if(parts.length)return parts.join(' · ');}
   if(row.id==='storage'&&v.total)return T('Свободно: {free} из {total}').replace('{free}',fmtGB(v.free)||'—').replace('{total}',fmtGB(v.total)||'—');
