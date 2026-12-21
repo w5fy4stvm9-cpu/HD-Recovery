@@ -58,36 +58,38 @@ STATUS_LABELS = {
 PATHS = {
     'diags': {
         'label': 'Diags на телефоне (A5-A13)',
+        # Every step is an instruction. What the suite leaves out is not an instruction: it
+        # sits under the list, or on the row it belongs to, and never inside the numbered
+        # steps where it reads as one more thing to do.
         'steps': (
             'Войти в Diags из страницы Purple: телефон должен быть в DFU, а образ Diags — в папке.',
-            'Телефон сам прогоняет экран, касание, камеру, звук и вибрацию и показывает итог на своём экране.',
-            'Face ID в Diags не проверяется: его проверяет мастер.',
+            'Прогнать тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог.',
         ),
+        'note': '',
     },
     'apple': {
         'label': 'Диагностика Apple на телефоне (A14 и новее)',
         'steps': (
-            'Выключить телефон.',
-            'Держать обе кнопки громкости и подключить его к питанию.',
-            'Диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки.',
-            'Вибрацию она не проверяет: её проверяет мастер.',
+            'Выключите телефон.',
+            'Зажмите обе кнопки громкости и подключите телефон к питанию.',
+            'Пройдите тесты на экране телефона: диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки.',
         ),
+        'note': 'Диагностика Apple не проверяет вибрацию. Мастер проверяет её сам.',
     },
     'unknown': {
         'label': 'Маршрут не выбран: поколение чипа не прочитано',
         'steps': (
-            'Подключить телефон и прочитать сведения: чип решает, какой из двух маршрутов доступен.',
-            'A5-A13: Diags со страницы Purple. A14 и новее: диагностика Apple на самом телефоне.',
+            'Подключите телефон и прочитайте сведения: чип решает, какой из двух маршрутов доступен.',
         ),
+        'note': 'A5-A13: Diags со страницы Purple. A14 и новее: диагностика Apple на самом телефоне.',
     },
 }
 
-# What a route does not cover, said on the row itself. A row that no suite reaches is still a
-# row: it is marked as the technician's own test rather than dropped.
+# What a row's own suite leaves to the technician, said on the row itself. A row that no
+# suite reaches is still a row: it is marked as the technician's own test rather than dropped.
 NOT_COVERED = {
-    ('diags', 'faceid'): 'Diags не проверяет Face ID: датчик и разблокировку проверяет мастер.',
-    ('apple', 'vibration'): 'Диагностика Apple не проверяет вибрацию: её проверяет мастер.',
-    ('apple', 'faceid'): 'Диагностика проверяет датчик Face ID, но не разблокировку: открытие проверяет мастер.',
+    ('diags', 'faceid'): 'Diags не проверяет Face ID вовсе. Мастер сам проверяет датчик и разблокировку.',
+    ('apple', 'faceid'): 'Диагностика Apple проверяет только датчик Face ID. Мастер сам пробует разблокировать телефон лицом.',
 }
 
 REASONS = {
@@ -232,9 +234,14 @@ def card(fields=None, path=None, action=None, now=None):
     # a sentence built here would be Russian in every language, which is how the first version
     # of this card shipped.
     score['line'] = 'Пройдено {passed} из {answered}'
-    score['rest'] = ''
-    if counts['skipped'] or counts['unchecked']:
-        score['rest'] = 'Пропущено {skipped}, не проверено {unchecked}'
+    # Only the counts that exist on this phone, one template each. A zero is not a fact about
+    # the phone, and «пропущено 0» beside «не проверено 5» reads as two states where there is
+    # one.
+    score['extras'] = []
+    if counts['skipped']:
+        score['extras'].append('Пропущено {skipped}')
+    if counts['unchecked']:
+        score['extras'].append('Осталось {unchecked}')
 
     state = ''
     if not serial:
@@ -249,7 +256,8 @@ def card(fields=None, path=None, action=None, now=None):
         'chip': chip,
         'path': {'key': route_key,
                  'label': PATHS[route_key]['label'],
-                 'steps': list(PATHS[route_key]['steps'])},
+                 'steps': list(PATHS[route_key]['steps']),
+                 'note': PATHS[route_key]['note']},
         'rows': rows,
         'score': score,
         'store': str(path),

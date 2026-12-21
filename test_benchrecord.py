@@ -118,7 +118,7 @@ class Card(unittest.TestCase):
         # The score travels as a template and its counts: a finished sentence would be
         # Russian in every language.
         self.assertEqual(card['score']['line'], 'Пройдено {passed} из {answered}')
-        self.assertEqual(card['score']['rest'], 'Пропущено {skipped}, не проверено {unchecked}')
+        self.assertEqual(card['score']['extras'], ['Пропущено {skipped}', 'Осталось {unchecked}'])
 
     def test_reset_clears_this_phone_only(self):
         benchrecord.card(fields=phone(serial='AAA'), path=self.path, action='set:display:pass')
@@ -133,17 +133,35 @@ class Card(unittest.TestCase):
         self.assertEqual(diags['path']['key'], 'diags')
         self.assertEqual(row(diags, 'faceid')['note'],
                          benchrecord.NOT_COVERED[('diags', 'faceid')])
+        # Diags runs its own vibration test, so that row carries nothing.
+        self.assertEqual(row(diags, 'vibration')['note'], '')
         apple = benchrecord.card(fields=phone(chip='A15'), path=self.path)
         self.assertEqual(apple['path']['key'], 'apple')
-        self.assertEqual(row(apple, 'vibration')['note'],
-                         benchrecord.NOT_COVERED[('apple', 'vibration')])
+        # Vibration is not a step on the Apple route: it is the note under the steps.
+        self.assertEqual(apple['path']['note'], benchrecord.PATHS['apple']['note'])
+        self.assertEqual(row(apple, 'vibration')['note'], '')
+        self.assertEqual(row(apple, 'faceid')['note'],
+                         benchrecord.NOT_COVERED[('apple', 'faceid')])
 
     def test_an_unread_chip_says_so_and_still_lists_both_routes(self):
         card = benchrecord.card(fields=phone(chip=''), path=self.path)
         self.assertEqual(card['path']['key'], 'unknown')
         self.assertEqual(card['state'], benchrecord.REASONS['no_chip'])
-        self.assertTrue(any('Diags' in step for step in card['path']['steps']))
-        self.assertTrue(any('A14' in step for step in card['path']['steps']))
+        self.assertIn('Diags', card['path']['note'])
+        self.assertIn('A14', card['path']['note'])
+
+    def test_a_step_is_an_instruction_and_never_an_exception(self):
+        # «Вибрацию она не проверяет» in the numbered list read as a fourth thing to do. What
+        # a suite leaves out is a note, not a step, on every route.
+        for key in ('diags', 'apple', 'unknown'):
+            for step in benchrecord.PATHS[key]['steps']:
+                self.assertNotIn('мастер', step.lower(), key)
+                self.assertNotIn('не проверяет', step.lower(), key)
+
+    def test_a_zero_count_is_not_named(self):
+        card = benchrecord.card(fields=phone(), path=self.path, action='set:display:pass')
+        self.assertEqual(card['score']['skipped'], 0)
+        self.assertEqual(card['score']['extras'], ['Осталось {unchecked}'])
 
     def test_the_card_is_not_a_customer_report(self):
         card = benchrecord.card(fields=phone(), path=self.path)

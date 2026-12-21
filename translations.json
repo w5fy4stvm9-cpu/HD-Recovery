@@ -22733,15 +22733,6 @@
       "vi": "Vào Diags từ trang Purple: điện thoại phải ở DFU và ảnh Diags phải nằm trong thư mục.",
       "ru": "Войти в Diags из страницы Purple: телефон должен быть в DFU, а образ Diags — в папке."
     },
-    "Телефон сам прогоняет экран, касание, камеру, звук и вибрацию и показывает итог на своём экране.": {
-      "en": "The phone runs the screen, touch, camera, audio and vibration tests itself and shows the result on its own screen.",
-      "zh": "手机自行运行屏幕、触控、相机、音频和振动测试，并在自己的屏幕上显示结果。",
-      "ar": "ينفّذ الهاتف بنفسه اختبارات الشاشة واللمس والكاميرا والصوت والاهتزاز ويعرض النتيجة على شاشته.",
-      "es": "El teléfono ejecuta por sí mismo las pruebas de pantalla, táctil, cámara, audio y vibración y muestra el resultado en su propia pantalla.",
-      "pt": "O telefone executa ele próprio os testes de ecrã, toque, câmara, áudio e vibração e mostra o resultado no seu ecrã.",
-      "vi": "Điện thoại tự chạy các bài kiểm tra màn hình, cảm ứng, camera, âm thanh và rung rồi hiện kết quả trên màn hình của nó.",
-      "ru": "Телефон сам прогоняет экран, касание, камеру, звук и вибрацию и показывает итог на своём экране."
-    },
     "Face ID в Diags не проверяется: его проверяет мастер.": {
       "en": "Diags does not test Face ID: the technician tests it.",
       "zh": "Diags 不测试 Face ID：由技师测试。",
@@ -22750,33 +22741,6 @@
       "pt": "O Diags não testa o Face ID: é o técnico que o testa.",
       "vi": "Diags không kiểm tra Face ID: kỹ thuật viên tự kiểm tra.",
       "ru": "Face ID в Diags не проверяется: его проверяет мастер."
-    },
-    "Выключить телефон.": {
-      "en": "Turn the phone off.",
-      "zh": "关机。",
-      "ar": "أطفئ الهاتف.",
-      "es": "Apagar el teléfono.",
-      "pt": "Desligar o telefone.",
-      "vi": "Tắt điện thoại.",
-      "ru": "Выключить телефон."
-    },
-    "Держать обе кнопки громкости и подключить его к питанию.": {
-      "en": "Hold both volume buttons and connect it to power.",
-      "zh": "同时按住两个音量键并接上电源。",
-      "ar": "اضغط زرّي الصوت معًا وأوصل الهاتف بمصدر طاقة.",
-      "es": "Mantener pulsados los dos botones de volumen y conectarlo a la corriente.",
-      "pt": "Manter os dois botões de volume premidos e ligá-lo à corrente.",
-      "vi": "Giữ cả hai nút âm lượng và cắm nguồn.",
-      "ru": "Держать обе кнопки громкости и подключить его к питанию."
-    },
-    "Диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки.": {
-      "en": "The diagnostics check the screen, touch, camera, the Face ID sensor, audio and the buttons.",
-      "zh": "诊断会检查屏幕、触控、相机、Face ID 传感器、音频和按键。",
-      "ar": "تفحص أداة التشخيص الشاشة واللمس والكاميرا ومستشعر Face ID والصوت والأزرار.",
-      "es": "El diagnóstico comprueba la pantalla, el táctil, la cámara, el sensor de Face ID, el audio y los botones.",
-      "pt": "O diagnóstico verifica o ecrã, o toque, a câmara, o sensor de Face ID, o áudio e os botões.",
-      "vi": "Chẩn đoán kiểm tra màn hình, cảm ứng, camera, cảm biến Face ID, âm thanh và các nút.",
-      "ru": "Диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки."
     },
     "Вибрацию она не проверяет: её проверяет мастер.": {
       "en": "It does not test vibration: the technician does.",
@@ -22787,15 +22751,6 @@
       "vi": "Nó không kiểm tra rung: kỹ thuật viên tự kiểm tra.",
       "ru": "Вибрацию она не проверяет: её проверяет мастер."
     },
-    "Подключить телефон и прочитать сведения: чип решает, какой из двух маршрутов доступен.": {
-      "en": "Connect the phone and read its details: the chip decides which of the two routes is available.",
-      "zh": "连接手机并读取信息：由芯片决定两条路径中哪条可用。",
-      "ar": "أوصل الهاتف واقرأ بياناته: الشريحة تحدّد أي المسارين متاح.",
-      "es": "Conectar el teléfono y leer sus datos: el chip decide cuál de las dos rutas está disponible.",
-      "pt": "Ligar o telefone e ler os dados: o chip decide qual das duas rotas está disponível.",
-      "vi": "Kết nối điện thoại và đọc thông tin: chip quyết định đường nào trong hai đường dùng được.",
-      "ru": "Подключить телефон и прочитать сведения: чип решает, какой из двух маршрутов доступен."
-    },
     "A5-A13: Diags со страницы Purple. A14 и новее: диагностика Apple на самом телефоне.": {
       "en": "A5-A13: Diags from the Purple page. A14 and newer: Apple's diagnostics on the phone itself.",
       "zh": "A5-A13：从 Purple 页面进入 Diags。A14 及更新：在手机上运行 Apple 诊断。",
@@ -22804,33 +22759,6 @@
       "pt": "A5-A13: Diags a partir da página Purple. A14 e mais recentes: o diagnóstico da Apple no próprio telefone.",
       "vi": "A5-A13: Diags từ trang Purple. A14 trở lên: chẩn đoán của Apple ngay trên điện thoại.",
       "ru": "A5-A13: Diags со страницы Purple. A14 и новее: диагностика Apple на самом телефоне."
-    },
-    "Diags не проверяет Face ID: датчик и разблокировку проверяет мастер.": {
-      "en": "Diags does not test Face ID: the technician checks the sensor and the unlock.",
-      "zh": "Diags 不测试 Face ID：传感器和解锁由技师检查。",
-      "ar": "لا يفحص Diags خاصية Face ID: يفحص الفنّي المستشعر وفتح القفل.",
-      "es": "Diags no prueba Face ID: el técnico comprueba el sensor y el desbloqueo.",
-      "pt": "O Diags não testa o Face ID: o técnico verifica o sensor e o desbloqueio.",
-      "vi": "Diags không kiểm tra Face ID: kỹ thuật viên kiểm tra cảm biến và việc mở khoá.",
-      "ru": "Diags не проверяет Face ID: датчик и разблокировку проверяет мастер."
-    },
-    "Диагностика Apple не проверяет вибрацию: её проверяет мастер.": {
-      "en": "Apple's diagnostics do not test vibration: the technician does.",
-      "zh": "Apple 诊断不测试振动：由技师测试。",
-      "ar": "لا تفحص أداة تشخيص Apple الاهتزاز: يفحصه الفنّي بنفسه.",
-      "es": "El diagnóstico de Apple no prueba la vibración: la prueba el técnico.",
-      "pt": "O diagnóstico da Apple não testa a vibração: é o técnico que a testa.",
-      "vi": "Chẩn đoán của Apple không kiểm tra rung: kỹ thuật viên tự kiểm tra.",
-      "ru": "Диагностика Apple не проверяет вибрацию: её проверяет мастер."
-    },
-    "Диагностика проверяет датчик Face ID, но не разблокировку: открытие проверяет мастер.": {
-      "en": "The diagnostics test the Face ID sensor but not the unlock: the technician checks the unlock.",
-      "zh": "诊断测试 Face ID 传感器，但不测试解锁：解锁由技师检查。",
-      "ar": "تفحص الأداة مستشعر Face ID لا فتح القفل: يفحص الفنّي الفتح بنفسه.",
-      "es": "El diagnóstico prueba el sensor de Face ID pero no el desbloqueo: el desbloqueo lo comprueba el técnico.",
-      "pt": "O diagnóstico testa o sensor de Face ID mas não o desbloqueio: o desbloqueio é verificado pelo técnico.",
-      "vi": "Chẩn đoán kiểm tra cảm biến Face ID nhưng không kiểm tra việc mở khoá: kỹ thuật viên tự kiểm tra.",
-      "ru": "Диагностика проверяет датчик Face ID, но не разблокировку: открытие проверяет мастер."
     },
     "Поколение чипа не прочитано: маршрут не выбран, оба пути описаны ниже.": {
       "en": "The chip generation was not read: no route is chosen, both routes are described below.",
@@ -22868,15 +22796,6 @@
       "vi": "Đạt {passed} trên {answered}",
       "ru": "Пройдено {passed} из {answered}"
     },
-    "Пропущено {skipped}, не проверено {unchecked}": {
-      "en": "Skipped {skipped}, not answered {unchecked}",
-      "zh": "跳过 {skipped}，未回答 {unchecked}",
-      "ar": "لم يُختبر {skipped}، وبلا إجابة {unchecked}",
-      "es": "Omitidas {skipped}, sin responder {unchecked}",
-      "pt": "Omitidos {skipped}, sem resposta {unchecked}",
-      "vi": "Bỏ qua {skipped}, chưa trả lời {unchecked}",
-      "ru": "Пропущено {skipped}, не проверено {unchecked}"
-    },
     "Не прошло {failed}": {
       "en": "Failed {failed}",
       "zh": "未通过 {failed}",
@@ -22885,6 +22804,96 @@
       "pt": "Falharam {failed}",
       "vi": "Không đạt {failed}",
       "ru": "Не прошло {failed}"
+    },
+    "Выключите телефон.": {
+      "en": "Turn the phone off.",
+      "zh": "关闭手机。",
+      "ar": "أطفئ الهاتف.",
+      "es": "Apaga el teléfono.",
+      "pt": "Desligue o telefone.",
+      "vi": "Tắt điện thoại.",
+      "ru": "Выключите телефон."
+    },
+    "Зажмите обе кнопки громкости и подключите телефон к питанию.": {
+      "en": "Hold both volume buttons and connect the phone to power.",
+      "zh": "同时按住两个音量键，并把手机接上电源。",
+      "ar": "اضغط زرّي الصوت معًا وأوصل الهاتف بمصدر طاقة.",
+      "es": "Mantén pulsados los dos botones de volumen y conecta el teléfono a la corriente.",
+      "pt": "Segure os dois botões de volume e ligue o telefone à energia.",
+      "vi": "Giữ cả hai phím âm lượng và cắm điện thoại vào nguồn.",
+      "ru": "Зажмите обе кнопки громкости и подключите телефон к питанию."
+    },
+    "Пройдите тесты на экране телефона: диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки.": {
+      "en": "Run the tests on the phone screen: the diagnostics check the display, touch, camera, Face ID sensor, sound and buttons.",
+      "zh": "在手机屏幕上完成测试：诊断会检查屏幕、触控、相机、Face ID 传感器、声音和按键。",
+      "ar": "ابدأ الاختبارات على شاشة الهاتف: تفحص الأداة الشاشة واللمس والكاميرا ومستشعر Face ID والصوت والأزرار.",
+      "es": "Haz las pruebas en la pantalla del teléfono: el diagnóstico revisa pantalla, táctil, cámara, sensor de Face ID, sonido y botones.",
+      "pt": "Faça os testes na tela do telefone: o diagnóstico verifica tela, toque, câmera, sensor de Face ID, som e botões.",
+      "vi": "Chạy bài kiểm tra trên màn hình điện thoại: công cụ kiểm tra màn hình, cảm ứng, camera, cảm biến Face ID, âm thanh và các nút.",
+      "ru": "Пройдите тесты на экране телефона: диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки."
+    },
+    "Прогнать тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог.": {
+      "en": "Run the tests on the phone screen: the phone checks the display, touch, camera, sound and vibration itself and shows the result.",
+      "zh": "在手机屏幕上运行测试：手机会自行检查屏幕、触控、相机、声音和振动，并显示结果。",
+      "ar": "ابدأ الاختبارات على شاشة الهاتف: يفحص الهاتف بنفسه الشاشة واللمس والكاميرا والصوت والاهتزاز ويعرض النتيجة.",
+      "es": "Haz las pruebas en la pantalla del teléfono: el teléfono revisa por su cuenta pantalla, táctil, cámara, sonido y vibración y muestra el resultado.",
+      "pt": "Faça os testes na tela do telefone: o telefone verifica sozinho tela, toque, câmera, som e vibração e mostra o resultado.",
+      "vi": "Chạy bài kiểm tra trên màn hình điện thoại: máy tự kiểm tra màn hình, cảm ứng, camera, âm thanh và rung rồi hiện kết quả.",
+      "ru": "Прогнать тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог."
+    },
+    "Подключите телефон и прочитайте сведения: чип решает, какой из двух маршрутов доступен.": {
+      "en": "Connect the phone and read its details: the chip decides which of the two routes is available.",
+      "zh": "连接手机并读取信息：芯片决定两条路线中哪条可用。",
+      "ar": "أوصل الهاتف واقرأ بياناته: الشريحة تحدّد أي المسارين متاح.",
+      "es": "Conecta el teléfono y lee sus datos: el chip decide cuál de las dos rutas está disponible.",
+      "pt": "Conecte o telefone e leia os dados: o chip decide qual das duas rotas está disponível.",
+      "vi": "Kết nối điện thoại và đọc thông tin: chip quyết định đường nào trong hai đường dùng được.",
+      "ru": "Подключите телефон и прочитайте сведения: чип решает, какой из двух маршрутов доступен."
+    },
+    "Диагностика Apple не проверяет вибрацию. Мастер проверяет её сам.": {
+      "en": "Apple diagnostics does not test vibration. The technician tests it himself.",
+      "zh": "Apple 诊断不测试振动，由技师自己试。",
+      "ar": "لا تختبر أداة تشخيص Apple الاهتزاز. يجرّبه الفنّي بنفسه.",
+      "es": "El diagnóstico de Apple no prueba la vibración. El técnico la prueba él mismo.",
+      "pt": "O diagnóstico da Apple não testa a vibração. O técnico testa por conta própria.",
+      "vi": "Chẩn đoán của Apple không kiểm tra rung. Kỹ thuật viên tự thử.",
+      "ru": "Диагностика Apple не проверяет вибрацию. Мастер проверяет её сам."
+    },
+    "Diags не проверяет Face ID вовсе. Мастер сам проверяет датчик и разблокировку.": {
+      "en": "Diags does not test Face ID at all. The technician checks the sensor and the unlock himself.",
+      "zh": "Diags 完全不测试 Face ID，传感器和解锁都由技师自己检查。",
+      "ar": "Diags لا يختبر Face ID إطلاقًا: الفنّي يفحص المستشعر وفتح القفل بنفسه.",
+      "es": "Diags no prueba Face ID en absoluto. El técnico revisa el sensor y el desbloqueo él mismo.",
+      "pt": "O Diags não testa o Face ID de forma alguma. O técnico verifica o sensor e o desbloqueio.",
+      "vi": "Diags không kiểm tra Face ID. Kỹ thuật viên tự kiểm tra cảm biến và mở khóa.",
+      "ru": "Diags не проверяет Face ID вовсе. Мастер сам проверяет датчик и разблокировку."
+    },
+    "Диагностика Apple проверяет только датчик Face ID. Мастер сам пробует разблокировать телефон лицом.": {
+      "en": "Apple diagnostics checks the Face ID sensor only. The technician tries the face unlock himself.",
+      "zh": "Apple 诊断只检查 Face ID 传感器，面容解锁由技师自己试。",
+      "ar": "أداة Apple تختبر مستشعر Face ID فقط: الفنّي يجرّب فتح القفل بالوجه بنفسه.",
+      "es": "El diagnóstico de Apple revisa solo el sensor de Face ID. El técnico prueba el desbloqueo facial él mismo.",
+      "pt": "O diagnóstico da Apple verifica apenas o sensor de Face ID. O técnico testa o desbloqueio facial.",
+      "vi": "Chẩn đoán của Apple chỉ kiểm tra cảm biến Face ID. Kỹ thuật viên tự thử mở khóa bằng khuôn mặt.",
+      "ru": "Диагностика Apple проверяет только датчик Face ID. Мастер сам пробует разблокировать телефон лицом."
+    },
+    "Пропущено {skipped}": {
+      "en": "Skipped {skipped}",
+      "zh": "已跳过 {skipped}",
+      "ar": "لم يُختبر {skipped}",
+      "es": "Omitidas {skipped}",
+      "pt": "Omitidas {skipped}",
+      "vi": "Bỏ qua {skipped}",
+      "ru": "Пропущено {skipped}"
+    },
+    "Осталось {unchecked}": {
+      "en": "Remaining {unchecked}",
+      "zh": "剩余 {unchecked}",
+      "ar": "متبقٍ {unchecked}",
+      "es": "Quedan {unchecked}",
+      "pt": "Faltam {unchecked}",
+      "vi": "Còn lại {unchecked}",
+      "ru": "Осталось {unchecked}"
     }
   }
 }

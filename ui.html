@@ -897,6 +897,9 @@ html[data-theme=light] .detail-v .detail-note{color:#5d7d97}
 .bench-route{margin:10px 0 12px;padding:11px 12px;border:1px solid #527b795e;border-radius:11px;background:linear-gradient(115deg,#183b425e,#233244)}
 .bench-path{font-size:13px;font-weight:600;color:#dbe8f6;margin-bottom:6px}
 .bench-steps{margin:0;padding-inline-start:18px;font-size:12px;line-height:1.6;color:#b6c8db}
+.bench-route-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:#9db2c8}
+html[data-theme=violet] .bench-route-note{color:#aab2c6}
+html[data-theme=light] .bench-route-note{color:#4a6c88}
 .bench-score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 6px}
 .bench-count{font-size:24px;font-weight:700;color:#dbe8f6;unicode-bidi:isolate;direction:ltr}
 .bench-rows{display:flex;flex-direction:column}
@@ -5099,7 +5102,8 @@ function renderBenchCard(card){
     const head=document.createElement('div');head.className='bench-path';head.textContent=T(card.path.label);route.append(head);
     const list=document.createElement('ol');list.className='bench-steps';
     for(const step of (card.path.steps||[])){const li=document.createElement('li');li.textContent=T(step);list.append(li)}
-    route.append(list)}
+    route.append(list);
+    if(card.path.note){const note=document.createElement('p');note.className='bench-route-note';note.textContent=T(card.path.note);route.append(note)}}
   const score=document.querySelector('[data-bench-score]');
   if(score){score.replaceChildren();
     const count=document.createElement('div');count.className='bench-count';
@@ -5108,7 +5112,8 @@ function renderBenchCard(card){
     line.textContent=card.score.answered?fillKey(card.score.line,{passed:card.score.passed,answered:card.score.answered}):T('Ничего ещё не отмечено.');
     score.append(count,line);
     if(card.score.failed){const failed=document.createElement('div');failed.className='bench-failed';failed.textContent=fillKey('Не прошло {failed}',{failed:card.score.failed});score.append(failed)}
-    if(card.score.answered&&card.score.rest){const rest=document.createElement('div');rest.className='small';rest.textContent=fillKey(card.score.rest,{skipped:card.score.skipped,unchecked:card.score.unchecked});score.append(rest)}}
+    const marked=card.score.answered||card.score.failed||card.score.skipped;
+    if(marked)for(const key of (card.score.extras||[])){const extra=document.createElement('div');extra.className='small';extra.textContent=fillKey(key,{skipped:card.score.skipped,unchecked:card.score.unchecked});score.append(extra)}}
   const host=document.querySelector('[data-bench-rows]');
   if(host){host.replaceChildren();
     for(const row of card.rows){
