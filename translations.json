@@ -16412,7 +16412,7 @@
       "ru": "Паспорт камер",
       "en": "Camera identity record",
       "zh": "相机身份记录",
-      "ar": "بيان الكاميرات",
+      "ar": "سيريالات الكاميرات",
       "es": "Ficha de identidad de las cámaras",
       "pt": "Registo de identidade das câmaras",
       "vi": "Hồ sơ nhận dạng camera"
@@ -16439,7 +16439,7 @@
       "ru": "Прочитать паспорт камер",
       "en": "Read the camera record",
       "zh": "读取相机记录",
-      "ar": "اقرا بيان الكاميرات",
+      "ar": "اقرا سيريالات الكاميرات",
       "es": "Leer la ficha de cámaras",
       "pt": "Ler o registo das câmaras",
       "vi": "Đọc hồ sơ camera"
@@ -16448,7 +16448,7 @@
       "ru": "Паспорт камер прочитан: {n} поля",
       "en": "Camera record read: {n} fields",
       "zh": "相机记录已读取：{n} 个字段",
-      "ar": "بيان الكاميرات اتقرأ: {n} خانات",
+      "ar": "سيريالات الكاميرات اتقرأ: {n} خانات",
       "es": "Ficha de cámaras leída: {n} campos",
       "pt": "Registo das câmaras lido: {n} campos",
       "vi": "Đã đọc hồ sơ camera: {n} trường"
@@ -16754,7 +16754,7 @@
       "ru": "Строка показывает значение только тогда, когда его действительно дал отчёт, справочник или карта датчиков, и рядом — источник. Где компьютер ответить не может, строка говорит почему и что делать на телефоне.",
       "en": "A row shows a value only when the report, the reference dataset or the sensor map actually gave it, with its source beside it. Where a computer cannot answer, the row says why and what to do on the phone.",
       "zh": "只有当报告、参考数据或传感器表确实给出时，行才显示值，并在旁边标出来源。电脑无法回答时，该行会说明原因以及在手机上该做什么。",
-      "ar": "السطر بيوري قيمة بس لما التقرير أو المرجع أو خريطة الحساسات يدّيها فعلًا، وجنبها مصدرها. ولما الكمبيوتر مايقدرش يجاوب، السطر بيقول ليه وإيه اللي يتعمل على التليفون.",
+      "ar": "السطر بيوري قيمة بس لما التقرير والمرجع وخريطة الحساسات يتفقوا على نفس القيمة، وجنبها مصدرها. ولما الكمبيوتر مايقدرش يجاوب، السطر بيقول ليه وإيه اللي يتعمل على التليفون.",
       "es": "Una fila muestra un valor solo cuando el informe, el conjunto de referencia o el mapa de sensores lo dan de verdad, con su fuente al lado. Donde un ordenador no puede responder, la fila dice por qué y qué hacer en el teléfono.",
       "pt": "Uma linha mostra um valor só quando o relatório, o conjunto de referência ou o mapa de sensores o dão de facto, com a fonte ao lado. Onde um computador não pode responder, a linha diz porquê e o que fazer no telefone.",
       "vi": "Một dòng chỉ hiện giá trị khi báo cáo, bộ dữ liệu tham chiếu hoặc bản đồ cảm biến thực sự cho nó, kèm nguồn bên cạnh. Khi máy tính không trả lời được, dòng đó nói vì sao và cần làm gì trên điện thoại."
@@ -17492,7 +17492,7 @@
       "ru": "Двенадцать строк: число, ключ, из которого оно взято, и то, что матрица запрещает выводить",
       "en": "Twelve rows: the number, the key it came from, and what the matrix forbids deriving",
       "zh": "十二行：数值、它来自的键，以及矩阵禁止推导的内容",
-      "ar": "اتناشر سطر: الرقم، والمفتاح اللي جه منه، واللي الجدول بيمنع استنتاجه",
+      "ar": "اتناشر سطر: الرقم، والمفتاح اللي جه منه، واللي الجدول مش بيسمح باستنتاجه",
       "es": "Doce filas: el número, la clave de la que viene y lo que la matriz prohíbe deducir",
       "pt": "Doze linhas: o número, a chave de onde vem e o que a matriz proíbe deduzir",
       "vi": "Mười hai dòng: con số, khóa mà nó đến từ, và điều ma trận cấm suy ra"
@@ -18914,7 +18914,7 @@
       "ru": "Список из таблицы поддерживаемых моделей кита: первый уровень выбирается, второй виден и не выбирается, остальных здесь нет.",
       "en": "The list comes from the kit's supported-models table: tier one can be chosen, tier two is shown and cannot be, and nothing else is here.",
       "zh": "列表来自套件的受支持型号表：第一层可选择，第二层可见但不可选，其余不在此列。",
-      "ar": "القائمة من جدول الموديلات المدعومة في الكيت: الشريحة الأولى بتتختار، والتانية بتظهر ومش بتتختار، والباقي مش موجود هنا.",
+      "ar": "القائمة من جدول الموديلات المدعومة في المجموعة: الشريحة الأولى بتتختار، والتانية بتظهر ومش بتتختار، والباقي مش موجود هنا.",
       "es": "La lista viene de la tabla de modelos soportados del kit: el nivel uno se puede elegir, el dos se muestra y no se puede, y el resto no está aquí.",
       "pt": "A lista vem da tabela de modelos suportados do kit: o nível um pode ser escolhido, o dois é mostrado e não pode, e o resto não está aqui.",
       "vi": "Danh sách lấy từ bảng mẫu được hỗ trợ của kit: bậc một chọn được, bậc hai hiển thị nhưng không chọn được, còn lại không có ở đây."
@@ -21229,6 +21229,51 @@
       "es": "¿Preparar el motor? La aplicación descarga un motor listo y lo descomprime en su carpeta. No se compila nada. Hace falta internet.",
       "pt": "Preparar o motor? A aplicação descarrega um motor pronto e descomprime-o para a sua pasta. Nada é compilado. É necessária internet.",
       "vi": "Chuẩn bị engine? Ứng dụng sẽ tải engine dựng sẵn và giải nén vào thư mục của nó. Không biên dịch gì. Cần internet."
+    },
+    "Телефон в DFU.": {
+      "ru": "Телефон в DFU.",
+      "en": "The phone in DFU.",
+      "zh": "手机处于 DFU。",
+      "ar": "الهاتف في DFU.",
+      "es": "El teléfono en DFU.",
+      "pt": "O telemóvel em DFU.",
+      "vi": "Điện thoại ở DFU."
+    },
+    "Кабель с UART подключён к компьютеру.": {
+      "ru": "Кабель с UART подключён к компьютеру.",
+      "en": "A cable that carries UART, plugged into the computer.",
+      "zh": "一根带 UART 的线接到电脑。",
+      "ar": "كابل بيشيل UART، موصول بالكمبيوتر.",
+      "es": "Un cable que lleva UART, conectado al ordenador.",
+      "pt": "Um cabo que leva UART, ligado ao computador.",
+      "vi": "Cáp có UART, cắm vào máy tính."
+    },
+    "iBSS и iBEC — из папки или из IPSW.": {
+      "ru": "iBSS и iBEC — из папки или из IPSW.",
+      "en": "iBSS and iBEC from the folder, or from the IPSW.",
+      "zh": "iBSS 和 iBEC 来自文件夹或 IPSW。",
+      "ar": "iBSS وiBEC من المجلد أو من IPSW.",
+      "es": "iBSS e iBEC desde la carpeta o desde el IPSW.",
+      "pt": "iBSS e iBEC da pasta ou do IPSW.",
+      "vi": "iBSS và iBEC từ thư mục hoặc từ IPSW."
+    },
+    "Затем Diags.": {
+      "ru": "Затем Diags.",
+      "en": "Then Diags.",
+      "zh": "然后 Diags。",
+      "ar": "بعد كده Diags.",
+      "es": "Después Diags.",
+      "pt": "Depois Diags.",
+      "vi": "Sau đó Diags."
+    },
+    "Образы подписаны Apple, поэтому отдельный эксплойт для этого шага не нужен.": {
+      "ru": "Образы подписаны Apple, поэтому отдельный эксплойт для этого шага не нужен.",
+      "en": "The images are signed by Apple, so this step needs no separate exploit.",
+      "zh": "镜像由 Apple 签名，所以这一步不需要单独的利用程序。",
+      "ar": "الصور موقّعة من Apple، فالخطوة دي مش محتاجة استغلال منفصل.",
+      "es": "Las imágenes están firmadas por Apple, así que este paso no necesita un exploit aparte.",
+      "pt": "As imagens são assinadas pela Apple, por isso este passo não precisa de um exploit à parte.",
+      "vi": "Các ảnh được Apple ký, nên bước này không cần một exploit riêng."
     },
     "Строка для клиента": {
       "ru": "Строка для клиента",
