@@ -41,6 +41,7 @@ import logcheck
 import nand
 import nandmatrix
 import nandpackages
+import syscfgmap
 import panic_terms
 import panicref
 import panicsensors
@@ -85,6 +86,7 @@ def files():
         # which is the fault that cost 1.21.0 its part-number table.
         ('data', nandmatrix.DATA),
         ('data', nandpackages.DATA),
+        ('data', syscfgmap.DATA),
         ('data', panicref.DATA),
         ('data', panicref.CORRECTIONS),
         # The payload's contents, so a downloaded engine can be checked for the tools the code

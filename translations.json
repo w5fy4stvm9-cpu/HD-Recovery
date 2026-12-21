@@ -23113,6 +23113,104 @@
       "es": "Las tres marcas de cada columna de modelo son lectura, escritura y formateo. Un punto significa que el archivo no lo dice, y eso no es lo mismo que no compatible.",
       "pt": "As três marcas de cada coluna de modelo são leitura, escrita e formatação. Um ponto significa que o arquivo não diz, e isso não é o mesmo que não suportado.",
       "vi": "Ba dấu trong mỗi cột máy là đọc, ghi, định dạng. Dấu chấm nghĩa là tệp không ghi, không giống với không hỗ trợ."
+    },
+    "SysCfg_Component_Map": {
+      "en": "SysCfg_Component_Map",
+      "zh": "SysCfg_Component_Map",
+      "ar": "SysCfg_Component_Map",
+      "ru": "SysCfg_Component_Map",
+      "es": "SysCfg_Component_Map",
+      "pt": "SysCfg_Component_Map",
+      "vi": "SysCfg_Component_Map"
+    },
+    "Карта ключей SysCfg: что значит каждый ключ и насколько это доказано": {
+      "en": "The SysCfg key map: what each key means and how well it is evidenced",
+      "zh": "SysCfg 键位表：每个键的含义和证据强度",
+      "ar": "خريطة مفاتيح SysCfg: كل مفتاح معناه إيه وقوة الدليل عليه",
+      "es": "El mapa de claves SysCfg: qué significa cada clave y cuánta evidencia hay",
+      "pt": "O mapa de chaves SysCfg: o que cada chave significa e quanta evidência há",
+      "vi": "Bản đồ khóa SysCfg: mỗi khóa nghĩa là gì và bằng chứng tới đâu"
+    },
+    "Карта относится к устройствам, которые поддерживают режим Purple/Diags. Доказательство в файле — один аппарат: iPhone12,1 на CPID 8030, и файл прямо говорит, что образ загрузки не обобщён на другие.": {
+      "en": "This map covers the devices that support Purple/Diags mode. The evidence in the file is one device: iPhone12,1 on CPID 8030, and the file states plainly that the boot image is not generalised to others.",
+      "zh": "本表适用于支持 Purple/Diags 模式的设备。文件里的证据只有一台机器：CPID 8030 上的 iPhone12,1，文件明确说启动镜像没有推广到其他机型。",
+      "ar": "الخريطة دي للأجهزة اللي بتدعم وضع Purple/Diags. والدليل اللي في الملف من جهاز واحد: iPhone12,1 على CPID 8030، والملف بيقول صريح إن صورة البوت مش معمّمة على غيره.",
+      "es": "Este mapa cubre los dispositivos que admiten el modo Purple/Diags. La evidencia del archivo es un solo aparato: iPhone12,1 con CPID 8030, y el archivo dice claramente que la imagen de arranque no se generaliza a otros.",
+      "pt": "Este mapa cobre os aparelhos que suportam o modo Purple/Diags. A evidência no arquivo é um só aparelho: iPhone12,1 com CPID 8030, e o arquivo diz claramente que a imagem de boot não é generalizada.",
+      "vi": "Bản đồ này dành cho các máy hỗ trợ chế độ Purple/Diags. Bằng chứng trong tệp chỉ có một máy: iPhone12,1 với CPID 8030, và tệp nói rõ ảnh khởi động không áp dụng cho máy khác."
+    },
+    "Это карта, а не чтение: значение рядом с ключом не выводится, потому что программа его не читала.": {
+      "en": "This is a map, not a read: no value is printed beside a key, because this program has not read one.",
+      "zh": "这是对照表，不是读取：键旁边不显示值，因为程序没有读到过。",
+      "ar": "دي خريطة مش قراءة: مفيش قيمة جنب أي مفتاح، لأن البرنامج ما قراهاش.",
+      "es": "Esto es un mapa, no una lectura: no se imprime ningún valor junto a una clave, porque el programa no ha leído ninguno.",
+      "pt": "Isto é um mapa, não uma leitura: nenhum valor aparece junto de uma chave, porque o programa não leu nenhum.",
+      "vi": "Đây là bản đồ, không phải đọc: không có giá trị nào cạnh khóa, vì chương trình chưa đọc được."
+    },
+    "Личность — не аутентификация, кнопка — не запись, а «?» — не «да» и не «нет».": {
+      "en": "Identity is not authentication, a button is not write capability, and a \"?\" is neither a yes nor a no.",
+      "zh": "身份不等于认证，按钮不等于可写，「?」既不是是也不是否。",
+      "ar": "الهوية مش توثيق، والزرار مش قدرة على الكتابة، و«؟» مش «أيوه» ولا «لأ».",
+      "es": "La identidad no es autenticación, un botón no es capacidad de escritura y un «?» no es ni sí ni no.",
+      "pt": "Identidade não é autenticação, um botão não é capacidade de escrita e um «?» não é sim nem não.",
+      "vi": "Danh tính không phải xác thực, nút bấm không phải khả năng ghi, và «?» không phải có cũng không phải không."
+    },
+    "Загружаем карту SysCfg.": {
+      "en": "Loading the SysCfg map.",
+      "zh": "正在加载 SysCfg 键位表。",
+      "ar": "بنجيب خريطة SysCfg.",
+      "es": "Cargando el mapa SysCfg.",
+      "pt": "Carregando o mapa SysCfg.",
+      "vi": "Đang tải bản đồ SysCfg."
+    },
+    "Значение ключа": {
+      "en": "Meaning",
+      "zh": "含义",
+      "ar": "المعنى",
+      "es": "Significado",
+      "pt": "Significado",
+      "vi": "Ý nghĩa"
+    },
+    "Поле в интерфейсе": {
+      "en": "UI field",
+      "zh": "界面字段",
+      "ar": "الحقل في الواجهة",
+      "es": "Campo en la interfaz",
+      "pt": "Campo na interface",
+      "vi": "Trường trên giao diện"
+    },
+    "Оговорка": {
+      "en": "Caveat",
+      "zh": "注意",
+      "ar": "التحذير",
+      "es": "Advertencia",
+      "pt": "Ressalva",
+      "vi": "Lưu ý"
+    },
+    "Доказательство в файле": {
+      "en": "Evidence in the file",
+      "zh": "文件里的证据",
+      "ar": "الدليل في الملف",
+      "es": "Evidencia en el archivo",
+      "pt": "Evidência no arquivo",
+      "vi": "Bằng chứng trong tệp"
+    },
+    "Файл карты SysCfg отсутствует в этой установке или не читается: {path}. Переустановите программу официальным установщиком.": {
+      "en": "The SysCfg map is missing from this installation or unreadable: {path}. Reinstall the program with the official installer.",
+      "zh": "本次安装里没有 SysCfg 键位表，或读不出来：{path}。请用官方安装程序重新安装。",
+      "ar": "خريطة SysCfg مش موجودة في التنصيبة دي أو مش مقروءة: {path}. ثبّت البرنامج تاني بالمنصّب الرسمي.",
+      "es": "El mapa SysCfg falta en esta instalación o no se puede leer: {path}. Reinstale el programa con el instalador oficial.",
+      "pt": "O mapa SysCfg está ausente nesta instalação ou ilegível: {path}. Reinstale o programa com o instalador oficial.",
+      "vi": "Bản đồ SysCfg không có trong bản cài này hoặc không đọc được: {path}. Cài lại bằng bộ cài chính thức."
+    },
+    "Карта SysCfg": {
+      "en": "SysCfg map",
+      "zh": "SysCfg 表",
+      "ar": "خريطة SysCfg",
+      "ru": "Карта SysCfg",
+      "es": "Mapa SysCfg",
+      "pt": "Mapa SysCfg",
+      "vi": "Bản đồ SysCfg"
     }
   }
 }

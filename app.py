@@ -7,6 +7,7 @@ import core as c
 import nand
 import nandmatrix
 import nandpackages
+import syscfgmap
 import servicewatch
 import selfupdate
 import extensions as x
@@ -2905,6 +2906,15 @@ class Studio:
             return {'status': 'unavailable', 'items': [],
                     'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
         return {'status': 'ok', 'items': nand.suggest(text, limit)}
+
+    def syscfg_map(self):
+        """His SysCfg component map: the twenty keys, read-only and offline.
+
+        A reference page, not a reader: no value is printed beside a key because this program
+        has not read one, and the workbook's own boundary - one device, not generalised - is
+        carried with the data so the page can say it.
+        """
+        return syscfgmap.payload()
 
     def nand_packages(self):
         """His IPhone_Disk workbook, grouped by package: the four buttons on the NAND page.
