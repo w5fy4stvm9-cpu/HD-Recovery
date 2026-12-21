@@ -15585,7 +15585,7 @@
       "ru": "Сырое число из plist. Источники расходятся в единице: pymobiledevice3 говорит о сотых долях градуса, матрица говорит о градусах Цельсия.",
       "en": "The raw number from the plist. The sources disagree about the unit: pymobiledevice3 says hundredths of a degree, the matrix says degrees Celsius.",
       "zh": "plist 里的原始数字。单位两处说法不一：pymobiledevice3 说是百分之一度，矩阵说是摄氏度。",
-      "ar": "الرقم خام من الـ plist. المصادر مختلفة في الوحدة: pymobiledevice3 بيقول أجزاء من مية من الدرجة، والمصفوفة بتقول سيلزيوس.",
+      "ar": "الرقم خام من الـ plist. المصادر مختلفة في الوحدة: pymobiledevice3 يقول أجزاء من مية من الدرجة، والمصفوفة تقول سيلزيوس.",
       "es": "El número en bruto del plist. Las fuentes discrepan en la unidad: pymobiledevice3 dice centésimas de grado, la matriz dice grados Celsius.",
       "pt": "O número em bruto do plist. As fontes divergem na unidade: o pymobiledevice3 diz centésimos de grau, a matriz diz graus Celsius.",
       "vi": "Con số thô từ plist. Các nguồn không thống nhất về đơn vị: pymobiledevice3 nói phần trăm độ, ma trận nói độ C."
@@ -15675,7 +15675,7 @@
       "ru": "Посчитано по формуле из матрицы: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Это не значение из Settings.",
       "en": "Computed with the matrix’s formula: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). This is not the Settings value.",
       "zh": "按矩阵公式计算：NominalChargeCapacity / DesignCapacity（{nominal} / {design} mAh）。这不是“设置”里的值。",
-      "ar": "محسوبة بمعادلة المصفوفة: NominalChargeCapacity ÷ DesignCapacity ({nominal} / {design} mAh). دي مش قيمة Settings.",
+      "ar": "محسوبة بمعادلة المصفوفة: NominalChargeCapacity ÷ DesignCapacity ({nominal} / {design} mAh). هذه ليست قيمة Settings.",
       "es": "Calculado con la fórmula de la matriz: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). No es el valor de Ajustes.",
       "pt": "Calculado com a fórmula da matriz: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Não é o valor dos Ajustes.",
       "vi": "Tính theo công thức của ma trận: NominalChargeCapacity / DesignCapacity ({nominal} / {design} mAh). Đây không phải giá trị trong Cài đặt."
@@ -15900,7 +15900,7 @@
       "ru": "Плата выполняет checkm8 сама, через свой USB-шилд. Приложение открывает порт, отправляет имя модели один раз и показывает то, что плата печатает. В телефон ничего не пишется.",
       "en": "The board runs checkm8 itself, through its own USB host shield. The app opens the port, sends the model name once, and shows what the board prints. Nothing is written to the phone.",
       "zh": "板子通过自己的 USB 主机扩展板自行执行 checkm8。应用打开端口、只发送一次型号名，并显示板子打印的内容。不会向手机写入任何东西。",
-      "ar": "البوردة هي اللي بتعمل checkm8 بنفسها عن طريق شيل USB بتاعها. البرنامج بيفتح البورت، وبيبعت اسم الموديل مرة واحدة، وبيوري اللي البوردة بتطبعه. مفيش أي حاجة بتتكتب على التليفون.",
+      "ar": "البوردة هي التي تُجري checkm8 بنفسها عن طريق شيل USB الخاص بها. البرنامج يفتح المنفذ، ويرسل اسم الموديل مرة واحدة، ويعرض ما تطبعه البوردة. لا شيء يُكتب على الهاتف.",
       "es": "La placa ejecuta checkm8 por sí misma, con su propio shield USB host. La aplicación abre el puerto, envía el nombre del modelo una vez y muestra lo que imprime la placa. No se escribe nada en el teléfono.",
       "pt": "A placa executa o checkm8 por si mesma, com o seu próprio shield USB host. A aplicação abre a porta, envia o nome do modelo uma vez e mostra o que a placa imprime. Nada é escrito no telefone.",
       "vi": "Bo mạch tự chạy checkm8 qua shield USB host của nó. Ứng dụng mở cổng, gửi tên model một lần và hiển thị những gì bo mạch in ra. Không ghi gì vào điện thoại."
@@ -19860,7 +19860,7 @@
       "ru": "TrueDepth — это модуль FrontIR: отдельного ключа у него нет, и эта строка не второе чтение.",
       "en": "TrueDepth is the FrontIR module: it has no key of its own, and this row is not a second reading.",
       "zh": "TrueDepth 就是 FrontIR 模块：它没有单独的键，这一行不是第二次读取。",
-      "ar": "TrueDepth هو موديول FrontIR: مفيش مفتاح خاص بيه، والسطر ده مش قراية تانية.",
+      "ar": "TrueDepth هو موديول FrontIR: لا يوجد مفتاح خاص به، وهذا السطر ليس قراءة ثانية.",
       "es": "TrueDepth es el módulo FrontIR: no tiene una clave propia, y esta fila no es una segunda lectura.",
       "pt": "TrueDepth é o módulo FrontIR: não tem chave própria, e esta linha não é uma segunda leitura.",
       "vi": "TrueDepth chính là mô-đun FrontIR: nó không có khoá riêng, và dòng này không phải lần đọc thứ hai."
@@ -19896,7 +19896,7 @@
       "ru": "MobileGestalt закрыт с iOS 17.4 и новее: серийный номер платы и объём ОЗУ этим путём не читаются. Остальные детали читаются по ключам lockdown, и они на странице диагностики.",
       "en": "MobileGestalt is closed on iOS 17.4 and newer: the logic board serial and the RAM size cannot be read this way. The other parts are read over lockdown keys, and they are on the diagnostics page.",
       "zh": "从 iOS 17.4 起 MobileGestalt 已关闭：主板序列号和内存容量无法通过此途径读取。其余部件通过 lockdown 键读取，它们在诊断页面上。",
-      "ar": "MobileGestalt مقفول من iOS 17.4 وأحدث: سيريال اللوحة وحجم الرام مش بيتقروا بالطريق ده. باقي القطع بتتقرا بمفاتيح lockdown، وهي موجودة في صفحة التشخيص.",
+      "ar": "MobileGestalt مقفول من iOS 17.4 وأحدث: سيريال اللوحة وحجم الرام لا يُقرآن بهذا الطريق. باقي القطع تُقرأ بمفاتيح lockdown، وهي موجودة في صفحة التشخيص.",
       "es": "MobileGestalt está cerrado desde iOS 17.4: el número de serie de la placa y el tamaño de la RAM no se leen por esta vía. Las demás piezas se leen por claves lockdown, y están en la página de diagnóstico.",
       "pt": "O MobileGestalt está fechado desde o iOS 17.4: o número de série da placa e o tamanho da RAM não são lidos por esta via. As restantes peças são lidas por chaves lockdown, e estão na página de diagnóstico.",
       "vi": "MobileGestalt đã đóng từ iOS 17.4: số sê-ri bo mạch và dung lượng RAM không đọc được theo cách này. Các bộ phận khác đọc qua khoá lockdown, và chúng ở trang chẩn đoán."
@@ -19905,7 +19905,7 @@
       "ru": "EID живёт в eUICC (eSIM). Ни обычный режим, ни Recovery, ни DFU его не отдают: его читают только средства Apple с подписанным правом.",
       "en": "The EID lives in the eUICC (the eSIM). Normal mode, Recovery and DFU all withhold it: only Apple tools with a signed entitlement read it.",
       "zh": "EID 位于 eUICC（eSIM）中。普通模式、Recovery 和 DFU 都不提供它：只有带签名授权的 Apple 工具才能读取。",
-      "ar": "EID موجود في eUICC (الشريحة الإلكترونية). لا الوضع العادي ولا Recovery ولا DFU بيدّوه: بتقراه أدوات Apple بس بصلاحية موقّعة.",
+      "ar": "EID موجود في eUICC (الشريحة الإلكترونية). لا الوضع العادي ولا Recovery ولا DFU يعطيه: تقرأه أدوات Apple فقط بصلاحية موقّعة.",
       "es": "El EID vive en la eUICC (la eSIM). Ni el modo normal, ni Recovery, ni DFU lo entregan: solo lo leen herramientas de Apple con un permiso firmado.",
       "pt": "O EID vive no eUICC (o eSIM). Nem o modo normal, nem o Recovery, nem o DFU o entregam: só ferramentas da Apple com uma permissão assinada o leem.",
       "vi": "EID nằm trong eUICC (eSIM). Chế độ thường, Recovery và DFU đều không cung cấp: chỉ công cụ Apple có quyền được ký mới đọc được."
@@ -19914,7 +19914,7 @@
       "ru": "SEID принадлежит Secure Element, к которому допускают только Apple Pay. Ни один режим этой программы его не читает.",
       "en": "The SEID belongs to the Secure Element, which only Apple Pay is admitted to. No mode of this program reads it.",
       "zh": "SEID 属于安全元件，只有 Apple Pay 获准访问。本程序的任何模式都无法读取它。",
-      "ar": "SEID بيخص عنصر الأمان، اللي مسموح له Apple Pay بس. مفيش وضع في البرنامج ده بيقراه.",
+      "ar": "SEID يخص عنصر الأمان، الذي لا يُسمح له إلا بـ Apple Pay. لا وضع في هذا البرنامج يقرأه.",
       "es": "El SEID pertenece al elemento seguro, al que solo se admite Apple Pay. Ningún modo de este programa lo lee.",
       "pt": "O SEID pertence ao elemento seguro, ao qual só o Apple Pay é admitido. Nenhum modo deste programa o lê.",
       "vi": "SEID thuộc về Secure Element, nơi chỉ Apple Pay được phép. Không chế độ nào của chương trình này đọc được nó."
@@ -20472,7 +20472,7 @@
     "Эта сборка не проверяет джейлбрейк: строку она оставляет, значения не выдумывает.": {
       "en": "This build does not check for a jailbreak: the row stays and no value is invented for it.",
       "zh": "此版本不检查越狱：该行保留，不会编造值。",
-      "ar": "النسخة دي مش بتفحص الجيلبريك: السطر بيفضل ومفيش قيمة بتتخترع.",
+      "ar": "هذه النسخة لا تفحص الجيلبريك: يبقى السطر ولا تُختلق قيمة.",
       "es": "Esta versión no comprueba el jailbreak: la fila se queda y no se inventa ningún valor.",
       "pt": "Esta versão não verifica o jailbreak: a linha fica e não se inventa nenhum valor.",
       "vi": "Bản này không kiểm tra jailbreak: dòng vẫn giữ và không bịa giá trị."
@@ -20480,7 +20480,7 @@
     "Отношение ёмкости полного заряда к проектной, а не то число, которое Apple называет Maximum Capacity.": {
       "en": "The capacity it holds when full against the capacity it was designed for, not the number Apple calls Maximum Capacity.",
       "zh": "满电容量与设计容量之比，不是 Apple 所称的最大容量。",
-      "ar": "سعة الشحن الكامل بالنسبة للسعة التصميمية، مش الرقم اللي Apple بتسميه أقصى سعة.",
+      "ar": "سعة الشحن الكامل بالنسبة للسعة التصميمية، لا الرقم الذي تسميه Apple أقصى سعة.",
       "es": "La capacidad a plena carga frente a la de diseño, no el número que Apple llama capacidad máxima.",
       "pt": "A capacidade com carga completa face à de projeto, não o número que a Apple chama capacidade máxima.",
       "vi": "Dung lượng khi sạc đầy so với dung lượng thiết kế, không phải con số Apple gọi là dung lượng tối đa."
@@ -20730,7 +20730,7 @@
     "Статус не записан: ты его ещё не ставил, а программа его не запрашивает.": {
       "en": "No status recorded: you have not set one yet, and the program does not ask for one.",
       "zh": "未记录状态：你还没有设置，程序也不会去查询。",
-      "ar": "مفيش حالة مسجّلة: إنت ما حطّتهاش لسه، والبرنامج ما بيسألش عنها.",
+      "ar": "لا حالة مسجّلة: لم تضعها بعد، والبرنامج لا يسأل عنها.",
       "es": "No hay estado registrado: aún no lo has puesto, y el programa no lo consulta.",
       "pt": "Não há estado registado: ainda não o definiste, e o programa não o consulta.",
       "vi": "Chưa ghi trạng thái: bạn chưa đặt, và chương trình không tự hỏi.",
@@ -20739,7 +20739,7 @@
     "Статус в записи относится к прежнему номеру, а не к тому, что сейчас в телефоне.": {
       "en": "The status in the record is about the old number, not the one in the phone now.",
       "zh": "记录中的状态针对旧号码，不是手机现在的号码。",
-      "ar": "الحالة اللي في السجل عن الرقم القديم، مش عن اللي في التليفون دلوقتي.",
+      "ar": "الحالة في السجل عن الرقم القديم، لا عن الذي في الهاتف الآن.",
       "es": "El estado del registro es del número anterior, no del que tiene el teléfono ahora.",
       "pt": "O estado no registo é do número anterior, não do que o telefone tem agora.",
       "vi": "Trạng thái trong bản ghi là của số cũ, không phải số trong máy hiện giờ.",
@@ -20794,7 +20794,7 @@
       "ru": "У клиента 90 дней с момента активации египетской SIM на сети, чтобы зарегистрировать новый номер. Если новый номер не зарегистрируют, линию отключают.",
       "en": "The customer has 90 days from the moment the Egyptian SIM is activated on the network to register the new number. If the new number is not registered, the line is cut.",
       "zh": "从埃及 SIM 卡在网络激活起，客户有 90 天时间登记新号码。如果没有登记新号码，线路会被切断。",
-      "ar": "عند العميل 90 يوم من لحظة تفعيل شريحة مصرية على الشبكة عشان يسجّل الرقم الجديد. ولو الرقم الجديد ما اتسجّلش، الخط بيتقطع.",
+      "ar": "لدى العميل 90 يومًا من لحظة تفعيل شريحة مصرية على الشبكة لتسجيل الرقم الجديد. وإن لم يُسجَّل الرقم الجديد، يُقطع الخط.",
       "es": "El cliente tiene 90 días desde la activación de la SIM egipcia en la red para registrar el número nuevo. Si no se registra el número nuevo, se corta la línea.",
       "pt": "O cliente tem 90 dias desde a ativação do SIM egípcio na rede para registar o número novo. Se o número novo não for registado, a linha é cortada.",
       "vi": "Khách có 90 ngày kể từ khi SIM Ai Cập được kích hoạt trên mạng để đăng ký số mới. Nếu số mới không được đăng ký, đường dây sẽ bị cắt."
@@ -21037,7 +21037,7 @@
       "ru": "Число, которое называет сам телефон: то же, что «Максимальная ёмкость» в настройках.",
       "en": "The number the phone itself gives: the same one Settings calls Maximum Capacity.",
       "zh": "手机自己给出的数字：与设置中的「最大容量」相同。",
-      "ar": "الرقم اللي بيقوله التليفون نفسه: نفسه «أقصى سعة» في الإعدادات.",
+      "ar": "الرقم الذي يقوله الهاتف نفسه: هو «أقصى سعة» في الإعدادات.",
       "es": "El número que da el propio teléfono: el mismo que Ajustes llama Capacidad máxima.",
       "pt": "O número que o próprio telefone indica: o mesmo que as Definições chamam Capacidade máxima.",
       "vi": "Con số do chính điện thoại đưa ra: cùng số mà Cài đặt gọi là Dung lượng tối đa."
@@ -21064,7 +21064,7 @@
       "ru": "Чтобы увидеть джейлбрейк, программе нужно прочитать систему на самом телефоне, а по кабелю она этого не делает.",
       "en": "Seeing a jailbreak needs a read of the system on the phone itself, and the program does not do that over the cable.",
       "zh": "要看到越狱，程序需要在手机本身上读取系统，而它不会通过数据线这样做。",
-      "ar": "عشان تشوف الجيلبريك، البرنامج لازم يقرا النظام على التليفون نفسه، وهو مش بيعمل ده على الكابل.",
+      "ar": "لرؤية الجيلبريك، يجب أن يقرأ البرنامج النظام على الهاتف نفسه، وهو لا يفعل ذلك على الكابل.",
       "es": "Ver el jailbreak requiere leer el sistema en el propio teléfono, y el programa no lo hace por el cable.",
       "pt": "Ver o jailbreak exige ler o sistema no próprio telefone, e o programa não o faz por cabo.",
       "vi": "Muốn thấy jailbreak phải đọc hệ thống trên chính điện thoại, và chương trình không làm việc đó qua cáp."
@@ -21298,7 +21298,7 @@
       "ru": "Профиль управления и организация живут в списке профилей на самом телефоне: Настройки → Основные → VPN и управление устройством. По кабелю эта сборка список профилей не читает.",
       "en": "The management profile and the organization live in the profile list on the phone: Settings → General → VPN & Device Management. Over the cable this build does not read the profile list.",
       "zh": "管理描述文件和组织在手机上的描述文件列表里：设置 → 通用 → VPN 与设备管理。通过数据线，本版本不读取描述文件列表。",
-      "ar": "بروفايل الإدارة والمؤسسة موجودين في ليستة البروفايلات على التليفون نفسه: الإعدادات → عام → VPN وإدارة الجهاز. وعن طريق الكابل النسخة دي ما بتقراش ليستة البروفايلات.",
+      "ar": "بروفايل الإدارة والمؤسسة موجودان في قائمة البروفايلات على الهاتف نفسه: الإعدادات → عام → VPN وإدارة الجهاز. وعن طريق الكابل لا تقرأ هذه النسخة قائمة البروفايلات.",
       "es": "El perfil de gestión y la organización están en la lista de perfiles del propio teléfono: Ajustes → General → VPN y gestión de dispositivos. Por cable, esta versión no lee la lista de perfiles.",
       "pt": "O perfil de gestão e a organização estão na lista de perfis do próprio telefone: Definições → Geral → VPN e gestão de dispositivos. Por cabo, esta versão não lê a lista de perfis.",
       "vi": "Hồ sơ quản lý và tổ chức nằm trong danh sách hồ sơ trên chính điện thoại: Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị. Qua cáp, bản dựng này không đọc danh sách hồ sơ."
@@ -21307,7 +21307,7 @@
       "ru": "Устройство под наблюдением организации {org}. Снять управление может только она — через Apple Business Manager. Другого пути нет.",
       "en": "This device is supervised by {org}. Only they can release it, through Apple Business Manager. There is no other route.",
       "zh": "此设备由 {org} 监管。只有该组织可以通过 Apple Business Manager 释放设备，没有别的途径。",
-      "ar": "الجهاز تحت رقابة {org}. ما فيش غيرهم يقدر يفكّ الإدارة، عن طريق Apple Business Manager. ومفيش طريق تاني.",
+      "ar": "الجهاز تحت رقابة {org}. لا يقدر غيرهم على فكّ الإدارة، عن طريق Apple Business Manager. ولا طريق آخر.",
       "es": "Este dispositivo está supervisado por {org}. Solo esa organización puede liberarlo, mediante Apple Business Manager. No hay otra vía.",
       "pt": "Este dispositivo está sob supervisão de {org}. Só essa organização o pode libertar, através do Apple Business Manager. Não há outra via.",
       "vi": "Thiết bị này do {org} giám sát. Chỉ tổ chức đó có thể gỡ quản lý, qua Apple Business Manager. Không có cách nào khác."
@@ -21325,7 +21325,7 @@
       "ru": "По ответу телефона наблюдения нет. Профиль управления по кабелю не читается — посмотрите Настройки → Основные → VPN и управление устройством. Если профиль там есть, снять его может только организация — через Apple Business Manager.",
       "en": "The phone answers that it is not supervised. The management profile cannot be read over the cable, so check Settings → General → VPN & Device Management. If a profile is there, only the organization can release the device, through Apple Business Manager.",
       "zh": "手机的答复是未受监管。管理描述文件无法通过数据线读取，请看 设置 → 通用 → VPN 与设备管理。如果那里有描述文件，只有组织能通过 Apple Business Manager 释放设备。",
-      "ar": "التليفون بيقول إنه مش تحت الرقابة. وبروفايل الإدارة ما بيتقراش عن طريق الكابل، فبصّ في الإعدادات → عام → VPN وإدارة الجهاز. ولو فيه بروفايل هناك، ما فيش غير المؤسسة تقدر تفكّه عن طريق Apple Business Manager.",
+      "ar": "الهاتف يقول إنه غير خاضع للرقابة. وبروفايل الإدارة لا يُقرأ عن طريق الكابل، فانظر في الإعدادات → عام → VPN وإدارة الجهاز. وإن وُجد بروفايل هناك، فلا تقدر على فكّه إلا المؤسسة عن طريق Apple Business Manager.",
       "es": "El teléfono responde que no está supervisado. El perfil de gestión no se puede leer por cable, así que mire Ajustes → General → VPN y gestión de dispositivos. Si hay un perfil, solo la organización puede liberar el dispositivo, mediante Apple Business Manager.",
       "pt": "O telefone responde que não está sob supervisão. O perfil de gestão não se lê por cabo, por isso veja Definições → Geral → VPN e gestão de dispositivos. Se houver um perfil, só a organização pode libertar o dispositivo, através do Apple Business Manager.",
       "vi": "Điện thoại trả lời là không bị giám sát. Hồ sơ quản lý không đọc được qua cáp, nên xem Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị. Nếu có hồ sơ ở đó, chỉ tổ chức mới gỡ được, qua Apple Business Manager."
@@ -21334,7 +21334,7 @@
       "ru": "Наблюдение прочитать не удалось, поэтому строка ничего не утверждает. Профиль управления видно на самом телефоне: Настройки → Основные → VPN и управление устройством.",
       "en": "Supervision could not be read, so this line claims nothing. The management profile is visible on the phone: Settings → General → VPN & Device Management.",
       "zh": "无法读取监管状态，所以这句话不做任何断言。管理描述文件在手机上看：设置 → 通用 → VPN 与设备管理。",
-      "ar": "ما قدرناش نقرا حالة الرقابة، فالسطر ده ما بيأكدش حاجة. بروفايل الإدارة بيبان على التليفون نفسه: الإعدادات → عام → VPN وإدارة الجهاز.",
+      "ar": "لم نتمكّن من قراءة حالة الرقابة، فهذا السطر لا يؤكد شيئًا. بروفايل الإدارة يظهر على الهاتف نفسه: الإعدادات → عام → VPN وإدارة الجهاز.",
       "es": "No se pudo leer la supervisión, así que esta línea no afirma nada. El perfil de gestión se ve en el teléfono: Ajustes → General → VPN y gestión de dispositivos.",
       "pt": "Não foi possível ler a supervisão, por isso esta linha não afirma nada. O perfil de gestão vê-se no telefone: Definições → Geral → VPN e gestão de dispositivos.",
       "vi": "Không đọc được trạng thái giám sát, nên dòng này không khẳng định gì. Hồ sơ quản lý xem trên điện thoại: Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị."
@@ -21343,7 +21343,7 @@
       "ru": "Список профилей на самом телефоне; по кабелю эта сборка его не читает.",
       "en": "The profile list is on the phone; over the cable this build does not read it.",
       "zh": "描述文件列表在手机上；通过数据线，本版本不读取它。",
-      "ar": "ليستة البروفايلات على التليفون نفسه؛ وعن طريق الكابل النسخة دي ما بتقراهاش.",
+      "ar": "قائمة البروفايلات على الهاتف نفسه؛ وعن طريق الكابل لا تقرأها هذه النسخة.",
       "es": "La lista de perfiles está en el teléfono; por cable, esta versión no la lee.",
       "pt": "A lista de perfis está no telefone; por cabo, esta versão não a lê.",
       "vi": "Danh sách hồ sơ nằm trên điện thoại; qua cáp, bản dựng này không đọc nó."
@@ -22475,7 +22475,7 @@
     "Окно не смогло загрузить свою страницу, поэтому оно пустое. Это ошибка программы, а не телефона: закройте HD Recovery и откройте снова. Если окно снова пустое, пришлите файл %LOCALAPPDATA%\\HDRecovery\\webview.log.": {
       "en": "The window could not load its own page, so it is empty. This is a fault in the program, not in the phone: close HD Recovery and open it again. If the window is empty again, send the file %LOCALAPPDATA%\\HDRecovery\\webview.log.",
       "zh": "窗口没能加载自己的页面，所以是空的。这是程序的问题，不是手机的问题：请关闭 HD Recovery 再打开。如果窗口仍然是空的，请发送文件 %LOCALAPPDATA%\\HDRecovery\\webview.log。",
-      "ar": "النافذة ما قدرتش تحمّل صفحتها، عشان كده فاضية. ده عيب في البرنامج مش في التليفون: اقفل HD Recovery وافتحه تاني. ولو النافذة فضلت فاضية، ابعت ملف %LOCALAPPDATA%\\HDRecovery\\webview.log.",
+      "ar": "لم تتمكّن النافذة من تحميل صفحتها، لذلك هي فارغة. هذا عيب في البرنامج لا في الهاتف: أغلق HD Recovery وافتحه مرة أخرى. وإن بقيت النافذة فارغة، أرسل ملف %LOCALAPPDATA%\\HDRecovery\\webview.log.",
       "es": "La ventana no pudo cargar su propia página, por eso está vacía. Es un fallo del programa, no del teléfono: cierre HD Recovery y ábralo otra vez. Si la ventana vuelve a estar vacía, envíe el archivo %LOCALAPPDATA%\\HDRecovery\\webview.log.",
       "pt": "A janela não conseguiu carregar a própria página, por isso está vazia. É uma falha do programa, não do telefone: feche o HD Recovery e abra de novo. Se a janela ficar vazia outra vez, envie o arquivo %LOCALAPPDATA%\\HDRecovery\\webview.log.",
       "vi": "Cửa sổ không tải được trang của nó nên bị trống. Đây là lỗi của chương trình, không phải của điện thoại: hãy đóng HD Recovery rồi mở lại. Nếu cửa sổ vẫn trống, hãy gửi tệp %LOCALAPPDATA%\\HDRecovery\\webview.log."
@@ -22547,7 +22547,7 @@
       "ru": "Разрешить брать образ Diags у другой платы (строка этой платы получает предупреждение)",
       "en": "Allow a Diags image from another board (its row carries a warning)",
       "zh": "允许使用另一块主板的 Diags 镜像（该主板所在行显示警告）",
-      "ar": "السماح باستعارة صورة Diags من بوردة تانية (سطر البوردة بياخد تحذير)",
+      "ar": "السماح باستعارة صورة Diags من بوردة أخرى (سطر البوردة يأخذ تحذيرًا)",
       "es": "Permitir un Diags de otra placa (su fila muestra un aviso)",
       "pt": "Permitir um Diags de outra placa (a linha dessa placa mostra um aviso)",
       "vi": "Cho phép lấy ảnh Diags từ bo mạch khác (dòng của bo mạch đó có cảnh báo)"
