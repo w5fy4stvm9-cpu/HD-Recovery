@@ -26,6 +26,8 @@ The row he selected stays readable.
 
 - Fixed: a page that painted nothing. The shared render function read its values with no guard - `s.paths.ipsw`, `s.lines.forEach` and two dozen more - so one missing value threw and every panel painted after that line stayed empty. The pages were always there; a hole in the state stopped them. Each value now arrives as an empty shape, each renderer is called on its own so one failure cannot take the rest, and a renderer that still throws writes its name and its error to the log, which is the only place a windowed build can say it.
 
+- Fixed: the pages below Purple came up empty. A stray closing tag in the Purple page's markup closed the main column early, so the fifteen sections from Settings to the end of the sidebar were parsed as children of the page body and laid out underneath the window frame. They were always there and always painted - the window never showed them. The sections are inside the column again, and a test now holds that structure and that an opened page starts at the top of the column instead of below it.
+
 ## 1.23.15 - December 20, 2026
 
 The window draws its page from a file, and says so when it cannot.

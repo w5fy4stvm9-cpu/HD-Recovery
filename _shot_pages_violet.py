@@ -26,7 +26,8 @@ with sync_playwright() as pw:
     ctx = b.new_context(viewport={'width': 1400, 'height': 1000}, device_scale_factor=2, bypass_csp=True)
     p = ctx.new_page()
     p.set_content(ui_html())
-    p.evaluate("window.pywebview={api:{state:()=>null}};window.dispatchEvent(new Event('pywebviewready'))")
+    p.evaluate("window.pywebview={api:new Proxy({},{get:(t,k)=>k==='state'?()=>null:()=>Promise.resolve(null)})};"
+           "window.dispatchEvent(new Event('pywebviewready'))")
     p.wait_for_timeout(250)
     p.evaluate("for(let i=1;i<9999;i++){clearInterval(i);clearTimeout(i)}")
     p.evaluate("(t)=>{document.documentElement.dataset.theme=t}", 'violet')
