@@ -26,6 +26,9 @@ with sync_playwright() as pw:
           window.dispatchEvent(new Event('pywebviewready'))}""", payload)
         p.wait_for_timeout(250)
         p.evaluate("for(let i=1;i<9999;i++){clearInterval(i);clearTimeout(i)}")
+        # The theme the app was showing him: violet, as the details-page probe sets it. Without
+        # this line the page paints its startup default, which is light.
+        p.evaluate("()=>{document.documentElement.dataset.theme='violet'}")
         p.evaluate("(c)=>setLanguage(c)", lang)
         p.evaluate("(s)=>render(s)", state)
         p.wait_for_timeout(120)
