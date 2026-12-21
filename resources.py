@@ -40,6 +40,7 @@ import ibootref
 import logcheck
 import nand
 import nandmatrix
+import nandpackages
 import panic_terms
 import panicref
 import panicsensors
@@ -83,6 +84,7 @@ def files():
         # The NAND_Query matrix the NAND page draws: without it the page has no rows,
         # which is the fault that cost 1.21.0 its part-number table.
         ('data', nandmatrix.DATA),
+        ('data', nandpackages.DATA),
         ('data', panicref.DATA),
         ('data', panicref.CORRECTIONS),
         # The payload's contents, so a downloaded engine can be checked for the tools the code
