@@ -22579,6 +22579,312 @@
       "pt": "Vigilância de serviços (depuração)",
       "vi": "Theo dõi dịch vụ (gỡ lỗi)",
       "ru": "Наблюдение за службами (отладка)"
+    },
+    "Касание": {
+      "en": "Touch",
+      "zh": "触控",
+      "ar": "اللمس",
+      "es": "Táctil",
+      "pt": "Toque",
+      "vi": "Cảm ứng",
+      "ru": "Касание"
+    },
+    "Камера": {
+      "en": "Camera",
+      "zh": "相机",
+      "ar": "الكاميرا",
+      "es": "Cámara",
+      "pt": "Câmara",
+      "vi": "Camera",
+      "ru": "Камера"
+    },
+    "Динамик": {
+      "en": "Speaker",
+      "zh": "扬声器",
+      "ar": "السماعة",
+      "es": "Altavoz",
+      "pt": "Altifalante",
+      "vi": "Loa",
+      "ru": "Динамик"
+    },
+    "Вибрация": {
+      "en": "Vibration",
+      "zh": "振动",
+      "ar": "الاهتزاز",
+      "es": "Vibración",
+      "pt": "Vibração",
+      "vi": "Rung",
+      "ru": "Вибрация"
+    },
+    "Face ID": {
+      "en": "Face ID",
+      "zh": "Face ID",
+      "ar": "Face ID",
+      "es": "Face ID",
+      "pt": "Face ID",
+      "vi": "Face ID",
+      "ru": "Face ID"
+    },
+    "Пропущено мастером": {
+      "en": "Skipped by the technician",
+      "zh": "技师跳过",
+      "ar": "لم يُختبر",
+      "es": "Omitido por el técnico",
+      "pt": "Omitido pelo técnico",
+      "vi": "Kỹ thuật viên bỏ qua",
+      "ru": "Пропущено мастером"
+    },
+    "Проверка на стенде": {
+      "en": "Bench check",
+      "zh": "台架检查",
+      "ar": "فحص المنضدة",
+      "es": "Prueba en banco",
+      "pt": "Teste em bancada",
+      "vi": "Kiểm tra trên bàn thử",
+      "ru": "Проверка на стенде"
+    },
+    "Экран, касание, камера, динамик, вибрация и Face ID": {
+      "en": "Screen, touch, camera, speaker, vibration and Face ID",
+      "zh": "屏幕、触控、相机、扬声器、振动和 Face ID",
+      "ar": "الشاشة واللمس والكاميرا والسماعة والاهتزاز وFace ID",
+      "es": "Pantalla, táctil, cámara, altavoz, vibración y Face ID",
+      "pt": "Ecrã, toque, câmara, altifalante, vibração e Face ID",
+      "vi": "Màn hình, cảm ứng, camera, loa, rung và Face ID",
+      "ru": "Экран, касание, камера, динамик, вибрация и Face ID"
+    },
+    "Экран, касание, камера, динамик, вибрация и Face ID: ответы мастера, без отчёта клиенту.": {
+      "en": "Screen, touch, camera, speaker, vibration and Face ID: the technician's answers, no report for the customer.",
+      "zh": "屏幕、触控、相机、扬声器、振动和 Face ID：技师的回答，不向客户出报告。",
+      "ar": "الشاشة واللمس والكاميرا والسماعة والاهتزاز وFace ID: إجابات الفنّي، دون تقرير للعميل.",
+      "es": "Pantalla, táctil, cámara, altavoz, vibración y Face ID: las respuestas del técnico, sin informe para el cliente.",
+      "pt": "Ecrã, toque, câmara, altifalante, vibração e Face ID: as respostas do técnico, sem relatório para o cliente.",
+      "vi": "Màn hình, cảm ứng, camera, loa, rung và Face ID: câu trả lời của kỹ thuật viên, không có báo cáo cho khách.",
+      "ru": "Экран, касание, камера, динамик, вибрация и Face ID: ответы мастера, без отчёта клиенту."
+    },
+    "Сбросить ответы": {
+      "en": "Reset the answers",
+      "zh": "清除回答",
+      "ar": "مسح الإجابات",
+      "es": "Borrar las respuestas",
+      "pt": "Apagar as respostas",
+      "vi": "Xoá câu trả lời",
+      "ru": "Сбросить ответы"
+    },
+    "Ответ ставит мастер: программа не измеряет ни экран, ни касание, ни вибрацию.": {
+      "en": "The technician gives the answer: the program measures neither the screen, nor the touch, nor the vibration.",
+      "zh": "回答由技师给出：程序不测量屏幕、触控，也不测量振动。",
+      "ar": "الإجابة من الفنّي: التطبيق لا يقيس الشاشة ولا اللمس ولا الاهتزاز.",
+      "es": "La respuesta la da el técnico: el programa no mide ni la pantalla, ni el táctil, ni la vibración.",
+      "pt": "A resposta é do técnico: o programa não mede o ecrã, nem o toque, nem a vibração.",
+      "vi": "Kỹ thuật viên đưa ra câu trả lời: chương trình không đo màn hình, không đo cảm ứng và không đo rung.",
+      "ru": "Ответ ставит мастер: программа не измеряет ни экран, ни касание, ни вибрацию."
+    },
+    "Ничего не выгружается и не печатается: это экран мастера, а не отчёт клиенту.": {
+      "en": "Nothing is exported and nothing is printed: this is the technician's screen, not a report for the customer.",
+      "zh": "不上传也不打印任何内容：这是技师的界面，不是给客户的报告。",
+      "ar": "لا يُصدَّر شيء ولا يُطبع: هذه شاشة الفنّي، لا تقرير للعميل.",
+      "es": "No se exporta ni se imprime nada: esta es la pantalla del técnico, no un informe para el cliente.",
+      "pt": "Nada é exportado nem impresso: este é o ecrã do técnico, não um relatório para o cliente.",
+      "vi": "Không xuất và không in gì: đây là màn hình của kỹ thuật viên, không phải báo cáo cho khách.",
+      "ru": "Ничего не выгружается и не печатается: это экран мастера, а не отчёт клиенту."
+    },
+    "Ничего ещё не отмечено.": {
+      "en": "Nothing has been marked yet.",
+      "zh": "还没有任何标记。",
+      "ar": "لم تُسجَّل إجابة بعد.",
+      "es": "Todavía no se ha marcado nada.",
+      "pt": "Ainda não foi marcado nada.",
+      "vi": "Chưa đánh dấu gì.",
+      "ru": "Ничего ещё не отмечено."
+    },
+    "Diags на телефоне (A5-A13)": {
+      "en": "Diags on the phone (A5-A13)",
+      "zh": "手机上的 Diags（A5-A13）",
+      "ar": "Diags على الهاتف (A5-A13)",
+      "es": "Diags en el teléfono (A5-A13)",
+      "pt": "Diags no telefone (A5-A13)",
+      "vi": "Diags trên điện thoại (A5-A13)",
+      "ru": "Diags на телефоне (A5-A13)"
+    },
+    "Диагностика Apple на телефоне (A14 и новее)": {
+      "en": "Apple's diagnostics on the phone (A14 and newer)",
+      "zh": "手机上的 Apple 诊断（A14 及更新）",
+      "ar": "تشخيص Apple على الهاتف (A14 وأحدث)",
+      "es": "Diagnóstico de Apple en el teléfono (A14 y posteriores)",
+      "pt": "Diagnóstico da Apple no telefone (A14 e mais recentes)",
+      "vi": "Chẩn đoán của Apple trên điện thoại (A14 trở lên)",
+      "ru": "Диагностика Apple на телефоне (A14 и новее)"
+    },
+    "Маршрут не выбран: поколение чипа не прочитано": {
+      "en": "No route chosen: the chip generation was not read",
+      "zh": "未选定路径：未读取芯片代际",
+      "ar": "لم يُحدَّد المسار: لم يُقرأ جيل الشريحة",
+      "es": "Ruta sin elegir: no se leyó la generación del chip",
+      "pt": "Rota por escolher: a geração do chip não foi lida",
+      "vi": "Chưa chọn đường: chưa đọc được thế hệ chip",
+      "ru": "Маршрут не выбран: поколение чипа не прочитано"
+    },
+    "Войти в Diags из страницы Purple: телефон должен быть в DFU, а образ Diags — в папке.": {
+      "en": "Enter Diags from the Purple page: the phone must be in DFU and the Diags image must be in the folder.",
+      "zh": "从 Purple 页面进入 Diags：手机必须在 DFU，Diags 镜像必须在文件夹里。",
+      "ar": "الدخول إلى Diags من صفحة Purple: يجب أن يكون الهاتف في وضع DFU، وصورة Diags في المجلد.",
+      "es": "Entrar en Diags desde la página Purple: el teléfono debe estar en DFU y la imagen de Diags en la carpeta.",
+      "pt": "Entrar em Diags a partir da página Purple: o telefone tem de estar em DFU e a imagem Diags na pasta.",
+      "vi": "Vào Diags từ trang Purple: điện thoại phải ở DFU và ảnh Diags phải nằm trong thư mục.",
+      "ru": "Войти в Diags из страницы Purple: телефон должен быть в DFU, а образ Diags — в папке."
+    },
+    "Телефон сам прогоняет экран, касание, камеру, звук и вибрацию и показывает итог на своём экране.": {
+      "en": "The phone runs the screen, touch, camera, audio and vibration tests itself and shows the result on its own screen.",
+      "zh": "手机自行运行屏幕、触控、相机、音频和振动测试，并在自己的屏幕上显示结果。",
+      "ar": "ينفّذ الهاتف بنفسه اختبارات الشاشة واللمس والكاميرا والصوت والاهتزاز ويعرض النتيجة على شاشته.",
+      "es": "El teléfono ejecuta por sí mismo las pruebas de pantalla, táctil, cámara, audio y vibración y muestra el resultado en su propia pantalla.",
+      "pt": "O telefone executa ele próprio os testes de ecrã, toque, câmara, áudio e vibração e mostra o resultado no seu ecrã.",
+      "vi": "Điện thoại tự chạy các bài kiểm tra màn hình, cảm ứng, camera, âm thanh và rung rồi hiện kết quả trên màn hình của nó.",
+      "ru": "Телефон сам прогоняет экран, касание, камеру, звук и вибрацию и показывает итог на своём экране."
+    },
+    "Face ID в Diags не проверяется: его проверяет мастер.": {
+      "en": "Diags does not test Face ID: the technician tests it.",
+      "zh": "Diags 不测试 Face ID：由技师测试。",
+      "ar": "لا يفحص Diags خاصية Face ID: يفحصها الفنّي بنفسه.",
+      "es": "Diags no prueba Face ID: lo prueba el técnico.",
+      "pt": "O Diags não testa o Face ID: é o técnico que o testa.",
+      "vi": "Diags không kiểm tra Face ID: kỹ thuật viên tự kiểm tra.",
+      "ru": "Face ID в Diags не проверяется: его проверяет мастер."
+    },
+    "Выключить телефон.": {
+      "en": "Turn the phone off.",
+      "zh": "关机。",
+      "ar": "أطفئ الهاتف.",
+      "es": "Apagar el teléfono.",
+      "pt": "Desligar o telefone.",
+      "vi": "Tắt điện thoại.",
+      "ru": "Выключить телефон."
+    },
+    "Держать обе кнопки громкости и подключить его к питанию.": {
+      "en": "Hold both volume buttons and connect it to power.",
+      "zh": "同时按住两个音量键并接上电源。",
+      "ar": "اضغط زرّي الصوت معًا وأوصل الهاتف بمصدر طاقة.",
+      "es": "Mantener pulsados los dos botones de volumen y conectarlo a la corriente.",
+      "pt": "Manter os dois botões de volume premidos e ligá-lo à corrente.",
+      "vi": "Giữ cả hai nút âm lượng và cắm nguồn.",
+      "ru": "Держать обе кнопки громкости и подключить его к питанию."
+    },
+    "Диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки.": {
+      "en": "The diagnostics check the screen, touch, camera, the Face ID sensor, audio and the buttons.",
+      "zh": "诊断会检查屏幕、触控、相机、Face ID 传感器、音频和按键。",
+      "ar": "تفحص أداة التشخيص الشاشة واللمس والكاميرا ومستشعر Face ID والصوت والأزرار.",
+      "es": "El diagnóstico comprueba la pantalla, el táctil, la cámara, el sensor de Face ID, el audio y los botones.",
+      "pt": "O diagnóstico verifica o ecrã, o toque, a câmara, o sensor de Face ID, o áudio e os botões.",
+      "vi": "Chẩn đoán kiểm tra màn hình, cảm ứng, camera, cảm biến Face ID, âm thanh và các nút.",
+      "ru": "Диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки."
+    },
+    "Вибрацию она не проверяет: её проверяет мастер.": {
+      "en": "It does not test vibration: the technician does.",
+      "zh": "它不测试振动：由技师测试。",
+      "ar": "ولا تفحص الاهتزاز: يفحصه الفنّي بنفسه.",
+      "es": "No prueba la vibración: la prueba el técnico.",
+      "pt": "Não testa a vibração: é o técnico que a testa.",
+      "vi": "Nó không kiểm tra rung: kỹ thuật viên tự kiểm tra.",
+      "ru": "Вибрацию она не проверяет: её проверяет мастер."
+    },
+    "Подключить телефон и прочитать сведения: чип решает, какой из двух маршрутов доступен.": {
+      "en": "Connect the phone and read its details: the chip decides which of the two routes is available.",
+      "zh": "连接手机并读取信息：由芯片决定两条路径中哪条可用。",
+      "ar": "أوصل الهاتف واقرأ بياناته: الشريحة تحدّد أي المسارين متاح.",
+      "es": "Conectar el teléfono y leer sus datos: el chip decide cuál de las dos rutas está disponible.",
+      "pt": "Ligar o telefone e ler os dados: o chip decide qual das duas rotas está disponível.",
+      "vi": "Kết nối điện thoại và đọc thông tin: chip quyết định đường nào trong hai đường dùng được.",
+      "ru": "Подключить телефон и прочитать сведения: чип решает, какой из двух маршрутов доступен."
+    },
+    "A5-A13: Diags со страницы Purple. A14 и новее: диагностика Apple на самом телефоне.": {
+      "en": "A5-A13: Diags from the Purple page. A14 and newer: Apple's diagnostics on the phone itself.",
+      "zh": "A5-A13：从 Purple 页面进入 Diags。A14 及更新：在手机上运行 Apple 诊断。",
+      "ar": "A5-A13: Diags من صفحة Purple. وA14 وأحدث: تشخيص Apple على الهاتف نفسه.",
+      "es": "A5-A13: Diags desde la página Purple. A14 y posteriores: el diagnóstico de Apple en el propio teléfono.",
+      "pt": "A5-A13: Diags a partir da página Purple. A14 e mais recentes: o diagnóstico da Apple no próprio telefone.",
+      "vi": "A5-A13: Diags từ trang Purple. A14 trở lên: chẩn đoán của Apple ngay trên điện thoại.",
+      "ru": "A5-A13: Diags со страницы Purple. A14 и новее: диагностика Apple на самом телефоне."
+    },
+    "Diags не проверяет Face ID: датчик и разблокировку проверяет мастер.": {
+      "en": "Diags does not test Face ID: the technician checks the sensor and the unlock.",
+      "zh": "Diags 不测试 Face ID：传感器和解锁由技师检查。",
+      "ar": "لا يفحص Diags خاصية Face ID: يفحص الفنّي المستشعر وفتح القفل.",
+      "es": "Diags no prueba Face ID: el técnico comprueba el sensor y el desbloqueo.",
+      "pt": "O Diags não testa o Face ID: o técnico verifica o sensor e o desbloqueio.",
+      "vi": "Diags không kiểm tra Face ID: kỹ thuật viên kiểm tra cảm biến và việc mở khoá.",
+      "ru": "Diags не проверяет Face ID: датчик и разблокировку проверяет мастер."
+    },
+    "Диагностика Apple не проверяет вибрацию: её проверяет мастер.": {
+      "en": "Apple's diagnostics do not test vibration: the technician does.",
+      "zh": "Apple 诊断不测试振动：由技师测试。",
+      "ar": "لا تفحص أداة تشخيص Apple الاهتزاز: يفحصه الفنّي بنفسه.",
+      "es": "El diagnóstico de Apple no prueba la vibración: la prueba el técnico.",
+      "pt": "O diagnóstico da Apple não testa a vibração: é o técnico que a testa.",
+      "vi": "Chẩn đoán của Apple không kiểm tra rung: kỹ thuật viên tự kiểm tra.",
+      "ru": "Диагностика Apple не проверяет вибрацию: её проверяет мастер."
+    },
+    "Диагностика проверяет датчик Face ID, но не разблокировку: открытие проверяет мастер.": {
+      "en": "The diagnostics test the Face ID sensor but not the unlock: the technician checks the unlock.",
+      "zh": "诊断测试 Face ID 传感器，但不测试解锁：解锁由技师检查。",
+      "ar": "تفحص الأداة مستشعر Face ID لا فتح القفل: يفحص الفنّي الفتح بنفسه.",
+      "es": "El diagnóstico prueba el sensor de Face ID pero no el desbloqueo: el desbloqueo lo comprueba el técnico.",
+      "pt": "O diagnóstico testa o sensor de Face ID mas não o desbloqueio: o desbloqueio é verificado pelo técnico.",
+      "vi": "Chẩn đoán kiểm tra cảm biến Face ID nhưng không kiểm tra việc mở khoá: kỹ thuật viên tự kiểm tra.",
+      "ru": "Диагностика проверяет датчик Face ID, но не разблокировку: открытие проверяет мастер."
+    },
+    "Поколение чипа не прочитано: маршрут не выбран, оба пути описаны ниже.": {
+      "en": "The chip generation was not read: no route is chosen, both routes are described below.",
+      "zh": "未读取芯片代际：未选定路径，下面说明两条路径。",
+      "ar": "لم يُقرأ جيل الشريحة: لم يُحدَّد المسار، والمساران موصوفان أدناه.",
+      "es": "No se leyó la generación del chip: no hay ruta elegida, las dos rutas se describen abajo.",
+      "pt": "A geração do chip não foi lida: não há rota escolhida, as duas rotas estão descritas abaixo.",
+      "vi": "Chưa đọc được thế hệ chip: chưa chọn đường, cả hai đường được mô tả bên dưới.",
+      "ru": "Поколение чипа не прочитано: маршрут не выбран, оба пути описаны ниже."
+    },
+    "Такого теста нет в списке.": {
+      "en": "There is no such test in the list.",
+      "zh": "列表中没有这项测试。",
+      "ar": "هذا الاختبار ليس في القائمة.",
+      "es": "Esa prueba no está en la lista.",
+      "pt": "Esse teste não está na lista.",
+      "vi": "Không có bài kiểm tra đó trong danh sách.",
+      "ru": "Такого теста нет в списке."
+    },
+    "Такого ответа нет: прошёл, не прошёл или пропущено.": {
+      "en": "There is no such answer: passed, failed or skipped.",
+      "zh": "没有这种回答：通过、未通过或跳过。",
+      "ar": "هذه الإجابة غير موجودة: نجح أو فشل أو لم يُختبر.",
+      "es": "Esa respuesta no existe: pasado, no pasado u omitido.",
+      "pt": "Essa resposta não existe: passou, não passou ou omitido.",
+      "vi": "Không có câu trả lời đó: đạt, không đạt hoặc bỏ qua.",
+      "ru": "Такого ответа нет: прошёл, не прошёл или пропущено."
+    },
+    "Пройдено {passed} из {answered}": {
+      "en": "Passed {passed} of {answered}",
+      "zh": "通过 {passed}，共 {answered}",
+      "ar": "نجح {passed} من {answered}",
+      "es": "Aprobadas {passed} de {answered}",
+      "pt": "Passaram {passed} de {answered}",
+      "vi": "Đạt {passed} trên {answered}",
+      "ru": "Пройдено {passed} из {answered}"
+    },
+    "Пропущено {skipped}, не проверено {unchecked}": {
+      "en": "Skipped {skipped}, not answered {unchecked}",
+      "zh": "跳过 {skipped}，未回答 {unchecked}",
+      "ar": "لم يُختبر {skipped}، وبلا إجابة {unchecked}",
+      "es": "Omitidas {skipped}, sin responder {unchecked}",
+      "pt": "Omitidos {skipped}, sem resposta {unchecked}",
+      "vi": "Bỏ qua {skipped}, chưa trả lời {unchecked}",
+      "ru": "Пропущено {skipped}, не проверено {unchecked}"
+    },
+    "Не прошло {failed}": {
+      "en": "Failed {failed}",
+      "zh": "未通过 {failed}",
+      "ar": "فشل {failed}",
+      "es": "Fallidas {failed}",
+      "pt": "Falharam {failed}",
+      "vi": "Không đạt {failed}",
+      "ru": "Не прошло {failed}"
     }
   }
 }

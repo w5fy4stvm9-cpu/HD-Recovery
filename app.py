@@ -37,6 +37,7 @@ import session
 import report
 import diagnostics_matrix
 import details
+import benchrecord
 import egyptreg
 import matrix_readings
 import arduino_a5
@@ -1723,6 +1724,42 @@ class Studio:
     def egypt_acknowledge(self):
         """Accept the IMEI the phone reports now as the number this record is about."""
         return self._egypt(action='acknowledge')
+
+    def bench_card(self):
+        """The bench checklist for the phone on the cable, with the answers kept so far."""
+        return self._bench()
+
+    def bench_set(self, item, status):
+        """Keep the answer the technician pressed on one row, and return the card."""
+        return self._bench(action='set:%s:%s' % (str(item or ''), str(status or '')))
+
+    def bench_reset(self):
+        """Clear this phone's answers. A record that is wrong is cleared, not edited."""
+        return self._bench(action='reset')
+
+    def _bench(self, action=None):
+        """The checklist, after an action the technician pressed, or as it stands.
+
+        The chip is what picks the route: A5 to A13 reach Diags, A14 and newer have Apple's
+        own suite on the phone. An unread chip chooses neither and the card says so.
+        """
+        root = self._paths.get('engine') or ''
+        with self._lock:
+            cached = dict(self._device_details or {})
+        fields = dict(cached.get('fields') or {})
+        chip = cached.get('chip') or ''
+        if not fields:
+            try:
+                read = x.device_details(root)
+                fields = dict(read.get('fields') or {})
+                row = devicetable.by_product(fields.get('product', ''))
+                named = (devicetable.chip_name(row.get('chip', '')) if row else None) or {}
+                chip = named.get('name', '') or ''
+            except Exception as error:  # noqa: BLE001 - the card states the fault per row
+                self._write(str(error)[:200], 'warn')
+        fields['chip'] = chip
+        return benchrecord.card(fields=fields, path=c.DATA / benchrecord.FILENAME,
+                                action=action)
 
     def egypt_open_telephony(self):
         """Open NTRA's «تليفوني» in the default browser. The program never queries it."""

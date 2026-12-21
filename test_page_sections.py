@@ -15,7 +15,7 @@ except ImportError:
 
 VIEWS = ['dashboard', 'device', 'devicefull', 'nand', 'firmware', 'logs', 'recovery', 'ramdisk',
          'arduino', 'purple', 'settings', 'diagnostics', 'panic', 'errors', 'logcheck', 'boot',
-         'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates', 'standard']
+         'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates', 'standard', 'bench']
 
 
 @unittest.skipIf(sync_playwright is None, 'needs a browser')
