@@ -37,13 +37,34 @@ with sync_playwright() as pw:
         p.wait_for_timeout(250)
         p.screenshot(path='/downloads/table-%s.png' % lang)
         p.screenshot(path='/downloads/table-%s-full.png' % lang, full_page=True)
-        print('==', lang, p.evaluate("""()=>{const t=document.querySelector('[data-details-body] .dtable');
+        print('==', lang, p.evaluate("""()=>{const rtl=document.documentElement.dir==='rtl';
+          const t=document.querySelector('[data-details-body] .dtable');
+          const panel=document.querySelector('[data-details-panel]');
+          const main=document.querySelector('.main');
+          const pr=panel.getBoundingClientRect(), mr=main.getBoundingClientRect();
+          const row=t.querySelector('tbody tr');
+          const th=row.querySelector('th').getBoundingClientRect();
+          const v=row.querySelector('.dtable-v');
+          const bd=v.querySelector('bdi').getBoundingClientRect();
+          const ec=t.querySelector('tr[data-key=ecid]');
+          const textRect=(el)=>{const r=document.createRange();r.selectNodeContents(el);
+            const b=r.getBoundingClientRect();return b;};
+          const dec=textRect(ec.querySelector('.dtable-v bdi'));
+          const hexEl=ec.querySelector('.dtable-extra');
+          const hex=hexEl?textRect(hexEl):null;
+          const copy=row.querySelector('.dtable-copy');
           const groups=t.querySelectorAll('.dtable-group');
           const mono=t.querySelectorAll('.dtable-v.mono').length;
           const dashes=Array.from(t.querySelectorAll('.dtable-v')).filter(v=>v.textContent.trim()==='—').length;
           const sentences=Array.from(t.querySelectorAll('.dtable-v')).filter(v=>/في هذا الوضع|в этом режиме/.test(v.textContent)).length;
+          const startOf=(r)=>Math.round(rtl?r.right:r.left);
           return {groups:groups.length, rows:t.querySelectorAll('tbody tr').length, mono, dashes, sentences,
                   width:Math.round(t.getBoundingClientRect().width),
-                  scroll:document.querySelector('[data-details-body]').scrollWidth>document.querySelector('[data-details-body]').clientWidth+1}}"""))
+                  scroll:document.querySelector('[data-details-body]').scrollWidth>document.querySelector('[data-details-body]').clientWidth+1,
+                  panelW:Math.round(pr.width), mainW:Math.round(mr.width),
+                  panelFills:Math.round(pr.width)>=Math.round(mr.width-46)-2,
+                  labelToValue:Math.abs(startOf(bd)-(rtl?th.right:th.left)),
+                  ecidLinesAligned:hex?Math.abs(startOf(hex)-startOf(dec)):null,
+                  copyAfterValue:copy?Math.abs(startOf(copy.getBoundingClientRect())-startOf(bd))<220:null}}"""))
         ctx.close()
     b.close()

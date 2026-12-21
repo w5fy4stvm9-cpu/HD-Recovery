@@ -126,7 +126,7 @@ class DeviceTable(unittest.TestCase):
                 ctx, p = self.page(language, fields)
                 try:
                     value = p.evaluate("()=>document.querySelector('[data-details-body] "
-                                       "tr[data-key=password_protected] .dtable-v').textContent")
+                                       "tr[data-key=password_protected] .dtable-v bdi').textContent")
                 finally:
                     ctx.close()
                 self.assertEqual(value, expected, (language, raw))
@@ -137,7 +137,7 @@ class DeviceTable(unittest.TestCase):
             ctx, p = self.page('ar', fields)
             try:
                 value = p.evaluate("()=>document.querySelector('[data-details-body] "
-                                   "tr[data-key=password_protected] .dtable-v').textContent")
+                                   "tr[data-key=password_protected] .dtable-v bdi').textContent")
             finally:
                 ctx.close()
             self.assertEqual(value, '\u2014', raw)
@@ -170,6 +170,56 @@ class DeviceTable(unittest.TestCase):
         finally:
             ctx.close()
         self.assertEqual(dashes, 0)
+
+    def test_the_panel_takes_the_whole_page_when_it_is_open(self):
+        # It used to sit in the narrow column and leave an empty 250px band down one side, which
+        # reads as a page that failed to lay out rather than as a margin.
+        for language in ('ar', 'en'):
+            ctx, p = self.page(language)
+            try:
+                box = p.evaluate("()=>{const panel=document.querySelector('[data-details-panel]');"
+                                 "const main=document.querySelector('.main');"
+                                 "const pr=panel.getBoundingClientRect(),mr=main.getBoundingClientRect();"
+                                 "const pad=parseFloat(getComputedStyle(main).paddingLeft)"
+                                 "+parseFloat(getComputedStyle(main).paddingRight);"
+                                 "return {panel:Math.round(pr.width), content:Math.round(mr.width-pad)}}")
+            finally:
+                ctx.close()
+            self.assertGreaterEqual(box['panel'], box['content'] - 2, (language, box))
+
+    def test_the_value_starts_next_to_its_label(self):
+        # A label hard right and a value hard left turns every row into a line the eye crosses
+        # the screen to read. The label column is a fixed width and the value begins after it.
+        for language in ('ar', 'en'):
+            ctx, p = self.page(language)
+            try:
+                gap = p.evaluate("()=>{const rtl=document.documentElement.dir==='rtl';"
+                                 "const row=document.querySelector('[data-details-body] tbody tr');"
+                                 "const th=row.querySelector('th').getBoundingClientRect();"
+                                 "const b=row.querySelector('.dtable-v bdi').getBoundingClientRect();"
+                                 "const start=r=>rtl?r.right:r.left;"
+                                 "return Math.abs(start(b)-start(th))}")
+            finally:
+                ctx.close()
+            self.assertLessEqual(gap, 240, (language, gap))
+
+    def test_the_second_line_of_ecid_hangs_under_the_first(self):
+        # The decimal and its hex are one value in two spellings: they cannot land on opposite
+        # sides of a wide row, which is what a block-level LTR line did in Arabic.
+        for language in ('ar', 'en'):
+            ctx, p = self.page(language)
+            try:
+                off = p.evaluate("()=>{const rtl=document.documentElement.dir==='rtl';"
+                                 "const ec=document.querySelector('[data-details-body] tr[data-key=ecid]');"
+                                 "const rect=el=>{const r=document.createRange();r.selectNodeContents(el);"
+                                 "return r.getBoundingClientRect()};"
+                                 "const dec=rect(ec.querySelector('.dtable-v bdi'));"
+                                 "const hex=rect(ec.querySelector('.dtable-extra'));"
+                                 "const start=r=>rtl?r.right:r.left;"
+                                 "return Math.abs(start(hex)-start(dec))}")
+            finally:
+                ctx.close()
+            self.assertLessEqual(off, 4, (language, off))
 
     def test_no_raw_literal_reaches_a_cell(self):
         for language in ('ar', 'en'):
