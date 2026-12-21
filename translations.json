@@ -21212,6 +21212,24 @@
       "pt": "Serviço Telephony",
       "vi": "Dịch vụ Telephony"
     },
+    "Движка нет. Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет. Если загрузка не удастся, приложение отдельно спросит о сборке из исходников: это установка MSYS2 и компиляция примерно на час.": {
+      "ru": "Движка нет. Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет. Если загрузка не удастся, приложение отдельно спросит о сборке из исходников: это установка MSYS2 и компиляция примерно на час.",
+      "en": "There is no engine. The app downloads a ready engine and unpacks it into its own folder. Nothing is compiled. Internet is needed. If the download fails, the app asks separately about building from source: that installs MSYS2 and compiles for about an hour.",
+      "zh": "没有引擎。程序会下载现成的引擎并解压到它自己的文件夹，不编译任何东西。需要联网。如果下载失败，程序会另外询问是否从源码构建：那会安装 MSYS2 并编译约一小时。",
+      "ar": "لا يوجد محرّك. سينزّل التطبيق محرّكًا جاهزًا ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء. يلزم الإنترنت. إذا فشل التنزيل، يسأل التطبيق منفصلًا عن البناء من المصدر: ذلك يثبّت MSYS2 ويجمّع نحو ساعة.",
+      "es": "No hay motor. La aplicación descarga un motor listo y lo descomprime en su carpeta. No se compila nada. Hace falta internet. Si la descarga falla, la aplicación pregunta aparte por compilar desde el código: eso instala MSYS2 y compila durante cerca de una hora.",
+      "pt": "Não há motor. A aplicação descarrega um motor pronto e descomprime-o para a sua pasta. Nada é compilado. É necessária internet. Se a descarga falhar, a aplicação pergunta à parte sobre compilar a partir do código: isso instala o MSYS2 e compila durante cerca de uma hora.",
+      "vi": "Chưa có engine. Ứng dụng sẽ tải engine dựng sẵn và giải nén vào thư mục của nó. Không biên dịch gì. Cần internet. Nếu tải thất bại, ứng dụng sẽ hỏi riêng về việc dựng từ mã nguồn: việc đó cài MSYS2 và biên dịch khoảng một giờ."
+    },
+    "Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.": {
+      "ru": "Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.",
+      "en": "Prepare the engine? The app downloads a ready engine and unpacks it into its own folder. Nothing is compiled. Internet is needed.",
+      "zh": "准备引擎？程序会下载现成的引擎并解压到它自己的文件夹，不编译任何东西。需要联网。",
+      "ar": "تهيئة المحرّك؟ سينزّل التطبيق محرّكًا جاهزًا ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء. يلزم الإنترنت.",
+      "es": "¿Preparar el motor? La aplicación descarga un motor listo y lo descomprime en su carpeta. No se compila nada. Hace falta internet.",
+      "pt": "Preparar o motor? A aplicação descarrega um motor pronto e descomprime-o para a sua pasta. Nada é compilado. É necessária internet.",
+      "vi": "Chuẩn bị engine? Ứng dụng sẽ tải engine dựng sẵn và giải nén vào thư mục của nó. Không biên dịch gì. Cần internet."
+    },
     "Строка для клиента": {
       "ru": "Строка для клиента",
       "en": "Line for the customer",

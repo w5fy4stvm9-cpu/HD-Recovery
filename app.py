@@ -481,7 +481,11 @@ class Studio:
                 # Two sentences, one per thing: what will happen, and what it costs. The old
                 # line glued an internet warning and an iPhone line together and read as
                 # though the phone needed the internet.
-                prompt='Подготовить движок? Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет.'
+                # The size is named only when it is known: the same sentence without it is a
+                # catalogue string of its own, because a bracket with nothing in it reads as a fault.
+                prompt=('Подготовить движок? Приложение скачает готовый движок ({size} МБ) и распакует его в свою папку. Ничего не собирается. Нужен интернет.'
+                        if engine_mb() else
+                        'Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.')
             else:
                 prompt='Загрузить оригинальную IPSW? Размер может превышать 10 ГБ.'
             if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt,size=engine_mb())):return {'ok':False}
