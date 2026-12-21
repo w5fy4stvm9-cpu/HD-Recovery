@@ -93,7 +93,10 @@ html[dir=rtl] .nm-table td.nm-part,html[dir=rtl] .nm-table thead th:first-child{
 .iboot-cmds button{font-size:12px;padding:3px 8px}
 .iboot-out{max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin-top:10px}
 .mini-ring{--p:0;width:62px;height:62px;flex:0 0 62px;border-radius:50%;background:conic-gradient(#73efc4 calc(var(--p)*1%),#263b53 0);display:grid;place-items:center;position:relative}.mini-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#172536}.mini-ring span{position:relative;font-size:13px;font-weight:700}.mini-ring small{position:relative;font-size:9px;color:#a0b1c4;display:block;text-align:center}.power-row{display:flex;align-items:center;gap:14px}.power-lines{min-width:0;flex:1}.power-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#aec5e0;padding:3px 0}.power-line b{color:#d7eaff;font-weight:600;text-align:end;overflow-wrap:anywhere;min-width:0}
-@media(max-width:1180px){.power-line{flex-direction:column;align-items:flex-start;gap:1px}.power-line b{text-align:start}}.verdict{margin:0 0 12px;padding:11px 12px;border:1px solid #527b795e;border-radius:11px;background:linear-gradient(115deg,#183b425e,#233244);font-size:13px;line-height:1.55}.verdict .v-act{margin-top:6px}
+.power-line{flex-direction:column;align-items:stretch;gap:1px}
+.power-line span{min-width:0;overflow-wrap:anywhere}
+.power-line b{flex:0 1 auto;text-align:start;min-width:0}
+@media(max-width:1180px){.power-line{flex-direction:column;align-items:stretch;gap:1px}.power-line b{text-align:start}}.verdict{margin:0 0 12px;padding:11px 12px;border:1px solid #527b795e;border-radius:11px;background:linear-gradient(115deg,#183b425e,#233244);font-size:13px;line-height:1.55}.verdict .v-act{margin-top:6px}
 .verdict .v-ev{margin-top:6px;font:11px/1.5 Consolas,monospace;color:#b2c3d7;word-break:break-word;overflow-wrap:anywhere}.device-facts{margin-top:12px;display:grid;gap:6px;border-top:1px solid #2b415a;padding-top:10px}
 .fact{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px}
 .fact-k{color:#aec5e0}
@@ -4015,8 +4018,8 @@ function renderPower(s){
   const batt=f.battery?f.battery+'%':na;
   // Each row says what it has. A number the phone did not report is named in its own row,
   // not turned into one sentence that covers the whole battery.
-  const cycles=got(bat.cycle_count)?String(bat.cycle_count):nandTextV('k_why_no_cycles');
-  const ratio=got(bat.capacity_ratio)?bat.capacity_ratio+'%':nandTextV('k_why_no_ratio');
+  const cycles=got(bat.cycle_count)?String(bat.cycle_count):'—';
+  const ratio=got(bat.capacity_ratio)?bat.capacity_ratio+'%':'—';
   // A number the phone did not report says exactly that in its own row: one sentence covering
   // the whole battery is what made this card look like a mode problem instead of a reading.
   const notReported=T('Телефон не сообщил');
@@ -4026,12 +4029,18 @@ function renderPower(s){
     :(got(bat.temperature)?bat.temperature+' ('+nandTextV('k_raw_unit')+')':notReported);
   const missing=(bat.missing||[]).map(m=>nandTextV('k_m_'+m)).filter(Boolean);
   const why=missing.length?T('Телефон не сообщил: {list}.').split('{list}').join(missing.join(', ')):'';
-  const lines=[[T('Заряд'),batt],[nandTextV('k_capacity_ratio'),ratio],[T('Циклы заряда'),cycles]];
+  // A value cell carries a value or a dash. Why the number is absent is a sentence, and a
+  // sentence goes where the details are, not into the cell the technician reads a number in.
+  const reasons=[];
+  if(!got(bat.capacity_ratio))reasons.push(nandTextV('k_why_no_ratio'));
+  if(!got(bat.cycle_count))reasons.push(nandTextV('k_why_no_cycles'));
+  if(why)reasons.push(why);
+  const lines=[[nandTextV('k_capacity_ratio'),ratio],[T('Циклы заряда'),cycles]];
   const extra=lines.concat([[nandTextV('k_design_capacity'),design],[nandTextV('k_full_capacity'),full],
     [T('Температура'),temp]]);
   if(got(bat.voltage))extra.push([nandTextV('k_voltage'),bat.voltage+' mV']);
   if(got(bat.amperage))extra.push([nandTextV('k_amperage'),bat.amperage+' mA']);
-  if(why)extra.push([T('Не прочитано'),why]);
+  if(reasons.length)extra.push([T('Не прочитано'),reasons.join(' ')]);
   host.append(powerCard(T('Аккумулятор'), f.battery?Number(f.battery):null, T('Заряд'), lines, extra));
   const total=Number(f.storage_total),free=Number(f.storage_free),spare=Number(f.storage_reclaimable);
   const pct=(total>0&&free>=0)?(free*100/total):null;
@@ -4040,7 +4049,7 @@ function renderPower(s){
   // which is what the difference between the two numbers is.
   const storageExtra=(spare>free)?[[T('Освобождаемое место'),fmtGB(spare-free)||na]]:[];
   host.append(powerCard(T('Хранилище'), pct, T('Свободно'),
-    [[T('Свободно'),fmtGB(free)||na],[T('Общее'),fmtGB(total)||na]],storageExtra));
+    [[T('Общее'),fmtGB(total)||na]],storageExtra));
 }
 
 function renderPanicFormat(box,r){
