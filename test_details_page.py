@@ -407,7 +407,7 @@ class ThePreIntakeStrip(unittest.TestCase):
             cell = self.cell(self.strip(egypt={'status': status, 'saved': True}), 'imei')
             self.assertEqual(cell['word'], word, status)
             self.assertEqual(cell['tone'], tone, status)
-            self.assertIn('Программа его не проверяла', cell['line'], status)
+            self.assertIn('Он не прочитан с телефона', cell['line'], status)
 
     def test_no_record_is_said_rather_than_guessed(self):
         cell = self.cell(self.strip(egypt={'status': '', 'saved': True}), 'imei')

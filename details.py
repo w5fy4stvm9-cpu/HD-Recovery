@@ -257,13 +257,13 @@ def pre_intake(mdm=None, egypt=None):
                            'линию отключают.', {}, 'egypt')
     elif status == 'registered':
         imei = _strip_cell('imei', STRIP_IMEI, 'Зарегистрирован', 'good',
-                           'Ты поставил этот статус сам. Программа его не проверяла.', {}, 'egypt')
+                           'Ты поставил этот статус сам. Он не прочитан с телефона.', {}, 'egypt')
     elif status == 'unregistered':
         imei = _strip_cell('imei', STRIP_IMEI, 'Не зарегистрирован', 'bad',
-                           'Ты поставил этот статус сам. Программа его не проверяла.', {}, 'egypt')
+                           'Ты поставил этот статус сам. Он не прочитан с телефона.', {}, 'egypt')
     elif status == 'unchecked':
         imei = _strip_cell('imei', STRIP_IMEI, 'Не проверялся', 'idle',
-                           'Ты поставил этот статус сам. Программа его не проверяла.', {}, 'egypt')
+                           'Ты поставил этот статус сам. Он не прочитан с телефона.', {}, 'egypt')
     else:
         imei = _strip_cell('imei', STRIP_IMEI, STRIP_UNRECORDED, 'idle',
                            'Статус не записан: ты его ещё не ставил, а программа его не '

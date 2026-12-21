@@ -108,7 +108,7 @@ class Status(Store):
     def test_the_note_says_he_typed_it_and_the_program_did_not_check(self):
         card = self.card(action='unregistered')
         self.assertEqual(row(card, 'status')['note'],
-                         'Ты поставил этот статус сам. Программа его не проверяла.')
+                         'Ты поставил этот статус сам. Он не прочитан с телефона.')
         self.assertEqual(row(card, 'status_at')['value'], '2026-12-19 22:40')
 
     def test_an_unknown_status_is_refused_rather_than_stored(self):

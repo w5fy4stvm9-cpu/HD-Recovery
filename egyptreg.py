@@ -239,7 +239,7 @@ def card(fields=None, model='', path=None, now=None, action=None):
                              note='Ты поставил его до замены номера.' if status_at else ''))
     elif status:
         rows.append(_row('status', 'Статус регистрации', STATUS_LABELS[status],
-                         note='Ты поставил этот статус сам. Программа его не проверяла.',
+                         note='Ты поставил этот статус сам. Он не прочитан с телефона.',
                          copy=False, translate=True))
     else:
         rows.append(_refused('status', 'Статус регистрации', 'no_status'))

@@ -13211,14 +13211,6 @@
       "pt": "Livre: {free} de {total}",
       "vi": "Còn trống: {free} trên {total}"
     },
-    "Программа проверяет то, что телефон сообщает сам. Проверка, которая не может выполниться, говорит об этом на своём месте.": {
-      "en": "The program checks what the phone reports about itself. A check that cannot run says so in its own place.",
-      "zh": "程序检查手机自身上报的内容。无法执行的检查会在其位置说明原因。",
-      "ar": "يفحص البرنامج ما يبلّغ عنه الهاتف نفسه. والفحص الذي لا يمكن تنفيذه يقول ذلك في موضعه.",
-      "es": "El programa comprueba lo que el teléfono informa de sí mismo. Una comprobación que no puede ejecutarse lo dice en su sitio.",
-      "pt": "O programa verifica o que o telefone informa sobre si próprio. Uma verificação que não pode correr di-lo no seu lugar.",
-      "vi": "Chương trình kiểm tra những gì điện thoại tự báo. Kiểm tra không chạy được sẽ nói rõ tại chỗ của nó."
-    },
     "Последнее чтение не удалось обновить, показаны прежние значения: {message}": {
       "en": "The last read could not be refreshed; the previous values are shown: {message}",
       "zh": "上次读取未能刷新，显示的是此前数值：{message}",
@@ -20907,15 +20899,6 @@
       "vi": "Không lưu được bản ghi: {error}.",
       "ru": "Запись не удалось сохранить: {error}."
     },
-    "Ты поставил этот статус сам. Программа его не проверяла.": {
-      "ru": "Ты поставил этот статус сам. Программа его не проверяла.",
-      "en": "You set this status yourself. The program did not check it.",
-      "zh": "该状态由你本人设置。程序没有核查过。",
-      "ar": "أنت وضعت هذه الحالة بنفسك، والبرنامج لم يستعلم عنها.",
-      "es": "Pusiste este estado tú mismo. El programa no lo ha comprobado.",
-      "pt": "Definiste este estado tu próprio. O programa não o verificou.",
-      "vi": "Bạn tự đặt trạng thái này. Chương trình không kiểm tra nó."
-    },
     "Ты поставил его до замены номера.": {
       "ru": "Ты поставил его до замены номера.",
       "en": "You set it before the number changed.",
@@ -22569,6 +22552,24 @@
       "es": "Activar el puerto serie en el cable UART: boot-args usbserial=enable (se escribe en la NVRAM del teléfono y se conserva tras reiniciar)",
       "pt": "Ativar a porta série no cabo UART: boot-args usbserial=enable (gravado na NVRAM do telefone e mantido após reiniciar)",
       "vi": "Bật cổng nối tiếp trên cáp UART: boot-args usbserial=enable (ghi vào NVRAM của điện thoại và giữ lại sau khi khởi động lại)"
+    },
+    "Здесь то, что телефон сообщает о себе сам.": {
+      "ru": "Здесь то, что телефон сообщает о себе сам.",
+      "en": "Here is what the phone reports about itself.",
+      "zh": "这里是手机自己报告的内容。",
+      "ar": "ما هنا هو ما يبلّغ عنه الهاتف نفسه.",
+      "es": "Aquí está lo que el teléfono informa sobre sí mismo.",
+      "pt": "Aqui está o que o telefone informa sobre si mesmo.",
+      "vi": "Đây là những gì điện thoại tự báo cáo."
+    },
+    "Ты поставил этот статус сам. Он не прочитан с телефона.": {
+      "ru": "Ты поставил этот статус сам. Он не прочитан с телефона.",
+      "en": "You set this status yourself. It was not read from the phone.",
+      "zh": "此状态是你自己设置的，并非从手机读取。",
+      "ar": "أنت وضعت هذه الحالة بنفسك. لم تُقرأ من الهاتف.",
+      "es": "Este estado lo pusiste tú. No se leyó del teléfono.",
+      "pt": "Este estado foi posto por você. Não foi lido do telefone.",
+      "vi": "Bạn tự đặt trạng thái này. Nó không được đọc từ điện thoại."
     }
   }
 }
