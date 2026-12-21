@@ -11569,12 +11569,13 @@
       "vi": "Phạm vi"
     },
     "Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.": {
-      "en": "Prepare the engine? The program downloads a ready engine and unpacks it into its own folder. Nothing is compiled. Internet is needed.",
-      "zh": "准备引擎？程序会下载已准备好的引擎并解压到自己的文件夹。不会编译任何内容。需要联网。",
-      "ar": "تهيئة المحرّك؟ سينزّل البرنامج محرّكًا جاهزًا ويفكّ ضغطه في مجلّده الخاص. لا يُبنى أي شيء. يلزم اتصال بالإنترنت.",
-      "es": "¿Preparar el motor? El programa descarga un motor ya preparado y lo descomprime en su propia carpeta. No se compila nada. Se necesita internet.",
-      "pt": "Preparar o motor? O programa transfere um motor já preparado e descomprime-o na sua própria pasta. Nada é compilado. É necessária internet.",
-      "vi": "Chuẩn bị bộ máy? Chương trình sẽ tải bộ máy đã chuẩn bị sẵn và giải nén vào thư mục riêng. Không biên dịch gì. Cần internet."
+      "ru": "Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.",
+      "en": "Prepare the engine? The app downloads a ready engine and unpacks it into its own folder. Nothing is compiled. Internet is needed.",
+      "zh": "准备引擎？程序会下载现成的引擎并解压到它自己的文件夹，不编译任何东西。需要联网。",
+      "ar": "تهيئة المحرّك؟ سينزّل التطبيق محرّكًا جاهزًا ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء. يلزم الإنترنت.",
+      "es": "¿Preparar el motor? La aplicación descarga un motor listo y lo descomprime en su carpeta. No se compila nada. Hace falta internet.",
+      "pt": "Preparar o motor? A aplicação descarrega um motor pronto e descomprime-o para a sua pasta. Nada é compilado. É necessária internet.",
+      "vi": "Chuẩn bị engine? Ứng dụng sẽ tải engine dựng sẵn và giải nén vào thư mục của nó. Không biên dịch gì. Cần internet."
     },
     "Не настроен репозиторий выпусков.": {
       "en": "No release repository is configured.",
@@ -21221,15 +21222,6 @@
       "pt": "Não há motor. A aplicação descarrega um motor pronto e descomprime-o para a sua pasta. Nada é compilado. É necessária internet. Se a descarga falhar, a aplicação pergunta à parte sobre compilar a partir do código: isso instala o MSYS2 e compila durante cerca de uma hora.",
       "vi": "Chưa có engine. Ứng dụng sẽ tải engine dựng sẵn và giải nén vào thư mục của nó. Không biên dịch gì. Cần internet. Nếu tải thất bại, ứng dụng sẽ hỏi riêng về việc dựng từ mã nguồn: việc đó cài MSYS2 và biên dịch khoảng một giờ."
     },
-    "Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.": {
-      "ru": "Подготовить движок? Приложение скачает готовый движок и распакует его в свою папку. Ничего не собирается. Нужен интернет.",
-      "en": "Prepare the engine? The app downloads a ready engine and unpacks it into its own folder. Nothing is compiled. Internet is needed.",
-      "zh": "准备引擎？程序会下载现成的引擎并解压到它自己的文件夹，不编译任何东西。需要联网。",
-      "ar": "تهيئة المحرّك؟ سينزّل التطبيق محرّكًا جاهزًا ويفكّ ضغطه في مجلده. لا يُجمَّع أي شيء. يلزم الإنترنت.",
-      "es": "¿Preparar el motor? La aplicación descarga un motor listo y lo descomprime en su carpeta. No se compila nada. Hace falta internet.",
-      "pt": "Preparar o motor? A aplicação descarrega um motor pronto e descomprime-o para a sua pasta. Nada é compilado. É necessária internet.",
-      "vi": "Chuẩn bị engine? Ứng dụng sẽ tải engine dựng sẵn và giải nén vào thư mục của nó. Không biên dịch gì. Cần internet."
-    },
     "Телефон в DFU.": {
       "ru": "Телефон в DFU.",
       "en": "The phone in DFU.",
@@ -21553,15 +21545,6 @@
       "es": "Archivos que no nombraron una placa: {names}",
       "pt": "Arquivos que não nomearam uma placa: {names}",
       "vi": "Tệp không nêu tên bo mạch: {names}"
-    },
-    "boot-args usbserial=enable (меняет NVRAM)": {
-      "ru": "boot-args usbserial=enable (меняет NVRAM)",
-      "en": "boot-args usbserial=enable (changes NVRAM)",
-      "zh": "boot-args usbserial=enable（会修改 NVRAM）",
-      "ar": "boot-args usbserial=enable (يغيّر NVRAM)",
-      "es": "boot-args usbserial=enable (cambia la NVRAM)",
-      "pt": "boot-args usbserial=enable (altera a NVRAM)",
-      "vi": "boot-args usbserial=enable (thay đổi NVRAM)"
     },
     "Начать загрузку": {
       "ru": "Начать загрузку",
@@ -22175,15 +22158,6 @@
       "pt": "Dispositivo {device}: a placa não está na tabela, por isso não há nada a escolher.",
       "vi": "Thiết bị {device}: bo mạch của nó không có trong bảng nên không có gì để chọn."
     },
-    "Разрешить подмену Diags (помечается на строке)": {
-      "ru": "Разрешить подмену Diags (помечается на строке)",
-      "en": "Allow a borrowed Diags image (marked on the row)",
-      "zh": "允许借用 Diags 镜像（行上标注）",
-      "ar": "السماح باستعارة صورة Diags (يُعلَّم على السطر)",
-      "es": "Permitir un Diags prestado (se marca en la fila)",
-      "pt": "Permitir um Diags emprestado (marcado na linha)",
-      "vi": "Cho phép mượn ảnh Diags (ghi trên dòng)"
-    },
     "diag от {source}": {
       "ru": "diag от {source}",
       "en": "diag from {source}",
@@ -22568,6 +22542,24 @@
       "es": "estado de los paquetes payload",
       "pt": "estado dos pacotes payload",
       "vi": "trạng thái các gói payload"
+    },
+    "boot-args usbserial=enable (пишется в NVRAM телефона и остаётся после перезагрузки)": {
+      "ru": "boot-args usbserial=enable (пишется в NVRAM телефона и остаётся после перезагрузки)",
+      "en": "boot-args usbserial=enable (written to the phone's NVRAM and kept after a restart)",
+      "zh": "boot-args usbserial=enable（写入手机的 NVRAM，重启后保留）",
+      "ar": "boot-args usbserial=enable (بيتكتب في NVRAM التليفون ويفضل بعد إعادة التشغيل)",
+      "es": "boot-args usbserial=enable (se escribe en la NVRAM del teléfono y se conserva tras reiniciar)",
+      "pt": "boot-args usbserial=enable (gravado na NVRAM do telefone e mantido após reiniciar)",
+      "vi": "boot-args usbserial=enable (ghi vào NVRAM của điện thoại và giữ lại sau khi khởi động lại)"
+    },
+    "Разрешить брать образ Diags у другой платы (строка этой платы получает предупреждение)": {
+      "ru": "Разрешить брать образ Diags у другой платы (строка этой платы получает предупреждение)",
+      "en": "Allow a Diags image from another board (its row carries a warning)",
+      "zh": "允许使用另一块主板的 Diags 镜像（该主板所在行显示警告）",
+      "ar": "السماح باستعارة صورة Diags من بوردة تانية (سطر البوردة بياخد تحذير)",
+      "es": "Permitir un Diags de otra placa (su fila muestra un aviso)",
+      "pt": "Permitir um Diags de outra placa (a linha dessa placa mostra um aviso)",
+      "vi": "Cho phép lấy ảnh Diags từ bo mạch khác (dòng của bo mạch đó có cảnh báo)"
     }
   }
 }
