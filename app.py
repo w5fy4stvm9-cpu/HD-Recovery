@@ -974,9 +974,10 @@ class Studio:
             elif name in ('enter_recovery','exit_recovery','restart'):
                 try:result=x.change_mode(root,name)
                 except ValueError as error:
-                    # The card's button reports on the card, so the refusal is kept as the
-                    # answer there as well as written to the console.
-                    if name!='enter_recovery':raise
+                    # The card's buttons report on the card, so the refusal is kept as the
+                    # answer there as well as written to the console. A phone that stayed in
+                    # Recovery after a failed exit has to say so where the button is.
+                    if name not in ('enter_recovery','exit_recovery'):raise
                     self._write(str(error),'warn');result={'error':str(error)}
             elif name in ('copy_panics','panic_pull'):
                 # panic_pull is the card's one button: our own folder, no dialog in the way.
