@@ -19869,7 +19869,7 @@
       "ru": "U — чтение по каналу: телефон подключён и разблокирован. M — проверка идёт на телефоне, и её оценивает человек. D — нужен сервис разработчика.",
       "en": "U — a read over the link: the phone is paired and unlocked. M — the test runs on the phone and a person judges it. D — needs the developer service.",
       "zh": "U — 通过连接读取：手机已配对并解锁。M — 检测在手机上运行，由人判断。D — 需要开发者服务。",
-      "ar": "U — قراية على الوصلة: التليفون متوصل ومفتوح. M — الاختبار بيتم على التليفون وواحد بيحكم عليه. D — محتاج خدمة المطوّر.",
+      "ar": "U — قراءة على الوصلة: الهاتف موصول ومفتوح. M — الاختبار يُنفَّذ على الهاتف ويحكم عليه إنسان. D — يحتاج خدمة المطوّر.",
       "es": "U — lectura por el enlace: el teléfono está emparejado y desbloqueado. M — la prueba se ejecuta en el teléfono y la juzga una persona. D — necesita el servicio de desarrollador.",
       "pt": "U — leitura pelo link: o telefone está emparelhado e desbloqueado. M — o teste corre no telefone e uma pessoa avalia. D — precisa do serviço de desenvolvedor.",
       "vi": "U — đọc qua kết nối: điện thoại đã ghép đôi và mở khoá. M — bài kiểm tra chạy trên điện thoại và do người đánh giá. D — cần dịch vụ nhà phát triển."
@@ -20649,7 +20649,7 @@
     "Проверку делает человек": {
       "en": "A person does the check",
       "zh": "由人来核查",
-      "ar": "الفحص بيد واحدة، لا بالبرنامج",
+      "ar": "الفحص بيد الإنسان، لا البرنامج",
       "es": "La comprobación la hace una persona",
       "pt": "A verificação é feita por uma pessoa",
       "vi": "Việc kiểm tra do người làm",
@@ -20775,7 +20775,7 @@
     "IMEI изменился на том же серийном номере": {
       "en": "The IMEI changed on the same serial number",
       "zh": "同一序列号下的 IMEI 变了",
-      "ar": "الـIMEI اتغيّر على نفس السيريال",
+      "ar": "تغيّر الـIMEI على السيريال نفسه",
       "es": "El IMEI cambió en el mismo número de serie",
       "pt": "O IMEI mudou no mesmo número de série",
       "vi": "IMEI đã thay đổi trên cùng số sê-ri",
@@ -20784,7 +20784,7 @@
     "Так выглядит замена платы: новый модем приносит новый IMEI, а серийный номер остаётся прежним.": {
       "en": "This is what a board replacement looks like: a new modem brings a new IMEI while the serial number stays the same.",
       "zh": "这就是换主板的样子：新基带带来新的 IMEI，而序列号保持不变。",
-      "ar": "ده شكل تبديل البوردة: مودم جديد بيجيب IMEI جديد، والسيريال بيفضل زي ما هو.",
+      "ar": "هكذا يبدو تبديل البوردة: مودم جديد يجلب IMEI جديدًا، والسيريال يبقى كما هو.",
       "es": "Así se ve un cambio de placa: un módem nuevo trae un IMEI nuevo y el número de serie no cambia.",
       "pt": "É assim que se vê uma troca de placa: um modem novo traz um IMEI novo e o número de série fica igual.",
       "vi": "Đây là dấu hiệu của việc thay bo mạch: modem mới mang IMEI mới còn số sê-ri giữ nguyên.",
@@ -20820,7 +20820,7 @@
     "После этого статус снова «Не проверялся»: прежний ответ был про старый номер.": {
       "en": "After this the status is «Not checked» again: the earlier answer was about the old number.",
       "zh": "之后状态会回到“未核查”：之前的答案是针对旧号码的。",
-      "ar": "بعد كده الحالة هترجع «لم يُفحص»: اللي كان محفوظ كان عن الرقم القديم.",
+      "ar": "بعد ذلك تعود الحالة «لم يُفحص»: المحفوظ كان عن الرقم القديم.",
       "es": "Después de esto el estado vuelve a «Sin comprobar»: la respuesta anterior era del número viejo.",
       "pt": "Depois disto o estado volta a «Não verificado»: a resposta anterior era do número antigo.",
       "vi": "Sau đó trạng thái quay lại «Chưa kiểm tra»: câu trả lời trước là về số cũ.",
@@ -20829,7 +20829,7 @@
     "Записи по этому серийному номеру не было: она появилась сейчас, с этими IMEI.": {
       "en": "There was no record for this serial number: it appeared now, with these IMEIs.",
       "zh": "此前没有这个序列号的记录：刚刚以这两个 IMEI 建立。",
-      "ar": "ما كانش فيه سجل للسيريال ده: اتكتب دلوقتي بالـIMEI اللي فوق.",
+      "ar": "لم يكن هناك سجل لهذا السيريال: كُتب الآن بالـIMEI أعلاه.",
       "es": "No había registro de este número de serie: acaba de crearse, con estos IMEI.",
       "pt": "Não havia registo deste número de série: apareceu agora, com estes IMEI.",
       "vi": "Chưa có bản ghi cho số sê-ri này: nó vừa được tạo, với các IMEI này.",
@@ -20847,7 +20847,7 @@
     "Пока новый IMEI не подтверждён, статус поставить нельзя.": {
       "en": "The status cannot be set until the new IMEI is confirmed.",
       "zh": "在新 IMEI 确认之前，不能设置状态。",
-      "ar": "ما ينفعش تحط حالة قبل ما تعتمد الرقم الجديد.",
+      "ar": "لا يمكن وضع حالة قبل اعتماد الرقم الجديد.",
       "es": "No se puede poner el estado hasta confirmar el IMEI nuevo.",
       "pt": "Não é possível definir o estado enquanto o novo IMEI não for confirmado.",
       "vi": "Chưa thể đặt trạng thái cho đến khi xác nhận IMEI mới.",
@@ -20856,7 +20856,7 @@
     "Запись хранится на этом компьютере, по серийному номеру.": {
       "en": "The record is kept on this computer, keyed by serial number.",
       "zh": "记录保存在这台电脑上，按序列号对应。",
-      "ar": "السجل محفوظ على الكمبيوتر ده، بالسيريال.",
+      "ar": "السجل محفوظ على هذا الحاسوب، بالسيريال.",
       "es": "El registro se guarda en este ordenador, por número de serie.",
       "pt": "O registo fica neste computador, pelo número de série.",
       "vi": "Bản ghi được lưu trên máy tính này, theo số sê-ri.",
@@ -20865,7 +20865,7 @@
     "Страница открывается в браузере. Программа не запрашивает статус: у Telephony нет открытого API, и выдавать догадку за проверку она не будет.": {
       "en": "The page opens in the browser. The program does not query the status: Telephony has no public API, and it will not pass a guess off as a check.",
       "zh": "页面在浏览器中打开。程序不查询状态：Telephony 没有公开 API，也不会把猜测当成核查。",
-      "ar": "الصفحة بتتفتح في المتصفح. البرنامج ما بيستعلمش عن الحالة: تليفوني مالهاش API متاح، ومش هيعرض تخمين على إنه فحص.",
+      "ar": "تُفتح الصفحة في المتصفح. البرنامج لا يستعلم عن الحالة: تليفوني ليس لها API متاح، ولن يعرض تخمينًا على أنه فحص.",
       "es": "La página se abre en el navegador. El programa no consulta el estado: Telephony no tiene API pública, y no va a presentar una suposición como comprobación.",
       "pt": "A página abre no navegador. O programa não consulta o estado: a Telephony não tem API pública, e não vai apresentar um palpite como verificação.",
       "vi": "Trang mở trong trình duyệt. Chương trình không truy vấn trạng thái: Telephony không có API công khai, và sẽ không đưa phỏng đoán ra như một lần kiểm tra.",
@@ -20874,7 +20874,7 @@
     "Сравнение идёт по серийному номеру. Если новая плата принесла и новый серийный номер, записи здесь нет, и карточка так и скажет.": {
       "en": "The comparison goes by serial number. If the new board also brought a new serial number, there is no record here, and the card says so.",
       "zh": "比较是按序列号进行的。如果新主板连序列号也换了，这里就没有记录，卡片会直说。",
-      "ar": "المقارنة بالسيريال. لو البوردة الجديدة جابت سيريال جديد كمان، مفيش سجل هنا، والكارت هيقول كده.",
+      "ar": "المقارنة بالسيريال. إذا جاءت البوردة الجديدة بسيريال جديد أيضًا، فلا سجل هنا، والكارت يقول ذلك.",
       "es": "La comparación va por número de serie. Si la placa nueva también trajo un número de serie nuevo, aquí no hay registro, y la tarjeta lo dice.",
       "pt": "A comparação é pelo número de série. Se a placa nova também trouxe um número de série novo, aqui não há registo, e o cartão diz isso.",
       "vi": "So sánh dựa trên số sê-ri. Nếu bo mạch mới mang cả số sê-ri mới, ở đây không có bản ghi, và thẻ sẽ nói rõ.",
@@ -20929,7 +20929,7 @@
       "ru": "IMEI не менялся с последней записи.",
       "en": "The IMEI has not changed since the last record.",
       "zh": "自上次记录以来 IMEI 没有变化。",
-      "ar": "الـIMEI ما اتغيّرش من آخر تسجيل.",
+      "ar": "لم يتغيّر الـIMEI من آخر تسجيل.",
       "es": "El IMEI no ha cambiado desde el último registro.",
       "pt": "O IMEI não mudou desde o último registo.",
       "vi": "IMEI không đổi kể từ lần ghi cuối."
@@ -21046,7 +21046,7 @@
       "ru": "TelephonyCapability: телефон поддерживает сотовую связь. Это не значит, что сим-карта активна.",
       "en": "TelephonyCapability: the phone supports a cellular radio. It does not mean the SIM is active.",
       "zh": "TelephonyCapability：手机支持蜂窝通信。这不代表 SIM 卡已激活。",
-      "ar": "TelephonyCapability: التليفون بيدعم الاتصال الخلوي. ده مش معناه إن السيم مفعّلة.",
+      "ar": "TelephonyCapability: الهاتف يدعم الاتصال الخلوي. هذا لا يعني أن السيم مفعّلة.",
       "es": "TelephonyCapability: el teléfono admite telefonía móvil. No significa que la SIM esté activa.",
       "pt": "TelephonyCapability: o telefone suporta telefonia móvel. Não significa que o SIM esteja ativo.",
       "vi": "TelephonyCapability: điện thoại hỗ trợ mạng di động. Không có nghĩa là SIM đã hoạt động."
