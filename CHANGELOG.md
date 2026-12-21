@@ -24,6 +24,8 @@ The row he selected stays readable.
 - Fixed: a boolean on the details card was printed as the phone's own `true`/`false` in every language. It is a word in the reader's language now, and a boolean the phone did not answer is a dash rather than an invented No. The same pass keeps a None, a null or an empty list off the card, and prints the activation constant as a word instead of `Activated`.
 - New: a third theme, Violet, taken from the two dashboard screenshots he sent. Page `#0B1121`, card `#191F2F`, line `#333A55`, accent `#FF5C9E`, and the violet-to-pink primary gradient `#6C13FB` to `#FE357B`. The theme button cycles light, dark and violet; light and dark are unchanged.
 
+- Fixed: a page that painted nothing. The shared render function read its values with no guard - `s.paths.ipsw`, `s.lines.forEach` and two dozen more - so one missing value threw and every panel painted after that line stayed empty. The pages were always there; a hole in the state stopped them. Each value now arrives as an empty shape, each renderer is called on its own so one failure cannot take the rest, and a renderer that still throws writes its name and its error to the log, which is the only place a windowed build can say it.
+
 ## 1.23.15 - December 20, 2026
 
 The window draws its page from a file, and says so when it cannot.
