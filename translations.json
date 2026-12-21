@@ -784,15 +784,6 @@
       "pt": "Somente atualização",
       "vi": "Chỉ cập nhật"
     },
-    "Update-only workflow": {
-      "en": "Update-only workflow",
-      "zh": "仅更新模式",
-      "ar": "وضع التحديث فقط",
-      "ru": "Только обновление",
-      "es": "Flujo solo de actualización",
-      "pt": "Fluxo somente atualização",
-      "vi": "Quy trình chỉ cập nhật"
-    },
     "WORKSPACE": {
       "en": "WORKSPACE",
       "zh": "工作区",

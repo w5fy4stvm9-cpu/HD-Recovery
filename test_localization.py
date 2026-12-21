@@ -257,7 +257,7 @@ class TestCatalog(unittest.TestCase):
     def test_the_russian_interface_is_not_english(self):
         """A chrome label written in Latin needs its own Russian value; the key alone is English."""
         chrome = ('WORKSPACE', 'Smart Diagnostics', 'Panic Analyzer', 'Device Toolbox',
-                  'Firmware Center', 'LOCAL / UPDATE', 'Update-only workflow')
+                  'Firmware Center', 'LOCAL / UPDATE')
         for key in chrome:
             values = CATALOG['strings'][key]
             self.assertTrue(str(values.get('ru', '')).strip(), f'{key} has no Russian value')
