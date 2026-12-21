@@ -22724,15 +22724,6 @@
       "vi": "Chưa chọn đường: chưa đọc được thế hệ chip",
       "ru": "Маршрут не выбран: поколение чипа не прочитано"
     },
-    "Войти в Diags из страницы Purple: телефон должен быть в DFU, а образ Diags — в папке.": {
-      "en": "Enter Diags from the Purple page: the phone must be in DFU and the Diags image must be in the folder.",
-      "zh": "从 Purple 页面进入 Diags：手机必须在 DFU，Diags 镜像必须在文件夹里。",
-      "ar": "الدخول إلى Diags من صفحة Purple: يجب أن يكون الهاتف في وضع DFU، وصورة Diags في المجلد.",
-      "es": "Entrar en Diags desde la página Purple: el teléfono debe estar en DFU y la imagen de Diags en la carpeta.",
-      "pt": "Entrar em Diags a partir da página Purple: o telefone tem de estar em DFU e a imagem Diags na pasta.",
-      "vi": "Vào Diags từ trang Purple: điện thoại phải ở DFU và ảnh Diags phải nằm trong thư mục.",
-      "ru": "Войти в Diags из страницы Purple: телефон должен быть в DFU, а образ Diags — в папке."
-    },
     "Face ID в Diags не проверяется: его проверяет мастер.": {
       "en": "Diags does not test Face ID: the technician tests it.",
       "zh": "Diags 不测试 Face ID：由技师测试。",
@@ -22832,15 +22823,6 @@
       "vi": "Chạy bài kiểm tra trên màn hình điện thoại: công cụ kiểm tra màn hình, cảm ứng, camera, cảm biến Face ID, âm thanh và các nút.",
       "ru": "Пройдите тесты на экране телефона: диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки."
     },
-    "Прогнать тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог.": {
-      "en": "Run the tests on the phone screen: the phone checks the display, touch, camera, sound and vibration itself and shows the result.",
-      "zh": "在手机屏幕上运行测试：手机会自行检查屏幕、触控、相机、声音和振动，并显示结果。",
-      "ar": "ابدأ الاختبارات على شاشة الهاتف: يفحص الهاتف بنفسه الشاشة واللمس والكاميرا والصوت والاهتزاز ويعرض النتيجة.",
-      "es": "Haz las pruebas en la pantalla del teléfono: el teléfono revisa por su cuenta pantalla, táctil, cámara, sonido y vibración y muestra el resultado.",
-      "pt": "Faça os testes na tela do telefone: o telefone verifica sozinho tela, toque, câmera, som e vibração e mostra o resultado.",
-      "vi": "Chạy bài kiểm tra trên màn hình điện thoại: máy tự kiểm tra màn hình, cảm ứng, camera, âm thanh và rung rồi hiện kết quả.",
-      "ru": "Прогнать тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог."
-    },
     "Подключите телефон и прочитайте сведения: чип решает, какой из двух маршрутов доступен.": {
       "en": "Connect the phone and read its details: the chip decides which of the two routes is available.",
       "zh": "连接手机并读取信息：芯片决定两条路线中哪条可用。",
@@ -22894,6 +22876,33 @@
       "pt": "Faltam {unchecked}",
       "vi": "Còn lại {unchecked}",
       "ru": "Осталось {unchecked}"
+    },
+    "Откройте страницу Purple и укажите папку с образом: приложение ищет в ней и в её подпапках файл diag.<плата>.img4 (например, diag.D20.img4).": {
+      "en": "Open the Purple page and pick the folder with the image: the app looks in it and in its subfolders for a file named diag.<board>.img4 (for example diag.D20.img4).",
+      "zh": "打开 Purple 页面并选择存放镜像的文件夹：应用会在该文件夹及其子文件夹中查找名为 diag.<主板>.img4 的文件（例如 diag.D20.img4）。",
+      "ar": "افتح صفحة Purple وحدّد مجلد الصورة: يبحث التطبيق فيه وفي مجلداته الفرعية عن ملف diag يليه رمز اللوحة، مثل diag.D20.img4.",
+      "es": "Abre la página Purple y elige la carpeta de la imagen: la app busca en ella y en sus subcarpetas un archivo llamado diag.<placa>.img4 (por ejemplo, diag.D20.img4).",
+      "pt": "Abra a página Purple e escolha a pasta da imagem: o app procura nela e nas subpastas um arquivo chamado diag.<placa>.img4 (por exemplo, diag.D20.img4).",
+      "vi": "Mở trang Purple và chọn thư mục chứa ảnh: ứng dụng tìm trong đó và trong các thư mục con tệp tên diag.<bo mạch>.img4 (ví dụ diag.D20.img4).",
+      "ru": "Откройте страницу Purple и укажите папку с образом: приложение ищет в ней и в её подпапках файл diag.<плата>.img4 (например, diag.D20.img4)."
+    },
+    "Переведите телефон в DFU.": {
+      "en": "Put the phone into DFU.",
+      "zh": "让手机进入 DFU 模式。",
+      "ar": "ضع الهاتف في وضع DFU.",
+      "es": "Pon el teléfono en DFU.",
+      "pt": "Coloque o telefone em DFU.",
+      "vi": "Đưa điện thoại vào chế độ DFU.",
+      "ru": "Переведите телефон в DFU."
+    },
+    "Запустите тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог.": {
+      "en": "Run the tests on the phone screen: the phone checks the display, touch, camera, sound and vibration itself and shows the result.",
+      "zh": "在手机屏幕上运行测试：手机会自行检查屏幕、触控、相机、声音和振动，并显示结果。",
+      "ar": "ابدأ الاختبارات على شاشة الهاتف: يفحص الهاتف بنفسه الشاشة واللمس والكاميرا والصوت والاهتزاز ويعرض النتيجة.",
+      "es": "Haz las pruebas en la pantalla del teléfono: el teléfono revisa por su cuenta pantalla, táctil, cámara, sonido y vibración y muestra el resultado.",
+      "pt": "Faça os testes na tela do telefone: o telefone verifica sozinho tela, toque, câmera, som e vibração e mostra o resultado.",
+      "vi": "Chạy bài kiểm tra trên màn hình điện thoại: máy tự kiểm tra màn hình, cảm ứng, camera, âm thanh và rung rồi hiện kết quả.",
+      "ru": "Запустите тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог."
     }
   }
 }

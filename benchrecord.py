@@ -61,9 +61,13 @@ PATHS = {
         # Every step is an instruction. What the suite leaves out is not an instruction: it
         # sits under the list, or on the row it belongs to, and never inside the numbered
         # steps where it reads as one more thing to do.
+        # The folder is the one the technician picks on the Purple page, and purple.scan walks
+        # it with rglob, so a subfolder counts too. The name carries the board token, which is
+        # what lets one folder hold images for several boards.
         'steps': (
-            'Войти в Diags из страницы Purple: телефон должен быть в DFU, а образ Diags — в папке.',
-            'Прогнать тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог.',
+            'Откройте страницу Purple и укажите папку с образом: приложение ищет в ней и в её подпапках файл diag.<плата>.img4 (например, diag.D20.img4).',
+            'Переведите телефон в DFU.',
+            'Запустите тесты на экране телефона: он сам проверяет экран, касание, камеру, звук и вибрацию и показывает итог.',
         ),
         'note': '',
     },
