@@ -67,6 +67,16 @@ def load_language():
         return value if value in LANGUAGES else DEFAULT_LANGUAGE
     except (OSError,ValueError,AttributeError):return DEFAULT_LANGUAGE
 
+def speak_early_language():
+    """Put the chosen language in place before anything can speak to the technician.
+
+    The already-running box and the missing-runtime box are shown before Studio() is built, and
+    the catalogue answers in its source language until something calls set_language(). Without
+    this the interface could be Arabic and those two boxes still came out Russian.
+    """
+    i18n.set_language(load_language())
+
+
 def load_preferences():
     """The small file of interface choices. Never holds a secret."""
     try: value=json.loads((c.DATA/'preferences.json').read_text(encoding='utf-8'))
@@ -3388,6 +3398,10 @@ class Studio:
 
 def main():
     import webview
+    # The language the technician chose, before anything can speak to him: the boxes below are
+    # shown before Studio() exists, and until it is built the catalogue still answers in its
+    # source language.
+    speak_early_language()
     # Prevent simultaneous operations in two instances on the same Windows session.
     mutex=None;kernel=None
     if os.name=='nt':

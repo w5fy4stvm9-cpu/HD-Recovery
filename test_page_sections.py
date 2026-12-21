@@ -45,6 +45,33 @@ class SectionsLiveInTheShell(unittest.TestCase):
         outside = {view: parent for view, parent in parents.items() if parent != 'main'}
         self.assertEqual(outside, {}, 'sections parsed outside the app shell')
 
+    def test_every_page_opens_inside_the_column(self):
+        """Not one page may be laid out below the window.
+
+        The stray closing tag put every section from Purple onward outside <main>, so they were
+        laid out underneath the shell: the page title changed and the body stayed empty. The
+        Updates page was the one a technician found, because it is the page he needs to install
+        the next version. This walks all of them at the window size he uses.
+        """
+        for view in VIEWS:
+            self.p.evaluate("(v)=>page(v)", view)
+            self.p.wait_for_timeout(60)
+            box = self.p.evaluate("""(v)=>{
+              const s=document.querySelector('[data-view='+v+']');
+              const m=document.querySelector('.main');
+              const r=s.getBoundingClientRect(), b=m.getBoundingClientRect();
+              return {top:Math.round(r.y), left:Math.round(r.x), width:Math.round(r.width),
+                      height:Math.round(r.height),
+                      mtop:Math.round(b.y), mheight:Math.round(b.height),
+                      mleft:Math.round(b.x), mwidth:Math.round(b.width),
+                      body:document.body.scrollWidth, view:window.innerWidth}}""", view)
+            self.assertGreaterEqual(box['top'], box['mtop'], view + ' opens above the column')
+            self.assertLess(box['top'], box['mtop'] + box['mheight'],
+                            view + ' is laid out below the window')
+            self.assertLessEqual(box['width'], box['mwidth'] + 1, view + ' is wider than the column')
+            self.assertGreater(box['height'], 80, view + ' draws nothing')
+            self.assertLessEqual(box['body'], box['view'], view + ' makes the body scroll sideways')
+
     def test_a_page_opens_at_the_top_of_the_column(self):
         self.p.evaluate("()=>page('settings')")
         self.p.wait_for_timeout(150)
