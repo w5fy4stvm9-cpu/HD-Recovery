@@ -92,10 +92,15 @@ PLIST_LIBS=$(pkg-config --libs libplist-2.0 2>/dev/null || true)
 echo "--- wallpaper cflags: $IMD_CFLAGS $PLIST_CFLAGS"
 echo "--- wallpaper libs: $IMD_LIBS $PLIST_LIBS"
 [ -f "$PREFIX/include/libimobiledevice/property_list_service.h" ] || { echo 'FAILED: property_list_service.h was not installed'; exit 1; }
-gcc -O2 $IMD_CFLAGS $PLIST_CFLAGS -o "$PREFIX/bin/wallpaper_fetch.exe" "$SCRIPT_DIR/tools/wallpaper_fetch.c" $IMD_LIBS $PLIST_LIBS \
-  || { echo 'FAILED: wallpaper_fetch did not build'; exit 1; }
-[ -f "$PREFIX/bin/wallpaper_fetch.exe" ] || { echo 'FAILED: wallpaper_fetch.exe is missing'; exit 1; }
-echo '--- wallpaper_fetch built'
+# Not fatal: the tool is optional in the payload manifest, and the card that uses it draws the
+# plain phone when it is absent. A release must never be held by a picture.
+if gcc -O2 $IMD_CFLAGS $PLIST_CFLAGS -o "$PREFIX/bin/wallpaper_fetch.exe" "$SCRIPT_DIR/tools/wallpaper_fetch.c" $IMD_LIBS $PLIST_LIBS \
+   && [ -f "$PREFIX/bin/wallpaper_fetch.exe" ]; then
+  echo '--- wallpaper_fetch built'
+else
+  echo 'WARNING: wallpaper_fetch did not build. The engine is complete without it; the device card will show the plain phone.'
+  rm -f "$PREFIX/bin/wallpaper_fetch.exe"
+fi
 
 # Optional tool for the Apps page: per-app disk usage through installation_proxy.
 # The restore engine is complete without it, so a failure here is reported and

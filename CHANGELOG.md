@@ -1,3 +1,31 @@
+## 1.23.17 - December 21, 2026
+
+The details page reads as a report, and the card does more of the work.
+
+- New: the device details page is a report table, not four columns of label/value pairs. Four
+  named groups - identity, radio and network, activation and region, hardware and storage - with
+  the values in one column down the page, identifiers monospaced and never wrapped, a hairline
+  between rows and every second row shaded so a serial can be followed across the width.
+- Changed: a value cell holds a value or a dash. A cell with no reading is a dash, and the reason
+  is the cell's tooltip and the log; the repeated "not available in this mode" sentence that filled
+  thirty cells is gone from the table. A boolean the phone answers is yes or no in the reader's
+  language, and a boolean it did not answer is a dash - never a made-up no.
+- Changed: EID and SEID are no longer rows, because no source this program reads provides them.
+  Neither is in a lockdown domain and the Secure Element is not a service the device speaks over
+  USB, so a row for them could only ever be a dash the technician has to explain.
+- New: the device card shows the customer's own wallpaper, read from the phone's SpringBoard
+  service over USB and never written. It is our own code with no new dependency; the picture is
+  optional, and the card draws the plain phone when the read does not answer.
+- New: the device card can take the phone out of Recovery and reboot it, and says what happened.
+  The button is there in Recovery and DFU only. The card's buttons are lighter and the exit button
+  takes its own line, so the card is no taller than before.
+- Fixed: the boxes shown before the main window opens speak the language already chosen, so an
+  Arabic or English machine no longer gets a Russian dialog on startup.
+- Fixed: the Updates page opens with its content instead of an empty panel.
+- Fixed: the sidebar no longer carries the "update-only workflow" line.
+- New: the Arduino page says what Stop does - it stops the app and closes the port while the board
+  keeps running.
+
 ## 1.23.16 - December 20, 2026
 
 The row he selected stays readable.

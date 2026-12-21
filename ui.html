@@ -94,6 +94,43 @@ html[dir=rtl] .nm-table td.nm-part,html[dir=rtl] .nm-table thead th:first-child{
 .device-actions{gap:6px;flex-wrap:wrap}
 .device-actions button{padding:3px 9px;font-size:10.5px;line-height:1.3;border-radius:7px;min-height:22px}
 .device-actions [data-exit-recovery]{flex:1 1 100%}
+/* The details table: one header per group, then its rows. The value column is one width for
+   every group so values line up down the page; identifiers are monospaced and never wrap, and
+   the row scrolls instead of splitting a serial. Every second row is shaded and a hairline
+   separates them, so the eye can track a long value across without losing the line. */
+.dtable{display:flex;flex-direction:column;gap:14px}
+.dtable-group{border:1px solid #333a55;border-radius:12px;overflow:hidden;background:#191f2f}
+.dtable-group[data-tone=c1] .dtable-head{border-inline-start:3px solid #6ba3dd}
+.dtable-group[data-tone=c2] .dtable-head{border-inline-start:3px solid #ff5c9e}
+.dtable-group[data-tone=c3] .dtable-head{border-inline-start:3px solid #35c46a}
+.dtable-group[data-tone=c4] .dtable-head{border-inline-start:3px solid #f2c94c}
+.dtable-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0;
+  padding:9px 14px;font-size:13px;font-weight:700;letter-spacing:.01em;color:#f2f5ff;
+  background:linear-gradient(90deg,#2a2e44,#202436);border-bottom:1px solid #333a55}
+.dtable-head small{font-weight:500;font-size:11px;color:#9aa4bd;white-space:nowrap}
+.dtable-body{width:100%;border-collapse:collapse;table-layout:fixed}
+.dtable-body th{width:34%;text-align:start;padding:7px 14px;font-weight:500;font-size:12px;
+  color:#aab2c6;vertical-align:top;overflow-wrap:anywhere}
+.dtable-body td{padding:7px 10px;font-size:12.5px;color:#f2f5ff;vertical-align:top;overflow-wrap:anywhere}
+.dtable-body tr+tr th,.dtable-body tr+tr td{border-top:1px solid #2b3149}
+.dtable-body tr:nth-child(even) th,.dtable-body tr:nth-child(even) td{background:#1d2233}
+.dtable-v.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.01em;
+  unicode-bidi:isolate;white-space:nowrap;overflow-x:auto}
+.dtable-v.sentence{unicode-bidi:plaintext}
+.dtable-extra{display:block;margin-top:2px;font-size:11.5px;color:#9aa4bd}
+.dtable-extra.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;unicode-bidi:isolate}
+.dtable-c{width:38px;text-align:center}
+.dtable-copy{padding:1px 6px;font-size:11px;line-height:1.5;border-radius:6px;opacity:.55}
+.dtable-body tr:hover .dtable-copy{opacity:1}
+html[data-theme=light] .dtable-group{border-color:#cdd9e6;background:#ffffff}
+html[data-theme=light] .dtable-head{color:#1f3a52;background:linear-gradient(90deg,#e8f0f9,#dde8f3);border-bottom-color:#cdd9e6}
+html[data-theme=light] .dtable-head small{color:#5d7f9c}
+html[data-theme=light] .dtable-body th{color:#4a6c88}
+html[data-theme=light] .dtable-body td{color:#22384c}
+html[data-theme=light] .dtable-body tr+tr th,html[data-theme=light] .dtable-body tr+tr td{border-top-color:#e2eaf2}
+html[data-theme=light] .dtable-body tr:nth-child(even) th,html[data-theme=light] .dtable-body tr:nth-child(even) td{background:#f5f9fd}
+html[data-theme=light] .dtable-extra{color:#5d7f9c}
+.empty-state{margin:8px 0;font-size:12.5px;line-height:1.5;color:#8aa2bd}
 .phone-art .pa{width:96px;height:auto;display:block}
 .iboot-cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .iboot-cmds button{font-size:12px;padding:3px 8px}
@@ -3598,6 +3635,12 @@ function renderChargeStrip(s){
 
 /* An identifier reads left to right whatever the page does; a sentence follows the page, so an
    Arabic row is not re-ordered around the Latin words inside it. */
+/* One sentence where a card's rows would be. A card with no phone in front of it says that
+   once, instead of printing the same reason in every cell: "not available in this mode" is a
+   true sentence about a phone that is here, and a false one about a phone that is not. */
+function emptyState(text){
+  const line=document.createElement('p');line.className='empty-state';line.textContent=text;return line}
+
 function identityRow(label,value,note,dir){
   const line=document.createElement('div');line.className='fact';
   const k=document.createElement('span');k.className='fact-k';k.dir='auto';k.textContent=label;
@@ -3617,7 +3660,11 @@ function renderIdentity(s){
   /* With nothing attached, the reason a row is empty is that there is no phone, not that this
      mode cannot read it; the two sentences are different and the row must carry the true one. */
   const attached=!!(s&&s.device)||Object.keys(f).length>0;
-  const na=T(attached?'Недоступно в этом режиме':'Телефон не подключён');
+  if(!attached){box.append(emptyState(T('Телефон не подключён')));
+    const crash=document.querySelector('[data-crash-logs]');
+    if(crash)crash.textContent='—';
+    return}
+  const na=T('Недоступно в этом режиме');
   /* ECID is a reading this card can make: the chip's own id comes over lockdown as
      UniqueChipID, and the device domain is asked when the first answer has none. EID and SEID
      are not readings at all - one lives in the eSIM's secure element, the other in the Secure
@@ -3632,9 +3679,7 @@ function renderIdentity(s){
   const act=f.activation?(ACT[String(f.activation).trim()]?T(ACT[String(f.activation).trim()]):f.activation):'';
   const rows=[[T('Версия iOS'),f.version],[T('Серийный номер'),f.serial],[T('IMEI 1'),f.imei],
     [T('Идентификатор модели'),f.product],[T('Имя'),f.name],[T('Регион продажи'),f.region],
-    [T('Активация'),act],['ECID',f.ecid],
-    ['EID',null,T('EID живёт в eUICC (eSIM). Ни обычный режим, ни Recovery, ни DFU его не отдают: его читают только средства Apple с подписанным правом.')],
-    ['SEID',null,T('SEID принадлежит Secure Element, к которому допускают только Apple Pay. Ни один режим этой программы его не читает.')]];
+    [T('Активация'),act],['ECID',f.ecid]];
   for(const [label,value,why] of rows){
     /* A row with a reason carries a dash and keeps the reason in its tooltip. The four rows this
        program cannot read at all - jailbreak, ID lock, manufacturing date, warranty - are gone:
@@ -3652,8 +3697,10 @@ function renderDetailsPanel(s){
   const box=document.querySelector('[data-details-body]');if(!box)return;
   const dd=s&&s.device_details,f=(dd&&dd.fields)||{},closed=(dd&&dd.closed)||{};
   const rtl=document.documentElement.dir==='rtl';
-  const sig=JSON.stringify([f,closed,(dd&&dd.model_name)||'',rtl]);
+  const attached=!!(s&&s.device)||Object.keys(f).length>0;
+  const sig=JSON.stringify([f,closed,(dd&&dd.model_name)||'',rtl,attached]);
   if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
+  if(!attached){box.append(emptyState(T('Телефон не подключён')));return}
   const na=T('Недоступно в этом режиме');
   /* A boolean the phone answers is yes or no in the technician's own language. A boolean the
      phone did not answer is a dash: "not reported" and "reported false" are two different facts
@@ -3710,47 +3757,63 @@ function renderDetailsPanel(s){
     if(key==='activation'&&raw&&ACTIVATION[String(raw).trim()])shown=T(ACTIVATION[String(raw).trim()]);
     if(booleans.has(key))shown=yesno(raw)||'—';
     else if(missing(shown))shown='';
-    /* One value, one reason. The operator lock's sentence carries a colon of its own, and
-       "lock: locked: the phone does not accept this SIM" reads like a fault in the page: the
-       word stays the value and the rest of the sentence goes on the line under it. */
+    /* The operator lock's answer is a sentence with a colon of its own. The word is the value;
+       the rest of the phone's sentence is the cell's tooltip, because a value column that
+       carries a sentence is the thing he has to explain to a customer. */
+    let lockWhy='';
     if(key==='carrier_lock'&&shown&&shown.indexOf(': ')>0){
-      const cut=shown.indexOf(': ');extra=shown.slice(cut+2);shown=shown.slice(0,cut);
+      lockWhy=shown;shown=shown.slice(0,shown.indexOf(': '));
     }
     /* The model's own name comes from the device answer, not from the fields, so it is read
        before the fallbacks: a row that has a value never falls back to a sentence. */
     const sentence=!shown&&!booleans.has(key)&&!dashOnly.has(key)&&key!=='model_name';
+    /* No reading is a dash and nothing else. A value column holds values; a column of repeated
+       sentences about the app is the one thing he cannot read out to a customer. The reason a
+       cell is empty is its tooltip and it is in the log. */
     let value;
-    if(key==='model_name')value=(dd&&dd.model_name)||na;
+    if(key==='model_name')value=(dd&&dd.model_name)||'—';
     else if(shown)value=shown;
-    else if(booleans.has(key)||dashOnly.has(key))value='—';   /* no reading: a dash, never a word */
-    else value=closed[key]?T(closed[key]):na;
-    const row=document.createElement('div');row.className='idrow';row.dataset.key=key;
-    const k=document.createElement('span');k.className='idk';k.dir='auto';
+    else value='—';
+    const row=document.createElement('tr');row.dataset.key=key;
+    const k=document.createElement('th');k.scope='row';k.dir='auto';
     k.textContent=slotOf[key]?label+simTag(slotOf[key]):label;
-    const v=document.createElement('bdi');v.className='idv'+((mono.has(key)&&!!shown)?' mono':(sentence?' sentence':''));
-    v.dir=sentence?'auto':'ltr';
-    if(sentence)v.style.unicodeBidi='plaintext';
-    v.textContent=value;
-    const why=note||(dashOnly.has(key)&&!shown?(closed[key]?T(closed[key]):''):'');
+    const v=document.createElement('td');
+    v.className=(mono.has(key)&&!!shown)?'dtable-v mono':(sentence?'dtable-v sentence':'dtable-v');
+    const b=document.createElement('bdi');b.dir=sentence?'auto':'ltr';
+    if(sentence)b.style.unicodeBidi='plaintext';
+    b.textContent=value;v.append(b);
+    /* A second spelling in the same cell: the ECID's hex under its decimal, the operator lock's
+       sentence under its word. Nothing else gets a second line. */
+    if(extra){const b2=document.createElement('bdi');
+      b2.className=key==='ecid'?'dtable-extra mono':'dtable-extra';
+      b2.dir=key==='ecid'?'ltr':'auto';
+      if(key!=='ecid')b2.style.unicodeBidi='plaintext';
+      b2.textContent=extra;v.append(b2)}
+    /* Why a cell is a dash never goes in the cell: a technician reads this table out, and a
+       sentence in a value column is a sentence he has to explain. It is the cell's tooltip and
+       it is in the log. */
+    const why=lockWhy||note||((!shown||value==='—')?(closed[key]?T(closed[key]):na):'');
     if(why)v.title=why;
-    row.append(k,v);
-    if(extra){const v2=document.createElement('bdi');
-      /* the ECID's second spelling is an identifier; the operator lock's second half is a reason */
-      v2.className='idv '+(key==='ecid'?'mono':'sentence');
-      v2.dir=key==='ecid'?'ltr':'auto';
-      if(key!=='ecid')v2.style.unicodeBidi='plaintext';
-      v2.textContent=extra;row.append(v2)}
+    const c=document.createElement('td');c.className='dtable-c';
+    if(shown&&value!=='—'){const copy=document.createElement('button');copy.type='button';
+      copy.className='dtable-copy';copy.textContent='⧉';copy.title=T('Скопировать значение');
+      copy.onclick=async()=>{const ok=await copyPlain(String(shown));copy.textContent=ok?'✓':'⧉';
+        setTimeout(()=>{copy.textContent='⧉'},1200)};
+      c.append(copy)}
+    row.append(k,v,c);
     return row;
   };
 
-  /* The page is a table, not a list: four groups a technician names out loud, each column with
-     its own tint so a group is found by looking instead of by reading every label. The order of
-     the columns follows the document, so the first group is the first column read in either
-     direction. */
-  const columns=[
+  /* The page is one table per group, stacked, in the order a technician names them: a header
+     that carries weight, then its rows. Not four equal columns of label/value pairs - that
+     reads as a form, and this page is judged next to the commercial bench tools. The value
+     column is one width for every group so the values line up down the page, identifiers are
+     monospaced and never wrap, and the rows are separated by hairlines with every second one
+     shaded, so the eye tracks a serial across without losing the line. */
+  const groups=[
     [T('Опознание'),'c1',[['name',T('Имя')],['model_name',T('Название модели')],
       ['product',T('Идентификатор модели')],['model_number',T('Номер модели')],
-      ['serial',T('Серийный номер')],['ecid','ECID'],['eid','EID'],['seid','SEID']]],
+      ['serial',T('Серийный номер')],['ecid','ECID']]],
     [T('Радио и сеть'),'c2',[['imei',T('IMEI 1')],['imei2',T('IMEI 2')],['meid','MEID'],
       ['iccid','ICCID'],['iccid2','ICCID 2'],['sim_status',T('Статус сим-карты')],
       ['carrier_lock',T('Блокировка оператора')],['carrier',T('Оператор')],
@@ -3761,19 +3824,19 @@ function renderDetailsPanel(s){
     [T('Оборудование и память'),'c4',[['version',T('Версия iOS')],['build',T('Сборка')],
       ['cpu','CPU'],['hardware',T('Модель платы')],['storage_total',T('Общее')],
       ['storage_free',T('Свободно')],['battery',T('Заряд')]]]];
-  const scroll=document.createElement('div');scroll.className='idscroll';
-  const table=document.createElement('table');table.className='idtable';
-  const head=document.createElement('thead');const hr=document.createElement('tr');
-  for(const [title,cls] of columns){
-    const th=document.createElement('th');th.className=cls;th.scope='col';th.textContent=title;
-    hr.append(th)}
-  head.append(hr);table.append(head);
-  const body=document.createElement('tbody');const tr=document.createElement('tr');
-  for(const [title,cls,fields] of columns){
-    const td=document.createElement('td');td.className=cls;td.dataset.col=cls;
-    for(const [key,label] of fields){const row=line(key,label);if(row)td.append(row)}
-    tr.append(td)}
-  body.append(tr);table.append(body);scroll.append(table);box.append(scroll);
+  const wrap=document.createElement('div');wrap.className='dtable';
+  for(const [title,cls,fields] of groups){
+    const rows=fields.map(([key,label])=>line(key,label)).filter(Boolean);
+    const section=document.createElement('section');section.className='dtable-group';section.dataset.tone=cls;
+    const head=document.createElement('h3');head.className='dtable-head';
+    const name=document.createElement('span');name.textContent=title;
+    head.append(name);section.append(head);
+    const table=document.createElement('table');table.className='dtable-body';
+    const body=document.createElement('tbody');
+    for(const row of rows)body.append(row);
+    table.append(body);section.append(table);wrap.append(section);
+  }
+  box.append(wrap);
 }
 
 const DIAG_NAMES={basic:'Основные сведения',storage:'Хранилище',battery:'Аккумулятор',

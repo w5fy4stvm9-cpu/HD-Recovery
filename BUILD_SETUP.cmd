@@ -8,7 +8,7 @@ set "SETUP=%CD%\release\HDRecovery_Setup.exe"
 set "OFFLINE="
 if /i "%~1"=="/offline" set "OFFLINE=1"
 if defined OFFLINE set "SETUP=%CD%\release\HDRecovery_Setup_Offline.exe"
-echo HD Recovery 1.23.16 - Windows x64 setup build
+echo HD Recovery 1.23.17 - Windows x64 setup build
 call "%~dp0BUILD_EXE.cmd" /batch
 if errorlevel 1 goto failed
 if defined OFFLINE call :fetchruntime
