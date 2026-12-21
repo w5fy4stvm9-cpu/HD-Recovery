@@ -15333,7 +15333,7 @@
       "ru": "Не удалось прочитать состояние: {why}",
       "en": "Could not read the state: {why}",
       "zh": "无法读取状态：{why}",
-      "ar": "مقدرناش نقرا الحالة: {why}",
+      "ar": "لم نتمكّن من قراءة الحالة: {why}",
       "es": "No se pudo leer el estado: {why}",
       "pt": "Não foi possível ler o estado: {why}",
       "vi": "Không đọc được trạng thái: {why}"
@@ -15513,7 +15513,7 @@
       "ru": "В этом режиме не проверить",
       "en": "Cannot be checked in this mode",
       "zh": "此模式下无法检查",
-      "ar": "ماينفعش يتقاس في الوضع ده",
+      "ar": "لا يمكن قياسه في هذا الوضع",
       "es": "No se puede comprobar en este modo",
       "pt": "Não dá para verificar neste modo",
       "vi": "Không kiểm tra được ở chế độ này"
@@ -15522,7 +15522,7 @@
       "ru": "С ПК не измерить ни в одном режиме",
       "en": "Not measurable from a PC in any mode",
       "zh": "任何模式下都无法从电脑测量",
-      "ar": "ماينفعش يتقاس من الكمبيوتر في أي وضع",
+      "ar": "لا يمكن قياسه من الحاسوب في أي وضع",
       "es": "No se puede medir desde un PC en ningún modo",
       "pt": "Não dá para medir do PC em nenhum modo",
       "vi": "Không đo được từ PC ở chế độ nào"
@@ -15774,7 +15774,7 @@
       "ru": "Заголовок паники не прочитан.",
       "en": "The panic header was not read.",
       "zh": "未能读取 panic 头部。",
-      "ar": "هدير البانيك ماتقراش.",
+      "ar": "رأس البانيك غير مقروء.",
       "es": "No se leyó la cabecera del pánico.",
       "pt": "O cabeçalho do pânico não foi lido.",
       "vi": "Chưa đọc được phần đầu của panic."
@@ -15783,7 +15783,7 @@
       "ru": "Порт не открылся.",
       "en": "The port did not open.",
       "zh": "端口未能打开。",
-      "ar": "البورت مافتحش.",
+      "ar": "المنفذ لم يُفتح.",
       "es": "El puerto no se abrió.",
       "pt": "A porta não abriu.",
       "vi": "Cổng không mở được."
@@ -15954,7 +15954,7 @@
       "ru": "Не запускалось",
       "en": "Not started",
       "zh": "未启动",
-      "ar": "ماشتغلتش",
+      "ar": "لم تعمل",
       "es": "Sin empezar",
       "pt": "Não iniciado",
       "vi": "Chưa chạy"
@@ -16089,7 +16089,7 @@
       "ru": "Плата не смогла отправить данные в телефон и остановилась.",
       "en": "The board could not send data to the phone and stopped.",
       "zh": "板子无法向手机发送数据，已停止。",
-      "ar": "البوردة مقدرتش تبعت البيانات للتليفون فوقفت.",
+      "ar": "البوردة لم تتمكّن من إرسال البيانات إلى الهاتف فتوقفت.",
       "es": "La placa no pudo enviar datos al teléfono y se detuvo.",
       "pt": "A placa não conseguiu enviar dados ao telefone e parou.",
       "vi": "Bo mạch không gửi được dữ liệu tới điện thoại và đã dừng."
@@ -16098,7 +16098,7 @@
       "ru": "USB-шилд не инициализировался. Переподключите плату к компьютеру.",
       "en": "The USB shield did not initialise. Reconnect the board to the computer.",
       "zh": "USB 扩展板未能初始化。请把板子重新插到电脑。",
-      "ar": "شيل USB ماعملش تهيئة. افصل البوردة من الكمبيوتر ووصلها تاني.",
+      "ar": "شيل USB لم يُهيّئ. افصل البوردة عن الحاسوب وأوصلها مرة أخرى.",
       "es": "El shield USB no se inicializó. Vuelve a conectar la placa al ordenador.",
       "pt": "O shield USB não inicializou. Volta a ligar a placa ao computador.",
       "vi": "Shield USB không khởi tạo được. Cắm lại bo mạch vào máy tính."
@@ -16116,7 +16116,7 @@
       "ru": "Время вышло: плата не закончила работу.",
       "en": "Time ran out: the board did not finish.",
       "zh": "超时：板子没有完成。",
-      "ar": "الوقت خلص: البوردة ماخلصتش.",
+      "ar": "انتهى الوقت: البوردة لم تُكمل.",
       "es": "Se acabó el tiempo: la placa no terminó.",
       "pt": "O tempo acabou: a placa não terminou.",
       "vi": "Hết thời gian: bo mạch chưa xong."
@@ -16539,7 +16539,7 @@
       "ru": "узел не ответил",
       "en": "the node did not answer",
       "zh": "节点没有响应",
-      "ar": "العقدة مردتش",
+      "ar": "العقدة لم تردّ",
       "es": "el nodo no respondió",
       "pt": "o nó não respondeu",
       "vi": "node không trả lời"
@@ -16674,7 +16674,7 @@
       "ru": "с компьютера не измерить",
       "en": "not measurable from a computer",
       "zh": "无法从电脑测量",
-      "ar": "ماينفعش يتقاس من الكمبيوتر",
+      "ar": "لا يمكن قياسه من الحاسوب",
       "es": "no se puede medir desde un ordenador",
       "pt": "não se mede a partir de um computador",
       "vi": "không đo được từ máy tính"
@@ -16881,7 +16881,7 @@
       "ru": "в отчёте этого нет",
       "en": "the report does not carry it",
       "zh": "报告里没有",
-      "ar": "التقرير مافهوش ده",
+      "ar": "هذا غير موجود في التقرير",
       "es": "el informe no lo trae",
       "pt": "o relatório não traz isso",
       "vi": "báo cáo không có"
@@ -16890,7 +16890,7 @@
       "ru": "с компьютера не получить",
       "en": "cannot be obtained from a computer",
       "zh": "无法从电脑取得",
-      "ar": "ماينفعش يتجاب من الكمبيوتر",
+      "ar": "لا يمكن الحصول عليه من الحاسوب",
       "es": "no se puede obtener desde un ordenador",
       "pt": "não se obtém a partir de um computador",
       "vi": "không lấy được từ máy tính"
@@ -16899,7 +16899,7 @@
       "ru": "отчёт не прочитан",
       "en": "the report was not read",
       "zh": "报告未读取",
-      "ar": "التقرير ماتقراش",
+      "ar": "التقرير غير مقروء",
       "es": "el informe no se leyó",
       "pt": "o relatório não foi lido",
       "vi": "báo cáo chưa đọc"
@@ -16917,7 +16917,7 @@
       "ru": "отчёт не читается",
       "en": "the report cannot be read",
       "zh": "报告无法读取",
-      "ar": "التقرير مايتقراش",
+      "ar": "التقرير غير مقروء",
       "es": "el informe no se puede leer",
       "pt": "o relatório não se lê",
       "vi": "không đọc được báo cáo"
@@ -18141,7 +18141,7 @@
       "ru": "не изменился",
       "en": "unchanged",
       "zh": "未变",
-      "ar": "ما اتغيّرش",
+      "ar": "لم يتغيّر",
       "es": "sin cambios",
       "pt": "sem alteração",
       "vi": "không đổi"
@@ -18330,7 +18330,7 @@
       "ru": "не сработало",
       "en": "did not work",
       "zh": "未成功",
-      "ar": "ما نفعش",
+      "ar": "لم ينجح",
       "es": "no funcionó",
       "pt": "não funcionou",
       "vi": "không thành công"
@@ -18357,7 +18357,7 @@
       "ru": "Прошивка сообщила, что эксплойт не прошёл.",
       "en": "The firmware reported that the exploit failed.",
       "zh": "固件报告利用失败。",
-      "ar": "الفيرموير قال إن الإكسبلويت ما نجحش.",
+      "ar": "الفيرموير قال إن الإكسبلويت لم ينجح.",
       "es": "El firmware informó de que el exploit falló.",
       "pt": "O firmware informou que o exploit falhou.",
       "vi": "Firmware báo khai thác thất bại."
@@ -18375,7 +18375,7 @@
       "ru": "Плата молчит: за это время она не напечатала ни строки. Проверьте, что прошивка загружена и что телефон в DFU.",
       "en": "The board is silent: it printed nothing in that time. Check that the firmware is flashed and that the phone is in DFU.",
       "zh": "板子没有输出：这段时间没有打印任何内容。检查固件是否已刷入、手机是否在 DFU。",
-      "ar": "اللوحة ساكتة: ما طبعتش ولا سطر في الوقت ده. اتأكد إن الفيرموير متحمّل وإن التليفون في DFU.",
+      "ar": "اللوحة صامتة: لم تطبع سطرًا في هذه المدة. تأكد أن الفيرموير محمّل وأن الهاتف في DFU.",
       "es": "La placa está en silencio: no imprimió nada en ese tiempo. Comprueba que el firmware está grabado y que el teléfono está en DFU.",
       "pt": "A placa está em silêncio: não imprimiu nada nesse tempo. Verifica se o firmware está gravado e se o telefone está em DFU.",
       "vi": "Bo mạch im lặng: không in gì trong khoảng đó. Kiểm tra firmware đã nạp và điện thoại đang ở DFU."
@@ -18510,7 +18510,7 @@
       "ru": "телефон не отдал ни одной строки",
       "en": "the phone returned no strings at all",
       "zh": "手机没有返回任何字符串",
-      "ar": "التليفون مرجّعش ولا سطر",
+      "ar": "الهاتف لم يُعِد أي سطر",
       "es": "el teléfono no devolvió ninguna cadena",
       "pt": "o telefone não devolveu nenhuma cadeia",
       "vi": "điện thoại không trả về chuỗi nào"
@@ -18933,7 +18933,7 @@
       "ru": "в списке нет платы",
       "en": "the list gives no board",
       "zh": "列表未给出主板",
-      "ar": "القائمة مافيهاش بورد",
+      "ar": "القائمة لا تحتوي بوردة",
       "es": "la lista no da placa",
       "pt": "a lista não dá placa",
       "vi": "danh sách không có bo mạch"
@@ -20216,7 +20216,7 @@
     "Не удалось скопировать: выделите текст и скопируйте вручную.": {
       "en": "Could not copy: select the text and copy it by hand.",
       "zh": "复制失败：请选中文本手动复制。",
-      "ar": "ما قدرناش ننسخ: حدّد النص وانسخه بإيدك.",
+      "ar": "لم نتمكّن من النسخ: حدّد النص وانسخه بيدك.",
       "es": "No se pudo copiar: seleccione el texto y cópielo a mano.",
       "pt": "Não foi possível copiar: selecione o texto e copie à mão.",
       "vi": "Không sao chép được: hãy chọn văn bản và sao chép thủ công."
@@ -20892,7 +20892,7 @@
     "Браузер не открылся. Открой адрес сам: https://telephony.gov.eg/": {
       "en": "The browser did not open. Open the address yourself: https://telephony.gov.eg/",
       "zh": "浏览器没有打开。请自己打开地址：https://telephony.gov.eg/",
-      "ar": "المتصفح ما فتحش. افتح العنوان بنفسك: https://telephony.gov.eg/",
+      "ar": "المتصفح لم يُفتح. افتح العنوان بنفسك: https://telephony.gov.eg/",
       "es": "El navegador no se abrió. Abre la dirección tú mismo: https://telephony.gov.eg/",
       "pt": "O navegador não abriu. Abre o endereço tu mesmo: https://telephony.gov.eg/",
       "vi": "Trình duyệt không mở. Bạn tự mở địa chỉ: https://telephony.gov.eg/",
@@ -20901,7 +20901,7 @@
     "Запись не удалось сохранить: {error}.": {
       "en": "The record could not be saved: {error}.",
       "zh": "记录保存失败：{error}。",
-      "ar": "السجل ما اتحفظش: {error}.",
+      "ar": "السجل لم يُحفظ: {error}.",
       "es": "No se pudo guardar el registro: {error}.",
       "pt": "Não foi possível guardar o registo: {error}.",
       "vi": "Không lưu được bản ghi: {error}.",
@@ -21100,7 +21100,7 @@
       "ru": "Не удалось записать файл: {error}",
       "en": "The file could not be written: {error}",
       "zh": "无法写入文件：{error}",
-      "ar": "الملف ما اتكتبش: {error}",
+      "ar": "الملف لم يُكتب: {error}",
       "es": "No se pudo escribir el archivo: {error}",
       "pt": "Não foi possível escrever o ficheiro: {error}",
       "vi": "Không ghi được tệp: {error}"
@@ -21127,7 +21127,7 @@
       "ru": "Не удалось открыть папку: {error}",
       "en": "The folder could not be opened: {error}",
       "zh": "无法打开文件夹：{error}",
-      "ar": "المجلد ما اتفتحش: {error}",
+      "ar": "المجلد لم يُفتح: {error}",
       "es": "No se pudo abrir la carpeta: {error}",
       "pt": "Não foi possível abrir a pasta: {error}",
       "vi": "Không mở được thư mục: {error}"
@@ -21136,7 +21136,7 @@
       "ru": "IORegistry не прочитан: {reason}",
       "en": "The IORegistry could not be read: {reason}",
       "zh": "未读取到 IORegistry：{reason}",
-      "ar": "ما اتقرأش الـIORegistry: {reason}",
+      "ar": "لم يُقرأ الـIORegistry: {reason}",
       "es": "No se pudo leer el IORegistry: {reason}",
       "pt": "Não foi possível ler o IORegistry: {reason}",
       "vi": "Không đọc được IORegistry: {reason}"
@@ -21316,7 +21316,7 @@
       "ru": "Устройство под наблюдением (supervised). Организация указана в профиле управления на самом телефоне. Снять управление может только организация — через Apple Business Manager.",
       "en": "This device is supervised. The organization is named in the management profile on the phone itself. Only that organization can release it, through Apple Business Manager.",
       "zh": "此设备处于监管状态。组织名称写在手机上的管理描述文件里。只有该组织可以通过 Apple Business Manager 释放设备。",
-      "ar": "الجهاز تحت الرقابة (supervised). اسم المؤسسة مكتوب في بروفايل الإدارة على التليفون نفسه. وما فيش غير المؤسسة تقدر تفكّ الإدارة، عن طريق Apple Business Manager.",
+      "ar": "الجهاز تحت الرقابة (supervised). اسم المؤسسة مكتوب في بروفايل الإدارة على الهاتف نفسه. ولا تقدر على فكّ الإدارة إلا المؤسسة، عن طريق Apple Business Manager.",
       "es": "Este dispositivo está supervisado. La organización figura en el perfil de gestión del propio teléfono. Solo esa organización puede liberarlo, mediante Apple Business Manager.",
       "pt": "Este dispositivo está sob supervisão. A organização está indicada no perfil de gestão do próprio telefone. Só essa organização o pode libertar, através do Apple Business Manager.",
       "vi": "Thiết bị này đang bị giám sát. Tổ chức được ghi trong hồ sơ quản lý trên chính điện thoại. Chỉ tổ chức đó có thể gỡ quản lý, qua Apple Business Manager."
@@ -21424,7 +21424,7 @@
       "ru": "Запись не сохранилась: {error}",
       "en": "The record was not saved: {error}",
       "zh": "记录没有保存：{error}",
-      "ar": "الملف ما اتسجّلش: {error}",
+      "ar": "الملف لم يُسجَّل: {error}",
       "es": "El registro no se guardó: {error}",
       "pt": "O registo não foi guardado: {error}",
       "vi": "Không lưu được bản ghi: {error}"
