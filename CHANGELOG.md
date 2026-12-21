@@ -1,6 +1,6 @@
-## 1.23.20 - December 21, 2026
+## 1.23.21 - December 21, 2026
 
-The NAND page shows his workbook by package, from the copy he cleaned.
+The NAND page shows his workbook by package, from the copy he signed off.
 
 - New: four buttons on the NAND page - BGA60, BGA70, BGA110, BGA315 - and pressing one shows the
   rows in his P13_Disk workbook that carry that package: model, manufacturer, capacity, die mark,
@@ -16,7 +16,8 @@ The NAND page shows his workbook by package, from the copy he cleaned.
   empty. An empty cell never becomes ×, and a row with no NAND ID shows a dash instead of one.
 - The workbook is reproduced exactly as he sent it, including the two places he flagged in his own
   review: SDSEEGGKH carries S5E in the die column against a package that says S4E, and
-  H23BFG8127AEQ-BC has no package. Both are shown as the file has them.
+  H23BFG8127AEQ-BC has no package. Both are shown as the file has them. The table is built from
+  the copy he signed off, the one that carries KLBIGAN5EBF1V3A1 after his Samsung correction.
 - The Chinese manufacturer names never reach the page: the row carries a key and the catalogue
   holds the name in every language.
 - This build also carries 1.23.18 and 1.23.19: the details panel taking the whole page, the value
