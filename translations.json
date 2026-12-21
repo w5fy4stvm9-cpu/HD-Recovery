@@ -21203,11 +21203,20 @@
       "pt": "Identificador da organização",
       "vi": "Mã tổ chức"
     },
+    "خدمة تليفوني": {
+      "ru": "خدمة تليفوني",
+      "en": "Telephony service",
+      "zh": "تليفوني 服务",
+      "ar": "خدمة تليفوني",
+      "es": "Servicio Telephony",
+      "pt": "Serviço Telephony",
+      "vi": "Dịch vụ Telephony"
+    },
     "Строка для клиента": {
       "ru": "Строка для клиента",
       "en": "Line for the customer",
       "zh": "给客户的一句话",
-      "ar": "سطر للعميل",
+      "ar": "سطر تقوله للعميل",
       "es": "Línea para el cliente",
       "pt": "Linha para o cliente",
       "vi": "Câu cho khách"

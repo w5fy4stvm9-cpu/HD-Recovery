@@ -3728,6 +3728,15 @@ function detailRow(row,reasons){
       const hex='0x'+BigInt(row.value).toString(16).toUpperCase().padStart(16,'0');
       const alt=document.createElement('bdi');alt.dir='ltr';alt.className='small';alt.style.fontWeight='400';alt.textContent='  '+hex;v.append(alt)}
     if(row.key==='firmware'&&row.note){const alt=document.createElement('bdi');alt.dir='ltr';alt.className='small';alt.style.fontWeight='400';alt.textContent=' '+row.note;v.append(alt)}
+  }else if(row.log_detail){
+    /* A row whose only answer is a list of nodes and a reason: a dash in the cell, and the whole
+       detail written once to the log, where it can be found when someone needs it. */
+    v.classList.add('closed');v.textContent='\u2014';
+    const why=T((reasons||{})[row.reason]||row.reason||'');
+    v.title=row.log_detail.nodes?(why+'\n'+T('Спрошены: {nodes}').replace('{nodes}',row.log_detail.nodes)):why;
+    if(!window.__nodeLogged)window.__nodeLogged=new Set();
+    if(!window.__nodeLogged.has(row.key)){window.__nodeLogged.add(row.key);
+      log({text:'details '+row.key+': '+why+(row.log_detail.nodes?' · '+String(row.log_detail.nodes):''),level:'info'})}
   }else{
     v.classList.add('closed');v.textContent=T((reasons||{})[row.reason]||row.reason||'');
   }

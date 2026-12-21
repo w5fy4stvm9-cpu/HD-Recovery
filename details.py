@@ -119,7 +119,7 @@ NOTES = {
 # the same thing in two different ways.
 PRE_INTAKE = 'Проверка перед приёмкой'
 STRIP_MDM = 'MDM'
-STRIP_IMEI = 'تليفوني'
+STRIP_IMEI = 'خدمة تليفوني'
 STRIP_OPEN = 'Открыть карточку'
 STRIP_SUPERVISED = 'Под наблюдением'
 STRIP_NOT_SUPERVISED = 'Не под наблюдением'
@@ -154,6 +154,18 @@ def _gb(value):
     return '%d MB' % round(number / 1e6)
 
 
+def _quiet(key, label, reason):
+    """A row whose only answer is a sentence about why it is empty.
+
+    The cell shows a dash and the sentence goes to the log: he shows this card to a customer, and
+    the same paragraph on five rows of one group is the thing he has asked to have removed three
+    times. The reason is not lost - it is one log line per row, named for the row.
+    """
+    row = _empty(key, label, reason)
+    row['log_detail'] = {'nodes': '', 'reason': reason}
+    return row
+
+
 def _node_row(key, label, nodes, reason):
     """One row from an entry probe: the value and the entry it came from, or why none named it.
 
@@ -173,7 +185,12 @@ def _node_row(key, label, nodes, reason):
         reported = reason
     tried = [str(name) for name in (answer.get('tried') or []) if str(name).strip()]
     if tried:
-        return _empty(key, label, reported, note=TRIED_NOTE, fields={'nodes': ', '.join(tried)})
+        # The nodes this build asked for are a log line, not a cell: four of these rows under one
+        # another put four identical paragraphs of English node names in an Arabic card that a
+        # customer reads. The row keeps a dash and the detail stays findable in the log.
+        row = _empty(key, label, reported, fields={'nodes': ', '.join(tried)})
+        row['log_detail'] = {'nodes': ', '.join(tried), 'reason': reported}
+        return row
     return _empty(key, label, reported)
 
 
@@ -511,18 +528,18 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     else:
         # No enrollment id on the phone is not "not enrolled": a management profile can be
         # installed without one, and the profile list is the answer this build cannot read.
-        rows.append(_empty('mdm_enrolled', 'Регистрация в MDM', 'device_profiles_where'))
-        rows.append(_empty('mdm_enrollment_id', 'Идентификатор регистрации', 'device_profiles'))
+        rows.append(_quiet('mdm_enrolled', 'Регистрация в MDM', 'device_profiles_where'))
+        rows.append(_quiet('mdm_enrollment_id', 'Идентификатор регистрации', 'device_profiles'))
     if org.get('state') == 'read':
         rows.append(_row('mdm_organization', 'Организация', org.get('value', ''), 'read', '',
                          note=org.get('source', '')))
     else:
-        rows.append(_empty('mdm_organization', 'Организация', 'device_profiles'))
+        rows.append(_quiet('mdm_organization', 'Организация', 'device_profiles'))
     if orgid.get('state') == 'read':
         rows.append(_row('mdm_organization_id', 'Идентификатор организации', orgid.get('value', ''),
                          'read', '', note=orgid.get('source', '')))
     else:
-        rows.append(_empty('mdm_organization_id', 'Идентификатор организации', 'device_profiles'))
+        rows.append(_quiet('mdm_organization_id', 'Идентификатор организации', 'device_profiles'))
     if sup.get('state') == 'read' and sup.get('value') == 'true':
         if org.get('state') == 'read':
             summary, summary_fields = NOTES['mdm_summary_org'], {'org': org.get('value', '')}

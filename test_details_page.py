@@ -178,12 +178,15 @@ class TheEntryRows(unittest.TestCase):
         self.assertEqual(found['proximity']['note'],
                          'AppleH13CamIn/ProximitySensorSerialNumString')
 
-    def test_a_row_no_entry_named_lists_the_entries_it_asked(self):
+    def test_a_row_no_entry_named_keeps_the_entries_it_asked_out_of_the_cell(self):
+        # The nodes are a log line now, not a sentence in a value cell: four of these rows under
+        # one another put four identical paragraphs of English node names in a customer's card.
         found = rows(page())['ambient']
         self.assertEqual(found['state'], 'refused')
         self.assertEqual(found['reason'], 'not_in_nodes')
-        self.assertEqual(found['note'], details.TRIED_NOTE)
+        self.assertEqual(found['note'], '')
         self.assertEqual(found['fields']['nodes'], 'AppleH13CamIn')
+        self.assertEqual(found['log_detail'], {'nodes': 'AppleH13CamIn', 'reason': 'not_in_nodes'})
 
     def test_the_wifi_serial_says_where_that_value_lives(self):
         found = rows(page())['wifi_serial']
