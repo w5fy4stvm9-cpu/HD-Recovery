@@ -8,7 +8,7 @@ from app import ui_html
 CASES = [
     ('recovery', {'mode': 'recovery'}, None),
     ('recovery-failed', {'mode': 'recovery'},
-     {'error': 'irecovery: الهاتف لم يستجب لإعادة التشغيل. تحقق من الكابل وأعد المحاولة.'}),
+     {'error': 'لم يخرج الهاتف من وضع Recovery. تحقق من الكابل وأعد المحاولة.'}),
     ('booted', {'mode': 'booted'}, None),
 ]
 

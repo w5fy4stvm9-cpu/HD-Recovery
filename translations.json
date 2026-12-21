@@ -1077,7 +1077,7 @@
     "Выйти из Recovery": {
       "en": "Exit Recovery",
       "zh": "退出恢复模式",
-      "ar": "الخروج من وضع الاستعادة",
+      "ar": "الخروج من Recovery",
       "es": "Salir de Recovery",
       "pt": "Sair do Recovery",
       "vi": "Thoát Recovery"
@@ -22975,6 +22975,24 @@
       "pt": "Sem papel de parede: a ferramenta terminou com erro.",
       "vi": "Không có hình nền: công cụ kết thúc với lỗi.",
       "ru": "Обоев нет: инструмент завершился с ошибкой."
+    },
+    "Телефон не вышел из Recovery. Проверьте кабель и повторите.": {
+      "ru": "Телефон не вышел из Recovery. Проверьте кабель и повторите.",
+      "en": "The phone did not come out of Recovery. Check the cable and try again.",
+      "zh": "手机没有退出 Recovery。请检查数据线后重试。",
+      "ar": "لم يخرج الهاتف من وضع Recovery. تحقق من الكابل وأعد المحاولة.",
+      "es": "El teléfono no salió de Recovery. Revisa el cable y vuelve a intentarlo.",
+      "pt": "O telefone não saiu do Recovery. Verifique o cabo e tente de novo.",
+      "vi": "Điện thoại không thoát khỏi Recovery. Kiểm tra cáp và thử lại."
+    },
+    "Телефон не вошёл в Recovery. Проверьте кабель и повторите.": {
+      "ru": "Телефон не вошёл в Recovery. Проверьте кабель и повторите.",
+      "en": "The phone did not enter Recovery. Check the cable and try again.",
+      "zh": "手机没有进入 Recovery。请检查数据线后重试。",
+      "ar": "لم يدخل الهاتف وضع Recovery. تحقق من الكابل وأعد المحاولة.",
+      "es": "El teléfono no entró en Recovery. Revisa el cable y vuelve a intentarlo.",
+      "pt": "O telefone não entrou no Recovery. Verifique o cabo e tente de novo.",
+      "vi": "Điện thoại không vào được Recovery. Kiểm tra cáp và thử lại."
     }
   }
 }

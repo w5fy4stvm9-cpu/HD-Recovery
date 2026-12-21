@@ -975,10 +975,14 @@ class Studio:
                 try:result=x.change_mode(root,name)
                 except ValueError as error:
                     # The card's buttons report on the card, so the refusal is kept as the
-                    # answer there as well as written to the console. A phone that stayed in
-                    # Recovery after a failed exit has to say so where the button is.
+                    # answer there as well as written to the console. The card says what
+                    # happened to the phone; which tool refused belongs in the console with
+                    # the rest of the internals, where the technician can go and read it.
                     if name not in ('enter_recovery','exit_recovery'):raise
-                    self._write(str(error),'warn');result={'error':str(error)}
+                    self._write(str(error),'warn')
+                    result={'error':self._tr('Телефон не вышел из Recovery. Проверьте кабель и повторите.'
+                                             if name=='exit_recovery' else
+                                             'Телефон не вошёл в Recovery. Проверьте кабель и повторите.')}
             elif name in ('copy_panics','panic_pull'):
                 # panic_pull is the card's one button: our own folder, no dialog in the way.
                 try:
