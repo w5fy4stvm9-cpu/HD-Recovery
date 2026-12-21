@@ -25,7 +25,7 @@ except ImportError:                                     # the shipped data is al
     pd = None
 
 BASE = Path(__file__).resolve().parent.parent
-SOURCE = BASE / 'tools' / 'nand_source' / 'IPhone_Disk.xls'
+SOURCE = BASE / 'tools' / 'nand_source' / 'P13_Disk.xlsx'
 OUT = BASE / 'data' / 'nand_packages.json'
 
 # The workbook's own words for the five manufacturers. The keys are what the page and the
@@ -128,7 +128,7 @@ def build(path=SOURCE):
             'schema': 'nand-packages/1',
             'source_file': SOURCE.name,
             'source_sheet': 'Sheet1',
-            'source_modified': '2022/6/28 (the workbook header), 2023/01 (its BGA315 block)',
+            'source_modified': 'his cleaned copy of 2022/6/28 (2023/01 for its BGA315 block)',
             'generated': datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds'),
             'row_count': len(rows),
             'rows_with_nand_id': sum(1 for row in rows if row['nand_id']),

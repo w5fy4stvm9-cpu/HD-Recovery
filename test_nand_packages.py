@@ -16,13 +16,13 @@ DATA = json.loads((c.BASE / 'data' / 'nand_packages.json').read_text(encoding='u
 
 class Counts(unittest.TestCase):
     def test_every_row_in_the_workbook_reaches_the_table(self):
-        self.assertEqual(DATA['meta']['row_count'], 393)
-        self.assertEqual(len(DATA['rows']), 393)
+        self.assertEqual(DATA['meta']['row_count'], 377)
+        self.assertEqual(len(DATA['rows']), 377)
 
     def test_the_four_buttons_hold_the_rows_the_workbook_gives_them(self):
         payload = np.payload()
         self.assertEqual(payload['meta']['shown'],
-                         {'BGA60': 66, 'BGA70': 39, 'BGA110': 161, 'BGA315': 123})
+                         {'BGA60': 62, 'BGA70': 38, 'BGA110': 158, 'BGA315': 115})
 
     def test_the_rows_under_no_button_are_counted_not_hidden(self):
         # Two BGA52 rows and two rows with no package at all.
@@ -53,7 +53,7 @@ class States(unittest.TestCase):
 
     def test_a_row_without_an_id_does_not_get_one(self):
         missing = [row for row in DATA['rows'] if not row['nand_id']]
-        self.assertEqual(len(missing), 393 - 256)
+        self.assertEqual(len(missing), 377 - 255)
         self.assertTrue(all(row['nand_id'] is None for row in missing))
 
     def test_the_chinese_names_never_reach_the_row(self):

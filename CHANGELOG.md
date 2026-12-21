@@ -1,3 +1,29 @@
+## 1.23.20 - December 21, 2026
+
+The NAND page shows his workbook by package, from the copy he cleaned.
+
+- New: four buttons on the NAND page - BGA60, BGA70, BGA110, BGA315 - and pressing one shows the
+  rows in his P13_Disk workbook that carry that package: model, manufacturer, capacity, die mark,
+  the package as written, the NAND ID where the row has one, the twenty generation columns, and
+  the compatible-models string after them. The buttons carry their counts: 62, 38, 158 and 115.
+- The table is generated from the workbook itself by tools/build_nand_packages.py, and the
+  workbook ships beside it so the table can be rebuilt and checked: 377 rows, 255 with a NAND ID,
+  294 with a compatible-models string, 271 with a die mark. A package string belongs to its base:
+  BGA110-S4E, BGA110-S5E and BGA110-S5E(Thick) are BGA110 rows, BGA315-S5E and BGA315-S6E are
+  BGA315. Two rows say BGA52 and two have no package at all, so 373 of the 377 rows are under a
+  button; those four are counted in the file, not drawn under any of them.
+- Three states stay three: √ supported, × not supported, and · for a cell the workbook leaves
+  empty. An empty cell never becomes ×, and a row with no NAND ID shows a dash instead of one.
+- The workbook is reproduced exactly as he sent it, including the two places he flagged in his own
+  review: SDSEEGGKH carries S5E in the die column against a package that says S4E, and
+  H23BFG8127AEQ-BC has no package. Both are shown as the file has them.
+- The Chinese manufacturer names never reach the page: the row carries a key and the catalogue
+  holds the name in every language.
+- This build also carries 1.23.18 and 1.23.19: the details panel taking the whole page, the value
+  beside its label, the ECID hex under its decimal in Arabic, the details page as a report table,
+  EID and SEID gone because no source provides them, the customer wallpaper, the Recovery exit
+  button, the startup language fix and the Updates page fix.
+
 ## 1.23.19 - December 21, 2026
 
 The NAND page shows his workbook by package.
