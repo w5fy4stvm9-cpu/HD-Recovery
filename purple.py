@@ -858,6 +858,13 @@ def plan(row, reading, allow_bootargs=True, files=None):
                    'timeout': UPLOAD_SECONDS},
                   {'key': 'recovery2', 'wait': RECOVERY_SECONDS}]
     if allow_bootargs:
+        # The token here is usbserial=enable, and it is not confirmed. The Apple Wiki
+        # (theapplewiki.com/wiki/DCSD_Cable) documents the boot argument as usbserial=enabled,
+        # with a d, and says it exists on A10 and newer; this route writes it on A5, where that
+        # page says nothing. The value stays as it is until someone reads it back on a real A5
+        # at the bench: set it, reboot, and see whether the serial port comes up. Until then it
+        # is unverified, and the label the technician sees is this same string, so the two
+        # cannot drift apart silently.
         steps += [{'key': 'bootargs', 'commands': [
             ['-c', 'setenvnp boot-args usbserial=enable'], ['-c', 'saveenv']],
             'timeout': COMMAND_SECONDS}]
