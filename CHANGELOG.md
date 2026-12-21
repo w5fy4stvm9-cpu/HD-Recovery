@@ -28,6 +28,11 @@ The row he selected stays readable.
 
 - Fixed: the pages below Purple came up empty. A stray closing tag in the Purple page's markup closed the main column early, so the fifteen sections from Settings to the end of the sidebar were parsed as children of the page body and laid out underneath the window frame. They were always there and always painted - the window never showed them. The sections are inside the column again, and a test now holds that structure and that an opened page starts at the top of the column instead of below it.
 
+- New: the Purple page's intro is four numbered steps instead of one comma-run sentence - the phone in DFU, the UART cable to the computer, iBSS and iBEC from the folder or from the IPSW, then Diags - and the note that the images are signed by Apple stands under them as one sentence of its own.
+- Fixed: on the Purple page the chosen folder and the chosen IPSW are status pills under the buttons that chose them, each showing the name it was picked by instead of a full path, with the full path on the pill's own tooltip. The two "not chosen" lines that sat at the bottom of the card with no field beside them are gone; a folder or an IPSW that was chosen but cannot be used keeps its value on the pill and puts the reason in the log, where explanations belong. The page title is printed once instead of twice, the boards card is titled for the device it asks for, its picker no longer repeats its own prompt as a label and again inside the field, and the two short cards sit side by side so the page reads as panels instead of empty strips.
+- Fixed: the parts page opened with a bare dash where the state of the read goes. Nothing is drawn there until a read has something to say.
+- Fixed: the caveat that a verdict of genuine or replaced needs the maker's factory archive is a line in the log now, not a sentence on the card a customer reads. The page keeps the reassurance that the phone's history stays on this computer.
+
 ## 1.23.15 - December 20, 2026
 
 The window draws its page from a file, and says so when it cannot.
