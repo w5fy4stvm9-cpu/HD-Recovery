@@ -23451,6 +23451,38 @@
       "es": "La lista de aplicaciones no está disponible: el motor no tiene ideviceinstaller. Vuelva a preparar el motor.",
       "pt": "A lista de aplicações não está disponível: o motor não tem o ideviceinstaller. Prepare o motor de novo.",
       "vi": "Danh sách ứng dụng không khả dụng: bộ máy không có ideviceinstaller. Hãy dựng lại bộ máy."
+    },
+    "История режимов": {
+      "en": "Mode history",
+      "zh": "模式历史",
+      "ar": "سجل الأوضاع",
+      "es": "Historial de modos",
+      "pt": "Histórico de modos",
+      "vi": "Lịch sử chế độ"
+    },
+    "Смены режима ещё не было.": {
+      "en": "The mode has not changed yet.",
+      "zh": "模式尚未改变。",
+      "ar": "لم يتغيّر الوضع بعد.",
+      "es": "El modo todavía no ha cambiado.",
+      "pt": "O modo ainda não mudou.",
+      "vi": "Chế độ chưa thay đổi."
+    },
+    "С начала работы программы. Время — момент, когда программа увидела состояние: проверка идёт каждые несколько секунд.": {
+      "en": "Since the program started. The time is when the program saw the state: it checks every few seconds.",
+      "zh": "自程序启动以来。时间为程序看到该状态的时刻：程序每隔几秒检查一次。",
+      "ar": "منذ بدء تشغيل البرنامج. الوقت هو لحظة رؤية البرنامج للحالة: الفحص يتم كل بضع ثوانٍ.",
+      "es": "Desde que se inició el programa. La hora es el momento en que el programa vio el estado: comprueba cada pocos segundos.",
+      "pt": "Desde que o programa iniciou. A hora é o momento em que o programa viu o estado: ele verifica a cada poucos segundos.",
+      "vi": "Từ khi chương trình khởi động. Thời gian là lúc chương trình thấy trạng thái: nó kiểm tra vài giây một lần."
+    },
+    "NAND ID": {
+      "en": "NAND ID",
+      "zh": "NAND ID",
+      "ar": "NAND ID",
+      "es": "NAND ID",
+      "pt": "NAND ID",
+      "vi": "NAND ID"
     }
   }
 }

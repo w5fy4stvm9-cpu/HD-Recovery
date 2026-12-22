@@ -1,3 +1,15 @@
+## 1.23.26 - December 22, 2026
+
+- The device card now keeps a mode history: every mode the phone was seen in, in order, with the
+  moment this program saw it, and the PWND marker when the phone announced one. One line per
+  change, not one per check, so a phone that sits in Normal for an hour is one line.
+- The times are the program's own clock and the card says so: the probe runs every few seconds,
+  so a transition is stamped when it was noticed, never presented as the phone's own instant.
+  The list lives for the run and starts again with the program.
+- Two column labels that were written into the page as English literals are catalogue keys now,
+  and the accessory table's row ids are ids rather than words: the page carries no English
+  sentence of its own, which the key test checks.
+
 ## 1.23.25 - December 22, 2026
 
 - The engine payload carries one GPL-2.0 program, ideviceinstaller, and the notices said it was

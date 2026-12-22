@@ -117,6 +117,7 @@ DATA_LITERALS = {
     'Chip rev': 'a field label with no verb',
     'Update only': 'a state label of two words, no verb',
     'N/A': 'the placeholder a value shows when it was not read, the same in every language',
+    'HD Recovery SysCfg backup': 'the first line of the backup file this program writes, not a sentence on screen',
 }
 
 LITERAL_ANY = re.compile(r"'([^'\n]{3,120})'|\"([^\"\n]{3,120})\"")
