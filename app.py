@@ -8,7 +8,6 @@ import nand
 import nandmatrix
 import nandpackages
 import syscfgmap
-import syscfgread
 import servicewatch
 import selfupdate
 import extensions as x
@@ -2909,43 +2908,41 @@ class Studio:
                     'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
         return {'status': 'ok', 'items': nand.suggest(text, limit)}
 
-    def syscfg_ports(self):
-        """The COM ports this machine has, with the one that calls itself Diags picked first.
+    def syscfg_read(self):
+        """The SysCfg keys this program can read in normal mode, from the card's own call.
 
-        The hint comes from the port's own description; it only chooses the default. The
-        technician picks the port, because the phone is the one that knows which port it made.
+        Normal mode on a trusted, unlocked phone gives lockdown's read-only properties, and six
+        of the twenty keys are among them. Nothing here writes, and the fourteen the mode does
+        not expose are reported as out of reach rather than as a failure of this phone.
         """
+        root = self._root()
+        if not root:
+            return {'status': 'error', 'reason': self._tr('Телефон не подключён')}
         try:
-            ports = syscfgread.console_ports()
+            details = x.device_details(root)
+        except x.DeviceReadError as error:
+            return {'status': 'error', 'reason': str(error)}
         except Exception as error:
-            return {'status': 'error', 'reason': str(error), 'ports': [], 'default': ''}
-        default = ''
-        for row in ports:
-            if syscfgread.looks_like_diags({'friendly': row.get('label')}):
-                default = row['port']
-                break
-        if not default and ports:
-            default = ports[0]['port']
-        return {'status': 'ok', 'ports': ports, 'default': default}
-
-    def syscfg_read(self, port):
-        """Read the SysCfg keys from a phone sitting in Diags, over the console it presents.
-
-        Read only: the console client can send `syscfg list` and `syscfg print`, and a write
-        command is not implemented in it at all. A key the phone does not answer is returned
-        as missing, never as a zero or a dash.
-        """
-        port = str(port or '').strip()
-        if not port:
-            return {'status': 'error', 'reason': self._tr(syscfgread.MISSING_CONSOLE).format(port='')}
-        keys = [row['key'] for row in (syscfgmap.payload().get('keys') or [])]
+            return {'status': 'error', 'reason': str(error)}
+        fields = details.get('fields') or {}
         try:
-            result = syscfgread.read_all(port, keys)
-        except syscfgread.ConsoleError as error:
-            return {'status': 'error', 'port': port, 'reason': error.message}
-        except Exception as error:                      # a port that vanished, a driver fault
-            return {'status': 'error', 'port': port, 'reason': str(error)}
-        return result
+            mlb = x.lockdown_value(root, 'com.apple.mobile.lockdown_cache', 'MLBSerialNumber') or ''
+        except Exception:
+            mlb = ''
+        # The lockdown property behind each SysCfg key. A key whose property the phone did not
+        # report is missing, not empty: the page draws nothing there.
+        mapping = (('SrNm', fields.get('serial') or ''),
+                   ('MLB#', mlb or ''),
+                   ('Mod#', fields.get('model_number') or ''),
+                   ('Regn', fields.get('region') or ''),
+                   ('WMac', fields.get('wifi') or ''),
+                   ('BMac', fields.get('bluetooth') or ''))
+        values = {key: value for key, value in mapping if str(value).strip()}
+        every = [row['key'] for row in (syscfgmap.payload().get('keys') or [])]
+        return {'status': 'ok', 'mode': 'normal', 'udid': details.get('udid') or '',
+                'values': values,
+                'missing': [key for key in every if key not in values],
+                'unreachable': [key for key in every if key not in dict(mapping)]}
 
     def syscfg_save(self, text):
         """Save the whole answer as the backup. The same file a write will need, taken first."""
