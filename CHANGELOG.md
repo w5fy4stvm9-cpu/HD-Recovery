@@ -1,3 +1,14 @@
+## 1.23.36 - December 22, 2026
+
+- Fixed the sweep that presses every utility control: it waited on a document-wide lookup, which
+  for the exit button found the dashboard's copy - one the device card hides and disables unless
+  the phone is in Recovery - instead of the button it had just pressed on the page in front of it.
+  It now waits on that page's own control, so a live button is never reported as gated and a
+  gated one still fails the run.
+- Carries everything 1.23.35 carried, which was stopped by that wait: the Apple session view, the
+  panic ranking, the NAND identity read, the NAND matrix cell panel, the MID lookup page, and the
+  language fix that keeps a sentence in its key instead of the language it was raised in.
+
 ## 1.23.35 - December 22, 2026
 
 One release carrying the batch, because 1.23.30 to 1.23.34 were stopped at the UI test and never

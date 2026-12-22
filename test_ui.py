@@ -575,8 +575,15 @@ with sync_playwright() as pw:
             # round-trip. Wait for that statement to clear and read the gate after it. The
             # four seconds this used to allow were a guess at how long a round-trip takes;
             # one slow answer made the loop call a live button gated and fail the run.
+            # The control this loop pressed, in the page it pressed it on. A document-wide
+            # selector found the first match with that name, which for exit_recovery is the
+            # dashboard's button - one the device card hides and disables unless the phone is in
+            # Recovery - so the sweep waited on a control it had not pressed and called a live
+            # toolbox button gated.
             try:
-                p.wait_for_function("n=>document.body.getAttribute('aria-busy')!=='true'&&(()=>{const e=document.querySelector('[data-utility=\"'+n+'\"]');return !!e&&!e.disabled})()",arg=name,timeout=20000)
+                p.wait_for_function("([view,n])=>{if(document.body.getAttribute('aria-busy')==='true')return false;"
+                                    "const e=document.querySelector('[data-view=\"'+view+'\"] [data-utility=\"'+n+'\"]');"
+                                    "return !!e&&!e.disabled}",arg=[key,name],timeout=20000)
             except Exception as error:
                 raise AssertionError('%s never came live; the page says %s'%(name,p.evaluate("()=>({busy:document.body.getAttribute('aria-busy'),working:(typeof working==='undefined'?null:working),state:!!state,state_busy:state?state.busy:null})"))) from error
             if not b.is_enabled():
