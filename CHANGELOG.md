@@ -1,3 +1,15 @@
+## 1.23.28 - December 22, 2026
+
+- The models list was unreachable: `models_list` was written as a staticmethod that still asked
+  for `self`, so the page's call arrived with no argument and the log said "missing 1 required
+  positional argument: 'self'". It is an ordinary method again, and a test now fails if any
+  method the page calls hides the instance it cannot pass.
+- The updater installed a new exe and left the engine payload as it was, so a tool the new build
+  can use - the wallpaper reader is the one that reached a technician - was missing for good and
+  no update could ever bring it. The payload is now fetched again when any tool this build names
+  is absent, required or optional, and the attempt is remembered for six hours so a payload that
+  genuinely lacks a tool does not download itself on every launch.
+
 ## 1.23.27 - December 22, 2026
 
 Apple's own diagnostics session, opened and recorded, never simulated.

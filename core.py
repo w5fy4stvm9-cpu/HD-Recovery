@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import tss
 from i18n import t, said
 
-VERSION='1.23.27'
+VERSION='1.23.28'
 # The one place the official release repository is written down. Everything that builds a
 # release URL or checks a checksum file reads it from here, so a second copy cannot drift.
 OFFICIAL_REPO='w5fy4stvm9-cpu/HD-Recovery'
@@ -466,6 +466,19 @@ LOG_TOOL_MISSING='В движке нет средства чтения журн�
 # could offer a log and find no tool for it: it is part of the payload now (engine/payload.txt),
 # so its absence is a broken payload, not a build that chose not to ship it.
 OPTIONAL_TOOLS=('ideviceinstaller',)
+
+def absent_tools(root):
+    """Every tool payload.txt names that this folder does not have, required or optional.
+
+    `engine_missing` answers "is this engine broken", which is about the required tools only.
+    This answers "is this payload older than the build", and an optional tool the build can use
+    is exactly as much evidence of that as a required one: the wallpaper reader reached a
+    technician's machine this way - the new exe installed, the old payload stayed, and the tool
+    it wanted was never there.
+    """
+    bin_dir=Path(root or '')/'deps/bin'
+    return tuple(name for name,_required in engine_tools() if not usable_file(bin_dir/f'{name}.exe'))
+
 
 def missing_tools(root):
     """Optional tools the Apps page needs. The restore engine works without them,

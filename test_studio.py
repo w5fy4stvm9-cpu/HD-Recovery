@@ -87,3 +87,32 @@ class TestStudio(unittest.TestCase):
         with patch.object(self.s,'_job',return_value={'ok':True}) as job:
             self.assertTrue(self.s.restore(True,AGREEMENT_VERSION)['ok']);job.assert_called_once();self.assertIsNone(self.s._plan)
 if __name__=='__main__':unittest.main()
+
+
+class TestTheBridgeMethodsThePageCalls(unittest.TestCase):
+    """Every method the page calls has to be callable on the instance it is given.
+
+    1.23.21 shipped `@staticmethod def models_list(self)`: the page's `api().models_list()`
+    arrived with no argument and the log said "missing 1 required positional argument: 'self'".
+    A decorator that hides the instance is invisible until a technician clicks the page, so it
+    is checked here instead.
+    """
+
+    def setUp(self):
+        self.s = Studio()
+
+    def test_no_bridge_method_hides_the_instance(self):
+        import inspect
+        bad = []
+        for name in dir(Studio):
+            member = inspect.getattr_static(Studio, name)
+            if not isinstance(member, staticmethod):
+                continue
+            params = list(inspect.signature(getattr(Studio, name)).parameters)
+            if params[:1] in (['self'], ['cls']):
+                bad.append(name)
+        self.assertEqual(bad, [], 'a staticmethod that asks for the instance the page cannot pass')
+
+    def test_the_models_list_is_callable_the_way_the_page_calls_it(self):
+        answer = self.s.models_list()
+        self.assertIsInstance(answer, dict)

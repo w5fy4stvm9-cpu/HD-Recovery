@@ -573,20 +573,55 @@ class Studio:
         # and nothing ever replaced it. The payload the app downloaded itself is fetched again
         # here; a folder the technician chose is named, never overwritten.
         gaps=c.engine_missing(root)
-        if gaps and str(root)==str(c.payload_engine()):
-            try:
-                root,count=self._download_payload('missing_tools',gaps)
-                ok,detail=self._engine_ok(root)
-                gaps=c.engine_missing(root)
-                self._write(self._tr('Движок обновлён: файлов {n}.',n=count),'ok')
-            except Exception as error:
-                self._write(self._tr('Движок обновить не удалось: {error}',error=str(error)[:200]),'warn')
+        # An optional tool this build can use and the installed payload does not carry is the
+        # same defect as a missing required one, and it is the one the updater used to leave
+        # behind: the new exe arrived, the old payload stayed, and the wallpaper tool was never
+        # there. Optional tools count here now, because a payload without them is older than
+        # this build whatever its version line says.
+        absent=c.absent_tools(root)
+        if absent and str(root)==str(c.payload_engine()):
+            if self._engine_refresh_due(absent):
+                try:
+                    root,count=self._download_payload('missing_tools',absent)
+                    ok,detail=self._engine_ok(root)
+                    gaps=c.engine_missing(root)
+                    self._write(self._tr('Движок обновлён: файлов {n}.',n=count),'ok')
+                    self._note_engine_refresh(())
+                except Exception as error:
+                    self._note_engine_refresh(absent)
+                    self._write(self._tr('Движок обновить не удалось: {error}',error=str(error)[:200]),'warn')
         if gaps:
             self._write(self._tr('В движке нет: {tools}. Нажмите «Подготовить движок», чтобы скачать движок заново.',tools=', '.join(gaps)),'warn')
         with self._lock:self._paths['engine']=str(root);self._engine_ready=True
         self._write(detail,'ok')
         for name in c.missing_tools(root):
             self._write(self._tr('Нет инструмента: {name}. Эта сборка его не поставляет, список приложений недоступен.',name=name),'warn')
+    ENGINE_REFRESH_HOURS=6
+    def _engine_refresh_marker(self):
+        try:return json.loads((c.DATA/'engine-refresh.json').read_text(encoding='utf-8'))
+        except (OSError,ValueError):return {}
+    def _engine_refresh_due(self,missing):
+        """False while the same missing tools were attempted within the last few hours.
+
+        A payload that genuinely does not carry a tool would otherwise download itself on every
+        launch: eight megabytes each time, on the bench where it hurts most. The attempt is
+        remembered with the set it was made for, so a different gap is tried at once.
+        """
+        marker=self._engine_refresh_marker()
+        tried=tuple(marker.get('missing') or ())
+        when=marker.get('at') or ''
+        if tried!=tuple(sorted(missing)):return True
+        try:
+            age=time.time()-time.mktime(time.strptime(when,'%Y-%m-%dT%H:%M:%S'))
+        except (ValueError,OverflowError):return True
+        return age>self.ENGINE_REFRESH_HOURS*3600
+    def _note_engine_refresh(self,missing):
+        try:
+            c.DATA.mkdir(parents=True,exist_ok=True)
+            (c.DATA/'engine-refresh.json').write_text(json.dumps(
+                {'at':time.strftime('%Y-%m-%dT%H:%M:%S'),'missing':sorted(missing)},ensure_ascii=False),
+                encoding='utf-8')
+        except OSError:pass
     def _download_payload(self,reason='no_engine',tools=()):
         """Fetch, verify and unpack the release payload. Returns (folder, file count).
 
@@ -1863,7 +1898,6 @@ class Studio:
         return egyptreg.card(fields=fields, model=model, path=c.DATA / egyptreg.FILENAME,
                              action=action)
 
-    @staticmethod
     def models_list(self):
         """The kit's supported-models list, as the pick-list shows it.
 
