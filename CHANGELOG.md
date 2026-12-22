@@ -1,3 +1,20 @@
+## 1.23.23 - December 22, 2026
+
+The SysCfg page reads the keys from the phone.
+
+- New: on the SysCfg page, choose the Diags port and read the keys off the phone. The phone in
+  Diags presents a serial console; the program opens it at 9600 8N1, sends `syscfg list` and
+  `syscfg print` for each key, and shows the answer in a column of its own, marked as read from
+  this phone.
+- A key the phone does not answer is empty - not a zero, not a dash that would read as a value.
+  A key the phone does not list is not asked for. The IR camera, the Face ID module and the
+  ambient light sensor are not SysCfg keys, and the page says so rather than reporting a failure
+  for a part this console cannot reach.
+- New: save the whole answer to a file - the port, the time, every value, every key that did not
+  answer, and the raw list. That file is the backup a write will be required to take first.
+- Read only, and read only by construction: the console client can send the two read commands and
+  refuses anything else. There is no write control and no unbind control in this build.
+
 ## 1.23.22 - December 21, 2026
 
 The SysCfg map has its own page, and the NAND buttons carry no numbers.
