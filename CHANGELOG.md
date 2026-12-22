@@ -1,3 +1,26 @@
+## 1.23.34 - December 22, 2026
+
+- New page: MID lookup. A MID (0x010B) or a part name (S2MPB02) is answered from the master
+  table the app carries: the company, the category, whether the part is RF, the MID width, the
+  register the MID is read from, the notes, the source and the confidence, and the products that
+  carry that MID with their own register, PID and default USID. No Excel and no workbook is
+  shipped: the table is 165 MIDs and 38 products, written by tools/gen_mids.py, and the card
+  prints the workbook it came from, its date and the first 16 hex of its sha256.
+- A code the master holds only as board readings is not dressed up as a registered MID: the card
+  says that, prints the row as the master wrote it and lists the phones it names. A MID the table
+  does not hold says so with the number echoed back, and a bare number (4095) is not read as hex,
+  because 267 and 0x010B are different parts and 0300 reads either way.
+- ERR_SUM (register 0x24) is decoded in the code: the eight bits separate signal errors (frame
+  parity on the line, so the lead, the probe or ground) from command errors (length, address,
+  broadcast, which are the reader's), so a bad rig is not read as a bad part. It is not on a
+  screen yet: the register is read over the RFFE link, and that link does not exist.
+- The USID swap rule: a USID that matches the swap partner of the expected part (0x0B/0x09,
+  0x0A/0x08) is reported as SCLK sitting high at power-up, not as a wrong part, and a USID outside
+  those pairs is reported as outside what the sources describe instead of a named cause. Also not
+  on a screen yet, for the same reason.
+- 1649 tests pass, including the MID, ERR_SUM and USID suites and the rule that every sentence a
+  technician can see is a catalogue key in all seven languages.
+
 ## 1.23.33 - December 22, 2026
 
 - The NAND matrix header stays where it is read: it is pinned to the top of the scrolling table
