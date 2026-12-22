@@ -23315,6 +23315,142 @@
       "es": "Leer SysCfg desde la consola solo es posible en Windows.",
       "pt": "Ler SysCfg do console só é possível no Windows.",
       "vi": "Chỉ đọc được SysCfg từ console trên Windows."
+    },
+    "Прочитать с телефона (обычный режим)": {
+      "en": "Read from the phone (normal mode)",
+      "zh": "从手机读取（普通模式）",
+      "ar": "اقرا من التليفون (الوضع العادي)",
+      "es": "Leer del teléfono (modo normal)",
+      "pt": "Ler do telefone (modo normal)",
+      "vi": "Đọc từ máy (chế độ thường)"
+    },
+    "Остальные четырнадцать ключей в обычном режиме недоступны: их отдаёт только диагностический режим. Это свойство режима, а не отказ этого телефона.": {
+      "en": "The other fourteen keys are out of reach in normal mode: only the diagnostic mode reports them. That is a property of the mode, not a refusal by this phone.",
+      "zh": "其余十四个键在普通模式下读不到：只有诊断模式才会给出。这是模式本身的限制，不是这台手机拒绝。",
+      "ar": "الأربعتاشر مفتاح التانيين مش متاحين في الوضع العادي: الوضع التشخيصي بس هو اللي بيطلعهم. دي خاصية في الوضع نفسه، مش رفض من التليفون ده.",
+      "es": "Las otras catorce claves no son alcanzables en modo normal: solo el modo diagnóstico las informa. Es una propiedad del modo, no un rechazo de este teléfono.",
+      "pt": "As outras catorze chaves não são alcançáveis no modo normal: só o modo de diagnóstico as informa. É uma propriedade do modo, não uma recusa deste telefone.",
+      "vi": "Mười bốn khóa còn lại không đọc được ở chế độ thường: chỉ chế độ chẩn đoán mới báo chúng. Đó là đặc tính của chế độ, không phải máy này từ chối."
+    },
+    "Аксессуар": {
+      "en": "Accessory",
+      "zh": "配件",
+      "ar": "القطعة",
+      "es": "Accesorio",
+      "pt": "Acessório",
+      "vi": "Linh kiện"
+    },
+    "С завода": {
+      "en": "From the factory",
+      "zh": "出厂值",
+      "ar": "من المصنع",
+      "es": "De fábrica",
+      "pt": "De fábrica",
+      "vi": "Từ nhà máy"
+    },
+    "Отвязка": {
+      "en": "Unbind",
+      "zh": "解绑",
+      "ar": "فك الارتباط",
+      "es": "Desvincular",
+      "pt": "Desvincular",
+      "vi": "Bỏ liên kết"
+    },
+    "Bluetooth": {
+      "en": "Bluetooth",
+      "zh": "蓝牙",
+      "ar": "بلوتوث",
+      "es": "Bluetooth",
+      "pt": "Bluetooth",
+      "vi": "Bluetooth"
+    },
+    "Сотовая связь": {
+      "en": "Cellular",
+      "zh": "蜂窝网络",
+      "ar": "الشبكة الخلوية",
+      "es": "Cellular",
+      "pt": "Celular",
+      "vi": "Di động"
+    },
+    "Тыловая камера": {
+      "en": "Rear camera",
+      "zh": "后置相机",
+      "ar": "الكاميرا الخلفية",
+      "es": "Cámara trasera",
+      "pt": "Câmera traseira",
+      "vi": "Camera sau"
+    },
+    "Серийный номер дисплея": {
+      "en": "Screen serial",
+      "zh": "屏幕序列号",
+      "ar": "سيريال الشاشة",
+      "es": "Serie de pantalla",
+      "pt": "Série do ecrã",
+      "vi": "Số sê-ri màn hình"
+    },
+    "Lattice": {
+      "en": "Lattice",
+      "zh": "Lattice",
+      "ar": "Lattice",
+      "es": "Lattice",
+      "pt": "Lattice",
+      "vi": "Lattice"
+    },
+    "DistSens": {
+      "en": "DistSens",
+      "zh": "DistSens",
+      "ar": "DistSens",
+      "es": "DistSens",
+      "pt": "DistSens",
+      "vi": "DistSens"
+    },
+    "Radar": {
+      "en": "Radar",
+      "zh": "Radar",
+      "ar": "Radar",
+      "es": "Radar",
+      "pt": "Radar",
+      "vi": "Radar"
+    },
+    "Аксессуары и их значения": {
+      "en": "Accessories and their values",
+      "zh": "配件及其数值",
+      "ar": "القطع وقيمها",
+      "es": "Accesorios y sus valores",
+      "pt": "Acessórios e os seus valores",
+      "vi": "Linh kiện và giá trị"
+    },
+    "С завода — значение, которое знает производитель инструмента; в этой программе его нет, и выдумывать его нельзя.": {
+      "en": "From the factory is the value the tool maker holds; this program does not have it, and it is not going to invent one.",
+      "zh": "出厂值是工具厂商掌握的值，本程序没有，也不会编造。",
+      "ar": "قيمة المصنع هي اللي الشركة المصنعة للأداة عندها؛ البرنامج ده مش عندهاها، ومش هيفبركها.",
+      "es": "El valor de fábrica es el que tiene el fabricante de la herramienta; este programa no lo tiene y no lo va a inventar.",
+      "pt": "O valor de fábrica é o que o fabricante da ferramenta tem; este programa não o tem e não o vai inventar.",
+      "vi": "Giá trị nhà máy là giá trị hãng công cụ nắm giữ; chương trình này không có và sẽ không bịa ra."
+    },
+    "Не отвязывайте неоригинальную деталь.": {
+      "en": "Do not unbind a part that is not original.",
+      "zh": "不要解绑非原装配件。",
+      "ar": "ما تفكّش ارتباط قطعة مش أصلية.",
+      "es": "No desvincule una pieza que no sea original.",
+      "pt": "Não desvincule uma peça que não seja original.",
+      "vi": "Đừng bỏ liên kết một linh kiện không phải hàng zin."
+    },
+    "Канал записи ещё не установлен, поэтому отвязка недоступна.": {
+      "en": "The write channel is not established yet, so unbind is not available.",
+      "zh": "写入通道尚未确定，因此暂不能解绑。",
+      "ar": "قناة الكتابة لسه ما اتحددتش، ففك الارتباط مش متاح.",
+      "es": "El canal de escritura aún no está establecido, así que desvincular no está disponible.",
+      "pt": "O canal de escrita ainda não está estabelecido, por isso desvincular não está disponível.",
+      "vi": "Kênh ghi chưa được xác lập, nên chưa thể bỏ liên kết."
+    },
+    "Серийный номер Touch ID": {
+      "en": "Touch ID serial",
+      "zh": "Touch ID 序列号",
+      "ar": "سيريال Touch ID",
+      "es": "Serie de Touch ID",
+      "pt": "Série do Touch ID",
+      "vi": "Số sê-ri Touch ID"
     }
   }
 }
