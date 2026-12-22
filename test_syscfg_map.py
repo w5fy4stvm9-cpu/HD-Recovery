@@ -1,5 +1,6 @@
 """His SysCfg map: twenty keys, the uncertain one still uncertain, and no value invented."""
 import json
+import re
 import unittest
 
 import core as c
@@ -43,6 +44,18 @@ class Map(unittest.TestCase):
             syscfgmap.DATA = saved
         self.assertEqual(answer['status'], 'unavailable')
         self.assertIn('not_here.json', answer['reason'])
+
+    def test_the_accessory_table_reads_the_same_keys_as_the_map(self):
+        # One read fills both cards, so a key cannot show a value in the map and a dash in
+        # the accessory table on the same phone: the accessory rows must name keys this file
+        # documents, and nothing else.
+        html = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        block = html.split('const SC_ACCESSORIES=[', 1)[1].split('];', 1)[0]
+        keys = [k for k in re.findall(r"'([^']*)'\]", block) if k]
+        self.assertTrue(keys)
+        known = {row['key'] for row in DATA['keys']}
+        for key in keys:
+            self.assertIn(key, known)
 
 
 if __name__ == '__main__':

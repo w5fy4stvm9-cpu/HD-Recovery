@@ -1,3 +1,23 @@
+## 1.23.24 - December 22, 2026
+
+- SysCfg page: a second card, the accessory table. Fifteen rows - Wi-Fi, Bluetooth, cellular,
+  serial, mainboard, battery, both cameras, screen, MtSN, Touch ID serial, Touch ID, Lattice,
+  DistSens, Radar - each with the SysCfg key it maps to where the mapping is documented, and the
+  value this phone reports for it. A component whose identity does not live in SysCfg carries no
+  key rather than a guessed one.
+- The read column fills from one read of the phone in normal mode, shared with the map card, so
+  the same key cannot show a value in one card and a dash in the other. Four rows fill on a
+  trusted phone; the rest stay dashes because that mode cannot reach them.
+- Two columns are deliberately empty and the page says why: the code column, because the code in
+  the commercial tools is read from that phone rather than being a constant, and the factory
+  column, because that value belongs to the tool maker's database and this program does not have
+  it. Nothing is invented to fill them.
+- The unbind control sits in the layout disabled, with one line saying the write channel is not
+  established yet, so it does not read as a control that failed. The page carries the warning in
+  the technician's own sense: do not unbind a part that is not original.
+- The SysCfg read now runs in normal mode over the same trusted USB connection the rest of the
+  program uses, and the Diags serial client is removed with its port picker.
+
 ## 1.23.23 - December 22, 2026
 
 The SysCfg page reads the keys from the phone.
