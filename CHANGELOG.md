@@ -1,3 +1,15 @@
+## 1.23.25 - December 22, 2026
+
+- The engine payload carries one GPL-2.0 program, ideviceinstaller, and the notices said it was
+  not shipped. It is shipped, it works, and the notices now say so: the licence text travels in
+  the installer and inside the payload archive beside the binary.
+- Every release that ships that binary now also ships its complete corresponding source, built
+  from the pinned upstream revision and refused unless the checkout is at that revision, with the
+  build flags that produced the binary. The notice also makes the written offer, good for three
+  years, so the source stays obtainable after a release scrolls off the page.
+- The two sentences that told the technician the tool was left out of the build are gone: the
+  Apps page now says the engine has no ideviceinstaller only when that is true.
+
 ## 1.23.24 - December 22, 2026
 
 - SysCfg page: a second card, the accessory table. Fifteen rows - Wi-Fi, Bluetooth, cellular,

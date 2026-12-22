@@ -13,3 +13,8 @@ for d in md.distributions():
 for n in ('LICENSE.txt','LICENSE','COPYING'):
     p=Path(sys.base_prefix)/n
     if p.is_file():shutil.copy2(p,out/('Python-'+n))
+# The licence texts the notices name by path: the payload carries one GPL-2.0 program, and
+# the installer has to carry its licence and the note that says where its source is.
+src=Path('LICENSES')
+if src.is_dir():
+    for f in sorted(src.glob('*.txt')):shutil.copy2(f,out/('GPL-' + f.name if f.name.startswith('GPL') else f.name))

@@ -970,7 +970,7 @@ class Studio:
             if name=='diagnostics':result=x.restore_diagnostics(c.read_log(path))
             elif name=='panic':result=x.panic_from_bytes(c.read_bytes(path))
             elif name=='apps':
-                c.require(not c.missing_tools(root),self._tr('Список приложений недоступен: ideviceinstaller не входит в эту сборку (GPL-2.0). Движок при этом готов, готовить его заново не нужно.'))
+                c.require(not c.missing_tools(root),self._tr('Список приложений недоступен: в движке нет ideviceinstaller. Соберите движок заново.'))
                 result=x.app_inventory(root)
             elif name=='device_info':result=x.device_info(root)
             elif name=='usb':result=x.usb_check()

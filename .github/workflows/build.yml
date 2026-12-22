@@ -76,6 +76,34 @@ jobs:
           .\.build-venv\Scripts\python.exe smoke_windows.py
           if ($LASTEXITCODE -ne 0) { throw "the Windows-only smoke path failed" }
 
+      # The payload carries one GPL-2.0 program, so every release that ships the binary also
+      # carries its complete corresponding source. The revision is pinned, the checkout is
+      # refused unless it is at that revision, and the build flags that produced the binary go
+      # in with it, so what is offered is the source the shipped copy was actually built from.
+      - name: Corresponding source for the GPL tool in the payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pin = '1762d5f12fc590b48877aac644ba3bccb72f33f9'
+          $work = Join-Path $env:RUNNER_TEMP 'gpl-source'
+          if (Test-Path $work) { Remove-Item -Recurse -Force $work }
+          git clone --quiet https://github.com/libimobiledevice/ideviceinstaller.git $work
+          if ($LASTEXITCODE -ne 0) { throw 'the ideviceinstaller source could not be fetched' }
+          git -C $work checkout --quiet $pin
+          if ($LASTEXITCODE -ne 0) { throw "the pinned revision $pin is not in that repository" }
+          $head = (git -C $work rev-parse HEAD).Trim()
+          if ($head -ne $pin) { throw "the source is at $head, not at the revision the binary was built from ($pin)" }
+          Remove-Item -Recurse -Force (Join-Path $work '.git')
+          Copy-Item build_engine.sh (Join-Path $work 'HD-Recovery-build_engine.sh')
+          Copy-Item 'LICENSES/GPL-2.0.txt' (Join-Path $work 'GPL-2.0.txt')
+          New-Item -ItemType Directory -Force -Path release | Out-Null
+          $zip = 'release/ideviceinstaller-1.2.0-source.zip'
+          if (Test-Path $zip) { Remove-Item $zip -Force }
+          Compress-Archive -Path (Join-Path $work '*') -DestinationPath $zip
+          if (-not (Test-Path $zip)) { throw 'no source archive was written' }
+          if ((Get-Item $zip).Length -le 0) { throw 'the source archive is empty' }
+          Write-Host "GPL source archive: $((Get-Item $zip).Length) bytes"
+
       - name: Install Inno Setup
         run: choco install innosetup --no-progress -y
 
@@ -196,6 +224,10 @@ jobs:
           # The engine payload ships with the release: the app downloads it by that exact
           # name from releases/latest, and looks its hash up in this same sums file.
           $assets = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip')
+          # The source for the one GPL-2.0 program in the payload: it is part of the release, not
+          # an extra, because a binary distributed without its corresponding source is not
+          # something this project ships.
+          $assets += @('release/ideviceinstaller-1.2.0-source.zip')
           # A rotation release also carries the new key set; nothing else does.
           if (Test-Path 'release/hd-recovery-keys.txt') {
             $assets += @('release/hd-recovery-keys.txt','release/hd-recovery-keys.txt.minisig')
@@ -206,7 +238,7 @@ jobs:
           $sums = 'release/SHA256SUMS.txt'
           # Only the builds are listed: the signature and the public key are not
           # inputs to the checksums they travel with.
-          $checked = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip')
+          $checked = @('dist/HDRecovery.exe','release/HDRecovery_Setup.exe','release/HDRecovery-engine.zip','release/ideviceinstaller-1.2.0-source.zip')
           foreach ($a in $checked) {
             if (-not (Test-Path $a)) { throw "missing build output: $a" }
             if ((Get-Item $a).Length -le 0) { throw "empty build output: $a" }

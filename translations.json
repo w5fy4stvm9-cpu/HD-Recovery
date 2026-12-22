@@ -11687,22 +11687,6 @@
       "pt": "Não foi possível iniciar {name}: o ficheiro não está lá.",
       "vi": "Không thể khởi chạy {name}: không có tệp đó."
     },
-    "Список приложений читает ideviceinstaller. В этой сборке его нет: он под GPL-2.0, а движок под LGPL-2.1 и LGPL-3.0, поэтому в один архив он не входит. Движок при этом готов.": {
-      "en": "The app list is read by ideviceinstaller. This build does not include it: it is under GPL-2.0 while the engine is under LGPL-2.1 and LGPL-3.0, so it is not part of the same archive. The engine itself is ready.",
-      "zh": "应用列表由 ideviceinstaller 读取。此构建不包含它：它采用 GPL-2.0，而引擎采用 LGPL-2.1 和 LGPL-3.0，因此不放在同一压缩包中。引擎本身已就绪。",
-      "ar": "قائمة التطبيقات يقرأها ideviceinstaller، وهو غير مضمن في هذا الإصدار لأنه تحت GPL-2.0 بينما المحرّك تحت LGPL-2.1 وLGPL-3.0. المحرّك جاهز.",
-      "es": "La lista de aplicaciones la lee ideviceinstaller. Esta compilación no lo incluye: está bajo GPL-2.0 mientras que el motor está bajo LGPL-2.1 y LGPL-3.0, así que no forma parte del mismo archivo. El motor sí está listo.",
-      "pt": "A lista de aplicações é lida pelo ideviceinstaller. Esta compilação não o inclui: está sob GPL-2.0 enquanto o motor está sob LGPL-2.1 e LGPL-3.0, por isso não faz parte do mesmo arquivo. O motor está pronto.",
-      "vi": "Danh sách ứng dụng do ideviceinstaller đọc. Bản dựng này không kèm nó: nó theo GPL-2.0 còn bộ máy theo LGPL-2.1 và LGPL-3.0, nên không nằm trong cùng một tệp nén. Bộ máy thì đã sẵn sàng."
-    },
-    "Список приложений недоступен: ideviceinstaller не входит в эту сборку (GPL-2.0). Движок при этом готов, готовить его заново не нужно.": {
-      "en": "The app list is unavailable: ideviceinstaller is not part of this build (GPL-2.0). The engine itself is ready, so there is no need to prepare it again.",
-      "zh": "应用列表不可用：ideviceinstaller 不在本次构建中（GPL-2.0）。引擎本身已就绪，无需重新准备。",
-      "ar": "قائمة التطبيقات غير متاحة: ideviceinstaller ليس جزءًا من هذا الإصدار (GPL-2.0). المحرّك جاهز، ولا حاجة إلى تهيئته من جديد.",
-      "es": "La lista de aplicaciones no está disponible: ideviceinstaller no forma parte de esta compilación (GPL-2.0). El motor sí está listo, no hace falta prepararlo otra vez.",
-      "pt": "A lista de aplicações não está disponível: o ideviceinstaller não faz parte desta compilação (GPL-2.0). O motor está pronto, não é preciso prepará-lo de novo.",
-      "vi": "Danh sách ứng dụng không khả dụng: ideviceinstaller không thuộc bản dựng này (GPL-2.0). Bộ máy đã sẵn sàng, không cần chuẩn bị lại."
-    },
     "Проверяем контрольную сумму.": {
       "en": "Checking the checksum.",
       "zh": "正在校验校验和。",
@@ -23451,6 +23435,22 @@
       "es": "Serie de Touch ID",
       "pt": "Série do Touch ID",
       "vi": "Số sê-ri Touch ID"
+    },
+    "Список приложений читает ideviceinstaller, а в этом движке его нет. Соберите движок заново, и страница заработает.": {
+      "en": "The app list is read by ideviceinstaller, and this engine does not have it. Build the engine again and the page will work.",
+      "zh": "应用列表由 ideviceinstaller 读取，而此引擎中没有它。请重新构建引擎，页面即可使用。",
+      "ar": "قائمة التطبيقات يقرأها ideviceinstaller، وهذا المحرّك لا يحتويه. أعد بناء المحرّك وستعمل الصفحة.",
+      "es": "La lista de aplicaciones la lee ideviceinstaller, y este motor no lo tiene. Vuelva a preparar el motor y la página funcionará.",
+      "pt": "A lista de aplicações é lida pelo ideviceinstaller, e este motor não o tem. Prepare o motor de novo e a página vai funcionar.",
+      "vi": "Danh sách ứng dụng do ideviceinstaller đọc, mà bộ máy này không có nó. Hãy dựng lại bộ máy thì trang sẽ chạy."
+    },
+    "Список приложений недоступен: в движке нет ideviceinstaller. Соберите движок заново.": {
+      "en": "The app list is unavailable: the engine has no ideviceinstaller. Build the engine again.",
+      "zh": "应用列表不可用：引擎中没有 ideviceinstaller。请重新构建引擎。",
+      "ar": "قائمة التطبيقات غير متاحة: لا يوجد ideviceinstaller في المحرّك. أعد بناء المحرّك.",
+      "es": "La lista de aplicaciones no está disponible: el motor no tiene ideviceinstaller. Vuelva a preparar el motor.",
+      "pt": "A lista de aplicações não está disponível: o motor não tem o ideviceinstaller. Prepare o motor de novo.",
+      "vi": "Danh sách ứng dụng không khả dụng: bộ máy không có ideviceinstaller. Hãy dựng lại bộ máy."
     }
   }
 }

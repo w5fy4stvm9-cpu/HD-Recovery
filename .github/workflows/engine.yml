@@ -243,6 +243,19 @@ jobs:
               $in = [System.IO.File]::OpenRead($f.FullName)
               try { $in.CopyTo($out) } finally { $in.Dispose(); $out.Dispose() }
             }
+            # The archive carries one GPL-2.0 program, so it carries that program's licence and
+            # the note that says where its source is. A zip that arrives on its own, without the
+            # installer beside it, still tells the person holding it what their rights are.
+            foreach ($pair in @(@('deps/GPL-2.0.txt','LICENSES/GPL-2.0.txt'),
+                                @('deps/SOURCE-FOR-GPL-TOOL.txt','LICENSES/SOURCE-FOR-GPL-TOOL.txt'))) {
+              $name = $pair[0]; $src = $pair[1]
+              if (-not (Test-Path $src)) { throw "the payload needs $src and it is not in the repository" }
+              $entry = $zip.CreateEntry($name, [System.IO.Compression.CompressionLevel]::Optimal)
+              $entry.LastWriteTime = $fixed
+              $out = $entry.Open()
+              $bytes = [System.IO.File]::ReadAllBytes($src)
+              try { $out.Write($bytes, 0, $bytes.Length) } finally { $out.Dispose() }
+            }
           } finally { $zip.Dispose() }
           $zip = Get-Item $zipPath
           $h = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()

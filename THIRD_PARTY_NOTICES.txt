@@ -40,12 +40,21 @@ above. LGPL-2.1 section 6 and LGPL-3.0 section 4 apply: you may relink these lib
 a modified version of your own, and the sources listed here are the exact ones the shipped
 binaries were built from.
 
-Apps page tool, not shipped: ideviceinstaller
+Apps page tool, shipped: ideviceinstaller 1.2.0 (GPL-2.0)
 https://github.com/libimobiledevice/ideviceinstaller, commit 1762d5f12fc590b48877aac644ba3bccb72f33f9
-It is the only GPL-2.0 component the app can use, and it is deliberately left out of the
-payload so that everything shipped is LGPL. The Apps page reports it as missing. A machine
-that builds the engine from source gets it from build_engine.sh, and then its own GPL-2.0
-licence, source and notice obligations apply to that copy.
+The payload carries deps/bin/ideviceinstaller.exe. The Apps page starts it as a child process to
+read which applications are on the phone and how much space each one uses; nothing is installed,
+upgraded or removed. It is the only GPL-2.0 component in the payload, and where this notice, the
+application agreement or the HD Recovery licence in LICENSE says anything that would restrict
+copying, modification or redistribution of that program, the GPL-2.0 terms of that program govern
+it, and the rest of this notice does not apply to it.
+
+No patch is applied to it. The complete corresponding source is the upstream revision above, and
+it travels with every release that ships the binary as ideviceinstaller-1.2.0-source.zip, made by
+.github/workflows/build.yml from that exact revision and refused if the checkout is not at it.
+The same source is offered in writing here as well: on request, for three years from the release
+date, at no charge beyond the cost of delivery. Its licence text is LICENSES/GPL-2.0.txt in this
+folder's third-party-licenses directory and deps/GPL-2.0.txt beside the binary in the payload.
 
 Apple TSS signing check: the request format follows the libauthinstall convention implemented by idevicerestore
 (https://github.com/libimobiledevice/idevicerestore), tsschecker (https://github.com/tihmstar/tsschecker) and

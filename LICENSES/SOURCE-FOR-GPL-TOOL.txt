@@ -1,0 +1,16 @@
+Source for the GPL program in this payload
+==========================================
+
+deps/bin/ideviceinstaller.exe is ideviceinstaller 1.2.0, GPL-2.0, built from
+https://github.com/libimobiledevice/ideviceinstaller at commit
+1762d5f12fc590b48877aac644ba3bccb72f33f9 with no patch applied, by
+.github/workflows/build.yml in the HD Recovery repository.
+
+The complete corresponding source is attached to the same release as
+ideviceinstaller-1.2.0-source.zip, and the build flags are in that repository's
+build_engine.sh. HD Recovery will supply the same source on request for three
+years from the release date, at no charge beyond the cost of delivery.
+
+The licence text is deps/GPL-2.0.txt beside this file. The GPL-2.0 terms of that
+program govern it, and nothing in the application agreement or in the HD Recovery
+licence restricts the rights those terms give you in it.
