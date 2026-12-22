@@ -1,3 +1,12 @@
+## 1.23.29 - December 22, 2026
+
+- The stranger check that guards a release downloaded six files and then walked the signed sums,
+  which now name the source archive for the GPL program as well: it stopped at a file it had
+  never fetched. It fetches that archive too and checks four files, so the source a stranger
+  downloads is verified from outside like everything else.
+- Carries the Apple diagnostics page, the mode history and the two fixes below, which is why it
+  is the build to install: 1.23.27 and 1.23.28 were stopped before they published.
+
 ## 1.23.28 - December 22, 2026
 
 - The models list was unreachable: `models_list` was written as a staticmethod that still asked

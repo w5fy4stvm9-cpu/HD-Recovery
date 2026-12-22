@@ -327,7 +327,10 @@ jobs:
           $base = "https://github.com/${{ github.repository }}/releases/download/$tag"
           $dir = Join-Path $env:RUNNER_TEMP 'published'
           New-Item -ItemType Directory -Force -Path $dir | Out-Null
-          foreach ($n in 'HDRecovery.exe','HDRecovery_Setup.exe','HDRecovery-engine.zip','SHA256SUMS.txt','SHA256SUMS.txt.minisig','hd-recovery.pub') {
+          # Every file the signed sums name is downloaded here, the source archive for the one
+          # GPL program included: a stranger has to be able to verify that too, and a list that
+          # leaves it out fails the check the moment the sums name it.
+          foreach ($n in 'HDRecovery.exe','HDRecovery_Setup.exe','HDRecovery-engine.zip','ideviceinstaller-1.2.0-source.zip','SHA256SUMS.txt','SHA256SUMS.txt.minisig','hd-recovery.pub') {
             Invoke-WebRequest -Uri "$base/$n" -OutFile (Join-Path $dir $n)
           }
           Push-Location $dir
@@ -341,7 +344,7 @@ jobs:
               if ($got -ne $want) { throw "published $name hashes to $got, the signed list says $want" }
               $checked++
             }
-            if ($checked -lt 3) { throw "only $checked files were checked; the release should carry three" }
+            if ($checked -lt 4) { throw "only $checked files were checked; the release should carry four" }
             & $env:MINISIGN_EXE -V -m 'SHA256SUMS.txt' -p 'hd-recovery.pub'
             if ($LASTEXITCODE -ne 0) { throw "the published signature does not verify with the published key" }
             Write-Host "published release verified from outside: $checked files, signature and key"
