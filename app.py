@@ -1853,11 +1853,15 @@ class Studio:
         try:
             return nandidentity.read(root)
         except Exception as error:  # noqa: BLE001 - a read that failed is a state, not a crash
-            self._write('nand identity: %r' % (error,), 'warn')
+            # The bare sentence, never one composed around the exception: `_write` turns a
+            # catalogue sentence back into its key and its values, so the console reads it in
+            # whatever language is on screen. Composing text around it froze the language the
+            # error happened to be raised in, and an Arabic sentence then appeared on a Russian
+            # page.
+            self._write(str(error)[:160], 'warn')
             return {'state': 'failed', 'node': '', 'rows': [], 'missing': [], 'seen': [],
                     'tried': list(nandidentity.NODES),
-                    'note': self._tr('Прочитать запись накопителя не удалось: {error}',
-                                     error=str(error)[:160])}
+                    'note': self._tr('Прочитать запись накопителя не удалось.')}
 
     def panic_rank(self):
         """What the open report is consistent with, ranked against the phone on the bench.
@@ -1882,11 +1886,11 @@ class Studio:
         try:
             context['disk_text'] = (matrix_readings.read(root) or {}).get('disk') or ''
         except Exception as error:  # noqa: BLE001 - no reading is a state the card can show
-            self._write('panic rank disk: %r' % (error,), 'warn')
+            self._write(str(error)[:160], 'warn')
         try:
             context['gauge'] = gauge.read(root) or {}
         except Exception as error:  # noqa: BLE001
-            self._write('panic rank battery: %r' % (error,), 'warn')
+            self._write(str(error)[:160], 'warn')
         return context
 
     def apple_diagnostics_open(self, serial=''):

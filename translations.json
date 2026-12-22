@@ -24743,6 +24743,14 @@
       "es": "Comando de lectura con BROADCAST_ID o GROUP_ID.",
       "pt": "Comando de leitura com BROADCAST_ID ou GROUP_ID.",
       "vi": "Lệnh đọc với BROADCAST_ID hoặc GROUP_ID."
+    },
+    "Прочитать запись накопителя не удалось.": {
+      "en": "The storage entry could not be read.",
+      "zh": "无法读取存储记录。",
+      "ar": "سجل التخزين مقرأش.",
+      "es": "No se pudo leer la entrada de almacenamiento.",
+      "pt": "Não foi possível ler o registo de armazenamento.",
+      "vi": "Không đọc được bản ghi lưu trữ."
     }
   }
 }

@@ -1,5 +1,5 @@
 #define MyAppName "HD Recovery"
-#define MyAppVersion "1.23.34"
+#define MyAppVersion "1.23.35"
 ; The offline setup carries the WebView2 Evergreen standalone installer, so a machine with no
 ; internet can still get a working app. The small setup stays the one every update downloads.
 #ifdef OFFLINE
@@ -24,11 +24,11 @@ OutputDir=release
 OutputBaseFilename={#SetupName}
 SetupIconFile=app.ico
 UninstallDisplayIcon={app}\HDRecovery.exe
-VersionInfoVersion=1.23.34.0
+VersionInfoVersion=1.23.35.0
 VersionInfoCompany=Hamedo dev
 VersionInfoDescription=HD Recovery Setup
 VersionInfoProductName=HD Recovery
-VersionInfoProductVersion=1.23.34
+VersionInfoProductVersion=1.23.35
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

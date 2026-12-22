@@ -1,3 +1,20 @@
+## 1.23.35 - December 22, 2026
+
+One release carrying the batch, because 1.23.30 to 1.23.34 were stopped at the UI test and never
+published.
+
+- The Apple session opens in the program's own window with the six-step rail, the PDF filed by
+  serial, one route from iPhone 12, the region line, and no workaround of any kind.
+- The panic page ranks what the report is consistent with, from the report's own words, the
+  reference row and the phone on the bench, and says plainly that it is not a verdict.
+- The NAND page reads vendor, model, firmware and storage serial from the phone itself, and the
+  matrix opens a cell's own panel.
+- The MID lookup page, its table registered with the installer and the exe.
+- Fixed: a sentence raised in one language stayed in that language on the page. The console line
+  that carried an exception was composed around it, so the text froze in the language it was
+  raised in and an Arabic sentence appeared on a Russian page. A catalogue sentence is now kept
+  as its key and its values, and the log card paints it in the language on screen.
+
 ## 1.23.34 - December 22, 2026
 
 - New page: MID lookup. A MID (0x010B) or a part name (S2MPB02) is answered from the master
