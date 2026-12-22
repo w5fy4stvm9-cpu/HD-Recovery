@@ -25,6 +25,7 @@ document for a customer.
 
 import json
 import os
+import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -76,10 +77,48 @@ SUPPORTED = 'Диагностика Apple есть на iPhone 12 и новее 
 STARTS = 'Телефон должен включаться: диагностика загружается на самом телефоне.'
 BROWSER = 'Нужен браузер на этом компьютере: страницу Apple программа открывает в браузере по умолчанию.'
 
+# What the console route has to say about itself, on the card and before anything else. Apple's
+# Self Service Diagnostics is region-limited: on 22 December 2026 the page answered from Egypt
+# with "This feature is currently not available in your region", and a technician who promised a
+# customer a session would have promised something Apple then refused. No workaround is offered
+# here, because none is verified, and a page that guesses is worse than one that warns.
+REGION = ('Страница Apple работает не во всех странах: 22 декабря 2026 из Египта она ответила '
+          '«This feature is currently not available in your region». Проверьте это до того, как '
+          'обещать клиенту сеанс.')
+# The record is the path that always works, so on this route it is named as the main one.
+MANUAL = ('Главное на этом маршруте — запись: пройдите, что можете, и отметьте каждый тест сами. '
+          'Отказ страницы Apple — не сбой программы и не повод бросать проверку.')
+# Removed with the split: the page no longer claims two routes, so it has no difference to state.
+DIFFERENCE = ''
+SESSION_TITLE_CONSOLE = 'Сеанс Apple'
+SESSION_TITLE_DEVICE = 'Сеанс и запись'
+
+# The rail the technician works down, in the order the picture he sent shows it. Each step says
+# where it stands from something that was actually recorded: the route the model gave, the moment
+# the session was opened, the technician's own word that diagnostics mode came up, the marks he
+# gave each suite, and the PDF he saved from Apple's page. Nothing here is inferred from the
+# phone: a step nobody recorded is not done, and the rail says so.
+STEPS = (
+    ('prepare', 'Подготовка: маршрут и телефон'),
+    ('session', 'Сеанс Apple открыт'),
+    ('mode', 'Режим диагностики на телефоне'),
+    ('tests', 'Тесты пройдены'),
+    ('pdf', 'PDF результата сохранён'),
+    ('record', 'Отметки записаны'),
+)
+
+SESSION_EMBEDDED = 'Сеанс открыт в окне программы.'
+SESSION_BROWSER = ('Окно программы не может показать страницу Apple на этом компьютере ({why}), '
+                   'поэтому она открыта в браузере по умолчанию. Сеанс от этого не меняется: он '
+                   'принадлежит Apple.')
+PDF_LINE = ('PDF сохраняет мастер на странице Apple, а программа кладёт его к записи этого '
+            'телефона по серийному номеру. Программа не делает PDF сама.')
+
+
 # The two routes, each with the steps Apple documents.
 ROUTES = {
     'console': {
-        'label': 'Сеанс Apple в браузере: iPhone 12 и новее',
+        'label': 'Сеанс Apple: iPhone 12 и новее',
         'label_ar': 'جلسة آبل في المتصفح',
         'steps': (
             'Выключите телефон и подождите 30 секунд.',
@@ -90,21 +129,12 @@ ROUTES = {
         ),
         'note': INTERNET,
     },
-    'ondevice': {
-        'label': 'Диагностика Apple на самом телефоне: iPhone 14 и новее',
-        'label_ar': 'تشخيص آبل على التليفون',
-        'steps': (
-            'Выключите телефон.',
-            'Включите его, удерживая боковую кнопку, пока не откроется Recovery Assistant.',
-            'Нажмите «Режим диагностики», подключитесь к Wi-Fi и пройдите тесты на экране телефона.',
-        ),
-        'note': 'Пароль и Apple ID не нужны: диагностика идёт в отдельной среде.',
-    },
     'none': {
-        'label': 'Этот телефон не поддерживает диагностику Apple',
-        'label_ar': 'التليفون ده مش بيدعم تشخيص آبل',
+        'label': 'На этом телефоне сеанса Apple нет',
+        'label_ar': 'التليفون ده مفيش عليه جلسة آبل',
         'steps': (),
-        'note': '',
+        'note': ('Сеанса Apple на этой модели нет. Запись ниже работает: пройдите, что можете, '
+                 'и отметьте каждый тест сами.'),
     },
     'unknown': {
         'label': 'Маршрут не выбран: модель не прочитана',
@@ -114,9 +144,9 @@ ROUTES = {
     },
 }
 
-# The second route an iPhone 14 or newer also has. It is offered, never chosen: the on-device
-# suite is the shorter path and the one Apple's page leads with.
-ALTERNATIVE = 'У iPhone 14 и новее есть и второй путь: сеанс Apple в браузере.'
+# There is no second path and no model split: every supported phone takes the same session. The
+# line below is kept empty so the card has nothing to say about a difference that does not exist.
+ALTERNATIVE = ''
 
 REASONS = {
     'no_model': 'Модель не прочитана: подключите телефон и прочитайте сведения.',
@@ -129,12 +159,10 @@ REASONS = {
     'bad_status': 'Такого ответа нет: прошёл или найдена проблема.',
 }
 
-# iPhone12,x is the iPhone 11 family, iPhone13,x the iPhone 12 family: the console route starts
-# at the 12, which is the 13 series, and the on-device route at the 14, which is the 15 series.
-# The rule is Apple's model list, not the chip: an iPhone SE (3rd generation) is iPhone14,6 and
-# takes the console route, although it carries the same A15 as an iPhone 13.
+# iPhone12,x is the iPhone 11 family and iPhone13,x the iPhone 12 family, so the session starts
+# at series 13. The rule is Apple's model list, not the chip: an iPhone SE (3rd generation) is
+# iPhone14,6 and takes the same session, although it carries the A15 of an iPhone 13.
 CONSOLE_FROM_SERIES = 13
-ONDEVICE_FROM_SERIES = 15
 IOS_MINIMUM = 17
 
 
@@ -170,7 +198,10 @@ def route(fields=None):
     if number < CONSOLE_FROM_SERIES:
         return 'none', 'too_old'
     major = ios_major(fields.get('version'))
-    chosen = 'ondevice' if number >= ONDEVICE_FROM_SERIES else 'console'
+    # One session, from iPhone 12 onward. There is no model split: the 12, 13, 14 and later
+    # all reach the same Apple session, and the threshold that belongs to another feature
+    # (NeRD / Nearby Recovery, the probe-only BLE work) has no place on this page.
+    chosen = 'console'
     if major is None:
         # The phone did not say which iOS it runs, and every route here needs 17 or later. The
         # route is still chosen by the model, and the card says what could not be checked.
@@ -235,6 +266,53 @@ def forget(path, serial):
     return ''
 
 
+def mark_mode(path, serial, when=None):
+    """The technician's own word that diagnostics mode came up on the phone.
+
+    The program cannot see Apple's diagnostics environment: it is a separate system on the
+    device and nothing about it is exposed over the channel this program uses. So the step is
+    marked by the person looking at the screen, and the mark carries his time.
+    """
+    if not serial:
+        return 'no_serial'
+    data = _read(path)
+    entry = _entry(data, serial)
+    entry['mode_at'] = _now(when).isoformat(timespec='seconds')
+    data[serial] = entry
+    _write(path, data)
+    return ''
+
+
+def attach_pdf(path, serial, source, when=None, folder=None):
+    """Copy the PDF the technician saved from Apple's page into this phone's record.
+
+    The file is his: Apple's page produced it and he saved it. The copy is kept beside the
+    record, keyed by serial, so the session and its result travel together. Returns the stored
+    path, or '' when there was nothing to copy.
+    """
+    if not serial or not source:
+        return ''
+    source = Path(source)
+    if not source.is_file():
+        return ''
+    target_dir = Path(folder) if folder else Path(path).parent / 'apple-diagnostics' / _safe(serial)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / ('result-%s.pdf' % _now(when).strftime('%Y%m%d-%H%M%S'))
+    shutil.copy2(source, target)
+    data = _read(path)
+    entry = _entry(data, serial)
+    entry['pdf'] = {'path': str(target), 'at': _now(when).isoformat(timespec='seconds'),
+                    'source': str(source)}
+    data[serial] = entry
+    _write(path, data)
+    return str(target)
+
+
+def _safe(text):
+    """A folder name made from a serial number: nothing that can leave the folder."""
+    return ''.join(ch for ch in str(text or '') if ch.isalnum() or ch in '-_') or 'unknown'
+
+
 def opened(path, serial, route_key, when=None):
     """Remember that Apple's page was opened for this phone, and when.
 
@@ -255,12 +333,33 @@ def opened(path, serial, route_key, when=None):
 def needs(route_key):
     """What the card lists under «Что нужно»: the same two lines on both routes, and the browser
     only where the session runs in one."""
-    if route_key not in ('console', 'ondevice'):
+    if route_key not in ('console',):
         return []
     lines = [SUPPORTED, STARTS]
     if route_key == 'console':
         lines.append(BROWSER)
     return lines
+
+
+def _steps(route_key, stored, counts):
+    """The rail, each step marked from what was recorded and nothing else."""
+    done = {
+        'prepare': route_key == 'console',
+        'session': bool(stored.get('opened_at')),
+        'mode': bool(stored.get('mode_at')),
+        'tests': bool(counts.get('passed') or counts.get('issues')) and not counts.get('not_run'),
+        'pdf': bool((stored.get('pdf') or {}).get('path')) if isinstance(stored.get('pdf'), dict) else False,
+        'record': bool(counts.get('passed') or counts.get('issues')),
+    }
+    at = {'session': str(stored.get('opened_at') or ''), 'mode': str(stored.get('mode_at') or ''),
+          'pdf': str((stored.get('pdf') or {}).get('at') or '') if isinstance(stored.get('pdf'), dict) else ''}
+    rail, current = [], True
+    for key, label in STEPS:
+        state = 'done' if done.get(key) else ('now' if current else 'todo')
+        if state != 'done':
+            current = False
+        rail.append({'key': key, 'label': label, 'state': state, 'at': at.get(key, '')})
+    return rail
 
 
 def card(fields=None, path=None, action=None, now=None):
@@ -282,6 +381,8 @@ def card(fields=None, path=None, action=None, now=None):
             error = forget(path, serial)
         elif parts[0] == 'opened':
             error = opened(path, serial, route_key, when=now)
+        elif parts[0] == 'mode':
+            error = mark_mode(path, serial, when=now)
 
     stored = _entry(_read(path), serial) if serial else {}
     answers = stored.get('tests') if isinstance(stored.get('tests'), dict) else {}
@@ -303,7 +404,7 @@ def card(fields=None, path=None, action=None, now=None):
             'status': status,
             'status_label': STATUS_LABELS[status],
             'at': str(answer.get('at') or ''),
-            'enabled': bool(serial) and route_key in ('console', 'ondevice'),
+            'enabled': bool(serial) and route_key == 'console',
         })
 
     state = ''
@@ -323,10 +424,20 @@ def card(fields=None, path=None, action=None, now=None):
         'route': {'key': route_key, 'label': chosen['label'], 'label_ar': chosen['label_ar'],
                   'steps': list(chosen['steps']), 'note': chosen['note']},
         'alternative': ALTERNATIVE if route_key == 'ondevice' else '',
+        # The console route's own honesty: the page may refuse by region, the record is the main
+        # path, and the on-device route is not gated by that page.
+        'region': REGION if route_key == 'console' else '',
+        'manual': MANUAL if route_key == 'console' else '',
+        'difference': '',
+        'session_title': SESSION_TITLE_CONSOLE if route_key == 'console' else SESSION_TITLE_DEVICE,
         'needs': needs(route_key),
         'tests': rows,
         'counts': counts,
         'opened_at': str(stored.get('opened_at') or ''),
+        'mode_at': str(stored.get('mode_at') or ''),
+        'pdf': dict(stored.get('pdf') or {}) if isinstance(stored.get('pdf'), dict) else {},
+        'steps': _steps(route_key, stored, counts),
+        'pdf_line': PDF_LINE,
         'url': CONSOLE_URL,
         'page': ONDEVICE_PAGE,
         'store': str(path),

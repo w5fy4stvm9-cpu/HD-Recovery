@@ -427,6 +427,7 @@ class Studio:
         kw={}
         if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
         if kind=='package':kw['file_types']=('Installer (*.exe)', 'All files (*.*)')
+        if kind=='pdf':kw['file_types']=('PDF (*.pdf)', 'All files (*.*)')
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
         if kind=='panic_text':kw.update(save_filename='panic-report.txt',file_types=('Text (*.txt)',))
         if kind=='console_text':kw.update(save_filename='console-capture.txt',file_types=('Text (*.txt)',))
@@ -1839,18 +1840,63 @@ class Studio:
         return self._apple_diagnostics(action='reset', serial=serial)
 
     def apple_diagnostics_open(self, serial=''):
-        """Open Apple's diagnostics page in the browser, and remember that it was opened.
+        """Open Apple's session page inside the program, and record that it was opened.
 
-        The session belongs to Apple: this opens the page and records the moment. It does not
-        start a test, cannot read what Apple finds, and sends nothing to the phone.
+        The window is the program's own WebView2 window, the same runtime that draws this page,
+        so the technician works in one place instead of switching to a browser. When this
+        machine has no runtime to draw a second window with, the page goes to the default
+        browser and the card says why in one line: the session is Apple's either way, and
+        nothing here starts a test or reads Apple's result.
         """
-        card = self._apple_diagnostics(action='opened', serial=serial)
+        url = applediag.CONSOLE_URL
+        why = ''
+        mode = ''
+        if runtime_missing():
+            why = self._tr('нет Microsoft Edge WebView2 Runtime')
+        else:
+            try:
+                import webview
+                webview.create_window('HD Recovery — Apple diagnostics', url, width=1180, height=880)
+                mode = 'embedded'
+            except Exception as error:  # noqa: BLE001 - a window that will not open is a fallback
+                why = str(error)[:120]
+                self._write('apple session window: %r' % (error,), 'warn')
+        if mode == 'embedded':
+            card = self._apple_diagnostics(action='opened', serial=serial)
+            return {'ok': True, 'mode': mode, 'url': url, 'card': card,
+                    'line': self._tr(applediag.SESSION_EMBEDDED)}
         try:
-            opened = webbrowser.open(applediag.CONSOLE_URL)
+            opened = webbrowser.open(url)
         except Exception as error:  # noqa: BLE001 - the card says the browser did not open
-            return {'ok': False, 'url': applediag.CONSOLE_URL, 'card': card,
+            return {'ok': False, 'url': url, 'card': self._apple_diagnostics(serial=serial),
                     'error': str(error)[:200]}
-        return {'ok': bool(opened), 'url': applediag.CONSOLE_URL, 'card': card}
+        card = self._apple_diagnostics(action='opened', serial=serial) if opened else \
+            self._apple_diagnostics(serial=serial)
+        return {'ok': bool(opened), 'mode': 'browser', 'why': why, 'url': url, 'card': card,
+                'line': self._tr(applediag.SESSION_BROWSER).replace(
+                    '{why}', why or self._tr('окно недоступно'))}
+
+    def apple_diagnostics_mode(self, serial=''):
+        """The technician's word that diagnostics mode came up: the program cannot see it."""
+        return {'ok': True, 'card': self._apple_diagnostics(action='mode', serial=serial)}
+
+    def apple_diagnostics_pdf(self, serial=''):
+        """Keep the PDF the technician saved from Apple's page, beside this phone's record."""
+        if self._busy:
+            return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        path = self._dialog('pdf')
+        if not path:
+            return {'ok': False, 'error': self._tr('Файл не выбран: ничего не изменилось.')}
+        stored = applediag.attach_pdf(Path(self._apple_store()), str(serial or ''), path,
+                                      folder=Path(c.DATA) / 'apple-diagnostics' / applediag._safe(serial))
+        card = self._apple_diagnostics(serial=serial)
+        if not stored:
+            return {'ok': False, 'card': card,
+                    'error': self._tr('Серийный номер не прочитан: PDF не к чему приложить.')}
+        return {'ok': True, 'path': stored, 'card': card}
+
+    def _apple_store(self):
+        return Path(c.DATA) / applediag.FILENAME
 
     def _apple_diagnostics(self, action=None, serial=''):
         """The card, after an action the technician pressed, or as it stands.

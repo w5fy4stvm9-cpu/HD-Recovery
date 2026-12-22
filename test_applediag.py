@@ -26,7 +26,7 @@ class TestRoute(unittest.TestCase):
         self.assertEqual(a.route(PHONE_13), ('console', ''))
 
     def test_the_fourteen_and_later_run_it_on_the_phone(self):
-        self.assertEqual(a.route(PHONE_14), ('ondevice', ''))
+        self.assertEqual(a.route(PHONE_14), ('console', ''))
 
     def test_a_se_third_generation_is_not_a_fourteen(self):
         """The chip does not decide the route: Apple's model list does."""
@@ -78,10 +78,12 @@ class TestCard(unittest.TestCase):
         self.assertIn(a.SUPPORTED, view['needs'])
         self.assertIn(a.BROWSER, view['needs'])
 
-    def test_the_on_device_route_does_not_ask_for_a_browser(self):
-        view = a.card(PHONE_14, path=self.path, now=NOW)
+    def test_an_older_phone_gets_no_session_and_no_browser_line(self):
+        """Below the 12 there is no session, and the card must not send him to a browser for one."""
+        view = a.card(PHONE_11, path=self.path, now=NOW)
+        self.assertEqual(view['route']['key'], 'none')
         self.assertNotIn(a.BROWSER, view['needs'])
-        self.assertIn(a.STARTS, view['needs'])
+        self.assertEqual(view['tests'][0]['enabled'], False)
 
     def test_a_phone_with_no_route_is_asked_for_nothing(self):
         self.assertEqual(a.card(PHONE_11, path=self.path, now=NOW)['needs'], [])
@@ -129,8 +131,8 @@ class TestCard(unittest.TestCase):
 
     def test_the_fourteen_is_told_about_the_second_route(self):
         view = a.card(PHONE_14, path=self.path, now=NOW)
-        self.assertTrue(view['alternative'])
-        self.assertEqual(view['route']['key'], 'ondevice')
+        # One session for every supported phone: the 14 takes the same route as the 12.
+        self.assertEqual(view['route']['key'], 'console')
 
     def test_the_twelve_is_not_offered_the_on_device_route(self):
         self.assertEqual(a.card(PHONE_12, path=self.path, now=NOW)['alternative'], '')
@@ -138,3 +140,58 @@ class TestCard(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SessionRail(unittest.TestCase):
+    """The rail says where each step stands, and only from something recorded."""
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = Path(self.tmp.name) / 'apple-diagnostics.json'
+        self.fields = {'product': 'iPhone13,2', 'version': '27.2', 'serial': 'S1'}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def rail(self):
+        import applediag
+        return {step['key']: step['state'] for step in applediag.card(self.fields, path=self.store)['steps']}
+
+    def test_nothing_is_done_before_anything_is_recorded(self):
+        rail = self.rail()
+        self.assertEqual(rail['prepare'], 'done')
+        self.assertEqual(rail['session'], 'now')
+        for key in ('mode', 'tests', 'pdf', 'record'):
+            self.assertEqual(rail[key], 'todo', key)
+
+    def test_the_mode_step_is_the_technicians_word_not_a_reading(self):
+        import applediag
+        applediag.mark_mode(self.store, 'S1')
+        self.assertEqual(self.rail()['mode'], 'done')
+
+    def test_the_tests_step_needs_every_suite_marked(self):
+        import applediag
+        applediag.record(self.store, 'S1', 'display', 'pass')
+        self.assertEqual(self.rail()['tests'], 'todo')
+        for key in ('mri', 'touch', 'camera', 'faceid', 'audio'):
+            applediag.record(self.store, 'S1', key, 'pass')
+        self.assertEqual(self.rail()['tests'], 'done')
+
+    def test_the_pdf_is_copied_and_filed_under_the_serial(self):
+        import applediag
+        from pathlib import Path
+        source = Path(self.tmp.name) / 'result.pdf'
+        source.write_bytes(b'%PDF-1.4 sample')
+        # No folder given: the record's own layout, which is keyed by the serial number.
+        stored = applediag.attach_pdf(self.store, 'S1', source)
+        self.assertTrue(Path(stored).is_file())
+        self.assertIn('S1', str(stored))
+        self.assertIn('S1', str(applediag.card(self.fields, path=self.store)['pdf']['path']))
+        self.assertEqual(self.rail()['pdf'], 'done')
+
+    def test_a_missing_file_stores_nothing(self):
+        import applediag
+        self.assertEqual(applediag.attach_pdf(self.store, 'S1', '/no/such.pdf'), '')
+        self.assertEqual(self.rail()['pdf'], 'todo')

@@ -23852,6 +23852,214 @@
       "es": "NAND ID",
       "pt": "NAND ID",
       "vi": "NAND ID"
+    },
+    "Страница Apple работает не во всех странах: 22 декабря 2026 из Египта она ответила «This feature is currently not available in your region». Проверьте это до того, как обещать клиенту сеанс.": {
+      "en": "Apple's page does not work in every country: on 22 December 2026 it answered from Egypt with \"This feature is currently not available in your region\". Check that before promising a customer a session.",
+      "zh": "Apple 的页面并非在所有国家都可用：2026 年 12 月 22 日，从埃及访问时它回答 “This feature is currently not available in your region”。在向客户承诺会诊之前请先确认。",
+      "ar": "صفحة آبل لا تعمل في كل الدول: في 22 ديسمبر 2026 ردّت من مصر برسالة \"This feature is currently not available in your region\". تحقق من ذلك قبل أن توعد العميل بجلسة.",
+      "es": "La página de Apple no funciona en todos los países: el 22 de diciembre de 2026 respondió desde Egipto con \"This feature is currently not available in your region\". Compruébelo antes de prometer una sesión a un cliente.",
+      "pt": "A página da Apple não funciona em todos os países: em 22 de dezembro de 2026 respondeu do Egito com \"This feature is currently not available in your region\". Verifique isso antes de prometer uma sessão a um cliente.",
+      "vi": "Trang của Apple không hoạt động ở mọi quốc gia: ngày 22 tháng 12 năm 2026, từ Ai Cập, trang trả lời \"This feature is currently not available in your region\". Hãy kiểm tra trước khi hứa với khách một phiên chẩn đoán."
+    },
+    "Главное на этом маршруте — запись: пройдите, что можете, и отметьте каждый тест сами. Отказ страницы Apple — не сбой программы и не повод бросать проверку.": {
+      "en": "The main thing on this route is the record: run what you can and mark each test yourself. Apple's page refusing is not a fault in this program, and no reason to abandon the check.",
+      "zh": "这条路线最重要的是记录：能做多少就做多少，并自己标记每一项测试。Apple 页面被拒绝不是本程序的故障，也不是放弃检查的理由。",
+      "ar": "الأهم في هذا المسار هو التسجيل: اعمل اللي تقدر عليه وسجّل كل اختبار بنفسك. رفض صفحة آبل مش عطل في البرنامج ومش سبب تترك الفحص.",
+      "es": "Lo principal en esta ruta es el registro: haga lo que pueda y marque cada prueba usted mismo. Que la página de Apple lo rechace no es un fallo del programa ni motivo para abandonar la revisión.",
+      "pt": "O principal nesta rota é o registo: faça o que puder e marque cada teste você mesmo. A página da Apple recusar não é uma falha do programa nem motivo para abandonar a verificação.",
+      "vi": "Điều chính trên lộ trình này là ghi chép: làm những gì có thể và tự đánh dấu từng bài kiểm tra. Việc trang Apple từ chối không phải lỗi của chương trình và không phải lý do bỏ kiểm tra."
+    },
+    "На iPhone 14 и новее тесты идут на экране телефона, и страница Apple на них не влияет.": {
+      "en": "On iPhone 14 and newer the tests run on the phone's own screen, and Apple's page has no bearing on them.",
+      "zh": "在 iPhone 14 及更新机型上，测试在手机屏幕上运行，Apple 的页面不会影响它们。",
+      "ar": "على iPhone 14 وأحدث الاختبارات بتتم على شاشة التليفون نفسه، وصفحة آبل ملهاش علاقة بيها.",
+      "es": "En iPhone 14 y posteriores las pruebas se ejecutan en la pantalla del propio teléfono y la página de Apple no influye en ellas.",
+      "pt": "No iPhone 14 e mais recentes os testes correm no ecrã do próprio telefone e a página da Apple não influencia nada.",
+      "vi": "Trên iPhone 14 trở lên, các bài kiểm tra chạy trên màn hình của chính điện thoại và trang Apple không ảnh hưởng đến chúng."
+    },
+    "Сеанс Apple в браузере (если страница открылась)": {
+      "en": "Apple's session in the browser (if the page opened)",
+      "zh": "浏览器中的 Apple 会话（若页面已打开）",
+      "ar": "جلسة آبل في المتصفح (لو الصفحة فتحت)",
+      "es": "Sesión de Apple en el navegador (si la página abrió)",
+      "pt": "Sessão da Apple no navegador (se a página abriu)",
+      "vi": "Phiên Apple trên trình duyệt (nếu trang mở được)"
+    },
+    "Сеанс и запись": {
+      "en": "Session and record",
+      "zh": "会话与记录",
+      "ar": "الجلسة والتسجيل",
+      "es": "Sesión y registro",
+      "pt": "Sessão e registo",
+      "vi": "Phiên và ghi chép"
+    },
+    "Открыть сеанс Apple": {
+      "en": "Open the Apple session",
+      "zh": "打开 Apple 会话",
+      "ar": "افتح جلسة آبل",
+      "es": "Abrir la sesión de Apple",
+      "pt": "Abrir a sessão da Apple",
+      "vi": "Mở phiên Apple"
+    },
+    "Режим диагностики включён": {
+      "en": "Diagnostics mode is on",
+      "zh": "诊断模式已开启",
+      "ar": "وضع التشخيص شغّال",
+      "es": "El modo diagnóstico está activo",
+      "pt": "O modo de diagnóstico está ligado",
+      "vi": "Chế độ chẩn đoán đang bật"
+    },
+    "Сохранить PDF результата": {
+      "en": "Save the result PDF",
+      "zh": "保存结果 PDF",
+      "ar": "احفظ PDF النتيجة",
+      "es": "Guardar el PDF del resultado",
+      "pt": "Guardar o PDF do resultado",
+      "vi": "Lưu PDF kết quả"
+    },
+    "PDF сохранён к записи: {path}": {
+      "en": "PDF saved with the record: {path}",
+      "zh": "PDF 已随记录保存：{path}",
+      "ar": "الـ PDF اتحفظ مع السجل: {path}",
+      "es": "PDF guardado con el registro: {path}",
+      "pt": "PDF guardado com o registo: {path}",
+      "vi": "PDF đã lưu cùng bản ghi: {path}"
+    },
+    "Подготовка: маршрут и телефон": {
+      "en": "Prepared: route and phone",
+      "zh": "已准备：路线与手机",
+      "ar": "التجهيز: المسار والتليفون",
+      "es": "Preparado: ruta y teléfono",
+      "pt": "Preparado: rota e telefone",
+      "vi": "Đã chuẩn bị: lộ trình và điện thoại"
+    },
+    "Сеанс Apple открыт": {
+      "en": "Apple session opened",
+      "zh": "Apple 会话已打开",
+      "ar": "جلسة آبل مفتوحة",
+      "es": "Sesión de Apple abierta",
+      "pt": "Sessão da Apple aberta",
+      "vi": "Đã mở phiên Apple"
+    },
+    "Режим диагностики на телефоне": {
+      "en": "Diagnostics mode on the phone",
+      "zh": "手机上的诊断模式",
+      "ar": "وضع التشخيص على التليفون",
+      "es": "Modo diagnóstico en el teléfono",
+      "pt": "Modo de diagnóstico no telefone",
+      "vi": "Chế độ chẩn đoán trên điện thoại"
+    },
+    "Тесты пройдены": {
+      "en": "Tests run",
+      "zh": "测试已运行",
+      "ar": "الاختبارات اتعملت",
+      "es": "Pruebas realizadas",
+      "pt": "Testes realizados",
+      "vi": "Đã chạy kiểm tra"
+    },
+    "PDF результата сохранён": {
+      "en": "Result PDF saved",
+      "zh": "结果 PDF 已保存",
+      "ar": "PDF النتيجة اتحفظ",
+      "es": "PDF del resultado guardado",
+      "pt": "PDF do resultado guardado",
+      "vi": "Đã lưu PDF kết quả"
+    },
+    "Отметки записаны": {
+      "en": "Marks recorded",
+      "zh": "标记已记录",
+      "ar": "العلامات اتسجلت",
+      "es": "Marcas registradas",
+      "pt": "Marcas registadas",
+      "vi": "Đã ghi dấu"
+    },
+    "Сеанс открыт в окне программы.": {
+      "en": "The session is open in the program's own window.",
+      "zh": "会话已在程序自己的窗口中打开。",
+      "ar": "الجلسة مفتوحة في نافذة البرنامج.",
+      "es": "La sesión está abierta en la ventana del propio programa.",
+      "pt": "A sessão está aberta na janela do próprio programa.",
+      "vi": "Phiên đang mở trong cửa sổ của chương trình."
+    },
+    "Окно программы не может показать страницу Apple на этом компьютере ({why}), поэтому она открыта в браузере по умолчанию. Сеанс от этого не меняется: он принадлежит Apple.": {
+      "en": "The program's window cannot show Apple's page on this computer ({why}), so it opened in the default browser. That changes nothing about the session: it is Apple's.",
+      "zh": "程序窗口在这台电脑上无法显示 Apple 页面（{why}），因此已在默认浏览器中打开。会话本身不变：它属于 Apple。",
+      "ar": "نافذة البرنامج مش قادرة تعرض صفحة آبل على الكمبيوتر ده ({why})، فاتفتحت في المتصفح الافتراضي. الجلسة مش بتتغير: هي بتاعة آبل.",
+      "es": "La ventana del programa no puede mostrar la página de Apple en este equipo ({why}), así que se abrió en el navegador predeterminado. La sesión no cambia: es de Apple.",
+      "pt": "A janela do programa não consegue mostrar a página da Apple neste computador ({why}), por isso abriu no navegador predefinido. A sessão não muda: é da Apple.",
+      "vi": "Cửa sổ chương trình không hiển thị được trang của Apple trên máy này ({why}), nên trang mở trong trình duyệt mặc định. Phiên không đổi: phiên là của Apple."
+    },
+    "PDF сохраняет мастер на странице Apple, а программа кладёт его к записи этого телефона по серийному номеру. Программа не делает PDF сама.": {
+      "en": "The technician saves the PDF on Apple's page, and the program files it with this phone's record by serial number. The program does not make the PDF itself.",
+      "zh": "PDF 由技师在 Apple 页面上保存，程序按序列号把它归入这台手机的记录。程序自己不会生成 PDF。",
+      "ar": "الفني بيحفظ الـ PDF من صفحة آبل، والبرنامج بيحطه مع سجل التليفون ده بالرقم التسلسلي. البرنامج مش بيعمل الـ PDF بنفسه.",
+      "es": "El PDF lo guarda el técnico en la página de Apple, y el programa lo archiva con el registro de este teléfono por número de serie. El programa no hace el PDF.",
+      "pt": "O PDF é guardado pelo técnico na página da Apple, e o programa arquiva-o com o registo deste telefone pelo número de série. O programa não faz o PDF.",
+      "vi": "Kỹ thuật viên lưu PDF trên trang của Apple, và chương trình lưu nó cùng bản ghi của điện thoại này theo số sê-ri. Chương trình không tự tạo PDF."
+    },
+    "нет Microsoft Edge WebView2 Runtime": {
+      "en": "no Microsoft Edge WebView2 Runtime",
+      "zh": "没有 Microsoft Edge WebView2 Runtime",
+      "ar": "مفيش Microsoft Edge WebView2 Runtime",
+      "es": "no hay Microsoft Edge WebView2 Runtime",
+      "pt": "não há Microsoft Edge WebView2 Runtime",
+      "vi": "không có Microsoft Edge WebView2 Runtime"
+    },
+    "окно недоступно": {
+      "en": "no window available",
+      "zh": "没有可用窗口",
+      "ar": "النافذة مش متاحة",
+      "es": "no hay ventana disponible",
+      "pt": "não há janela disponível",
+      "vi": "không có cửa sổ"
+    },
+    "Файл не выбран: ничего не изменилось.": {
+      "en": "No file was chosen: nothing changed.",
+      "zh": "未选择文件：没有改动。",
+      "ar": "ملف ماتختارش: مفيش حاجة اتغيرت.",
+      "es": "No se eligió ningún archivo: nada cambió.",
+      "pt": "Nenhum ficheiro escolhido: nada mudou.",
+      "vi": "Chưa chọn tệp: không có gì thay đổi."
+    },
+    "Серийный номер не прочитан: PDF не к чему приложить.": {
+      "en": "The serial number was not read, so there is nothing to file the PDF against.",
+      "zh": "未读取到序列号，PDF 无处归属。",
+      "ar": "الرقم التسلسلي مش متقرأ، فمفيش حاجة نربط بيها الـ PDF.",
+      "es": "No se leyó el número de serie, así que no hay dónde archivar el PDF.",
+      "pt": "O número de série não foi lido, por isso não há onde arquivar o PDF.",
+      "vi": "Chưa đọc được số sê-ri nên không có chỗ lưu PDF."
+    },
+    "Сеанс Apple: iPhone 12 и новее": {
+      "en": "Apple session: iPhone 12 and newer",
+      "zh": "Apple 会话：iPhone 12 及更新机型",
+      "ar": "جلسة آبل: iPhone 12 وأحدث",
+      "es": "Sesión de Apple: iPhone 12 y posteriores",
+      "pt": "Sessão da Apple: iPhone 12 e mais recentes",
+      "vi": "Phiên Apple: iPhone 12 trở lên"
+    },
+    "На этом телефоне сеанса Apple нет": {
+      "en": "This phone has no Apple session",
+      "zh": "这台手机没有 Apple 会话",
+      "ar": "التليفون ده مفيش عليه جلسة آبل",
+      "es": "Este teléfono no tiene sesión de Apple",
+      "pt": "Este telefone não tem sessão da Apple",
+      "vi": "Điện thoại này không có phiên Apple"
+    },
+    "Сеанса Apple на этой модели нет. Запись ниже работает: пройдите, что можете, и отметьте каждый тест сами.": {
+      "en": "There is no Apple session on this model. The record below still works: run what you can and mark each test yourself.",
+      "zh": "此机型没有 Apple 会话。下面的记录仍可用：能做多少就做多少，并自己标记每一项测试。",
+      "ar": "مفيش جلسة آبل على الموديل ده. التسجيل تحت شغّال: اعمل اللي تقدر عليه وسجّل كل اختبار بنفسك.",
+      "es": "En este modelo no hay sesión de Apple. El registro de abajo sí funciona: haga lo que pueda y marque cada prueba usted mismo.",
+      "pt": "Neste modelo não há sessão da Apple. O registo abaixo funciona: faça o que puder e marque cada teste você mesmo.",
+      "vi": "Mẫu này không có phiên Apple. Phần ghi chép bên dưới vẫn dùng được: làm những gì có thể và tự đánh dấu từng bài kiểm tra."
+    },
+    "Сеанс Apple": {
+      "en": "Apple session",
+      "zh": "Apple 会话",
+      "ar": "جلسة آبل",
+      "es": "Sesión de Apple",
+      "pt": "Sessão da Apple",
+      "vi": "Phiên Apple"
     }
   }
 }

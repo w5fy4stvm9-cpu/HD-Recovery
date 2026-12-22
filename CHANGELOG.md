@@ -1,3 +1,23 @@
+## 1.23.30 - December 22, 2026
+
+- The Apple session opens in the program's own window, the same WebView2 runtime that draws the
+  app, instead of being handed to the default browser. On a machine with no runtime to draw a
+  second window the page goes to the browser and the card says why in one line: the session is
+  Apple's either way, and nothing here starts a test or reads Apple's result.
+- The session card carries the rail the technician works down - prepared, session opened,
+  diagnostics mode, tests run, result PDF, marks recorded. Each step stands on something that was
+  recorded, never on an inference: the route the model gave, the moment the session opened, his
+  own word that diagnostics mode came up, the suites he marked, and the PDF he saved.
+- Where Apple offers the result as a PDF, he saves it from Apple's page and the program files it
+  with this phone's record by serial number. The program does not make the PDF itself and says so.
+- One session, from iPhone 12 onward: there is no 12/13 versus 14-and-newer split on the page,
+  because there is none in Apple's session. Below the 12 the card says the model has no session
+  and the record below it still works. The threshold that belongs to NeRD / Nearby Recovery, the
+  probe-only BLE work, is not on this page.
+- Apple's refusal is shown as it comes, in the window it comes in, with the plain line that the
+  session is Apple's and this program cannot open it for him. The region notice and the record as
+  the main path on that route stay where they were. No workaround, proxy or VPN hint is added.
+
 ## 1.23.29 - December 22, 2026
 
 - The stranger check that guards a release downloaded six files and then walked the signed sums,

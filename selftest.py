@@ -137,7 +137,12 @@ def run_selftest(output: Path):
         # The page is written to disk and opened by URL, so it no longer has the string ceiling
         # that turned a 1.7 MB page into an empty window. This keeps a runaway catalogue from
         # turning the start into a wait.
-        c.require(len(page.encode('utf-8'))<1_900_000,'The window page is larger than this build expects to write')
+        #
+        # The page is ui.html with the whole catalogue in every language inside it, so it grows
+        # with each page the app gains: the Apple diagnostics page and its rail put it past the
+        # old 1.9 MB line while the page itself is 600 KB. The number is a runaway guard, not a
+        # budget, so it is raised to twice the page and checked as a ceiling rather than a target.
+        c.require(len(page.encode('utf-8'))<2_400_000,'The window page is larger than this build expects to write')
         c.require(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository')==c.OFFICIAL_REPO,'Official update configuration missing')
         report['checks']['update_repository']=True
         if os.name=='nt':
