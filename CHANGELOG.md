@@ -1,3 +1,15 @@
+## 1.23.31 - December 22, 2026
+
+- The panic page now ranks what the report is consistent with, using the report's own words, the
+  reference row for its code, and the phone on the bench: free space, battery level and health,
+  and its iOS version. Each row carries the evidence it rests on and, where the sources give one,
+  the action they give.
+- A report from another phone is named as such, and that phone's free space and battery are not
+  used as evidence about it: the row that would have used them either disappears or keeps only
+  the report's own words.
+- The card says in its own line that this is not a verdict, that the rows name no faulty part, and
+  when nothing matched it says that too instead of stretching the nearest rule.
+
 ## 1.23.30 - December 22, 2026
 
 - The Apple session opens in the program's own window, the same WebView2 runtime that draws the

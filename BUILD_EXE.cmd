@@ -7,7 +7,7 @@ set "PY="
 set "LOG=%CD%\build-exe.log"
 set "VENV=%CD%\.build-venv"
 set "EXE=%CD%\dist\HDRecovery.exe"
-echo HD Recovery 1.23.30 - Windows x64 build
+echo HD Recovery 1.23.31 - Windows x64 build
 where py >nul 2>nul
 if not errorlevel 1 (
   py -3.13 -c "import sys,struct; assert sys.platform=='win32' and struct.calcsize('P')==8" >nul 2>nul
@@ -31,7 +31,7 @@ set "VPY=%VENV%\Scripts\python.exe"
 echo Installing build dependencies. Internet required.
 "%VPY%" -m pip install -r requirements.txt "pyinstaller>=6.12,<7" >"%LOG%" 2>&1
 if errorlevel 1 goto failed
-"%VPY%" -m unittest test_core test_tss test_studio test_localization test_extensions test_apps test_release test_errors test_logcheck test_apple_drivers test_backupdata test_backup_types test_panicsensors test_console test_bootlog test_resources test_syslogrelay test_servicewatch test_webview2 test_applediag test_engine_refresh >>"%LOG%" 2>&1
+"%VPY%" -m unittest test_core test_tss test_studio test_localization test_extensions test_apps test_release test_errors test_logcheck test_apple_drivers test_backupdata test_backup_types test_panicsensors test_console test_bootlog test_resources test_syslogrelay test_servicewatch test_webview2 test_applediag test_engine_refresh test_panicrank >>"%LOG%" 2>&1
 if errorlevel 1 goto failed
 "%VPY%" -m pip freeze > build-dependencies.txt
 if errorlevel 1 goto failed

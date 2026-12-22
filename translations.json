@@ -24060,6 +24060,278 @@
       "es": "Sesión de Apple",
       "pt": "Sessão da Apple",
       "vi": "Phiên Apple"
+    },
+    "Ёмкость аккумулятора сейчас {health}% от расчётной.": {
+      "en": "The battery capacity now reads {health}% of its design capacity.",
+      "zh": "电池容量目前为设计容量的 {health}%。",
+      "ar": "سعة البطارية دلوقتي {health}% من السعة الأصلية.",
+      "es": "La capacidad de la batería es ahora el {health}% de la de diseño.",
+      "pt": "A capacidade da bateria está agora em {health}% da de projeto.",
+      "vi": "Dung lượng pin hiện là {health}% so với thiết kế."
+    },
+    "В отчёте не указана модель, поэтому сверить его с телефоном на столе нельзя.": {
+      "en": "The report names no model, so it cannot be matched against the phone on the bench.",
+      "zh": "报告中未注明机型，无法与台上的手机对应。",
+      "ar": "التقرير مش مذكور فيه الموديل، فمش ممكن نقارنه بالتليفون اللي على الطاولة.",
+      "es": "El informe no indica modelo, así que no se puede comparar con el teléfono que está en la mesa.",
+      "pt": "O relatório não indica modelo, por isso não pode ser comparado com o telefone na bancada.",
+      "vi": "Báo cáo không ghi mẫu máy nên không thể đối chiếu với điện thoại trên bàn."
+    },
+    "Задержка: {seconds} с.": {
+      "en": "The gap: {seconds} s.",
+      "zh": "间隔：{seconds} 秒。",
+      "ar": "المدة: {seconds} ثانية.",
+      "es": "El intervalo: {seconds} s.",
+      "pt": "O intervalo: {seconds} s.",
+      "vi": "Khoảng trễ: {seconds} giây."
+    },
+    "Заряд {level}%.": {
+      "en": "Charge {level}%.",
+      "zh": "电量 {level}%。",
+      "ar": "الشحن {level}%.",
+      "es": "Carga {level}%.",
+      "pt": "Carga {level}%.",
+      "vi": "Mức pin {level}%."
+    },
+    "Значение: {meaning}": {
+      "en": "Meaning: {meaning}",
+      "zh": "含义：{meaning}",
+      "ar": "المعنى: {meaning}",
+      "es": "Significado: {meaning}",
+      "pt": "Significado: {meaning}",
+      "vi": "Ý nghĩa: {meaning}"
+    },
+    "Источники не дают действия, пока в отчёте не названа служба.": {
+      "en": "The sources give no action until the report names the service.",
+      "zh": "在报告未指明服务之前，来源不给出处理办法。",
+      "ar": "المصادر مش بتدي إجراء لحد ما التقرير يذكر الخدمة.",
+      "es": "Las fuentes no dan una acción hasta que el informe nombre el servicio.",
+      "pt": "As fontes não dão uma ação enquanto o relatório não nomear o serviço.",
+      "vi": "Các nguồn chưa đưa ra hành động cho đến khi báo cáo nêu tên dịch vụ."
+    },
+    "Код {code} в справочнике: {component}": {
+      "en": "Code {code} in the reference: {component}",
+      "zh": "参考中代码 {code}：{component}",
+      "ar": "الكود {code} في المرجع: {component}",
+      "es": "Código {code} en la referencia: {component}",
+      "pt": "Código {code} na referência: {component}",
+      "vi": "Mã {code} trong tài liệu tham chiếu: {component}"
+    },
+    "Код {code}: источники дают разные значения, оба показаны на карточке справки.": {
+      "en": "Code {code}: the sources disagree, and both are shown on the reference card.",
+      "zh": "代码 {code}：来源不一致，两者都显示在参考卡片上。",
+      "ar": "الكود {code}: المصادر مختلفة، والاتنين معروضين على كارت المرجع.",
+      "es": "Código {code}: las fuentes discrepan y ambas se muestran en la tarjeta de referencia.",
+      "pt": "Código {code}: as fontes divergem e ambas aparecem no cartão de referência.",
+      "vi": "Mã {code}: các nguồn khác nhau và cả hai đều hiện trên thẻ tham chiếu."
+    },
+    "Код {code}: справочник даёт контекст модели, а не её номер, поэтому к этому телефону он не привязан.": {
+      "en": "Code {code}: the reference gives a model context, not a model number, so it is not tied to this phone.",
+      "zh": "代码 {code}：参考给出的是机型语境而非型号，因此未与本机绑定。",
+      "ar": "الكود {code}: المرجع بيدي سياق للموديل مش رقمه، فمش مربوط بالتليفون ده.",
+      "es": "Código {code}: la referencia da un contexto de modelo, no un número, así que no está ligado a este teléfono.",
+      "pt": "Código {code}: a referência dá um contexto de modelo, não um número, por isso não está ligado a este telefone.",
+      "vi": "Mã {code}: tài liệu cho bối cảnh mẫu máy chứ không phải số hiệu, nên không gắn với điện thoại này."
+    },
+    "Код отчёта есть в справочнике, но источники расходятся": {
+      "en": "The report code is in the reference, but the sources disagree",
+      "zh": "报告中的代码在参考中存在，但来源不一致",
+      "ar": "كود التقرير موجود في المرجع، بس المصادر مختلفة",
+      "es": "El código del informe está en la referencia, pero las fuentes discrepan",
+      "pt": "O código do relatório está na referência, mas as fontes divergem",
+      "vi": "Mã trong báo cáo có trong tài liệu, nhưng các nguồn khác nhau"
+    },
+    "Код отчёта зависит от модели, и справочник её не называет": {
+      "en": "The report code depends on the model, and the reference does not name it",
+      "zh": "报告代码取决于机型，而参考未指明",
+      "ar": "كود التقرير بيعتمد على الموديل، والمرجع مش ذاكره",
+      "es": "El código depende del modelo y la referencia no lo nombra",
+      "pt": "O código depende do modelo e a referência não o nomeia",
+      "vi": "Mã phụ thuộc mẫu máy mà tài liệu không nêu"
+    },
+    "Код отчёта разобран по справочнику": {
+      "en": "The report code is resolved in the reference",
+      "zh": "报告代码已按参考解析",
+      "ar": "كود التقرير متفسر من المرجع",
+      "es": "El código del informe está resuelto en la referencia",
+      "pt": "O código do relatório está resolvido na referência",
+      "vi": "Mã trong báo cáo đã được tra trong tài liệu"
+    },
+    "Кода {code} в справочнике нет: он остаётся прочитанным, но не объяснённым.": {
+      "en": "Code {code} is not in the reference: it stays read, and unexplained.",
+      "zh": "代码 {code} 不在参考中：它仍是已读取，但未解释。",
+      "ar": "الكود {code} مش موجود في المرجع: مقروء بس مش متفسر.",
+      "es": "El código {code} no está en la referencia: queda leído, pero sin explicar.",
+      "pt": "O código {code} não está na referência: fica lido, mas sem explicação.",
+      "vi": "Mã {code} không có trong tài liệu: vẫn đọc được nhưng chưa giải thích."
+    },
+    "Места на телефоне почти нет, но отчёт об этом не говорит": {
+      "en": "The phone is nearly out of space, but the report does not say so",
+      "zh": "手机空间几乎用尽，但报告未提及",
+      "ar": "المساحة على التليفون خلصت تقريبًا، بس التقرير مش بيقول كده",
+      "es": "Al teléfono casi no le queda espacio, pero el informe no lo dice",
+      "pt": "O telefone está quase sem espaço, mas o relatório não o diz",
+      "vi": "Điện thoại gần hết dung lượng nhưng báo cáo không nói vậy"
+    },
+    "Место на телефоне кончилось, и отчёт говорит о хранилище": {
+      "en": "The phone ran out of space, and the report talks about storage",
+      "zh": "手机空间耗尽，报告也提到存储",
+      "ar": "المساحة على التليفون خلصت، والتقرير بيتكلم عن التخزين",
+      "es": "Al teléfono se le acabó el espacio y el informe habla de almacenamiento",
+      "pt": "O telefone ficou sem espaço e o relatório fala de armazenamento",
+      "vi": "Điện thoại hết dung lượng và báo cáo nói về lưu trữ"
+    },
+    "Ни одно правило не сработало: отчёт прочитан, но его слов и данных этого телефона не хватает, чтобы сказать, с чем он согласуется.": {
+      "en": "No rule fired: the report was read, but its words and this phone's readings are not enough to say what it is consistent with.",
+      "zh": "没有规则命中：报告已读取，但其文字与本机数据不足以说明它与什么相符。",
+      "ar": "مفيش قاعدة اشتغلت: التقرير اتقرأ، بس كلامه وبيانات التليفون مش كفاية نقول هو متوافق مع إيه.",
+      "es": "Ninguna regla se cumplió: el informe se leyó, pero sus palabras y los datos de este teléfono no bastan para decir con qué concuerda.",
+      "pt": "Nenhuma regra disparou: o relatório foi lido, mas as suas palavras e os dados deste telefone não bastam para dizer com o que concorda.",
+      "vi": "Không quy tắc nào khớp: báo cáo đã đọc nhưng chữ nghĩa và dữ liệu máy này không đủ để nói nó phù hợp với gì."
+    },
+    "Освободите место на телефоне и повторите то, что привело к зависанию.": {
+      "en": "Free space on the phone and repeat what led to the hang.",
+      "zh": "释放手机空间，然后重复导致卡死的操作。",
+      "ar": "فضّي مساحة على التليفون وكرر اللي عمل التعليق.",
+      "es": "Libere espacio en el teléfono y repita lo que provocó el cuelgue.",
+      "pt": "Liberte espaço no telefone e repita o que levou ao bloqueio.",
+      "vi": "Giải phóng dung lượng trên điện thoại rồi lặp lại thao tác gây treo."
+    },
+    "Отчёт говорит о питании, а заряд на телефоне не низкий": {
+      "en": "The report talks about power, and the phone's charge is not low",
+      "zh": "报告提到供电，而手机电量并不低",
+      "ar": "التقرير بيتكلم عن التغذية، وشحن التليفون مش واطي",
+      "es": "El informe habla de alimentación y la carga del teléfono no es baja",
+      "pt": "O relatório fala de alimentação e a carga do telefone não é baixa",
+      "vi": "Báo cáo nói về nguồn và mức pin không thấp"
+    },
+    "Отчёт говорит о питании, и заряд на телефоне низкий": {
+      "en": "The report talks about power, and the phone's charge is low",
+      "zh": "报告提到供电，且手机电量偏低",
+      "ar": "التقرير بيتكلم عن التغذية، وشحن التليفون واطي",
+      "es": "El informe habla de alimentación y la carga del teléfono es baja",
+      "pt": "O relatório fala de alimentação e a carga do telefone é baixa",
+      "vi": "Báo cáo nói về nguồn và mức pin thấp"
+    },
+    "Отчёт говорит о хранилище, а места на телефоне достаточно": {
+      "en": "The report talks about storage, and the phone has space",
+      "zh": "报告提到存储，而手机空间充足",
+      "ar": "التقرير بيتكلم عن التخزين، والمساحة على التليفون كفاية",
+      "es": "El informe habla de almacenamiento y el teléfono tiene espacio",
+      "pt": "O relatório fala de armazenamento e o telefone tem espaço",
+      "vi": "Báo cáo nói về lưu trữ mà máy còn đủ dung lượng"
+    },
+    "Отчёт говорит о хранилище; место этого телефона к нему не относится": {
+      "en": "The report talks about storage; this phone's free space does not bear on it",
+      "zh": "报告提到存储；本机空间与之无关",
+      "ar": "التقرير بيتكلم عن التخزين؛ ومساحة التليفون ده ملهاش علاقة بيه",
+      "es": "El informe habla de almacenamiento; el espacio de este teléfono no influye",
+      "pt": "O relatório fala de armazenamento; o espaço deste telefone não se aplica",
+      "vi": "Báo cáo nói về lưu trữ; dung lượng máy này không liên quan"
+    },
+    "Отчёт говорит, что служба не отметилась вовремя": {
+      "en": "The report says a service did not check in in time",
+      "zh": "报告称某服务未按时报到",
+      "ar": "التقرير بيقول إن خدمة ماسجلتش في وقتها",
+      "es": "El informe dice que un servicio no se registró a tiempo",
+      "pt": "O relatório diz que um serviço não se registou a tempo",
+      "vi": "Báo cáo nói một dịch vụ không điểm danh kịp"
+    },
+    "Отчёт не открыт: ранжировать нечего.": {
+      "en": "No report is open: there is nothing to rank.",
+      "zh": "未打开报告：无可排序。",
+      "ar": "مفيش تقرير مفتوح: مفيش حاجة نرتبها.",
+      "es": "No hay informe abierto: no hay nada que ordenar.",
+      "pt": "Não há relatório aberto: não há nada para ordenar.",
+      "vi": "Chưa mở báo cáo: không có gì để xếp hạng."
+    },
+    "Отчёт снят на iOS {report}, а сейчас на телефоне {phone}: система между отчётом и этим чтением менялась.": {
+      "en": "The report was taken on iOS {report}, and the phone now runs {phone}: the system changed between the report and this reading.",
+      "zh": "报告来自 iOS {report}，而手机现在是 {phone}：报告与本次读取之间系统已变。",
+      "ar": "التقرير مأخوذ على iOS {report}، والتليفون دلوقتي {phone}: النظام اتغير بين التقرير والقراءة دي.",
+      "es": "El informe se tomó en iOS {report} y ahora el teléfono tiene {phone}: el sistema cambió entre el informe y esta lectura.",
+      "pt": "O relatório foi obtido em iOS {report} e o telefone tem agora {phone}: o sistema mudou entre o relatório e esta leitura.",
+      "vi": "Báo cáo lấy trên iOS {report}, còn máy hiện chạy {phone}: hệ thống đã đổi giữa báo cáo và lần đọc này."
+    },
+    "Отчёт снят с другого телефона ({report}), а на столе {phone}: свободное место и батарея этого телефона к отчёту не относятся.": {
+      "en": "The report came from another phone ({report}), and {phone} is on the bench: this phone's free space and battery do not bear on it.",
+      "zh": "报告来自另一台手机（{report}），而台上是 {phone}：本机空间与电池与之无关。",
+      "ar": "التقرير من تليفون تاني ({report})، واللي على الطاولة {phone}: مساحة وبطارية التليفون ده ملهاش علاقة بيه.",
+      "es": "El informe viene de otro teléfono ({report}) y en la mesa está {phone}: el espacio y la batería de este teléfono no influyen.",
+      "pt": "O relatório veio de outro telefone ({report}) e na bancada está {phone}: o espaço e a bateria deste telefone não se aplicam.",
+      "vi": "Báo cáo từ máy khác ({report}), còn trên bàn là {phone}: dung lượng và pin của máy này không liên quan."
+    },
+    "Отчёт снят с этого телефона ({product}).": {
+      "en": "The report came from this phone ({product}).",
+      "zh": "报告来自这台手机（{product}）。",
+      "ar": "التقرير من التليفون ده ({product}).",
+      "es": "El informe viene de este teléfono ({product}).",
+      "pt": "O relatório veio deste telefone ({product}).",
+      "vi": "Báo cáo từ chính máy này ({product})."
+    },
+    "Подключите телефон к питанию и повторите чтение.": {
+      "en": "Connect the phone to power and read it again.",
+      "zh": "将手机接上电源后重新读取。",
+      "ar": "وصّل التليفون بالكهرباء واقرأ تاني.",
+      "es": "Conecte el teléfono a la corriente y vuelva a leer.",
+      "pt": "Ligue o telefone à corrente e volte a ler.",
+      "vi": "Cắm điện thoại vào nguồn rồi đọc lại."
+    },
+    "Свободно {free} из {total}.": {
+      "en": "{free} free of {total}.",
+      "zh": "{total} 中剩余 {free}。",
+      "ar": "{free} فاضي من {total}.",
+      "es": "{free} libres de {total}.",
+      "pt": "{free} livres de {total}.",
+      "vi": "Còn trống {free} trên {total}."
+    },
+    "Слова отчёта: «{text}»": {
+      "en": "The report's words: \"{text}\"",
+      "zh": "报告原话：“{text}”",
+      "ar": "كلام التقرير: \"{text}\"",
+      "es": "Palabras del informe: «{text}»",
+      "pt": "Palavras do relatório: «{text}»",
+      "vi": "Nguyên văn báo cáo: \"{text}\""
+    },
+    "Это не вердикт: строки говорят, с чем согласуется отчёт, и не называют неисправную деталь.": {
+      "en": "This is not a verdict: the rows say what the report is consistent with, and name no faulty part.",
+      "zh": "这不是判定：这些行说明报告与什么相符，并不指明故障部件。",
+      "ar": "ده مش حكم: السطور بتقول التقرير متوافق مع إيه، ومش بتسمي قطعة بايظة.",
+      "es": "Esto no es un veredicto: las filas dicen con qué concuerda el informe y no nombran ninguna pieza averiada.",
+      "pt": "Isto não é um veredicto: as linhas dizem com o que o relatório concorda e não nomeiam nenhuma peça avariada.",
+      "vi": "Đây không phải kết luận: các dòng cho biết báo cáo phù hợp với gì và không nêu linh kiện hỏng."
+    },
+    "Это повод освободить место, а не причина, названная отчётом.": {
+      "en": "That is a reason to free space, not a cause the report names.",
+      "zh": "这是释放空间的理由，而非报告指出的原因。",
+      "ar": "ده سبب تفضّي مساحة، مش سبب ذكره التقرير.",
+      "es": "Es motivo para liberar espacio, no una causa que el informe nombre.",
+      "pt": "É motivo para libertar espaço, não uma causa que o relatório nomeie.",
+      "vi": "Đó là lý do để giải phóng dung lượng, không phải nguyên nhân báo cáo nêu."
+    },
+    "отчёт": {
+      "en": "the report",
+      "zh": "报告",
+      "ar": "التقرير",
+      "es": "el informe",
+      "pt": "o relatório",
+      "vi": "báo cáo"
+    },
+    "справочник": {
+      "en": "the reference",
+      "zh": "参考",
+      "ar": "المرجع",
+      "es": "la referencia",
+      "pt": "a referência",
+      "vi": "tài liệu tham chiếu"
+    },
+    "Что вероятнее": {
+      "en": "What is more likely",
+      "zh": "更可能的",
+      "ar": "الأقرب للاحتمال",
+      "es": "Lo más probable",
+      "pt": "O mais provável",
+      "vi": "Khả năng cao hơn"
     }
   }
 }

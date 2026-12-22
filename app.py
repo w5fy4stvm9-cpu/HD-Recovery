@@ -57,6 +57,7 @@ import checkparts
 import schematic
 import models
 import picoboard
+import panicrank
 import panicrecord
 import purple
 
@@ -1838,6 +1839,36 @@ class Studio:
     def apple_diagnostics_reset(self, serial=''):
         """Clear this phone's answers. A record that is wrong is cleared, not edited."""
         return self._apple_diagnostics(action='reset', serial=serial)
+
+    def panic_rank(self):
+        """What the open report is consistent with, ranked against the phone on the bench.
+
+        Read-only and honest about its inputs: the report's own words, the reference row for the
+        code, and this phone's free space, battery and iOS version. A report from another phone
+        is named as such and the phone's readings are not used as evidence about it.
+        """
+        with self._lock:
+            reader = dict(self._panic_reader or {})
+        return panicrank.rank(reader, self._panic_context())
+
+    def _panic_context(self):
+        """The phone-side facts the ranking may use, each left empty when it was not read."""
+        root = self._paths.get('engine') or ''
+        with self._lock:
+            fields = dict((self._device_details or {}).get('fields') or {})
+        context = {'product': fields.get('product') or '', 'os_version': fields.get('version') or '',
+                   'disk_text': '', 'gauge': {}}
+        if not fields:
+            return context
+        try:
+            context['disk_text'] = (matrix_readings.read(root) or {}).get('disk') or ''
+        except Exception as error:  # noqa: BLE001 - no reading is a state the card can show
+            self._write('panic rank disk: %r' % (error,), 'warn')
+        try:
+            context['gauge'] = gauge.read(root) or {}
+        except Exception as error:  # noqa: BLE001
+            self._write('panic rank battery: %r' % (error,), 'warn')
+        return context
 
     def apple_diagnostics_open(self, serial=''):
         """Open Apple's session page inside the program, and record that it was opened.
