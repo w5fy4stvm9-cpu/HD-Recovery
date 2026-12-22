@@ -38,6 +38,7 @@ import devicestate
 import session
 import report
 import diagnostics_matrix
+import applediag
 import details
 import benchrecord
 import egyptreg
@@ -1784,6 +1785,58 @@ class Studio:
         fields['chip'] = chip
         return benchrecord.card(fields=fields, path=c.DATA / benchrecord.FILENAME,
                                 action=action)
+
+    def apple_diagnostics(self, serial=''):
+        """Apple's own diagnostics session for the phone on the cable, and what was recorded.
+
+        `serial` is what the technician typed or corrected on the page. Empty means the phone on
+        the cable is asked, and the card says so when nothing answered.
+        """
+        return self._apple_diagnostics(serial=serial)
+
+    def apple_diagnostics_set(self, serial, item, status):
+        """Keep the answer the technician read on Apple's page for one test."""
+        return self._apple_diagnostics(action='set:%s:%s' % (str(item or ''), str(status or '')),
+                                       serial=serial)
+
+    def apple_diagnostics_reset(self, serial=''):
+        """Clear this phone's answers. A record that is wrong is cleared, not edited."""
+        return self._apple_diagnostics(action='reset', serial=serial)
+
+    def apple_diagnostics_open(self, serial=''):
+        """Open Apple's diagnostics page in the browser, and remember that it was opened.
+
+        The session belongs to Apple: this opens the page and records the moment. It does not
+        start a test, cannot read what Apple finds, and sends nothing to the phone.
+        """
+        card = self._apple_diagnostics(action='opened', serial=serial)
+        try:
+            opened = webbrowser.open(applediag.CONSOLE_URL)
+        except Exception as error:  # noqa: BLE001 - the card says the browser did not open
+            return {'ok': False, 'url': applediag.CONSOLE_URL, 'card': card,
+                    'error': str(error)[:200]}
+        return {'ok': bool(opened), 'url': applediag.CONSOLE_URL, 'card': card}
+
+    def _apple_diagnostics(self, action=None, serial=''):
+        """The card, after an action the technician pressed, or as it stands.
+
+        The route is decided by the model Apple ships, not by the chip: an iPhone SE (3rd
+        generation) carries the A15 of an iPhone 13 and still takes the browser session.
+        """
+        root = self._paths.get('engine') or ''
+        with self._lock:
+            cached = dict(self._device_details or {})
+        fields = dict(cached.get('fields') or {})
+        if not fields:
+            try:
+                read = x.device_details(root)
+                fields = dict(read.get('fields') or {})
+            except Exception as error:  # noqa: BLE001 - the card states the fault per row
+                self._write(str(error)[:200], 'warn')
+        fields['model'] = devicenames.marketing_name(fields.get('product', '')) or ''
+        if str(serial or '').strip():
+            fields['serial'] = str(serial).strip()
+        return applediag.card(fields=fields, path=c.DATA / applediag.FILENAME, action=action)
 
     def egypt_open_telephony(self):
         """Open NTRA's «تليفوني» in the default browser. The program never queries it."""

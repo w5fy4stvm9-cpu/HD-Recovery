@@ -19,7 +19,8 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 # 23 since the Arduino checkm8 A5 page was added; the count is a tripwire, not a target.
-SECTIONS_EXPECTED = 27
+# 28 since the Apple diagnostics page was added.
+SECTIONS_EXPECTED = 28
 
 
 def _hash(path):

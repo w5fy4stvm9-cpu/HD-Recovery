@@ -1,3 +1,29 @@
+## 1.23.27 - December 22, 2026
+
+Apple's own diagnostics session, opened and recorded, never simulated.
+
+- New page "Apple diagnostics", after Bench check. It decides the route Apple's model list gives
+  the phone on the cable: iPhone 12 and 13 reach diagnostics mode from the button sequence and
+  are then driven from Apple's console in a browser; iPhone 14 and later run the same suites on
+  their own screen from Recovery Assistant. The rule is the model, not the chip: an iPhone SE
+  (3rd generation) carries the A15 of an iPhone 13 and still takes the browser route.
+- The page carries the steps Apple documents, the serial number the program read (editable, with
+  a copy button), and one button that opens getsupport.apple.com/self-service-diagnostics in the
+  default browser and records that it was opened. Nothing is sent to the phone and nothing is
+  written to it.
+- Six rows, Apple's suites: Mobile Resource Inspector, display pixels, multi-touch, camera image
+  quality, Face ID and speaker audio. Each row says who judges it - the phone or the technician -
+  and each row starts as not run. Passed and issue found are the technician's answers about what
+  Apple showed, stamped with the time he gave them. The program does not run the tests and cannot
+  read Apple's result, and the page says so in words above the rows.
+- The internet requirement is on the card: the phone joins Wi-Fi and Apple runs the tests, so a
+  bench with no connection cannot start a session, and the page says that before the steps.
+- The answers stay on this computer in apple-diagnostics.json, by serial number, and nothing is
+  exported: this is the technician's screen, not a customer document.
+- Apple's console route is the Self Service Repair diagnostic, which Apple lists in 37 countries;
+  the route on the phone itself is not part of that programme. Whether a session opens where the
+  technician works is not something this program can establish, and it does not claim to.
+
 ## 1.23.26 - December 22, 2026
 
 - The device card now keeps a mode history: every mode the phone was seen in, in order, with the

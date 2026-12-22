@@ -23436,6 +23436,375 @@
       "pt": "Série do Touch ID",
       "vi": "Số sê-ri Touch ID"
     },
+    "Без интернета сеанс не начнётся: телефон подключается к Wi-Fi, а тесты ведёт Apple.": {
+      "ru": "Без интернета сеанс не начнётся: телефон подключается к Wi-Fi, а тесты ведёт Apple.",
+      "en": "Without internet the session will not start: the phone joins Wi-Fi and Apple runs the tests.",
+      "zh": "没有网络就无法开始会话：手机需要连接 Wi-Fi，测试由 Apple 运行。",
+      "ar": "من غير إنترنت الجلسة مش هتبدأ: التليفون بيتصل بـ Wi-Fi وآبل هي اللي بتشغّل الاختبارات.",
+      "es": "Sin internet la sesión no empieza: el teléfono se conecta a Wi-Fi y Apple ejecuta las pruebas.",
+      "pt": "Sem internet a sessão não começa: o telefone liga-se ao Wi-Fi e a Apple executa os testes.",
+      "vi": "Không có internet thì phiên không bắt đầu: điện thoại kết nối Wi-Fi và Apple chạy các bài kiểm tra."
+    },
+    "У iPhone 14 и новее есть и второй путь: сеанс Apple в браузере.": {
+      "ru": "У iPhone 14 и новее есть и второй путь: сеанс Apple в браузере.",
+      "en": "iPhone 14 and later also have a second route: Apple's session in a browser.",
+      "zh": "iPhone 14 及更新机型还有第二条路径：在浏览器中运行 Apple 会话。",
+      "ar": "iPhone 14 وأحدث ليهم كمان مسار تاني: جلسة آبل في المتصفح.",
+      "es": "El iPhone 14 y posteriores también tienen otra vía: la sesión de Apple en el navegador.",
+      "pt": "O iPhone 14 e posteriores também têm outro caminho: a sessão da Apple no navegador.",
+      "vi": "iPhone 14 trở lên còn có cách thứ hai: phiên Apple trong trình duyệt."
+    },
+    "Найдена проблема": {
+      "ru": "Найдена проблема",
+      "en": "Issue found",
+      "zh": "发现问题",
+      "ar": "فيه مشكلة",
+      "es": "Problema encontrado",
+      "pt": "Problema encontrado",
+      "vi": "Có lỗi"
+    },
+    "Не запускался": {
+      "ru": "Не запускался",
+      "en": "Not run",
+      "zh": "未运行",
+      "ar": "مش متشغلش",
+      "es": "No ejecutado",
+      "pt": "Não executado",
+      "vi": "Chưa chạy"
+    },
+    "Запускает мастер, проверяет телефон.": {
+      "ru": "Запускает мастер, проверяет телефон.",
+      "en": "The technician starts it; the phone does the check.",
+      "zh": "由技师启动，手机完成检查。",
+      "ar": "الفني بيشغّله والتليفون هو اللي بيفحص.",
+      "es": "Lo inicia el técnico; el teléfono hace la comprobación.",
+      "pt": "O técnico inicia; o telefone faz a verificação.",
+      "vi": "Kỹ thuật viên khởi chạy, điện thoại tự kiểm tra."
+    },
+    "Оценивает мастер: программа не видит, что он видел.": {
+      "ru": "Оценивает мастер: программа не видит, что он видел.",
+      "en": "The technician judges it: the program cannot see what he saw.",
+      "zh": "由技师判断：程序看不到他看到的内容。",
+      "ar": "الفني هو اللي بيحكم: البرنامج مش شايف اللي هو شافه.",
+      "es": "Lo valora el técnico: el programa no ve lo que él vio.",
+      "pt": "O técnico avalia: o programa não vê o que ele viu.",
+      "vi": "Kỹ thuật viên đánh giá: chương trình không thấy điều anh ấy thấy."
+    },
+    "Модель не прочитана: подключите телефон и прочитайте сведения.": {
+      "ru": "Модель не прочитана: подключите телефон и прочитайте сведения.",
+      "en": "The model was not read: connect the phone and read its details.",
+      "zh": "未读取机型：请连接手机并读取信息。",
+      "ar": "الموديل مش متقرأ: وصّل التليفون واقرأ البيانات.",
+      "es": "No se leyó el modelo: conecte el teléfono y lea sus datos.",
+      "pt": "O modelo não foi lido: ligue o telefone e leia os dados.",
+      "vi": "Chưa đọc được kiểu máy: kết nối điện thoại và đọc thông tin."
+    },
+    "Страница рассчитана на iPhone: iPad здесь не поддержан.": {
+      "ru": "Страница рассчитана на iPhone: iPad здесь не поддержан.",
+      "en": "This page is for iPhone: iPad is not covered here.",
+      "zh": "此页面针对 iPhone：这里不支持 iPad。",
+      "ar": "الصفحة دي للآيفون: الآيباد مش مدعوم هنا.",
+      "es": "Esta página es para iPhone: el iPad no está cubierto aquí.",
+      "pt": "Esta página é para iPhone: o iPad não é abrangido aqui.",
+      "vi": "Trang này dành cho iPhone: iPad không được hỗ trợ ở đây."
+    },
+    "Диагностика Apple есть на iPhone 12 и новее с iOS 17 и новее.": {
+      "ru": "Диагностика Apple есть на iPhone 12 и новее с iOS 17 и новее.",
+      "en": "Apple diagnostics exist on iPhone 12 and later with iOS 17 or later.",
+      "zh": "Apple 诊断适用于 iPhone 12 及更新机型，系统需 iOS 17 或更新。",
+      "ar": "تشخيص آبل موجود على iPhone 12 وأحدث مع iOS 17 أو أحدث.",
+      "es": "El diagnóstico de Apple existe en iPhone 12 y posteriores con iOS 17 o posterior.",
+      "pt": "O diagnóstico da Apple existe no iPhone 12 e posteriores com iOS 17 ou posterior.",
+      "vi": "Chẩn đoán của Apple có trên iPhone 12 trở lên với iOS 17 trở lên."
+    },
+    "Версия iOS не прочитана: диагностике Apple нужна iOS 17 или новее.": {
+      "ru": "Версия iOS не прочитана: диагностике Apple нужна iOS 17 или новее.",
+      "en": "The iOS version was not read: Apple's diagnostics need iOS 17 or later.",
+      "zh": "未读取 iOS 版本：Apple 诊断需要 iOS 17 或更新。",
+      "ar": "إصدار iOS مش متقرأ: تشخيص آبل محتاج iOS 17 أو أحدث.",
+      "es": "No se leyó la versión de iOS: el diagnóstico de Apple necesita iOS 17 o posterior.",
+      "pt": "A versão do iOS não foi lida: o diagnóstico da Apple precisa do iOS 17 ou posterior.",
+      "vi": "Chưa đọc được phiên bản iOS: chẩn đoán của Apple cần iOS 17 trở lên."
+    },
+    "Такого ответа нет: прошёл или найдена проблема.": {
+      "ru": "Такого ответа нет: прошёл или найдена проблема.",
+      "en": "There is no such answer: passed or issue found.",
+      "zh": "没有这个答案：通过或发现问题。",
+      "ar": "مفيش إجابة كده: نجح أو فيه مشكلة.",
+      "es": "Esa respuesta no existe: aprobado o problema encontrado.",
+      "pt": "Essa resposta não existe: passou ou problema encontrado.",
+      "vi": "Không có câu trả lời đó: đạt hoặc có lỗi."
+    },
+    "Пиксели экрана": {
+      "ru": "Пиксели экрана",
+      "en": "Display pixels",
+      "zh": "屏幕像素",
+      "ar": "بكسلات الشاشة",
+      "es": "Píxeles de la pantalla",
+      "pt": "Píxeis do ecrã",
+      "vi": "Điểm ảnh màn hình"
+    },
+    "Мультитач": {
+      "ru": "Мультитач",
+      "en": "Multi-Touch",
+      "zh": "多点触控",
+      "ar": "اللمس المتعدد",
+      "es": "Multitáctil",
+      "pt": "Multitoque",
+      "vi": "Đa điểm"
+    },
+    "Качество камеры": {
+      "ru": "Качество камеры",
+      "en": "Camera image quality",
+      "zh": "相机成像质量",
+      "ar": "جودة الكاميرا",
+      "es": "Calidad de imagen de la cámara",
+      "pt": "Qualidade da imagem da câmara",
+      "vi": "Chất lượng ảnh camera"
+    },
+    "Звук в динамиках": {
+      "ru": "Звук в динамиках",
+      "en": "Speaker audio",
+      "zh": "扬声器声音",
+      "ar": "صوت السماعات",
+      "es": "Audio del altavoz",
+      "pt": "Áudio do altifalante",
+      "vi": "Âm thanh loa"
+    },
+    "Сеанс Apple в браузере: iPhone 12 и новее": {
+      "ru": "Сеанс Apple в браузере: iPhone 12 и новее",
+      "en": "Apple session in a browser: iPhone 12 and later",
+      "zh": "浏览器中的 Apple 会话：iPhone 12 及更新",
+      "ar": "جلسة آبل في المتصفح: iPhone 12 وأحدث",
+      "es": "Sesión de Apple en el navegador: iPhone 12 y posteriores",
+      "pt": "Sessão da Apple no navegador: iPhone 12 e posteriores",
+      "vi": "Phiên Apple trong trình duyệt: iPhone 12 trở lên"
+    },
+    "Диагностика Apple на самом телефоне: iPhone 14 и новее": {
+      "ru": "Диагностика Apple на самом телефоне: iPhone 14 и новее",
+      "en": "Apple diagnostics on the phone itself: iPhone 14 and later",
+      "zh": "在手机本机运行 Apple 诊断：iPhone 14 及更新",
+      "ar": "تشخيص آبل على التليفون نفسه: iPhone 14 وأحدث",
+      "es": "Diagnóstico de Apple en el propio teléfono: iPhone 14 y posteriores",
+      "pt": "Diagnóstico da Apple no próprio telefone: iPhone 14 e posteriores",
+      "vi": "Chẩn đoán Apple ngay trên máy: iPhone 14 trở lên"
+    },
+    "Пароль и Apple ID не нужны: диагностика идёт в отдельной среде.": {
+      "ru": "Пароль и Apple ID не нужны: диагностика идёт в отдельной среде.",
+      "en": "No passcode and no Apple ID: diagnostics run in a separate environment.",
+      "zh": "无需密码和 Apple ID：诊断在独立环境中运行。",
+      "ar": "مفيش باسورد ومفيش Apple ID: التشخيص بيشتغل في بيئة منفصلة.",
+      "es": "Sin código ni Apple ID: el diagnóstico se ejecuta en un entorno aparte.",
+      "pt": "Sem código e sem Apple ID: o diagnóstico corre num ambiente separado.",
+      "vi": "Không cần mật mã và Apple ID: chẩn đoán chạy trong môi trường riêng."
+    },
+    "Этот телефон не поддерживает диагностику Apple": {
+      "ru": "Этот телефон не поддерживает диагностику Apple",
+      "en": "This phone does not support Apple diagnostics",
+      "zh": "此手机不支持 Apple 诊断",
+      "ar": "التليفون ده مش بيدعم تشخيص آبل",
+      "es": "Este teléfono no admite el diagnóstico de Apple",
+      "pt": "Este telefone não suporta o diagnóstico da Apple",
+      "vi": "Điện thoại này không hỗ trợ chẩn đoán Apple"
+    },
+    "Маршрут не выбран: модель не прочитана": {
+      "ru": "Маршрут не выбран: модель не прочитана",
+      "en": "No route chosen: the model was not read",
+      "zh": "未选择路径：未读取机型",
+      "ar": "المسار مش متحدد: الموديل مش متقرأ",
+      "es": "Sin ruta elegida: no se leyó el modelo",
+      "pt": "Sem rota escolhida: o modelo não foi lido",
+      "vi": "Chưa chọn đường: chưa đọc được kiểu máy"
+    },
+    "Программа не запускает тесты Apple и не читает её результат: тесты идут на телефоне и на стороне Apple, а ниже — то, что показал Apple, как записал мастер.": {
+      "ru": "Программа не запускает тесты Apple и не читает её результат: тесты идут на телефоне и на стороне Apple, а ниже — то, что показал Apple, как записал мастер.",
+      "en": "The program does not run Apple's tests and does not read Apple's result: the tests run on the phone and on Apple's side, and below is what Apple showed, as the technician recorded it.",
+      "zh": "程序不运行 Apple 的测试，也不读取 Apple 的结果：测试在手机和 Apple 一侧运行，下面是 Apple 显示的内容，按技师记录。",
+      "ar": "البرنامج مش بيشغّل اختبارات آبل ومش بيقرأ نتيجتها: الاختبارات بتحصل على التليفون وعلى جهة آبل، واللي تحت هو اللي آبل عرضته زي ما الفني سجّله.",
+      "es": "El programa no ejecuta las pruebas de Apple ni lee su resultado: las pruebas corren en el teléfono y en el lado de Apple, y abajo está lo que Apple mostró, tal como lo registró el técnico.",
+      "pt": "O programa não executa os testes da Apple nem lê o resultado dela: os testes correm no telefone e do lado da Apple, e abaixo está o que a Apple mostrou, tal como o técnico registou.",
+      "vi": "Chương trình không chạy bài kiểm tra của Apple và không đọc kết quả của Apple: bài kiểm tra chạy trên điện thoại và trên hệ thống Apple, phần dưới là những gì Apple hiển thị, đúng như kỹ thuật viên ghi lại."
+    },
+    "Выключите телефон и подождите 30 секунд.": {
+      "ru": "Выключите телефон и подождите 30 секунд.",
+      "en": "Turn the phone off and wait 30 seconds.",
+      "zh": "关闭手机并等待 30 秒。",
+      "ar": "اقفل التليفون واستنى 30 ثانية.",
+      "es": "Apague el teléfono y espere 30 segundos.",
+      "pt": "Desligue o telefone e espere 30 segundos.",
+      "vi": "Tắt điện thoại và đợi 30 giây."
+    },
+    "Зажмите обе кнопки громкости и подключите кабель к этому компьютеру или к зарядке 20 Вт и больше.": {
+      "ru": "Зажмите обе кнопки громкости и подключите кабель к этому компьютеру или к зарядке 20 Вт и больше.",
+      "en": "Hold both volume buttons and connect the cable to this computer or to a 20 W or higher charger.",
+      "zh": "同时按住两个音量键，并把数据线接到这台电脑或 20 W 以上的充电器。",
+      "ar": "اقفل زرارين الصوت مع بعض ووصّل الكابل بالكمبيوتر ده أو بشاحن 20 وات أو أكتر.",
+      "es": "Mantenga pulsados los dos botones de volumen y conecte el cable a este ordenador o a un cargador de 20 W o más.",
+      "pt": "Mantenha os dois botões de volume premidos e ligue o cabo a este computador ou a um carregador de 20 W ou mais.",
+      "vi": "Giữ cả hai nút âm lượng và cắm cáp vào máy tính này hoặc củ sạc từ 20 W trở lên."
+    },
+    "Отпустите кнопки, когда появится логотип. Откроется «Диагностика и ремонт»: нажмите «Продолжить», выберите Wi-Fi и примите условия.": {
+      "ru": "Отпустите кнопки, когда появится логотип. Откроется «Диагностика и ремонт»: нажмите «Продолжить», выберите Wi-Fi и примите условия.",
+      "en": "Release the buttons when the logo appears. «Diagnostics & Repair» opens: tap Continue, choose Wi-Fi and accept the terms.",
+      "zh": "出现标志后松开按键。会打开「诊断与维修」：点「继续」，选择 Wi-Fi 并接受条款。",
+      "ar": "سيب الزراير لما اللوجو يظهر. هيفتح «Diagnostics & Repair»: دوس Continue، اختار Wi-Fi واقبل الشروط.",
+      "es": "Suelte los botones cuando aparezca el logo. Se abre «Diagnósticos y reparación»: pulse Continuar, elija Wi-Fi y acepte los términos.",
+      "pt": "Solte os botões quando o logótipo aparecer. Abre «Diagnóstico e reparação»: toque em Continuar, escolha Wi-Fi e aceite os termos.",
+      "vi": "Nhả các nút khi logo hiện ra. «Diagnostics & Repair» mở ra: nhấn Continue, chọn Wi-Fi và chấp nhận điều khoản."
+    },
+    "На этом компьютере откройте страницу Apple и введите серийный номер ниже.": {
+      "ru": "На этом компьютере откройте страницу Apple и введите серийный номер ниже.",
+      "en": "On this computer open Apple's page and enter the serial number below.",
+      "zh": "在这台电脑上打开 Apple 的页面，输入下面的序列号。",
+      "ar": "على الكمبيوتر ده افتح صفحة آبل واكتب السيريال اللي تحت.",
+      "es": "En este ordenador abra la página de Apple e introduzca el número de serie de abajo.",
+      "pt": "Neste computador abra a página da Apple e introduza o número de série abaixo.",
+      "vi": "Trên máy tính này mở trang của Apple và nhập số sê-ri bên dưới."
+    },
+    "Нажмите «Начать сеанс», затем «Продолжить» на телефоне: список тестов появится на странице Apple.": {
+      "ru": "Нажмите «Начать сеанс», затем «Продолжить» на телефоне: список тестов появится на странице Apple.",
+      "en": "Tap Start Session, then Continue on the phone: the list of tests appears on Apple's page.",
+      "zh": "点「开始会话」，然后在手机上点「继续」：测试列表会出现在 Apple 的页面上。",
+      "ar": "دوس Start Session وبعدين Continue على التليفون: لستة الاختبارات هتظهر على صفحة آبل.",
+      "es": "Pulse Iniciar sesión y luego Continuar en el teléfono: la lista de pruebas aparece en la página de Apple.",
+      "pt": "Toque em Iniciar sessão e depois em Continuar no telefone: a lista de testes aparece na página da Apple.",
+      "vi": "Nhấn Start Session, rồi Continue trên điện thoại: danh sách bài kiểm tra hiện trên trang của Apple."
+    },
+    "Включите его, удерживая боковую кнопку, пока не откроется Recovery Assistant.": {
+      "ru": "Включите его, удерживая боковую кнопку, пока не откроется Recovery Assistant.",
+      "en": "Turn it on holding the side button until Recovery Assistant opens.",
+      "zh": "按住侧边按钮开机，直到 Recovery Assistant 打开。",
+      "ar": "شغّله وانت ماسك زرار الجنب لحد ما Recovery Assistant يفتح.",
+      "es": "Enciéndalo manteniendo pulsado el botón lateral hasta que se abra Recovery Assistant.",
+      "pt": "Ligue-o mantendo o botão lateral premido até o Recovery Assistant abrir.",
+      "vi": "Bật máy trong khi giữ nút nguồn cho đến khi Recovery Assistant mở ra."
+    },
+    "Нажмите «Режим диагностики», подключитесь к Wi-Fi и пройдите тесты на экране телефона.": {
+      "ru": "Нажмите «Режим диагностики», подключитесь к Wi-Fi и пройдите тесты на экране телефона.",
+      "en": "Tap Diagnostics Mode, connect to Wi-Fi and run the tests on the phone's screen.",
+      "zh": "点「诊断模式」，连接 Wi-Fi，然后在手机屏幕上运行测试。",
+      "ar": "دوس «Diagnostics Mode»، اتصل بـ Wi-Fi ونفّذ الاختبارات على شاشة التليفون.",
+      "es": "Pulse Modo de diagnóstico, conéctese a Wi-Fi y ejecute las pruebas en la pantalla del teléfono.",
+      "pt": "Toque em Modo de diagnóstico, ligue-se ao Wi-Fi e execute os testes no ecrã do telefone.",
+      "vi": "Nhấn Diagnostics Mode, kết nối Wi-Fi và chạy các bài kiểm tra trên màn hình điện thoại."
+    },
+    "Диагностика Apple": {
+      "ru": "Диагностика Apple",
+      "en": "Apple diagnostics",
+      "zh": "Apple 诊断",
+      "ar": "تشخيص آبل",
+      "es": "Diagnóstico de Apple",
+      "pt": "Diagnóstico da Apple",
+      "vi": "Chẩn đoán Apple"
+    },
+    "Маршрут": {
+      "ru": "Маршрут",
+      "en": "Route",
+      "zh": "路径",
+      "ar": "المسار",
+      "es": "Ruta",
+      "pt": "Rota",
+      "vi": "Đường đi"
+    },
+    "Ответ ставит мастер: программа не запускает тесты Apple и не читает её результат.": {
+      "ru": "Ответ ставит мастер: программа не запускает тесты Apple и не читает её результат.",
+      "en": "The technician sets the answer: the program does not run Apple's tests and does not read Apple's result.",
+      "zh": "答案由技师填写：程序不运行 Apple 的测试，也不读取 Apple 的结果。",
+      "ar": "الفني هو اللي بيحط الإجابة: البرنامج مش بيشغّل اختبارات آبل ومش بيقرأ نتيجتها.",
+      "es": "La respuesta la pone el técnico: el programa no ejecuta las pruebas de Apple ni lee su resultado.",
+      "pt": "A resposta é do técnico: o programa não executa os testes da Apple nem lê o resultado dela.",
+      "vi": "Kỹ thuật viên đặt câu trả lời: chương trình không chạy bài kiểm tra của Apple và không đọc kết quả của Apple."
+    },
+    "Открыть страницу Apple": {
+      "ru": "Открыть страницу Apple",
+      "en": "Open Apple's page",
+      "zh": "打开 Apple 页面",
+      "ar": "افتح صفحة آبل",
+      "es": "Abrir la página de Apple",
+      "pt": "Abrir a página da Apple",
+      "vi": "Mở trang Apple"
+    },
+    "Результат тестов": {
+      "ru": "Результат тестов",
+      "en": "Test results",
+      "zh": "测试结果",
+      "ar": "نتيجة الاختبارات",
+      "es": "Resultado de las pruebas",
+      "pt": "Resultado dos testes",
+      "vi": "Kết quả kiểm tra"
+    },
+    "Сбросить отметки": {
+      "ru": "Сбросить отметки",
+      "en": "Clear the answers",
+      "zh": "清除标记",
+      "ar": "امسح العلامات",
+      "es": "Borrar las marcas",
+      "pt": "Limpar as marcações",
+      "vi": "Xóa đánh dấu"
+    },
+    "Сеанс": {
+      "ru": "Сеанс",
+      "en": "Session",
+      "zh": "会话",
+      "ar": "الجلسة",
+      "es": "Sesión",
+      "pt": "Sessão",
+      "vi": "Phiên"
+    },
+    "Скопировать серийный номер": {
+      "ru": "Скопировать серийный номер",
+      "en": "Copy the serial number",
+      "zh": "复制序列号",
+      "ar": "انسخ السيريال",
+      "es": "Copiar el número de serie",
+      "pt": "Copiar o número de série",
+      "vi": "Sao chép số sê-ri"
+    },
+    "Сеанс открыт: {at}": {
+      "ru": "Сеанс открыт: {at}",
+      "en": "Session opened: {at}",
+      "zh": "会话已打开：{at}",
+      "ar": "الجلسة اتفتحت: {at}",
+      "es": "Sesión abierta: {at}",
+      "pt": "Sessão aberta: {at}",
+      "vi": "Phiên đã mở: {at}"
+    },
+    "Сеанс ещё не открывался.": {
+      "ru": "Сеанс ещё не открывался.",
+      "en": "The session has not been opened yet.",
+      "zh": "会话尚未打开。",
+      "ar": "الجلسة لسه ماتفتحتش.",
+      "es": "La sesión aún no se ha abierto.",
+      "pt": "A sessão ainda não foi aberta.",
+      "vi": "Phiên chưa được mở."
+    },
+    "Сеанс Apple: маршрут, шаги и запись того, что показал Apple": {
+      "ru": "Сеанс Apple: маршрут, шаги и запись того, что показал Apple",
+      "en": "Apple's session: the route, the steps, and a record of what Apple showed",
+      "zh": "Apple 会话：路径、步骤，以及 Apple 显示内容的记录",
+      "ar": "جلسة آبل: المسار والخطوات وتسجيل اللي آبل عرضته",
+      "es": "La sesión de Apple: la ruta, los pasos y un registro de lo que mostró Apple",
+      "pt": "A sessão da Apple: a rota, os passos e um registo do que a Apple mostrou",
+      "vi": "Phiên Apple: đường đi, các bước và ghi lại những gì Apple hiển thị"
+    },
+    "Телефон должен включаться: диагностика загружается на самом телефоне.": {
+      "ru": "Телефон должен включаться: диагностика загружается на самом телефоне.",
+      "en": "The phone must be able to start up: the diagnostics environment loads on the phone itself.",
+      "zh": "手机必须能开机：诊断环境在手机本机上加载。",
+      "ar": "التليفون لازم يفتح: بيئة التشخيص بتتحمّل على التليفون نفسه.",
+      "es": "El teléfono tiene que poder encenderse: el entorno de diagnóstico se carga en el propio teléfono.",
+      "pt": "O telefone tem de conseguir ligar-se: o ambiente de diagnóstico carrega no próprio telefone.",
+      "vi": "Điện thoại phải khởi động được: môi trường chẩn đoán tải ngay trên máy."
+    },
+    "Нужен браузер на этом компьютере: страницу Apple программа открывает в браузере по умолчанию.": {
+      "ru": "Нужен браузер на этом компьютере: страницу Apple программа открывает в браузере по умолчанию.",
+      "en": "A browser on this computer is needed: the program opens Apple's page in the default browser.",
+      "zh": "需要这台电脑上有浏览器：程序会在默认浏览器中打开 Apple 的页面。",
+      "ar": "محتاج براوزر على الكمبيوتر ده: البرنامج بيفتح صفحة آبل في البراوزر الافتراضي.",
+      "es": "Hace falta un navegador en este ordenador: el programa abre la página de Apple en el navegador predeterminado.",
+      "pt": "É preciso um navegador neste computador: o programa abre a página da Apple no navegador predefinido.",
+      "vi": "Cần có trình duyệt trên máy tính này: chương trình mở trang của Apple bằng trình duyệt mặc định."
+    },
     "Список приложений читает ideviceinstaller, а в этом движке его нет. Соберите движок заново, и страница заработает.": {
       "en": "The app list is read by ideviceinstaller, and this engine does not have it. Build the engine again and the page will work.",
       "zh": "应用列表由 ideviceinstaller 读取，而此引擎中没有它。请重新构建引擎，页面即可使用。",

@@ -14,8 +14,9 @@ except ImportError:
     sync_playwright = None
 
 VIEWS = ['dashboard', 'device', 'devicefull', 'nand', 'firmware', 'logs', 'recovery', 'ramdisk',
-         'arduino', 'purple', 'settings', 'diagnostics', 'panic', 'errors', 'logcheck', 'boot',
-         'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates', 'standard', 'bench']
+         'arduino', 'purple', 'syscfg', 'settings', 'diagnostics', 'panic', 'errors', 'logcheck',
+         'boot', 'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates',
+         'standard', 'bench', 'applediag']
 
 
 @unittest.skipIf(sync_playwright is None, 'needs a browser')
