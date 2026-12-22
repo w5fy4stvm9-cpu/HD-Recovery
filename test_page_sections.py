@@ -13,7 +13,7 @@ try:
 except ImportError:
     sync_playwright = None
 
-VIEWS = ['dashboard', 'device', 'devicefull', 'nand', 'firmware', 'logs', 'recovery', 'ramdisk',
+VIEWS = ['dashboard', 'device', 'devicefull', 'nand', 'mid', 'firmware', 'logs', 'recovery', 'ramdisk',
          'arduino', 'purple', 'syscfg', 'settings', 'diagnostics', 'panic', 'errors', 'logcheck',
          'boot', 'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates',
          'standard', 'bench', 'applediag']

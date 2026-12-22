@@ -24443,6 +24443,306 @@
       "es": "Código en la hoja",
       "pt": "Código na folha",
       "vi": "Mã trong bảng"
+    },
+    "0x010B или название": {
+      "ru": "0x010B или название",
+      "en": "0x010B or a part name",
+      "zh": "0x010B 或器件名称",
+      "ar": "0x010B أو اسم القطعة",
+      "es": "0x010B o el nombre de la pieza",
+      "pt": "0x010B ou o nome da peça",
+      "vi": "0x010B hoặc tên linh kiện"
+    },
+    "MIPI RFFE · таблица из мастера, без Excel": {
+      "en": "MIPI RFFE · the master table, without Excel",
+      "zh": "MIPI RFFE · 主表数据，无需 Excel",
+      "ar": "MIPI RFFE · جدول الماستر، من غير Excel",
+      "es": "MIPI RFFE · la tabla maestra, sin Excel",
+      "pt": "MIPI RFFE · a tabela mestre, sem Excel",
+      "vi": "MIPI RFFE · bảng gốc, không cần Excel"
+    },
+    "В запросе только цифры: {typed}. Голое число мы не читаем как hex: 267 и 0x010B — разные детали, а 0300 можно прочитать и так, и так. Напишите код с 0x.": {
+      "ru": "В запросе только цифры: {typed}. Голое число мы не читаем как hex: 267 и 0x010B — разные детали, а 0300 можно прочитать и так, и так. Напишите код с 0x.",
+      "en": "The query is digits only: {typed}. We do not read a bare number as hex: 267 and 0x010B are different parts, and 0300 reads two ways. Write the code with 0x.",
+      "zh": "查询只有数字：{typed}。我们不把纯数字当作十六进制：267 和 0x010B 是不同器件，而 0300 有两种读法。请带上 0x 写代码。",
+      "ar": "اللي كتبته أرقام بس: {typed}. إحنا مش بنقرا رقم لوحده كهيكس: 267 و0x010B حاجتين مختلفين، و0300 تنفع تقراها بطريقتين. اكتب الكود بـ 0x.",
+      "es": "La consulta son solo dígitos: {typed}. No leemos un número suelto como hex: 267 y 0x010B son piezas distintas, y 0300 se puede leer de dos formas. Escriba el código con 0x.",
+      "pt": "A consulta é só dígitos: {typed}. Não lemos um número solto como hex: 267 e 0x010B são peças diferentes, e 0300 pode ser lido de duas formas. Escreva o código com 0x.",
+      "vi": "Truy vấn chỉ có chữ số: {typed}. Chúng tôi không đọc một con số trần như hex: 267 và 0x010B là hai linh kiện khác nhau, và 0300 đọc được theo hai cách. Hãy viết mã kèm 0x."
+    },
+    "Введите MID вида 0x010B или хотя бы три буквы названия.": {
+      "en": "Type a MID such as 0x010B, or at least three letters of a name.",
+      "zh": "请输入形如 0x010B 的 MID，或至少三个字母的名称。",
+      "ar": "اكتب MID زي 0x010B، أو ٣ حروف على الأقل من الاسم.",
+      "es": "Escribe un MID como 0x010B, o al menos tres letras de un nombre.",
+      "pt": "Escreva um MID como 0x010B, ou pelo menos três letras de um nome.",
+      "vi": "Nhập MID như 0x010B, hoặc ít nhất ba chữ của tên."
+    },
+    "Где читается MID": {
+      "en": "Where the MID is read",
+      "zh": "MID 读取位置",
+      "ar": "مكان قراءة MID",
+      "es": "Dónde se lee el MID",
+      "pt": "Onde o MID é lido",
+      "vi": "Nơi đọc MID"
+    },
+    "Изделия с этим MID": {
+      "en": "Products with this MID",
+      "zh": "使用该 MID 的产品",
+      "ar": "منتجات بنفس MID",
+      "es": "Productos con este MID",
+      "pt": "Produtos com este MID",
+      "vi": "Sản phẩm dùng MID này"
+    },
+    "Источник таблицы: {workbook} · {generated} · sha256 {sha}": {
+      "en": "Table source: {workbook} · {generated} · sha256 {sha}",
+      "zh": "表格来源：{workbook} · {generated} · sha256 {sha}",
+      "ar": "مصدر الجدول: {workbook} · {generated} · sha256 {sha}",
+      "es": "Origen de la tabla: {workbook} · {generated} · sha256 {sha}",
+      "pt": "Origem da tabela: {workbook} · {generated} · sha256 {sha}",
+      "vi": "Nguồn bảng: {workbook} · {generated} · sha256 {sha}"
+    },
+    "Категория": {
+      "en": "Category",
+      "zh": "类别",
+      "ar": "التصنيف",
+      "es": "Categoría",
+      "pt": "Categoria",
+      "vi": "Danh mục"
+    },
+    "Код {mid} есть в таблице, но не как зарегистрированный MID: {count} строк(и) — это чтения с платы, и в каждой назван телефон, а не компания. Как MID мы их не показываем.": {
+      "ru": "Код {mid} есть в таблице, но не как зарегистрированный MID: {count} строк(и) — это чтения с платы, и в каждой назван телефон, а не компания. Как MID мы их не показываем.",
+      "en": "The code {mid} is in the table, but not as a registered MID: {count} row(s) are readings from a board, and each one names a phone rather than a company. We do not show them as a MID.",
+      "zh": "代码 {mid} 在表中，但不是已注册的 MID：有 {count} 行是从主板上读到的，每行写的是手机型号而不是公司。我们不会把它们当作 MID 显示。",
+      "ar": "الكود {mid} موجود في الجدول، بس مش MID مسجل: {count} صف، وكل صف قراءة من البوردة وبيسمّي تليفون، مش شركة، فمش بنعرضها في كارت MID.",
+      "es": "El código {mid} está en la tabla, pero no como MID registrado: {count} fila(s) son lecturas de una placa y cada una nombra un teléfono, no una empresa. No las mostramos como MID.",
+      "pt": "O código {mid} está na tabela, mas não como MID registrado: {count} linha(s) são leituras de uma placa e cada uma nomeia um telefone, não uma empresa. Não as mostramos como MID.",
+      "vi": "Mã {mid} có trong bảng, nhưng không phải MID đã đăng ký: {count} dòng là kết quả đọc từ bo mạch và mỗi dòng ghi tên điện thoại chứ không phải công ty. Chúng tôi không hiển thị chúng như MID."
+    },
+    "Компания": {
+      "en": "Company",
+      "zh": "公司",
+      "ar": "الشركة",
+      "es": "Empresa",
+      "pt": "Empresa",
+      "vi": "Công ty"
+    },
+    "Найти": {
+      "en": "Find",
+      "zh": "查找",
+      "ar": "دوّر",
+      "es": "Buscar",
+      "pt": "Procurar",
+      "vi": "Tìm"
+    },
+    "По запросу «{query}» ничего не нашлось ни по компании, ни по изделию, ни в заметках.": {
+      "en": "Nothing matched “{query}” in the company, the product or the notes.",
+      "zh": "在“{query}”上没有找到匹配：公司、产品、备注都没有。",
+      "ar": "مفيش حاجة اتطابقت مع «{query}» لا في الشركة ولا في المنتج ولا في الملاحظات.",
+      "es": "Nada coincide con «{query}» ni en la empresa, ni en el producto, ni en las notas.",
+      "pt": "Nada corresponde a «{query}» nem na empresa, nem no produto, nem nas notas.",
+      "vi": "Không có gì khớp với “{query}” ở công ty, sản phẩm hay ghi chú."
+    },
+    "Поиск MID": {
+      "en": "MID lookup",
+      "zh": "MID 查询",
+      "ar": "بحث MID",
+      "es": "Búsqueda de MID",
+      "pt": "Pesquisa de MID",
+      "vi": "Tra cứu MID"
+    },
+    "Строка мастера: {raw}": {
+      "ru": "Строка мастера: {raw}",
+      "en": "The master row: {raw}",
+      "zh": "主表原始内容：{raw}",
+      "ar": "سطر الجدول زي ما هو: {raw}",
+      "es": "La fila del maestro: {raw}",
+      "pt": "A linha do mestre: {raw}",
+      "vi": "Dòng trong bảng gốc: {raw}"
+    },
+    "Ширина MID": {
+      "en": "MID width",
+      "zh": "MID 位宽",
+      "ar": "عرض MID",
+      "es": "Ancho del MID",
+      "pt": "Largura do MID",
+      "vi": "Độ rộng MID"
+    },
+    "Этого MID нет в нашей таблице: {mid}. В таблице {count} строк, и такой среди них нет.": {
+      "en": "This MID is not in our table: {mid}. The table has {count} rows and this is not one of them.",
+      "zh": "我们的表中没有这个 MID：{mid}。表中有 {count} 行，其中没有它。",
+      "ar": "MID ده مش في الجدول عندنا: {mid}. الجدول فيه {count} صف ومفيش صف بيه.",
+      "es": "Este MID no está en nuestra tabla: {mid}. La tabla tiene {count} filas y esta no es una de ellas.",
+      "pt": "Este MID não está na nossa tabela: {mid}. A tabela tem {count} linhas e esta não é uma delas.",
+      "vi": "MID này không có trong bảng của chúng tôi: {mid}. Bảng có {count} dòng và không có dòng này."
+    },
+    "ERR_SUM (регистр 0x24)": {
+      "en": "ERR_SUM (register 0x24)",
+      "zh": "ERR_SUM（寄存器 0x24）",
+      "ar": "ERR_SUM (سجل 0x24)",
+      "es": "ERR_SUM (registro 0x24)",
+      "pt": "ERR_SUM (registro 0x24)",
+      "vi": "ERR_SUM (thanh ghi 0x24)"
+    },
+    "В ERR_SUM ничего не записано: все восемь битов в нуле.": {
+      "en": "Nothing is written in ERR_SUM: all eight bits are zero.",
+      "zh": "ERR_SUM 里没有任何记录：八个位全是零。",
+      "ar": "مفيش حاجة متسجلة في ERR_SUM: التمانية بت كلهم صفر.",
+      "es": "En ERR_SUM no hay nada escrito: los ocho bits están a cero.",
+      "pt": "Não há nada escrito em ERR_SUM: os oito bits estão a zero.",
+      "vi": "ERR_SUM không ghi gì: cả tám bit đều bằng không."
+    },
+    "В регистре ошибки чётности кадра: так выглядит повреждённая передача, то есть линия, щуп, земля или нагрузка на линии. Это не признак неисправной детали.": {
+      "en": "The register holds frame parity errors: that is what a corrupted transfer looks like, meaning the line, the probe, ground or a load on the line. It is not a sign of a faulty part.",
+      "zh": "寄存器里是帧奇偶校验错误：这看起来像传输被破坏，也就是线路、探针、地线或线路上的负载。这不是器件损坏的迹象。",
+      "ar": "السجل فيه أخطاء parity في الفريم: كده بيبان النقل لما يبوظ، يعني السلك أو المجس أو الأرضي أو حمل على الخط. ده مش دليل إن القطعة بايظة.",
+      "es": "El registro tiene errores de paridad de trama: así se ve una transferencia corrompida, es decir la línea, la punta, la masa o una carga en la línea. No es señal de una pieza averiada.",
+      "pt": "O registro tem erros de paridade de trama: é assim que aparece uma transferência corrompida, ou seja a linha, a ponta de prova, o terra ou uma carga na linha. Não é sinal de peça avariada.",
+      "vi": "Thanh ghi có lỗi parity của khung: đó là dấu hiệu truyền bị hỏng, tức là đường dây, đầu dò, mass hoặc tải trên đường dây. Đây không phải dấu hiệu linh kiện hỏng."
+    },
+    "В регистре ошибки самой команды: длина, адрес или обращение по broadcast. Это ошибка того, кто читает, а не детали.": {
+      "en": "The register holds errors of the command itself: length, address, or a broadcast access. That is an error of whoever is reading, not of the part.",
+      "zh": "寄存器里是命令本身的错误：长度、地址或广播访问。这是读取方的错误，不是器件的错误。",
+      "ar": "السجل فيه أخطاء في الأمر نفسه: الطول أو العنوان أو أمر broadcast. ده غلط اللي بيقرأ، مش غلط القطعة.",
+      "es": "El registro tiene errores del propio comando: longitud, dirección o un acceso broadcast. Es un error de quien lee, no de la pieza.",
+      "pt": "O registro tem erros do próprio comando: comprimento, endereço ou acesso broadcast. É um erro de quem lê, não da peça.",
+      "vi": "Thanh ghi có lỗi của chính lệnh: độ dài, địa chỉ hoặc truy cập broadcast. Đó là lỗi của bên đọc, không phải của linh kiện."
+    },
+    "В регистре оба вида: и ошибки чётности, и ошибки команды. Оба говорят о том, кто читает, и ни один не доказывает, что деталь неисправна.": {
+      "en": "The register holds both kinds: parity errors and command errors. Both speak about the reader, and neither proves the part is faulty.",
+      "zh": "寄存器里两类都有：奇偶校验错误和命令错误。两者都说明读取方的问题，都不能证明器件损坏。",
+      "ar": "السجل فيه النوعين: أخطاء parity وأخطاء أوامر. الاتنين بيتكلموا عن اللي بيقرأ، ومفيش واحد فيهم يثبت إن القطعة بايظة.",
+      "es": "El registro tiene las dos clases: errores de paridad y errores de comando. Ambos hablan de quien lee, y ninguno prueba que la pieza esté averiada.",
+      "pt": "O registro tem as duas classes: erros de paridade e erros de comando. Ambos falam de quem lê, e nenhum prova que a peça esteja avariada.",
+      "vi": "Thanh ghi có cả hai loại: lỗi parity và lỗi lệnh. Cả hai nói về bên đọc, và không cái nào chứng minh linh kiện hỏng."
+    },
+    "Поднят бит, который datasheet называет резервным. Что он значит, не сказано, поэтому мы его не толкуем.": {
+      "en": "A bit the datasheet calls reserved is set. What it means is not stated, so we do not interpret it.",
+      "zh": "有一个数据手册称为保留位的位被置起。它代表什么没有说明，所以我们不做解释。",
+      "ar": "في بت مرفوع datasheet بيقول عليه محجوز. معنى البت ده مش مكتوب، فإحنا مش بنفسره.",
+      "es": "Hay un bit activado que el datasheet llama reservado. No dice qué significa, así que no lo interpretamos.",
+      "pt": "Há um bit ligado que o datasheet chama de reservado. O que ele significa não está dito, por isso não o interpretamos.",
+      "vi": "Có một bit được đặt mà datasheet gọi là dự phòng. Không nói nó có nghĩa gì, nên chúng tôi không diễn giải."
+    },
+    "Datasheet описывает каждый бит по отдельности, но не говорит, как регистр очищается. Это наш разбор значений битов, а не текст datasheet.": {
+      "en": "The datasheet describes each bit separately but does not say how the register is cleared. This is our reading of the bit values, not the datasheet text.",
+      "zh": "数据手册逐位描述每一位，但没有说明寄存器如何清除。这是我们对位值的解读，不是数据手册原文。",
+      "ar": "الداتاشيت بيوصف كل بت لوحده، بس مش بيقول السجل بيتفضى إزاي. ده تفسيرنا لقيم البتات، مش نص الداتاشيت.",
+      "es": "El datasheet describe cada bit por separado, pero no dice cómo se borra el registro. Esto es nuestra lectura de los valores de los bits, no el texto del datasheet.",
+      "pt": "O datasheet descreve cada bit separadamente, mas não diz como o registro é limpo. Isto é a nossa leitura dos valores dos bits, não o texto do datasheet.",
+      "vi": "Datasheet mô tả từng bit riêng, nhưng không nói thanh ghi được xoá thế nào. Đây là cách chúng tôi đọc giá trị các bit, không phải nguyên văn datasheet."
+    },
+    "USID совпал с ожидаемым: {read}.": {
+      "en": "The USID matches the expected one: {read}.",
+      "zh": "USID 与预期一致：{read}。",
+      "ar": "USID طابق المتوقع: {read}.",
+      "es": "El USID coincide con el esperado: {read}.",
+      "pt": "O USID coincide com o esperado: {read}.",
+      "vi": "USID trùng với giá trị mong đợi: {read}."
+    },
+    "Устройство ответило на {read}, а ожидался {expected}. Это партнёр по перестановке, пара {pair}, а не другая деталь: если SCLK в момент включения стоит выше порога входа, устройство видит старт на SCLK и меняет местами поведение SCLK и SDATA. Проверьте линию SCLK (pull-down 20-200 кОм) до того, как признать деталь неисправной.": {
+      "en": "The device answered {read} where {expected} was expected. That is the swap partner, pair {pair}, not a different part: if SCLK sits above the input threshold at power-up, the device sees a start condition on SCLK and swaps the SCLK and SDATA behaviour. Check the SCLK line (pull-down 20-200 kOhm) before calling the part faulty.",
+      "zh": "器件应答的是 {read}，而预期是 {expected}。这是交换伙伴，配对 {pair}，不是另一个器件：如果上电时 SCLK 高于输入阈值，器件会在 SCLK 上看到起始条件，并交换 SCLK 与 SDATA 的行为。在判定器件损坏之前，先检查 SCLK 线路（下拉 20-200 kΩ）。",
+      "ar": "القطعة ردت على {read} وإحنا كنا مستنيين {expected}. ده الشريك في التبديل، الزوج {pair}، مش قطعة تانية: لو SCLK وقت التشغيل واقف فوق حد الدخل، القطعة تشوف start على SCLK وتبدّل سلوك SCLK وSDATA. اتأكد من خط SCLK (pull-down 20-200 كيلو) قبل ما تحكم إن القطعة بايظة.",
+      "es": "El dispositivo respondió {read} cuando se esperaba {expected}. Es el compañero de intercambio, el par {pair}, no otra pieza: si SCLK está por encima del umbral de entrada al encender, el dispositivo ve una condición de start en SCLK e intercambia el comportamiento de SCLK y SDATA. Revise la línea SCLK (pull-down de 20-200 kOhm) antes de dar la pieza por averiada.",
+      "pt": "O dispositivo respondeu {read} quando se esperava {expected}. É o parceiro de troca, o par {pair}, não outra peça: se o SCLK estiver acima do limiar de entrada ao ligar, o dispositivo vê uma condição de start no SCLK e troca o comportamento de SCLK e SDATA. Verifique a linha SCLK (pull-down de 20-200 kOhm) antes de dar a peça como avariada.",
+      "vi": "Linh kiện trả lời {read} trong khi mong đợi {expected}. Đó là bạn ghép hoán đổi, cặp {pair}, không phải linh kiện khác: nếu SCLK ở trên ngưỡng đầu vào khi cấp nguồn, linh kiện thấy điều kiện start trên SCLK và hoán đổi hành vi SCLK với SDATA. Hãy kiểm tra đường SCLK (pull-down 20-200 kOhm) trước khi kết luận linh kiện hỏng."
+    },
+    "Устройство ответило на {read}, ожидался {expected}, и это не партнёр по перестановке. Таблица описывает только пары 0x0B / 0x09 и 0x0A / 0x08; что означает этот ответ, эти источники не описывают, поэтому причину мы не называем.": {
+      "en": "The device answered {read}, {expected} was expected, and that is not the swap partner. The table covers only the pairs 0x0B / 0x09 and 0x0A / 0x08; what this answer means is not described by these sources, so we do not name a cause.",
+      "zh": "器件应答 {read}，预期是 {expected}，而且这不是交换伙伴。表只覆盖 0x0B / 0x09 和 0x0A / 0x08 两对；这些资料没有说明这个应答意味着什么，所以我们不给出原因。",
+      "ar": "القطعة ردت على {read}، والمتوقع كان {expected}، وده مش الشريك في التبديل. الجدول بيغطي بس الأزواج 0x0B / 0x09 و 0x0A / 0x08؛ والمصادر دي مش بتقول الرد ده معناه إيه، فإحنا مش بنسمّي سبب.",
+      "es": "El dispositivo respondió {read}, se esperaba {expected}, y no es el compañero de intercambio. La tabla solo cubre los pares 0x0B / 0x09 y 0x0A / 0x08; estas fuentes no dicen qué significa esta respuesta, así que no nombramos una causa.",
+      "pt": "O dispositivo respondeu {read}, esperava-se {expected}, e não é o parceiro de troca. A tabela cobre apenas os pares 0x0B / 0x09 e 0x0A / 0x08; estas fontes não dizem o que esta resposta significa, por isso não nomeamos uma causa.",
+      "vi": "Linh kiện trả lời {read}, mong đợi {expected}, và đây không phải bạn ghép hoán đổi. Bảng chỉ có các cặp 0x0B / 0x09 và 0x0A / 0x08; các nguồn này không nói câu trả lời này nghĩa là gì, nên chúng tôi không nêu nguyên nhân."
+    },
+    "Пары и механизм взяты из datasheet и TR1273. То, что на линии SCLK был высокий уровень, — это механизм, применённый к вашему измерению, а не измерение вашей платы.": {
+      "en": "The pairs and the mechanism come from the datasheet and TR1273. That SCLK was high is the mechanism applied to your reading, not a measurement of your board.",
+      "zh": "配对和机制来自数据手册和 TR1273。SCLK 上出现高电平，是把机制套用到你的读数上，而不是对你板子的测量。",
+      "ar": "الأزواج والآلية من الداتاشيت و TR1273. إن SCLK كان عالي، دي الآلية مطبقة على قراءتك، مش قياس على بوردة عندك.",
+      "es": "Los pares y el mecanismo vienen del datasheet y de TR1273. Que SCLK estuviera alto es el mecanismo aplicado a su lectura, no una medición de su placa.",
+      "pt": "Os pares e o mecanismo vêm do datasheet e do TR1273. Que o SCLK estivesse alto é o mecanismo aplicado à sua leitura, não uma medição da sua placa.",
+      "vi": "Các cặp và cơ chế lấy từ datasheet và TR1273. Việc SCLK ở mức cao là cơ chế áp lên kết quả đo của bạn, không phải đo trên bo mạch của bạn."
+    },
+    "Изделие": {
+      "en": "Product",
+      "zh": "产品",
+      "ar": "المنتج",
+      "es": "Producto",
+      "pt": "Produto",
+      "vi": "Sản phẩm"
+    },
+    "USID по умолчанию": {
+      "en": "Default USID",
+      "zh": "默认 USID",
+      "ar": "USID الافتراضي",
+      "es": "USID por defecto",
+      "pt": "USID padrão",
+      "vi": "USID mặc định"
+    },
+    "Reserved for future use.": {
+      "en": "Reserved for future use.",
+      "zh": "保留供将来使用。",
+      "ar": "محجوز للاستخدام في المستقبل.",
+      "es": "Reservado para uso futuro.",
+      "pt": "Reservado para uso futuro.",
+      "vi": "Dành cho mục đích tương lai."
+    },
+    "Command sequence received with parity error - discard command.": {
+      "en": "Command sequence received with parity error - discard command.",
+      "zh": "收到的命令序列有奇偶校验错误——丢弃该命令。",
+      "ar": "وصل تسلسل أمر فيه خطأ parity، فالأمر ده يتشال.",
+      "es": "Secuencia de comando recibida con error de paridad: descarte el comando.",
+      "pt": "Sequência de comando recebida com erro de paridade: descarte o comando.",
+      "vi": "Chuỗi lệnh nhận được có lỗi parity - bỏ lệnh đó."
+    },
+    "Command length error.": {
+      "en": "Command length error.",
+      "zh": "命令长度错误。",
+      "ar": "خطأ في طول الأمر.",
+      "es": "Error de longitud del comando.",
+      "pt": "Erro de comprimento do comando.",
+      "vi": "Lỗi độ dài lệnh."
+    },
+    "Address frame with parity error.": {
+      "en": "Address frame with parity error.",
+      "zh": "地址帧奇偶校验错误。",
+      "ar": "فريم العنوان فيه خطأ parity.",
+      "es": "Trama de dirección con error de paridad.",
+      "pt": "Trama de endereço com erro de paridade.",
+      "vi": "Khung địa chỉ có lỗi parity."
+    },
+    "Data frame with parity error.": {
+      "en": "Data frame with parity error.",
+      "zh": "数据帧奇偶校验错误。",
+      "ar": "فريم البيانات فيه خطأ parity.",
+      "es": "Trama de datos con error de paridad.",
+      "pt": "Trama de dados com erro de paridade.",
+      "vi": "Khung dữ liệu có lỗi parity."
+    },
+    "Read command to an invalid address.": {
+      "en": "Read command to an invalid address.",
+      "zh": "读命令指向无效地址。",
+      "ar": "أمر قراءة على عنوان مش صحيح.",
+      "es": "Comando de lectura a una dirección no válida.",
+      "pt": "Comando de leitura para um endereço inválido.",
+      "vi": "Lệnh đọc tới địa chỉ không hợp lệ."
+    },
+    "Write command to an invalid address.": {
+      "en": "Write command to an invalid address.",
+      "zh": "写命令指向无效地址。",
+      "ar": "أمر كتابة على عنوان مش صحيح.",
+      "es": "Comando de escritura a una dirección no válida.",
+      "pt": "Comando de escrita para um endereço inválido.",
+      "vi": "Lệnh ghi tới địa chỉ không hợp lệ."
+    },
+    "Read command with a BROADCAST_ID or GROUP_ID.": {
+      "en": "Read command with a BROADCAST_ID or GROUP_ID.",
+      "zh": "使用 BROADCAST_ID 或 GROUP_ID 的读命令。",
+      "ar": "أمر قراءة بـBROADCAST_ID أو GROUP_ID.",
+      "es": "Comando de lectura con BROADCAST_ID o GROUP_ID.",
+      "pt": "Comando de leitura com BROADCAST_ID ou GROUP_ID.",
+      "vi": "Lệnh đọc với BROADCAST_ID hoặc GROUP_ID."
     }
   }
 }

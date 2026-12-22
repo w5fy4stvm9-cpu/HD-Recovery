@@ -38,6 +38,7 @@ import i18n
 import iboot
 import ibootref
 import logcheck
+import mids
 import nand
 import nandmatrix
 import nandpackages
@@ -87,6 +88,9 @@ def files():
         ('data', nandmatrix.DATA),
         ('data', nandpackages.DATA),
         ('data', syscfgmap.DATA),
+        # The MID table the lookup page answers from: without it the page says every code is
+        # unknown, which is the same failure as an empty table and looks like an answer.
+        ('data', mids.DATA),
         ('data', panicref.DATA),
         ('data', panicref.CORRECTIONS),
         # The payload's contents, so a downloaded engine can be checked for the tools the code

@@ -1,6 +1,6 @@
 """Look up a MIPI RFFE MID, or a part name, in the master table the app carries.
 
-What the screen shows comes from mids.json, which tools/gen_mids.py writes from the master
+What the screen shows comes from data/mids.json, which tools/gen_mids.py writes from the master
 workbook: the company, the category, whether the part is RF, the register the MID is read from,
 the notes, the source line and the confidence, and for a MID that has them the products with
 their own register, PID and default USID.
@@ -16,7 +16,7 @@ import json
 import re
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent / 'mids.json'
+DATA = Path(__file__).resolve().parent / 'data' / 'mids.json'
 
 LABELS = {
     'head': 'Поиск MID',

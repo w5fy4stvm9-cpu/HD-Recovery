@@ -1,4 +1,4 @@
-"""Build mids.json from the MIPI RFFE master workbook.
+"""Build data/mids.json from the MIPI RFFE master workbook.
 
 What the lookup needs, and what it does not:
 
@@ -101,7 +101,7 @@ def main(argv):
         print(__doc__)
         return 2
     data = build(argv[1])
-    out = Path(__file__).resolve().parent.parent / 'mids.json'
+    out = Path(__file__).resolve().parent.parent / 'data' / 'mids.json'
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print('mids:', len(data['mids']), 'products:', len(data['products']), '->', out.name,
           out.stat().st_size, 'bytes')

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from dataclasses import asdict
 import core as c
+import mids
 import nand
 import nandmatrix
 import nandidentity
@@ -3066,6 +3067,17 @@ class Studio:
 
     def service_watch_state(self):
         return self._service_watch().status()
+
+    def mid_lookup(self, query):
+        """One MID or part name, answered from the table the app carries.
+
+        Read only, no file open and no Excel: the rows are in mids.json, and the answer says
+        which workbook they came from. A MID the table does not hold says so.
+        """
+        try:
+            return mids.lookup(query)
+        except Exception as error:  # noqa: BLE001 - the screen says what went wrong
+            return {'kind': 'failed', 'error': str(error)[:300]}
 
     def nand_lookup(self, text):
         """Read a NAND part number and say the capacity, or say why it cannot be said.
