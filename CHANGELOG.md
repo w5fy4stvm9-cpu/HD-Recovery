@@ -1,3 +1,15 @@
+## 1.23.32 - December 22, 2026
+
+- The NAND page now reads the storage identity from the phone on the cable instead of only
+  looking a part number up in the workbook: vendor, model, firmware and storage serial, taken
+  from the phone's own IORegistry entry over the diagnostics relay the rest of the program uses.
+- A field the phone does not publish stays a dash, and the note under the table says a dash means
+  the phone did not publish it, not that the part has none. The keys the entry does carry are kept
+  behind a fold, so a phone that names these fields differently can be sent back and the next
+  build asks for the right names instead of guessing.
+- A phone that hands over no storage entry gets a card that says so: that is an answer, not a
+  fault in the program.
+
 ## 1.23.31 - December 22, 2026
 
 - The panic page now ranks what the report is consistent with, using the report's own words, the

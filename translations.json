@@ -17781,12 +17781,11 @@
       "vi": "Nhóm NAND"
     },
     "Производитель NAND": {
-      "ru": "Производитель NAND",
-      "en": "NAND maker",
+      "en": "NAND vendor",
       "zh": "NAND 厂商",
-      "ar": "مصنّع NAND",
-      "es": "Fabricante de la NAND",
-      "pt": "Fabricante da NAND",
+      "ar": "مصنّع الـ NAND",
+      "es": "Fabricante del NAND",
+      "pt": "Fabricante do NAND",
       "vi": "Nhà sản xuất NAND"
     },
     "Износ и бэд-блоки": {
@@ -24332,6 +24331,78 @@
       "es": "Lo más probable",
       "pt": "O mais provável",
       "vi": "Khả năng cao hơn"
+    },
+    "NAND с этого телефона": {
+      "en": "NAND from this phone",
+      "zh": "这台手机的 NAND",
+      "ar": "الـ NAND من التليفون ده",
+      "es": "NAND de este teléfono",
+      "pt": "NAND deste telefone",
+      "vi": "NAND của điện thoại này"
+    },
+    "Прочитать с телефона": {
+      "en": "Read from the phone",
+      "zh": "从手机读取",
+      "ar": "اقرأ من التليفون",
+      "es": "Leer del teléfono",
+      "pt": "Ler do telefone",
+      "vi": "Đọc từ điện thoại"
+    },
+    "Модель NAND": {
+      "en": "NAND model",
+      "zh": "NAND 型号",
+      "ar": "موديل الـ NAND",
+      "es": "Modelo del NAND",
+      "pt": "Modelo do NAND",
+      "vi": "Mẫu NAND"
+    },
+    "Прошивка накопителя": {
+      "en": "Storage firmware",
+      "zh": "存储固件",
+      "ar": "فرموير التخزين",
+      "es": "Firmware del almacenamiento",
+      "pt": "Firmware do armazenamento",
+      "vi": "Phần mềm lưu trữ"
+    },
+    "Серийный номер накопителя": {
+      "en": "Storage serial",
+      "zh": "存储序列号",
+      "ar": "سيريال التخزين",
+      "es": "Número de serie del almacenamiento",
+      "pt": "Número de série do armazenamento",
+      "vi": "Số sê-ri lưu trữ"
+    },
+    "Значения взяты из записи самого телефона. Пустая строка значит, что телефон этого поля не сообщает, а не что его нет.": {
+      "en": "The values come from the phone's own entry. A dash means the phone does not publish that field, not that it has none.",
+      "zh": "数值来自手机自身的记录。短横线表示手机未公布该字段，并不表示它没有。",
+      "ar": "القيم من سجل التليفون نفسه. الشرطة معناها إن التليفون مش بيعلن الحقل ده، مش إنه مش موجود.",
+      "es": "Los valores vienen de la entrada del propio teléfono. Una raya significa que el teléfono no publica ese campo, no que no lo tenga.",
+      "pt": "Os valores vêm do registo do próprio telefone. Um traço significa que o telefone não publica esse campo, não que não o tenha.",
+      "vi": "Giá trị lấy từ bản ghi của chính điện thoại. Dấu gạch nghĩa là máy không công bố trường đó, không phải là không có."
+    },
+    "Телефон не отдал запись накопителя. Это ответ, а не сбой программы: на этой модели и этой версии iOS он этих полей не публикует.": {
+      "en": "The phone did not hand over the storage entry. That is an answer, not a fault in the program: on this model and this iOS version it does not publish those fields.",
+      "zh": "手机没有提供存储记录。这是一个答复，而非程序故障：在此机型和此 iOS 版本上它不公布这些字段。",
+      "ar": "التليفون ماعطاش سجل التخزين. ده رد، مش عطل في البرنامج: على الموديل ده والنسخة دي مش بيعلن الحقول دي.",
+      "es": "El teléfono no entregó la entrada de almacenamiento. Eso es una respuesta, no un fallo del programa: en este modelo y esta versión de iOS no publica esos campos.",
+      "pt": "O telefone não entregou o registo de armazenamento. Isso é uma resposta, não uma falha do programa: neste modelo e nesta versão de iOS não publica esses campos.",
+      "vi": "Điện thoại không cung cấp bản ghi lưu trữ. Đó là câu trả lời, không phải lỗi chương trình: ở mẫu máy và phiên bản iOS này, máy không công bố các trường đó."
+    },
+    "Поля, которые телефон всё же отдал": {
+      "en": "The fields the phone did give",
+      "zh": "手机确实给出的字段",
+      "ar": "الحقول اللي التليفون ادّاها",
+      "es": "Los campos que el teléfono sí dio",
+      "pt": "Os campos que o telefone deu",
+      "vi": "Các trường điện thoại vẫn cung cấp"
+    },
+    "Прочитать запись накопителя не удалось: {error}": {
+      "en": "The storage entry could not be read: {error}",
+      "zh": "无法读取存储记录：{error}",
+      "ar": "مقدرناش نقرأ سجل التخزين: {error}",
+      "es": "No se pudo leer la entrada de almacenamiento: {error}",
+      "pt": "Não foi possível ler o registo de armazenamento: {error}",
+      "vi": "Không đọc được bản ghi lưu trữ: {error}"
     }
   }
 }

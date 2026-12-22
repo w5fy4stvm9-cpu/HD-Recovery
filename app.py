@@ -6,6 +6,7 @@ from dataclasses import asdict
 import core as c
 import nand
 import nandmatrix
+import nandidentity
 import nandpackages
 import syscfgmap
 import servicewatch
@@ -1839,6 +1840,23 @@ class Studio:
     def apple_diagnostics_reset(self, serial=''):
         """Clear this phone's answers. A record that is wrong is cleared, not edited."""
         return self._apple_diagnostics(action='reset', serial=serial)
+
+    def nand_identity(self):
+        """What the phone on the cable says about its own NAND: vendor, model, firmware, serial.
+
+        Read only, and only from the phone's own IORegistry entry. A field it does not publish
+        stays empty on the card, with the keys it does publish kept beside it so the next build
+        can ask for the right names instead of guessing them.
+        """
+        root = self._paths.get('engine') or ''
+        try:
+            return nandidentity.read(root)
+        except Exception as error:  # noqa: BLE001 - a read that failed is a state, not a crash
+            self._write('nand identity: %r' % (error,), 'warn')
+            return {'state': 'failed', 'node': '', 'rows': [], 'missing': [], 'seen': [],
+                    'tried': list(nandidentity.NODES),
+                    'note': self._tr('Прочитать запись накопителя не удалось: {error}',
+                                     error=str(error)[:160])}
 
     def panic_rank(self):
         """What the open report is consistent with, ranked against the phone on the bench.
