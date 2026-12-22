@@ -4894,6 +4894,11 @@ function nmRenderBody(generations){
       const td=document.createElement('td');td.className='nm-gen';
       const code=(row.gen||{})[generation.id];
       if(code)td.append(nmCell(code));
+      /* One cell answers for one chip on one family, and the sheet's own words for that answer
+         are the whole point of the cell: pressing it opens them without losing the row's own
+         panel. The row still opens on any other click. */
+      if(code){td.dataset.code=code;td.dataset.family=generation.id;
+        td.addEventListener('click',event=>{event.stopPropagation();nmShowCellDetail(row,generation,code,tr)})}
       /* The legend promises a dash for a cell no source states, and an empty cell is that same
          state: leaving it empty is the one drawing the legend does not describe. A technician
          reading a row of blanks cannot tell an unknown cell from a column the page failed to
@@ -4942,6 +4947,41 @@ function nmLegend(){
   const unknown=document.createElement('span');unknown.textContent=T('неизвестно');
   blank.append(dash,unknown);box.append(blank);
 }
+/* One cell, opened: which chip, which family, what the two letters say in words, and the
+   sheet's own gloss for that code. Nothing is added that the sheet does not say. */
+function nmShowCellDetail(row,generation,code,tr){
+  const box=document.querySelector('[data-nm-detail]');if(!box)return;
+  for(const item of nmRows)item.tr.removeAttribute('aria-selected');
+  if(tr)tr.setAttribute('aria-selected','true');
+  box.hidden=false;box.replaceChildren();
+  const head=document.createElement('div');head.className='nm-detail-head';
+  const title=document.createElement('bdi');title.dir='ltr';title.className='nm-detail-code';
+  title.textContent=(row.model||'')+' · '+(generation.label||generation.id||'');
+  const close=document.createElement('button');close.type='button';close.className='ghost';
+  close.textContent=T('Закрыть');
+  close.onclick=()=>{box.hidden=true;box.replaceChildren();for(const item of nmRows)item.tr.removeAttribute('aria-selected')};
+  head.append(title,close);box.append(head);
+  const facts=document.createElement('div');facts.className='nm-detail-facts';
+  const pair=NM_PAIRS[code]||[false,false];
+  for(const [label,on] of [[T('Чтение'),pair[0]],[T('Форматирование'),pair[1]]]){
+    const item=document.createElement('span');
+    const name=document.createElement('b');name.textContent=label+': ';
+    const val=document.createElement('bdi');val.dir='auto';val.textContent=on?T('да'):T('нет');
+    item.append(name,val);facts.append(item);
+  }
+  const codeItem=document.createElement('span');
+  const codeName=document.createElement('b');codeName.textContent=T('Код в таблице')+': ';
+  const codeVal=document.createElement('bdi');codeVal.dir='ltr';codeVal.textContent=code;
+  codeItem.append(codeName,codeVal);facts.append(codeItem);
+  box.append(facts);
+  const gloss=document.createElement('p');gloss.className='small';gloss.dir='auto';
+  gloss.textContent=nmGloss(code);
+  box.append(gloss);
+  // The panel sits under the table, so a cell pressed deep in a long table would open it off
+  // screen: bring it to where he is looking, without moving the table under his finger.
+  try{box.scrollIntoView({block:'nearest'})}catch(e){}
+}
+
 function nmShowDetail(row,generations,tr){
   const box=document.querySelector('[data-nm-detail]');if(!box)return;
   for(const item of nmRows)item.tr.removeAttribute('aria-selected');

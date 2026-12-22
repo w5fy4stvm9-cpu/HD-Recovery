@@ -1,3 +1,12 @@
+## 1.23.33 - December 22, 2026
+
+- The NAND matrix header stays where it is read: it is pinned to the top of the scrolling table
+  (checked by scrolling the table and reading the header's position back, not by eye).
+- A cell now opens its own panel: the chip and the family it is answering for, reading and
+  formatting spelled out in words rather than two letters, the code the sheet carries, and the
+  sheet's own gloss for that code. The panel comes into view where he is looking; the row's own
+  panel is still a click on the row, not on a cell.
+
 ## 1.23.32 - December 22, 2026
 
 - The NAND page now reads the storage identity from the phone on the cable instead of only

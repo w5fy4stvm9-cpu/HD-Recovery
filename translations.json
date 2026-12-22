@@ -24403,6 +24403,46 @@
       "es": "No se pudo leer la entrada de almacenamiento: {error}",
       "pt": "Não foi possível ler o registo de armazenamento: {error}",
       "vi": "Không đọc được bản ghi lưu trữ: {error}"
+    },
+    "Чтение": {
+      "en": "Reading",
+      "zh": "读取",
+      "ar": "القراءة",
+      "es": "Lectura",
+      "pt": "Leitura",
+      "vi": "Đọc"
+    },
+    "Форматирование": {
+      "en": "Formatting",
+      "zh": "格式化",
+      "ar": "الفورمات",
+      "es": "Formateo",
+      "pt": "Formatação",
+      "vi": "Định dạng"
+    },
+    "да": {
+      "en": "yes",
+      "zh": "是",
+      "ar": "أيوه",
+      "es": "sí",
+      "pt": "sim",
+      "vi": "có"
+    },
+    "нет": {
+      "en": "no",
+      "zh": "否",
+      "ar": "لأ",
+      "es": "no",
+      "pt": "não",
+      "vi": "không"
+    },
+    "Код в таблице": {
+      "en": "Code in the sheet",
+      "zh": "表格中的代码",
+      "ar": "الكود في الجدول",
+      "es": "Código en la hoja",
+      "pt": "Código na folha",
+      "vi": "Mã trong bảng"
     }
   }
 }
