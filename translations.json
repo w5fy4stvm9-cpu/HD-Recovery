@@ -23211,6 +23211,110 @@
       "es": "Mapa SysCfg",
       "pt": "Mapa SysCfg",
       "vi": "Bản đồ SysCfg"
+    },
+    "Прочитать SysCfg с телефона": {
+      "en": "Read SysCfg from the phone",
+      "zh": "从手机读取 SysCfg",
+      "ar": "اقرأ SysCfg من التليفون",
+      "es": "Leer SysCfg del teléfono",
+      "pt": "Ler SysCfg do telefone",
+      "vi": "Đọc SysCfg từ máy"
+    },
+    "Сохранить копию ответа": {
+      "en": "Save a copy of the answer",
+      "zh": "保存答复副本",
+      "ar": "احفظ نسخة من الرد",
+      "es": "Guardar una copia de la respuesta",
+      "pt": "Salvar uma cópia da resposta",
+      "vi": "Lưu bản sao câu trả lời"
+    },
+    "Порт Diags": {
+      "en": "Diags port",
+      "zh": "Diags 端口",
+      "ar": "منفذ Diags",
+      "es": "Puerto Diags",
+      "pt": "Porta Diags",
+      "vi": "Cổng Diags"
+    },
+    "С телефона": {
+      "en": "From the phone",
+      "zh": "来自手机",
+      "ar": "من التليفون",
+      "es": "Del teléfono",
+      "pt": "Do telefone",
+      "vi": "Từ máy"
+    },
+    "Значение прочитано с этого телефона.": {
+      "en": "The value was read from this phone.",
+      "zh": "该值是从这台手机读到的。",
+      "ar": "القيمة دي مقروءة من التليفون ده.",
+      "es": "El valor se leyó de este teléfono.",
+      "pt": "O valor foi lido deste telefone.",
+      "vi": "Giá trị đọc từ máy này."
+    },
+    "Пусто — телефон этого ключа не сообщил.": {
+      "en": "Empty means the phone did not report this key.",
+      "zh": "空白表示手机没有报告这个键。",
+      "ar": "فاضية معناها إن التليفون ما بلّغش عن المفتاح ده.",
+      "es": "Vacío significa que el teléfono no informó de esta clave.",
+      "pt": "Vazio significa que o telefone não informou esta chave.",
+      "vi": "Trống nghĩa là máy không báo khóa này."
+    },
+    "ИК-камера, модуль Face ID и датчик освещённости не являются ключами SysCfg: эта консоль их не отдаёт.": {
+      "en": "The IR camera, the Face ID module and the ambient light sensor are not SysCfg keys: this console cannot reach them.",
+      "zh": "红外相机、Face ID 模块和环境光传感器不是 SysCfg 键，这条控制台读不到它们。",
+      "ar": "كاميرا IR ووحدة Face ID وحساس الإضاءة مش مفاتيح SysCfg، والمنفذ ده ما بيوصلهمش.",
+      "es": "La cámara IR, el módulo Face ID y el sensor de luz ambiental no son claves SysCfg: esta consola no llega a ellos.",
+      "pt": "A câmera IR, o módulo Face ID e o sensor de luz ambiente não são chaves SysCfg: esta consola não chega a eles.",
+      "vi": "Camera IR, mô-đun Face ID và cảm biến ánh sáng không phải khóa SysCfg: cổng này không đọc được."
+    },
+    "Читаем SysCfg с телефона…": {
+      "en": "Reading SysCfg from the phone…",
+      "zh": "正在从手机读取 SysCfg…",
+      "ar": "بنقرا SysCfg من التليفون…",
+      "es": "Leyendo SysCfg del teléfono…",
+      "pt": "Lendo SysCfg do telefone…",
+      "vi": "Đang đọc SysCfg từ máy…"
+    },
+    "Копия сохранена: {path}": {
+      "en": "Copy saved: {path}",
+      "zh": "副本已保存：{path}",
+      "ar": "النسخة اتحفظت: {path}",
+      "es": "Copia guardada: {path}",
+      "pt": "Cópia salva: {path}",
+      "vi": "Đã lưu bản sao: {path}"
+    },
+    "Порт не выбран.": {
+      "en": "No port is chosen.",
+      "zh": "没有选择端口。",
+      "ar": "مفيش منفذ مختار.",
+      "es": "No hay puerto elegido.",
+      "pt": "Nenhuma porta escolhida.",
+      "vi": "Chưa chọn cổng."
+    },
+    "Сначала прочитайте SysCfg с телефона.": {
+      "en": "Read SysCfg from the phone first.",
+      "zh": "请先从手机读取 SysCfg。",
+      "ar": "اقرا SysCfg من التليفون الأول.",
+      "es": "Lea primero SysCfg del teléfono.",
+      "pt": "Leia primeiro o SysCfg do telefone.",
+      "vi": "Hãy đọc SysCfg từ máy trước."
+    },
+    "Консоль Diags не отвечает на {port}. Телефон должен быть в режиме Diags, а порт — тем, который он создал.": {
+      "en": "The Diags console does not answer on {port}. The phone has to be in Diags mode, and the port has to be the one it created.",
+      "zh": "{port} 上的 Diags 控制台没有回应。手机必须处于 Diags 模式，端口必须是它创建的那个。",
+      "ar": "كونسول Diags مش بيرد على {port}. التليفون لازم يكون في وضع Diags، والمنفذ هو اللي التليفون عمله.",
+      "es": "La consola Diags no responde en {port}. El teléfono debe estar en modo Diags y el puerto debe ser el que él creó.",
+      "pt": "O console Diags não responde em {port}. O telefone tem de estar no modo Diags e a porta tem de ser a que ele criou.",
+      "vi": "Console Diags không trả lời trên {port}. Máy phải ở chế độ Diags và cổng phải là cổng do máy tạo."
+    },
+    "Чтение SysCfg с консоли возможно только в Windows.": {
+      "en": "Reading SysCfg from the console is only possible on Windows.",
+      "zh": "只有在 Windows 上才能从控制台读取 SysCfg。",
+      "ar": "قراءة SysCfg من الكونسول بتحصل على Windows بس.",
+      "es": "Leer SysCfg desde la consola solo es posible en Windows.",
+      "pt": "Ler SysCfg do console só é possível no Windows.",
+      "vi": "Chỉ đọc được SysCfg từ console trên Windows."
     }
   }
 }

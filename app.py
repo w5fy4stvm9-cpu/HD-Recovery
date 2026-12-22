@@ -8,6 +8,7 @@ import nand
 import nandmatrix
 import nandpackages
 import syscfgmap
+import syscfgread
 import servicewatch
 import selfupdate
 import extensions as x
@@ -418,7 +419,7 @@ class Studio:
     def _dialog(self,kind):
         import webview
         D=getattr(webview,'FileDialog',None)
-        folder=kind in ('engine','folder','backupfolder','purplefolder'); save=kind in ('report','panic_text','console_text')
+        folder=kind in ('engine','folder','backupfolder','purplefolder'); save=kind in ('report','panic_text','console_text','syscfg_text')
         mode=(D.FOLDER if folder else D.SAVE if save else D.OPEN) if D else (webview.FOLDER_DIALOG if folder else webview.SAVE_DIALOG if save else webview.OPEN_DIALOG)
         kw={}
         if kind=='ipsw':kw['file_types']=('Apple IPSW (*.ipsw)', 'All files (*.*)')
@@ -426,6 +427,7 @@ class Studio:
         if kind=='panic':kw['file_types']=('Panic (*.ips;*.panic;*.log;*.txt)', 'All files (*.*)')
         if kind=='panic_text':kw.update(save_filename='panic-report.txt',file_types=('Text (*.txt)',))
         if kind=='console_text':kw.update(save_filename='console-capture.txt',file_types=('Text (*.txt)',))
+        if kind=='syscfg_text':kw.update(save_filename='syscfg-backup.txt',file_types=('Text (*.txt)',))
         if kind=='sysdiagnose':kw['file_types']=('Sysdiagnose (*.tar.gz;*.tgz;*.tar;*.zip)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
         if kind=='schematic':kw['file_types']=('Schematic (*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.json)', 'All files (*.*)')
@@ -2906,6 +2908,55 @@ class Studio:
             return {'status': 'unavailable', 'items': [],
                     'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
         return {'status': 'ok', 'items': nand.suggest(text, limit)}
+
+    def syscfg_ports(self):
+        """The COM ports this machine has, with the one that calls itself Diags picked first.
+
+        The hint comes from the port's own description; it only chooses the default. The
+        technician picks the port, because the phone is the one that knows which port it made.
+        """
+        try:
+            ports = syscfgread.console_ports()
+        except Exception as error:
+            return {'status': 'error', 'reason': str(error), 'ports': [], 'default': ''}
+        default = ''
+        for row in ports:
+            if syscfgread.looks_like_diags({'friendly': row.get('label')}):
+                default = row['port']
+                break
+        if not default and ports:
+            default = ports[0]['port']
+        return {'status': 'ok', 'ports': ports, 'default': default}
+
+    def syscfg_read(self, port):
+        """Read the SysCfg keys from a phone sitting in Diags, over the console it presents.
+
+        Read only: the console client can send `syscfg list` and `syscfg print`, and a write
+        command is not implemented in it at all. A key the phone does not answer is returned
+        as missing, never as a zero or a dash.
+        """
+        port = str(port or '').strip()
+        if not port:
+            return {'status': 'error', 'reason': self._tr(syscfgread.MISSING_CONSOLE).format(port='')}
+        keys = [row['key'] for row in (syscfgmap.payload().get('keys') or [])]
+        try:
+            result = syscfgread.read_all(port, keys)
+        except syscfgread.ConsoleError as error:
+            return {'status': 'error', 'port': port, 'reason': error.message}
+        except Exception as error:                      # a port that vanished, a driver fault
+            return {'status': 'error', 'port': port, 'reason': str(error)}
+        return result
+
+    def syscfg_save(self, text):
+        """Save the whole answer as the backup. The same file a write will need, taken first."""
+        body = (text or '').strip()
+        if not body:
+            return {'ok': False, 'error': self._tr('Сначала прочитайте SysCfg с телефона.')}
+        path = self._dialog('syscfg_text')
+        if not path:
+            return {'ok': False}
+        Path(path).write_text(body + '\n', encoding='utf-8')
+        return {'ok': True, 'path': str(path)}
 
     def syscfg_map(self):
         """His SysCfg component map: the twenty keys, read-only and offline.

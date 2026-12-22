@@ -21,6 +21,13 @@ with sync_playwright() as pw:
           window.pywebview={api:new Proxy({},{get:(t,k)=>{
             if(k==='state')return ()=>null;
             if(k==='syscfg_map')return async()=>data;
+            if(k==='syscfg_ports')return async()=>({status:'ok',ports:[{port:'COM7',label:'Diags CDC Serial (COM7)'}],default:'COM7'});
+            if(k==='syscfg_read')return async()=>({status:'ok',port:'COM7',
+              listed:['SrNm','MLB#','Batt','WMac','BMac','LCM#'],
+              values:{SrNm:'DNPDD2620F00','MLB#':'C02912300J9JG0CAF',Batt:'F5D1234567890ABCDE',
+                      WMac:'FC:66:CF:18:66:B7',BMac:'FC:66:CF:18:66:B6','LCM#':'F7Q123456789'},
+              missing:['BCMS','FCMS','MtSN','NSrN','NvSn','EMac','CGSp','CLCG','CLHS','Regn','Mod#','RMd#']});
+            if(k==='syscfg_save')return async()=>({ok:true,path:'C:/Users/tech/Desktop/syscfg-backup.txt'});
             return ()=>Promise.resolve(null)}})};
           window.dispatchEvent(new Event('pywebviewready'))}""", payload)
         p.wait_for_timeout(250)
@@ -30,13 +37,16 @@ with sync_playwright() as pw:
         p.evaluate("(s)=>render(s)", state)
         p.wait_for_timeout(120)
         p.evaluate("()=>page('syscfg')"); p.wait_for_timeout(500)
+        p.evaluate("()=>{const b=document.querySelector('[data-sc-read]');if(b)b.click()}"); p.wait_for_timeout(600)
         p.screenshot(path='/downloads/syscfg-%s.png' % lang)
         print('==', lang, p.evaluate("""()=>{const t=document.querySelector('[data-sc-table]');
           const heads=Array.from(t.querySelectorAll('thead th')).map(e=>e.textContent);
           const rows=t.querySelectorAll('tbody tr').length;
           const first=Array.from(t.querySelectorAll('tbody tr')[0].querySelectorAll('td')).map(e=>e.textContent);
           const uncertain=Array.from(t.querySelectorAll('td.sc-uncertain')).map(e=>e.textContent);
-          return {rows, heads, first, uncertain,
+          const readCells=Array.from(t.querySelectorAll('td.sc-read-value')).map(e=>e.textContent);
+          return {rows, heads, first, uncertain, filled:readCells.filter(Boolean).length, empty:readCells.filter(x=>!x).length,
+                  state:(document.querySelector('[data-sc-state]')||{}).textContent,
                   intro:(document.querySelector('[data-view=syscfg] .notice')||{}).textContent,
                   state:(document.querySelector('[data-sc-state]')||{}).hidden}}"""))
         ctx.close()
