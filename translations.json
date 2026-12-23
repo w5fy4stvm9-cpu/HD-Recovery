@@ -278,7 +278,7 @@
       "vi": "Độ lệch kernel"
     },
     "Kernel text base": {
-      "ru": "Kernel text base",
+      "ru": "База текста ядра",
       "en": "Kernel text base",
       "zh": "内核代码基址",
       "ar": "قاعدة نص النواة",
@@ -1104,7 +1104,7 @@
       "ar": "جاهز",
       "es": "Listo",
       "pt": "Pronto",
-      "vi": "Sẵn sàng"
+      "vi": "Xong"
     },
     "Готово": {
       "en": "Ready",
@@ -4940,11 +4940,11 @@
       "vi": "Cập nhật hoặc khôi phục"
     },
     "обновить или восстановить": {
-      "en": "Update or restore",
-      "zh": "更新还是恢复",
-      "ar": "تحديث أم استعادة",
-      "es": "Actualizar o restaurar",
-      "pt": "Atualizar ou restaurar",
+      "en": "Update or Restore",
+      "zh": "更新或恢复",
+      "ar": "تحديث أو استعادة",
+      "es": "Actualización o restauración",
+      "pt": "Atualização ou restauração",
       "vi": "Cập nhật hoặc khôi phục"
     },
     "перед ремонтом нужны данные уровня платы": {
@@ -5432,7 +5432,7 @@
       "zh": "阶段",
       "ar": "المرحلة",
       "es": "Etapa",
-      "pt": "Estágio",
+      "pt": "Etapa",
       "vi": "Giai đoạn"
     },
     "Код не найден в справочнике": {
@@ -8277,10 +8277,10 @@
     },
     "Шаги журнала": {
       "en": "Steps in the log",
-      "zh": "日志步骤",
-      "ar": "خطوات السجل",
+      "zh": "日志中的步骤",
+      "ar": "الخطوات في السجل",
       "es": "Pasos del registro",
-      "pt": "Etapas do log",
+      "pt": "Etapas no log",
       "vi": "Các bước trong nhật ký"
     },
     "Строка": {
@@ -12579,12 +12579,11 @@
       "vi": "Camera trước"
     },
     "Основная камера": {
-      "ru": "Основная камера",
       "en": "Rear camera",
-      "zh": "后置摄像头",
+      "zh": "后置相机",
       "ar": "الكاميرا الخلفية",
       "es": "Cámara trasera",
-      "pt": "Câmara traseira",
+      "pt": "Câmera traseira",
       "vi": "Camera sau"
     },
     "Сверхширокоугольная камера": {
@@ -13106,6 +13105,7 @@
       "vi": "Nhật ký sử dụng"
     },
     "Передняя камера": {
+      "ru": "Фронтальная камера",
       "en": "Front camera",
       "zh": "前置摄像头",
       "ar": "الكاميرا الأمامية",
@@ -13412,10 +13412,10 @@
     },
     "Уверенность": {
       "en": "Confidence",
-      "ar": "الثقة",
-      "zh": "置信度",
-      "es": "Confianza",
-      "pt": "Confiança",
+      "zh": "可信度",
+      "ar": "الموثوقية",
+      "es": "Fiabilidad",
+      "pt": "Confiabilidade",
       "vi": "Độ tin cậy"
     },
     "Подтверждено разборкой или даташитом.": {
@@ -13658,13 +13658,13 @@
       "ru": "Не прошёл"
     },
     "Не запускали": {
+      "ru": "Не запускался",
       "en": "Not run",
-      "ar": "لم يُشغَّل",
       "zh": "未运行",
-      "es": "No se ejecutó",
-      "pt": "Não foi executado",
-      "vi": "Chưa chạy",
-      "ru": "Не запускали"
+      "ar": "مش متشغلش",
+      "es": "No ejecutado",
+      "pt": "Não executado",
+      "vi": "Chưa chạy"
     },
     "Записано: прошёл": {
       "en": "Recorded: passed",
@@ -13802,13 +13802,13 @@
       "ru": "Не измеряется"
     },
     "Записывает мастер": {
+      "ru": "Записал мастер",
       "en": "Recorded by the technician",
-      "ar": "يسجّله الفنّي",
       "zh": "由技师记录",
-      "es": "Lo registra el técnico",
-      "pt": "Registado pelo técnico",
-      "vi": "Kỹ thuật viên ghi",
-      "ru": "Записывает мастер"
+      "ar": "سجّله الفني",
+      "es": "Registrado por el técnico",
+      "pt": "Registrado pelo técnico",
+      "vi": "Kỹ thuật viên ghi lại"
     },
     "Телефон не сообщил опознавательные данные.": {
       "en": "The phone did not report its identity.",
@@ -13883,13 +13883,13 @@
       "vi": "Bình thường"
     },
     "Сообщено телефоном": {
-      "ru": "Сообщено телефоном",
+      "ru": "Сообщён телефоном",
       "en": "Reported by the phone",
       "zh": "手机已报告",
       "ar": "أبلغ عنه الهاتف",
       "es": "Informado por el teléfono",
       "pt": "Informado pelo telefone",
-      "vi": "Điện thoại đã báo"
+      "vi": "Máy đã báo"
     },
     "Записал мастер": {
       "ru": "Записал мастер",
@@ -14144,13 +14144,13 @@
       "vi": "Dịch vụ chẩn đoán không có miền dữ liệu người dùng. Tài khoản và danh bạ được đọc từ bản sao lưu cục bộ ở trang Sao lưu cục bộ."
     },
     "Телефон не сообщил свои идентификаторы.": {
-      "ru": "Телефон не сообщил свои идентификаторы.",
       "en": "The phone did not report its identity.",
-      "zh": "手机未报告其标识。",
-      "ar": "لم يبلّغ الهاتف عن هويته.",
-      "es": "El teléfono no informó su identidad.",
-      "pt": "O telefone não informou sua identidade.",
-      "vi": "Điện thoại không báo thông tin nhận dạng."
+      "ar": "لم يبلّغ الهاتف عن بيانات تعريفه.",
+      "zh": "手机未提供识别信息。",
+      "es": "El teléfono no informó de su identidad.",
+      "pt": "O telefone não comunicou a sua identidade.",
+      "vi": "Điện thoại không báo thông tin nhận dạng.",
+      "ru": "Телефон не сообщил опознавательные данные."
     },
     "Серийный номер платы читается на странице деталей, здесь он не читается.": {
       "ru": "Серийный номер платы читается на странице деталей, здесь он не читается.",
@@ -14162,13 +14162,13 @@
       "vi": "Số sê-ri bo mạch được đọc ở trang linh kiện; ở đây không đọc."
     },
     "Телефон не сообщил объём накопителя.": {
-      "ru": "Телефон не сообщил объём накопителя.",
       "en": "The phone did not report its storage size.",
-      "zh": "手机未报告存储容量。",
-      "ar": "لم يبلّغ الهاتف عن سعة التخزين.",
-      "es": "El teléfono no informó el tamaño de su almacenamiento.",
-      "pt": "O telefone não informou o tamanho do armazenamento.",
-      "vi": "Điện thoại không báo dung lượng bộ nhớ."
+      "ar": "لم يبلّغ الهاتف عن حجم التخزين.",
+      "zh": "手机未提供存储容量。",
+      "es": "El teléfono no informó del tamaño del almacenamiento.",
+      "pt": "O telefone não comunicou o tamanho do armazenamento.",
+      "vi": "Điện thoại không báo dung lượng lưu trữ.",
+      "ru": "Телефон не сообщил объём хранилища."
     },
     "Телефон не сообщил данные аккумулятора.": {
       "ru": "Телефон не сообщил данные аккумулятора.",
@@ -15085,10 +15085,10 @@
     "Готова": {
       "en": "Ready",
       "zh": "就绪",
-      "ar": "جاهزة",
-      "es": "Lista",
+      "ar": "جاهز",
+      "es": "Listo",
       "pt": "Pronto",
-      "vi": "Sẵn sàng"
+      "vi": "Xong"
     },
     "Не готова": {
       "en": "Not ready",
@@ -15702,7 +15702,7 @@
       "vi": "Boot RAM disk: điện thoại đã khởi động"
     },
     "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1": {
-      "ru": "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
+      "ru": "Соглашение от 16 декабря (Boot RAM disk), записано в docs/ram-disk-design.ar.md §1",
       "en": "Agreement of 16 December (Boot RAM disk), written in docs/ram-disk-design.ar.md §1",
       "zh": "12 月 16 日的约定（RAM 磁盘），写在 docs/ram-disk-design.ar.md §1",
       "ar": "اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في docs/ram-disk-design.ar.md §1",
@@ -16179,11 +16179,11 @@
       "vi": "Đọc hồ sơ"
     },
     "Не читалось": {
-      "ru": "Не читалось",
+      "ru": "Пока не прочитано",
       "en": "Not read yet",
       "zh": "尚未读取",
       "ar": "لم يُقرأ بعد",
-      "es": "Sin leer",
+      "es": "Aún no leído",
       "pt": "Ainda não lido",
       "vi": "Chưa đọc"
     },
@@ -16791,13 +16791,12 @@
       "vi": "Mã từ bộ tham chiếu"
     },
     "Датчики из журнала": {
-      "ru": "Датчики из журнала",
       "en": "Sensors from the log",
       "zh": "日志中的传感器",
-      "ar": "الحساسات من السجل",
+      "ar": "المستشعرات من السجل",
       "es": "Sensores del registro",
-      "pt": "Sensores do registo",
-      "vi": "Cảm biến từ log"
+      "pt": "Sensores do log",
+      "vi": "Cảm biến từ nhật ký"
     },
     "Состояние в момент сбоя": {
       "ru": "Состояние в момент сбоя",
@@ -17016,7 +17015,7 @@
       "vi": "dán"
     },
     "the report header": {
-      "ru": "the report header",
+      "ru": "заголовок отчёта",
       "en": "the report header",
       "zh": "报告头部",
       "ar": "رأس التقرير",
@@ -18059,7 +18058,7 @@
       "vi": "Giá trị nhà máy"
     },
     "Wi-Fi адрес": {
-      "ru": "Wi-Fi адрес",
+      "ru": "Адрес Wi-Fi",
       "en": "Wi-Fi address",
       "zh": "Wi-Fi 地址",
       "ar": "عنوان Wi-Fi",
@@ -18068,7 +18067,7 @@
       "vi": "Địa chỉ Wi-Fi"
     },
     "Bluetooth адрес": {
-      "ru": "Bluetooth адрес",
+      "ru": "Адрес Bluetooth",
       "en": "Bluetooth address",
       "zh": "蓝牙地址",
       "ar": "عنوان Bluetooth",
@@ -18473,7 +18472,7 @@
       "vi": "điện thoại không trả về chuỗi nào"
     },
     "ملاحظة": {
-      "ru": "ملاحظة",
+      "ru": "Примечание",
       "en": "Note",
       "zh": "备注",
       "ar": "ملاحظة",
@@ -18635,7 +18634,7 @@
       "vi": "Ở đây không vẽ gì và không đoán vị trí nào: tệp sơ đồ là của bạn."
     },
     "ضع مواضع القطع": {
-      "ru": "ضع مواضع القطع",
+      "ru": "Расставить позиции деталей",
       "en": "Place the part positions",
       "zh": "放置部件位置",
       "ar": "ضع مواضع القطع",
@@ -18644,7 +18643,7 @@
       "vi": "Đặt vị trí linh kiện"
     },
     "تخطّي": {
-      "ru": "تخطّي",
+      "ru": "Пропустить",
       "en": "Skip",
       "zh": "跳过",
       "ar": "تخطّي",
@@ -18653,7 +18652,7 @@
       "vi": "Bỏ qua"
     },
     "امسح المواضع": {
-      "ru": "امسح المواضع",
+      "ru": "Стереть позиции",
       "en": "Clear the positions",
       "zh": "清除位置",
       "ar": "امسح المواضع",
@@ -18662,7 +18661,7 @@
       "vi": "Xóa các vị trí"
     },
     "دوس على مكان: {part}": {
-      "ru": "دوس على مكان: {part}",
+      "ru": "Нажмите на место детали: {part}",
       "en": "Click where this part sits: {part}",
       "zh": "点击此部件的位置：{part}",
       "ar": "دوس على مكان: {part}",
@@ -18671,7 +18670,7 @@
       "vi": "Nhấn vào vị trí: {part}"
     },
     "كل القطع ليها موضع": {
-      "ru": "كل القطع ليها موضع",
+      "ru": "У каждой детали есть позиция",
       "en": "Every part has a position",
       "zh": "每个部件都有位置",
       "ar": "كل القطع ليها موضع",
@@ -18680,7 +18679,7 @@
       "vi": "Mọi linh kiện đều có vị trí"
     },
     "حمّل صورة الأول": {
-      "ru": "حمّل صورة الأول",
+      "ru": "Сначала загрузите изображение",
       "en": "Load a picture first",
       "zh": "先载入图片",
       "ar": "حمّل صورة الأول",
@@ -18689,7 +18688,7 @@
       "vi": "Hãy tải ảnh trước"
     },
     "المواضع من دوساتك على الملف ده": {
-      "ru": "المواضع من دوساتك على الملف ده",
+      "ru": "Позиции — это ваши нажатия на этом файле",
       "en": "the positions are your clicks on this file",
       "zh": "位置来自你在此文件上的点击",
       "ar": "المواضع من نقراتك على هذا الملف",
@@ -18698,7 +18697,7 @@
       "vi": "vị trí là các lần bạn nhấn trên tệp này"
     },
     "المواضع من ملف JSON جنب الصورة": {
-      "ru": "المواضع من ملف JSON جنب الصورة",
+      "ru": "Позиции взяты из файла JSON рядом с изображением",
       "en": "the positions came from a JSON file beside the picture",
       "zh": "位置来自图片旁的 JSON 文件",
       "ar": "المواضع من ملف JSON جنب الصورة",
@@ -18707,7 +18706,7 @@
       "vi": "vị trí lấy từ tệp JSON cạnh ảnh"
     },
     "دوس على «ضع مواضع القطع» وبعدين على مكان كل قطعة في الصورة": {
-      "ru": "دوس على «ضع مواضع القطع» وبعدين على مكان كل قطعة في الصورة",
+      "ru": "Нажмите «Расставить позиции деталей», затем укажите на изображении место каждой детали",
       "en": "Click \"place the part positions\", then click where each part sits on the picture",
       "zh": "点击“放置部件位置”，然后在图片上点击每个部件的位置",
       "ar": "دوس على «ضع مواضع القطع» وبعدين على مكان كل قطعة في الصورة",
@@ -18716,7 +18715,7 @@
       "vi": "Nhấn «Đặt vị trí linh kiện» rồi nhấn vào vị trí từng linh kiện trên ảnh"
     },
     "نقطة بره الصورة، جرّب تاني": {
-      "ru": "نقطة بره الصورة، جرّب تاني",
+      "ru": "Точка вне изображения, попробуйте ещё раз",
       "en": "that point is outside the picture, try again",
       "zh": "该点在图片之外，请重试",
       "ar": "نقطة خارج الصورة، جرّب مرة أخرى",
@@ -19053,12 +19052,13 @@
       "vi": "Đã yêu cầu nhật ký từ điện thoại. Chưa có gì đến."
     },
     "Телефон присылает свой журнал.": {
+      "ru": "Телефон присылает журнал.",
       "en": "The phone is sending its log.",
       "zh": "手机正在发送日志。",
       "ar": "الهاتف يرسل سجله.",
       "es": "El teléfono está enviando su registro.",
-      "pt": "O telefone está a enviar o seu registo.",
-      "vi": "Điện thoại đang gửi nhật ký."
+      "pt": "O telefone está a enviar o registo.",
+      "vi": "Máy đang gửi nhật ký."
     },
     "Журнал остановился сам (код {code}). Так бывает, когда телефон перезагрузился или его отключили.": {
       "en": "The log stopped on its own (exit {code}). A phone that rebooted or was unplugged does that.",
@@ -19230,13 +19230,12 @@
       "vi": "Văn bản đã dán"
     },
     "ресурс батареи": {
-      "ru": "ресурс батареи",
       "en": "Battery health",
-      "zh": "电池健康度",
-      "ar": "صحة البطارية",
+      "zh": "电池健康",
+      "ar": "حالة البطارية",
       "es": "Salud de la batería",
       "pt": "Saúde da bateria",
-      "vi": "Tình trạng pin"
+      "vi": "Sức khỏe pin"
     },
     "Ресурс не считается: нужны ёмкость по проекту и максимальная ёмкость.": {
       "ru": "Ресурс не считается: нужны ёмкость по проекту и максимальная ёмкость.",
@@ -20650,12 +20649,11 @@
     },
     "Не проверялся": {
       "en": "Not checked",
-      "zh": "未核查",
+      "zh": "未检查",
       "ar": "لم يُفحص",
       "es": "Sin comprobar",
       "pt": "Não verificado",
-      "vi": "Chưa kiểm tra",
-      "ru": "Не проверялся"
+      "vi": "Chưa kiểm tra"
     },
     "Серийный номер не прочитан: запись вести не по чему.": {
       "en": "The serial number was not read: there is nothing to keep a record against.",
@@ -21153,7 +21151,7 @@
       "vi": "Mã tổ chức"
     },
     "خدمة تليفوني": {
-      "ru": "خدمة تليفوني",
+      "ru": "Служба تليفوني",
       "en": "Telephony service",
       "zh": "تليفوني 服务",
       "ar": "خدمة تليفوني",
@@ -22789,13 +22787,13 @@
       "ru": "Зажмите обе кнопки громкости и подключите телефон к питанию."
     },
     "Пройдите тесты на экране телефона: диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки.": {
-      "en": "Run the tests on the phone screen: the diagnostics check the display, touch, camera, Face ID sensor, sound and buttons.",
-      "zh": "在手机屏幕上完成测试：诊断会检查屏幕、触控、相机、Face ID 传感器、声音和按键。",
-      "ar": "ابدأ الاختبارات على شاشة الهاتف: تفحص الأداة الشاشة واللمس والكاميرا ومستشعر Face ID والصوت والأزرار.",
-      "es": "Haz las pruebas en la pantalla del teléfono: el diagnóstico revisa pantalla, táctil, cámara, sensor de Face ID, sonido y botones.",
-      "pt": "Faça os testes na tela do telefone: o diagnóstico verifica tela, toque, câmera, sensor de Face ID, som e botões.",
-      "vi": "Chạy bài kiểm tra trên màn hình điện thoại: công cụ kiểm tra màn hình, cảm ứng, camera, cảm biến Face ID, âm thanh và các nút.",
-      "ru": "Пройдите тесты на экране телефона: диагностика проверит экран, касание, камеру, датчик Face ID, звук и кнопки."
+      "en": "Run the tests on the phone screen: the phone's built-in diagnostics check the display, touch, camera, Face ID sensor, sound and buttons.",
+      "zh": "在手机屏幕上完成测试：手机自带的诊断会检查屏幕、触控、相机、Face ID 传感器、声音和按键。",
+      "ar": "ابدأ الاختبارات على شاشة الهاتف: أداة التشخيص المدمجة في الهاتف تفحص الشاشة واللمس والكاميرا ومستشعر Face ID والصوت والأزرار.",
+      "es": "Haz las pruebas en la pantalla del teléfono: el diagnóstico integrado del teléfono revisa pantalla, táctil, cámara, sensor de Face ID, sonido y botones.",
+      "pt": "Faça os testes na tela do telefone: o diagnóstico integrado do telefone verifica tela, toque, câmera, sensor de Face ID, som e botões.",
+      "vi": "Chạy bài kiểm tra trên màn hình điện thoại: công cụ kiểm tra sẵn có của điện thoại kiểm tra màn hình, cảm ứng, camera, cảm biến Face ID, âm thanh và các nút.",
+      "ru": "Пройдите тесты на экране телефона: встроенная диагностика телефона проверит экран, касание, камеру, датчик Face ID, звук и кнопки."
     },
     "Подключите телефон и прочитайте сведения: чип решает, какой из двух маршрутов доступен.": {
       "en": "Connect the phone and read its details: the chip decides which of the two routes is available.",

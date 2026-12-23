@@ -1,3 +1,19 @@
+## 1.23.37 - December 23, 2026
+
+- Wording pass over every sentence a technician reads in the interface, in all seven languages:
+  36 catalogue entries changed, 78 values. No sentence was added to a value cell; explanations
+  stay in the tooltip and the log.
+  - 13 entries still held Arabic text in their Russian value (the parts-placement card, the
+    Telephony block and the 16 December boot RAM disk note). They now read in Russian. The keys
+    are unchanged, so nothing in the code moved.
+  - One English string was left in the Russian catalogue ("the report header").
+  - 21 entries named the same thing two ways on two pages (Журналы and Логи, Сведения об
+    устройстве and Детали устройства, Скачать значение and Скопировать значение, Тыловая and
+    Основная камера, Этап and Стадия, and similar). Each pair now uses one wording everywhere.
+  - One sentence said the program checks the screen, touch, camera, Face ID, sound and buttons.
+    Those tests run on the phone, so the sentence now says the phone's own diagnostics run them.
+- Carries everything 1.23.36 carried.
+
 ## 1.23.36 - December 22, 2026
 
 - Fixed the sweep that presses every utility control: it waited on a document-wide lookup, which
