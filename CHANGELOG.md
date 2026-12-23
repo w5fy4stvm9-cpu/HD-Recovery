@@ -1,3 +1,28 @@
+## 1.23.38 - December 23, 2026
+
+- Component pairing, end to end, on the SysCfg page. Every one of the twenty keys is a row: its
+  code, whether it is paired, and which part it belongs to. The six keys normal mode reports are
+  read over the cable; the other fourteen say the console is the only way, instead of showing a
+  blank that would read as "not paired".
+- A copy of the whole SysCfg region is taken before anything is written. It is saved as it
+  arrived, beside the device record and keyed by the serial the phone reported, and it is
+  verified by reading the region a second time and comparing the two answers. A write is
+  refused without a verified copy for that exact serial.
+- Writes go through the Diags console the technician opens on the card, and every write is read
+  back. The card shows what the phone holds afterwards; a value that did not change says it did
+  not change and is not reported as a success.
+- The confirmation is the serial number typed by hand and compared with the phone's, together
+  with the component and the code in the dialog. Nothing writes without it.
+- The local set: every read stores the model, the components and their codes on this computer,
+  keyed by serial, and never leaves it. The card shows how many devices and models the set holds,
+  and a model is marked tested only where a write was read back on it. A model with no code in
+  the set gets no write, because a value this program cannot point at is a value it will not write.
+- The part names on the card follow the language on screen, not the map's English field names.
+- Nothing here touches activation, iCloud or any lock. The write command form is the one the
+  public purple-mode work uses and is not yet proved on his bench; the read-back is what keeps a
+  wrong form harmless.
+- Carries everything 1.23.37 carried.
+
 ## 1.23.37 - December 23, 2026
 
 - Wording pass over every sentence a technician reads in the interface, in all seven languages:

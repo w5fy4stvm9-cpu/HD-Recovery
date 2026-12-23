@@ -24749,6 +24749,375 @@
       "es": "No se pudo leer la entrada de almacenamiento.",
       "pt": "Não foi possível ler o registo de armazenamento.",
       "vi": "Không đọc được bản ghi lưu trữ."
+    },
+    "Два чтения не совпали, копия не проверена.": {
+      "en": "The two reads did not match, so the copy is not verified.",
+      "zh": "两次读取不一致，副本未通过校验。",
+      "ar": "القراءتان لم تتطابقا، فالنسخة غير متحقَّق منها.",
+      "es": "Las dos lecturas no coinciden, así que la copia no está verificada.",
+      "pt": "As duas leituras não coincidem, por isso a cópia não está verificada.",
+      "vi": "Hai lần đọc không khớp nên bản sao chưa được xác minh.",
+      "ru": "Два чтения не совпали, копия не проверена."
+    },
+    "Для этой модели в наборе нет кода: писать нечего.": {
+      "en": "The set holds no code for this model, so there is nothing to write.",
+      "zh": "本地集合里没有这个机型的代码，没有可写入的内容。",
+      "ar": "مفيش كود للطراز ده في المجموعة، فمفيش حاجة تتكتب.",
+      "es": "El conjunto no tiene código para este modelo, así que no hay nada que escribir.",
+      "pt": "O conjunto não tem código para este modelo, por isso não há nada para escrever.",
+      "vi": "Bộ dữ liệu không có mã cho model này nên không có gì để ghi.",
+      "ru": "Для этой модели в наборе нет кода: писать нечего."
+    },
+    "Записано и прочитано: {value}": {
+      "en": "Written and read back: {value}",
+      "zh": "已写入并回读：{value}",
+      "ar": "اتكتب واتقري تاني: {value}",
+      "es": "Escrito y releído: {value}",
+      "pt": "Escrito e lido de volta: {value}",
+      "vi": "Đã ghi và đọc lại: {value}",
+      "ru": "Записано и прочитано: {value}"
+    },
+    "Записать и прочитать обратно": {
+      "en": "Write and read back",
+      "zh": "写入并回读",
+      "ar": "اكتب واقرأ تاني",
+      "es": "Escribir y releer",
+      "pt": "Escrever e ler de volta",
+      "vi": "Ghi và đọc lại",
+      "ru": "Записать и прочитать обратно"
+    },
+    "Значение не изменилось.": {
+      "en": "The value did not change.",
+      "zh": "值没有变化。",
+      "ar": "القيمة ما اتغيرتش.",
+      "es": "El valor no cambió.",
+      "pt": "O valor não mudou.",
+      "vi": "Giá trị không thay đổi.",
+      "ru": "Значение не изменилось."
+    },
+    "Значение не изменилось: в телефоне осталось {readback}": {
+      "en": "The value did not change: the phone still holds {readback}",
+      "zh": "值没有变化：手机里仍是 {readback}",
+      "ar": "القيمة ما اتغيرتش: اللي في التليفون لسه {readback}",
+      "es": "El valor no cambió: el teléfono sigue con {readback}",
+      "pt": "O valor não mudou: o telefone continua com {readback}",
+      "vi": "Giá trị không thay đổi: điện thoại vẫn giữ {readback}",
+      "ru": "Значение не изменилось: в телефоне осталось {readback}"
+    },
+    "Значение пустое или слишком длинное.": {
+      "en": "The value is empty or too long.",
+      "zh": "值为空或太长。",
+      "ar": "القيمة فاضية أو طويلة أوي.",
+      "es": "El valor está vacío o es demasiado largo.",
+      "pt": "O valor está vazio ou é demasiado longo.",
+      "vi": "Giá trị trống hoặc quá dài.",
+      "ru": "Значение пустое или слишком длинное."
+    },
+    "Каждый ключ SysCfg: код с телефона, есть ли пара и к какой детали он относится. Запись идёт только через консоль Diags, только после проверенной копии и только на тот серийный номер, который вы впишете.": {
+      "en": "Every SysCfg key: the code from the phone, whether it is paired, and which part it belongs to. A write goes only through the Diags console, only after a verified copy, and only for the serial number you type.",
+      "zh": "每个 SysCfg 键：手机上的代码、是否有配对，以及属于哪个部件。写入只通过 Diags 控制台进行，只在副本通过校验后进行，也只针对你输入的序列号。",
+      "ar": "كل مفتاح SysCfg: الكود اللي في التليفون، وهل ليه قرين، وبيتبع أنهي قطعة. الكتابة بتمشي على كونسول Diags بس، وبعد نسخة متحقَّق منها بس، وعلى الرقم التسلسلي اللي هتكتبه بس.",
+      "es": "Cada clave SysCfg: el código del teléfono, si tiene par y a qué pieza pertenece. La escritura solo va por la consola Diags, solo tras una copia verificada y solo para el número de serie que escriba.",
+      "pt": "Cada chave SysCfg: o código do telefone, se tem par e a que peça pertence. A escrita só passa pela consola Diags, só depois de uma cópia verificada e só para o número de série que escrever.",
+      "vi": "Mỗi khóa SysCfg: mã đọc từ điện thoại, đã ghép cặp hay chưa và thuộc linh kiện nào. Việc ghi chỉ đi qua bảng điều khiển Diags, chỉ sau khi có bản sao đã xác minh và chỉ với số sê-ri bạn nhập.",
+      "ru": "Каждый ключ SysCfg: код с телефона, есть ли пара и к какой детали он относится. Запись идёт только через консоль Diags, только после проверенной копии и только на тот серийный номер, который вы впишете."
+    },
+    "Кода нет: писать нечего.": {
+      "en": "There is no code, so there is nothing to write.",
+      "zh": "没有代码，没有可写入的内容。",
+      "ar": "مفيش كود، فمفيش حاجة تتكتب.",
+      "es": "No hay código, así que no hay nada que escribir.",
+      "pt": "Não há código, por isso não há nada para escrever.",
+      "vi": "Không có mã nên không có gì để ghi.",
+      "ru": "Кода нет: писать нечего."
+    },
+    "Консоль закрыта.": {
+      "en": "The console is closed.",
+      "zh": "控制台已关闭。",
+      "ar": "الكونسول مقفول.",
+      "es": "La consola está cerrada.",
+      "pt": "A consola está fechada.",
+      "vi": "Bảng điều khiển đã đóng.",
+      "ru": "Консоль закрыта."
+    },
+    "Консоль не открыта.": {
+      "en": "The console is not open.",
+      "zh": "控制台未打开。",
+      "ar": "الكونسول مش مفتوح.",
+      "es": "La consola no está abierta.",
+      "pt": "A consola não está aberta.",
+      "vi": "Bảng điều khiển chưa mở.",
+      "ru": "Консоль не открыта."
+    },
+    "Консоль ничего не ответила.": {
+      "en": "The console answered nothing.",
+      "zh": "控制台没有回应。",
+      "ar": "الكونسول ما ردّش بحاجة.",
+      "es": "La consola no respondió nada.",
+      "pt": "A consola não respondeu nada.",
+      "vi": "Bảng điều khiển không trả lời gì.",
+      "ru": "Консоль ничего не ответила."
+    },
+    "Консоль открыта на {port}.": {
+      "en": "The console is open on {port}.",
+      "zh": "控制台已在 {port} 打开。",
+      "ar": "الكونسول مفتوح على {port}.",
+      "es": "La consola está abierta en {port}.",
+      "pt": "A consola está aberta em {port}.",
+      "vi": "Bảng điều khiển đang mở trên {port}.",
+      "ru": "Консоль открыта на {port}."
+    },
+    "Копия не проверена, запись запрещена.": {
+      "en": "The copy is not verified, so a write is refused.",
+      "zh": "副本未通过校验，禁止写入。",
+      "ar": "النسخة مش متحقَّق منها، فالكتابة ممنوعة.",
+      "es": "La copia no está verificada, así que se rechaza la escritura.",
+      "pt": "A cópia não está verificada, por isso a escrita é recusada.",
+      "vi": "Bản sao chưa được xác minh nên việc ghi bị từ chối.",
+      "ru": "Копия не проверена, запись запрещена."
+    },
+    "Копия не проверена: {reason}": {
+      "en": "The copy is not verified: {reason}",
+      "zh": "副本未通过校验：{reason}",
+      "ar": "النسخة مش متحقَّق منها: {reason}",
+      "es": "La copia no está verificada: {reason}",
+      "pt": "A cópia não está verificada: {reason}",
+      "vi": "Bản sao chưa được xác minh: {reason}",
+      "ru": "Копия не проверена: {reason}"
+    },
+    "Копия проверена: {keys} ключей, {bytes} байт, {at}": {
+      "en": "Copy verified: {keys} keys, {bytes} bytes, {at}",
+      "zh": "副本已校验：{keys} 个键，{bytes} 字节，{at}",
+      "ar": "النسخة متحقَّق منها: {keys} مفتاح، {bytes} بايت، {at}",
+      "es": "Copia verificada: {keys} claves, {bytes} bytes, {at}",
+      "pt": "Cópia verificada: {keys} chaves, {bytes} bytes, {at}",
+      "vi": "Bản sao đã xác minh: {keys} khóa, {bytes} byte, {at}",
+      "ru": "Копия проверена: {keys} ключей, {bytes} байт, {at}"
+    },
+    "Копия снята с другого серийного номера.": {
+      "en": "The copy was taken from another serial number.",
+      "zh": "副本来自另一个序列号。",
+      "ar": "النسخة متاخدة من رقم تسلسلي تاني.",
+      "es": "La copia se tomó de otro número de serie.",
+      "pt": "A cópia foi tirada de outro número de série.",
+      "vi": "Bản sao được lấy từ số sê-ri khác.",
+      "ru": "Копия снята с другого серийного номера."
+    },
+    "Модель {model} не проверена: записи с обратным чтением на ней ещё не было.": {
+      "en": "Model {model} is untested: no write with a read-back has been done on it yet.",
+      "zh": "机型 {model} 尚未验证：还没有在它上面做过带回读的写入。",
+      "ar": "الطراز {model} لسه مش متجرَّب: مفيش كتابة بقراءة تانية اتعملت عليه.",
+      "es": "El modelo {model} no está probado: todavía no se ha hecho en él una escritura con relectura.",
+      "pt": "O modelo {model} não está testado: ainda não foi feita nele uma escrita com leitura de volta.",
+      "vi": "Model {model} chưa được kiểm chứng: chưa có lần ghi nào kèm đọc lại trên máy này.",
+      "ru": "Модель {model} не проверена: записи с обратным чтением на ней ещё не было."
+    },
+    "Модель {model} проверена обратным чтением.": {
+      "en": "Model {model} is proved by a read-back.",
+      "zh": "机型 {model} 已通过回读验证。",
+      "ar": "الطراز {model} متأكَّد بقراءة تانية.",
+      "es": "El modelo {model} está probado por una relectura.",
+      "pt": "O modelo {model} está provado por uma leitura de volta.",
+      "vi": "Model {model} đã được chứng minh bằng lần đọc lại.",
+      "ru": "Модель {model} проверена обратным чтением."
+    },
+    "Набор на этом компьютере: {devices} устройств, {models} моделей.": {
+      "en": "The set on this computer: devices {devices}, models {models}.",
+      "zh": "本机集合：设备 {devices} 台，机型 {models} 个。",
+      "ar": "المجموعة على الحاسوب ده: الأجهزة {devices}، الطرازات {models}.",
+      "es": "El conjunto en este ordenador: dispositivos {devices}, modelos {models}.",
+      "pt": "O conjunto neste computador: dispositivos {devices}, modelos {models}.",
+      "vi": "Bộ dữ liệu trên máy này: thiết bị {devices}, model {models}.",
+      "ru": "Набор на этом компьютере: устройств — {devices}, моделей — {models}."
+    },
+    "Отказано: {reason}": {
+      "en": "Refused: {reason}",
+      "zh": "已拒绝：{reason}",
+      "ar": "مرفوض: {reason}",
+      "es": "Rechazado: {reason}",
+      "pt": "Recusado: {reason}",
+      "vi": "Bị từ chối: {reason}",
+      "ru": "Отказано: {reason}"
+    },
+    "Открыть консоль": {
+      "en": "Open the console",
+      "zh": "打开控制台",
+      "ar": "افتح الكونسول",
+      "es": "Abrir la consola",
+      "pt": "Abrir a consola",
+      "vi": "Mở bảng điều khiển",
+      "ru": "Открыть консоль"
+    },
+    "Пара": {
+      "en": "Pair",
+      "zh": "配对",
+      "ar": "القرين",
+      "es": "Par",
+      "pt": "Par",
+      "vi": "Cặp",
+      "ru": "Пара"
+    },
+    "Порт не найден.": {
+      "en": "The port was not found.",
+      "zh": "找不到端口。",
+      "ar": "المنفذ مش موجود.",
+      "es": "No se encontró el puerto.",
+      "pt": "A porta não foi encontrada.",
+      "vi": "Không tìm thấy cổng.",
+      "ru": "Порт не найден."
+    },
+    "Сделать копию SysCfg": {
+      "en": "Take a SysCfg copy",
+      "zh": "制作 SysCfg 副本",
+      "ar": "خد نسخة من SysCfg",
+      "es": "Hacer una copia de SysCfg",
+      "pt": "Tirar uma cópia do SysCfg",
+      "vi": "Sao lưu SysCfg",
+      "ru": "Сделать копию SysCfg"
+    },
+    "Серийный номер в подтверждении не совпал с телефоном.": {
+      "en": "The serial number you confirmed does not match the phone.",
+      "zh": "你确认的序列号与手机不一致。",
+      "ar": "الرقم التسلسلي اللي أكّدت عليه مش زي اللي في التليفون.",
+      "es": "El número de serie que confirmó no coincide con el teléfono.",
+      "pt": "O número de série que confirmou não corresponde ao telefone.",
+      "vi": "Số sê-ri bạn xác nhận không khớp với điện thoại.",
+      "ru": "Серийный номер в подтверждении не совпал с телефоном."
+    },
+    "Серийный номер: {serial} · Модель: {model}": {
+      "en": "Serial number: {serial} · Model: {model}",
+      "zh": "序列号：{serial} · 机型：{model}",
+      "ar": "الرقم التسلسلي: {serial} · الطراز: {model}",
+      "es": "Número de serie: {serial} · Modelo: {model}",
+      "pt": "Número de série: {serial} · Modelo: {model}",
+      "vi": "Số sê-ri: {serial} · Model: {model}",
+      "ru": "Серийный номер: {serial} · Модель: {model}"
+    },
+    "Сначала сделайте проверенную копию SysCfg.": {
+      "en": "Take a verified SysCfg copy first.",
+      "zh": "请先制作并校验 SysCfg 副本。",
+      "ar": "خد نسخة SysCfg متحقَّق منها الأول.",
+      "es": "Haga primero una copia verificada de SysCfg.",
+      "pt": "Tire primeiro uma cópia verificada do SysCfg.",
+      "vi": "Hãy sao lưu SysCfg và xác minh trước.",
+      "ru": "Сначала сделайте проверенную копию SysCfg."
+    },
+    "Снимаем копию SysCfg…": {
+      "en": "Taking a SysCfg copy…",
+      "zh": "正在制作 SysCfg 副本…",
+      "ar": "بناخد نسخة من SysCfg…",
+      "es": "Haciendo una copia de SysCfg…",
+      "pt": "A tirar uma cópia do SysCfg…",
+      "vi": "Đang sao lưu SysCfg…",
+      "ru": "Снимаем копию SysCfg…"
+    },
+    "Сопряжение компонентов": {
+      "en": "Component pairing",
+      "zh": "部件配对",
+      "ar": "قران القطع",
+      "es": "Emparejamiento de componentes",
+      "pt": "Emparelhamento de componentes",
+      "vi": "Ghép cặp linh kiện",
+      "ru": "Сопряжение компонентов"
+    },
+    "Читаем ключи с телефона…": {
+      "en": "Reading the keys from the phone…",
+      "zh": "正在从手机读取键…",
+      "ar": "بنقرا المفاتيح من التليفون…",
+      "es": "Leyendo las claves del teléfono…",
+      "pt": "A ler as chaves do telefone…",
+      "vi": "Đang đọc các khóa từ điện thoại…",
+      "ru": "Читаем ключи с телефона…"
+    },
+    "Этот ключ маршрут не пишет.": {
+      "en": "The route does not write this key.",
+      "zh": "这条路径不写入这个键。",
+      "ar": "المسار ده ما بيكتبش المفتاح ده.",
+      "es": "Esta ruta no escribe esta clave.",
+      "pt": "Esta rota não escreve esta chave.",
+      "vi": "Đường này không ghi khóa này.",
+      "ru": "Этот ключ маршрут не пишет."
+    },
+    "только консоль": {
+      "en": "console only",
+      "zh": "仅控制台",
+      "ar": "الكونسول بس",
+      "es": "solo consola",
+      "pt": "só consola",
+      "vi": "chỉ qua bảng điều khiển",
+      "ru": "только консоль"
+    },
+    "Серийный номер устройства": {
+      "en": "Serial number of the device",
+      "zh": "设备序列号",
+      "ar": "الرقم التسلسلي للجهاز",
+      "es": "Número de serie del dispositivo",
+      "pt": "Número de série do dispositivo",
+      "vi": "Số sê-ri của thiết bị",
+      "ru": "Серийный номер устройства"
+    },
+    "Основная плата": {
+      "en": "Main logicboard",
+      "zh": "主板",
+      "ar": "اللوحة الأم",
+      "es": "Placa base",
+      "pt": "Placa principal",
+      "vi": "Bo mạch chính",
+      "ru": "Основная плата"
+    },
+    "Ethernet / плата": {
+      "en": "Ethernet / board",
+      "zh": "以太网 / 主板",
+      "ar": "إيثرنت / اللوحة",
+      "es": "Ethernet / placa",
+      "pt": "Ethernet / placa",
+      "vi": "Ethernet / bo mạch",
+      "ru": "Ethernet / плата"
+    },
+    "Touch ID (на поддерживаемых)": {
+      "en": "Touch ID (where supported)",
+      "zh": "Touch ID（支持的机型）",
+      "ar": "Touch ID (على الأجهزة اللي بتدعمه)",
+      "es": "Touch ID (donde se admite)",
+      "pt": "Touch ID (onde é suportado)",
+      "vi": "Touch ID (máy hỗ trợ)",
+      "ru": "Touch ID (на поддерживаемых)"
+    },
+    "SandDollar": {
+      "en": "SandDollar",
+      "zh": "SandDollar",
+      "ar": "SandDollar",
+      "es": "SandDollar",
+      "pt": "SandDollar",
+      "vi": "SandDollar",
+      "ru": "SandDollar"
+    },
+    "Корпус телефона": {
+      "ru": "Корпус телефона",
+      "en": "Housing",
+      "zh": "外壳",
+      "ar": "هيكل التليفون",
+      "es": "Carcasa",
+      "pt": "Carcaça",
+      "vi": "Vỏ máy"
+    },
+    "Нормативная модель": {
+      "ru": "Нормативная модель",
+      "en": "Regulatory model",
+      "zh": "法规机型",
+      "ar": "الطراز التنظيمي",
+      "es": "Modelo normativo",
+      "pt": "Modelo normativo",
+      "vi": "Model quy định"
+    },
+    "Серийный номер ещё раз": {
+      "en": "The serial number once more",
+      "zh": "再输入一次序列号",
+      "ar": "الرقم التسلسلي تاني",
+      "es": "El número de serie otra vez",
+      "pt": "O número de série outra vez",
+      "vi": "Nhập lại số sê-ri",
+      "ru": "Серийный номер ещё раз"
     }
   }
 }

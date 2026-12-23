@@ -10,6 +10,7 @@ import nandmatrix
 import nandidentity
 import nandpackages
 import syscfgmap
+import unbind
 import servicewatch
 import selfupdate
 import extensions as x
@@ -3164,6 +3165,138 @@ class Studio:
         carried with the data so the page can say it.
         """
         return syscfgmap.payload()
+
+    # The pairing surface keeps one console, one backup and the last device it read, so the card
+    # can be redrawn without opening the port again or asking the phone twice.
+    _unbind_state = {'console': None, 'port': '', 'backup': None, 'serial': '', 'model': ''}
+
+    def _unbind_bench(self):
+        return unbind.Bench(c.DATA / 'bench' / 'syscfg.json')
+
+    def syscfg_pairing(self):
+        """The component-pairing surface: every key, its code, what is paired, and what is not proven.
+
+        The read is the normal-mode read this page already had, six keys over lockdown, and the
+        other fourteen are reported as out of reach in this mode rather than as an empty cell.
+        Every read is stored in his own set, keyed by the serial, so the codes accumulate on this
+        machine and never leave it. The write control is offered only where a code for that model
+        is already in the set: a value this program cannot point at is a value it will not write.
+        """
+        state = self._unbind_state
+        read = self.syscfg_read()
+        if read.get('status') != 'ok':
+            return read
+        root = self._root()
+        try:
+            details = x.device_details(root)
+        except Exception:
+            details = {'fields': {}}
+        fields = details.get('fields') or {}
+        serial = str(read.get('serial') or fields.get('serial') or '').strip()
+        model = str(fields.get('product') or '').strip()
+        bench = self._unbind_bench()
+        if serial:
+            bench.remember(serial, model, read.get('values') or {})
+        state['serial'] = serial
+        state['model'] = model
+        rows = unbind.rows(read.get('values') or {}, 'normal', read.get('unreachable') or [])
+        data = bench.data()
+        for row in rows:
+            row['candidates'] = (unbind.candidates(data, model, row['key'], row['code'])
+                                 if row['writable'] else [])
+        stats = bench.stats()
+        backup = state.get('backup') or None
+        return {'status': 'ok', 'serial': serial, 'model': model, 'udid': read.get('udid') or '',
+                'mode': 'normal', 'rows': rows, 'bench': stats,
+                'tested': bool(model) and model in (stats.get('tested') or []),
+                'console': {'open': state.get('console') is not None,
+                            'port': state.get('port') or ''},
+                'backup': ({k: v for k, v in backup.items() if k != 'values'} if backup else None)}
+
+    def syscfg_ports(self):
+        """The serial ports a pairing console could open, with the bridge's name where there is one.
+
+        A port list, not a recommendation: the console is the one the Diags image brings up, and
+        a port that carries no bridge is still listed because the cable may be an Apple one.
+        """
+        rows = []
+        for port in serialport.ports():
+            try:
+                info = serialport.port_info(port) or {}
+            except Exception:
+                info = {}
+            vendor = str(info.get('vendor') or '')
+            rows.append({'port': port, 'label': (port + ' · ' + vendor) if vendor else port})
+        return {'rows': rows, 'default': rows[0]['port'] if rows else ''}
+
+    def syscfg_console(self, port=''):
+        """Open or close the console the pairing page drives, at 9600 on the port he picks.
+
+        This is the only writer in the program and it exists only while this card holds it
+        open. The port is the console the Diags image brings up; the pairing page says so, and
+        a phone that is not in that state simply answers nothing.
+        """
+        state = self._unbind_state
+        if not port:
+            if state.get('console') is not None:
+                try:
+                    state['console'].close()
+                except Exception:
+                    pass
+            state['console'] = None
+            state['port'] = ''
+            return {'status': 'ok', 'open': False, 'port': ''}
+        if state.get('console') is not None:
+            try:
+                state['console'].close()
+            except Exception:
+                pass
+            state['console'] = None
+        try:
+            console = unbind.Console(port).open()
+        except serialport.PortError as error:
+            return {'status': 'error', 'reason': error.key, 'port': port}
+        except Exception:
+            return {'status': 'error', 'reason': 'port_failed', 'port': port}
+        state['console'] = console
+        state['port'] = port
+        return {'status': 'ok', 'open': True, 'port': port}
+
+    def syscfg_backup(self):
+        """Take the whole SysCfg region through the console and keep it beside the device record.
+
+        The file is saved as it arrived and the read is repeated to prove it; a backup that
+        changed between the two reads is not verified, and a write is refused without one.
+        """
+        state = self._unbind_state
+        if state.get('console') is None:
+            return {'state': 'refused', 'reason': 'no-channel'}
+        record = unbind.backup(state['console'], state.get('serial') or '',
+                               c.DATA / 'bench' / 'syscfg')
+        if record.get('state') in ('verified', 'unverified'):
+            state['backup'] = record
+        return {k: v for k, v in record.items() if k != 'values'}
+
+    def syscfg_write(self, key, value, typed_serial=''):
+        """Write one component's code, then read it back and report what the console holds.
+
+        The serial he types is compared with the serial the phone reported: the confirmation
+        the card shows names a serial and a component, and a mismatch means the dialog and the
+        write disagree. Nothing here retries, and nothing reports a success it did not read back.
+        """
+        state = self._unbind_state
+        serial = str(state.get('serial') or '').strip()
+        if not serial or str(typed_serial or '').strip().lower() != serial.lower():
+            return {'state': 'refused', 'reason': 'not-confirmed', 'key': key, 'serial': serial}
+        result = unbind.write(state.get('console'), serial, key, value, state.get('backup'),
+                              {'serial': serial, 'key': key, 'value': value})
+        if result.get('state') in ('written', 'unchanged'):
+            self._unbind_bench().record_write(result, state.get('model') or '')
+        return result
+
+    def syscfg_bench(self):
+        """His own set: how many devices and models it holds, and which models a read-back proved."""
+        return {'status': 'ok', 'bench': self._unbind_bench().stats()}
 
     def nand_packages(self):
         """His IPhone_Disk workbook, grouped by package: the four buttons on the NAND page.
