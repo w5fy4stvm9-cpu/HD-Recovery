@@ -21,6 +21,9 @@
 - Nothing here touches activation, iCloud or any lock. The write command form is the one the
   public purple-mode work uses and is not yet proved on his bench; the read-back is what keeps a
   wrong form harmless.
+- The engine payload lock follows the mirror: nghttp2 1.72.0, nghttp3 1.20.0 and ngtcp2 1.27.0,
+  which is what the build now serves. The engine zip and the installer differ from 1.23.37 for
+  that reason as well as for the card.
 - Carries everything 1.23.37 carried.
 
 ## 1.23.37 - December 23, 2026
