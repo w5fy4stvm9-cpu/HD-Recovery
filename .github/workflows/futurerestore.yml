@@ -455,7 +455,7 @@ jobs:
           # The dependency list is written before anything runs: a failed start leaves no artifact,
           # so without this the log would say only that the exe exited and not what it loaded.
           $env:FRS_CHAIN = $chain
-          & $bash -lc 'export PATH="$FRS_CHAIN/prefix/bin:$FRS_CHAIN/prefix/lib:$PATH"; cd "$GITHUB_WORKSPACE" && ntldd -R out/futurerestore.exe 2>&1 | head -40' | Write-Host
+          & $bash -lc 'chain=$(cygpath -u "$FRS_CHAIN"); export PATH="$chain/prefix/bin:$chain/prefix/lib:$PATH"; cd "$GITHUB_WORKSPACE" && ntldd -R out/futurerestore.exe 2>&1 | head -40' | Write-Host
           $first = & out/futurerestore.exe --help 2>&1 | Out-String
           $code = $LASTEXITCODE
           if ($code -ne 0) { throw ("futurerestore.exe --help exited {0} (0x{1:X8}) with the build tree on PATH: {2}" -f $code, $code, $first) }
@@ -511,7 +511,11 @@ jobs:
           # The DLL name is read from the prefix rather than written here: this build produces
           # libimobiledevice-1.0.dll while the MSYS2 package ships libimobiledevice-1.0-0.dll, so
           # a hardcoded name would either miss the file or check the wrong one.
-          prefix_copy() { ls "$prefix"/bin/"$1" "$prefix"/lib/"$1" 2>/dev/null | head -1; }
+          prefix_copy() {
+            for f in "$prefix"/bin/$1 "$prefix"/lib/$1; do
+              [ -f "$f" ] && { echo "$f"; return; }
+            done
+          }
           # The two libimobiledevice builds carry the same DLL name, so the name proves nothing.
           # What proves it is the bytes: the one staged beside the exe has to be the one this
           # build produced, or the exe is running a packaged library and the payload is wrong.
@@ -538,6 +542,11 @@ jobs:
             fi
           done
           '@
+          # Every check above lives inside that script, so its exit code is the only thing that
+          # carries a failure out of it. Without this line a FAILED inside the script printed and
+          # the step carried on to the stripped run, which is how a payload with the wrong library
+          # could have been declared good.
+          if ($LASTEXITCODE -ne 0) { throw "the staging checks failed with $LASTEXITCODE" }
 
           # Then with nothing from MSYS2 on the path: this is what the technician's machine looks
           # like, and a tool that only starts with the build tree present is not shippable.
