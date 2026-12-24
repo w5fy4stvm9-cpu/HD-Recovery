@@ -76,8 +76,10 @@ jobs:
           echo "g++: $gxx_bin"
           echo "gcc target: $gcc_target"
           echo "g++ target: $gxx_target"
-          case "$gcc_target" in *mingw32*) ;; *) echo "FAILED: gcc targets $gcc_target, not mingw32"; exit 1 ;; esac
-          case "$gxx_target" in *mingw32*) ;; *) echo "FAILED: g++ targets $gxx_target, not mingw32"; exit 1 ;; esac
+          # clang in the clang64 tree reports x86_64-w64-windows-gnu; gcc reports
+          # x86_64-w64-mingw32. Both are the same mingw-w64 target, so accept either.
+          case "$gcc_target" in *mingw32*|*windows-gnu*) ;; *) echo "FAILED: gcc targets $gcc_target, not a mingw-w64 target"; exit 1 ;; esac
+          case "$gxx_target" in *mingw32*|*windows-gnu*) ;; *) echo "FAILED: g++ targets $gxx_target, not a mingw-w64 target"; exit 1 ;; esac
           echo "OK: both compilers are the clang64 mingw ones"
           echo "--- what is now on the clang64 path:"
           for t in make cmake pkg-config libtoolize autoconf automake; do printf '%-12s %s\n' "$t" "$(command -v $t || echo missing)"; done
