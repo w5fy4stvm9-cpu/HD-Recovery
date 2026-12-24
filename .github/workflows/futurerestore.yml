@@ -360,8 +360,13 @@ jobs:
           # include path for its `#include <libtatsu/tss.h>` lines. This flag covers that one gap
           # and is scoped to this configure.
           inc="$(cygpath -m "$prefix/include")"
-          export CFLAGS="-I$inc" CXXFLAGS="-I$inc"
+          # Two gaps in futurerestore's own sources that libc++ will not paper over the way
+          # libstdc++ does: futurerestore.hpp uses free() with no <cstdlib>, and main.cpp uses
+          # sleep() with no <unistd.h>. Headers forced in by flag, not edits to a pinned tree.
+          export CFLAGS="-I$inc -include stdlib.h -include unistd.h"
+          export CXXFLAGS="-I$inc -include cstdlib -include unistd.h"
           echo "building futurerestore with CFLAGS=$CFLAGS"
+          echo "building futurerestore with CXXFLAGS=$CXXFLAGS"
           # Which libimobiledevice this build will use. The MSYS2 package is 1.3.0 and cannot
           # satisfy idevicerestore's reverse proxy, so the pinned build in this prefix has to win.
           # If pkg-config resolves anything else the build would link the wrong library and still

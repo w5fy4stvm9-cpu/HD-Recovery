@@ -3,8 +3,26 @@
 # Upstream publishes no v2.0.0 tag. version.txt at the commit below says v2.0.0, so the pin is
 # the commit, not a tag: a tag that does not exist cannot be fetched, and a branch name can move
 # under us. The branch this commit sits on is upstream's dev, which is where the CMake tree lives.
+# Why this commit and not the tip of dev, written for whoever reads this in a year.
+#
+# futurerestore at a15bfde42a20d6d2cd0f5b9de4e73f929cd0cc5f, the tip when this was written, calls
+# libipatcher::patchKernel with four arguments. That symbol exists in no public libipatcher:
+# tihmstar/libipatcher master at 2d87ca8e has patchiBSS, patchiBEC and patchCustom and nothing
+# else, no commit in that repository's history has ever added patchKernel (git log -S patchKernel
+# --all over the full clone is empty), and none of its nineteen forks carries it in its public
+# header. So a15bfde cannot be built from source at all. Upstream's own CI is green on it only
+# because it compiles against Cryptiiiic's prebuilt dependency tarball, whose libipatcher comes
+# from no public source; this build does not ship binary blobs, so that route is closed to us.
+#
+# 12b50e1 is the commit immediately before 4e9764b, the one that introduced patchKernel. Its
+# source uses libipatcher::patchiBSS, patchiBEC and patchCustom, which the public library does
+# have, and its version.txt says v2.0.0 exactly as a15bfde's does - the same product version, with
+# an API that exists in public source. The cost is two and a half years of upstream work, paid
+# knowingly: a build that cannot be reproduced from public sources is not a build this program can
+# ship. Moving forward from here means finding the newest commit that still uses the public API,
+# one run at a time, with this commit as the working fallback.
 repository https://github.com/futurerestore/futurerestore.git
-commit a15bfde42a20d6d2cd0f5b9de4e73f929cd0cc5f
+commit 12b50e1ebb879c0ebe6a199aa42eba9ae0d0201d
 version v2.0.0
 license LGPL-3.0
 license_file LICENSE
