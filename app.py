@@ -37,6 +37,7 @@ import serialport
 import iboot
 import syslogrelay
 import ramdisk
+import ramdiskroute
 import devicestate
 import session
 import report
@@ -3789,6 +3790,78 @@ class Studio:
             return {'ok': False, 'reason': 'no-ipsw',
                     'message': 'Файл IPSW не выбран: выберите его на странице прошивки.'}
         return ramdisk.extract(path, Path(path).parent / 'ramdisk')
+
+    # The route the owner chose on 24 December: pwn, boot, build, and the ramdisk itself. The
+    # page below only shows what these return; every decision, refusal and message lives in
+    # ramdiskroute.py, where it is tested without a phone.
+
+    def _route_state(self):
+        """The reading the route works from: the same one the RAM disk card already shows."""
+        return (self.ramdisk_state() or {}).get('state') or {}
+
+    def ramdisk_route(self, folder=''):
+        """The steps a bootchain in this folder would run on the phone attached right now."""
+        try:
+            state = self._route_state()
+            files = ramdiskroute.files_in(folder)
+            return {'ok': True, 'state': state, 'files': files,
+                    'plan': ramdiskroute.plan(state, files)}
+        except Exception as error:  # noqa: BLE001 - the page shows the fault
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def ramdisk_boot(self, folder=''):
+        """Run those steps: pwn the bootrom, send the chain, boot the ramdisk. No writes."""
+        try:
+            state = self._route_state()
+            files = ramdiskroute.files_in(folder)
+            plan = ramdiskroute.plan(state, files)
+            if not plan.get('ok'):
+                return {'ok': False, 'plan': plan, 'message': plan.get('message', '')}
+            transport = ramdiskroute.Transport(self._paths['engine'])
+            return {'ok': True, 'plan': plan,
+                    'result': ramdiskroute.run(transport, plan)}
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def ramdisk_build(self, ticket='', out=''):
+        """Build the chain for the phone attached now, from the IPSW chosen on the firmware page."""
+        try:
+            ipsw = self._paths.get('ipsw') or ''
+            if not ipsw:
+                return {'ok': False, 'reason': 'no-ipsw',
+                        'message': 'Файл IPSW не выбран: выберите его на странице прошивки.'}
+            state = self._route_state()
+            out_dir = Path(out) if out else Path(ipsw).parent / 'bootchain'
+            return ramdiskroute.build(ipsw, out_dir,
+                                      product_type=state.get('product', ''),
+                                      cpid=state.get('cpid', ''), ticket=ticket,
+                                      transport=ramdiskroute.Transport(self._paths['engine']),
+                                      patch_dir=c.BASE / 'patches' / 'iboot')
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+
+    def ramdisk_make(self, folder='', base='', ticket='', size=''):
+        """Build a ramdisk from a payload folder, on top of a base image when one is given."""
+        try:
+            payload = {}
+            root = Path(folder) if folder else None
+            if root and root.is_dir():
+                for path in sorted(root.rglob('*')):
+                    if path.is_file():
+                        payload[str(path.relative_to(root)).replace('\\', '/')] = path.read_bytes()
+            wanted = int(size) if str(size).strip().isdigit() else None
+            result = ramdiskroute.ramdisk(payload, base=base, size=wanted, ticket=ticket)
+            if result.get('ok'):
+                saved = ramdiskroute.write_ramdisk(Path(base).parent if base else
+                                                   Path(self._paths.get('ipsw') or '.').parent,
+                                                   result)
+                result['saved'] = saved
+                result.pop('image', None)
+                result.pop('dmg', None)
+                result.pop('img4', None)
+            return result
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
 
     def _read_details(self,root,mode):
         """Read the phone's identity once per phone and mode, never on every tick.
