@@ -452,9 +452,10 @@ jobs:
           $ntldd = & $bash -lc "pacman -S --noconfirm --needed --quiet ntldd > /dev/null 2>&1; command -v ntldd"
           if (-not $ntldd) { throw "ntldd could not be installed, so the dependency list cannot be read" }
           Write-Host "ntldd: $ntldd"
-          # The dependency list is written before anything runs. A failed start leaves no artifact,
+          # The dependency list is written before anything runs: a failed start leaves no artifact,
           # so without this the log would say only that the exe exited and not what it loaded.
-          & $bash -lc "ntldd -R out/futurerestore.exe 2>&1 | head -40" | Write-Host
+          $env:FRS_CHAIN = $chain
+          & $bash -lc 'export PATH="$FRS_CHAIN/prefix/bin:$FRS_CHAIN/prefix/lib:$PATH"; cd "$GITHUB_WORKSPACE" && ntldd -R out/futurerestore.exe 2>&1 | head -40' | Write-Host
           $first = & out/futurerestore.exe --help 2>&1 | Out-String
           $code = $LASTEXITCODE
           if ($code -ne 0) { throw ("futurerestore.exe --help exited {0} (0x{1:X8}) with the build tree on PATH: {2}" -f $code, $code, $first) }
@@ -467,14 +468,23 @@ jobs:
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
           prefix="$HOME/frs-chain/prefix"
           cd "$repo" || exit 1
+          # This runs under bash -l, and the MSYS2 login profile rebuilds PATH from its own
+          # defaults, so nothing the parent PowerShell exported survives to here. Without these two
+          # lines ntldd resolves the chain's libraries from the clang64 packages and calls the
+          # prefix-only ones - libgeneral, libimg4tool, libipatcher - missing, which is exactly
+          # what the first attempt at this step reported. Both bin and lib are added because not
+          # every project in the chain installs its DLL into bin.
+          export PATH="$prefix/bin:$prefix/lib:/clang64/bin:$PATH"
           command -v ntldd > /dev/null || { echo "FAILED: ntldd is not on PATH"; exit 1; }
           ntldd -R out/futurerestore.exe > out/futurerestore-dlls.txt 2>&1 || true
           head -40 out/futurerestore-dlls.txt
-          # A dependency ntldd could not resolve is a payload that cannot ship, and it is cheaper
-          # to say so here than to decode a loader error code later.
-          if grep -qi "not found" out/futurerestore-dlls.txt; then
+          # api-ms-win-* and ext-ms-win-* are API set stubs that the Windows loader resolves
+          # itself; ntldd can never find them as files and they are not a gap in the payload.
+          # Anything else unresolved is, and it is cheaper to say so here than to decode a loader
+          # error code later.
+          if grep -i "not found" out/futurerestore-dlls.txt | grep -vE "(api-ms-win|ext-ms-win)-" | grep -q .; then
             echo "FAILED: ntldd could not resolve every dependency:"
-            grep -i "not found" out/futurerestore-dlls.txt
+            grep -i "not found" out/futurerestore-dlls.txt | grep -vE "(api-ms-win|ext-ms-win)-"
             exit 1
           fi
           # Every DLL it resolves from the clang64 tree or from our own prefix is copied beside it.
@@ -486,20 +496,21 @@ jobs:
             dll=$(cygpath -u "$win")
             [ -f "$dll" ] || continue
             case "$dll" in
-              */clang64/bin/*|*/frs-chain/prefix/bin/*) cp "$dll" out/ && echo "staged $(basename "$dll")" ;;
+              */clang64/bin/*|*/frs-chain/prefix/bin/*|*/frs-chain/prefix/lib/*) cp "$dll" out/ && echo "staged $(basename "$dll")" ;;
               *) echo "not staged, not from the clang64 tree or the prefix: $dll" ;;
             esac
           done
           echo "--- staged beside the exe:"; ls out | tr '\n' ' '; echo
+          # The DLL name is read from the prefix rather than written here: this build produces
+          # libimobiledevice-1.0.dll while the MSYS2 package ships libimobiledevice-1.0-0.dll, so
+          # a hardcoded name would either miss the file or check the wrong one.
+          prefix_copy() { ls "$prefix"/bin/"$1" "$prefix"/lib/"$1" 2>/dev/null | head -1; }
           # The two libimobiledevice builds carry the same DLL name, so the name proves nothing.
           # What proves it is the bytes: the one staged beside the exe has to be the one this
-          # build produced, or the exe is running the packaged 1.3.0 and the payload is wrong.
-          # The name is read from the prefix rather than written here: this build produces
-          # libimobiledevice-1.0.dll while the MSYS2 package ships libimobiledevice-1.0-0.dll, so a
-          # hardcoded name would either miss the file or check the wrong one.
+          # build produced, or the exe is running a packaged library and the payload is wrong.
           if grep -qi "libimobiledevice" out/futurerestore-dlls.txt; then
             imd=$(ls out/libimobiledevice-1.0*.dll 2>/dev/null | head -1)
-            imd_src=$(ls "$prefix"/bin/libimobiledevice-1.0*.dll 2>/dev/null | head -1)
+            imd_src=$(prefix_copy "libimobiledevice-1.0*.dll")
             [ -n "$imd" ] || { echo "FAILED: the exe resolves libimobiledevice but no such DLL was staged beside it"; exit 1; }
             [ -n "$imd_src" ] || { echo "FAILED: no libimobiledevice DLL in the prefix to compare against"; exit 1; }
             if cmp -s "$imd" "$imd_src"; then
@@ -511,7 +522,9 @@ jobs:
           # libirecovery the same way: an older library than the package, so the name proves nothing.
           for dll in out/libirecovery-*.dll; do
             [ -f "$dll" ] || continue
-            if cmp -s "$dll" "$prefix/bin/$(basename "$dll")"; then
+            src=$(prefix_copy "$(basename "$dll")")
+            [ -n "$src" ] || { echo "FAILED: no $(basename "$dll") in the prefix to compare against"; exit 1; }
+            if cmp -s "$dll" "$src"; then
               echo "OK $(basename "$dll") staged is byte-identical to the pinned build in the prefix"
             else
               echo "FAILED: $(basename "$dll") staged beside the exe is not the pinned build from this prefix"; exit 1
