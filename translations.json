@@ -15963,6 +15963,15 @@
    "vi": "Mạng, Apple ID, chữ ký",
    "zh": "网络、Apple ID、签名"
   },
+  "Сжатые системой файлы распакованы в образе: их содержимое то же, место на образе больше.": {
+   "ar": "الملفات التي ضغطها النظام فُكّ ضغطها في الصورة: المحتوى نفسه، والصورة تأخذ مساحة أكبر.",
+   "en": "The files the system compressed are expanded in the image: the contents are the same, the image takes more room.",
+   "es": "Los archivos que el sistema comprimió se expanden en la imagen: el contenido es el mismo y la imagen ocupa más espacio.",
+   "pt": "Os arquivos que o sistema comprimiu são expandidos na imagem: o conteúdo é o mesmo e a imagem ocupa mais espaço.",
+   "ru": "Сжатые системой файлы распакованы в образе: их содержимое то же, место на образе больше.",
+   "vi": "Các tệp hệ thống đã nén được giải nén trong ảnh: nội dung vẫn vậy, ảnh chiếm nhiều chỗ hơn.",
+   "zh": "系统压缩过的文件在镜像中已展开：内容不变，镜像占用更大。"
+  },
   "Сим-карта": {
    "ar": "الشريحة",
    "en": "SIM card",
@@ -25330,6 +25339,15 @@
    "vi": "không đọc được tệp tọa độ",
    "zh": "坐标文件读不出来"
   },
+  "файл лежит в хранилище дедупликации (decmpfs type 5): распаковщика для него в этой сборке нет": {
+   "ar": "الملف موجود في مخزن إزالة التكرار (decmpfs type 5): لا يوجد في هذه النسخة قارئ له",
+   "en": "the file lives in the dedup store (decmpfs type 5): this build has no reader for it",
+   "es": "el archivo está en el almacén de deduplicación (decmpfs tipo 5): esta compilación no tiene lector",
+   "pt": "o arquivo está no armazenamento de deduplicação (decmpfs tipo 5): esta compilação não tem leitor",
+   "ru": "файл лежит в хранилище дедупликации (decmpfs type 5): распаковщика для него в этой сборке нет",
+   "vi": "tệp nằm trong kho chống trùng lặp (decmpfs type 5): bản dựng này không có bộ đọc cho nó",
+   "zh": "文件存放在去重存储中（decmpfs 类型 5）：此版本没有对应的读取器"
+  },
   "файл не выбран": {
    "ar": "لا يوجد ملف مختار",
    "en": "no file chosen",
@@ -25363,6 +25381,33 @@
    "ru": "файл разложен больше чем на восемь экстентов",
    "vi": "tệp trải trên hơn tám extent",
    "zh": "文件分布在超过八个区段上"
+  },
+  "файл сжат LZBITMAP (decmpfs): распаковщика для него в этой сборке нет": {
+   "ar": "الملف مضغوط بـ LZBITMAP (decmpfs): لا يوجد في هذه النسخة مُفكِّك ضغط له",
+   "en": "the file is LZBITMAP compressed (decmpfs): this build has no decoder for it",
+   "es": "el archivo está comprimido con LZBITMAP (decmpfs): esta compilación no tiene decodificador",
+   "pt": "o arquivo está comprimido com LZBITMAP (decmpfs): esta compilação não tem decodificador",
+   "ru": "файл сжат LZBITMAP (decmpfs): распаковщика для него в этой сборке нет",
+   "vi": "tệp được nén bằng LZBITMAP (decmpfs): bản dựng này không có bộ giải nén cho nó",
+   "zh": "文件使用 LZBITMAP 压缩（decmpfs）：此版本没有对应的解压器"
+  },
+  "файл сжат LZFSE (decmpfs): распаковщика для него в этой сборке нет": {
+   "ar": "الملف مضغوط بـ LZFSE (decmpfs): لا يوجد في هذه النسخة مُفكِّك ضغط له",
+   "en": "the file is LZFSE compressed (decmpfs): this build has no decoder for it",
+   "es": "el archivo está comprimido con LZFSE (decmpfs): esta compilación no tiene decodificador",
+   "pt": "o arquivo está comprimido com LZFSE (decmpfs): esta compilação não tem decodificador",
+   "ru": "файл сжат LZFSE (decmpfs): распаковщика для него в этой сборке нет",
+   "vi": "tệp được nén bằng LZFSE (decmpfs): bản dựng này không có bộ giải nén cho nó",
+   "zh": "文件使用 LZFSE 压缩（decmpfs）：此版本没有对应的解压器"
+  },
+  "файл сжат LZVN (decmpfs): распаковщика для него в этой сборке нет": {
+   "ar": "الملف مضغوط بـ LZVN (decmpfs): لا يوجد في هذه النسخة مُفكِّك ضغط له",
+   "en": "the file is LZVN compressed (decmpfs): this build has no decoder for it",
+   "es": "el archivo está comprimido con LZVN (decmpfs): esta compilación no tiene decodificador",
+   "pt": "o arquivo está comprimido com LZVN (decmpfs): esta compilação não tem decodificador",
+   "ru": "файл сжат LZVN (decmpfs): распаковщика для него в этой сборке нет",
+   "vi": "tệp được nén bằng LZVN (decmpfs): bản dựng này không có bộ giải nén cho nó",
+   "zh": "文件使用 LZVN 压缩（decmpfs）：此版本没有对应的解压器"
   },
   "файл сжат системой (decmpfs): этот сборщик такие файлы не распаковывает": {
    "ar": "الملف مضغوط بالنظام (decmpfs): هذا الباني لا يفكّ ضغط هذه الملفات",

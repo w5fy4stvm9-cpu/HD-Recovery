@@ -788,10 +788,14 @@ def ramdisk(payload, base='', size=None, label='ramdisk', ticket=''):
     result = {'ok': True, 'reason': 'ok', 'image': image, 'dmg': dmg,
               'bytes': len(image), 'dmg_bytes': len(dmg), 'entries': len(entries),
               'carried': carried, 'merged': merged, 'unsupported': unsupported,
+              'expanded': list(read.get('expanded') or []) if base else [],
               'notes': []}
     if not base:
         result['notes'].append('Без базового образа в образе только полезная нагрузка: файловая '
                                'система верная, но загружаться телефону в ней не с чего.')
+    if result['expanded']:
+        result['notes'].append('Сжатые системой файлы распакованы в образе: их содержимое то же, '
+                               'место на образе больше.')
     if unsupported:
         result['notes'].append('В базовом образе есть то, что эта сборка не переносит; список в '
                                'поле unsupported.')

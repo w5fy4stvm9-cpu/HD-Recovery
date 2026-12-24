@@ -52,6 +52,9 @@ PRIVATE_DIRS = ('\x00\x00\x00\x00HFS+ Private Data', '.HFS+ Private Directory Da
 
 REFUSALS = {
     'compressed': 'файл сжат системой (decmpfs): этот сборщик такие файлы не распаковывает',
+    'lzvn': 'файл сжат LZVN (decmpfs): распаковщика для него в этой сборке нет',
+    'lzfse': 'файл сжат LZFSE (decmpfs): распаковщика для него в этой сборке нет',
+    'lzbitmap': 'файл сжат LZBITMAP (decmpfs): распаковщика для него в этой сборке нет',
     'hardlink': 'жёсткая ссылка: сборщик не воспроизводит общие inode',
     'fragmented': 'файл разложен больше чем на восемь экстентов',
     'attribute': 'атрибут не встроен в дерево атрибутов',
@@ -290,12 +293,12 @@ def _catalog(dirs, files, cnid, stamp, layout, label=''):
         parent = path.rsplit('/', 1)[0] if '/' in path else ''
         name = path.rsplit('/', 1)[-1]
         spec = files[path]
-        extents, blocks = layout[path]
+        extents, blocks, resource_extents = layout[path]
         entries.append((_catalog_key(cnid[parent], name),
                         _file_record(cnid[path], len(spec['data']), blocks, extents, stamp,
                                      mode=int(spec.get('mode', FILE_MODE)),
                                      resource=spec.get('resource') or b'',
-                                     resource_blocks=spec.get('resource_blocks') or (),
+                                     resource_blocks=resource_extents,
                                      uid=int(spec.get('uid', 0)), gid=int(spec.get('gid', 0)))))
         entries.append((_catalog_key(cnid[path], ''),
                         _thread_record(FILE_THREAD, cnid[parent], name)))
@@ -328,35 +331,49 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
         number += 1
     # a first catalog with empty extents tells us how big it is; its record lengths do not
     # depend on the extent values, so the second pass is the same size
-    empty = {path: ([], _blocks(len(spec['data']), block)) for path, spec in files.items()}
+    empty = {path: ([], _blocks(len(spec['data']), block), []) for path, spec in files.items()}
     catalog = tree(_catalog(dirs, files, cnid, stamp, empty, label))
     catalog_blocks = len(catalog) // block
     extents_tree = tree([], max_key_len=MAX_EXTENT_KEY, compare=BINARY_COMPARE)
-    attributes_tree = tree([], max_key_len=MAX_ATTRIBUTE_KEY, compare=BINARY_COMPARE)
+    attr_records = []
+    for path in sorted(files):
+        for name, value in (files[path].get('attributes') or {}).items():
+            attr_records.append((_attr_key(cnid[path], name), _attr_record(value)))
+    attr_records.sort(key=lambda pair: (struct.unpack('>I', pair[0][4:8])[0],
+                                        struct.unpack('>I', pair[0][8:12])[0],
+                                        pair[0][14:]))
+    attributes_tree = tree(attr_records, max_key_len=MAX_ATTRIBUTE_KEY,
+                           compare=BINARY_COMPARE)
+    attributes_blocks = len(attributes_tree) // block
 
-    data_blocks = sum(_blocks(len(spec['data']), block) for spec in files.values())
+    data_blocks = sum(_blocks(len(spec['data']), block) + _blocks(len(spec.get('resource') or b''), block)
+                      for spec in files.values())
+    metadata = 1 + catalog_blocks + attributes_blocks
     bitmap_blocks = 1
     for _round in range(6):
-        total = (1 + bitmap_blocks + 1 + catalog_blocks + 1 + data_blocks + 1)
+        total = 1 + bitmap_blocks + metadata + data_blocks + 1
         wanted = _blocks(int(size), block) if size else 0
         total = max(total, wanted)
         needed = _blocks((total + 7) // 8, block)
         if needed == bitmap_blocks:
             break
         bitmap_blocks = needed
-    total = max(total, 1 + bitmap_blocks + 1 + catalog_blocks + 1 + data_blocks + 1)
+    total = max(total, 1 + bitmap_blocks + metadata + data_blocks + 1)
 
     allocation_start = 1
     extents_start = allocation_start + bitmap_blocks
     catalog_start = extents_start + 1
     attributes_start = catalog_start + catalog_blocks
-    data_start = attributes_start + 1
+    data_start = attributes_start + attributes_blocks
 
     layout, at = {}, data_start
     for path in sorted(files):
         blocks = _blocks(len(files[path]['data']), block)
-        layout[path] = ([(at, blocks)] if blocks else [], blocks)
-        at += blocks
+        resource = files[path].get('resource') or b''
+        rblocks = _blocks(len(resource), block)
+        layout[path] = ([(at, blocks)] if blocks else [], blocks,
+                        [(at + blocks, rblocks)] if rblocks else [])
+        at += blocks + rblocks
     catalog = tree(_catalog(dirs, files, cnid, stamp, layout, label))
     if len(catalog) // block != catalog_blocks:
         raise VolumeError('no-room')
@@ -372,7 +389,8 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
     mark(extents_start)
     for index in range(catalog_start, catalog_start + catalog_blocks):
         mark(index)
-    mark(attributes_start)
+    for index in range(attributes_start, attributes_start + attributes_blocks):
+        mark(index)
     for index in range(data_start, at):
         mark(index)
     mark(total - 1)
@@ -385,7 +403,7 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
         allocation=(allocation_start, bitmap_blocks, bitmap_blocks * block),
         extents=(extents_start, 1, len(extents_tree)),
         catalog=(catalog_start, catalog_blocks, len(catalog)),
-        attributes=(attributes_start, 1, len(attributes_tree)))
+        attributes=(attributes_start, attributes_blocks, len(attributes_tree)))
     image[allocation_start * block:allocation_start * block + len(used)] = used
     image[extents_start * block:extents_start * block + len(extents_tree)] = extents_tree
     image[catalog_start * block:catalog_start * block + len(catalog)] = catalog
@@ -395,7 +413,10 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
         data = files[path]['data']
         if data:
             image[at * block:at * block + len(data)] = data
-        at += layout[path][1]
+        resource = files[path].get('resource') or b''
+        if resource:
+            image[(at + layout[path][1]) * block:(at + layout[path][1]) * block + len(resource)] = resource
+        at += layout[path][1] + (layout[path][2][0][1] if layout[path][2] else 0)
     image[(total - 1) * block + 1024:(total - 1) * block + 1536] = image[1024:1536]
     return bytes(image)
 
@@ -494,6 +515,88 @@ def _leaves(blob, node_size=None):
     return out
 
 
+DECMPFS = 'com.apple.decmpfs'
+
+
+def _attr_key(file_id, name, start=0):
+    """An attribute key: pad, file id, start block, then the name. The pad is inside the key."""
+    body = struct.pack('>HII', 0, file_id, start) + _name(name)
+    return struct.pack('>H', len(body)) + body
+
+
+def _attr_record(value):
+    """An inline attribute record: the type, two reserved words, the size, then the value."""
+    return struct.pack('>IIII', ATTR_INLINE, 0, 0, len(value)) + bytes(value)
+
+
+def _attr_parts(record):
+    """(file id, name, value) out of one attribute key and record, or None when it is not inline."""
+    key_len = struct.unpack('>H', record[0:2])[0]
+    key = record[2:2 + key_len]
+    data = record[2 + key_len:]
+    if len(key) < 12 or len(data) < 16:
+        return None
+    file_id = struct.unpack('>I', key[2:6])[0]
+    name_len = struct.unpack('>H', key[10:12])[0]
+    name = key[12:12 + name_len * 2].decode('utf-16-be', 'replace')
+    kind = struct.unpack('>I', data[0:4])[0]
+    size = struct.unpack('>I', data[12:16])[0]
+    return file_id, name, kind, data[16:16 + size]
+
+
+def decmpfs(value, resource=b''):
+    """The bytes of a file the system compressed, from its decmpfs header and its resource fork.
+
+    The kinds, as Apple's own reader and 7-Zip's both number them: 1 and 9 keep the bytes in the
+    attribute itself, 3 keeps a zlib stream in the attribute, 4 keeps a zlib stream in the resource
+    fork behind a four byte offset, 10 keeps plain bytes in the resource fork. The rest are LZVN,
+    LZFSE, LZBITMAP and the dedup store, which this module has no decoder for: they are refused by
+    name rather than half-decoded, because a ramdisk built from a file we decoded wrongly fails on
+    the phone with nothing to say why.
+    """
+    import zlib
+    if len(value) < 16 or value[:4] != b'cmpf':
+        raise VolumeError('compressed')
+    kind = struct.unpack('>I', value[4:8])[0]
+    size = struct.unpack('>Q', value[8:16])[0]
+    body = value[16:]
+    if kind in (1, 9):
+        # the bytes are the attribute itself; type 9 may mark a run of stored bytes with 0xcc
+        if kind == 9 and body[:1] == b'\xcc':
+            body = body[1:]
+        out = body
+    elif kind == 3:
+        if body[:1] and body[0] & 0x0F == 0x0F:
+            out = body[1:]           # the whole file was stored rather than compressed
+        else:
+            out = _inflate(body)
+    elif kind in (4, 10):
+        offset = struct.unpack('>I', resource[0:4])[0] if len(resource) >= 4 else 0
+        body = resource[offset:]
+        out = _inflate(body) if kind == 4 else body
+    elif kind in (7, 11):
+        raise VolumeError('lzvn')
+    elif kind in (8, 12):
+        raise VolumeError('lzfse')
+    elif kind == 14:
+        raise VolumeError('lzbitmap')
+    elif kind == 5:
+        raise VolumeError('dedup')
+    else:
+        raise VolumeError('compressed')
+    if size and len(out) != size:
+        raise VolumeError('compressed')
+    return out
+
+
+def _inflate(body):
+    import zlib
+    try:
+        return zlib.decompress(body)
+    except zlib.error:
+        raise VolumeError('compressed')
+
+
 def _attributes(image, header, unsupported=None):
     """Inline extended attributes by file, and a record of anything stored another way.
 
@@ -508,17 +611,10 @@ def _attributes(image, header, unsupported=None):
     for record in _leaves(blob):
         if len(record) < 2:
             continue
-        key_len = struct.unpack('>H', record[0:2])[0]
-        key = record[2:2 + key_len]
-        data = record[2 + key_len:]
-        if len(key) < 12:
+        parts = _attr_parts(record)
+        if parts is None:
             continue
-        file_id = struct.unpack('>I', key[4:8])[0]
-        name_len = struct.unpack('>H', key[10:12])[0]
-        name = key[12:12 + name_len * 2].decode('utf-16-be', 'replace')
-        if not data:
-            continue
-        kind = struct.unpack('>H', data[0:2])[0]
+        file_id, name, kind, value = parts
         if kind != ATTR_INLINE:
             if name in DROPPABLE:
                 # an audit tag, not content: dropping it changes nothing a boot depends on
@@ -527,8 +623,7 @@ def _attributes(image, header, unsupported=None):
                 raise VolumeError('attribute', name)
             unsupported.append({'reason': 'attribute', 'file_id': file_id, 'name': name})
             continue
-        size = struct.unpack('>I', data[4:8])[0]
-        found.setdefault(file_id, {})[name] = data[8:8 + size]
+        found.setdefault(file_id, {})[name] = value
     return found
 
 
@@ -547,6 +642,7 @@ def read(image, on_unsupported='refuse'):
     attributes = _attributes(image, header, unsupported)
 
     dirs, files, by_cnid = {'': {'dir': True, 'items': []}}, {}, {}
+    expanded = []
     for record in _leaves(catalog_blob):
         if len(record) < 8:
             continue
@@ -611,13 +707,23 @@ def read(image, on_unsupported='refuse'):
             if resource:
                 spec['resource'] = resource
             if attributes.get(child):
-                names = attributes[child]
-                if 'com.apple.decmpfs' in names:
-                    if unsupported is None:
-                        raise VolumeError('compressed', path)
-                    unsupported.append({'reason': 'compressed', 'path': path})
-                    continue
-                spec['attributes'] = names
+                names = dict(attributes[child])
+                if DECMPFS in names:
+                    try:
+                        if spec.get('data'):
+                            # the system never leaves a data fork beside a compressed file; if one
+                            # is here, replacing it would throw bytes away
+                            raise VolumeError('compressed')
+                        spec['data'] = decmpfs(names.pop(DECMPFS), resource)
+                    except VolumeError as error:
+                        if unsupported is None:
+                            raise VolumeError(error.reason, path)
+                        unsupported.append({'reason': error.reason, 'path': path})
+                        continue
+                    spec.pop('resource', None)
+                    expanded.append(path)
+                if names:
+                    spec['attributes'] = names
             files[path] = spec
     walk(ROOT_CNID, '')
     entries = {path: {'dir': True, **{k: v for k, v in spec.items() if k != 'items'}}
@@ -625,4 +731,4 @@ def read(image, on_unsupported='refuse'):
     entries.update(files)
     return {'entries': entries, 'dirs': [path for path in dirs if path],
             'files': sorted(files), 'block': header['block'], 'total': header['total'],
-            'attributes': attributes, 'unsupported': unsupported or []}
+            'attributes': attributes, 'unsupported': unsupported or [], 'expanded': expanded}

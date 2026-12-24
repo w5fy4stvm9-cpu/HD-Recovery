@@ -7,6 +7,7 @@ in this file because 7-Zip is not a dependency of the application. It was run, a
 import struct
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 import hfsplus
@@ -109,6 +110,97 @@ class TestRefusals(unittest.TestCase):
         volume = hfsplus.read(self._mutate_special(image, 'etc/passwd', 2), on_unsupported='report')
         self.assertEqual([item['reason'] for item in volume['unsupported']], ['hardlink'])
         self.assertNotIn('etc/passwd', volume['files'])
+
+
+def decmpfs_value(data, kind=1, size=None):
+    return b'cmpf' + struct.pack('>I', kind) + struct.pack('>Q', len(data) if size is None else size)
+
+
+class TestCompressed(unittest.TestCase):
+    def test_a_file_compressed_inline_is_expanded_and_its_attribute_dropped(self):
+        value = decmpfs_value(b'compressed payload', kind=3) + zlib.compress(b'compressed payload')
+        image = hfsplus.build({'usr/lib/x': {'data': b'', 'attributes': {hfsplus.DECMPFS: value}}},
+                              size=1024 * 1024)
+        volume = hfsplus.read(image)
+        self.assertEqual(volume['entries']['usr/lib/x']['data'], b'compressed payload')
+        self.assertEqual(volume['expanded'], ['usr/lib/x'])
+        self.assertFalse(volume['entries']['usr/lib/x'].get('attributes'))
+
+    def test_a_file_compressed_into_its_resource_fork_is_expanded_too(self):
+        stream = zlib.compress(b'from the resource fork' * 20)
+        resource = struct.pack('>I', 4) + stream
+        value = decmpfs_value(b'from the resource fork' * 20, kind=4)
+        image = hfsplus.build({'usr/lib/y': {'data': b'', 'resource': resource,
+                                             'attributes': {hfsplus.DECMPFS: value}}},
+                              size=1024 * 1024)
+        volume = hfsplus.read(image)
+        self.assertEqual(volume['entries']['usr/lib/y']['data'], b'from the resource fork' * 20)
+        self.assertNotIn('resource', volume['entries']['usr/lib/y'])
+
+    def test_the_kinds_that_keep_plain_bytes_are_read_as_they_stand(self):
+        for kind in (1, 9):
+            self.assertEqual(hfsplus.decmpfs(decmpfs_value(b'plain bytes', kind=kind) + b'plain bytes'),
+                             b'plain bytes')
+        self.assertEqual(hfsplus.decmpfs(decmpfs_value(b'plain bytes', kind=9) + b'\xcc' + b'plain bytes'),
+                         b'plain bytes')
+
+    def test_a_stored_run_inside_a_zlib_attribute_is_not_inflated(self):
+        self.assertEqual(hfsplus.decmpfs(decmpfs_value(b'plain bytes', kind=3) + b'\x0f' + b'plain bytes'),
+                         b'plain bytes')
+
+    def test_plain_bytes_in_the_resource_fork_are_read_from_the_offset(self):
+        resource = struct.pack('>I', 8) + b'xxxx' + b'plain bytes'
+        self.assertEqual(hfsplus.decmpfs(decmpfs_value(b'plain bytes', kind=10), resource), b'plain bytes')
+
+    def test_a_data_fork_beside_a_compressed_attribute_is_refused_not_dropped(self):
+        value = decmpfs_value(b'compressed payload', kind=3) + zlib.compress(b'compressed payload')
+        image = hfsplus.build({'usr/lib/both': {'data': b'stray bytes',
+                                                'attributes': {hfsplus.DECMPFS: value}}},
+                              size=1024 * 1024)
+        volume = hfsplus.read(image, on_unsupported='report')
+        self.assertEqual([item['reason'] for item in volume['unsupported']], ['compressed'])
+        self.assertNotIn('usr/lib/both', volume['files'])
+
+    def test_the_compression_kinds_without_a_decoder_are_refused_by_name(self):
+        for kind, reason in ((7, 'lzvn'), (11, 'lzvn'), (8, 'lzfse'), (12, 'lzfse'),
+                             (14, 'lzbitmap'), (5, 'dedup')):
+            with self.assertRaises(hfsplus.VolumeError) as caught:
+                hfsplus.decmpfs(decmpfs_value(b'x' * 10, kind=kind) + b'stream')
+            self.assertEqual(caught.exception.reason, reason)
+
+    def test_a_stream_that_does_not_inflate_is_refused_rather_than_half_read(self):
+        with self.assertRaises(hfsplus.VolumeError):
+            hfsplus.decmpfs(decmpfs_value(b'x' * 10) + b'not zlib at all')
+
+    def test_a_size_that_does_not_match_is_refused(self):
+        value = decmpfs_value(b'x' * 10, kind=3, size=999) + zlib.compress(b'x' * 10)
+        with self.assertRaises(hfsplus.VolumeError):
+            hfsplus.decmpfs(value)
+
+    def test_the_same_file_reported_instead_of_refused_when_the_caller_asked(self):
+        value = decmpfs_value(b'x' * 10, kind=8) + b'stream'
+        image = hfsplus.build({'usr/lib/z': {'data': b'', 'attributes': {hfsplus.DECMPFS: value}}},
+                              size=1024 * 1024)
+        volume = hfsplus.read(image, on_unsupported='report')
+        self.assertEqual([item['reason'] for item in volume['unsupported']], ['lzfse'])
+        self.assertNotIn('usr/lib/z', volume['files'])
+
+
+class TestAttributes(unittest.TestCase):
+    def test_an_inline_attribute_survives_a_write_and_a_read(self):
+        image = hfsplus.build({'etc/x': {'data': b'x',
+                                         'attributes': {'com.apple.FinderInfo': b'F' * 32}}},
+                              size=1024 * 1024)
+        volume = hfsplus.read(image)
+        self.assertEqual(volume['entries']['etc/x']['attributes']['com.apple.FinderInfo'], b'F' * 32)
+
+    def test_the_attribute_key_carries_the_pad_and_the_name_where_a_reader_looks(self):
+        key = hfsplus._attr_key(42, 'com.example.x')
+        parts = hfsplus._attr_parts(key + hfsplus._attr_record(b'value'))
+        self.assertEqual(parts[0], 42)
+        self.assertEqual(parts[1], 'com.example.x')
+        self.assertEqual(parts[2], hfsplus.ATTR_INLINE)
+        self.assertEqual(parts[3], b'value')
 
 
 class TestNodes(unittest.TestCase):
