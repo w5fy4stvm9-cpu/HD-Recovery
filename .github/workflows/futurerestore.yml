@@ -418,11 +418,18 @@ jobs:
           Copy-Item $exe.FullName out/futurerestore.exe
           Copy-Item frs/LICENSE out/futurerestore-LICENSE.txt
           Copy-Item engine/futurerestore-WRITTEN-OFFER.txt out/futurerestore-WRITTEN-OFFER.txt
-          $lic = Join-Path $HOME 'frs-chain/prefix/licenses'
-          if (Test-Path $lic) { Copy-Item $lic out/licenses -Recurse } else { throw "no licence texts were collected from the chain" }
+          # PowerShell's $HOME is C:\Users\runneradmin; the chain built into the MSYS2 user's home,
+          # C:\msys64\home\runneradmin, and the two are not the same folder. Ask bash for its own
+          # home and use that, or every path below points at a directory that does not exist.
+          $msysHome = (& $bash -lc 'cygpath -w "$HOME"').Trim()
+          if (-not $msysHome) { throw "could not resolve the MSYS2 home directory" }
+          Write-Host "MSYS2 home: $msysHome"
+          $chain = Join-Path $msysHome 'frs-chain'
+          $lic = Join-Path $chain 'prefix/licenses'
+          if (Test-Path $lic) { Copy-Item $lic out/licenses -Recurse } else { throw "no licence texts were collected from the chain: $lic does not exist" }
 
           # First with the build tree on PATH, so a failure here is the build and not the packaging.
-          $env:PATH = "C:\msys64\clang64\bin;$HOME\frs-chain\prefix\bin;$env:PATH"
+          $env:PATH = "C:\msys64\clang64\bin;$(Join-Path $chain 'prefix/bin');$env:PATH"
           $first = & out/futurerestore.exe --help 2>&1 | Out-String
           if ($LASTEXITCODE -ne 0) { throw "futurerestore.exe --help exited $LASTEXITCODE with the build tree on PATH: $first" }
           Write-Host "--- first lines of usage ---"; ($first -split "`n" | Select-Object -First 8) -join "`n"
