@@ -93,8 +93,11 @@ jobs:
           if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
           $env:MSYSTEM = 'CLANG64'
           # Single-quoted here-string: PowerShell expands nothing inside it, so the bash below is
-          # exactly what runs. Paths are read from the environment inside bash.
-          & $bash -lc @'
+          # exactly what runs. It goes to a file rather than a -c argument: Windows cuts a command
+          # line at 8191 characters, and this script passed that when the Mach-O header step was
+          # added - bash was handed a script truncated mid-loop. The text is unchanged; only the
+          # way it reaches bash is.
+          $script = @'
           set -uo pipefail
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
           export PATH="/clang64/bin:$PATH"
@@ -265,6 +268,8 @@ jobs:
           echo "--- the whole chain is in $(cygpath -m "$prefix")"
           ls "$prefix/lib/pkgconfig"
           '@
+          [IO.File]::WriteAllText('C:\msys64\tmp\frs-chain.sh', $script.Replace("`r`n", "`n"))
+          & $bash -lc 'bash /tmp/frs-chain.sh'
           if ($LASTEXITCODE -ne 0) { throw "the dependency chain failed with $LASTEXITCODE" }
 
       - name: Fetch futurerestore at the pin, with its submodules
