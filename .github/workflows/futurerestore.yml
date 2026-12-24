@@ -239,6 +239,15 @@ jobs:
             head=$(git rev-parse HEAD)
             if [ "$head" != "$commit" ]; then echo "FAILED: $name is at $head, not $commit"; exit 1; fi
             echo "checked out $name at $head"
+            # A dependency can carry someone else's code as a submodule - libipatcher carries jssy
+            # that way, and without it its own source cannot find jssy.h. The pin is the gitlink in
+            # the parent commit, so the submodule is as reproducible as the pin above, and the sha
+            # it lands on is printed here rather than assumed.
+            if [ -f .gitmodules ]; then
+              git submodule update --init --recursive > "$root/$name-submodules.log" 2>&1 || {
+                echo "FAILED: $name submodules"; tail -20 "$root/$name-submodules.log"; exit 1; }
+              echo "submodules of $name: $(git submodule status | awk '{print $1, $2}' | tr '\n' ' ')"
+            fi
             case "$build" in
               autotools) build_autotools "$name" || exit 1 ;;
               cmake)
@@ -258,11 +267,20 @@ jobs:
               *) echo "FAILED: $name has an unknown build type '$build'"; exit 1 ;;
             esac
             verify "$name" "$pc" "$ships" "$lib" || exit 1
-            # The licence text of every library that ends up linked into the exe travels with it.
+            # The licence text of every library that ends up linked into the exe travels with it,
+            # and a submodule is someone else's code, so its licence travels too.
             mkdir -p "$prefix/licenses"
-            for f in COPYING LICENSE COPYING.LESSER; do
+            for f in COPYING LICENSE COPYING.LESSER LICENCE; do
               [ -f "$f" ] && cp "$f" "$prefix/licenses/$name-$f"
             done
+            if [ -f .gitmodules ]; then
+              for sub in $(git config --file .gitmodules --get-regexp path | awk '{print $2}'); do
+                subname=$(basename "$sub")
+                for f in COPYING LICENSE COPYING.LESSER LICENCE; do
+                  [ -f "$sub/$f" ] && cp "$sub/$f" "$prefix/licenses/$subname-$f"
+                done
+              done
+            fi
             echo "licence text: $(ls "$prefix/licenses" | grep "^$name-" | tr '\n' ' ')"
           done <<< "$deps"
           echo "--- the whole chain is in $(cygpath -m "$prefix")"

@@ -22,6 +22,11 @@ patch drop-arch-on-msys
 #
 # dep <name> <repository> <commit> <license> <build> <pkg-config name> <publishes a .pc: yes|no> [library]
 #
+# A dependency can carry someone else's code as a submodule. libipatcher does - jssy, MIT - and
+# without it libipatcher's own source cannot find jssy.h. The build initialises submodules and
+# prints the sha each lands on; the pin is the gitlink in the parent commit above, so it is as
+# reproducible as the parent, and the submodule's licence text travels with the payload too.
+#
 # libtatsu publishes no .pc file at all and tsschecker asks for it by name, so one is written from
 # engine/futurerestore-libtatsu.pc.in with the pc_version below: a function of the pin, not of the
 # build machine. lzfse publishes none and nothing asks by name, so it is checked by its header.
