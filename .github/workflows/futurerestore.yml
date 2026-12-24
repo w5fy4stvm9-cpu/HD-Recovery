@@ -179,7 +179,12 @@ jobs:
               autotools) build_autotools "$name" || exit 1 ;;
               cmake)
                 mkdir -p build && cd build || exit 1
-                cmake .. -DCMAKE_INSTALL_PREFIX="$(cygpath -m "$prefix")" -DCMAKE_BUILD_TYPE=Release > "$root/$name-cmake.log" 2>&1 || {
+                # Two things a modern CMake will not do on its own: lzfse asks for 2.8.6, which
+                # CMake 4 refuses without CMAKE_POLICY_VERSION_MINIMUM, and cmake here picked
+                # Ninja on its own while the next two lines run make - so the generator is pinned
+                # rather than left to whatever the runner has installed.
+                cmake .. -G "Unix Makefiles" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+                  -DCMAKE_INSTALL_PREFIX="$(cygpath -m "$prefix")" -DCMAKE_BUILD_TYPE=Release > "$root/$name-cmake.log" 2>&1 || {
                   echo "FAILED: $name cmake"; tail -25 "$root/$name-cmake.log"; exit 1; }
                 make -j4 > "$root/$name-make.log" 2>&1 || {
                   echo "FAILED: $name make"; grep -i -m 20 "error" "$root/$name-make.log"; exit 1; }
@@ -257,7 +262,10 @@ jobs:
           export CMAKE_PREFIX_PATH="$(cygpath -m "$prefix")"
           cd "$repo/frs" || { echo "FAILED: cannot enter the futurerestore tree"; exit 1; }
           mkdir -p build && cd build || exit 1
-          if cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release > /tmp/configure.log 2>&1; then
+          # The policy minimum is inert for a project that asks for 3.5 or newer, and it is what
+          # keeps an old cmake_minimum_required in futurerestore's own tree from stopping the build
+          # the way lzfse's 2.8.6 did in the chain.
+          if cmake .. -G "Unix Makefiles" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release > /tmp/configure.log 2>&1; then
             echo "configure OK"
           else
             echo "configure FAILED, last 40 lines:"; tail -40 /tmp/configure.log; exit 1
