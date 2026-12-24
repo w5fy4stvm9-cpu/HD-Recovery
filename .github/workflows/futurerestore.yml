@@ -355,6 +355,25 @@ jobs:
           export PATH="/clang64/bin:$prefix/bin:$PATH"
           export CC="$(command -v gcc)" CXX="$(command -v g++)"
           export CMAKE_PREFIX_PATH="$(cygpath -m "$prefix")"
+          # futurerestore's vendored idevicerestore adds include directories only from its own
+          # pkg-config list, which does not name libtatsu, so nothing puts this prefix on the
+          # include path for its `#include <libtatsu/tss.h>` lines. This flag covers that one gap
+          # and is scoped to this configure.
+          inc="$(cygpath -m "$prefix/include")"
+          export CFLAGS="-I$inc" CXXFLAGS="-I$inc"
+          echo "building futurerestore with CFLAGS=$CFLAGS"
+          # Which libimobiledevice this build will use. The MSYS2 package is 1.3.0 and cannot
+          # satisfy idevicerestore's reverse proxy, so the pinned build in this prefix has to win.
+          # If pkg-config resolves anything else the build would link the wrong library and still
+          # look green, so it stops here instead.
+          imd_ver=$(pkg-config --modversion libimobiledevice-1.0) || { echo "FAILED: pkg-config cannot see libimobiledevice-1.0"; exit 1; }
+          imd_pc=$(pkg-config --variable=pcfiledir libimobiledevice-1.0)
+          imd_lib=$(pkg-config --variable=libdir libimobiledevice-1.0)
+          echo "libimobiledevice for this build: version $imd_ver, pkg-config file in $imd_pc, libraries in $imd_lib"
+          case "$imd_pc" in
+            "$(cygpath -m "$prefix")"/*) echo "OK libimobiledevice resolves to the pinned build in this prefix" ;;
+            *) echo "FAILED: libimobiledevice resolves to $imd_pc, which is not the pinned build in this prefix"; exit 1 ;;
+          esac
           cd "$repo/frs" || { echo "FAILED: cannot enter the futurerestore tree"; exit 1; }
           mkdir -p build && cd build || exit 1
           # The policy minimum is inert for a project that asks for 3.5 or newer, and it is what
@@ -399,14 +418,33 @@ jobs:
           & $bash -lc @'
           set -uo pipefail
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
+          prefix="$HOME/frs-chain/prefix"
           cd "$repo" || exit 1
           ntldd -R out/futurerestore.exe > out/futurerestore-dlls.txt 2>&1 || true
           head -40 out/futurerestore-dlls.txt
-          staged=0
-          grep -o "/clang64/bin/[^ ]*\.dll" out/futurerestore-dlls.txt | sort -u | while read -r dll; do
-            cp "$dll" out/ && echo "staged $(basename "$dll")"
+          # Every DLL it resolves from the clang64 tree or from our own prefix is copied beside it.
+          # The prefix matters as much as the tree: libtatsu, libgeneral, libimobiledevice and the
+          # rest are built here, and a payload that only runs with the build tree on PATH is not
+          # shippable. ntldd prints either style of path, so both are matched.
+          tr ' ' '\n' < out/futurerestore-dlls.txt | sed 's|\\|/|g' | grep -E '\.dll$' | sort -u | while read -r dll; do
+            [ -f "$dll" ] || continue
+            case "$dll" in
+              */clang64/bin/*|*/frs-chain/prefix/bin/*) cp "$dll" out/ && echo "staged $(basename "$dll")" ;;
+              *) echo "not staged, not from the clang64 tree or the prefix: $dll" ;;
+            esac
           done
           echo "--- staged beside the exe:"; ls out | tr '\n' ' '; echo
+          # The two libimobiledevice builds carry the same DLL name, so the name proves nothing.
+          # What proves it is the bytes: the one staged beside the exe has to be the one this
+          # build produced, or the exe is running the packaged 1.3.0 and the payload is wrong.
+          if grep -qi "libimobiledevice" out/futurerestore-dlls.txt; then
+            [ -f out/libimobiledevice-1.0-0.dll ] || { echo "FAILED: the exe resolves libimobiledevice but no such DLL was staged beside it"; exit 1; }
+            if cmp -s out/libimobiledevice-1.0-0.dll "$prefix/bin/libimobiledevice-1.0-0.dll"; then
+              echo "OK libimobiledevice staged is byte-identical to the pinned build in the prefix"
+            else
+              echo "FAILED: the libimobiledevice staged beside the exe is not the pinned build from this prefix"; exit 1
+            fi
+          fi
           '@
 
           # Then with nothing from MSYS2 on the path: this is what the technician's machine looks

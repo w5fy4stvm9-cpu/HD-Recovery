@@ -35,6 +35,15 @@ dep libinsn https://github.com/tihmstar/libinsn 6dc224a7c8a9eaf9a6f6dc9bb33039e6
 dep lzfse https://github.com/lzfse/lzfse e634ca58b4821d9f3d560cdc6df5dec02ffc93fd BSD-3-Clause cmake - no lzfse
 dep libfragmentzip https://github.com/tihmstar/libfragmentzip 9f3ece6eda898d5f24888767fda548c8b6cdb06f LGPL-3.0 autotools libfragmentzip yes
 dep libtatsu https://github.com/tihmstar/libtatsu f598072541fd298d039ce11d895e3fc6c8696039 LGPL-2.1 autotools libtatsu no tatsu
+# libimobiledevice is built here rather than taken from the MSYS2 package because the package is
+# 1.3.0, and reverse_proxy.h does not exist at that tag. futurerestore's vendored idevicerestore
+# defines HAVE_REVERSE_PROXY unconditionally in its CMakeLists - there is no switch to turn it off -
+# and restore.c includes that header under it, so 1.3.0 cannot satisfy the build. Upstream's own CI
+# dodges this by downloading a prebuilt static dependency tarball; this build does not ship blobs,
+# so the dependency is pinned and built like the rest of the chain. It asks for libusbmuxd-2.0
+# >= 2.0.2, libplist-2.0 >= 2.3.0, libimobiledevice-glue-1.0 >= 1.3.0 and libtatsu-1.0 >= 1.0.3,
+# all of which this prefix provides.
+dep libimobiledevice https://github.com/libimobiledevice/libimobiledevice d575e482df84eab43d84cbd8670e63892992bd20 LGPL-2.1 autotools libimobiledevice-1.0 yes
 dep img3tool https://github.com/tihmstar/img3tool df4d83cbd366e26588165a0896e277eae53cac71 LGPL-3.0 autotools libimg3tool yes
 dep img4tool https://github.com/tihmstar/img4tool 126199b4e25d93949649f4d9a82c8526b2fa372e LGPL-3.0 autotools libimg4tool yes
 dep libpatchfinder https://github.com/tihmstar/libpatchfinder 7126674e58097b0f13b84ce52e4f8c305c3683ac LGPL-2.1 autotools libpatchfinder yes
