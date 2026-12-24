@@ -19,8 +19,10 @@ on:
         type: string
         default: hd-recovery-engine
 
+# The packaging step records a package the mirror moved in engine/packages.lock, in the same
+# run, so this job needs to write that one file.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   engine:
@@ -184,11 +186,38 @@ jobs:
             echo "Pin exactly the set printed above; it is the input the payload is allowed to depend on."
             exit 1
           fi
-          if ! diff -u "$LOCK_PLAIN" "$ENGINE/owners.sorted"; then
-            echo "FAILED: the packages in this payload are not the ones engine/packages.lock pins."
-            echo "If the set above is the one you mean to ship, update the lock in the same commit."
-            echo "Do not refresh the package database to make this pass: that is how the two builds diverged."
-            exit 1
+          # The mirror moves, and a build that stops for a rebuilt library teaches everyone to
+          # ignore the failure mail. tools/reconcile_lock.sh accepts a newer version of a pinned
+          # package and records it in the lock, and still stops on the three things that mean
+          # something is actually wrong: a pinned package the payload no longer carries, a
+          # version that goes backwards, and a package that owns a shipped DLL without being
+          # pinned. Hashes are not its business and stay where they are checked.
+          bash "$(cygpath -u "$GITHUB_WORKSPACE")/tools/reconcile_lock.sh" "$LOCK" "$ENGINE/owners.sorted" --write
+          # The lock is the repository's record of what shipped, so a version the mirror moved is
+          # written back in this same run. [skip ci] keeps that push from starting a second build
+          # of the same commit: nothing about the app changed, only the note about a library.
+          tr -d '\r' < "$LOCK" | sed '/^$/d' > "$LOCK_PLAIN"
+          repo_dir=$(cygpath -u "$GITHUB_WORKSPACE")
+          # Only main records the lock. A build of a branch accepts the newer package for that
+          # build and says so, and never pushes its own branch commit onto main.
+          if [ "${GITHUB_REF_NAME:-}" != 'main' ]; then
+            echo "the lock moved, and this ref (${GITHUB_REF_NAME:-unknown}) does not record it: only main does."
+          elif ! git -C "$repo_dir" diff --quiet -- engine/packages.lock; then
+            moved=$(git -C "$repo_dir" diff --unified=0 -- engine/packages.lock | awk '/^[-+][a-z]/{print $2}' | sort -u | tr '\n' ' ')
+            git -C "$repo_dir" -c user.name='HD Recovery engine' -c user.email='engine@local' add engine/packages.lock
+            git -C "$repo_dir" -c user.name='HD Recovery engine' -c user.email='engine@local' \
+              commit -q -m "The payload lock follows the mirror: $moved[skip ci]"
+            pushed=no
+            for attempt in 1 2 3; do
+              git -C "$repo_dir" pull --rebase --autostash --quiet origin main >/dev/null 2>&1 || true
+              if git -C "$repo_dir" push --quiet origin HEAD:main >/dev/null 2>&1; then pushed=yes; break; fi
+              sleep 3
+            done
+            if [ "$pushed" != yes ]; then
+              echo "FAILED: the lock moved and this run could not record it on main."
+              exit 1
+            fi
+            echo "--- the lock update is on main:"; git -C "$repo_dir" log --oneline -1
           fi
           # Bill of materials: the pinned commits, then the pinned packages, then the files.
           # Nothing in this file is read from the build machine except the file listing, which

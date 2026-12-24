@@ -23,6 +23,10 @@ jobs:
   # job can call exactly the same steps twice. This job keeps its name and its
   # artifact, so everything downstream is unchanged.
   engine:
+    # The engine job may write one file: engine/packages.lock, when the mirror moves a package
+    # it pins. A reusable workflow can only use the permissions its caller grants.
+    permissions:
+      contents: write
     uses: ./.github/workflows/engine.yml
 
   build:

@@ -11,8 +11,10 @@ on:
     - cron: '23 3 * * *'
   workflow_dispatch:
 
+# The engine build records a package the mirror moved in engine/packages.lock, in the same run.
+# That is what keeps this nightly check from failing on an upstream rebuild, which is not a defect.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   first:

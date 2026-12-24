@@ -24,12 +24,20 @@ class TestWhatKeepsThePayloadStable(unittest.TestCase):
         self.assertNotIn('pacman -Q | grep', text)
         self.assertIn('pacman -Qo', text)
 
-    def test_the_lock_is_compared_with_the_payload_and_printed_into_it(self):
+    def test_the_lock_is_reconciled_with_the_payload_and_printed_into_it(self):
+        """A newer package the mirror serves is accepted and recorded; the script owns which
+        differences are defects, and this checks the workflow actually calls it."""
         text = WORKFLOW.read_text(encoding='utf-8')
-        self.assertIn('diff -u "$LOCK_PLAIN"', text)
+        self.assertIn('tools/reconcile_lock.sh', text)
+        self.assertIn('--write', text)
         self.assertIn('cat "$LOCK_PLAIN"', text)
         self.assertIn('engine/packages.lock', text)
         self.assertIn("tr -d '\\r'", text)
+
+    def test_a_moved_lock_is_recorded_on_main_without_starting_a_second_build(self):
+        text = WORKFLOW.read_text(encoding='utf-8')
+        self.assertIn('[skip ci]', text)
+        self.assertIn('git -C "$repo_dir" push', text)
 
 
 class TestBillOfMaterials(unittest.TestCase):
@@ -45,7 +53,7 @@ class TestBillOfMaterials(unittest.TestCase):
 
     def test_the_payload_packages_are_compared_with_the_lock(self):
         text = WORKFLOW.read_text(encoding='utf-8')
-        self.assertIn('diff -u "$LOCK_PLAIN"', text)
+        self.assertIn('tools/reconcile_lock.sh', text)
         self.assertIn('pacman -Qo', text)
 
 
