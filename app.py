@@ -3799,22 +3799,22 @@ class Studio:
         """The reading the route works from: the same one the RAM disk card already shows."""
         return (self.ramdisk_state() or {}).get('state') or {}
 
-    def ramdisk_route(self, folder=''):
+    def ramdisk_route(self, folder='', ack=False):
         """The steps a bootchain in this folder would run on the phone attached right now."""
         try:
             state = self._route_state()
             files = ramdiskroute.files_in(folder)
             return {'ok': True, 'state': state, 'files': files,
-                    'plan': ramdiskroute.plan(state, files)}
+                    'plan': ramdiskroute.plan(state, files, acknowledged=bool(ack))}
         except Exception as error:  # noqa: BLE001 - the page shows the fault
             return {'ok': False, 'error': str(error)[:300]}
 
-    def ramdisk_boot(self, folder=''):
+    def ramdisk_boot(self, folder='', ack=False):
         """Run those steps: pwn the bootrom, send the chain, boot the ramdisk. No writes."""
         try:
             state = self._route_state()
             files = ramdiskroute.files_in(folder)
-            plan = ramdiskroute.plan(state, files)
+            plan = ramdiskroute.plan(state, files, acknowledged=bool(ack))
             if not plan.get('ok'):
                 return {'ok': False, 'plan': plan, 'message': plan.get('message', '')}
             transport = ramdiskroute.Transport(self._paths['engine'])

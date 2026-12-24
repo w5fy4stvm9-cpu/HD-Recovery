@@ -86,6 +86,24 @@ ORDER = (
     ('kernelcache', 'bootx'),
 )
 
+# Conditions recorded by projects that have run a ramdisk on these chips, kept apart from what
+# this app proves. The reference script boots the ramdisk on A7-A11; OrchardLinux's ramdisk access
+# route (a program of its own inside Apple's restore ramdisk, changing storage) records that A10
+# and A10X go through Pongo, that A11 joined later the same way, and that an A11 needs no passcode
+# set since the last restore. Their 20 December run on an iPhone 8 left iOS unable to start again
+# and the phone at factory settings. None of that was reproduced here, so it is a condition the
+# technician accepts before the run, not a silent footnote.
+PONGO = 'На A10/A10X рамдиск в проекте OrchardLinux поднимают через Pongo: их маршрут доступа так и описан.'
+PASSCODE = 'На A11 в том же проекте условие: с последнего восстановления не задан пароль.'
+DATA_LOSS = 'Есть запись о потере данных: прогон 20 декабря на iPhone 8 оставил iOS неспособной загрузиться, телефон — с заводскими настройками.'
+
+CONDITIONS = {
+    '0x8010': [PONGO],
+    '0x8011': [PONGO],
+    '0x8015': [PONGO, PASSCODE],
+}
+EVERY_CHIP = [DATA_LOSS]
+
 SSH_PORT = 2222
 SSH_PASSWORD = 'alpine'
 
@@ -107,6 +125,7 @@ LABELS = {
     'no-type': '{name}: в файле нет типа IMG4, это не образ загрузки.',
     'step-failed': 'Шаг {n} не выполнен: {why}',
     'ok': 'Все шаги выполнены.',
+    'need-ack': 'Перед запуском нужно подтвердить условия: {conditions}',
 }
 
 
@@ -173,7 +192,12 @@ def missing(files, trustcache_optional=True):
     return [key for key in need if not files.get(key)]
 
 
-def plan(state, files, bootargs=BOOTARGS, setenv=False):
+def conditions(cpid):
+    """What other projects recorded about this chip, and the risk that comes with the run."""
+    return list(CONDITIONS.get(str(cpid or '').lower(), [])) + list(EVERY_CHIP)
+
+
+def plan(state, files, bootargs=BOOTARGS, setenv=False, acknowledged=False):
     """The command sequence for this phone and this file set, or the reason there is none.
 
     `state` is a reading from `devicestate.read` (mode, pwned, cpid). Nothing here touches the
@@ -232,6 +256,8 @@ def plan(state, files, bootargs=BOOTARGS, setenv=False):
         add('command', 'irecovery', ['-c', command], LABELS['command'], command, component=key)
     return {'ok': True, 'reason': 'ok', 'chip': info, 'steps': steps, 'files': checked['files'],
             'bootargs': bootargs, 'setenv': bool(setenv),
+            'conditions': conditions(info['cpid']),
+            'acknowledged': bool(acknowledged),
             'notes': [
                 'Эксплойт запускается с компьютера; A5 и A6 в этот маршрут не входят.',
                 'Драйвер DFU-устройства должен быть WinUSB или libusbK, иначе эксплойт не откроет устройство.',
@@ -320,6 +346,13 @@ def run(transport, plan_steps, sleeper=None):
     The check step is read, not assumed: after the pwn the phone has to say it is open, and a
     phone that says nothing is a failure here even though the tool exited zero.
     """
+    if plan_steps.get('conditions') and not plan_steps.get('acknowledged'):
+        # A run that can leave a phone unable to start is not started on a default: the page asks,
+        # and the answer travels with the plan.
+        return {'ok': False, 'step': 0, 'steps': [],
+                'message': LABELS['need-ack'].replace('{conditions}', ' '.join(plan_steps['conditions'])),
+                'message_key': LABELS['need-ack'],
+                'message_fields': {'conditions': ' '.join(plan_steps['conditions'])}}
     sleep = sleeper or time.sleep
     done = []
     for step in plan_steps['steps']:

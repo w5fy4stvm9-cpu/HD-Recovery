@@ -131,12 +131,44 @@ class TestPlan(unittest.TestCase):
         self.assertEqual(plan['reason'], 'chip')
 
 
+class TestConditions(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.files = file_set(self.tmp.name)
+
+    def test_every_chip_carries_the_data_loss_record(self):
+        for cpid in ('0x8960', '0x8000', '0x8015'):
+            self.assertTrue(R.conditions(cpid))
+
+    def test_a10_and_a11_carry_the_pongo_condition_and_a11_also_the_passcode(self):
+        ten = ' '.join(R.conditions('0x8010'))
+        eleven = ' '.join(R.conditions('0x8015'))
+        self.assertIn('Pongo', ten)
+        self.assertNotIn('пароль', ten)
+        self.assertIn('Pongo', eleven)
+        self.assertIn('пароль', eleven)
+
+    def test_a_run_without_the_conditions_accepted_does_not_start(self):
+        plan = R.plan(dict(DFU_STATE), self.files)
+        result = R.run(R.FakeTransport(answers={'irecovery': 'PWND:[checkm8]'}), plan,
+                       sleeper=lambda seconds: None)
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['step'], 0)
+
+    def test_the_same_run_goes_ahead_once_the_conditions_are_accepted(self):
+        plan = R.plan(dict(DFU_STATE), self.files, acknowledged=True)
+        result = R.run(R.FakeTransport(answers={'irecovery': 'PWND:[checkm8]'}), plan,
+                       sleeper=lambda seconds: None)
+        self.assertTrue(result['ok'], result)
+
+
 class TestRun(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.files = file_set(self.tmp.name)
-        self.plan = R.plan(dict(DFU_STATE), self.files)
+        self.plan = R.plan(dict(DFU_STATE), self.files, acknowledged=True)
 
     def test_every_step_runs_in_order_and_the_calls_are_the_plan(self):
         transport = R.FakeTransport(answers={'irecovery': 'PWND:[checkm8]'})
