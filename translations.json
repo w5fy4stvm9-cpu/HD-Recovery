@@ -7680,6 +7680,15 @@
    "vi": "Máy tính không thể phát âm thanh vào điện thoại hay ghi từ micro của nó, ở bất kỳ chế độ nào. Thứ duy nhất đọc được ở đây là node khuếch đại có tồn tại hay không, và đó chỉ là sự hiện diện: loa hỏng với khuếch đại còn sống trông giống hệt nhau.",
    "zh": "电脑在任何模式下都无法向手机播放声音，也无法从麦克风录音。这里唯一能读到的是放大器节点是否存在，而这只是存在性：坏掉的喇叭与正常的放大器看起来完全一样。"
   },
+  "Компьютер: checkm8 с USB-порта, потом цепочка из IPSW. Плата не нужна.": {
+   "ar": "الكمبيوتر: checkm8 من منفذ USB، ثم سلسلة الإقلاع من IPSW. بدون لوحة.",
+   "en": "The computer: checkm8 from the USB port, then the chain from the IPSW. No board.",
+   "es": "El ordenador: checkm8 desde el puerto USB y luego la cadena del IPSW. Sin placa.",
+   "pt": "O computador: checkm8 pela porta USB e depois a cadeia do IPSW. Sem placa.",
+   "ru": "Компьютер: checkm8 с USB-порта, потом цепочка из IPSW. Плата не нужна.",
+   "vi": "Máy tính: checkm8 từ cổng USB, rồi chuỗi từ IPSW. Không cần bo.",
+   "zh": "电脑：从 USB 端口运行 checkm8，然后发送 IPSW 的引导链。无需板卡。"
+  },
   "Консоли некуда отправлять: сейчас режим {mode}.": {
    "ar": "لا مكان للإرسال: الوضع الآن {mode}.",
    "en": "There is nowhere to send: the mode is {mode}.",
@@ -12059,6 +12068,15 @@
    "vi": "Bo mạch chủ (MLB)",
    "zh": "主板（MLB）"
   },
+  "Плата RP2350: checkm8 эти чипы не открывает.": {
+   "ar": "لوحة RP2350: checkm8 لا يفتح هذه الشرائح.",
+   "en": "An RP2350 board: checkm8 does not open these chips.",
+   "es": "Una placa RP2350: checkm8 no abre estos chips.",
+   "pt": "Uma placa RP2350: o checkm8 não abre estes chips.",
+   "ru": "Плата RP2350: checkm8 эти чипы не открывает.",
+   "vi": "Bo RP2350: checkm8 không mở được các chip này.",
+   "zh": "需要 RP2350 板：checkm8 无法打开这些芯片。"
+  },
   "Плата выполняет checkm8 сама, через свой USB-шилд. Приложение открывает порт, отправляет имя модели один раз и показывает то, что плата печатает. В телефон ничего не пишется.": {
    "ar": "اللوحة تُجري checkm8 بنفسها عبر منفذ USB الخاص بها. يفتح التطبيق المنفذ ويرسل اسم الطراز مرة واحدة ويعرض ما تطبعه اللوحة. لا شيء يُكتب في الهاتف.",
    "en": "The board runs checkm8 itself, through its own USB host shield. The app opens the port, sends the model name once, and shows what the board prints. Nothing is written to the phone.",
@@ -12165,6 +12183,15 @@
    "pt": "A placa informa CPFM: {cpfm}, ou seja, o bit production não está definido e o chip tem fusíveis de desenvolvimento. A Apple confere a assinatura com o estado dos fusíveis, e este programa não vai declarar modo de produção para esse chip. Nenhuma solicitação foi enviada à Apple.",
    "vi": "Bo mạch báo CPFM: {cpfm}, nghĩa là bit production không được bật và chip được đốt cầu chì ở chế độ phát triển. Apple đối chiếu chữ ký với trạng thái cầu chì, và chương trình này sẽ không khai báo chế độ sản xuất cho chip đó. Không có yêu cầu nào được gửi tới Apple.",
    "zh": "主板报告的 CPFM 为 {cpfm}，即 production 位未置位，该芯片为 development 熔断。Apple 按熔断状态核对签名，本程序不会为这种芯片声明生产模式。未向 Apple 发送请求。"
+  },
+  "Плата: USB-стек этих чипов не открывается драйвером компьютера.": {
+   "ar": "لوحة: تعريف الكمبيوتر لا يفتح USB هذه الشرائح.",
+   "en": "A board: the USB stack of these chips is not opened by the computer driver.",
+   "es": "Una placa: el controlador del ordenador no abre el USB de estos chips.",
+   "pt": "Uma placa: o driver do computador não abre o USB destes chips.",
+   "ru": "Плата: USB-стек этих чипов не открывается драйвером компьютера.",
+   "vi": "Một bo mạch: trình điều khiển máy tính không mở được USB của các chip này.",
+   "zh": "需要板卡：电脑驱动无法打开这些芯片的 USB 栈。"
   },
   "Платы": {
    "ar": "اللوحات",
@@ -25642,6 +25669,15 @@
    "ru": "Соглашение от 16 декабря (Boot RAM disk), записано в docs/ram-disk-design.ar.md §1",
    "vi": "Thỏa thuận ngày 16 tháng 12 (Boot RAM disk), ghi trong docs/ram-disk-design.ar.md §1",
    "zh": "12 月 16 日的约定（RAM 磁盘），写在 docs/ram-disk-design.ar.md §1"
+  },
+  "اتفاق 24 ديسمبر (مسار الرام ديسك)، والتسلسل من sshrd.sh في SSHRD_Script (BSD-3)": {
+   "ar": "اتفاق 24 ديسمبر (مسار الرام ديسك)، والتسلسل من sshrd.sh في SSHRD_Script (BSD-3)",
+   "en": "The 24 December decision (RAM disk route); the sequence from sshrd.sh in SSHRD_Script (BSD-3)",
+   "es": "La decisión del 24 de diciembre (ruta del ramdisk); la secuencia de sshrd.sh en SSHRD_Script (BSD-3)",
+   "pt": "A decisão de 24 de dezembro (rota do ramdisk); a sequência do sshrd.sh no SSHRD_Script (BSD-3)",
+   "ru": "اتفاق 24 ديسمبر (مسار الرام ديسك)، والتسلسل من sshrd.sh في SSHRD_Script (BSD-3)",
+   "vi": "Quyết định ngày 24 tháng 12 (đường ramdisk); chuỗi từ sshrd.sh trong SSHRD_Script (BSD-3)",
+   "zh": "12 月 24 日的决定（ramdisk 路径）；序列来自 SSHRD_Script 的 sshrd.sh（BSD-3）"
   },
   "الحالة هنا معناها إن القطعة ردّت ولا لأ، مش إنها سليمة. Normal و MSG محتاجين قيمة مصنع في بلوك SysCfg على NAND، ومش بتتجاب من الكابل.": {
    "ar": "الحالة هنا معناها أن القطعة ردّت أم لا، لا أنها سليمة. Normal و MSG يحتاجان قيمة مصنع في بلوك SysCfg على NAND، ولا تُحصل من الكابل.",

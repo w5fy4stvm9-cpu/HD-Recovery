@@ -29,11 +29,13 @@ def ipsw(tmp, files):
 class TestCapabilities(unittest.TestCase):
     def test_every_row_carries_a_source_and_the_unknown_family_is_marked(self):
         rows = ramdisk.capabilities()
-        self.assertEqual([row['family'] for row in rows], ['A5 – A11', 'A12 / A13', 'A14 и новее'])
+        self.assertEqual([row['family'] for row in rows],
+                         ['A7 – A11', 'A5 / A6', 'A12 / A13', 'A14 и новее'])
         self.assertTrue(all(row['source'] for row in rows))
         self.assertEqual(rows[0]['state'], 'planned')
         self.assertEqual(rows[1]['state'], 'blocked')
-        self.assertEqual(rows[2]['state'], 'unknown')
+        self.assertEqual(rows[2]['state'], 'blocked')
+        self.assertEqual(rows[3]['state'], 'unknown')
 
 
 class TestFind(unittest.TestCase):
@@ -110,7 +112,7 @@ class TestReportSection(unittest.TestCase):
     def test_the_section_carries_the_rows_and_refuses_to_answer_without_a_reading(self):
         section = ramdisk.section(None)
         self.assertEqual(section['answer'], 'not-read')
-        self.assertEqual(len(section['rows']), 3)
+        self.assertEqual(len(section['rows']), 4)
         self.assertTrue(section['sources'])
 
     def test_a_device_in_the_bootloader_and_an_absent_one_read_differently(self):

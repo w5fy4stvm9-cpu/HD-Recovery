@@ -18,16 +18,20 @@ import zipfile
 from pathlib import Path
 
 DOC = 'docs/ram-disk-design.ar.md'
-AGREEMENT = 'اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في %s §1' % DOC
+AGREEMENT = 'اتفاق 24 ديسمبر (مسار الرام ديسك)، والتسلسل من sshrd.sh في SSHRD_Script (BSD-3)'
 
-# (family, state, needs, source). state: 'planned' is buildable in phase A and B for that
-# family; 'blocked' waits on something outside the app; 'unknown' is not known at all.
+# (family, state, needs, source). state: 'planned' is buildable in this route, 'blocked' waits on
+# a board outside the app, 'unknown' is not known at all. The rows follow the decision of 24
+# December: A7-A11 from the computer's own USB port, A5/A6 and A12/A13 on a board, nothing above.
 CAPABILITY = (
-    ('A5 – A11', 'planned',
-     'Донгл оставляет телефон в состоянии, которое принимает неподписанный образ, затем обычный USB.',
+    ('A7 – A11', 'planned',
+     'Компьютер: checkm8 с USB-порта, потом цепочка из IPSW. Плата не нужна.',
+     AGREEMENT),
+    ('A5 / A6', 'blocked',
+     'Плата: USB-стек этих чипов не открывается драйвером компьютера.',
      AGREEMENT),
     ('A12 / A13', 'blocked',
-     'Кабель pico2. Без кабеля способа нет.',
+     'Плата RP2350: checkm8 эти чипы не открывает.',
      AGREEMENT),
     ('A14 и новее', 'unknown',
      'Известного способа нет. Так и написано, а не спрятано.',
