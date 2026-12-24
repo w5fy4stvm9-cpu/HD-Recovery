@@ -100,6 +100,12 @@ jobs:
           export PATH="/clang64/bin:$PATH"
           export CC="$(command -v gcc)" CXX="$(command -v g++)"
           echo "building with CC=$CC CXX=$CXX"
+          # libgeneral's Manager.hpp uses std::atomic and std::thread without including <atomic>.
+          # libstdc++ pulls those in transitively, libc++ - what the clang64 tree links against -
+          # does not, so the header is forced ahead of every C++ translation unit. A build flag,
+          # not an edit to a pinned third-party tree, and the log says so.
+          export CXXFLAGS="${CXXFLAGS:-} -include atomic -include thread"
+          echo "building with CXXFLAGS=$CXXFLAGS"
           root="$HOME/frs-chain"
           prefix="$root/prefix"
           mkdir -p "$root" "$prefix/lib/pkgconfig" "$prefix/include"
