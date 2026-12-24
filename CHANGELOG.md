@@ -1,3 +1,20 @@
+## 1.23.39 - December 24, 2026
+
+- A second A5 option beside the Arduino page: a Pico running picom8. It is not driven by the app,
+  because the firmware has no link to the computer at all - the Pico is the phone's USB host and
+  the computer only supplies power, so there is no port to open and nothing to read back. The
+  Arduino module is untouched.
+- The section names the image for the model that was picked (8940.uf2, 8942.uf2 or 8945.uf2, from
+  the same five-model table the Arduino path uses, so the two options cannot disagree), says how the
+  rig is wired, what the LED means at each of its four patterns, and what to do next: move the
+  phone to the computer, where the app reads the serial number and waits for `PWND:[checkm8]`.
+- The firmware is not shipped with the application. It is someone else's closed binary with no
+  licence, and putting it inside an installer that is distributed is a different act from holding
+  a copy in a private repository, so the section names the file and where it comes from.
+- Not verified at the bench: the coverage comes from someone else's description of the firmware,
+  and the page says so on the panel instead of presenting the route as tested.
+- Carries everything 1.23.38 carried.
+
 ## 1.23.38 - December 23, 2026
 
 - Component pairing, end to end, on the SysCfg page. Every one of the twenty keys is a row: its

@@ -25118,6 +25118,195 @@
       "pt": "O número de série outra vez",
       "vi": "Nhập lại số sê-ri",
       "ru": "Серийный номер ещё раз"
+    },
+    "Pico (picom8, без COM-порта)": {
+      "ru": "Pico (picom8, без COM-порта)",
+      "en": "Pico (picom8, no COM port)",
+      "zh": "Pico（picom8，无 COM 端口）",
+      "ar": "Pico (picom8، من غير COM)",
+      "es": "Pico (picom8, sin puerto COM)",
+      "pt": "Pico (picom8, sem porta COM)",
+      "vi": "Pico (picom8, không có cổng COM)"
+    },
+    "picom8: у прошивки нет связи с компьютером — Pico сам USB-хост для телефона, а компьютер только питание.": {
+      "ru": "picom8: у прошивки нет связи с компьютером — Pico сам USB-хост для телефона, а компьютер только питание.",
+      "en": "picom8: the firmware has no link to the computer - the Pico is the phone USB host, and the computer only supplies power.",
+      "zh": "picom8：固件与电脑没有连接——Pico 本身是手机的 USB 主机，电脑只供电。",
+      "ar": "picom8: الفيرموير مالوش أي رابط مع الكمبيوتر — البيكو نفسه USB host للفون، والكمبيوتر مجرد باور.",
+      "es": "picom8: el firmware no tiene enlace con el ordenador: el Pico es el host USB del teléfono y el ordenador solo da corriente.",
+      "pt": "picom8: o firmware não tem ligação ao computador - o Pico é o anfitrião USB do telefone e o computador só dá corrente.",
+      "vi": "picom8: firmware không có kết nối với máy tính - Pico chính là USB host của điện thoại, máy tính chỉ cấp nguồn."
+    },
+    "Образ: {image}": {
+      "ru": "Образ: {image}",
+      "en": "Image: {image}",
+      "zh": "镜像：{image}",
+      "ar": "الصورة: {image}",
+      "es": "Imagen: {image}",
+      "pt": "Imagem: {image}",
+      "vi": "Ảnh: {image}"
+    },
+    "Образ берётся здесь: {where}": {
+      "ru": "Образ берётся здесь: {where}",
+      "en": "The image comes from here: {where}",
+      "zh": "镜像来源：{where}",
+      "ar": "الصورة من هنا: {where}",
+      "es": "La imagen viene de aquí: {where}",
+      "pt": "A imagem vem daqui: {where}",
+      "vi": "Ảnh lấy từ đây: {where}"
+    },
+    "Приложение не шьёт плату и не кладёт образ в установщик: прошивка чужая, закрытая, без лицензии.": {
+      "ru": "Приложение не шьёт плату и не кладёт образ в установщик: прошивка чужая, закрытая, без лицензии.",
+      "en": "The app does not flash the board and does not put the image in the installer: the firmware is someone else's, closed and unlicensed.",
+      "zh": "本程序不刷写主板，也不把镜像放进安装包：固件是别人的、闭源的、无许可。",
+      "ar": "التطبيق مش بيحرق البورد ومش بيحط الصورة في الإنستولر: الفيرموير بتاع حد تاني، مقفول، ومن غير ترخيص.",
+      "es": "La aplicación no flashea la placa ni pone la imagen en el instalador: el firmware es ajeno, cerrado y sin licencia.",
+      "pt": "A aplicação não grava a placa nem põe a imagem no instalador: o firmware é de outro, fechado e sem licença.",
+      "vi": "Ứng dụng không nạp bo mạch và không đưa ảnh vào bộ cài: firmware là của người khác, đóng và không có giấy phép."
+    },
+    "Кабель: Y-кабель — телефон в разъём телефона, линии данных на Pico, питание от компьютера.": {
+      "ru": "Кабель: Y-кабель — телефон в разъём телефона, линии данных на Pico, питание от компьютера.",
+      "en": "Cable: a Y-cable - the phone on its own connector, the data lines to the Pico, power from the computer.",
+      "zh": "线缆：Y 型线——手机接手机端，数据线接 Pico，电源来自电脑。",
+      "ar": "الكابل: Y-كابل — الفون في طرفه، وخطوط الداتا على البيكو، والباور من الكمبيوتر.",
+      "es": "Cable: un cable en Y: el teléfono en su conector, las líneas de datos al Pico y la corriente del ordenador.",
+      "pt": "Cabo: um cabo em Y - o telefone no seu conector, as linhas de dados para o Pico e a corrente do computador.",
+      "vi": "Cáp: cáp chữ Y - điện thoại ở đầu của nó, đường dữ liệu vào Pico, nguồn từ máy tính."
+    },
+    "Светодиод — единственный ответ платы:": {
+      "ru": "Светодиод — единственный ответ платы:",
+      "en": "The LED is the only answer the board gives:",
+      "zh": "LED 是主板唯一的反馈：",
+      "ar": "الليد هو الرد الوحيد من البورد:",
+      "es": "El LED es la única respuesta de la placa:",
+      "pt": "O LED é a única resposta da placa:",
+      "vi": "Đèn LED là phản hồi duy nhất của bo mạch:"
+    },
+    "раз в секунду": {
+      "ru": "раз в секунду",
+      "en": "once a second",
+      "zh": "每秒一次",
+      "ar": "مرة في الثانية",
+      "es": "una vez por segundo",
+      "pt": "uma vez por segundo",
+      "vi": "mỗi giây một lần"
+    },
+    "часто": {
+      "ru": "часто",
+      "en": "fast",
+      "zh": "快速",
+      "ar": "بسرعة",
+      "es": "rápido",
+      "pt": "rápido",
+      "vi": "nhanh"
+    },
+    "полсекунды": {
+      "ru": "полсекунды",
+      "en": "half a second",
+      "zh": "半秒",
+      "ar": "نص ثانية",
+      "es": "medio segundo",
+      "pt": "meio segundo",
+      "vi": "nửa giây"
+    },
+    "двойная вспышка": {
+      "ru": "двойная вспышка",
+      "en": "a double blink",
+      "zh": "闪两下",
+      "ar": "وميضين",
+      "es": "doble destello",
+      "pt": "duplo flash",
+      "vi": "nháy đôi"
+    },
+    "работает": {
+      "ru": "работает",
+      "en": "working",
+      "zh": "工作中",
+      "ar": "بيشتغل",
+      "es": "trabajando",
+      "pt": "a trabalhar",
+      "vi": "đang chạy"
+    },
+    "готово": {
+      "ru": "готово",
+      "en": "done",
+      "zh": "完成",
+      "ar": "خلص",
+      "es": "hecho",
+      "pt": "feito",
+      "vi": "xong"
+    },
+    "на порту не DFU-устройство": {
+      "ru": "на порту не DFU-устройство",
+      "en": "what is plugged in is not a DFU device",
+      "zh": "接入的不是 DFU 设备",
+      "ar": "اللي متوصلش جهاز DFU",
+      "es": "lo conectado no es un dispositivo DFU",
+      "pt": "o que está ligado não é um dispositivo DFU",
+      "vi": "thứ được cắm không phải thiết bị DFU"
+    },
+    "Дальше: телефон в компьютер. Приложение читает серийный номер и ждёт PWND:[checkm8].": {
+      "ru": "Дальше: телефон в компьютер. Приложение читает серийный номер и ждёт PWND:[checkm8].",
+      "en": "Next: the phone into the computer. The app reads the serial number and waits for PWND:[checkm8].",
+      "zh": "接着：把手机接到电脑。程序读取序列号并等待 PWND:[checkm8]。",
+      "ar": "بعد كده: الفون في الكمبيوتر. التطبيق بيقرا السيريال ويستنى PWND:[checkm8].",
+      "es": "Después: el teléfono al ordenador. La aplicación lee el número de serie y espera PWND:[checkm8].",
+      "pt": "Depois: o telefone ao computador. A aplicação lê o número de série e espera PWND:[checkm8].",
+      "vi": "Tiếp theo: cắm điện thoại vào máy tính. Ứng dụng đọc số sê-ri và chờ PWND:[checkm8]."
+    },
+    "Подготовлено: прошейте плату и переведите телефон в DFU.": {
+      "ru": "Подготовлено: прошейте плату и переведите телефон в DFU.",
+      "en": "Prepared: flash the board and put the phone in DFU.",
+      "zh": "已就绪：刷写主板并把手机进入 DFU。",
+      "ar": "جاهز: احرق البورد وحوّل الفون لـDFU.",
+      "es": "Preparado: flashea la placa y pon el teléfono en DFU.",
+      "pt": "Preparado: grave a placa e ponha o telefone em DFU.",
+      "vi": "Đã chuẩn bị: nạp bo mạch và đưa điện thoại vào DFU."
+    },
+    "picom8 делает pwn только для A5: checkm8 заканчивается на A11.": {
+      "ru": "picom8 делает pwn только для A5: checkm8 заканчивается на A11.",
+      "en": "picom8 pwns A5 only: checkm8 ends at A11.",
+      "zh": "picom8 只对 A5 做 pwn：checkm8 到 A11 为止。",
+      "ar": "picom8 بيعمل pwn لـA5 بس: checkm8 بيقف عند A11.",
+      "es": "picom8 solo hace pwn en A5: checkm8 termina en A11.",
+      "pt": "picom8 só faz pwn em A5: o checkm8 acaba no A11.",
+      "vi": "picom8 chỉ pwn A5: checkm8 dừng ở A11."
+    },
+    "Не проверено на стенде: покрытие взято из чужого описания прошивки.": {
+      "ru": "Не проверено на стенде: покрытие взято из чужого описания прошивки.",
+      "en": "Not checked at the bench: the coverage comes from someone else's description of the firmware.",
+      "zh": "未在工作台验证：覆盖范围来自他人对固件的描述。",
+      "ar": "مش متجرب على الترابيزة: التغطية مأخوذة من وصف حد تاني للفيرموير.",
+      "es": "No comprobado en el banco: la cobertura viene de la descripción del firmware de otra persona.",
+      "pt": "Não verificado na bancada: a cobertura vem da descrição do firmware feita por outra pessoa.",
+      "vi": "Chưa kiểm chứng trên bàn thử: độ phủ lấy từ mô tả firmware của người khác."
+    },
+    "Скетч Arduino для A5, Pico с usbliter8, или Pico с picom8 — у него связи с компьютером нет, и приложение только показывает, что прошить и как. В телефон ничего не пишется.": {
+      "ru": "Скетч Arduino для A5, Pico с usbliter8, или Pico с picom8 — у него связи с компьютером нет, и приложение только показывает, что прошить и как. В телефон ничего не пишется.",
+      "en": "An Arduino running the A5 sketch, a Pico running usbliter8, or a Pico running picom8 - that one has no link to the computer, so the app only shows what to flash and how. Nothing is written to the phone.",
+      "zh": "A5 的 Arduino 草图、运行 usbliter8 的 Pico，或运行 picom8 的 Pico——后者与电脑没有连接，程序只说明刷什么和怎么做。不向手机写入任何内容。",
+      "ar": "سكتش Arduino لـA5، أو Pico بـusbliter8، أو Pico بـpicom8 — ده مالوش رابط مع الكمبيوتر، والتطبيق بس بيقول تحرق إيه وإزاي. ومفيش حاجة بتتكتب في الفون.",
+      "es": "Un Arduino con el sketch A5, un Pico con usbliter8 o un Pico con picom8: este último no tiene enlace con el ordenador, así que la aplicación solo dice qué flashear y cómo. No se escribe nada en el teléfono.",
+      "pt": "Um Arduino com o sketch A5, um Pico com usbliter8, ou um Pico com picom8 - este último não tem ligação ao computador, por isso a aplicação só diz o que gravar e como. Nada é escrito no telefone.",
+      "vi": "Arduino chạy sketch A5, Pico chạy usbliter8, hoặc Pico chạy picom8 - cái cuối không có kết nối với máy tính, nên ứng dụng chỉ nói cần nạp gì và thế nào. Không ghi gì vào điện thoại."
+    },
+    "Образ:": {
+      "ru": "Образ:",
+      "en": "Image:",
+      "zh": "镜像：",
+      "ar": "الصورة:",
+      "es": "Imagen:",
+      "pt": "Imagem:",
+      "vi": "Ảnh:"
+    },
+    "Образ берётся здесь:": {
+      "ru": "Образ берётся здесь:",
+      "en": "The image comes from here:",
+      "zh": "镜像来源：",
+      "ar": "الصورة من هنا:",
+      "es": "La imagen viene de aquí:",
+      "pt": "A imagem vem daqui:",
+      "vi": "Ảnh lấy từ đây:"
     }
   }
 }

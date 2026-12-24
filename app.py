@@ -47,6 +47,7 @@ import benchrecord
 import egyptreg
 import matrix_readings
 import arduino_a5
+import picom8
 import wallpaper
 import displayrecord
 import camerarecord
@@ -2168,8 +2169,9 @@ class Studio:
         elsewhere still appears and the failure comes when it is opened, with its own reason.
         """
         return {'ports': arduino_a5.ports(), 'models': arduino_a5.models(),
-                'boards': picoboard.boards(), 'chips': arduino_a5.chips(),
-                'chip': arduino_a5.DEFAULT_CHIP, 'baud': arduino_a5.BAUD}
+                'boards': picoboard.boards() + picom8.boards(), 'chips': arduino_a5.chips(),
+                'chip': arduino_a5.DEFAULT_CHIP, 'baud': arduino_a5.BAUD,
+                'picom8': picom8.info()}
 
     def arduino_start(self, port, model, board='arduino', chip='a5'):
         """Open the port and follow whichever rig is on it: the sketch, or a Pico running usbliter8.
@@ -2186,6 +2188,21 @@ class Studio:
         chosen = arduino_a5.chip(chip)
         pico = board != 'arduino'
         with self._lock:
+            if board == picom8.BOARD:
+                # This rig has no port to open: the firmware is the phone's USB host and the
+                # computer only powers it. Starting it means arming the steps and checking the two
+                # things the page can check - the chip and the model - not opening anything.
+                if not chosen['sketch']:
+                    return {'ok': False, 'error': self._tr(
+                        'picom8 делает pwn только для A5: checkm8 заканчивается на A11.')}
+                if model not in arduino_a5.BY_KEY:
+                    return {'ok': False, 'error': self._tr('Выберите модель телефона.')}
+                plan = picom8.plan(model)
+                self._arduino_stop = False
+                self._arduino = {'state': 'armed', 'board': picom8.BOARD, 'port': '',
+                                 'model': model, 'chip': chosen['key'], 'steps': [], 'log': [],
+                                 'verdict': '', 'sent': '', 'plan': plan}
+                return {'ok': True}
             if not port:
                 return {'ok': False, 'error': self._tr('Выберите COM-порт.')}
             if pico and board not in picoboard.BY_KEY:
@@ -2269,9 +2286,15 @@ class Studio:
                     'log': list(self._arduino['log'])}
 
     def arduino_cancel(self):
-        """Ask the run to stop. The port is closed by the worker, not here."""
+        """Ask the run to stop. The port is closed by the worker, not here.
+
+        An armed picom8 run has nothing running: stopping it just clears the steps, because the
+        board works on its own once it is flashed.
+        """
         with self._lock:
             self._arduino_stop = True
+            if self._arduino and self._arduino.get('state') == 'armed':
+                self._arduino = None
         return {'ok': True}
 
     # ---- Purple mode: the upload this program drives, and the pwn it never runs ----
