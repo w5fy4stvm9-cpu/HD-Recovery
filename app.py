@@ -3133,6 +3133,16 @@ class Studio:
                     'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
         return {'status': 'ok', 'items': nand.suggest(text, limit)}
 
+    def _root(self):
+        """The engine folder the device tools run from: what a device read is asked against.
+
+        syscfg_read and the pairing card both called this and nothing defined it, so both raised
+        AttributeError before they reached the phone - from 1.23.24, where the normal-mode read
+        first shipped, and on the pairing card since 1.23.38. It returns the same folder every
+        other device read in this file already uses.
+        """
+        return str(self._paths.get('engine') or '')
+
     def syscfg_read(self):
         """The SysCfg keys this program can read in normal mode, from the card's own call.
 
