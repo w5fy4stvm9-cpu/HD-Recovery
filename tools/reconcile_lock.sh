@@ -16,7 +16,9 @@
 # Versions are the only thing this file pins. Hashes are checked where they exist, in the release
 # manifest and its signature, and this script does not touch them.
 #
-# Usage: tools/reconcile_lock.sh <lock> <owners.sorted> [--write]
+# Usage: tools/reconcile_lock.sh <lock> <owners.sorted> [--write] [--report PATH]
+#   --report PATH: write "name old new" for every package the mirror moved, so the release notes
+#   can name what moved without anyone reading this log.
 #   exit 0: the payload matches the lock, or every difference was a newer version of a pinned
 #           package and (with --write) the lock now says so.
 #   exit 1: a hard failure, named on stderr and in the log.
@@ -25,7 +27,15 @@ set -euo pipefail
 lock=${1:?usage: reconcile_lock.sh <lock> <owners.sorted> [--write]}
 owners=${2:?usage: reconcile_lock.sh <lock> <owners.sorted> [--write]}
 write=no
-[ "${3:-}" = '--write' ] && write=yes
+report=''
+while [ $# -gt 2 ]; do
+  case "$3" in
+    --write) write=yes; shift ;;
+    --report) report=${4:-}; shift 2 ;;
+    *) shift ;;
+  esac
+done
+[ -n "$report" ] && : > "$report"
 
 if [ ! -s "$lock" ]; then
   echo "FAILED: $lock is missing or empty." >&2
@@ -77,6 +87,7 @@ while read -r name pinned; do
   if [ "$newest" = "$got" ]; then
     echo "the mirror serves $name $got where the lock pins $pinned: accepted and recorded."
     echo "$name $got" >> "$work/accepted"
+    [ -n "$report" ] && echo "$name $pinned $got" >> "$report"
   else
     echo "FAILED: $name goes backwards: the lock pins $pinned and the payload carries $got." >&2
     status=1

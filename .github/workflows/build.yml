@@ -213,6 +213,18 @@ jobs:
           python acceptance.py release
           if ($LASTEXITCODE -ne 0) { throw "an automatic acceptance check failed" }
 
+      # The engine build records the packages the mirror moved, and the notes name them: he reads
+      # the release notes when he downloads, and a dependency drift belongs on the record there.
+      # The artifact is absent when nothing moved, which is the normal case, so a missing one is
+      # not a failure.
+      - name: Take the note about the packages the mirror moved
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: hd-recovery-engine-lock
+          path: release
+
       - name: Publish the release
         if: github.ref == 'refs/heads/main' && steps.version.outputs.exists == 'false'
         shell: pwsh
@@ -303,6 +315,10 @@ jobs:
           # version's notes, which happened once and would have happened again.
           python release_notes.py '${{ steps.version.outputs.version }}' CHANGELOG.md release/notes.md
           if ($LASTEXITCODE -ne 0) { throw "the release notes could not be composed" }
+          # One line, only when the mirror moved a package this payload pins. A build where
+          # nothing moved gets no line: a sentence saying so in every release is noise.
+          python tools/lock_moved_line.py release/lock-moved.txt release/notes.md
+          if ($LASTEXITCODE -ne 0) { throw "the note about the moved packages could not be added" }
           # The release is created as a prerelease and made latest later in this same run,
           # by the step that follows the download-and-verify step. That order is the point:
           # a release missing its engine payload looks normal until a technician presses

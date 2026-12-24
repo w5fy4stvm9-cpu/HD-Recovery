@@ -192,7 +192,8 @@ jobs:
           # something is actually wrong: a pinned package the payload no longer carries, a
           # version that goes backwards, and a package that owns a shipped DLL without being
           # pinned. Hashes are not its business and stay where they are checked.
-          bash "$(cygpath -u "$GITHUB_WORKSPACE")/tools/reconcile_lock.sh" "$LOCK" "$ENGINE/owners.sorted" --write
+          bash "$(cygpath -u "$GITHUB_WORKSPACE")/tools/reconcile_lock.sh" "$LOCK" "$ENGINE/owners.sorted" \
+            --write --report "$ENGINE/lock-moved.txt"
           # The lock is the repository's record of what shipped, so a version the mirror moved is
           # written back in this same run. [skip ci] keeps that push from starting a second build
           # of the same commit: nothing about the app changed, only the note about a library.
@@ -332,3 +333,20 @@ jobs:
           name: ${{ inputs.artifact_name }}
           if-no-files-found: error
           path: release/HDRecovery-engine.zip
+
+      # What the mirror moved, for the release notes. It is a separate artifact on purpose: the
+      # payload archive must stay the same file two builds of one commit produce, and a note
+      # about the packages the build machine happened to serve is not part of it.
+      - name: Keep the note about the packages the mirror moved
+        shell: pwsh
+        run: |
+          $src = Join-Path $env:USERPROFILE 'hd-recovery-engine\lock-moved.txt'
+          $dst = 'release/lock-moved.txt'
+          if (Test-Path $src) { Copy-Item $src $dst } else { New-Item -ItemType File -Path $dst | Out-Null }
+          Get-Content $dst
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: ${{ inputs.artifact_name }}-lock
+          if-no-files-found: ignore
+          path: release/lock-moved.txt
