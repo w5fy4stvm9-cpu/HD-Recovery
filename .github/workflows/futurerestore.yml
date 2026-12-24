@@ -429,9 +429,30 @@ jobs:
           if (Test-Path $lic) { Copy-Item $lic out/licenses -Recurse } else { throw "no licence texts were collected from the chain: $lic does not exist" }
 
           # First with the build tree on PATH, so a failure here is the build and not the packaging.
-          $env:PATH = "C:\msys64\clang64\bin;$(Join-Path $chain 'prefix/bin');$env:PATH"
+          # The order is not cosmetic. The clang64 tree carries MSYS2's own libimobiledevice (1.3.0)
+          # and libirecovery under the same DLL names as the pinned builds, and neither can satisfy
+          # this binary: the package's libirecovery dropped irecv_init, which the idevicerestore at
+          # this pin calls, and 1.3.0's libimobiledevice has no reverse proxy. A packaged copy found
+          # first makes the exe start and die with 0xC0000139, entry point not found, which reads
+          # like a broken build and is not. The prefix goes first, and this checks that it did.
+          $prefixBin = Join-Path $chain 'prefix/bin'
+          $env:PATH = "$prefixBin;C:\msys64\clang64\bin;$env:PATH"
+          foreach ($pat in 'libimobiledevice-1.0*.dll','libirecovery*.dll') {
+            $hit = $null
+            foreach ($dir in ($env:PATH -split ';' | Where-Object { $_ -and (Test-Path $_) })) {
+              $found = Get-ChildItem -Path $dir -Filter $pat -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($found) { $hit = $found.FullName; break }
+            }
+            if (-not $hit) { throw "no $pat anywhere on PATH" }
+            if ($hit -notlike "$prefixBin*") { throw "$pat resolves to $hit, not the pinned build in $prefixBin" }
+            Write-Host "OK $pat resolves to $hit"
+          }
+          # The dependency list is written before anything runs. A failed start leaves no artifact,
+          # so without this the log would say only that the exe exited and not what it loaded.
+          & $bash -lc "ntldd -R out/futurerestore.exe 2>&1 | head -40" | Write-Host
           $first = & out/futurerestore.exe --help 2>&1 | Out-String
-          if ($LASTEXITCODE -ne 0) { throw "futurerestore.exe --help exited $LASTEXITCODE with the build tree on PATH: $first" }
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { throw ("futurerestore.exe --help exited {0} (0x{1:X8}) with the build tree on PATH: {2}" -f $code, $code, $first) }
           Write-Host "--- first lines of usage ---"; ($first -split "`n" | Select-Object -First 8) -join "`n"
 
           # Every DLL it resolves from the clang64 tree is copied beside it, and the list is kept:
