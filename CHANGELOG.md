@@ -1,3 +1,18 @@
+## 1.23.40 - December 24, 2026
+
+- If you pressed "Read from the phone" on the SysCfg page and got a line beginning
+  "Error: AttributeError" instead of values, this release is for you. That button has not been
+  able to read anything since 1.23.24: it stopped on a call to a method the program never
+  defined, before it reached the phone, and the card printed the raw exception in place of an
+  answer.
+- The Parts Card has had the same fault since 1.23.38, the release that added it, because it
+  reads through the same call.
+- This is the repair, not the new SysCfg work. No feature is added, no read or write changes
+  behaviour, and the backup, the write gate and the read-back are exactly as 1.23.39 had them.
+- What you see now is the card's own sentence in your language - a phone that is not connected,
+  locked or not trusted, or the drivers missing - in the place where the exception used to be.
+- Carries everything 1.23.39 carried.
+
 ## 1.23.39 - December 24, 2026
 
 - A second A5 option beside the Arduino page: a Pico running picom8. It is not driven by the app,
