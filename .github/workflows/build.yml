@@ -147,6 +147,15 @@ jobs:
       # version alone (a test fix, a doc, a CI change) therefore has nothing to
       # publish: the publish step skips and the run stays green, so a red run on
       # main always means a defect and never a version that was already released.
+      #
+      # The tag comes from this workflow, never from a hand: gh release create makes
+      # it when the publish step runs. Pushing the tag first - which is the natural
+      # thing to do if you think of the tag as part of the commit - makes this step
+      # find it, skip, and leave a GREEN run with NO release behind it. That happened
+      # once with 1.23.40. So: "tag already exists, so there is nothing to publish"
+      # is not a success to move on from. If you expected a release and see that line,
+      # nothing was published: delete the tag, dispatch this workflow on main, and
+      # watch the publish step, not the run's colour.
       - name: Which version is this, and has it been published?
         id: version
         shell: pwsh
@@ -167,6 +176,7 @@ jobs:
           $LASTEXITCODE = 0
           if ($found) {
             Write-Host "version ${version}, tag ${tag} already exists, so there is nothing to publish. Skipping."
+            Write-Host "NOTE: this run publishes nothing. A green run here does not mean a release exists."
             "exists=true" >> $env:GITHUB_OUTPUT
           } else {
             Write-Host "version ${version}, tag ${tag} is free, so this run publishes."
