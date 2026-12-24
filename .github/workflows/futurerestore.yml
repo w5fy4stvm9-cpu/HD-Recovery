@@ -44,6 +44,46 @@ jobs:
           Write-Host "futurerestore pin: $repo @ $commit"
           $deps | ForEach-Object { Write-Host $_ }
 
+      - name: Install the clang64 toolchain and prove which compilers it is
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $env:MSYSTEM = 'CLANG64'
+          & $bash -lc @'
+          set -uo pipefail
+          # The first attempt installed MSYS packages - clang, make, cmake, pkgconf - and autotools
+          # then found the Cygwin gcc in /usr/bin and linked a Cygwin libstdc++ into a Windows
+          # program. The mingw-w64-clang packages are what this build needs, and /clang64/bin has
+          # to come first so nothing can fall back. autoconf and automake stay MSYS packages on
+          # purpose: they are shell scripts that generate configure, not compilers.
+          pacman -Sy --noconfirm --needed --quiet \
+            mingw-w64-clang-x86_64-clang mingw-w64-clang-x86_64-gcc \
+            mingw-w64-clang-x86_64-cmake mingw-w64-clang-x86_64-pkgconf \
+            mingw-w64-clang-x86_64-binutils mingw-w64-clang-x86_64-libtool \
+            make autoconf automake-wrapper libtool git > /tmp/toolchain.log 2>&1 || {
+              echo "FAILED: pacman could not install the toolchain"; tail -30 /tmp/toolchain.log; exit 1; }
+          export PATH="/clang64/bin:$PATH"
+          gcc_bin=$(command -v gcc || true)
+          gxx_bin=$(command -v g++ || true)
+          [ -n "$gcc_bin" ] || { echo "FAILED: no gcc on PATH after installing the clang64 toolchain"; exit 1; }
+          [ -n "$gxx_bin" ] || { echo "FAILED: no g++ on PATH after installing the clang64 toolchain"; exit 1; }
+          case "$gcc_bin" in /clang64/bin/*) ;; *) echo "FAILED: gcc resolves to $gcc_bin, not the clang64 tree"; exit 1 ;; esac
+          case "$gxx_bin" in /clang64/bin/*) ;; *) echo "FAILED: g++ resolves to $gxx_bin, not the clang64 tree"; exit 1 ;; esac
+          gcc_target=$("$gcc_bin" -dumpmachine)
+          gxx_target=$("$gxx_bin" -dumpmachine)
+          echo "gcc: $gcc_bin"
+          echo "g++: $gxx_bin"
+          echo "gcc target: $gcc_target"
+          echo "g++ target: $gxx_target"
+          case "$gcc_target" in *mingw32*) ;; *) echo "FAILED: gcc targets $gcc_target, not mingw32"; exit 1 ;; esac
+          case "$gxx_target" in *mingw32*) ;; *) echo "FAILED: g++ targets $gxx_target, not mingw32"; exit 1 ;; esac
+          echo "OK: both compilers are the clang64 mingw ones"
+          echo "--- what is now on the clang64 path:"
+          for t in make cmake pkg-config libtoolize autoconf automake; do printf '%-12s %s\n' "$t" "$(command -v $t || echo missing)"; done
+          '@
+          if ($LASTEXITCODE -ne 0) { throw "the toolchain check failed with $LASTEXITCODE" }
+
       - name: Build the chain from source, in order, stopping at the first one that did not install
         shell: pwsh
         run: |
@@ -55,10 +95,12 @@ jobs:
           & $bash -lc @'
           set -uo pipefail
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
+          export PATH="/clang64/bin:$PATH"
+          export CC="$(command -v gcc)" CXX="$(command -v g++)"
+          echo "building with CC=$CC CXX=$CXX"
           root="$HOME/frs-chain"
           prefix="$root/prefix"
           mkdir -p "$root" "$prefix/lib/pkgconfig" "$prefix/include"
-          pacman -Sy --noconfirm --needed --quiet base-devel git make cmake clang pkgconf autoconf automake-wrapper libtool >/dev/null 2>&1 || true
           for p in libplist libimobiledevice libirecovery libusbmuxd libimobiledevice-glue libusb curl openssl zlib bzip2 xz libzip; do
             if pacman -S --noconfirm --needed --quiet "mingw-w64-clang-x86_64-$p" >/dev/null 2>&1; then echo "present $p"; else echo "MISSING $p"; fi
           done
@@ -102,7 +144,7 @@ jobs:
           build_autotools() {
             name="$1"
             cd "$root/$name" || return 1
-            ./autogen.sh --prefix="$(cygpath -m "$prefix")" > "$root/$name-autogen.log" 2>&1 || {
+            ./autogen.sh --host=x86_64-w64-mingw32 --prefix="$(cygpath -m "$prefix")" > "$root/$name-autogen.log" 2>&1 || {
               echo "FAILED: $name autogen"; tail -25 "$root/$name-autogen.log"; return 1; }
             make -j4 > "$root/$name-make.log" 2>&1 || {
               echo "FAILED: $name make"; grep -i -m 20 "error" "$root/$name-make.log"; return 1; }
@@ -202,7 +244,8 @@ jobs:
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
           prefix="$HOME/frs-chain/prefix"
           export PKG_CONFIG_PATH="$(cygpath -m "$prefix/lib/pkgconfig")"
-          export PATH="$prefix/bin:$PATH"
+          export PATH="/clang64/bin:$prefix/bin:$PATH"
+          export CC="$(command -v gcc)" CXX="$(command -v g++)"
           export CMAKE_PREFIX_PATH="$(cygpath -m "$prefix")"
           cd "$repo/frs" || { echo "FAILED: cannot enter the futurerestore tree"; exit 1; }
           mkdir -p build && cd build || exit 1
@@ -220,7 +263,7 @@ jobs:
           '@
           if ($LASTEXITCODE -ne 0) { throw "the build failed with $LASTEXITCODE" }
 
-      - name: Run it, list the DLLs it resolves, and hash it
+      - name: Run it, stage the DLLs it really needs, run it again with no MSYS2, and hash it
         shell: pwsh
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
@@ -231,24 +274,40 @@ jobs:
           Copy-Item $exe.FullName out/futurerestore.exe
           Copy-Item frs/LICENSE out/futurerestore-LICENSE.txt
           Copy-Item engine/futurerestore-WRITTEN-OFFER.txt out/futurerestore-WRITTEN-OFFER.txt
-          # Every library linked into the exe carries its own licence text beside it.
           $lic = Join-Path $HOME 'frs-chain/prefix/licenses'
           if (Test-Path $lic) { Copy-Item $lic out/licenses -Recurse } else { throw "no licence texts were collected from the chain" }
-          # The tool has to start and print its usage with no MSYS2 on the path, or the payload
-          # would ship something the technician cannot run. Only the chain prefix is added.
-          $env:PATH = "$HOME\frs-chain\prefix\bin;$env:PATH"
-          $help = & out/futurerestore.exe --help 2>&1 | Out-String
-          $code = $LASTEXITCODE
-          Set-Content -Path out/futurerestore-usage.txt -Value $help -Encoding utf8
-          if ($code -ne 0) { throw "futurerestore.exe --help exited $code" }
-          Write-Host "--- first lines of usage ---"; ($help -split "`n" | Select-Object -First 8) -join "`n"
+
+          # First with the build tree on PATH, so a failure here is the build and not the packaging.
+          $env:PATH = "C:\msys64\clang64\bin;$HOME\frs-chain\prefix\bin;$env:PATH"
+          $first = & out/futurerestore.exe --help 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0) { throw "futurerestore.exe --help exited $LASTEXITCODE with the build tree on PATH: $first" }
+          Write-Host "--- first lines of usage ---"; ($first -split "`n" | Select-Object -First 8) -join "`n"
+
+          # Every DLL it resolves from the clang64 tree is copied beside it, and the list is kept:
+          # that is the payload's staging list, read from the binary rather than assumed.
           & $bash -lc @'
           set -uo pipefail
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
           cd "$repo" || exit 1
           ntldd -R out/futurerestore.exe > out/futurerestore-dlls.txt 2>&1 || true
           head -40 out/futurerestore-dlls.txt
+          staged=0
+          grep -o "/clang64/bin/[^ ]*\.dll" out/futurerestore-dlls.txt | sort -u | while read -r dll; do
+            cp "$dll" out/ && echo "staged $(basename "$dll")"
+          done
+          echo "--- staged beside the exe:"; ls out | tr '\n' ' '; echo
           '@
+
+          # Then with nothing from MSYS2 on the path: this is what the technician's machine looks
+          # like, and a tool that only starts with the build tree present is not shippable.
+          $clean = ($env:PATH -split ';' | Where-Object { $_ -and $_ -notmatch 'msys64' -and $_ -notmatch 'frs-chain' }) -join ';'
+          $env:PATH = $clean
+          $help = & out/futurerestore.exe --help 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Set-Content -Path out/futurerestore-usage.txt -Value $help -Encoding utf8
+          if ($code -ne 0) { throw "futurerestore.exe --help exited $code with no MSYS2 on the path; the staged DLLs are not enough: $help" }
+          Write-Host "--- it starts with no MSYS2 on the path"
+
           (Get-FileHash out/futurerestore.exe -Algorithm SHA256).Hash.ToLower() | Out-File -FilePath out/futurerestore.exe.sha256 -Encoding ascii
           Write-Host "sha256: $((Get-Content out/futurerestore.exe.sha256))"
 
