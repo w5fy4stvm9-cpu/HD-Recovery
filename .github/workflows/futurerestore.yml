@@ -379,6 +379,15 @@ jobs:
             "$(cygpath -m "$prefix")"/*) echo "OK libimobiledevice resolves to the pinned build in this prefix" ;;
             *) echo "FAILED: libimobiledevice resolves to $imd_pc, which is not the pinned build in this prefix"; exit 1 ;;
           esac
+          # Same proof for libirecovery, which is deliberately older than the package: the
+          # idevicerestore at this futurerestore pin calls irecv_init, and the package dropped it.
+          irc_ver=$(pkg-config --modversion libirecovery-1.0) || { echo "FAILED: pkg-config cannot see libirecovery-1.0"; exit 1; }
+          irc_pc=$(pkg-config --variable=pcfiledir libirecovery-1.0)
+          echo "libirecovery for this build: version $irc_ver, pkg-config file in $irc_pc"
+          case "$irc_pc" in
+            "$(cygpath -m "$prefix")"/*) echo "OK libirecovery resolves to the pinned build in this prefix" ;;
+            *) echo "FAILED: libirecovery resolves to $irc_pc, which is not the pinned build in this prefix"; exit 1 ;;
+          esac
           cd "$repo/frs" || { echo "FAILED: cannot enter the futurerestore tree"; exit 1; }
           mkdir -p build && cd build || exit 1
           # The policy minimum is inert for a project that asks for 3.5 or newer, and it is what
@@ -450,6 +459,15 @@ jobs:
               echo "FAILED: the libimobiledevice staged beside the exe is not the pinned build from this prefix"; exit 1
             fi
           fi
+          # libirecovery the same way: an older library than the package, so the name proves nothing.
+          for dll in out/libirecovery-*.dll; do
+            [ -f "$dll" ] || continue
+            if cmp -s "$dll" "$prefix/bin/$(basename "$dll")"; then
+              echo "OK $(basename "$dll") staged is byte-identical to the pinned build in the prefix"
+            else
+              echo "FAILED: $(basename "$dll") staged beside the exe is not the pinned build from this prefix"; exit 1
+            fi
+          done
           '@
 
           # Then with nothing from MSYS2 on the path: this is what the technician's machine looks
