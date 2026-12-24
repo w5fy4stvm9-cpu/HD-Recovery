@@ -429,12 +429,11 @@ jobs:
           if (Test-Path $lic) { Copy-Item $lic out/licenses -Recurse } else { throw "no licence texts were collected from the chain: $lic does not exist" }
 
           # First with the build tree on PATH, so a failure here is the build and not the packaging.
-          # The order is not cosmetic. The clang64 tree carries MSYS2's own libimobiledevice (1.3.0)
-          # and libirecovery under the same DLL names as the pinned builds, and neither can satisfy
-          # this binary: the package's libirecovery dropped irecv_init, which the idevicerestore at
-          # this pin calls, and 1.3.0's libimobiledevice has no reverse proxy. A packaged copy found
-          # first makes the exe start and die with 0xC0000139, entry point not found, which reads
-          # like a broken build and is not. The prefix goes first, and this checks that it did.
+          # The order is load bearing and this is measured, not assumed: with clang64/bin ahead of
+          # the prefix this same exe died at startup with 0xC0000139, entry point not found, and
+          # with the prefix ahead of it it prints its usage. The clang64 tree carries MSYS2's own
+          # copies of parts of this chain, so a DLL from there can be loaded in place of the one
+          # this build produced. The prefix goes first, and the next lines prove that it did.
           $prefixBin = Join-Path $chain 'prefix/bin'
           $env:PATH = "$prefixBin;C:\msys64\clang64\bin;$env:PATH"
           foreach ($pat in 'libimobiledevice-1.0*.dll','libirecovery*.dll') {
@@ -447,6 +446,12 @@ jobs:
             if ($hit -notlike "$prefixBin*") { throw "$pat resolves to $hit, not the pinned build in $prefixBin" }
             Write-Host "OK $pat resolves to $hit"
           }
+          # ntldd ships in the msys repo, not in clang64, and nothing has installed it. It is the
+          # only thing here that resolves the exe's imports recursively, so install it and prove it
+          # arrived rather than meeting "command not found" in the middle of the step.
+          $ntldd = & $bash -lc "pacman -S --noconfirm --needed --quiet ntldd > /dev/null 2>&1; command -v ntldd"
+          if (-not $ntldd) { throw "ntldd could not be installed, so the dependency list cannot be read" }
+          Write-Host "ntldd: $ntldd"
           # The dependency list is written before anything runs. A failed start leaves no artifact,
           # so without this the log would say only that the exe exited and not what it loaded.
           & $bash -lc "ntldd -R out/futurerestore.exe 2>&1 | head -40" | Write-Host
@@ -462,13 +467,23 @@ jobs:
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
           prefix="$HOME/frs-chain/prefix"
           cd "$repo" || exit 1
+          command -v ntldd > /dev/null || { echo "FAILED: ntldd is not on PATH"; exit 1; }
           ntldd -R out/futurerestore.exe > out/futurerestore-dlls.txt 2>&1 || true
           head -40 out/futurerestore-dlls.txt
+          # A dependency ntldd could not resolve is a payload that cannot ship, and it is cheaper
+          # to say so here than to decode a loader error code later.
+          if grep -qi "not found" out/futurerestore-dlls.txt; then
+            echo "FAILED: ntldd could not resolve every dependency:"
+            grep -i "not found" out/futurerestore-dlls.txt
+            exit 1
+          fi
           # Every DLL it resolves from the clang64 tree or from our own prefix is copied beside it.
           # The prefix matters as much as the tree: libtatsu, libgeneral, libimobiledevice and the
           # rest are built here, and a payload that only runs with the build tree on PATH is not
-          # shippable. ntldd prints either style of path, so both are matched.
-          tr ' ' '\n' < out/futurerestore-dlls.txt | sed 's|\\|/|g' | grep -E '\.dll$' | sort -u | while read -r dll; do
+          # shippable. ntldd prints Windows paths, and cygpath converts them without any sed
+          # escaping to get wrong.
+          grep -oE "[A-Za-z]:[^ ]*[.]dll" out/futurerestore-dlls.txt | sort -u | while read -r win; do
+            dll=$(cygpath -u "$win")
             [ -f "$dll" ] || continue
             case "$dll" in
               */clang64/bin/*|*/frs-chain/prefix/bin/*) cp "$dll" out/ && echo "staged $(basename "$dll")" ;;
@@ -479,12 +494,18 @@ jobs:
           # The two libimobiledevice builds carry the same DLL name, so the name proves nothing.
           # What proves it is the bytes: the one staged beside the exe has to be the one this
           # build produced, or the exe is running the packaged 1.3.0 and the payload is wrong.
+          # The name is read from the prefix rather than written here: this build produces
+          # libimobiledevice-1.0.dll while the MSYS2 package ships libimobiledevice-1.0-0.dll, so a
+          # hardcoded name would either miss the file or check the wrong one.
           if grep -qi "libimobiledevice" out/futurerestore-dlls.txt; then
-            [ -f out/libimobiledevice-1.0-0.dll ] || { echo "FAILED: the exe resolves libimobiledevice but no such DLL was staged beside it"; exit 1; }
-            if cmp -s out/libimobiledevice-1.0-0.dll "$prefix/bin/libimobiledevice-1.0-0.dll"; then
-              echo "OK libimobiledevice staged is byte-identical to the pinned build in the prefix"
+            imd=$(ls out/libimobiledevice-1.0*.dll 2>/dev/null | head -1)
+            imd_src=$(ls "$prefix"/bin/libimobiledevice-1.0*.dll 2>/dev/null | head -1)
+            [ -n "$imd" ] || { echo "FAILED: the exe resolves libimobiledevice but no such DLL was staged beside it"; exit 1; }
+            [ -n "$imd_src" ] || { echo "FAILED: no libimobiledevice DLL in the prefix to compare against"; exit 1; }
+            if cmp -s "$imd" "$imd_src"; then
+              echo "OK $(basename "$imd") staged is byte-identical to the pinned build in the prefix"
             else
-              echo "FAILED: the libimobiledevice staged beside the exe is not the pinned build from this prefix"; exit 1
+              echo "FAILED: $(basename "$imd") staged beside the exe is not the pinned build from this prefix"; exit 1
             fi
           fi
           # libirecovery the same way: an older library than the package, so the name proves nothing.
