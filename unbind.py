@@ -113,6 +113,65 @@ def parse_print(text):
     return {'values': values, 'other': other, 'lines': len((text or '').splitlines())}
 
 
+# A console answer ends at the prompt it prints before each command. A reply that stops
+# mid-line was cut off, whatever the reason, and that is reported as a cut-off answer rather
+# than as a short list of keys that looks like the whole truth.
+PROMPT_TAIL = re.compile(r'>\s*$')
+
+# What a read can come back as. Each state says something different about the same silence.
+READ_STATES = ('ok', 'short', 'garbled', 'timeout')
+
+
+def read_result(text, sent=READ_COMMAND):
+    """What a console answer to `syscfg print` amounts to, with the evidence beside it.
+
+      ok       keys parsed, and the answer ended cleanly - at the prompt or at a line end
+      short    keys parsed, but the answer stopped mid-line: it was cut off, not complete
+      garbled  bytes came back and none of them parsed as a key
+      timeout  nothing came back at all
+
+    The command that was sent, the byte and line counts, whether the console returned to its
+    prompt, and the reply itself travel with the state, so the page shows what was sent and
+    what came back instead of a bare count. An empty answer is a timeout, never an empty list
+    of keys.
+    """
+    text = text or ''
+    parsed = parse_print(text)
+    values = parsed['values']
+    lines = [line for line in text.splitlines() if line.strip()]
+    prompt = bool(lines and PROMPT_TAIL.search(lines[-1]))
+    ended = text.endswith('\n') or prompt
+    if not text:
+        status, reason = 'timeout', 'no-answer'
+    elif not values:
+        status, reason = 'garbled', 'no-keys'
+    elif not ended:
+        status, reason = 'short', 'cut-off'
+    else:
+        status, reason = 'ok', ''
+    known = [row['key'] for row in map_keys()]
+    return {'status': status, 'reason': reason, 'sent': sent, 'mode': 'console',
+            'bytes': len(text.encode('utf-8')), 'lines': parsed['lines'],
+            'prompt': prompt, 'keys': len(values), 'values': values,
+            'missing': [key for key in known if key not in values],
+            'other': parsed['other'][:5], 'raw': text[:4000]}
+
+
+def read(port):
+    """Run `syscfg print` through the console and return the result above.
+
+    `port` is the console object the pairing card holds open; its `send` writes one line and
+    returns whatever the console printed until it went quiet. Nothing is retried here: a
+    console that said nothing is reported as having said nothing.
+    """
+    if port is None:
+        return {'status': 'no-channel', 'reason': 'no-console', 'sent': READ_COMMAND,
+                'mode': 'console', 'bytes': 0, 'lines': 0, 'prompt': False, 'keys': 0,
+                'values': {}, 'missing': [row['key'] for row in map_keys()],
+                'other': [], 'raw': ''}
+    return read_result(port.send(READ_COMMAND) or '')
+
+
 # The map's field names are the file's own English words for each part. The page shows the part
 # in the language on screen, using the names the rest of the program already uses for it.
 FIELD_KEYS = {

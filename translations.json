@@ -25307,6 +25307,78 @@
       "es": "La imagen viene de aquí:",
       "pt": "A imagem vem daqui:",
       "vi": "Ảnh lấy từ đây:"
+    },
+    "Ответ консоли полный: {keys} ключей, {bytes} байт, {lines} строк.": {
+      "ru": "Ответ консоли полный: {keys} ключей, {bytes} байт, {lines} строк.",
+      "en": "The console's answer is complete: {keys} keys, {bytes} bytes, {lines} lines.",
+      "zh": "控制台的回答完整：{keys} 个键，{bytes} 字节，{lines} 行。",
+      "ar": "جواب الطرفية كامل: {keys} مفتاحًا، {bytes} بايت، {lines} سطرًا.",
+      "es": "La respuesta de la consola está completa: {keys} claves, {bytes} bytes, {lines} líneas.",
+      "pt": "A resposta do console está completa: {keys} chaves, {bytes} bytes, {lines} linhas.",
+      "vi": "Câu trả lời của console đầy đủ: {keys} khóa, {bytes} byte, {lines} dòng."
+    },
+    "Ответ оборвался на середине строки: {keys} ключей, {bytes} байт. Это не весь список.": {
+      "ru": "Ответ оборвался на середине строки: {keys} ключей, {bytes} байт. Это не весь список.",
+      "en": "The answer stopped mid-line: {keys} keys, {bytes} bytes. That is not the whole list.",
+      "zh": "回答在一行中间中断：{keys} 个键，{bytes} 字节。这不是完整列表。",
+      "ar": "انقطع الجواب في منتصف سطر: {keys} مفتاحًا، {bytes} بايت. هذه ليست القائمة كاملة.",
+      "es": "La respuesta se cortó a mitad de línea: {keys} claves, {bytes} bytes. No es la lista completa.",
+      "pt": "A resposta foi cortada no meio de uma linha: {keys} chaves, {bytes} bytes. Não é a lista completa.",
+      "vi": "Câu trả lời đứt giữa dòng: {keys} khóa, {bytes} byte. Đây không phải danh sách đầy đủ."
+    },
+    "Ответ пришёл, но ни одна строка не разобрана как ключ: {bytes} байт.": {
+      "ru": "Ответ пришёл, но ни одна строка не разобрана как ключ: {bytes} байт.",
+      "en": "An answer came back, but no line in it parsed as a key: {bytes} bytes.",
+      "zh": "收到了回答，但没有任何一行能解析为键：{bytes} 字节。",
+      "ar": "وصل جواب، لكن لم تُقرأ أي سطر فيه كمفتاح: {bytes} بايت.",
+      "es": "Llegó una respuesta, pero ninguna línea se pudo leer como clave: {bytes} bytes.",
+      "pt": "Chegou uma resposta, mas nenhuma linha foi lida como chave: {bytes} bytes.",
+      "vi": "Có trả lời, nhưng không dòng nào đọc được thành khóa: {bytes} byte."
+    },
+    "Консоль ничего не ответила: чтение остановлено по таймауту.": {
+      "ru": "Консоль ничего не ответила: чтение остановлено по таймауту.",
+      "en": "The console said nothing: the read stopped on a timeout.",
+      "zh": "控制台没有回答：读取因超时停止。",
+      "ar": "لم تُجب الطرفية بشيء: توقف القراءة بمهلة.",
+      "es": "La consola no dijo nada: la lectura se detuvo por tiempo de espera.",
+      "pt": "O console não respondeu nada: a leitura parou por tempo esgotado.",
+      "vi": "Console không trả lời gì: lần đọc dừng do hết thời gian chờ."
+    },
+    "Консоль не открыта, поэтому через неё ничего не читалось.": {
+      "ru": "Консоль не открыта, поэтому через неё ничего не читалось.",
+      "en": "The console is not open, so nothing was read through it.",
+      "zh": "控制台未打开，因此没有通过它读取任何内容。",
+      "ar": "الطرفية غير مفتوحة، لذلك لم يُقرأ منها شيء.",
+      "es": "La consola no está abierta, así que no se leyó nada a través de ella.",
+      "pt": "O console não está aberto, então nada foi lido por ele.",
+      "vi": "Console chưa mở nên không đọc được gì qua đó."
+    },
+    "Обычный режим: {keys} ключей из lockdown. Остальные в этом режиме недоступны.": {
+      "ru": "Обычный режим: {keys} ключей из lockdown. Остальные в этом режиме недоступны.",
+      "en": "Normal mode: {keys} keys over lockdown. The rest are out of reach in this mode.",
+      "zh": "普通模式：通过 lockdown 读取 {keys} 个键。其余在此模式下无法读取。",
+      "ar": "الوضع العادي: {keys} مفتاحًا عبر lockdown. والباقي غير متاح في هذا الوضع.",
+      "es": "Modo normal: {keys} claves por lockdown. El resto no está disponible en este modo.",
+      "pt": "Modo normal: {keys} chaves pelo lockdown. O resto não está disponível neste modo.",
+      "vi": "Chế độ thường: {keys} khóa qua lockdown. Phần còn lại không đọc được ở chế độ này."
+    },
+    "Ошибка чтения: {error}": {
+      "ru": "Ошибка чтения: {error}",
+      "en": "Read error: {error}",
+      "zh": "读取错误：{error}",
+      "ar": "خطأ في القراءة: {error}",
+      "es": "Error de lectura: {error}",
+      "pt": "Erro de leitura: {error}",
+      "vi": "Lỗi đọc: {error}"
+    },
+    "Отправлено в консоль: {command}.": {
+      "ru": "Отправлено в консоль: {command}.",
+      "en": "Sent to the console: {command}.",
+      "zh": "已发送到控制台：{command}.",
+      "ar": "أُرسل إلى الطرفية: {command}.",
+      "es": "Enviado a la consola: {command}.",
+      "pt": "Enviado ao console: {command}.",
+      "vi": "Đã gửi tới console: {command}."
     }
   }
 }

@@ -45,6 +45,54 @@ class Parse(unittest.TestCase):
         self.assertEqual(unbind.parse_print('')['values'], {})
 
 
+PROMPT_PRINT = PRINT + '> '
+# The same answer with the last line's newline missing: cut off mid-line, not a short list.
+CUT_PRINT = PRINT.rstrip('\n')
+
+
+class Read(unittest.TestCase):
+    def test_a_complete_answer_is_ok_with_its_evidence(self):
+        got = unbind.read_result(PROMPT_PRINT)
+        self.assertEqual(got['status'], 'ok')
+        self.assertEqual(got['sent'], 'syscfg print')
+        self.assertTrue(got['prompt'])
+        self.assertEqual(got['keys'], len(unbind.parse_print(PRINT)['values']))
+        self.assertEqual(got['bytes'], len(PROMPT_PRINT.encode('utf-8')))
+        self.assertEqual(got['values']['Batt'], 'F5D1234567890')
+
+    def test_an_answer_that_stops_mid_line_is_cut_off(self):
+        got = unbind.read_result(CUT_PRINT)
+        self.assertEqual(got['status'], 'short')
+        self.assertEqual(got['reason'], 'cut-off')
+        self.assertTrue(got['values'], 'the keys that did arrive are kept')
+
+    def test_bytes_that_parse_as_no_key_are_garbled(self):
+        got = unbind.read_result('boot: hello\nnothing here\n')
+        self.assertEqual(got['status'], 'garbled')
+        self.assertEqual(got['keys'], 0)
+        self.assertEqual(got['bytes'], len(b'boot: hello\nnothing here\n'))
+
+    def test_silence_is_a_timeout_and_says_which_keys_it_did_not_read(self):
+        got = unbind.read_result('')
+        self.assertEqual(got['status'], 'timeout')
+        self.assertEqual(got['reason'], 'no-answer')
+        self.assertEqual(got['bytes'], 0)
+        self.assertEqual(got['values'], {})
+        self.assertTrue(got['missing'])
+
+    def test_read_sends_the_print_command_and_returns_what_came_back(self):
+        port = FakePort([PROMPT_PRINT])
+        got = unbind.read(port)
+        self.assertEqual(port.sent, ['syscfg print'])
+        self.assertEqual(got['status'], 'ok')
+
+    def test_no_console_is_named_not_reported_as_an_empty_read(self):
+        got = unbind.read(None)
+        self.assertEqual(got['status'], 'no-channel')
+        self.assertEqual(got['values'], {})
+        self.assertTrue(got['missing'])
+
+
 class Rows(unittest.TestCase):
     def test_read_out_of_reach_and_missing_are_three_states(self):
         keys = [row['key'] for row in unbind.map_keys()]

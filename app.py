@@ -3133,6 +3133,15 @@ class Studio:
                     'reason': nand.MISSING_DATA, 'missing_path': str(nand.DATA)}
         return {'status': 'ok', 'items': nand.suggest(text, limit)}
 
+    def _root(self):
+        """The engine folder the device tools run from: what a device read is asked against.
+
+        Two methods called this and nothing defined it, so both the normal-mode read and the
+        pairing card raised AttributeError before they reached the phone. One definition, in
+        one place, returning the same folder every other device read in this file uses.
+        """
+        return str(self._paths.get('engine') or '')
+
     def syscfg_read(self):
         """The SysCfg keys this program can read in normal mode, from the card's own call.
 
@@ -3196,41 +3205,82 @@ class Studio:
     def _unbind_bench(self):
         return unbind.Bench(c.DATA / 'bench' / 'syscfg.json')
 
+    def syscfg_console_read(self):
+        """Ask the open Diags console for `syscfg print` and report what came back.
+
+        The app runs the command itself, so the read no longer waits for anyone to paste a
+        capture. What was sent, what came back, and what parsed out of it travel together: a
+        console that said nothing is a timeout, an answer that stopped mid-line is cut off, and
+        an answer nothing could be parsed from is garbled. None of the three is reported as an
+        empty list of keys.
+        """
+        state = self._unbind_state
+        console = state.get('console')
+        if console is None:
+            return unbind.read(None)
+        try:
+            answer = unbind.read(console)
+        except Exception as error:
+            return {'status': 'error', 'reason': str(error)[:200], 'sent': unbind.READ_COMMAND,
+                    'mode': 'console', 'bytes': 0, 'lines': 0, 'prompt': False, 'keys': 0,
+                    'values': {}, 'missing': [], 'other': [], 'raw': ''}
+        serial = str((answer.get('values') or {}).get('SrNm') or '').strip()
+        if serial and not state.get('serial'):
+            state['serial'] = serial
+        return answer
+
     def syscfg_pairing(self):
         """The component-pairing surface: every key, its code, what is paired, and what is not proven.
 
-        The read is the normal-mode read this page already had, six keys over lockdown, and the
-        other fourteen are reported as out of reach in this mode rather than as an empty cell.
-        Every read is stored in his own set, keyed by the serial, so the codes accumulate on this
-        machine and never leave it. The write control is offered only where a code for that model
-        is already in the set: a value this program cannot point at is a value it will not write.
+        The read is the console's own `syscfg print` whenever the console is open, because that
+        is the only read that reaches all twenty keys; without a console it falls back to the
+        normal-mode read over lockdown, six keys, and says so. The other fourteen are then
+        reported as out of reach in that mode rather than as an empty cell. Every read is stored
+        in his own set, keyed by the serial, so the codes accumulate on this machine and never
+        leave it. The write control is offered only where a code for that model is already in
+        the set: a value this program cannot point at is a value it will not write.
         """
         state = self._unbind_state
-        read = self.syscfg_read()
-        if read.get('status') != 'ok':
-            return read
+        if state.get('console') is not None:
+            mode = 'console'
+            read = self.syscfg_console_read()
+            values = read.get('values') or {}
+            out_of_reach = []
+            serial = str(values.get('SrNm') or '').strip()
+        else:
+            mode = 'normal'
+            read = self.syscfg_read()
+            if read.get('status') != 'ok':
+                return read
+            values = read.get('values') or {}
+            out_of_reach = read.get('unreachable') or []
+            serial = str(read.get('serial') or '').strip()
         root = self._root()
         try:
-            details = x.device_details(root)
+            details = x.device_details(root) if root else {'fields': {}}
         except Exception:
             details = {'fields': {}}
         fields = details.get('fields') or {}
-        serial = str(read.get('serial') or fields.get('serial') or '').strip()
+        serial = serial or str(fields.get('serial') or '').strip()
         model = str(fields.get('product') or '').strip()
         bench = self._unbind_bench()
-        if serial:
-            bench.remember(serial, model, read.get('values') or {})
+        if serial and values:
+            bench.remember(serial, model, values)
         state['serial'] = serial
         state['model'] = model
-        rows = unbind.rows(read.get('values') or {}, 'normal', read.get('unreachable') or [])
+        rows = unbind.rows(values, mode, out_of_reach)
         data = bench.data()
         for row in rows:
             row['candidates'] = (unbind.candidates(data, model, row['key'], row['code'])
                                  if row['writable'] else [])
         stats = bench.stats()
         backup = state.get('backup') or None
-        return {'status': 'ok', 'serial': serial, 'model': model, 'udid': read.get('udid') or '',
-                'mode': 'normal', 'rows': rows, 'bench': stats,
+        read_out = {key: value for key, value in read.items() if key != 'values'}
+        read_out.setdefault('keys', len(values))
+        return {'status': 'ok', 'serial': serial, 'model': model,
+                'udid': read.get('udid') or details.get('udid') or '',
+                'mode': mode, 'rows': rows, 'bench': stats,
+                'read': read_out,
                 'tested': bool(model) and model in (stats.get('tested') or []),
                 'console': {'open': state.get('console') is not None,
                             'port': state.get('port') or ''},
