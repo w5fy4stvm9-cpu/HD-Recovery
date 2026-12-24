@@ -1,14 +1,18 @@
-# futurerestore for the Windows payload, built from the pin in engine/futurerestore.lock.
+# futurerestore for the Windows payload, built from the pins in engine/futurerestore.lock.
 #
-# It is its own workflow because it cannot be built in the UCRT64 tree the engine uses: the
-# tihmstar-chain pieces futurerestore links (libgeneral, libinsn, lzfse, fragmentzip) are
-# published for clang64, and the 14 December spike proved a from-source Windows build works
-# there. That is a different MSYS2 environment from the payload's, so this job records the
-# exe's real DLL dependencies with ntldd and ships them beside it rather than assuming.
+# The first run of this job went red for a real reason: futurerestore's configure asks for
+# libtatsu and libfragmentzip by pkg-config name, and neither exists in MSYS2 at all. The rest of
+# the chain it asks for - libgeneral, libinsn, img3tool, img4tool, libpatchfinder, libipatcher -
+# is not in MSYS2 either, and lzfse is only there as a source tarball. So every one of them is
+# built from source at a pinned commit into one prefix, in dependency order, and the build stops
+# at the first library that did not install, naming it.
 #
-# It builds, runs the exe on the runner, and uploads it with its licence, notices and written
-# offer. It does not touch engine/payload.txt: a manifest line with no binary behind it makes
-# every install chase a missing tool.
+# It builds in the clang64 MSYS2 tree, which is where the 14 December spike proved a from-source
+# Windows build works, and which is not the UCRT64 tree the rest of the payload uses - so the job
+# records the exe's real DLL dependencies with ntldd instead of assuming they are the payload's.
+#
+# It does not touch engine/payload.txt: a manifest line with no binary behind it makes every
+# install chase a missing tool.
 name: futurerestore payload
 
 on:
@@ -26,16 +30,116 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
 
-      - name: Read the pin
+      - name: Read the pins
         shell: pwsh
         run: |
           $lock = Get-Content engine/futurerestore.lock
           $commit = ($lock | Where-Object { $_ -match '^commit ' }) -replace '^commit ',''
           $repo   = ($lock | Where-Object { $_ -match '^repository ' }) -replace '^repository ',''
+          $deps   = $lock | Where-Object { $_ -match '^dep ' }
           if (-not $commit -or -not $repo) { throw "engine/futurerestore.lock has no commit or repository line" }
+          if (-not $deps) { throw "engine/futurerestore.lock names no dependencies" }
           "FRS_REPO=$repo" | Out-File -FilePath $env:GITHUB_ENV -Append
           "FRS_COMMIT=$commit" | Out-File -FilePath $env:GITHUB_ENV -Append
-          Write-Host "pin $repo @ $commit"
+          Write-Host "futurerestore pin: $repo @ $commit"
+          $deps | ForEach-Object { Write-Host $_ }
+
+      - name: Build the chain from source, in order, stopping at the first one that did not install
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $env:MSYSTEM = 'CLANG64'
+          # Single-quoted here-string: PowerShell expands nothing inside it, so the bash below is
+          # exactly what runs. Paths are read from the environment inside bash.
+          & $bash -lc @'
+          set -uo pipefail
+          repo=$(cygpath -u "$GITHUB_WORKSPACE")
+          root="$HOME/frs-chain"
+          prefix="$root/prefix"
+          mkdir -p "$root" "$prefix/lib/pkgconfig" "$prefix/include"
+          pacman -Sy --noconfirm --needed --quiet base-devel git make cmake clang pkgconf autoconf automake-wrapper libtool >/dev/null 2>&1 || true
+          for p in libplist libimobiledevice libirecovery libusbmuxd libimobiledevice-glue libusb curl openssl zlib bzip2 xz libzip; do
+            if pacman -S --noconfirm --needed --quiet "mingw-w64-clang-x86_64-$p" >/dev/null 2>&1; then echo "present $p"; else echo "MISSING $p"; fi
+          done
+          export PKG_CONFIG_PATH="$(cygpath -m "$prefix/lib/pkgconfig")"
+          export PATH="$prefix/bin:$PATH"
+          export CFLAGS="-I$(cygpath -m "$prefix/include")"
+          export LDFLAGS="-L$(cygpath -m "$prefix/lib")"
+
+          # A project that publishes a .pc file must be findable by the next configure. One that
+          # publishes none - libtatsu, which tsschecker asks for by name - gets one written from
+          # the header and library it installed, and the log says so rather than hiding it.
+          verify() {
+            name="$1"; pc="$2"; ships="$3"; lib="${4:-}"
+            if [ "$pc" != "-" ] && [ "$ships" = "yes" ]; then
+              if pkg-config --exists "$pc"; then echo "OK pkg-config $pc $(pkg-config --modversion "$pc")"; return 0; fi
+              echo "FAILED: $name did not install a pkg-config file named $pc"
+              return 1
+            fi
+            if ls "$prefix/include/$name".h >/dev/null 2>&1 || ls "$prefix/include/$name"/*.h >/dev/null 2>&1; then
+              echo "OK headers for $name"
+            else
+              echo "FAILED: $name installed no headers under $prefix/include"; return 1
+            fi
+            if [ "$pc" = "-" ]; then return 0; fi
+            if ! ls "$prefix/lib/lib$lib"*.a "$prefix/lib/lib$lib"*.dll.a >/dev/null 2>&1; then
+              echo "FAILED: $name installed no lib$lib under $prefix/lib"; return 1
+            fi
+            ver=$(sed -n 's/^AC_INIT[^[]*\[[^]]*\][^[]*\[\([^]]*\)\].*/\1/p' "$root/$name/configure.ac" 2>/dev/null | head -1)
+            [ -n "$ver" ] || ver="0"
+            printf 'prefix=%s\nexec_prefix=${prefix}\nlibdir=${exec_prefix}/lib\nincludedir=${prefix}/include\nName: %s\nDescription: %s, built from source at a pinned commit\nVersion: %s\nLibs: -L${libdir} -l%s\nCflags: -I${includedir}\n' \
+              "$(cygpath -m "$prefix")" "$pc" "$name" "$ver" "$lib" > "$prefix/lib/pkgconfig/$pc.pc"
+            echo "GENERATED $pc.pc version $ver: the project publishes none and the next configure asks for it"
+            pkg-config --exists "$pc" || { echo "FAILED: the generated $pc.pc is not readable by pkg-config"; return 1; }
+            echo "OK pkg-config $pc $(pkg-config --modversion "$pc")"
+          }
+
+          build_autotools() {
+            name="$1"
+            cd "$root/$name" || return 1
+            ./autogen.sh --prefix="$(cygpath -m "$prefix")" > "$root/$name-autogen.log" 2>&1 || {
+              echo "FAILED: $name autogen"; tail -25 "$root/$name-autogen.log"; return 1; }
+            make -j4 > "$root/$name-make.log" 2>&1 || {
+              echo "FAILED: $name make"; grep -i -m 20 "error" "$root/$name-make.log"; return 1; }
+            make install > "$root/$name-install.log" 2>&1 || {
+              echo "FAILED: $name make install"; tail -20 "$root/$name-install.log"; return 1; }
+            echo "built $name"
+          }
+
+          # A here-string, not a pipe: a pipeline runs the loop in a subshell, and an exit inside
+          # it would end the subshell while the job went on to report success.
+          deps=$(grep '^dep ' "$repo/engine/futurerestore.lock")
+          [ -n "$deps" ] || { echo "FAILED: the lock names no dependencies"; exit 1; }
+          while read -r _ name url commit license build pc ships lib; do
+            [ -n "$name" ] || continue
+            echo "=== $name @ $commit ($license, $build) ==="
+            cd "$root" || exit 1
+            if [ ! -d "$name/.git" ]; then git clone --quiet "$url" "$name" || { echo "FAILED: clone $name"; exit 1; }; fi
+            cd "$name" || { echo "FAILED: enter $name"; exit 1; }
+            git checkout --quiet "$commit" || { echo "FAILED: $name has no commit $commit"; exit 1; }
+            head=$(git rev-parse HEAD)
+            if [ "$head" != "$commit" ]; then echo "FAILED: $name is at $head, not $commit"; exit 1; fi
+            echo "checked out $name at $head"
+            case "$build" in
+              autotools) build_autotools "$name" || exit 1 ;;
+              cmake)
+                mkdir -p build && cd build || exit 1
+                cmake .. -DCMAKE_INSTALL_PREFIX="$(cygpath -m "$prefix")" -DCMAKE_BUILD_TYPE=Release > "$root/$name-cmake.log" 2>&1 || {
+                  echo "FAILED: $name cmake"; tail -25 "$root/$name-cmake.log"; exit 1; }
+                make -j4 > "$root/$name-make.log" 2>&1 || {
+                  echo "FAILED: $name make"; grep -i -m 20 "error" "$root/$name-make.log"; exit 1; }
+                make install > "$root/$name-install.log" 2>&1 || {
+                  echo "FAILED: $name make install"; tail -20 "$root/$name-install.log"; exit 1; }
+                echo "built $name" ;;
+              *) echo "FAILED: $name has an unknown build type '$build'"; exit 1 ;;
+            esac
+            verify "$name" "$pc" "$ships" "$lib" || exit 1
+          done <<< "$deps"
+          echo "--- the whole chain is in $(cygpath -m "$prefix")"
+          ls "$prefix/lib/pkgconfig"
+          '@
+          if ($LASTEXITCODE -ne 0) { throw "the dependency chain failed with $LASTEXITCODE" }
 
       - name: Fetch futurerestore at the pin, with its submodules
         shell: pwsh
@@ -61,21 +165,35 @@ jobs:
           Set-Content -Path $p -Value $s.Replace($before, $after) -Encoding utf8
           Select-String -Path $p -Pattern 'PROJECT_C_FLAGS "' | ForEach-Object { $_.Line.Trim() }
 
-      - name: Build it in the clang64 tree
+      - name: Name every module the configure will ask for before it asks
         shell: pwsh
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
-          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
           $env:MSYSTEM = 'CLANG64'
-          # Single-quoted here-string: PowerShell expands nothing inside it, so the bash below
-          # is exactly what runs. The workspace path is read from the environment inside bash.
           & $bash -lc @'
           set -uo pipefail
-          pacman -Sy --noconfirm --needed --quiet clang cmake make pkgconf git >/dev/null 2>&1 || true
-          for p in libplist libimobiledevice libirecovery libusbmuxd libimobiledevice-glue libusb curl openssl zlib bzip2 xz; do
-            if pacman -S --noconfirm --needed --quiet "mingw-w64-clang-x86_64-$p" >/dev/null 2>&1; then echo "installed $p"; else echo "MISSING $p"; fi
+          prefix="$HOME/frs-chain/prefix"
+          export PKG_CONFIG_PATH="$(cygpath -m "$prefix/lib/pkgconfig")"
+          missing=0
+          for m in libzip zlib libcrypto libssl libplist-2.0 libimobiledevice-glue-1.0 libtatsu libimobiledevice-1.0 libirecovery-1.0 libusbmuxd-2.0 libgeneral libcurl libfragmentzip libimg3tool libimg4tool libinsn libpatchfinder libipatcher; do
+            if pkg-config --exists "$m"; then echo "OK $m $(pkg-config --modversion "$m")"; else echo "MISSING $m"; missing=$((missing+1)); fi
           done
+          if [ "$missing" -ne 0 ]; then echo "the configure would stop on $missing missing module(s)"; exit 1; fi
+          '@
+          if ($LASTEXITCODE -ne 0) { throw "the module check failed with $LASTEXITCODE" }
+
+      - name: Configure and build it
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'CLANG64'
+          & $bash -lc @'
+          set -uo pipefail
           repo=$(cygpath -u "$GITHUB_WORKSPACE")
+          prefix="$HOME/frs-chain/prefix"
+          export PKG_CONFIG_PATH="$(cygpath -m "$prefix/lib/pkgconfig")"
+          export PATH="$prefix/bin:$PATH"
+          export CMAKE_PREFIX_PATH="$(cygpath -m "$prefix")"
           cd "$repo/frs" || { echo "FAILED: cannot enter the futurerestore tree"; exit 1; }
           mkdir -p build && cd build || exit 1
           if cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release > /tmp/configure.log 2>&1; then
@@ -97,19 +215,19 @@ jobs:
         run: |
           $bash = 'C:\msys64\usr\bin\bash.exe'
           $env:MSYSTEM = 'CLANG64'
-          $repo = ($env:GITHUB_WORKSPACE -replace '\\','/')
           $exe = Get-ChildItem -Path frs/build -Recurse -Filter futurerestore.exe | Select-Object -First 1
           if (-not $exe) { throw "futurerestore.exe was not produced" }
           New-Item -ItemType Directory -Force -Path out | Out-Null
           Copy-Item $exe.FullName out/futurerestore.exe
           Copy-Item frs/LICENSE out/futurerestore-LICENSE.txt
           Copy-Item engine/futurerestore-WRITTEN-OFFER.txt out/futurerestore-WRITTEN-OFFER.txt
-          # The tool has to start and print its usage on a machine with no MSYS2 on the path, or
-          # the payload would ship something the technician cannot run.
-          $env:PATH = "C:\msys64\clang64\bin;$env:PATH"
+          # The tool has to start and print its usage with no MSYS2 on the path, or the payload
+          # would ship something the technician cannot run. Only the chain prefix is added.
+          $env:PATH = "$HOME\frs-chain\prefix\bin;$env:PATH"
           $help = & out/futurerestore.exe --help 2>&1 | Out-String
+          $code = $LASTEXITCODE
           Set-Content -Path out/futurerestore-usage.txt -Value $help -Encoding utf8
-          if ($LASTEXITCODE -ne 0) { throw "futurerestore.exe --help exited $LASTEXITCODE" }
+          if ($code -ne 0) { throw "futurerestore.exe --help exited $code" }
           Write-Host "--- first lines of usage ---"; ($help -split "`n" | Select-Object -First 8) -join "`n"
           & $bash -lc @'
           set -uo pipefail
