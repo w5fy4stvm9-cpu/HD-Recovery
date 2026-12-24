@@ -478,15 +478,22 @@ jobs:
           command -v ntldd > /dev/null || { echo "FAILED: ntldd is not on PATH"; exit 1; }
           ntldd -R out/futurerestore.exe > out/futurerestore-dlls.txt 2>&1 || true
           head -40 out/futurerestore-dlls.txt
-          # api-ms-win-* and ext-ms-win-* are API set stubs that the Windows loader resolves
-          # itself; ntldd can never find them as files and they are not a gap in the payload.
-          # Anything else unresolved is, and it is cheaper to say so here than to decode a loader
-          # error code later.
-          if grep -i "not found" out/futurerestore-dlls.txt | grep -vE "(api-ms-win|ext-ms-win)-" | grep -q .; then
-            echo "FAILED: ntldd could not resolve every dependency:"
-            grep -i "not found" out/futurerestore-dlls.txt | grep -vE "(api-ms-win|ext-ms-win)-"
-            exit 1
-          fi
+          # An unresolved dependency only matters if it is one we could have supplied. Most of
+          # what ntldd reports as missing is not missing at all: api-ms-win-*, ext-ms-win-*,
+          # ext-ms-onecore-*, wtdccm.dll, PdmUtilities.dll, HvsiFileTrust.dll and the rest are API
+          # set stubs and OS-internal libraries that the Windows loader resolves itself, and ntldd
+          # can never find them as files. So each unresolved name is looked for in the prefix and
+          # in the clang64 tree: if it is sitting there, the payload has a real gap and this fails
+          # with the path it should have come from. If it is nowhere, it is the operating system's.
+          ours=0
+          for name in $(awk '/=> not found/ { for (i = 1; i <= NF; i++) if ($i == "=>") print $(i - 1) }' out/futurerestore-dlls.txt | sort -u); do
+            found=$(ls "$prefix"/bin/"$name" "$prefix"/lib/"$name" /clang64/bin/"$name" 2>/dev/null | head -1)
+            if [ -n "$found" ]; then
+              echo "FAILED: $name was not resolved but exists at $found"
+              ours=$((ours + 1))
+            fi
+          done
+          if [ "$ours" -ne 0 ]; then exit 1; fi
           # Every DLL it resolves from the clang64 tree or from our own prefix is copied beside it.
           # The prefix matters as much as the tree: libtatsu, libgeneral, libimobiledevice and the
           # rest are built here, and a payload that only runs with the build tree on PATH is not
