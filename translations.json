@@ -25307,6 +25307,350 @@
       "es": "La imagen viene de aquí:",
       "pt": "A imagem vem daqui:",
       "vi": "Ảnh lấy từ đây:"
+    },
+    "Не распознано": {
+      "en": "Not recognised",
+      "zh": "未识别",
+      "ar": "غير معروف",
+      "es": "No reconocido",
+      "pt": "Não reconhecido",
+      "vi": "Không nhận dạng được"
+    },
+    "IMEI не прочитан с телефона: проверять нечего.": {
+      "en": "No IMEI was read from the phone: there is nothing to check.",
+      "zh": "未从手机读取到 IMEI：没有可查询的号码。",
+      "ar": "لم يُقرأ IMEI من الهاتف: لا يوجد ما يُفحص.",
+      "es": "No se leyó ningún IMEI del teléfono: no hay nada que consultar.",
+      "pt": "Nenhum IMEI foi lido do telefone: não há o que consultar.",
+      "vi": "Không đọc được IMEI từ điện thoại: không có gì để tra."
+    },
+    "Это не 15 цифр IMEI: служба такой номер не примет.": {
+      "en": "That is not 15 digits of an IMEI: the service will not accept it.",
+      "zh": "这不是 15 位的 IMEI：该服务不会接受。",
+      "ar": "هذه ليست 15 رقمًا من أرقام IMEI: الخدمة لن تقبل هذا الرقم.",
+      "es": "Eso no son 15 dígitos de IMEI: el servicio no lo aceptará.",
+      "pt": "Isso não são 15 dígitos de IMEI: o serviço não vai aceitar.",
+      "vi": "Đó không phải 15 chữ số IMEI: dịch vụ sẽ không nhận."
+    },
+    "Такой службы нет в настройках: проверять нечем.": {
+      "en": "No such service is configured: there is nothing to ask.",
+      "zh": "设置中没有这项服务：无法查询。",
+      "ar": "لا توجد هذه الخدمة في الإعدادات: لا يوجد ما يُستخدم للفحص.",
+      "es": "Ese servicio no está en la configuración: no hay con qué consultar.",
+      "pt": "Esse serviço não está na configuração: não há com o que consultar.",
+      "vi": "Không có dịch vụ này trong cài đặt: không có gì để tra."
+    },
+    "Служба не ответила: ни ответа, ни ошибки.": {
+      "en": "The service did not answer: no reply and no error.",
+      "zh": "该服务没有响应：既无回复也无错误。",
+      "ar": "الخدمة لم تُجب: لا رد ولا خطأ.",
+      "es": "El servicio no respondió: ni respuesta ni error.",
+      "pt": "O serviço não respondeu: nem resposta nem erro.",
+      "vi": "Dịch vụ không trả lời: không có phản hồi cũng không có lỗi."
+    },
+    "Служба не ответила: время вышло. Из стран, кроме Египта, она не отвечает вовсе.": {
+      "en": "The service did not answer: the time ran out. From any country but Egypt it does not answer at all.",
+      "zh": "该服务没有响应：等待超时。除埃及以外的国家，它完全不响应。",
+      "ar": "الخدمة لم تُجب: انتهى الوقت. من أي بلد غير مصر لا تُجيب إطلاقًا.",
+      "es": "El servicio no respondió: se agotó el tiempo. Desde cualquier país que no sea Egipto no responde en absoluto.",
+      "pt": "O serviço não respondeu: o tempo acabou. De qualquer país que não o Egito ele não responde de modo algum.",
+      "vi": "Dịch vụ không trả lời: đã hết thời gian chờ. Từ bất kỳ nước nào ngoài Ai Cập, dịch vụ hoàn toàn không trả lời."
+    },
+    "Служба отклонила номер как неверный.": {
+      "en": "The service rejected the number as invalid.",
+      "zh": "该服务认为号码无效并拒绝。",
+      "ar": "الخدمة رفضت الرقم باعتباره غير صحيح.",
+      "es": "El servicio rechazó el número por inválido.",
+      "pt": "O serviço recusou o número como inválido.",
+      "vi": "Dịch vụ từ chối số vì không hợp lệ."
+    },
+    "Служба не знает такой модели.": {
+      "en": "The service does not know that model.",
+      "zh": "该服务不认识这个型号。",
+      "ar": "الخدمة لا تعرف هذا الطراز.",
+      "es": "El servicio no conoce ese modelo.",
+      "pt": "O serviço não conhece esse modelo.",
+      "vi": "Dịch vụ không biết mẫu máy đó."
+    },
+    "Служба заблокировала это подключение.": {
+      "en": "The service has blocked this connection.",
+      "zh": "该服务已封锁此连接。",
+      "ar": "الخدمة حجبت هذا الاتصال.",
+      "es": "El servicio bloqueó esta conexión.",
+      "pt": "O serviço bloqueou esta ligação.",
+      "vi": "Dịch vụ đã chặn kết nối này."
+    },
+    "Служба ответила словом, которого программа не знает.": {
+      "en": "The service answered with a word this program does not know.",
+      "zh": "该服务回复了一个本程序不认识的词。",
+      "ar": "الخدمة ردّت بكلمة لا يعرفها البرنامج.",
+      "es": "El servicio respondió con una palabra que este programa no conoce.",
+      "pt": "O serviço respondeu com uma palavra que este programa não conhece.",
+      "vi": "Dịch vụ trả lời bằng một từ mà chương trình này không biết."
+    },
+    "Служба ответила не тем, что программа умеет читать.": {
+      "en": "The service answered with something this program cannot read.",
+      "zh": "该服务的回复不是本程序能读取的内容。",
+      "ar": "الخدمة ردّت بشيء لا يستطيع البرنامج قراءته.",
+      "es": "El servicio respondió con algo que este programa no sabe leer.",
+      "pt": "O serviço respondeu com algo que este programa não sabe ler.",
+      "vi": "Dịch vụ trả lời bằng thứ mà chương trình này không đọc được."
+    },
+    "В ответе службы нет ни одного поля, которое программа знает.": {
+      "en": "The answer carries no field this program knows.",
+      "zh": "该服务的回复中没有任何本程序认识的字段。",
+      "ar": "رد الخدمة لا يحمل أي حقل يعرفه البرنامج.",
+      "es": "La respuesta del servicio no trae ningún campo que este programa conozca.",
+      "pt": "A resposta do serviço não traz nenhum campo que este programa conheça.",
+      "vi": "Câu trả lời của dịch vụ không có trường nào mà chương trình này biết."
+    },
+    "Служба говорит, что попыток не осталось.": {
+      "en": "The service says no attempts are left.",
+      "zh": "该服务表示已无剩余次数。",
+      "ar": "الخدمة تقول إنه لم تبقَ محاولات.",
+      "es": "El servicio dice que no quedan intentos.",
+      "pt": "O serviço diz que não restam tentativas.",
+      "vi": "Dịch vụ nói rằng không còn lượt thử nào."
+    },
+    "Спрашиваю службу…": {
+      "en": "Asking the service…",
+      "zh": "正在向服务查询…",
+      "ar": "أسأل الخدمة…",
+      "es": "Consultando el servicio…",
+      "pt": "Consultando o serviço…",
+      "vi": "Đang hỏi dịch vụ…"
+    },
+    "Служба ответила.": {
+      "en": "The service answered.",
+      "zh": "该服务已回复。",
+      "ar": "الخدمة ردّت.",
+      "es": "El servicio respondió.",
+      "pt": "O serviço respondeu.",
+      "vi": "Dịch vụ đã trả lời."
+    },
+    "Этот ответ получен {at} и сохранён. Кнопка спрашивает службу заново.": {
+      "en": "This answer was received {at} and saved. The button asks the service again.",
+      "zh": "此回复获取于 {at} 并已保存。按钮会重新向服务查询。",
+      "ar": "هذا الرد وصل في {at} ومحفوظ. الزر يسأل الخدمة من جديد.",
+      "es": "Esta respuesta se recibió el {at} y quedó guardada. El botón vuelve a consultar el servicio.",
+      "pt": "Esta resposta foi recebida em {at} e guardada. O botão volta a consultar o serviço.",
+      "vi": "Câu trả lời này nhận được lúc {at} và đã lưu. Nút sẽ hỏi lại dịch vụ."
+    },
+    "Служба ещё не спрашивалась по этому номеру.": {
+      "en": "The service has not been asked about this number yet.",
+      "zh": "这个号码还没有向该服务查询过。",
+      "ar": "لم تُسأل الخدمة عن هذا الرقم بعد.",
+      "es": "Todavía no se ha consultado el servicio para este número.",
+      "pt": "O serviço ainda não foi consultado sobre este número.",
+      "vi": "Chưa hỏi dịch vụ về số này lần nào."
+    },
+    "Служба говорит, что попыток не осталось: кнопка больше не спрашивает.": {
+      "en": "The service says no attempts are left: the button no longer asks.",
+      "zh": "该服务表示已无剩余次数：按钮不再查询。",
+      "ar": "الخدمة تقول إنه لم تبقَ محاولات: الزر لم يعد يسأل.",
+      "es": "El servicio dice que no quedan intentos: el botón ya no consulta.",
+      "pt": "O serviço diz que não restam tentativas: o botão já não consulta.",
+      "vi": "Dịch vụ nói rằng không còn lượt thử: nút không còn hỏi nữa."
+    },
+    "Проверка ничего не стоит. Сумма в ответе — пошлина за регистрацию, которую служба называет для этого аппарата.": {
+      "en": "The check costs nothing. The amount in the answer is the registration fee the service quotes for this device.",
+      "zh": "查询本身不收费。回复中的金额是该服务为这台设备报出的注册费。",
+      "ar": "الفحص لا يكلّف شيئًا. المبلغ في الرد هو رسم التسجيل الذي تذكره الخدمة لهذا الجهاز.",
+      "es": "La consulta no cuesta nada. El importe de la respuesta es la tasa de registro que el servicio indica para este aparato.",
+      "pt": "A consulta não custa nada. O valor na resposta é a taxa de registo que o serviço indica para este aparelho.",
+      "vi": "Việc tra cứu không mất phí. Số tiền trong câu trả lời là lệ phí đăng ký mà dịch vụ nêu cho máy này."
+    },
+    "Ответ службы, а не документ для клиента.": {
+      "en": "The service's answer, not a document for the customer.",
+      "zh": "这是服务的回复，不是给客户的凭证。",
+      "ar": "رد الخدمة، وليس مستندًا للعميل.",
+      "es": "La respuesta del servicio, no un documento para el cliente.",
+      "pt": "A resposta do serviço, não um documento para o cliente.",
+      "vi": "Câu trả lời của dịch vụ, không phải giấy tờ cho khách."
+    },
+    "Служба проверки IMEI": {
+      "en": "IMEI check service",
+      "zh": "IMEI 查询服务",
+      "ar": "خدمة فحص IMEI",
+      "es": "Servicio de consulta de IMEI",
+      "pt": "Serviço de consulta de IMEI",
+      "vi": "Dịch vụ tra IMEI"
+    },
+    "Страны этой службы": {
+      "en": "Countries this service covers",
+      "zh": "该服务覆盖的国家",
+      "ar": "البلدان التي تغطيها هذه الخدمة",
+      "es": "Países que cubre este servicio",
+      "pt": "Países que este serviço cobre",
+      "vi": "Các nước dịch vụ này phủ"
+    },
+    "Ответ службы": {
+      "en": "The service's answer",
+      "zh": "服务的回复",
+      "ar": "رد الخدمة",
+      "es": "Respuesta del servicio",
+      "pt": "Resposta do serviço",
+      "vi": "Câu trả lời của dịch vụ"
+    },
+    "Слово службы": {
+      "en": "The service's own word",
+      "zh": "服务使用的词",
+      "ar": "كلمة الخدمة",
+      "es": "La palabra del servicio",
+      "pt": "A palavra do serviço",
+      "vi": "Từ của dịch vụ"
+    },
+    "Модель по ответу службы": {
+      "en": "Model, as the service answered",
+      "zh": "服务回复的型号",
+      "ar": "الطراز حسب رد الخدمة",
+      "es": "Modelo según la respuesta del servicio",
+      "pt": "Modelo segundo a resposta do serviço",
+      "vi": "Mẫu máy theo câu trả lời của dịch vụ"
+    },
+    "Состояние устройства по ответу службы": {
+      "en": "Device status, as the service answered",
+      "zh": "服务回复的设备状态",
+      "ar": "حالة الجهاز حسب رد الخدمة",
+      "es": "Estado del aparato según la respuesta del servicio",
+      "pt": "Estado do aparelho segundo a resposta do serviço",
+      "vi": "Trạng thái máy theo câu trả lời của dịch vụ"
+    },
+    "Сумма к оплате по ответу службы": {
+      "en": "Amount due, as the service answered",
+      "zh": "服务回复的应缴金额",
+      "ar": "المبلغ المستحق حسب رد الخدمة",
+      "es": "Importe a pagar según la respuesta del servicio",
+      "pt": "Valor a pagar segundo a resposta do serviço",
+      "vi": "Số tiền phải trả theo câu trả lời của dịch vụ"
+    },
+    "Осталось попыток": {
+      "en": "Attempts left",
+      "zh": "剩余次数",
+      "ar": "المحاولات المتبقية",
+      "es": "Intentos restantes",
+      "pt": "Tentativas restantes",
+      "vi": "Số lượt còn lại"
+    },
+    "Ответ получен": {
+      "en": "Answer received",
+      "zh": "回复获取时间",
+      "ar": "وقت وصول الرد",
+      "es": "Respuesta recibida",
+      "pt": "Resposta recebida",
+      "vi": "Thời điểm nhận trả lời"
+    },
+    "Ответ службы {service} от {at}. Это не документ для клиента.": {
+      "en": "The answer of {service} from {at}. It is not a document for the customer.",
+      "zh": "{service} 在 {at} 的回复。这不是给客户的凭证。",
+      "ar": "رد {service} بتاريخ {at}. هذا ليس مستندًا للعميل.",
+      "es": "La respuesta de {service} del {at}. No es un documento para el cliente.",
+      "pt": "A resposta de {service} de {at}. Não é um documento para o cliente.",
+      "vi": "Câu trả lời của {service} lúc {at}. Đây không phải giấy tờ cho khách."
+    },
+    "Служба и запись мастера": {
+      "en": "The service and the technician's record",
+      "zh": "服务回复与技师记录",
+      "ar": "الخدمة وسجل الفني",
+      "es": "El servicio y el registro del técnico",
+      "pt": "O serviço e o registo do técnico",
+      "vi": "Dịch vụ và ghi chép của kỹ thuật viên"
+    },
+    "Проверить в Telephony (تليفوني)": {
+      "en": "Check in Telephony (تليفوني)",
+      "zh": "在 Telephony (تليفوني) 中查询",
+      "ar": "افحص في Telephony (تليفوني)",
+      "es": "Consultar en Telephony (تليفوني)",
+      "pt": "Consultar no Telephony (تليفوني)",
+      "vi": "Tra trong Telephony (تليفوني)"
+    },
+    "Кнопка проверки спрашивает неофициальный адрес приложения تليفوني: один запрос на нажатие, и только по нажатию. У NTRA нет открытого API, договора за этим адресом нет, и он может закрыться или заблокировать подключение в любой момент.": {
+      "en": "The check button asks the unofficial address the تليفوني app uses: one request per press, and only on a press. NTRA publishes no open API, there is no agreement behind that address, and it can close or block a connection at any moment.",
+      "zh": "查询按钮使用的是 تليفوني 应用的非官方地址：每按一次只发一个请求，而且只在你按下时才发。NTRA 没有公开的 API，这个地址背后没有协议，它随时可能关闭或封锁连接。",
+      "ar": "زر الفحص يسأل العنوان غير الرسمي لتطبيق تليفوني: طلب واحد لكل ضغطة، وبالضغط فقط. لا توجد لدى NTRA واجهة برمجية منشورة، ولا اتفاق وراء هذا العنوان، وقد يُغلق أو يحجب الاتصال في أي وقت.",
+      "es": "El botón de consulta usa la dirección no oficial de la aplicación تليفوني: una petición por pulsación y solo al pulsar. NTRA no publica una API abierta, no hay contrato detrás de esa dirección y puede cerrarse o bloquear la conexión en cualquier momento.",
+      "pt": "O botão de consulta usa o endereço não oficial da aplicação تليفوني: um pedido por clique e apenas ao clicar. A NTRA não publica uma API aberta, não há contrato por trás desse endereço e ele pode fechar-se ou bloquear a ligação a qualquer momento.",
+      "vi": "Nút tra cứu hỏi địa chỉ không chính thức của ứng dụng تليفوني: mỗi lần nhấn một yêu cầu, và chỉ khi nhấn. NTRA không công bố API mở, không có thỏa thuận nào sau địa chỉ đó, và nó có thể đóng hoặc chặn kết nối bất cứ lúc nào."
+    },
+    "Этот адрес отвечает только с египетского подключения: из других стран он не ответил ни разу.": {
+      "en": "That address answers only from an Egyptian connection: from any other country it has not answered once.",
+      "zh": "该地址只对埃及的网络连接响应：从其他国家一次也没有响应。",
+      "ar": "هذا العنوان يرد من اتصال مصري فقط: من أي بلد آخر لم يرد ولا مرة.",
+      "es": "Esa dirección solo responde desde una conexión egipcia: desde cualquier otro país no ha respondido ni una vez.",
+      "pt": "Esse endereço só responde a partir de uma ligação egípcia: de qualquer outro país nunca respondeu.",
+      "vi": "Địa chỉ đó chỉ trả lời từ kết nối Ai Cập: từ bất kỳ nước nào khác nó chưa trả lời lần nào."
+    },
+    "Ответ службы — не документ для клиента. Слово, которого программа не знает, она показывает как есть и за вердикт не выдаёт.": {
+      "en": "The service's answer is not a document for the customer. A word this program does not know is shown as it came, never passed off as a verdict.",
+      "zh": "服务的回复不是给客户的凭证。本程序不认识的词会原样显示，不会被当作结论。",
+      "ar": "رد الخدمة ليس مستندًا للعميل. الكلمة التي لا يعرفها البرنامج تُعرض كما هي ولا تُقدَّم كحكم.",
+      "es": "La respuesta del servicio no es un documento para el cliente. Una palabra que este programa no conoce se muestra tal como vino y no se presenta como veredicto.",
+      "pt": "A resposta do serviço não é um documento para o cliente. Uma palavra que este programa não conhece é mostrada como veio e nunca apresentada como veredicto.",
+      "vi": "Câu trả lời của dịch vụ không phải giấy tờ cho khách. Từ mà chương trình này không biết được hiển thị nguyên như nó đến, không được trình bày như một kết luận."
+    },
+    "Стоимость проверки": {
+      "en": "What the check costs",
+      "zh": "查询费用",
+      "ar": "تكلفة الفحص",
+      "es": "Qué cuesta la consulta",
+      "pt": "O que custa a consulta",
+      "vi": "Chi phí tra cứu"
+    },
+    "Доступ к службе": {
+      "en": "Access to the service",
+      "zh": "服务的访问方式",
+      "ar": "الوصول إلى الخدمة",
+      "es": "Acceso al servicio",
+      "pt": "Acesso ao serviço",
+      "vi": "Cách truy cập dịch vụ"
+    },
+    "Без ключа и без учётной записи.": {
+      "en": "No key and no account.",
+      "zh": "无需密钥，也无需账号。",
+      "ar": "بلا مفتاح وبلا حساب.",
+      "es": "Sin clave y sin cuenta.",
+      "pt": "Sem chave e sem conta.",
+      "vi": "Không cần khóa, không cần tài khoản."
+    },
+    "Нужен ключ или учётная запись службы.": {
+      "en": "A key or an account with the service is needed.",
+      "zh": "需要密钥或该服务的账号。",
+      "ar": "يلزم مفتاح أو حساب لدى الخدمة.",
+      "es": "Hace falta una clave o una cuenta en el servicio.",
+      "pt": "É precisa uma chave ou uma conta no serviço.",
+      "vi": "Cần khóa hoặc tài khoản của dịch vụ."
+    },
+    "Статус не записан: ты его ещё не ставил.": {
+      "en": "No status is recorded: you have not set one yet.",
+      "zh": "没有记录状态：你还没有设定。",
+      "ar": "لا حالة مسجّلة: لم تضعها بعد.",
+      "es": "No hay estado registrado: todavía no lo has puesto.",
+      "pt": "Não há estado registado: ainda não o puseste.",
+      "vi": "Chưa có trạng thái nào: bạn chưa đặt."
+    },
+    "Ответ службы дословно": {
+      "en": "The service's reply, word for word",
+      "zh": "服务的原始回复",
+      "ar": "رد الخدمة كما وصل",
+      "es": "La respuesta del servicio, tal cual",
+      "pt": "A resposta do serviço, tal como veio",
+      "vi": "Câu trả lời nguyên văn của dịch vụ"
+    },
+    "Где лежит дословный ответ": {
+      "en": "Where the reply itself is kept",
+      "zh": "原始回复的保存位置",
+      "ar": "أين يُحفظ الرد كما وصل",
+      "es": "Dónde queda guardada la respuesta tal cual",
+      "pt": "Onde fica guardada a resposta tal como veio",
+      "vi": "Nơi lưu câu trả lời nguyên văn"
+    },
+    "Наше чтение. Дословный ответ службы — строкой выше.": {
+      "en": "Our reading. The service's own reply is the row above.",
+      "zh": "我们的解读。服务的原始回复在上方一行。",
+      "ar": "قراءتنا. رد الخدمة كما وصل في السطر أعلاه.",
+      "es": "Nuestra lectura. La respuesta del servicio está en la fila de arriba.",
+      "pt": "A nossa leitura. A resposta do serviço está na linha acima.",
+      "vi": "Cách chúng tôi đọc. Câu trả lời của dịch vụ ở dòng phía trên."
     }
   }
 }

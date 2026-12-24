@@ -240,8 +240,10 @@ def pre_intake(mdm=None, egypt=None):
         cell = _strip_cell('mdm', STRIP_MDM, 'Неизвестно', 'warn', NOTES['mdm_summary_unknown'],
                            {}, 'mdm')
 
-    # The IMEI cell. The status is the technician's answer and the card says so; nothing here
-    # can be read from a service, so a cell with no answer says it has none.
+    # The IMEI cell. A verdict a service gave comes first, with the service and the date
+    # beside it; the status the technician typed comes next, labelled as his. A cell with
+    # neither says it has none. The two are never merged: one is an answer with provenance,
+    # the other is a record of a check the technician made himself.
     status = str(e.get('status') or '')
     changed = bool(e.get('change'))
     if e.get('saved') is False:
@@ -255,6 +257,15 @@ def pre_intake(mdm=None, egypt=None):
                            'У клиента 90 дней с момента активации египетской SIM на сети, чтобы '
                            'зарегистрировать новый номер. Если новый номер не зарегистрируют, '
                            'линию отключают.', {}, 'egypt')
+    elif str((e.get('check') or {}).get('verdict') or '') in ('registered', 'unregistered'):
+        check = dict(e.get('check') or {})
+        registered = check.get('verdict') == 'registered'
+        imei = _strip_cell('imei', STRIP_IMEI,
+                           'Зарегистрирован' if registered else 'Не зарегистрирован',
+                           'good' if registered else 'bad',
+                           'Ответ службы {service} от {at}. Это не документ для клиента.',
+                           {'service': str(check.get('label') or ''),
+                            'at': str(check.get('at_shown') or '')}, 'egypt')
     elif status == 'registered':
         imei = _strip_cell('imei', STRIP_IMEI, 'Зарегистрирован', 'good',
                            'Ты поставил этот статус сам. Он не прочитан с телефона.', {}, 'egypt')
@@ -266,8 +277,7 @@ def pre_intake(mdm=None, egypt=None):
                            'Ты поставил этот статус сам. Он не прочитан с телефона.', {}, 'egypt')
     else:
         imei = _strip_cell('imei', STRIP_IMEI, STRIP_UNRECORDED, 'idle',
-                           'Статус не записан: ты его ещё не ставил, а программа его не '
-                           'запрашивает.', {}, 'egypt')
+                           'Статус не записан: ты его ещё не ставил.', {}, 'egypt')
     return {'title': PRE_INTAKE, 'cells': [cell, imei], 'open': STRIP_OPEN}
 
 

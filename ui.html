@@ -1131,8 +1131,12 @@ html[data-theme=light] [data-egypt-set][data-on="1"]{background:rgba(70,187,236,
   </div>
   <div class="card big" data-egypt-card style="margin-top:14px">
     <div class="detail-group" data-tone="egypt">
-      <h3><span>Регистрация IMEI в Египте</span><small>Проверку делает человек</small></h3>
+      <h3><span>Регистрация IMEI в Египте</span><small>Служба и запись мастера</small></h3>
       <div class="detail-rows" data-egypt-body></div>
+    </div>
+    <div class="row" data-egypt-check-row style="margin-top:12px;flex-wrap:wrap;align-items:center;gap:8px">
+      <button class="primary" data-egypt-check>Проверить в Telephony (تليفوني)</button>
+      <span class="small" data-egypt-check-state dir="auto" hidden></span>
     </div>
     <div class="egypt-warning" data-egypt-warning hidden></div>
     <div class="row" data-egypt-actions style="margin-top:12px;flex-wrap:wrap">
@@ -1146,7 +1150,9 @@ html[data-theme=light] [data-egypt-set][data-on="1"]{background:rgba(70,187,236,
     <p class="small" data-egypt-state hidden></p>
     <ul class="steps-note egypt-notes">
       <li>Запись хранится на этом компьютере, по серийному номеру.</li>
-      <li>Страница открывается в браузере. Программа не запрашивает статус: у Telephony нет открытого API, и выдавать догадку за проверку она не будет.</li>
+      <li>Кнопка проверки спрашивает неофициальный адрес приложения تليفوني: один запрос на нажатие, и только по нажатию. У NTRA нет открытого API, договора за этим адресом нет, и он может закрыться или заблокировать подключение в любой момент.</li>
+      <li>Этот адрес отвечает только с египетского подключения: из других стран он не ответил ни разу.</li>
+      <li>Ответ службы — не документ для клиента. Слово, которого программа не знает, она показывает как есть и за вердикт не выдаёт.</li>
       <li>Сравнение идёт по серийному номеру. Если новая плата принесла и новый серийный номер, записи здесь нет, и карточка так и скажет.</li>
     </ul>
   </div>
@@ -4253,6 +4259,17 @@ function renderEgyptCard(r){
       link.textContent='support.apple.com/en-us/124645';source.append(link);box.append(source);
     }
   }
+  /* The service button says what it will do, and is only pressable when there is a number
+     to ask about and the service has not said its trials are spent. The line beside it says
+     what happened the last time: an answer, no answer, or nothing asked yet. */
+  const check=document.querySelector('[data-egypt-check]');
+  if(check){check.disabled=!(r&&r.can_check);check.textContent=T('Проверить в Telephony (تليفوني)')}
+  const checkLine=document.querySelector('[data-egypt-check-state]');
+  if(checkLine){
+    const key=r&&r.check_state_key;
+    checkLine.hidden=!key;
+    checkLine.textContent=key?fillKey(key,(r&&r.check_state_fields)||{}):'';
+  }
   const ack=document.querySelector('[data-egypt-ack]');if(ack)ack.hidden=!(r&&r.change);
   const ackNote=document.querySelector('[data-egypt-ack-note]');if(ackNote)ackNote.hidden=!(r&&r.change);
   document.querySelectorAll('[data-egypt-set]').forEach(b=>{
@@ -4282,6 +4299,20 @@ async function egyptPress(fn){
 }
 document.querySelectorAll('[data-egypt-set]').forEach(b=>b.onclick=()=>egyptPress(()=>api().egypt_set_status(b.dataset.egyptSet)));
 document.querySelector('[data-egypt-ack]').onclick=()=>egyptPress(()=>api().egypt_acknowledge());
+document.querySelector('[data-egypt-check]').onclick=async()=>{
+  const btn=document.querySelector('[data-egypt-check]');
+  const line=document.querySelector('[data-egypt-check-state]');
+  if(!api()||!btn||btn.disabled)return;
+  /* One press, one request: the bridge asks the service once and returns the card that
+     carries the answer. The button stays down until the card comes back, so a second press
+     cannot spend a second trial on the same question. */
+  btn.disabled=true;
+  if(line){line.hidden=false;line.textContent=T('Спрашиваю службу…')}
+  try{
+    const r=await api().imei_check();
+    if(r&&r.rows)renderEgyptCard(r);else btn.disabled=false;
+  }catch(e){log({text:String(e),level:'warn'});btn.disabled=false;if(line)line.textContent=T('Ответа нет.')}
+};
 document.querySelector('[data-egypt-open]').onclick=async()=>{
   if(!api())return;
   const line=document.querySelector('[data-egypt-state]');

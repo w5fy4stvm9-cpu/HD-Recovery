@@ -45,6 +45,7 @@ import applediag
 import details
 import benchrecord
 import egyptreg
+import imeicheck
 import matrix_readings
 import arduino_a5
 import picom8
@@ -1791,6 +1792,16 @@ class Studio:
         """Accept the IMEI the phone reports now as the number this record is about."""
         return self._egypt(action='acknowledge')
 
+    def imei_check(self):
+        """Ask the configured service once about the IMEI this phone reports now.
+
+        One request per press, and only this press asks: every other way the card is built
+        — opening the page, re-reading the device, pressing a status button — passes
+        `force=False` and reads the answer already on disk, so nothing here spends a trial
+        at the service behind the technician's back.
+        """
+        return self._egypt(check=True)
+
     def bench_card(self):
         """The bench checklist for the phone on the cable, with the answers kept so far."""
         return self._bench()
@@ -1983,7 +1994,7 @@ class Studio:
             return {'ok': False, 'url': egyptreg.URL, 'error': str(error)[:200]}
         return {'ok': bool(opened), 'url': egyptreg.URL}
 
-    def _egypt(self, action=None):
+    def _egypt(self, action=None, check=False):
         """The card, after an action the technician pressed, or as it stands."""
         root = self._paths.get('engine') or ''
         with self._lock:
@@ -1997,8 +2008,22 @@ class Studio:
                 model = devicenames.marketing_name(fields.get('product', '')) or ''
             except Exception as error:  # noqa: BLE001 - the card states the fault per row
                 self._write(str(error)[:200], 'warn')
+        # The service's answer for the IMEI in the phone. `check` is true only on the
+        # technician's own press; everything else reads what is already stored, so a page
+        # render never asks the service anything.
+        answer = None
+        try:
+            answer = imeicheck.check(fields.get('imei'), path=c.DATA / imeicheck.FILENAME,
+                                     settings_path=c.DATA / imeicheck.SETTINGS, force=check)
+        except Exception as error:  # noqa: BLE001 - a failed ask leaves the row with its reason
+            self._write(str(error)[:200], 'warn')
+        try:
+            table = imeicheck.services(c.DATA / imeicheck.SETTINGS)
+        except Exception as error:  # noqa: BLE001 - no table means no service row
+            table = {}
+            self._write(str(error)[:200], 'warn')
         return egyptreg.card(fields=fields, model=model, path=c.DATA / egyptreg.FILENAME,
-                             action=action)
+                             action=action, check=answer, services=table)
 
     def models_list(self):
         """The kit's supported-models list, as the pick-list shows it.
