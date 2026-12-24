@@ -268,7 +268,18 @@ jobs:
           echo "--- the whole chain is in $(cygpath -m "$prefix")"
           ls "$prefix/lib/pkgconfig"
           '@
-          [IO.File]::WriteAllText('C:\msys64\tmp\frs-chain.sh', $script.Replace("`r`n", "`n"))
+          # Written fresh every run: the file is removed first, WriteAllText truncates, and the
+          # byte count is checked against the script before bash is handed it. The hash and the
+          # size go in the log so anyone reading the run can compare the script that ran with the
+          # script in the repository instead of taking it on trust.
+          $script = $script.Replace("`r`n", "`n")
+          Remove-Item -Force -ErrorAction SilentlyContinue 'C:\msys64\tmp\frs-chain.sh'
+          [IO.File]::WriteAllText('C:\msys64\tmp\frs-chain.sh', $script)
+          $onDisk = (Get-Item 'C:\msys64\tmp\frs-chain.sh').Length
+          $expected = [Text.Encoding]::UTF8.GetByteCount($script)
+          $scriptSha = (Get-FileHash 'C:\msys64\tmp\frs-chain.sh' -Algorithm SHA256).Hash.ToLower()
+          Write-Host "frs-chain.sh: $onDisk bytes, sha256 $scriptSha, written fresh by this step"
+          if ($onDisk -ne $expected) { throw "frs-chain.sh is $onDisk bytes on disk but the script is $expected" }
           & $bash -lc 'bash /tmp/frs-chain.sh'
           if ($LASTEXITCODE -ne 0) { throw "the dependency chain failed with $LASTEXITCODE" }
 
