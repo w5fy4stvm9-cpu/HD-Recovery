@@ -781,7 +781,8 @@ def ramdisk(payload, base='', size=None, label='ramdisk', ticket=''):
         merged += 1
     wanted = int(size) if size else max(RAMDISK_SIZE, len(base_bytes))
     try:
-        image = hfsplus.build(entries, size=wanted, label=label)
+        image = hfsplus.build(entries, size=wanted, label=label,
+                              compare=(read.get('compare') if base else hfsplus.CATALOG_COMPARE))
     except hfsplus.VolumeError as error:
         return {'ok': False, 'reason': error.reason, 'message': str(error)}
     dmg = udif.write(image)

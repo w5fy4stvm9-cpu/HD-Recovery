@@ -307,13 +307,21 @@ def _catalog(dirs, files, cnid, stamp, layout, label=''):
     return entries
 
 
-def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
+def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk', compare=CATALOG_COMPARE):
     """A complete HFS+ volume holding `entries`, at least `size` bytes long.
 
     `entries` maps a path to bytes (a file) or to a dict with `data`, `link`, `dir`, `mode`,
     `uid`, `gid` and `resource`. The layout is the header block, the allocation bitmap, the
     extents file, the catalog, the attributes file, then the file data and the spare blocks.
+
+    `compare` is the catalog's key comparison, and it decides the volume's signature: a
+    case-sensitive volume is HFSX and a case-insensitive one is HFS+. Building a case-sensitive
+    source as HFS+ would quietly make two files whose names differ only in case collide, so the
+    caller passes what it read.
     """
+    if compare not in (CATALOG_COMPARE, BINARY_COMPARE):
+        raise VolumeError('compare')
+    signature = 0x4858 if compare == BINARY_COMPARE else 0x482B
     stamp = _stamp(stamp)
     dirs, files = _split(entries)
     for path, spec in files.items():
@@ -332,7 +340,7 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
     # a first catalog with empty extents tells us how big it is; its record lengths do not
     # depend on the extent values, so the second pass is the same size
     empty = {path: ([], _blocks(len(spec['data']), block), []) for path, spec in files.items()}
-    catalog = tree(_catalog(dirs, files, cnid, stamp, empty, label))
+    catalog = tree(_catalog(dirs, files, cnid, stamp, empty, label), compare=compare)
     catalog_blocks = len(catalog) // block
     extents_tree = tree([], max_key_len=MAX_EXTENT_KEY, compare=BINARY_COMPARE)
     attr_records = []
@@ -374,7 +382,7 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
         layout[path] = ([(at, blocks)] if blocks else [], blocks,
                         [(at + blocks, rblocks)] if rblocks else [])
         at += blocks + rblocks
-    catalog = tree(_catalog(dirs, files, cnid, stamp, layout, label))
+    catalog = tree(_catalog(dirs, files, cnid, stamp, layout, label), compare=compare)
     if len(catalog) // block != catalog_blocks:
         raise VolumeError('no-room')
 
@@ -403,7 +411,8 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
         allocation=(allocation_start, bitmap_blocks, bitmap_blocks * block),
         extents=(extents_start, 1, len(extents_tree)),
         catalog=(catalog_start, catalog_blocks, len(catalog)),
-        attributes=(attributes_start, attributes_blocks, len(attributes_tree)))
+        attributes=(attributes_start, attributes_blocks, len(attributes_tree)),
+        signature=signature)
     image[allocation_start * block:allocation_start * block + len(used)] = used
     image[extents_start * block:extents_start * block + len(extents_tree)] = extents_tree
     image[catalog_start * block:catalog_start * block + len(catalog)] = catalog
@@ -422,8 +431,8 @@ def build(entries, size=None, block=BLOCK, stamp=None, label='ramdisk'):
 
 
 def _volume_header(total, free, block, stamp, files, folders, next_cnid,
-                   allocation, extents, catalog, attributes):
-    header = struct.pack('>HHI', 0x482B, 4, UNMOUNTED)
+                   allocation, extents, catalog, attributes, signature=0x482B):
+    header = struct.pack('>HHI', signature, 4, UNMOUNTED)
     header += struct.pack('>I', 0x31302E30)  # '10.0'
     header += struct.pack('>I', 0)
     header += struct.pack('>IIII', stamp, stamp, stamp, stamp)  # create, modify, backup, checked
@@ -464,7 +473,17 @@ def _header(image):
             extents.append(struct.unpack('>II', image[base:base + 8]))
         forks[name] = {'logical': logical, 'blocks': blocks, 'extents': extents}
         at += 80
-    return {'block': block, 'total': total, 'forks': forks}
+    return {'block': block, 'total': total, 'forks': forks,
+            'signature': magic.decode('latin-1')}
+
+
+def _compare(image, header):
+    """The catalog's key comparison byte, from the header node of its B-tree."""
+    fork = header['forks']['catalog']
+    at = fork['extents'][0][0] * header['block']
+    if at + 64 > len(image):
+        return CATALOG_COMPARE
+    return image[at + 14 + 37]
 
 
 def _fork_bytes(image, header, fork):
@@ -731,4 +750,5 @@ def read(image, on_unsupported='refuse'):
     entries.update(files)
     return {'entries': entries, 'dirs': [path for path in dirs if path],
             'files': sorted(files), 'block': header['block'], 'total': header['total'],
-            'attributes': attributes, 'unsupported': unsupported or [], 'expanded': expanded}
+            'attributes': attributes, 'unsupported': unsupported or [], 'expanded': expanded,
+            'signature': header['signature'], 'compare': _compare(image, header)}
