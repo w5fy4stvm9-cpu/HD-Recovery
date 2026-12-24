@@ -1,0 +1,17 @@
+# futurerestore, built from source for the Windows engine payload.
+#
+# Upstream publishes no v2.0.0 tag. version.txt at the commit below says v2.0.0, so the pin is
+# the commit, not a tag: a tag that does not exist cannot be fetched, and a branch name can move
+# under us. The branch this commit sits on is upstream's dev, which is where the CMake tree lives.
+repository https://github.com/futurerestore/futurerestore.git
+commit a15bfde42a20d6d2cd0f5b9de4e73f929cd0cc5f
+version v2.0.0
+license LGPL-3.0
+license_file LICENSE
+shipped futurerestore.exe
+staged futurerestore-LICENSE.txt
+staged futurerestore-WRITTEN-OFFER.txt
+# The one source edit the build makes, recorded here rather than hidden in a script: the MSYS
+# branch of CMakeLists.txt passes -arch, which is an Apple clang flag. It is a build-system fix,
+# not a port, and the build fails loudly if the line it expects is not there.
+patch drop-arch-on-msys

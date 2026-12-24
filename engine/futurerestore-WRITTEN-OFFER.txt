@@ -1,0 +1,19 @@
+futurerestore - written offer of source
+
+This program ships futurerestore.exe, built from the futurerestore source at
+
+    https://github.com/futurerestore/futurerestore
+    commit a15bfde42a20d6d2cd0f5b9de4e73f929cd0cc5f   (version.txt: v2.0.0)
+
+futurerestore is free software under the GNU Lesser General Public License, version 3, and it is
+distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The full licence ships beside the
+program as futurerestore-LICENSE.txt.
+
+The complete corresponding source for the binary we ship, including the one build-system change we
+make (the MSYS branch of CMakeLists.txt passes -arch, an Apple clang flag, and the build removes
+it), is available from the address below for at least three years from the date of distribution,
+for no more than the cost of physically performing the copy. The same sources are also available
+at the repository and commit above.
+
+Written offer contact: the support address published on the HD Recovery product page.

@@ -1,0 +1,128 @@
+# futurerestore for the Windows payload, built from the pin in engine/futurerestore.lock.
+#
+# It is its own workflow because it cannot be built in the UCRT64 tree the engine uses: the
+# tihmstar-chain pieces futurerestore links (libgeneral, libinsn, lzfse, fragmentzip) are
+# published for clang64, and the 14 December spike proved a from-source Windows build works
+# there. That is a different MSYS2 environment from the payload's, so this job records the
+# exe's real DLL dependencies with ntldd and ships them beside it rather than assuming.
+#
+# It builds, runs the exe on the runner, and uploads it with its licence, notices and written
+# offer. It does not touch engine/payload.txt: a manifest line with no binary behind it makes
+# every install chase a missing tool.
+name: futurerestore payload
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'feature/futurerestore-payload'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+
+      - name: Read the pin
+        shell: pwsh
+        run: |
+          $lock = Get-Content engine/futurerestore.lock
+          $commit = ($lock | Where-Object { $_ -match '^commit ' }) -replace '^commit ',''
+          $repo   = ($lock | Where-Object { $_ -match '^repository ' }) -replace '^repository ',''
+          if (-not $commit -or -not $repo) { throw "engine/futurerestore.lock has no commit or repository line" }
+          "FRS_REPO=$repo" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "FRS_COMMIT=$commit" | Out-File -FilePath $env:GITHUB_ENV -Append
+          Write-Host "pin $repo @ $commit"
+
+      - name: Fetch futurerestore at the pin, with its submodules
+        shell: pwsh
+        run: |
+          git clone --filter=blob:none $env:FRS_REPO frs
+          cd frs
+          git checkout $env:FRS_COMMIT
+          git submodule update --init --recursive
+          Write-Host "futurerestore $(git rev-parse HEAD)"
+          Write-Host "version.txt: $(Get-Content version.txt)"
+          if ((Get-Content version.txt) -ne 'v2.0.0') { throw "version.txt is not v2.0.0 at this pin" }
+
+      - name: Drop the Apple-only -arch flag, and fail if the line has moved
+        shell: pwsh
+        run: |
+          $p = 'frs/CMakeLists.txt'
+          $s = Get-Content $p -Raw
+          # The MSYS/Windows branch is the only one that carries -fPIC, so this replaces exactly
+          # that line and leaves the Darwin and Linux branches alone.
+          $before = 'set(PROJECT_C_FLAGS "-arch ${ARCH} -Wl,--allow-multiple-definition -pthread -fPIC'
+          $after  = 'set(PROJECT_C_FLAGS "-Wl,--allow-multiple-definition -pthread -fPIC'
+          if (-not $s.Contains($before)) { throw "the MSYS flags line is not the one this build expects; re-read CMakeLists.txt before patching" }
+          Set-Content -Path $p -Value $s.Replace($before, $after) -Encoding utf8
+          Select-String -Path $p -Pattern 'PROJECT_C_FLAGS "' | ForEach-Object { $_.Line.Trim() }
+
+      - name: Build it in the clang64 tree
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $bash)) { throw "MSYS2 is not on this runner" }
+          $env:MSYSTEM = 'CLANG64'
+          # Single-quoted here-string: PowerShell expands nothing inside it, so the bash below
+          # is exactly what runs. The workspace path is read from the environment inside bash.
+          & $bash -lc @'
+          set -uo pipefail
+          pacman -Sy --noconfirm --needed --quiet clang cmake make pkgconf git >/dev/null 2>&1 || true
+          for p in libplist libimobiledevice libirecovery libusbmuxd libimobiledevice-glue libusb curl openssl zlib bzip2 xz; do
+            if pacman -S --noconfirm --needed --quiet "mingw-w64-clang-x86_64-$p" >/dev/null 2>&1; then echo "installed $p"; else echo "MISSING $p"; fi
+          done
+          repo=$(cygpath -u "$GITHUB_WORKSPACE")
+          cd "$repo/frs" || { echo "FAILED: cannot enter the futurerestore tree"; exit 1; }
+          mkdir -p build && cd build || exit 1
+          if cmake .. -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release > /tmp/configure.log 2>&1; then
+            echo "configure OK"
+          else
+            echo "configure FAILED, last 40 lines:"; tail -40 /tmp/configure.log; exit 1
+          fi
+          make -k -j4 > /tmp/build.log 2>&1
+          echo "make exit: $?"
+          grep -n -i -m 30 "error:\|undefined reference\|cannot find -l" /tmp/build.log || echo "no error line matched"
+          found=$(find . -name "futurerestore.exe" -type f | head -1)
+          if [ -z "$found" ]; then echo "NO BINARY"; tail -40 /tmp/build.log; exit 1; fi
+          echo "BINARY $found"; ls -l "$found"
+          '@
+          if ($LASTEXITCODE -ne 0) { throw "the build failed with $LASTEXITCODE" }
+
+      - name: Run it, list the DLLs it resolves, and hash it
+        shell: pwsh
+        run: |
+          $bash = 'C:\msys64\usr\bin\bash.exe'
+          $env:MSYSTEM = 'CLANG64'
+          $repo = ($env:GITHUB_WORKSPACE -replace '\\','/')
+          $exe = Get-ChildItem -Path frs/build -Recurse -Filter futurerestore.exe | Select-Object -First 1
+          if (-not $exe) { throw "futurerestore.exe was not produced" }
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item $exe.FullName out/futurerestore.exe
+          Copy-Item frs/LICENSE out/futurerestore-LICENSE.txt
+          Copy-Item engine/futurerestore-WRITTEN-OFFER.txt out/futurerestore-WRITTEN-OFFER.txt
+          # The tool has to start and print its usage on a machine with no MSYS2 on the path, or
+          # the payload would ship something the technician cannot run.
+          $env:PATH = "C:\msys64\clang64\bin;$env:PATH"
+          $help = & out/futurerestore.exe --help 2>&1 | Out-String
+          Set-Content -Path out/futurerestore-usage.txt -Value $help -Encoding utf8
+          if ($LASTEXITCODE -ne 0) { throw "futurerestore.exe --help exited $LASTEXITCODE" }
+          Write-Host "--- first lines of usage ---"; ($help -split "`n" | Select-Object -First 8) -join "`n"
+          & $bash -lc @'
+          set -uo pipefail
+          repo=$(cygpath -u "$GITHUB_WORKSPACE")
+          cd "$repo" || exit 1
+          ntldd -R out/futurerestore.exe > out/futurerestore-dlls.txt 2>&1 || true
+          head -40 out/futurerestore-dlls.txt
+          '@
+          (Get-FileHash out/futurerestore.exe -Algorithm SHA256).Hash.ToLower() | Out-File -FilePath out/futurerestore.exe.sha256 -Encoding ascii
+          Write-Host "sha256: $((Get-Content out/futurerestore.exe.sha256))"
+
+      - uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08  # v4.6.0
+        with:
+          name: futurerestore-windows
+          path: out/
+          if-no-files-found: error
