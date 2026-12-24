@@ -1,0 +1,10 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libtatsu
+Description: libtatsu, built from source at the commit pinned in engine/futurerestore.lock
+Version: @VERSION@
+Libs: -L${libdir} -ltatsu
+Cflags: -I${includedir}

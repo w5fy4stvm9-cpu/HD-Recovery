@@ -10,6 +10,11 @@ distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; withou
 warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The full licence ships beside the
 program as futurerestore-LICENSE.txt.
 
+The build also writes a libtatsu.pc pkg-config file, which libtatsu itself does not publish. It
+is generated from engine/futurerestore-libtatsu.pc.in in the HD Recovery repository with the
+version pinned in engine/futurerestore.lock, so it is reproducible from the commit above and
+carries nothing decided by the build machine beyond the install prefix.
+
 The complete corresponding source for the binary we ship, including the one build-system change we
 make (the MSYS branch of CMakeLists.txt passes -arch, an Apple clang flag, and the build removes
 it), is available from the address below for at least three years from the date of distribution,

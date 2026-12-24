@@ -86,11 +86,15 @@ jobs:
             if ! ls "$prefix/lib/lib$lib"*.a "$prefix/lib/lib$lib"*.dll.a >/dev/null 2>&1; then
               echo "FAILED: $name installed no lib$lib under $prefix/lib"; return 1
             fi
-            ver=$(sed -n 's/^AC_INIT[^[]*\[[^]]*\][^[]*\[\([^]]*\)\].*/\1/p' "$root/$name/configure.ac" 2>/dev/null | head -1)
-            [ -n "$ver" ] || ver="0"
-            printf 'prefix=%s\nexec_prefix=${prefix}\nlibdir=${exec_prefix}/lib\nincludedir=${prefix}/include\nName: %s\nDescription: %s, built from source at a pinned commit\nVersion: %s\nLibs: -L${libdir} -l%s\nCflags: -I${includedir}\n' \
-              "$(cygpath -m "$prefix")" "$pc" "$name" "$ver" "$lib" > "$prefix/lib/pkgconfig/$pc.pc"
-            echo "GENERATED $pc.pc version $ver: the project publishes none and the next configure asks for it"
+            # Written from the template in this repository with the version the lock records, so
+            # the file is a function of the pin and not of whatever this machine found. libtatsu
+            # publishes no .pc file of its own, and tsschecker asks for it by that name.
+            tpl="$repo/engine/futurerestore-libtatsu.pc.in"
+            [ -f "$tpl" ] || { echo "FAILED: $tpl is missing, so $pc.pc cannot be written reproducibly"; return 1; }
+            pcver=$(grep -m1 '^pc_version ' "$repo/engine/futurerestore.lock" | awk '{print $2}')
+            [ -n "$pcver" ] || { echo "FAILED: the lock has no pc_version, so $pc.pc would carry no version"; return 1; }
+            sed -e "s|@PREFIX@|$(cygpath -m "$prefix")|g" -e "s|@VERSION@|$pcver|g" "$tpl" > "$prefix/lib/pkgconfig/$pc.pc"
+            echo "WROTE $pc.pc version $pcver from engine/futurerestore-libtatsu.pc.in: the project publishes none and the next configure asks for it"
             pkg-config --exists "$pc" || { echo "FAILED: the generated $pc.pc is not readable by pkg-config"; return 1; }
             echo "OK pkg-config $pc $(pkg-config --modversion "$pc")"
           }
@@ -135,6 +139,12 @@ jobs:
               *) echo "FAILED: $name has an unknown build type '$build'"; exit 1 ;;
             esac
             verify "$name" "$pc" "$ships" "$lib" || exit 1
+            # The licence text of every library that ends up linked into the exe travels with it.
+            mkdir -p "$prefix/licenses"
+            for f in COPYING LICENSE COPYING.LESSER; do
+              [ -f "$f" ] && cp "$f" "$prefix/licenses/$name-$f"
+            done
+            echo "licence text: $(ls "$prefix/licenses" | grep "^$name-" | tr '\n' ' ')"
           done <<< "$deps"
           echo "--- the whole chain is in $(cygpath -m "$prefix")"
           ls "$prefix/lib/pkgconfig"
@@ -221,6 +231,9 @@ jobs:
           Copy-Item $exe.FullName out/futurerestore.exe
           Copy-Item frs/LICENSE out/futurerestore-LICENSE.txt
           Copy-Item engine/futurerestore-WRITTEN-OFFER.txt out/futurerestore-WRITTEN-OFFER.txt
+          # Every library linked into the exe carries its own licence text beside it.
+          $lic = Join-Path $HOME 'frs-chain/prefix/licenses'
+          if (Test-Path $lic) { Copy-Item $lic out/licenses -Recurse } else { throw "no licence texts were collected from the chain" }
           # The tool has to start and print its usage with no MSYS2 on the path, or the payload
           # would ship something the technician cannot run. Only the chain prefix is added.
           $env:PATH = "$HOME\frs-chain\prefix\bin;$env:PATH"

@@ -22,15 +22,18 @@ patch drop-arch-on-msys
 #
 # dep <name> <repository> <commit> <license> <build> <pkg-config name> <publishes a .pc: yes|no> [library]
 #
-# libtatsu publishes no .pc file at all, and tsschecker asks for it by that name, so one is
-# written from the installed header and library and the build log says so. lzfse publishes none
-# and nothing asks by name, so it is checked by its header alone.
-dep libgeneral https://github.com/tihmstar/libgeneral 7b9aa03a9d25a98f1bcc0164affd722d5e0c275d LGPL-2.1 libgeneral yes
-dep libinsn https://github.com/tihmstar/libinsn 6dc224a7c8a9eaf9a6f6dc9bb33039e6f6c15083 LGPL-2.1 libinsn yes
-dep lzfse https://github.com/lzfse/lzfse e634ca58b4821d9f3d560cdc6df5dec02ffc93fd BSD-3-Clause - no lzfse
-dep libfragmentzip https://github.com/tihmstar/libfragmentzip 9f3ece6eda898d5f24888767fda548c8b6cdb06f LGPL-3.0 libfragmentzip yes
-dep libtatsu https://github.com/tihmstar/libtatsu f598072541fd298d039ce11d895e3fc6c8696039 LGPL-2.1 libtatsu no tatsu
-dep img3tool https://github.com/tihmstar/img3tool df4d83cbd366e26588165a0896e277eae53cac71 LGPL-3.0 libimg3tool yes
-dep img4tool https://github.com/tihmstar/img4tool 126199b4e25d93949649f4d9a82c8526b2fa372e LGPL-3.0 libimg4tool yes
-dep libpatchfinder https://github.com/tihmstar/libpatchfinder 7126674e58097b0f13b84ce52e4f8c305c3683ac LGPL-2.1 libpatchfinder yes
-dep libipatcher https://github.com/tihmstar/libipatcher 2d87ca8e8fe7dc7cd47d04b02cbe2c1c65ac607d LGPL-2.1 libipatcher yes
+# libtatsu publishes no .pc file at all and tsschecker asks for it by name, so one is written from
+# engine/futurerestore-libtatsu.pc.in with the pc_version below: a function of the pin, not of the
+# build machine. lzfse publishes none and nothing asks by name, so it is checked by its header.
+dep libgeneral https://github.com/tihmstar/libgeneral 7b9aa03a9d25a98f1bcc0164affd722d5e0c275d LGPL-2.1 autotools libgeneral yes
+dep libinsn https://github.com/tihmstar/libinsn 6dc224a7c8a9eaf9a6f6dc9bb33039e6f6c15083 LGPL-2.1 autotools libinsn yes
+dep lzfse https://github.com/lzfse/lzfse e634ca58b4821d9f3d560cdc6df5dec02ffc93fd BSD-3-Clause cmake - no lzfse
+dep libfragmentzip https://github.com/tihmstar/libfragmentzip 9f3ece6eda898d5f24888767fda548c8b6cdb06f LGPL-3.0 autotools libfragmentzip yes
+dep libtatsu https://github.com/tihmstar/libtatsu f598072541fd298d039ce11d895e3fc6c8696039 LGPL-2.1 autotools libtatsu no tatsu
+dep img3tool https://github.com/tihmstar/img3tool df4d83cbd366e26588165a0896e277eae53cac71 LGPL-3.0 autotools libimg3tool yes
+dep img4tool https://github.com/tihmstar/img4tool 126199b4e25d93949649f4d9a82c8526b2fa372e LGPL-3.0 autotools libimg4tool yes
+dep libpatchfinder https://github.com/tihmstar/libpatchfinder 7126674e58097b0f13b84ce52e4f8c305c3683ac LGPL-2.1 autotools libpatchfinder yes
+dep libipatcher https://github.com/tihmstar/libipatcher 2d87ca8e8fe7dc7cd47d04b02cbe2c1c65ac607d LGPL-2.1 autotools libipatcher yes
+# The version that goes into the generated libtatsu.pc: the tag at that commit, so a rebuild
+# writes the same file. Nothing in the template is decided at build time.
+pc_version 46

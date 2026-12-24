@@ -34,6 +34,34 @@ the payload is an aggregate and the HD Recovery licence in LICENSE is unaffected
   Runtime libraries bundled with them: OpenSSL (Apache-2.0), curl (MIT-like), zlib (zlib),
     libzip (BSD-3-Clause), and the GCC runtime (GPL-3.0 with the GCC runtime exception).
 
+futurerestore, shipped as its own program
+https://github.com/futurerestore/futurerestore
+commit a15bfde42a20d6d2cd0f5b9de4e73f929cd0cc5f   LGPL-3.0   (version.txt at that commit: v2.0.0)
+  Shipped: futurerestore.exe, with futurerestore-LICENSE.txt and futurerestore-WRITTEN-OFFER.txt
+  beside it. It is started as a child process; HD Recovery links against nothing in it.
+  One build-system change: the MSYS branch of CMakeLists.txt passes -arch, which is an Apple
+  clang flag, and the build removes it. The complete source is that commit plus that change.
+
+  Linked into that program, every one built from source at the commit below:
+    libgeneral       7b9aa03a9d25a98f1bcc0164affd722d5e0c275d   LGPL-2.1
+    libinsn          6dc224a7c8a9eaf9a6f6dc9bb33039e6f6c15083   LGPL-2.1
+    lzfse            e634ca58b4821d9f3d560cdc6df5dec02ffc93fd   BSD-3-Clause
+    libfragmentzip   9f3ece6eda898d5f24888767fda548c8b6cdb06f   LGPL-3.0
+    libtatsu         f598072541fd298d039ce11d895e3fc6c8696039   LGPL-2.1   (tag 46)
+    img3tool         df4d83cbd366e26588165a0896e277eae53cac71   LGPL-3.0
+    img4tool         126199b4e25d93949649f4d9a82c8526b2fa372e   LGPL-3.0
+    libpatchfinder   7126674e58097b0f13b84ce52e4f8c305c3683ac   LGPL-2.1
+    libipatcher      2d87ca8e8fe7dc7cd47d04b02cbe2c1c65ac607d   LGPL-2.1
+  The pins live in engine/futurerestore.lock, which the build reads, and no other revision is
+  built. None of these is in MSYS2, which is why each is built from source rather than installed.
+
+  libtatsu publishes no pkg-config file, and tsschecker asks for one by that name. The build
+  writes libtatsu.pc from engine/futurerestore-libtatsu.pc.in in this repository, substituting
+  only the install prefix and the version recorded in the lock (46, the tag at the pinned
+  commit). It is a file we generate for the build, not one libtatsu ships, and it is reproducible
+  from the pinned commit: the template is versioned here and nothing in it is decided at build
+  time.
+
 Every licence text is in the third-party-licenses folder beside the program, and the source
 for each component is at https://github.com/libimobiledevice/<component> at the revision
 above. LGPL-2.1 section 6 and LGPL-3.0 section 4 apply: you may relink these libraries with
