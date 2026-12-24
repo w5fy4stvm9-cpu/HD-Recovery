@@ -34,6 +34,27 @@ dep img3tool https://github.com/tihmstar/img3tool df4d83cbd366e26588165a0896e277
 dep img4tool https://github.com/tihmstar/img4tool 126199b4e25d93949649f4d9a82c8526b2fa372e LGPL-3.0 autotools libimg4tool yes
 dep libpatchfinder https://github.com/tihmstar/libpatchfinder 7126674e58097b0f13b84ce52e4f8c305c3683ac LGPL-2.1 autotools libpatchfinder yes
 dep libipatcher https://github.com/tihmstar/libipatcher 2d87ca8e8fe7dc7cd47d04b02cbe2c1c65ac607d LGPL-2.1 autotools libipatcher yes
+# libpatchfinder's configure refuses to run without Apple's Mach-O headers, and no build flag can
+# supply them: its --without-macho branch disables kernelpatchfinder and txmpatchfinder, which is
+# the patching futurerestore exists for. cctools' own include tree is not self-contained - at this
+# tag its loader.h includes <mach/machine.h>, <mach/vm_prot.h>, <mach/machine/thread_status.h> and
+# <architecture/byte_order.h>, and cctools ships none of the mach/ ones, because its own build
+# generates them from xnu.
+#
+# So this is a headers-only source, fetched at build time and never committed: nothing from it is
+# compiled or linked, and no header from it enters this repository. The two seds the build applies
+# are upstream's own recipe for this exact library (tihmstar/libpatchfinder, .github/workflows/
+# main.yml, the Linux branch), not something invented here, and both are printed in the build log.
+# Five typedefs is the whole of it: libpatchfinder includes only <mach-o/loader.h> and
+# <mach-o/nlist.h> and uses no CPU_TYPE_ or CPU_SUBTYPE_ constant anywhere, and vm_prot_t is
+# Apple's own definition (osfmk/mach/vm_prot.h: typedef int vm_prot_t).
+#
+# The sha256 is the guard: if GitHub re-packs the tarball the build stops instead of quietly
+# taking a different tree.
+#
+# headers <name> <tarball> <tag> <license> <sha256>
+headers cctools-headers https://codeload.github.com/apple-oss-distributions/cctools/tar.gz/refs/tags/cctools-973.0.1 cctools-973.0.1 APSL-2.0 54e75cec4141192c71e2ea9fade310cc101333552110fa4e423d61a2f9f93b20
+
 # The version that goes into the generated libtatsu.pc: the tag at that commit, so a rebuild
 # writes the same file. Nothing in the template is decided at build time.
 pc_version 46

@@ -161,8 +161,69 @@ jobs:
             echo "built $name"
           }
 
+          # Apple's Mach-O headers, headers only. libpatchfinder's configure refuses to run without
+          # them and no flag can supply them. cctools' include tree is not self-contained - its
+          # loader.h asks for mach/ headers cctools generates from xnu in its own build - so the two
+          # seds below are upstream's own recipe for this library (tihmstar/libpatchfinder,
+          # .github/workflows/main.yml). They are applied to a copy fetched at build time; nothing
+          # from cctools is committed, compiled or linked, and the log prints both edits.
+          build_headers() {
+            name="$1"; url="$2"; tag="$3"; license="$4"; sha="$5"
+            tarball="$root/$name.tar.gz"
+            echo "=== $name $tag ($license, headers only) ==="
+            curl -sSL -o "$tarball" "$url" || { echo "FAILED: download $name $tag"; return 1; }
+            got=$(sha256sum "$tarball" | awk '{print $1}')
+            if [ "$got" != "$sha" ]; then echo "FAILED: $name $tag tarball is sha256 $got, the lock says $sha"; return 1; fi
+            echo "OK sha256 $got matches the lock"
+            rm -rf "$root/$name"; mkdir -p "$root/$name"
+            tar xzf "$tarball" -C "$root/$name" --strip-components=1 || { echo "FAILED: unpack $name $tag"; return 1; }
+            loader="$root/$name/include/mach-o/loader.h"
+            [ -f "$loader" ] || { echo "FAILED: $name $tag has no include/mach-o/loader.h"; return 1; }
+            echo "sed 1/2: commenting out loader.h's own includes, which ask for mach/ headers cctools does not ship"
+            sed -i 's_#include_//_g' "$loader"
+            # The block that replaces the include it used to have. Every typedef is Apple's own
+            # definition and the comment says where each comes from, so whoever reads this build
+            # later can check the types instead of trusting them.
+            {
+              echo '#include <stdint.h>'
+              echo '/* Injected by the payload build, in place of the includes commented out above.'
+              echo '   cctools does not ship the mach/ headers those includes ask for.'
+              echo '   integer_t, cpu_type_t, cpu_subtype_t, cpu_threadtype_t: mach/machine.h,'
+              echo '   apple-oss-distributions/xnu.'
+              echo '   vm_prot_t: osfmk/mach/vm_prot.h, apple-oss-distributions/xnu, which reads'
+              echo '   exactly: typedef int vm_prot_t; */'
+              echo 'typedef int integer_t;'
+              echo 'typedef integer_t cpu_type_t;'
+              echo 'typedef integer_t cpu_subtype_t;'
+              echo 'typedef integer_t cpu_threadtype_t;'
+              echo 'typedef int vm_prot_t;'
+            } > "$root/$name/injected.h"
+            echo "sed 2/2: replacing the commented-out #include <stdint.h> with that block"
+            awk -v block="$root/$name/injected.h" '
+              $0 == "// <stdint.h>" { while ((getline l < block) > 0) print l; close(block); next }
+              { print }
+            ' "$loader" > "$loader.new" || { echo "FAILED: could not rewrite $loader"; return 1; }
+            mv "$loader.new" "$loader"
+            grep -q 'typedef int vm_prot_t;' "$loader" || { echo "FAILED: the injected block did not land in $loader"; return 1; }
+            cp -r "$root/$name/include/mach-o" "$prefix/include/" || { echo "FAILED: install $name headers"; return 1; }
+            for h in loader.h nlist.h; do
+              [ -f "$prefix/include/mach-o/$h" ] || { echo "FAILED: $prefix/include/mach-o/$h is missing after installing $name"; return 1; }
+            done
+            echo "installed $(ls "$prefix/include/mach-o" | wc -l) headers under $prefix/include/mach-o"
+            echo "licence $license: compile-time headers only, not redistributed, not linked into the payload"
+          }
+
           # A here-string, not a pipe: a pipeline runs the loop in a subshell, and an exit inside
           # it would end the subshell while the job went on to report success.
+          # Headers first: libpatchfinder's configure checks for them before it checks anything else.
+          headers=$(grep '^headers ' "$repo/engine/futurerestore.lock")
+          if [ -n "$headers" ]; then
+            while read -r _ name url tag license sha; do
+              [ -n "$name" ] || continue
+              build_headers "$name" "$url" "$tag" "$license" "$sha" || exit 1
+            done <<< "$headers"
+          fi
+
           deps=$(grep '^dep ' "$repo/engine/futurerestore.lock")
           [ -n "$deps" ] || { echo "FAILED: the lock names no dependencies"; exit 1; }
           while read -r _ name url commit license build pc ships lib; do
