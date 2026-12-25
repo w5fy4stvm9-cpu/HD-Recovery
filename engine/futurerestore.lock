@@ -99,3 +99,11 @@ headers cctools-headers https://codeload.github.com/apple-oss-distributions/ccto
 # The version that goes into the generated libtatsu.pc: the tag at that commit, so a rebuild
 # writes the same file. Nothing in the template is decided at build time.
 pc_version 46
+
+# Reproducibility, written here so two hashes are never read as tampering. Two builds of this pin
+# from the same tree produced different sha256 values for a futurerestore.exe of the same 479,744
+# bytes: d9dd7b64aa9fc3dbd4ecc4072e5e4cf1df4479fec3a0a75be5036fb5dc04b65a in run 51684291143 and
+# 1415630fca921025745c396bc930c0ec4e1a91da10ec176327d9a546a643ece7 in run 51689282809. The build
+# is not bit-reproducible: timestamps and absolute paths are embedded in the binary. A published
+# hash therefore belongs to one artifact and never to "the futurerestore build", and a hash
+# compared against anything but the archive it came with proves nothing either way.
