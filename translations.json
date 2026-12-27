@@ -25307,6 +25307,366 @@
       "es": "La imagen viene de aquí:",
       "pt": "A imagem vem daqui:",
       "vi": "Ảnh lấy từ đây:"
+    },
+    "BuildManifest в этом IPSW не читается.": {
+      "en": "The BuildManifest inside this IPSW cannot be read.",
+      "zh": "无法读取这个 IPSW 中的 BuildManifest。",
+      "ar": "لا يمكن قراءة ملف BuildManifest داخل ملف IPSW هذا.",
+      "es": "No se puede leer el BuildManifest de este IPSW.",
+      "pt": "Não é possível ler o BuildManifest neste IPSW.",
+      "vi": "Không đọc được BuildManifest trong tệp IPSW này."
+    },
+    "ECID этого Mac прочитан не был: выберите его в списке устройств.": {
+      "en": "This Mac's ECID was not read: pick it in the device list.",
+      "zh": "没有读到这台 Mac 的 ECID：请在设备列表中选择它。",
+      "ar": "لم تُقرأ قيمة ECID لهذا الجهاز: اختره من قائمة الأجهزة.",
+      "es": "No se leyó el ECID de este Mac: selecciónalo en la lista de dispositivos.",
+      "pt": "O ECID deste Mac não foi lido: selecione-o na lista de dispositivos.",
+      "vi": "Chưa đọc được ECID của máy Mac này: hãy chọn nó trong danh sách thiết bị."
+    },
+    "IPSW собран для {model}, а подключён {device}.": {
+      "en": "The IPSW is built for {model}, and the connected Mac is {device}.",
+      "zh": "该 IPSW 是为 {model} 构建的，而连接的是 {device}。",
+      "ar": "ملف IPSW مبني لـ {model}، والموصول الآن {device}.",
+      "es": "El IPSW está hecho para {model} y el conectado es {device}.",
+      "pt": "O IPSW é para {model} e o conectado é {device}.",
+      "vi": "IPSW được tạo cho {model}, nhưng máy đang kết nối là {device}."
+    },
+    "IPSW: macOS {version} ({build})": {
+      "en": "IPSW: macOS {version} ({build})",
+      "zh": "IPSW：macOS {version}（{build}）",
+      "ar": "IPSW: macOS {version} ({build})",
+      "es": "IPSW: macOS {version} ({build})",
+      "pt": "IPSW: macOS {version} ({build})",
+      "vi": "IPSW: macOS {version} ({build})"
+    },
+    "Mac в DFU не найден.": {
+      "en": "No Mac in DFU was found.",
+      "zh": "没有找到处于 DFU 的 Mac。",
+      "ar": "لا يوجد جهاز Mac في وضع DFU.",
+      "es": "No se encontró ningún Mac en DFU.",
+      "pt": "Nenhum Mac em DFU foi encontrado.",
+      "vi": "Không tìm thấy máy Mac nào ở chế độ DFU."
+    },
+    "Mac в DFU не найден: выберите его в списке устройств.": {
+      "en": "No Mac in DFU was found: pick it in the device list.",
+      "zh": "没有找到处于 DFU 的 Mac：请在设备列表中选择它。",
+      "ar": "لا يوجد جهاز Mac في وضع DFU: اختره من قائمة الأجهزة.",
+      "es": "No se encontró ningún Mac en DFU: selecciónalo en la lista de dispositivos.",
+      "pt": "Nenhum Mac em DFU foi encontrado: selecione-o na lista de dispositivos.",
+      "vi": "Không tìm thấy máy Mac nào ở chế độ DFU: hãy chọn nó trong danh sách thiết bị."
+    },
+    "Mac в DFU: {name}, ECID {ecid}, драйвер готов.": {
+      "en": "Mac in DFU: {name}, ECID {ecid}, driver ready.",
+      "zh": "Mac 处于 DFU：{name}，ECID {ecid}，驱动已就绪。",
+      "ar": "جهاز Mac في وضع DFU: {name}، وECID {ecid}، والدرايفر جاهز.",
+      "es": "Mac en DFU: {name}, ECID {ecid}, controlador listo.",
+      "pt": "Mac em DFU: {name}, ECID {ecid}, driver pronto.",
+      "vi": "Mac ở chế độ DFU: {name}, ECID {ecid}, driver đã sẵn sàng."
+    },
+    "Restore стирает диск этого Mac. Данные вернуть нельзя. Revive переустанавливает прошивку и оставляет данные.": {
+      "en": "Restore erases this Mac's disk and the data cannot be brought back. Revive reinstalls the firmware and keeps the data.",
+      "zh": "Restore 会抹掉这台 Mac 的磁盘，数据无法恢复。Revive 只重装固件并保留数据。",
+      "ar": "أمر Restore يمحو قرص هذا الجهاز ولا يمكن استرجاع البيانات. وأمر Revive يعيد تثبيت البرنامج الثابت ويحفظ البيانات.",
+      "es": "Restore borra el disco de este Mac y los datos no se pueden recuperar. Revive reinstala el firmware y conserva los datos.",
+      "pt": "O Restore apaga o disco deste Mac e os dados não voltam. O Revive reinstala o firmware e mantém os dados.",
+      "vi": "Restore sẽ xóa ổ đĩa của máy Mac này và không thể lấy lại dữ liệu. Revive cài lại firmware và giữ nguyên dữ liệu."
+    },
+    "Restore стирает диск этого Mac. Данные вернуть нельзя. Нажмите «Стереть и восстановить» ещё раз, чтобы подтвердить.": {
+      "en": "Restore erases this Mac's disk and the data cannot be brought back. Press Erase and restore once more to confirm.",
+      "zh": "Restore 会抹掉这台 Mac 的磁盘，数据无法恢复。再按一次「抹掉并恢复」以确认。",
+      "ar": "أمر Restore يمحو قرص هذا الجهاز ولا يمكن استرجاع البيانات. اضغط زر المسح والاستعادة مرة أخرى للتأكيد.",
+      "es": "Restore borra el disco de este Mac y los datos no se pueden recuperar. Pulsa Borrar y restaurar otra vez para confirmar.",
+      "pt": "O Restore apaga o disco deste Mac e os dados não voltam. Pressione Apagar e restaurar mais uma vez para confirmar.",
+      "vi": "Restore sẽ xóa ổ đĩa của máy Mac này và không thể lấy lại dữ liệu. Nhấn Xóa và khôi phục thêm một lần để xác nhận."
+    },
+    "Windows видит устройство Apple VID 05AC PID {pid} с драйвером {driver}, а restorekit его не перечислил. Нажмите «Проверить снова»; если оно не появится, закройте iTunes и повторите.": {
+      "en": "Windows sees an Apple device VID 05AC PID {pid} with driver {driver}, but restorekit did not list it. Press Check again; if it does not appear, close iTunes and retry.",
+      "zh": "Windows 看到一个 Apple 设备 VID 05AC PID {pid}，驱动为 {driver}，但 restorekit 没有列出它。请按「重新检查」；若仍不出现，关闭 iTunes 后重试。",
+      "ar": "ويندوز يرى جهاز Apple بالمعرّف VID 05AC PID {pid} والدرايفر {driver}، لكن restorekit لم يسرده. اضغط «تحقق مرة أخرى»؛ وإن لم يظهر فأغلق iTunes وأعد المحاولة.",
+      "es": "Windows ve un dispositivo Apple VID 05AC PID {pid} con el controlador {driver}, pero restorekit no lo lista. Pulsa Comprobar de nuevo; si no aparece, cierra iTunes y reinténtalo.",
+      "pt": "O Windows vê um dispositivo Apple VID 05AC PID {pid} com o driver {driver}, mas o restorekit não o listou. Pressione Verificar de novo; se não aparecer, feche o iTunes e tente outra vez.",
+      "vi": "Windows thấy thiết bị Apple VID 05AC PID {pid} với driver {driver}, nhưng restorekit không liệt kê nó. Nhấn Kiểm tra lại; nếu vẫn không thấy, hãy đóng iTunes và thử lại."
+    },
+    "Windows видит устройство Apple VID 05AC PID {pid}, но драйвер к нему не привязан. Привяжите WinUSB командой restorekit setup-driver и проверьте снова.": {
+      "en": "Windows sees an Apple device VID 05AC PID {pid}, but no driver is bound to it. Bind WinUSB with restorekit setup-driver, then check again.",
+      "zh": "Windows 看到一个 Apple 设备 VID 05AC PID {pid}，但没有绑定驱动。请用 restorekit setup-driver 绑定 WinUSB，然后重新检查。",
+      "ar": "ويندوز يرى جهاز Apple بالمعرّف VID 05AC PID {pid}، لكن لا يوجد درايفر مرتبط به. اربط WinUSB بالأمر restorekit setup-driver ثم تحقق مرة أخرى.",
+      "es": "Windows ve un dispositivo Apple VID 05AC PID {pid}, pero no tiene controlador asociado. Asocia WinUSB con restorekit setup-driver y comprueba de nuevo.",
+      "pt": "O Windows vê um dispositivo Apple VID 05AC PID {pid}, mas nenhum driver está associado. Associe o WinUSB com restorekit setup-driver e verifique de novo.",
+      "vi": "Windows thấy thiết bị Apple VID 05AC PID {pid} nhưng chưa gắn driver. Hãy gắn WinUSB bằng lệnh restorekit setup-driver rồi kiểm tra lại."
+    },
+    "Windows не видит ни одного устройства Apple на USB.": {
+      "en": "Windows sees no Apple device on USB.",
+      "zh": "Windows 在 USB 上看不到任何 Apple 设备。",
+      "ar": "ويندوز لا يرى أي جهاز Apple على USB.",
+      "es": "Windows no ve ningún dispositivo Apple en USB.",
+      "pt": "O Windows não vê nenhum dispositivo Apple no USB.",
+      "vi": "Windows không thấy thiết bị Apple nào trên USB."
+    },
+    "restorekit вернул не JSON: {why}": {
+      "en": "restorekit did not return JSON: {why}",
+      "zh": "restorekit 返回的不是 JSON：{why}",
+      "ar": "لم يُرجع restorekit بيانات JSON: {why}",
+      "es": "restorekit no devolvió JSON: {why}",
+      "pt": "O restorekit não devolveu JSON: {why}",
+      "vi": "restorekit không trả về JSON: {why}"
+    },
+    "restorekit не найден. Установите его и нажмите «Проверить снова».": {
+      "en": "restorekit was not found. Install it, then press Check again.",
+      "zh": "没有找到 restorekit。请安装它，然后按「重新检查」。",
+      "ar": "لم يتم العثور على restorekit. ثبّته ثم اضغط «تحقق مرة أخرى».",
+      "es": "No se encontró restorekit. Instálalo y pulsa Comprobar de nuevo.",
+      "pt": "O restorekit não foi encontrado. Instale-o e pressione Verificar de novo.",
+      "vi": "Không tìm thấy restorekit. Hãy cài nó rồi nhấn Kiểm tra lại."
+    },
+    "Восстановление Mac (T2 и Apple Silicon)": {
+      "en": "Mac restore (T2 and Apple Silicon)",
+      "zh": "Mac 恢复（T2 与 Apple Silicon）",
+      "ar": "استعادة أجهزة Mac (T2 وApple Silicon)",
+      "es": "Restauración de Mac (T2 y Apple Silicon)",
+      "pt": "Restauração de Mac (T2 e Apple Silicon)",
+      "vi": "Khôi phục Mac (T2 và Apple Silicon)"
+    },
+    "Время": {
+      "en": "Time",
+      "zh": "时间",
+      "ar": "الوقت",
+      "es": "Tiempo",
+      "pt": "Tempo",
+      "vi": "Thời gian"
+    },
+    "Время: {minutes} мин": {
+      "en": "Time: {minutes} min",
+      "zh": "用时：{minutes} 分钟",
+      "ar": "الوقت: {minutes} دقيقة",
+      "es": "Tiempo: {minutes} min",
+      "pt": "Tempo: {minutes} min",
+      "vi": "Thời gian: {minutes} phút"
+    },
+    "Выберите файл IPSW для Mac.": {
+      "en": "Choose the IPSW file for the Mac.",
+      "zh": "请选择这台 Mac 的 IPSW 文件。",
+      "ar": "اختر ملف IPSW الخاص بجهاز Mac.",
+      "es": "Elige el archivo IPSW del Mac.",
+      "pt": "Escolha o arquivo IPSW do Mac.",
+      "vi": "Chọn tệp IPSW cho máy Mac."
+    },
+    "Готово: код {rc}, шагов {n}, {minutes} мин. Журнал: {log}": {
+      "en": "Done: code {rc}, {n} steps, {minutes} min. Log: {log}",
+      "zh": "完成：退出代码 {rc}，{n} 个步骤，{minutes} 分钟。日志：{log}",
+      "ar": "تم: الرمز {rc}، والخطوات {n}، والوقت {minutes} دقيقة. السجل: {log}",
+      "es": "Hecho: código {rc}, {n} pasos, {minutes} min. Registro: {log}",
+      "pt": "Concluído: código {rc}, {n} etapas, {minutes} min. Registro: {log}",
+      "vi": "Xong: mã {rc}, {n} bước, {minutes} phút. Nhật ký: {log}"
+    },
+    "Действие: {action}": {
+      "en": "Action: {action}",
+      "zh": "操作：{action}",
+      "ar": "الإجراء: {action}",
+      "es": "Acción: {action}",
+      "pt": "Ação: {action}",
+      "vi": "Hành động: {action}"
+    },
+    "Журнал": {
+      "en": "Log",
+      "zh": "日志",
+      "ar": "السجل",
+      "es": "Registro",
+      "pt": "Registro",
+      "vi": "Nhật ký"
+    },
+    "Журнал: {log}": {
+      "en": "Log: {log}",
+      "zh": "日志：{log}",
+      "ar": "السجل: {log}",
+      "es": "Registro: {log}",
+      "pt": "Registro: {log}",
+      "vi": "Nhật ký: {log}"
+    },
+    "Код выхода": {
+      "en": "Exit code",
+      "zh": "退出代码",
+      "ar": "رمز الخروج",
+      "es": "Código de salida",
+      "pt": "Código de saída",
+      "vi": "Mã thoát"
+    },
+    "Код выхода: {rc}": {
+      "en": "Exit code: {rc}",
+      "zh": "退出代码：{rc}",
+      "ar": "رمز الخروج: {rc}",
+      "es": "Código de salida: {rc}",
+      "pt": "Código de saída: {rc}",
+      "vi": "Mã thoát: {rc}"
+    },
+    "Команда: {argv}": {
+      "en": "Command: {argv}",
+      "zh": "命令：{argv}",
+      "ar": "الأمر: {argv}",
+      "es": "Comando: {argv}",
+      "pt": "Comando: {argv}",
+      "vi": "Lệnh: {argv}"
+    },
+    "Недопустимый параметр: {token}.": {
+      "en": "Not an allowed option: {token}.",
+      "zh": "不允许的参数：{token}。",
+      "ar": "معامل غير مسموح: {token}.",
+      "es": "Opción no permitida: {token}.",
+      "pt": "Opção não permitida: {token}.",
+      "vi": "Tham số không được phép: {token}."
+    },
+    "Неизвестное действие: {action}.": {
+      "en": "Unknown action: {action}.",
+      "zh": "未知操作：{action}。",
+      "ar": "إجراء غير معروف: {action}.",
+      "es": "Acción desconocida: {action}.",
+      "pt": "Ação desconhecida: {action}.",
+      "vi": "Hành động không rõ: {action}."
+    },
+    "Перевести Mac в DFU с Windows может только аппаратный ключ USB-PD: программно это невозможно, и без ключа Mac в DFU не появится.": {
+      "en": "Only a USB-PD hardware key can put a Mac into DFU from Windows: software cannot do it, and without the key the Mac will not appear in DFU.",
+      "zh": "在 Windows 上只有 USB-PD 硬件钥匙才能让 Mac 进入 DFU：软件做不到，没有钥匙 Mac 不会以 DFU 出现。",
+      "ar": "إدخال جهاز Mac إلى وضع DFU من ويندوز يحتاج مفتاح USB-PD عتادياً: البرنامج لا يستطيع ذلك، وبدون المفتاح لن يظهر الجهاز في DFU.",
+      "es": "Solo una llave USB-PD física puede poner un Mac en DFU desde Windows: el software no puede, y sin la llave el Mac no aparece en DFU.",
+      "pt": "Só uma chave USB-PD física coloca um Mac em DFU a partir do Windows: o software não consegue, e sem a chave o Mac não aparece em DFU.",
+      "vi": "Chỉ một khóa USB-PD phần cứng mới đưa được máy Mac vào DFU từ Windows: phần mềm không làm được, và không có khóa thì Mac sẽ không hiện ở DFU."
+    },
+    "Переустановить прошивку, сохранив данные": {
+      "en": "Reinstall the firmware, keeping the data",
+      "zh": "重装固件并保留数据",
+      "ar": "إعادة تثبيت البرنامج الثابت مع حفظ البيانات",
+      "es": "Reinstalar el firmware conservando los datos",
+      "pt": "Reinstalar o firmware mantendo os dados",
+      "vi": "Cài lại firmware và giữ nguyên dữ liệu"
+    },
+    "Последний шаг": {
+      "en": "Last step",
+      "zh": "最后一步",
+      "ar": "آخر خطوة",
+      "es": "Último paso",
+      "pt": "Última etapa",
+      "vi": "Bước cuối"
+    },
+    "Последний шаг: {last}": {
+      "en": "Last step: {last}",
+      "zh": "最后一步：{last}",
+      "ar": "آخر خطوة: {last}",
+      "es": "Último paso: {last}",
+      "pt": "Última etapa: {last}",
+      "vi": "Bước cuối: {last}"
+    },
+    "Прошивку Mac восстанавливает restorekit. Его нет в комплекте: программа запускает установленную копию отдельным процессом. Скачайте её с github.com/fcjr/restorekit.": {
+      "en": "The Mac's firmware is restored by restorekit. It is not included: the app starts an installed copy as a separate process. Download it from github.com/fcjr/restorekit.",
+      "zh": "Mac 的固件由 restorekit 恢复。它不在安装包内：程序以独立进程启动已安装的副本。请从 github.com/fcjr/restorekit 下载。",
+      "ar": "استعادة البرنامج الثابت لجهاز Mac يقوم بها restorekit. وهو غير مضمّن مع البرنامج: التطبيق يشغّل نسخة مثبتة كعملية منفصلة. حمّله من github.com/fcjr/restorekit.",
+      "es": "El firmware del Mac lo restaura restorekit. No viene incluido: la aplicación inicia una copia instalada como proceso aparte. Descárgalo de github.com/fcjr/restorekit.",
+      "pt": "O firmware do Mac é restaurado pelo restorekit. Ele não vem incluído: o app inicia uma cópia instalada como processo separado. Baixe em github.com/fcjr/restorekit.",
+      "vi": "Firmware của máy Mac do restorekit khôi phục. Nó không có sẵn trong bộ cài: ứng dụng chạy bản đã cài như một tiến trình riêng. Tải tại github.com/fcjr/restorekit."
+    },
+    "Стереть и восстановить": {
+      "en": "Erase and restore",
+      "zh": "抹掉并恢复",
+      "ar": "المسح والاستعادة",
+      "es": "Borrar y restaurar",
+      "pt": "Apagar e restaurar",
+      "vi": "Xóa và khôi phục"
+    },
+    "Указать restorekit": {
+      "en": "Point to restorekit",
+      "zh": "指定 restorekit",
+      "ar": "تحديد restorekit",
+      "es": "Indicar restorekit",
+      "pt": "Indicar o restorekit",
+      "vi": "Chỉ đường dẫn restorekit"
+    },
+    "Файл не читается как IPSW: это не zip-архив Apple.": {
+      "en": "The file does not read as an IPSW: it is not an Apple zip archive.",
+      "zh": "该文件无法作为 IPSW 读取：它不是 Apple 的 zip 压缩包。",
+      "ar": "لا يُقرأ الملف كملف IPSW: ليس أرشيف zip من Apple.",
+      "es": "El archivo no se lee como IPSW: no es un zip de Apple.",
+      "pt": "O arquivo não é lido como IPSW: não é um zip da Apple.",
+      "vi": "Tệp không đọc được như IPSW: đây không phải tệp zip của Apple."
+    },
+    "Шагов: {n}": {
+      "en": "Steps: {n}",
+      "zh": "步骤：{n}",
+      "ar": "الخطوات: {n}",
+      "es": "Pasos: {n}",
+      "pt": "Etapas: {n}",
+      "vi": "Số bước: {n}"
+    },
+    "Это не IPSW для Mac: в BuildManifest нет MacOSVariant.": {
+      "en": "This is not a Mac IPSW: its BuildManifest has no MacOSVariant.",
+      "zh": "这不是 Mac 的 IPSW：其 BuildManifest 中没有 MacOSVariant。",
+      "ar": "هذا ليس ملف IPSW لجهاز Mac: لا يوجد MacOSVariant في BuildManifest.",
+      "es": "Este no es un IPSW de Mac: su BuildManifest no tiene MacOSVariant.",
+      "pt": "Este não é um IPSW de Mac: o BuildManifest não tem MacOSVariant.",
+      "vi": "Đây không phải IPSW cho Mac: BuildManifest không có MacOSVariant."
+    },
+    "Этот Mac не в DFU: {mode}. Восстановление начинается только из DFU.": {
+      "en": "This Mac is not in DFU: {mode}. A restore starts only from DFU.",
+      "zh": "这台 Mac 不在 DFU：{mode}。恢复只能从 DFU 开始。",
+      "ar": "هذا الجهاز ليس في وضع DFU: {mode}. الاستعادة تبدأ من DFU فقط.",
+      "es": "Este Mac no está en DFU: {mode}. La restauración solo empieza desde DFU.",
+      "pt": "Este Mac não está em DFU: {mode}. A restauração só começa em DFU.",
+      "vi": "Máy Mac này không ở DFU: {mode}. Chỉ khôi phục được từ DFU."
+    },
+    "готов": {
+      "en": "ready",
+      "zh": "已就绪",
+      "ar": "جاهز",
+      "es": "listo",
+      "pt": "pronto",
+      "vi": "sẵn sàng"
+    },
+    "мин": {
+      "en": "min",
+      "zh": "分钟",
+      "ar": "دقيقة",
+      "es": "min",
+      "pt": "min",
+      "vi": "phút"
+    },
+    "не привязан": {
+      "en": "not bound",
+      "zh": "未绑定",
+      "ar": "غير مرتبط",
+      "es": "sin asociar",
+      "pt": "não associado",
+      "vi": "chưa gắn"
+    },
+    "пустой ответ": {
+      "en": "empty answer",
+      "zh": "空回复",
+      "ar": "رد فارغ",
+      "es": "respuesta vacía",
+      "pt": "resposta vazia",
+      "vi": "phản hồi rỗng"
+    },
+    "Mac на столе": {
+      "en": "Mac on the bench",
+      "zh": "工作台上的 Mac",
+      "ar": "جهاز Mac على الطاولة",
+      "es": "Mac en la mesa",
+      "pt": "Mac na bancada",
+      "vi": "Mac trên bàn"
+    },
+    "Идёт {action}: {step}": {
+      "en": "Running {action}: {step}",
+      "zh": "正在执行 {action}：{step}",
+      "ar": "جارٍ {action}: {step}",
+      "es": "En curso {action}: {step}",
+      "pt": "Em curso {action}: {step}",
+      "vi": "Đang chạy {action}: {step}"
+    },
+    "Windows попросит подтверждение администратора один раз: restorekit привязывает драйвер к Mac во время восстановления.": {
+      "en": "Windows will ask for administrator approval once: restorekit binds the driver to the Mac during the restore.",
+      "zh": "Windows 会请求一次管理员确认：restorekit 会在恢复过程中为 Mac 绑定驱动。",
+      "ar": "سيندوز سيطلب موافقة المسؤول مرة واحدة: restorekit يربط الدرايفر بالجهاز أثناء الاستعادة.",
+      "es": "Windows pedirá permiso de administrador una vez: restorekit asocia el controlador al Mac durante la restauración.",
+      "pt": "O Windows vai pedir permissão de administrador uma vez: o restorekit associa o driver ao Mac durante a restauração.",
+      "vi": "Windows sẽ hỏi quyền quản trị một lần: restorekit gắn driver cho máy Mac trong lúc khôi phục."
     }
   }
 }

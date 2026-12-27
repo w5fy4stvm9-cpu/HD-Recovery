@@ -21,6 +21,7 @@ import backupdata_types
 import commands
 import errorcodes
 import logcheck
+import macrestore
 import bootlog
 import diagnostics
 import gauge
@@ -322,7 +323,7 @@ class Studio:
     def __init__(self):
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
-        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
+        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':'','restorekit':str(load_preferences().get('restorekit',''))}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None; self._mac=None
         # The firmware page's picker: the catalogue rows for one model, the model they were
         # read for, and the line the page shows under its buttons. Kept apart from _tools
         # because it is not a tool's answer, it is the page's own state.
@@ -409,7 +410,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'mac':(dict(self._mac) if self._mac else None),'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -3587,6 +3588,87 @@ class Studio:
             self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':[],'items':0,'bytes':0}
         threading.Thread(target=work,daemon=True).start()
         return {'ok':True}
+    def mac_status(self):
+        """What is on the bench for a T2 or Apple Silicon Mac, and why one may not appear."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        try:
+            answer=macrestore.state(self._paths.get('restorekit',''))
+        except Exception as error:  # noqa: BLE001 - the card reports what the tool answered
+            return {'ok':False,'error':str(error)[:300]}
+        with self._lock:
+            self._mac={**answer,'report':(self._mac or {}).get('report')}
+        return {'ok':True,**answer}
+
+    def mac_tool(self,path=''):
+        """Remember where restorekit is. Nothing is downloaded and nothing is bundled."""
+        text=str(path or '').strip()
+        if text:
+            chosen=Path(text)
+            if not chosen.is_file():
+                return {'ok':False,'error':self._tr('restorekit не найден. Установите его и нажмите «Проверить снова».')}
+            save_preferences({'restorekit':str(chosen)})
+            with self._lock:self._paths['restorekit']=str(chosen)
+        return self.mac_status()
+
+    def mac_ipsw(self,path):
+        """Identify the firmware file by its own manifest before any button uses it."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        try:
+            info=macrestore.ipsw(path)
+        except ValueError as error:
+            return {'ok':False,'error':self._tr(str(error))}
+        self._write(self._tr('IPSW: macOS {version} ({build})',version=info['version'],build=info['build']),'ok')
+        return {'ok':True,**info}
+
+    def mac_pick(self,kind):
+        """Pick the firmware file or the restorekit program. Nothing is started here."""
+        kind='ipsw' if str(kind)=='ipsw' else 'package'
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+        chosen=self._dialog(kind)
+        if not chosen:
+            return {'ok':False,'error':self._tr('Файл не выбран: ничего не изменилось.')}
+        if kind=='package':
+            return self.mac_tool(chosen)
+        answer=self.mac_ipsw(chosen)
+        if answer.get('ok'):
+            with self._lock:self._mac={**(self._mac or {}),'ipsw':answer}
+        return answer
+
+    def mac_run(self,action,path,ecid=None,confirmed=False):
+        """One restore or one revive, from the Mac in DFU, with every line kept."""
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            self._busy=True
+        try:
+            current=macrestore.state(self._paths.get('restorekit',''))
+            macs=[item for item in current['macs'] if item['mode']=='dfu']
+            chosen=None
+            if ecid not in (None,''):
+                chosen=next((item for item in macs if str(item.get('ecid'))==str(ecid)),None)
+            elif len(macs)==1:
+                chosen=macs[0]
+            if chosen is None:
+                raise ValueError(self._tr('Mac в DFU не найден: выберите его в списке устройств.'))
+            info=macrestore.ipsw(path)
+            wrong=macrestore.model_refusal(info,chosen['model'])
+            if wrong:raise ValueError(wrong)
+            if action=='restore' and not confirmed:
+                raise ValueError(self._tr('Restore стирает диск этого Mac. Данные вернуть нельзя. Нажмите «Стереть и восстановить» ещё раз, чтобы подтвердить.'))
+            self._set_stage('Идёт {action}: {step}',action=action,step='')
+            folder=c.DATA/'mac'/time.strftime('%Y%m%d-%H%M%S')
+            result=macrestore.run(action,current['tool'],path,chosen['ecid'],folder,confirmed=confirmed,
+                                  on_step=lambda step,progress: self._set_stage('Идёт {action}: {step}',action=action,step=step or ''))
+            with self._lock:self._mac={**current,'report':result}
+        except ValueError as error:
+            return {'ok':False,'error':str(error)[:400]}
+        finally:
+            with self._lock:self._busy=False
+        self._write(self._tr('Готово: код {rc}, шагов {n}, {minutes} мин. Журнал: {log}',rc=result['exit'],n=result['step_count'],minutes=result['minutes'],log=result['log']),'ok')
+        return {'ok':True,'report':result,'text':macrestore.summary(result)}
+
     def console_clear(self):
         with self._lock:self._console=[]
         return {'ok':True}
