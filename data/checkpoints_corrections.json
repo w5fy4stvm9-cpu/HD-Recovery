@@ -12,9 +12,25 @@
    "why": "The workbook gives this row the namespace Display, and the row is not a display step. Stockholm is the NFC controller: the restore log opens com.apple.uart.stockholm and the failing step is _NFRestoreNfcFirmwareStep, and our own row 0x1304 update_stockholm already reads 'обновить прошивку Stockholm (NFC)' with namespace Restore. The file contradicted itself, and 0x1330 sent a technician to the display. The identifier stays verbatim."
   },
   {
-   "code": "0x067BF1",
+   "code": "0x067B-F1",
    "action": "remove",
-   "why": "Not a checkpoint. Six hex digits with a restore-step function name pasted on it (perform_restore_installing) and the gloss 'сбой обновления Rose'. A checkpoint code in this dataset is three or four hex digits; this row cannot match a log line and would make the tab answer a code that is not a checkpoint."
+   "why": "Not a checkpoint. Six hex digits with a restore-step function name pasted on it (perform_restore_installing) and the gloss 'сбой обновления Rose'. A checkpoint code in this dataset is three or four hex digits; this row cannot match a log line and would make the tab answer a code that is not a checkpoint. The importer now keeps the suffix the workbook writes (0X067B-F1) instead of merging it into 067BF1, so the correction names the row by the key the sheet actually produces."
+  },
+  {
+   "code": "0x132A-S",
+   "action": "patch",
+   "set": {
+    "models": "Not model-bound: seen in logs for iPhone 6s, iPhone 7 and iPhone 12 Pro"
+   },
+   "why": "The rejection line the workbook files as 0X132A-S. The workbook gives this row the model range 'iPhone 16 – 18 (All)'. The line is printed by the tool, not by the phone: the same line appears in the published 3uTools log of an iPhone 12 Pro stuck at 80% (reddit r/ifixit, 2023) and in idevicerestore's own logs for an iPhone 6s (issue #235, 2018) and an iPhone 7 (issue #370, 2020). A range that starts at the iPhone 16 would hide the row from the phones the line was actually seen on."
+  },
+  {
+   "code": "0x132A-D",
+   "action": "patch",
+   "set": {
+    "models": "Not model-bound: seen in logs for iPhone 6s, iPhone 7 and iPhone 12 Pro"
+   },
+   "why": "The 'Sending BasebandData' sub-step the workbook files as 0X132A-D. The host prints it before the phone answers, and it appears in the same logs as the rejection line, from an iPhone 6 Plus (idevicerestore issue #45, 2015) to an iPhone 12 Pro (the 3uTools log above). The workbook gives this row the model range 'iPhone 16 – 18 (All)'. The line is printed by the tool, not by the phone: the same line appears in the published 3uTools log of an iPhone 12 Pro stuck at 80% (reddit r/ifixit, 2023) and in idevicerestore's own logs for an iPhone 6s (issue #235, 2018) and an iPhone 7 (issue #370, 2020). A range that starts at the iPhone 16 would hide the row from the phones the line was actually seen on."
   }
  ]
 }

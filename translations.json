@@ -25307,6 +25307,256 @@
       "es": "La imagen viene de aquí:",
       "pt": "A imagem vem daqui:",
       "vi": "Ảnh lấy từ đây:"
+    },
+    "Журнал последнего восстановления": {
+      "ru": "Журнал последнего восстановления",
+      "en": "The last restore's log",
+      "zh": "最近一次恢复的日志",
+      "ar": "سجل آخر استعادة",
+      "es": "El registro de la última restauración",
+      "pt": "O registro da última restauração",
+      "vi": "Nhật ký của lần khôi phục gần nhất"
+    },
+    "После восстановления, которое запустил HD Recovery, журнал читается сам: вставлять и выбирать ничего не нужно.": {
+      "ru": "После восстановления, которое запустил HD Recovery, журнал читается сам: вставлять и выбирать ничего не нужно.",
+      "en": "After a restore started by HD Recovery, the log is read by itself: nothing has to be pasted or picked.",
+      "zh": "HD Recovery 启动的恢复结束后，日志会自动读取：无需粘贴或选择任何文件。",
+      "ar": "بعد الاستعادة التي يبدأها HD Recovery يُقرأ السجل تلقائيًا: لا حاجة للصق أو اختيار أي شيء.",
+      "es": "Después de una restauración lanzada por HD Recovery, el registro se lee solo: no hay que pegar ni elegir nada.",
+      "pt": "Depois de uma restauração iniciada pelo HD Recovery, o registro é lido sozinho: não é preciso colar nem escolher nada.",
+      "vi": "Sau khi HD Recovery chạy khôi phục, nhật ký được đọc tự động: không cần dán hay chọn gì."
+    },
+    "Прочитать журнал прошлого запуска": {
+      "ru": "Прочитать журнал прошлого запуска",
+      "en": "Read the earlier run's log",
+      "zh": "读取上一次运行的日志",
+      "ar": "قراءة سجل تشغيل سابق",
+      "es": "Leer el registro de una ejecución anterior",
+      "pt": "Ler o registro de uma execução anterior",
+      "vi": "Đọc nhật ký của lần chạy trước"
+    },
+    "Выбрать файл журнала": {
+      "ru": "Выбрать файл журнала",
+      "en": "Choose a log file",
+      "zh": "选择日志文件",
+      "ar": "اختيار ملف سجل",
+      "es": "Elegir un archivo de registro",
+      "pt": "Escolher um arquivo de registro",
+      "vi": "Chọn tệp nhật ký"
+    },
+    "Восстановление ещё не запускалось в этом сеансе: здесь появится журнал того восстановления, которое запустит программа.": {
+      "ru": "Восстановление ещё не запускалось в этом сеансе: здесь появится журнал того восстановления, которое запустит программа.",
+      "en": "No restore has run in this session yet: the log of the restore this program runs will appear here.",
+      "zh": "本次会话尚未运行恢复：程序启动的恢复日志会显示在这里。",
+      "ar": "لم تُشغَّل استعادة في هذه الجلسة بعد: سيظهر هنا سجل الاستعادة التي يشغّلها البرنامج.",
+      "es": "En esta sesión aún no se ha ejecutado ninguna restauración: aquí aparecerá el registro de la restauración que lance el programa.",
+      "pt": "Nenhuma restauração foi executada nesta sessão ainda: aqui aparecerá o registro da restauração que o programa iniciar.",
+      "vi": "Phiên này chưa chạy khôi phục lần nào: nhật ký của lần khôi phục do chương trình chạy sẽ hiện ở đây."
+    },
+    "Восстановление запускается: журнал ещё не создан.": {
+      "ru": "Восстановление запускается: журнал ещё не создан.",
+      "en": "The restore is starting: the log does not exist yet.",
+      "zh": "恢复正在启动：日志尚未创建。",
+      "ar": "الاستعادة تبدأ: السجل لم يُنشأ بعد.",
+      "es": "La restauración está empezando: el registro aún no existe.",
+      "pt": "A restauração está começando: o registro ainda não existe.",
+      "vi": "Quá trình khôi phục đang bắt đầu: nhật ký chưa được tạo."
+    },
+    "Восстановление идёт: журнал пишется прямо сейчас, разбор появится, когда оно закончится.": {
+      "ru": "Восстановление идёт: журнал пишется прямо сейчас, разбор появится, когда оно закончится.",
+      "en": "The restore is running: the log is being written right now, and the reading appears when it ends.",
+      "zh": "恢复正在进行：日志正在写入，结束后才会显示解析结果。",
+      "ar": "الاستعادة جارية: السجل يُكتب الآن، وسيظهر التحليل عندما تنتهي.",
+      "es": "La restauración está en curso: el registro se está escribiendo ahora y el análisis aparecerá cuando termine.",
+      "pt": "A restauração está em curso: o registro está sendo gravado agora e a análise aparece quando ela terminar.",
+      "vi": "Quá trình khôi phục đang chạy: nhật ký đang được ghi và phần phân tích sẽ hiện khi kết thúc."
+    },
+    "Восстановление закончилось, но журнал не создан: движок не записал ни строки. Читать нечего, и это не чистый результат.": {
+      "ru": "Восстановление закончилось, но журнал не создан: движок не записал ни строки. Читать нечего, и это не чистый результат.",
+      "en": "The restore ended and no log was created: the engine wrote not one line. There is nothing to read, and this is not a clean result.",
+      "zh": "恢复已结束，但没有生成日志：引擎一行也没写。没有可读取的内容，这也不算干净的结果。",
+      "ar": "انتهت الاستعادة ولم يُنشأ أي سجل: المحرّك لم يكتب سطرًا واحدًا. لا شيء لقراءته، وهذه ليست نتيجة سليمة.",
+      "es": "La restauración terminó y no se creó ningún registro: el motor no escribió ni una línea. No hay nada que leer, y esto no es un resultado limpio.",
+      "pt": "A restauração terminou e nenhum registro foi criado: o motor não gravou uma linha. Não há nada para ler, e isto não é um resultado limpo.",
+      "vi": "Quá trình khôi phục đã kết thúc mà không có nhật ký: engine không ghi dòng nào. Không có gì để đọc, và đây không phải kết quả sạch."
+    },
+    "Файл журнала создан, но он пуст: ноль байт.": {
+      "ru": "Файл журнала создан, но он пуст: ноль байт.",
+      "en": "The log file was created but it is empty: zero bytes.",
+      "zh": "日志文件已创建，但是空的：零字节。",
+      "ar": "أُنشئ ملف السجل لكنه فارغ: صفر بايت.",
+      "es": "El archivo de registro se creó pero está vacío: cero bytes.",
+      "pt": "O arquivo de registro foi criado mas está vazio: zero byte.",
+      "vi": "Tệp nhật ký đã được tạo nhưng rỗng: không byte nào."
+    },
+    "Журнал не читается: {error}": {
+      "ru": "Журнал не читается: {error}",
+      "en": "The log cannot be read: {error}",
+      "zh": "无法读取日志：{error}",
+      "ar": "لا يمكن قراءة السجل: {error}",
+      "es": "No se puede leer el registro: {error}",
+      "pt": "Não é possível ler o registro: {error}",
+      "vi": "Không đọc được nhật ký: {error}"
+    },
+    "Это журнал прошлого запуска": {
+      "ru": "Это журнал прошлого запуска",
+      "en": "This is the log of an earlier run",
+      "zh": "这是上一次运行的日志",
+      "ar": "هذا سجل تشغيل سابق",
+      "es": "Este es el registro de una ejecución anterior",
+      "pt": "Este é o registro de uma execução anterior",
+      "vi": "Đây là nhật ký của một lần chạy trước"
+    },
+    "Он не от этого сеанса. Можно прочитать его как есть.": {
+      "ru": "Он не от этого сеанса. Можно прочитать его как есть.",
+      "en": "It is not from this session. It can be read as it stands.",
+      "zh": "它不是本次会话的。可以按原样读取。",
+      "ar": "ليس من هذه الجلسة. يمكن قراءته كما هو.",
+      "es": "No es de esta sesión. Se puede leer tal como está.",
+      "pt": "Não é desta sessão. Pode ser lido como está.",
+      "vi": "Nó không thuộc phiên này. Có thể đọc nguyên trạng."
+    },
+    "Это журнал прошлого запуска ({when}), а не этого сеанса.": {
+      "ru": "Это журнал прошлого запуска ({when}), а не этого сеанса.",
+      "en": "This is the log of an earlier run ({when}), not of this session.",
+      "zh": "这是上一次运行（{when}）的日志，不是本次会话的。",
+      "ar": "هذا سجل تشغيل سابق ({when}) وليس هذه الجلسة.",
+      "es": "Este es el registro de una ejecución anterior ({when}), no de esta sesión.",
+      "pt": "Este é o registro de uma execução anterior ({when}), não desta sessão.",
+      "vi": "Đây là nhật ký của lần chạy trước ({when}), không phải của phiên này."
+    },
+    "Журнал оборвался на середине строки: последняя строка не дописана, ниже то, что успело записаться.": {
+      "ru": "Журнал оборвался на середине строки: последняя строка не дописана, ниже то, что успело записаться.",
+      "en": "The log stops inside a line: the last line was never finished, and below is what did get written.",
+      "zh": "日志在一行中间截断：最后一行没有写完，下面只是已经写入的部分。",
+      "ar": "انقطع السجل في منتصف سطر: السطر الأخير لم يكتمل، وما بالأسفل هو ما كُتب فعلًا.",
+      "es": "El registro se corta a mitad de una línea: la última línea no se terminó y abajo está lo que sí se escribió.",
+      "pt": "O registro termina no meio de uma linha: a última linha não foi concluída e abaixo está o que chegou a ser gravado.",
+      "vi": "Nhật ký dừng giữa dòng: dòng cuối chưa viết xong, phần dưới là những gì đã kịp ghi."
+    },
+    "Файл обрывается на середине строки: последняя строка не дописана.": {
+      "ru": "Файл обрывается на середине строки: последняя строка не дописана.",
+      "en": "The file stops inside a line: its last line was never finished.",
+      "zh": "文件在一行中间截断：最后一行没有写完。",
+      "ar": "الملف ينقطع في منتصف سطر: السطر الأخير لم يكتمل.",
+      "es": "El archivo se corta a mitad de una línea: su última línea no se terminó.",
+      "pt": "O arquivo termina no meio de uma linha: sua última linha não foi concluída.",
+      "vi": "Tệp dừng giữa dòng: dòng cuối chưa viết xong."
+    },
+    "Строки модема в журнале": {
+      "ru": "Строки модема в журнале",
+      "en": "Baseband lines in the log",
+      "zh": "日志中的基带行",
+      "ar": "أسطر المودم في السجل",
+      "es": "Líneas de módem en el registro",
+      "pt": "Linhas de modem no registro",
+      "vi": "Các dòng modem trong nhật ký"
+    },
+    "Что записано об этом в справочнике": {
+      "ru": "Что записано об этом в справочнике",
+      "en": "What the record says about this",
+      "zh": "参考记录对此的说明",
+      "ar": "ما تقوله السجلات عن هذا",
+      "es": "Lo que el registro dice de esto",
+      "pt": "O que o registro diz sobre isto",
+      "vi": "Những gì bản ghi nói về điều này"
+    },
+    "Это запись техника, а не документация Apple, и она не измерена. Строка опознана; причина из неё не выводится.": {
+      "ru": "Это запись техника, а не документация Apple, и она не измерена. Строка опознана; причина из неё не выводится.",
+      "en": "This is a technician's note, not Apple documentation, and it was not measured. The line is recognised; no cause is drawn from it.",
+      "zh": "这是技术员的记录，不是 Apple 文档，也没有经过测量。该行已被识别，但不会据此推断原因。",
+      "ar": "هذه ملاحظة فني وليست توثيق Apple، ولم تُقَس. السطر تم التعرف عليه، ولا يُستنتج منه سبب.",
+      "es": "Es una nota de técnico, no documentación de Apple, y no está medida. La línea está reconocida; de ella no se deduce ninguna causa.",
+      "pt": "É uma nota de técnico, não documentação da Apple, e não foi medida. A linha foi reconhecida; dela não se tira nenhuma causa.",
+      "vi": "Đây là ghi chú của kỹ thuật viên, không phải tài liệu Apple, và chưa được đo. Dòng đã được nhận ra; không suy ra nguyên nhân từ đó."
+    },
+    "Телефон не принял данные модема (BasebandData)": {
+      "ru": "Телефон не принял данные модема (BasebandData)",
+      "en": "The phone did not accept the baseband data (BasebandData)",
+      "zh": "手机没有接受基带数据（BasebandData）",
+      "ar": "الهاتف لم يقبل بيانات المودم (BasebandData)",
+      "es": "El teléfono no aceptó los datos del módem (BasebandData)",
+      "pt": "O telefone não aceitou os dados do modem (BasebandData)",
+      "vi": "Điện thoại không nhận dữ liệu modem (BasebandData)"
+    },
+    "Данные модема не удалось отправить": {
+      "ru": "Данные модема не удалось отправить",
+      "en": "The baseband data could not be sent",
+      "zh": "基带数据未能发送",
+      "ar": "تعذّر إرسال بيانات المودم",
+      "es": "No se pudieron enviar los datos del módem",
+      "pt": "Não foi possível enviar os dados do modem",
+      "vi": "Không gửi được dữ liệu modem"
+    },
+    "Билет TSS модема не получен": {
+      "ru": "Билет TSS модема не получен",
+      "en": "The baseband TSS ticket was not obtained",
+      "zh": "未取得基带 TSS 票据",
+      "ar": "لم يتم الحصول على تذكرة TSS للمودم",
+      "es": "No se obtuvo el billete TSS del módem",
+      "pt": "O bilhete TSS do modem não foi obtido",
+      "vi": "Không lấy được vé TSS của modem"
+    },
+    "Телефон сообщил об ошибке отправки данных модема": {
+      "ru": "Телефон сообщил об ошибке отправки данных модема",
+      "en": "The phone reported an error sending the baseband data",
+      "zh": "手机报告发送基带数据出错",
+      "ar": "الهاتف أبلغ عن خطأ في إرسال بيانات المودم",
+      "es": "El teléfono informó de un error al enviar los datos del módem",
+      "pt": "O telefone relatou um erro ao enviar os dados do modem",
+      "vi": "Điện thoại báo lỗi khi gửi dữ liệu modem"
+    },
+    "Строка модема опознана по записи; причина из неё не выводится.": {
+      "ru": "Строка модема опознана по записи; причина из неё не выводится.",
+      "en": "The baseband line is recognised against the record; no cause is drawn from it.",
+      "zh": "基带行已按记录识别；不会据此推断原因。",
+      "ar": "سطر المودم تم التعرف عليه من السجلات، ولا يُستنتج منه سبب.",
+      "es": "La línea de módem se reconoce según el registro; de ella no se deduce ninguna causa.",
+      "pt": "A linha de modem é reconhecida segundo o registro; dela não se tira nenhuma causa.",
+      "vi": "Dòng modem được nhận ra theo bản ghi; không suy ra nguyên nhân từ đó."
+    },
+    "Журнала восстановления нет.": {
+      "ru": "Журнала восстановления нет.",
+      "en": "There is no restore log.",
+      "zh": "没有恢复日志。",
+      "ar": "لا يوجد سجل استعادة.",
+      "es": "No hay registro de restauración.",
+      "pt": "Não há registro de restauração.",
+      "vi": "Không có nhật ký khôi phục."
+    },
+    "устройство не приняло BasebandData (ошибка)": {
+      "en": "Device didn't accept BasebandData (Error)",
+      "zh": "设备未接受 BasebandData（错误）",
+      "ar": "الجهاز لم يقبل BasebandData (خطأ)",
+      "es": "el dispositivo no aceptó BasebandData (error)",
+      "pt": "o dispositivo não aceitou BasebandData (erro)",
+      "vi": "thiết bị không nhận BasebandData (lỗi)"
+    },
+    "выборка состояния, не контрольная точка": {
+      "en": "Status sample, not a checkpoint",
+      "zh": "状态样本，不是检查点",
+      "ar": "عيّنة حالة وليست نقطة تحقق",
+      "es": "muestra de estado, no un punto de control",
+      "pt": "amostra de estado, não um ponto de verificação",
+      "vi": "mẫu trạng thái, không phải điểm kiểm tra"
+    },
+    "Эта строка значит, что телефон отклонил данные модема. Сам по себе 0x132A значит другое: в прошивке нет программатора модема. Это два разных чтения.": {
+      "ru": "Эта строка значит, что телефон отклонил данные модема. Сам по себе 0x132A значит другое: в прошивке нет программатора модема. Это два разных чтения.",
+      "en": "This line means the phone rejected the baseband data. 0x132A on its own means something else: the firmware has no baseband programmer. They are two different readings.",
+      "zh": "这一行表示手机拒绝了基带数据。0x132A 本身另有含义：固件中没有基带编程器。这是两种不同的解读。",
+      "ar": "هذا السطر يعني أن الهاتف رفض بيانات المودم. أما 0x132A وحده فيعني شيئًا آخر: لا يوجد مبرمج للمودم في البرنامج الثابت. هذان قراءتان مختلفتان.",
+      "es": "Esta línea significa que el teléfono rechazó los datos del módem. 0x132A por sí solo significa otra cosa: el firmware no tiene programador de módem. Son dos lecturas distintas.",
+      "pt": "Esta linha significa que o telefone recusou os dados do modem. 0x132A sozinho significa outra coisa: o firmware não tem programador de modem. São duas leituras diferentes.",
+      "vi": "Dòng này nghĩa là điện thoại từ chối dữ liệu modem. Còn 0x132A một mình nghĩa là khác: firmware không có bộ nạp modem. Đây là hai cách đọc khác nhau."
+    },
+    "В записи помечено: «{value}»": {
+      "ru": "В записи помечено: «{value}»",
+      "en": "Marked in the record: \"{value}\"",
+      "zh": "记录中标记为「{value}」",
+      "ar": "مكتوب في السجل: «{value}»",
+      "es": "En el registro figura: «{value}»",
+      "pt": "No registro consta: «{value}»",
+      "vi": "Trong bản ghi ghi là: «{value}»"
     }
   }
 }

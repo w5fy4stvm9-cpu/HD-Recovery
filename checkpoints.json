@@ -2,11 +2,10 @@
  "meta": {
   "workbook": "Apple_Checkpoints_PRO_Edition_v69_UPDATED.xlsx",
   "sheet": "01-All-Checkpoints",
-  "kept": 246,
+  "kept": 247,
   "duplicate_codes": [
    "0x0615",
-   "0x0616",
-   "0x132A"
+   "0x0616"
   ],
   "excluded": {
    "Standard": 90,
@@ -28,8 +27,9 @@
   ],
   "kinds": {
    "identifier": 65,
-   "identifier+gloss": 106,
-   "prose": 76
+   "identifier+gloss": 105,
+   "prose": 23,
+   "sample": 54
   },
   "prose_strings": 168,
   "namespaces": [
@@ -67,21 +67,56 @@
    "Only rows the workbook marks From Restore Log are kept.",
    "Identifiers are the workbook's log function names and stay verbatim in every language.",
    "Prose is translated; every prose string is a key in translations.json.",
-   "Cleanup checkpoints replay an earlier failure and are never a stop point."
+   "Cleanup checkpoints replay an earlier failure and are never a stop point.",
+   "A row whose notes are a status reading is kept as a sample and is never read as a checkpoint.",
+   "Rows the workbook gets wrong are corrected by data/checkpoints_corrections.json, which records why."
   ],
   "corrections": [
    {
     "code": "0x1330",
     "action": "patch",
-    "result": "unchanged",
-    "changed": {},
+    "result": "patched",
+    "changed": {
+     "namespace": {
+      "from": "Display",
+      "to": "Restore"
+     },
+     "gloss": {
+      "from": "ожидание завершения обновления Stockholm",
+      "to": "обновление прошивки Stockholm (NFC)"
+     }
+    },
     "why": "The workbook gives this row the namespace Display, and the row is not a display step. Stockholm is the NFC controller: the restore log opens com.apple.uart.stockholm and the failing step is _NFRestoreNfcFirmwareStep, and our own row 0x1304 update_stockholm already reads 'обновить прошивку Stockholm (NFC)' with namespace Restore. The file contradicted itself, and 0x1330 sent a technician to the display. The identifier stays verbatim."
    },
    {
-    "code": "0x067BF1",
+    "code": "0x067B-F1",
     "action": "remove",
-    "result": "absent",
-    "why": "Not a checkpoint. Six hex digits with a restore-step function name pasted on it (perform_restore_installing) and the gloss 'сбой обновления Rose'. A checkpoint code in this dataset is three or four hex digits; this row cannot match a log line and would make the tab answer a code that is not a checkpoint."
+    "result": "removed",
+    "why": "Not a checkpoint. Six hex digits with a restore-step function name pasted on it (perform_restore_installing) and the gloss 'сбой обновления Rose'. A checkpoint code in this dataset is three or four hex digits; this row cannot match a log line and would make the tab answer a code that is not a checkpoint. The importer now keeps the suffix the workbook writes (0X067B-F1) instead of merging it into 067BF1, so the correction names the row by the key the sheet actually produces."
+   },
+   {
+    "code": "0x132A-S",
+    "action": "patch",
+    "result": "patched",
+    "changed": {
+     "models": {
+      "from": "iPhone 16 – 18 (All)",
+      "to": "Not model-bound: seen in logs for iPhone 6s, iPhone 7 and iPhone 12 Pro"
+     }
+    },
+    "why": "The rejection line the workbook files as 0X132A-S. The workbook gives this row the model range 'iPhone 16 – 18 (All)'. The line is printed by the tool, not by the phone: the same line appears in the published 3uTools log of an iPhone 12 Pro stuck at 80% (reddit r/ifixit, 2023) and in idevicerestore's own logs for an iPhone 6s (issue #235, 2018) and an iPhone 7 (issue #370, 2020). A range that starts at the iPhone 16 would hide the row from the phones the line was actually seen on."
+   },
+   {
+    "code": "0x132A-D",
+    "action": "patch",
+    "result": "patched",
+    "changed": {
+     "models": {
+      "from": "iPhone 16 – 18 (All)",
+      "to": "Not model-bound: seen in logs for iPhone 6s, iPhone 7 and iPhone 12 Pro"
+     }
+    },
+    "why": "The 'Sending BasebandData' sub-step the workbook files as 0X132A-D. The host prints it before the phone answers, and it appears in the same logs as the rejection line, from an iPhone 6 Plus (idevicerestore issue #45, 2015) to an iPhone 12 Pro (the 3uTools log above). The workbook gives this row the model range 'iPhone 16 – 18 (All)'. The line is printed by the tool, not by the phone: the same line appears in the published 3uTools log of an iPhone 12 Pro stuck at 80% (reddit r/ifixit, 2023) and in idevicerestore's own logs for an iPhone 6s (issue #235, 2018) and an iPhone 7 (issue #370, 2020). A range that starts at the iPhone 16 would hide the row from the phones the line was actually seen on."
    }
   ]
  },
@@ -895,372 +930,403 @@
    "function": "начало инициализации модема",
    "identifier": "",
    "gloss": "начало инициализации модема",
-   "kind": "prose",
+   "kind": "sample",
    "description": "начало инициализации модема",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "100F": {
    "code": "0x100F",
    "function": "рукопожатие с PMIC выполнено",
    "identifier": "",
    "gloss": "рукопожатие с PMIC выполнено",
-   "kind": "prose",
+   "kind": "sample",
    "description": "рукопожатие с PMIC выполнено",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "101A": {
    "code": "0x101A",
    "function": "прошивка X80 загружена",
    "identifier": "",
    "gloss": "прошивка X80 загружена",
-   "kind": "prose",
+   "kind": "sample",
    "description": "прошивка X80 загружена",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "102C": {
    "code": "0x102C",
    "function": "обнаружение SIM",
    "identifier": "",
    "gloss": "обнаружение SIM",
-   "kind": "prose",
+   "kind": "sample",
    "description": "обнаружение SIM",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1035": {
    "code": "0x1035",
    "function": "начало регистрации в NAS",
    "identifier": "",
    "gloss": "начало регистрации в NAS",
-   "kind": "prose",
+   "kind": "sample",
    "description": "начало регистрации в NAS",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1040": {
    "code": "0x1040",
    "function": "попытка RACH №1",
    "identifier": "",
    "gloss": "попытка RACH №1",
-   "kind": "prose",
+   "kind": "sample",
    "description": "попытка RACH №1",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "104B": {
    "code": "0x104B",
    "function": "RRC подключён",
    "identifier": "",
    "gloss": "RRC подключён",
-   "kind": "prose",
+   "kind": "sample",
    "description": "RRC подключён",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1055": {
    "code": "0x1055",
    "function": "контекст PDP в норме",
    "identifier": "",
    "gloss": "контекст PDP в норме",
-   "kind": "prose",
+   "kind": "sample",
    "description": "контекст PDP в норме",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1066": {
    "code": "0x1066",
    "function": "Wi-Fi/USI готов",
    "identifier": "",
    "gloss": "Wi-Fi/USI готов",
-   "kind": "prose",
+   "kind": "sample",
    "description": "Wi-Fi/USI готов",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1070": {
    "code": "0x1070",
    "function": "настройка DRX",
    "identifier": "",
    "gloss": "настройка DRX",
-   "kind": "prose",
+   "kind": "sample",
    "description": "настройка DRX",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "107B": {
    "code": "0x107B",
    "function": "отчёт измерений",
    "identifier": "",
    "gloss": "отчёт измерений",
-   "kind": "prose",
+   "kind": "sample",
    "description": "отчёт измерений",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1085": {
    "code": "0x1085",
    "function": "выбор кодека VoLTE",
    "identifier": "",
    "gloss": "выбор кодека VoLTE",
-   "kind": "prose",
+   "kind": "sample",
    "description": "выбор кодека VoLTE",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1090": {
    "code": "0x1090",
    "function": "начало регистрации SIP",
    "identifier": "",
    "gloss": "начало регистрации SIP",
-   "kind": "prose",
+   "kind": "sample",
    "description": "начало регистрации SIP",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "109B": {
    "code": "0x109B",
    "function": "SIP 200 OK",
    "identifier": "",
    "gloss": "SIP 200 OK",
-   "kind": "prose",
+   "kind": "sample",
    "description": "SIP 200 OK",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10A5": {
    "code": "0x10A5",
    "function": "канал IMS поднят",
    "identifier": "",
    "gloss": "канал IMS поднят",
-   "kind": "prose",
+   "kind": "sample",
    "description": "канал IMS поднят",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10B0": {
    "code": "0x10B0",
    "function": "агрегация несущих 2CC",
    "identifier": "",
    "gloss": "агрегация несущих 2CC",
-   "kind": "prose",
+   "kind": "sample",
    "description": "агрегация несущих 2CC",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10BB": {
    "code": "0x10BB",
    "function": "добавление SCG",
    "identifier": "",
    "gloss": "добавление SCG",
-   "kind": "prose",
+   "kind": "sample",
    "description": "добавление SCG",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10C5": {
    "code": "0x10C5",
    "function": "NR NSA SCG",
    "identifier": "",
    "gloss": "NR NSA SCG",
-   "kind": "prose",
+   "kind": "sample",
    "description": "NR NSA SCG",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10D0": {
    "code": "0x10D0",
    "function": "скорость 860 Мбит/с",
    "identifier": "",
    "gloss": "скорость 860 Мбит/с",
-   "kind": "prose",
+   "kind": "sample",
    "description": "скорость 860 Мбит/с",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10DB": {
    "code": "0x10DB",
    "function": "температура 42 °C",
    "identifier": "",
    "gloss": "температура 42 °C",
-   "kind": "prose",
+   "kind": "sample",
    "description": "температура 42 °C",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10E5": {
    "code": "0x10E5",
    "function": "энергосбережение включено",
    "identifier": "",
    "gloss": "энергосбережение включено",
-   "kind": "prose",
+   "kind": "sample",
    "description": "энергосбережение включено",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10F0": {
    "code": "0x10F0",
    "function": "длинный цикл DRX",
    "identifier": "",
    "gloss": "длинный цикл DRX",
-   "kind": "prose",
+   "kind": "sample",
    "description": "длинный цикл DRX",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "10FB": {
    "code": "0x10FB",
    "function": "освобождение RRC",
    "identifier": "",
    "gloss": "освобождение RRC",
-   "kind": "prose",
+   "kind": "sample",
    "description": "освобождение RRC",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1105": {
    "code": "0x1105",
    "function": "режим ожидания",
    "identifier": "",
    "gloss": "режим ожидания",
-   "kind": "prose",
+   "kind": "sample",
    "description": "режим ожидания",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1110": {
    "code": "0x1110",
    "function": "приём пейджинга",
    "identifier": "",
    "gloss": "приём пейджинга",
-   "kind": "prose",
+   "kind": "sample",
    "description": "приём пейджинга",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "111B": {
    "code": "0x111B",
    "function": "перевыбор соты",
    "identifier": "",
    "gloss": "перевыбор соты",
-   "kind": "prose",
+   "kind": "sample",
    "description": "перевыбор соты",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1125": {
    "code": "0x1125",
    "function": "SNR 28 дБ",
    "identifier": "",
    "gloss": "SNR 28 дБ",
-   "kind": "prose",
+   "kind": "sample",
    "description": "SNR 28 дБ",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1130": {
    "code": "0x1130",
    "function": "RSRP -72 дБм",
    "identifier": "",
    "gloss": "RSRP -72 дБм",
-   "kind": "prose",
+   "kind": "sample",
    "description": "RSRP -72 дБм",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "113B": {
    "code": "0x113B",
    "function": "без обрывов",
    "identifier": "",
    "gloss": "без обрывов",
-   "kind": "prose",
+   "kind": "sample",
    "description": "без обрывов",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1145": {
    "code": "0x1145",
    "function": "сброс журнала",
    "identifier": "",
    "gloss": "сброс журнала",
-   "kind": "prose",
+   "kind": "sample",
    "description": "сброс журнала",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1150": {
    "code": "0x1150",
    "function": "конец выборки",
    "identifier": "",
    "gloss": "конец выборки",
-   "kind": "prose",
+   "kind": "sample",
    "description": "конец выборки",
    "category": "МОДЕМ BASEBAND X80",
    "namespace": "Baseband-X80",
    "models": "iPhone 16 Pro, iPhone 16 Pro Max, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 18 Pro, iPhone 18 Pro Max",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "1302": {
    "code": "0x1302",
@@ -2083,276 +2149,299 @@
    "function": "C2 BootROM",
    "identifier": "",
    "gloss": "C2 BootROM",
-   "kind": "prose",
+   "kind": "sample",
    "description": "C2 BootROM",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "2007": {
    "code": "0x2007",
    "function": "прошивка C2 FW1 (Sakura) загружена",
    "identifier": "",
    "gloss": "прошивка C2 FW1 (Sakura) загружена",
-   "kind": "prose",
+   "kind": "sample",
    "description": "прошивка C2 FW1 (Sakura) загружена",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "2013": {
    "code": "0x2013",
    "function": "инициализация PHY mmWave",
    "identifier": "",
    "gloss": "инициализация PHY mmWave",
-   "kind": "prose",
+   "kind": "sample",
    "description": "инициализация PHY mmWave",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "201F": {
    "code": "0x201F",
    "function": "рукопожатие PMIC-BB",
    "identifier": "",
    "gloss": "рукопожатие PMIC-BB",
-   "kind": "prose",
+   "kind": "sample",
    "description": "рукопожатие PMIC-BB",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "2028": {
    "code": "0x2028",
    "function": "сертификат Secure Boot",
    "identifier": "",
    "gloss": "сертификат Secure Boot",
-   "kind": "prose",
+   "kind": "sample",
    "description": "сертификат Secure Boot",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "2033": {
    "code": "0x2033",
    "function": "подключение NAS-5G SA",
    "identifier": "",
    "gloss": "подключение NAS-5G SA",
-   "kind": "prose",
+   "kind": "sample",
    "description": "подключение NAS-5G SA",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "2040": {
    "code": "0x2040",
    "function": "переход на NSA",
    "identifier": "",
    "gloss": "переход на NSA",
-   "kind": "prose",
+   "kind": "sample",
    "description": "переход на NSA",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "204B": {
    "code": "0x204B",
    "function": "калибровка C2-RF",
    "identifier": "",
    "gloss": "калибровка C2-RF",
-   "kind": "prose",
+   "kind": "sample",
    "description": "калибровка C2-RF",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "2055": {
    "code": "0x2055",
    "function": "Wi-Fi 7 Apple N2 готов",
    "identifier": "",
    "gloss": "Wi-Fi 7 Apple N2 готов",
-   "kind": "prose",
+   "kind": "sample",
    "description": "Wi-Fi 7 Apple N2 готов",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "2060": {
    "code": "0x2060",
    "function": "конец выборки C2",
    "identifier": "",
    "gloss": "конец выборки C2",
-   "kind": "prose",
+   "kind": "sample",
    "description": "конец выборки C2",
    "category": "МОДЕМ BASEBAND C2",
    "namespace": "Baseband-C2",
    "models": "iPhone 18 Pro, iPhone 18 Pro Max (V64 / C2)",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3001": {
    "code": "0x3001",
    "function": "C1 BootROM",
    "identifier": "",
    "gloss": "C1 BootROM",
-   "kind": "prose",
+   "kind": "sample",
    "description": "C1 BootROM",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3007": {
    "code": "0x3007",
    "function": "прошивка C1 (Orion) загружена",
    "identifier": "",
    "gloss": "прошивка C1 (Orion) загружена",
-   "kind": "prose",
+   "kind": "sample",
    "description": "прошивка C1 (Orion) загружена",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3015": {
    "code": "0x3015",
    "function": "инициализация PHY Sub-6",
    "identifier": "",
    "gloss": "инициализация PHY Sub-6",
-   "kind": "prose",
+   "kind": "sample",
    "description": "инициализация PHY Sub-6",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3020": {
    "code": "0x3020",
    "function": "рукопожатие PMIC-BB",
    "identifier": "",
    "gloss": "рукопожатие PMIC-BB",
-   "kind": "prose",
+   "kind": "sample",
    "description": "рукопожатие PMIC-BB",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3028": {
    "code": "0x3028",
    "function": "сертификат Secure Boot",
    "identifier": "",
    "gloss": "сертификат Secure Boot",
-   "kind": "prose",
+   "kind": "sample",
    "description": "сертификат Secure Boot",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3035": {
    "code": "0x3035",
    "function": "подключение NAS-5G SA",
    "identifier": "",
    "gloss": "подключение NAS-5G SA",
-   "kind": "prose",
+   "kind": "sample",
    "description": "подключение NAS-5G SA",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3040": {
    "code": "0x3040",
    "function": "RRC подключён",
    "identifier": "",
    "gloss": "RRC подключён",
-   "kind": "prose",
+   "kind": "sample",
    "description": "RRC подключён",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3048": {
    "code": "0x3048",
    "function": "контекст PDP в норме",
    "identifier": "",
    "gloss": "контекст PDP в норме",
-   "kind": "prose",
+   "kind": "sample",
    "description": "контекст PDP в норме",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3055": {
    "code": "0x3055",
    "function": "Wi-Fi/USI готов",
    "identifier": "",
    "gloss": "Wi-Fi/USI готов",
-   "kind": "prose",
+   "kind": "sample",
    "description": "Wi-Fi/USI готов",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3060": {
    "code": "0x3060",
    "function": "скорость 420 Мбит/с",
    "identifier": "",
    "gloss": "скорость 420 Мбит/с",
-   "kind": "prose",
+   "kind": "sample",
    "description": "скорость 420 Мбит/с",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3068": {
    "code": "0x3068",
    "function": "настройка DRX",
    "identifier": "",
    "gloss": "настройка DRX",
-   "kind": "prose",
+   "kind": "sample",
    "description": "настройка DRX",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3070": {
    "code": "0x3070",
    "function": "энергосбережение включено",
    "identifier": "",
    "gloss": "энергосбережение включено",
-   "kind": "prose",
+   "kind": "sample",
    "description": "энергосбережение включено",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3075": {
    "code": "0x3075",
    "function": "конец выборки C1",
    "identifier": "",
    "gloss": "конец выборки C1",
-   "kind": "prose",
+   "kind": "sample",
    "description": "конец выборки C1",
    "category": "МОДЕМ BASEBAND C1",
    "namespace": "Baseband-C1",
    "models": "iPhone 16e, iPhone 17 Air",
-   "confidence": "Высокая"
+   "confidence": "выборка состояния, не контрольная точка",
+   "workbook_confidence": "Высокая"
   },
   "3840": {
    "code": "0x3840",
@@ -3014,8 +3103,8 @@
    "models": "iPhone (observed iPhone18,3 log)",
    "confidence": "Подтверждено"
   },
-  "132AD": {
-   "code": "0x132AD",
+  "132A-D": {
+   "code": "0x132A-D",
    "function": "отправка BasebandData / передача данных модема",
    "identifier": "",
    "gloss": "отправка BasebandData / передача данных модема",
@@ -3023,7 +3112,19 @@
    "description": "отправка BasebandData / передача данных модема",
    "category": "МОДЕМ (BASEBAND)",
    "namespace": "Restore",
-   "models": "iPhone 16 – 18 (All)",
+   "models": "Not model-bound: seen in logs for iPhone 6s, iPhone 7 and iPhone 12 Pro",
+   "confidence": "Подтверждено"
+  },
+  "132A-S": {
+   "code": "0x132A-S",
+   "function": "устройство не приняло BasebandData (ошибка)",
+   "identifier": "",
+   "gloss": "устройство не приняло BasebandData (ошибка)",
+   "kind": "prose",
+   "description": "устройство не приняло BasebandData (ошибка)",
+   "category": "МОДЕМ (BASEBAND)",
+   "namespace": "Restore",
+   "models": "Not model-bound: seen in logs for iPhone 6s, iPhone 7 and iPhone 12 Pro",
    "confidence": "Подтверждено"
   },
   "06C6": {
@@ -3127,7 +3228,7 @@
    "confidence": "Высокая"
   },
   {
-   "code": "0x132A",
+   "code": "0x132A-S",
    "stage": "Baseband Data Reject",
    "errors": "-1 / No Service",
    "progress": "~45% - 80%",
