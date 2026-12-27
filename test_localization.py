@@ -30,6 +30,8 @@ NOT_SHOWN = {
         'one of the words that marks a failed step in a log: matched against the log, never printed',
     ('arduino_a5.py', 'Please wait flashing checkm8..'):
         "the sketch's own line: compared against what the port printed, never shown to anyone",
+    ('backupfiles.py', 'ORDER BY domain, relativePath LIMIT ?'):
+        'a SQL fragment appended to a query, never shown to anyone',
 }
 
 # Module-level constants that are documentation for whoever maintains the file, not text the

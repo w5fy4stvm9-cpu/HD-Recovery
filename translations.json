@@ -25307,6 +25307,564 @@
       "es": "La imagen viene de aquí:",
       "pt": "A imagem vem daqui:",
       "vi": "Ảnh lấy từ đây:"
+    },
+    "В движке нет afcclient: файлы телефона этим движком не читаются. Соберите движок заново.": {
+      "ru": "В движке нет afcclient: файлы телефона этим движком не читаются. Соберите движок заново.",
+      "en": "The engine has no afcclient, so this engine cannot read the phone's files. Rebuild the engine.",
+      "zh": "引擎里没有 afcclient，这个引擎读不了手机文件。请重新构建引擎。",
+      "ar": "مفيش afcclient في المحرك، يعني المحرك ده مش بيقرا ملفات التليفون. ركّب المحرك تاني.",
+      "es": "El motor no incluye afcclient, así que este motor no puede leer los archivos del teléfono. Vuelva a compilar el motor.",
+      "pt": "O motor não tem o afcclient, por isso este motor não lê os ficheiros do telefone. Reconstrua o motor.",
+      "vi": "Bộ máy không có afcclient nên không đọc được tệp của điện thoại. Hãy dựng lại bộ máy."
+    },
+    "Путь на телефоне должен начинаться с «/».": {
+      "ru": "Путь на телефоне должен начинаться с «/».",
+      "en": "A path on the phone has to start with \"/\".",
+      "zh": "手机上的路径必须以「/」开头。",
+      "ar": "المسار على التليفون لازم يبدأ بـ «/».",
+      "es": "La ruta en el teléfono debe empezar por «/».",
+      "pt": "O caminho no telefone tem de começar por «/».",
+      "vi": "Đường dẫn trên điện thoại phải bắt đầu bằng «/»."
+    },
+    "В пути недопустимый символ.": {
+      "ru": "В пути недопустимый символ.",
+      "en": "The path contains a character that is not allowed.",
+      "zh": "路径中有不允许的字符。",
+      "ar": "في المسار حرف مش مسموح.",
+      "es": "La ruta contiene un carácter no permitido.",
+      "pt": "O caminho tem um caractere não permitido.",
+      "vi": "Đường dẫn có ký tự không được phép."
+    },
+    "Нечего копировать: все выбранные файлы с пробелом в имени, а afcclient такое имя не отдаёт.": {
+      "ru": "Нечего копировать: все выбранные файлы с пробелом в имени, а afcclient такое имя не отдаёт.",
+      "en": "Nothing to copy: every selected file has a space in its name, and afcclient cannot fetch such a name.",
+      "zh": "没有可复制的文件：所选文件名都带空格，afcclient 取不了这种名字。",
+      "ar": "مفيش حاجة تتنسخ: كل الملفات اللي اخترتها في اسمها مسافة، وafcclient مش بيجيب الاسم ده.",
+      "es": "No hay nada que copiar: todos los archivos elegidos llevan un espacio en el nombre y afcclient no puede traer ese nombre.",
+      "pt": "Não há nada para copiar: todos os ficheiros escolhidos têm um espaço no nome e o afcclient não traz esse nome.",
+      "vi": "Không có gì để sao chép: mọi tệp đã chọn đều có dấu cách trong tên và afcclient không lấy được tên đó."
+    },
+    "Слишком много файлов за один раз: {n}.": {
+      "ru": "Слишком много файлов за один раз: {n}.",
+      "en": "Too many files in one go: {n}.",
+      "zh": "一次选的文件太多：{n}。",
+      "ar": "ملفات كتير في مرة واحدة: {n}.",
+      "es": "Demasiados archivos de una vez: {n}.",
+      "pt": "Demasiados ficheiros de uma vez: {n}.",
+      "vi": "Quá nhiều tệp trong một lần: {n}."
+    },
+    "Недопустимая команда для файлов телефона: {verb}.": {
+      "ru": "Недопустимая команда для файлов телефона: {verb}.",
+      "en": "Not an allowed command for phone files: {verb}.",
+      "zh": "手机文件不允许的命令：{verb}。",
+      "ar": "أمر مش مسموح لملفات التليفون: {verb}.",
+      "es": "Comando no permitido para los archivos del teléfono: {verb}.",
+      "pt": "Comando não permitido para os ficheiros do telefone: {verb}.",
+      "vi": "Lệnh không được phép cho tệp điện thoại: {verb}."
+    },
+    "В команде недопустимый символ.": {
+      "ru": "В команде недопустимый символ.",
+      "en": "The command contains a character that is not allowed.",
+      "zh": "命令中有不允许的字符。",
+      "ar": "في الأمر حرف مش مسموح.",
+      "es": "El comando contiene un carácter no permitido.",
+      "pt": "O comando tem um caractere não permitido.",
+      "vi": "Lệnh có ký tự không được phép."
+    },
+    "Телефон не отдал список файлов: {why}": {
+      "ru": "Телефон не отдал список файлов: {why}",
+      "en": "The phone did not give the file list: {why}",
+      "zh": "手机没有给出文件列表：{why}",
+      "ar": "التليفون ماعطاش قائمة الملفات: {why}",
+      "es": "El teléfono no dio la lista de archivos: {why}",
+      "pt": "O telefone não deu a lista de ficheiros: {why}",
+      "vi": "Điện thoại không đưa danh sách tệp: {why}"
+    },
+    "Ни один файл не скопирован: {why}": {
+      "ru": "Ни один файл не скопирован: {why}",
+      "en": "No file was copied: {why}",
+      "zh": "没有复制任何文件：{why}",
+      "ar": "مفيش ملف اتنسخ: {why}",
+      "es": "No se copió ningún archivo: {why}",
+      "pt": "Nenhum ficheiro foi copiado: {why}",
+      "vi": "Không tệp nào được sao chép: {why}"
+    },
+    "Телефон не ответил за {n} секунд. Проверьте кабель и повторите.": {
+      "ru": "Телефон не ответил за {n} секунд. Проверьте кабель и повторите.",
+      "en": "The phone did not answer within {n} seconds. Check the cable and try again.",
+      "zh": "手机在 {n} 秒内没有回应。检查数据线后重试。",
+      "ar": "التليفون ماردش في {n} ثانية. اتأكد من الكابل وجرب تاني.",
+      "es": "El teléfono no respondió en {n} segundos. Revise el cable y repita.",
+      "pt": "O telefone não respondeu em {n} segundos. Verifique o cabo e repita.",
+      "vi": "Điện thoại không trả lời trong {n} giây. Kiểm tra cáp và thử lại."
+    },
+    "Не удалось запустить afcclient: файл не найден.": {
+      "ru": "Не удалось запустить afcclient: файл не найден.",
+      "en": "Could not start afcclient: the file was not found.",
+      "zh": "无法启动 afcclient：找不到文件。",
+      "ar": "مقدرناش نشغّل afcclient: الملف مش موجود.",
+      "es": "No se pudo iniciar afcclient: no se encontró el archivo.",
+      "pt": "Não foi possível iniciar o afcclient: o ficheiro não foi encontrado.",
+      "vi": "Không chạy được afcclient: không tìm thấy tệp."
+    },
+    "в имени пробел: afcclient не умеет такое имя": {
+      "ru": "в имени пробел: afcclient не умеет такое имя",
+      "en": "the name has a space: afcclient cannot handle that name",
+      "zh": "文件名带空格：afcclient 处理不了这种名字",
+      "ar": "في الاسم مسافة: afcclient مش بيتعامل مع الاسم ده",
+      "es": "el nombre lleva un espacio: afcclient no maneja ese nombre",
+      "pt": "o nome tem um espaço: o afcclient não trata esse nome",
+      "vi": "tên có dấu cách: afcclient không xử lý được tên đó"
+    },
+    "телефон не отдал файл": {
+      "ru": "телефон не отдал файл",
+      "en": "the phone did not hand over the file",
+      "zh": "手机没有交出该文件",
+      "ar": "التليفون ماعطاش الملف",
+      "es": "el teléfono no entregó el archivo",
+      "pt": "o telefone não entregou o ficheiro",
+      "vi": "điện thoại không đưa tệp ra"
+    },
+    "afcclient завершился с кодом {rc}.": {
+      "ru": "afcclient завершился с кодом {rc}.",
+      "en": "afcclient exited with code {rc}.",
+      "zh": "afcclient 退出，代码 {rc}。",
+      "ar": "afcclient خرج بكود {rc}.",
+      "es": "afcclient terminó con el código {rc}.",
+      "pt": "o afcclient terminou com o código {rc}.",
+      "vi": "afcclient thoát với mã {rc}."
+    },
+    "Sysdiagnose с телефона приложение не запускает: у libimobiledevice нет такой команды. Разблокируйте телефон и зажмите одновременно громкость+, громкость− и боковую кнопку примерно на полторы секунды, отпустите и подождите. Архив появится в папке Crash Reporter, и кнопка «Скопировать журналы» заберёт его вместе с остальными.": {
+      "ru": "Sysdiagnose с телефона приложение не запускает: у libimobiledevice нет такой команды. Разблокируйте телефон и зажмите одновременно громкость+, громкость− и боковую кнопку примерно на полторы секунды, отпустите и подождите. Архив появится в папке Crash Reporter, и кнопка «Скопировать журналы» заберёт его вместе с остальными.",
+      "en": "The app does not start a sysdiagnose on the phone: libimobiledevice has no such command. Unlock the phone and hold volume up, volume down and the side button together for about a second and a half, release and wait. The archive appears in the Crash Reporter folder, and \"Copy the logs\" takes it with the rest.",
+      "zh": "应用无法在手机上启动 sysdiagnose：libimobiledevice 没有这个命令。解锁手机，同时按住音量加、音量减和侧边按钮约一秒半，松开并等待。压缩包会出现在 Crash Reporter 文件夹里，「复制日志」会把它和其余日志一起取回。",
+      "ar": "التطبيق مش بيشغّل sysdiagnose على التليفون: libimobiledevice ماعندهاش الأمر ده. افتح قفل التليفون واضغط زرار الصوت العالي والواطي والزرار الجانبي مع بعض حوالي ثانية ونص، وبعدين سيبهم واستنى. الأرشيف بيظهر في فولدر Crash Reporter، وزرار «انسخ السجلات» بياخده مع الباقي.",
+      "es": "La aplicación no inicia un sysdiagnose en el teléfono: libimobiledevice no tiene ese comando. Desbloquee el teléfono y mantenga pulsados a la vez subir volumen, bajar volumen y el botón lateral durante un segundo y medio, suelte y espere. El archivo aparece en la carpeta Crash Reporter y «Copiar los registros» lo trae con el resto.",
+      "pt": "A aplicação não inicia um sysdiagnose no telefone: o libimobiledevice não tem esse comando. Desbloqueie o telefone e mantenha premidos ao mesmo tempo aumentar volume, baixar volume e o botão lateral durante cerca de um segundo e meio, largue e espere. O arquivo aparece na pasta Crash Reporter e «Copiar os registos» traz-o com os restantes.",
+      "vi": "Ứng dụng không khởi động sysdiagnose trên điện thoại: libimobiledevice không có lệnh đó. Mở khoá điện thoại và giữ đồng thời tăng âm lượng, giảm âm lượng và nút nguồn khoảng một giây rưỡi, thả ra và chờ. Tệp nén xuất hiện trong thư mục Crash Reporter và nút «Sao chép nhật ký» sẽ lấy nó cùng các tệp khác."
+    },
+    "Архив sysdiagnose не выбран или уже удалён.": {
+      "ru": "Архив sysdiagnose не выбран или уже удалён.",
+      "en": "No sysdiagnose archive is selected, or it has already been deleted.",
+      "zh": "没有选择 sysdiagnose 压缩包，或它已被删除。",
+      "ar": "مفيش أرشيف sysdiagnose متحدد، أو اتمسح خلاص.",
+      "es": "No hay ningún archivo sysdiagnose seleccionado, o ya se borró.",
+      "pt": "Não há nenhum arquivo sysdiagnose escolhido, ou já foi apagado.",
+      "vi": "Chưa chọn tệp sysdiagnose nào, hoặc nó đã bị xoá."
+    },
+    "Телефон не отдал журналы: {why}": {
+      "ru": "Телефон не отдал журналы: {why}",
+      "en": "The phone did not hand over the logs: {why}",
+      "zh": "手机没有交出日志：{why}",
+      "ar": "التليفون ماعطاش السجلات: {why}",
+      "es": "El teléfono no entregó los registros: {why}",
+      "pt": "O telefone não entregou os registos: {why}",
+      "vi": "Điện thoại không đưa nhật ký ra: {why}"
+    },
+    "Телефон ответил, но отчётов в папке Crash Reporter нет: он мог не сохранить ни одного.": {
+      "ru": "Телефон ответил, но отчётов в папке Crash Reporter нет: он мог не сохранить ни одного.",
+      "en": "The phone answered, but the Crash Reporter folder holds no reports: it may never have saved one.",
+      "zh": "手机有回应，但 Crash Reporter 文件夹里没有报告：它可能一个都没保存。",
+      "ar": "التليفون رد، بس مفيش تقارير في فولدر Crash Reporter: يمكن ماحفظش ولا واحد.",
+      "es": "El teléfono respondió, pero la carpeta Crash Reporter no tiene informes: puede que no haya guardado ninguno.",
+      "pt": "O telefone respondeu, mas a pasta Crash Reporter não tem relatórios: pode nunca ter guardado nenhum.",
+      "vi": "Điện thoại trả lời nhưng thư mục Crash Reporter không có báo cáo nào: có thể nó chưa từng lưu cái nào."
+    },
+    "код выхода {rc}.": {
+      "ru": "код выхода {rc}.",
+      "en": "exit code {rc}.",
+      "zh": "退出代码 {rc}。",
+      "ar": "كود الخروج {rc}.",
+      "es": "código de salida {rc}.",
+      "pt": "código de saída {rc}.",
+      "vi": "mã thoát {rc}."
+    },
+    "Путь файла выходит за папку назначения.": {
+      "ru": "Путь файла выходит за папку назначения.",
+      "en": "The file path would land outside the destination folder.",
+      "zh": "文件路径会落到目标文件夹之外。",
+      "ar": "مسار الملف بيطلع برّه فولدر الوجهة.",
+      "es": "La ruta del archivo se saldría de la carpeta de destino.",
+      "pt": "O caminho do ficheiro sairia da pasta de destino.",
+      "vi": "Đường dẫn tệp sẽ ra ngoài thư mục đích."
+    },
+    "В копии нет файлов по этому отбору.": {
+      "ru": "В копии нет файлов по этому отбору.",
+      "en": "The backup has no files matching this selection.",
+      "zh": "备份里没有符合这个筛选的文件。",
+      "ar": "مفيش ملفات في النسخة تطابق الاختيار ده.",
+      "es": "La copia no tiene archivos con esta selección.",
+      "pt": "A cópia não tem ficheiros com esta seleção.",
+      "vi": "Bản sao lưu không có tệp nào khớp lựa chọn này."
+    },
+    "Ни один файл не записан: все пропущены.": {
+      "ru": "Ни один файл не записан: все пропущены.",
+      "en": "No file was written: all were skipped.",
+      "zh": "没有写入任何文件：全部被跳过。",
+      "ar": "مفيش ملف اتكتب: كله اتخطى.",
+      "es": "No se escribió ningún archivo: se omitieron todos.",
+      "pt": "Nenhum ficheiro foi escrito: todos foram omitidos.",
+      "vi": "Không tệp nào được ghi: tất cả bị bỏ qua."
+    },
+    "Копия зашифрована: нужен пароль копии.": {
+      "ru": "Копия зашифрована: нужен пароль копии.",
+      "en": "The backup is encrypted: the backup password is needed.",
+      "zh": "备份已加密：需要备份密码。",
+      "ar": "النسخة مشفّرة: محتاج باسورد النسخة.",
+      "es": "La copia está cifrada: hace falta la contraseña de la copia.",
+      "pt": "A cópia está cifrada: é precisa a palavra-passe da cópia.",
+      "vi": "Bản sao lưu đã mã hoá: cần mật khẩu của bản sao lưu."
+    },
+    "достигнут предел объёма за один раз": {
+      "ru": "достигнут предел объёма за один раз",
+      "en": "the size limit for one go was reached",
+      "zh": "已达到单次体积上限",
+      "ar": "وصلنا لحد الحجم في المرة الواحدة",
+      "es": "se alcanzó el límite de tamaño por vez",
+      "pt": "atingiu-se o limite de tamanho por vez",
+      "vi": "đã đạt giới hạn dung lượng mỗi lần"
+    },
+    "файла нет в папке копии": {
+      "ru": "файла нет в папке копии",
+      "en": "the file is not in the backup folder",
+      "zh": "备份文件夹里没有该文件",
+      "ar": "الملف مش موجود في فولدر النسخة",
+      "es": "el archivo no está en la carpeta de la copia",
+      "pt": "o ficheiro não está na pasta da cópia",
+      "vi": "tệp không có trong thư mục bản sao lưu"
+    },
+    "Sysdiagnose запускается на самом телефоне.": {
+      "ru": "Sysdiagnose запускается на самом телефоне.",
+      "en": "A sysdiagnose is started on the phone itself.",
+      "zh": "sysdiagnose 是在手机本身上启动的。",
+      "ar": "sysdiagnose بيتبدأ على التليفون نفسه.",
+      "es": "El sysdiagnose se inicia en el propio teléfono.",
+      "pt": "O sysdiagnose é iniciado no próprio telefone.",
+      "vi": "sysdiagnose được khởi động trên chính điện thoại."
+    },
+    "panic": {
+      "ru": "panic",
+      "en": "panic",
+      "zh": "panic",
+      "ar": "panic",
+      "es": "panic",
+      "pt": "panic",
+      "vi": "panic"
+    },
+    "В этой папке ничего нет.": {
+      "ru": "В этой папке ничего нет.",
+      "en": "This folder is empty.",
+      "zh": "这个文件夹是空的。",
+      "ar": "الفولدر ده فاضي.",
+      "es": "Esta carpeta está vacía.",
+      "pt": "Esta pasta está vazia.",
+      "vi": "Thư mục này trống."
+    },
+    "Выгружено": {
+      "ru": "Выгружено",
+      "en": "Written out",
+      "zh": "已导出",
+      "ar": "اتحوّل",
+      "es": "Extraído",
+      "pt": "Extraído",
+      "vi": "Đã ghi ra"
+    },
+    "Открыт отчёт": {
+      "ru": "Открыт отчёт",
+      "en": "Report opened",
+      "zh": "已打开报告",
+      "ar": "التقرير اتفتح",
+      "es": "Informe abierto",
+      "pt": "Relatório aberto",
+      "vi": "Đã mở báo cáo"
+    },
+    "Папка на телефоне, например /DCIM": {
+      "ru": "Папка на телефоне, например /DCIM",
+      "en": "A folder on the phone, for example /DCIM",
+      "zh": "手机上的文件夹，例如 /DCIM",
+      "ar": "فولدر على التليفون، مثلاً /DCIM",
+      "es": "Una carpeta del teléfono, por ejemplo /DCIM",
+      "pt": "Uma pasta no telefone, por exemplo /DCIM",
+      "vi": "Thư mục trên điện thoại, ví dụ /DCIM"
+    },
+    "Файлов": {
+      "ru": "Файлов",
+      "en": "Files",
+      "zh": "文件",
+      "ar": "ملفات",
+      "es": "Archivos",
+      "pt": "Ficheiros",
+      "vi": "Tệp"
+    },
+    "Часть пути, например Library/SMS": {
+      "ru": "Часть пути, например Library/SMS",
+      "en": "Part of a path, for example Library/SMS",
+      "zh": "路径的一部分，例如 Library/SMS",
+      "ar": "جزء من المسار، مثلاً Library/SMS",
+      "es": "Parte de una ruta, por ejemplo Library/SMS",
+      "pt": "Parte de um caminho, por exemplo Library/SMS",
+      "vi": "Một phần đường dẫn, ví dụ Library/SMS"
+    },
+    "домены": {
+      "ru": "домены",
+      "en": "domains",
+      "zh": "域",
+      "ar": "نطاقات",
+      "es": "dominios",
+      "pt": "domínios",
+      "vi": "miền"
+    },
+    "копия зашифрована": {
+      "ru": "копия зашифрована",
+      "en": "the backup is encrypted",
+      "zh": "备份已加密",
+      "ar": "النسخة مشفّرة",
+      "es": "la copia está cifrada",
+      "pt": "a cópia está cifrada",
+      "vi": "bản sao lưu đã mã hoá"
+    },
+    "папка": {
+      "ru": "папка",
+      "en": "folder",
+      "zh": "文件夹",
+      "ar": "فولدر",
+      "es": "carpeta",
+      "pt": "pasta",
+      "vi": "thư mục"
+    },
+    "пропущено": {
+      "ru": "пропущено",
+      "en": "skipped",
+      "zh": "已跳过",
+      "ar": "اتخطى",
+      "es": "omitidos",
+      "pt": "omitidos",
+      "vi": "bỏ qua"
+    },
+    "сбои": {
+      "ru": "сбои",
+      "en": "crashes",
+      "zh": "崩溃",
+      "ar": "انهيارات",
+      "es": "fallos",
+      "pt": "falhas",
+      "vi": "lỗi"
+    },
+    "файлов": {
+      "ru": "файлов",
+      "en": "files",
+      "zh": "个文件",
+      "ar": "ملفات",
+      "es": "archivos",
+      "pt": "ficheiros",
+      "vi": "tệp"
+    },
+    "Файлы телефона": {
+      "ru": "Файлы телефона",
+      "en": "Phone files",
+      "zh": "手机文件",
+      "ar": "ملفات التليفون",
+      "es": "Archivos del teléfono",
+      "pt": "Ficheiros do telefone",
+      "vi": "Tệp trên điện thoại"
+    },
+    "Список папок и файлов на телефоне и копирование их на этот компьютер. Только чтение: на телефоне ничего не меняется, не удаляется и не создаётся. Телефон разблокирован и доверен этому компьютеру.": {
+      "ru": "Список папок и файлов на телефоне и копирование их на этот компьютер. Только чтение: на телефоне ничего не меняется, не удаляется и не создаётся. Телефон разблокирован и доверен этому компьютеру.",
+      "en": "Lists folders and files on the phone and copies them to this computer. Read only: nothing on the phone is changed, deleted or created. The phone is unlocked and trusted by this computer.",
+      "zh": "列出手机上的文件夹和文件，并把它们复制到这台电脑。只读：手机上不改动、不删除、不新建任何东西。手机已解锁并已信任这台电脑。",
+      "ar": "بيعرض الفولدرات والملفات اللي على التليفون وبيcopyها على الكمبيوتر ده. قراءة بس: مفيش حاجة على التليفون بتتغير ولا بتتمسح ولا بتتعمل. التليفون مفتوح ومتثق في الكمبيوتر ده.",
+      "es": "Enumera carpetas y archivos del teléfono y los copia a este equipo. Solo lectura: en el teléfono no se cambia, borra ni crea nada. El teléfono está desbloqueado y confía en este equipo.",
+      "pt": "Lista pastas e ficheiros do telefone e copia-os para este computador. Apenas leitura: no telefone nada é alterado, apagado ou criado. O telefone está desbloqueado e confia neste computador.",
+      "vi": "Liệt kê thư mục và tệp trên điện thoại và sao chép chúng sang máy tính này. Chỉ đọc: không thay đổi, xoá hay tạo gì trên điện thoại. Điện thoại đã mở khoá và tin cậy máy tính này."
+    },
+    "Файлы телефона читает afcclient, а в этом движке его нет. Соберите движок заново, и страница заработает.": {
+      "ru": "Файлы телефона читает afcclient, а в этом движке его нет. Соберите движок заново, и страница заработает.",
+      "en": "Phone files are read by afcclient, and this engine does not have it. Rebuild the engine and the page works.",
+      "zh": "手机文件由 afcclient 读取，而这个引擎里没有它。重新构建引擎后本页即可使用。",
+      "ar": "ملفات التليفون بيقراها afcclient، والمحرك ده مافيهوش. ركّب المحرك تاني والصفحة هتشتغل.",
+      "es": "Los archivos del teléfono los lee afcclient, y este motor no lo tiene. Vuelva a compilar el motor y la página funciona.",
+      "pt": "Os ficheiros do telefone são lidos pelo afcclient, e este motor não o tem. Reconstrua o motor e a página funciona.",
+      "vi": "Tệp trên điện thoại do afcclient đọc, mà bộ máy này không có nó. Dựng lại bộ máy là trang chạy được."
+    },
+    "Показать": {
+      "ru": "Показать",
+      "en": "Show",
+      "zh": "显示",
+      "ar": "اعرض",
+      "es": "Mostrar",
+      "pt": "Mostrar",
+      "vi": "Hiện"
+    },
+    "Скопировать отмеченные": {
+      "ru": "Скопировать отмеченные",
+      "en": "Copy the marked files",
+      "zh": "复制已勾选的文件",
+      "ar": "انسخ اللي متعلّم عليه",
+      "es": "Copiar los marcados",
+      "pt": "Copiar os marcados",
+      "vi": "Sao chép các tệp đã đánh dấu"
+    },
+    "Журналы и sysdiagnose": {
+      "ru": "Журналы и sysdiagnose",
+      "en": "Logs and sysdiagnose",
+      "zh": "日志与 sysdiagnose",
+      "ar": "السجلات وsysdiagnose",
+      "es": "Registros y sysdiagnose",
+      "pt": "Registos e sysdiagnose",
+      "vi": "Nhật ký và sysdiagnose"
+    },
+    "Копирует журналы, которые телефон уже сохранил: отчёты о сбоях, panic и архивы sysdiagnose. Копии на телефоне остаются, ничего не удаляется.": {
+      "ru": "Копирует журналы, которые телефон уже сохранил: отчёты о сбоях, panic и архивы sysdiagnose. Копии на телефоне остаются, ничего не удаляется.",
+      "en": "Copies the logs the phone has already saved: crash reports, panic reports and sysdiagnose archives. The phone keeps its own copies; nothing is deleted.",
+      "zh": "复制手机已经保存的日志：崩溃报告、panic 报告和 sysdiagnose 压缩包。手机上的副本会保留，不会删除任何东西。",
+      "ar": "بينسخ السجلات اللي التليفون حفظها خلاص: تقارير الانهيار وتقارير panic وأرشيفات sysdiagnose. النسخ بتفضل على التليفون، ومفيش حاجة بتتمسح.",
+      "es": "Copia los registros que el teléfono ya guardó: informes de fallos, informes de panic y archivos sysdiagnose. El teléfono conserva sus copias y no se borra nada.",
+      "pt": "Copia os registos que o telefone já guardou: relatórios de falhas, relatórios de panic e arquivos sysdiagnose. O telefone mantém as suas cópias e nada é apagado.",
+      "vi": "Sao chép nhật ký điện thoại đã lưu: báo cáo lỗi, báo cáo panic và tệp sysdiagnose. Điện thoại vẫn giữ bản của nó, không xoá gì."
+    },
+    "Скопировать журналы": {
+      "ru": "Скопировать журналы",
+      "en": "Copy the logs",
+      "zh": "复制日志",
+      "ar": "انسخ السجلات",
+      "es": "Copiar los registros",
+      "pt": "Copiar os registos",
+      "vi": "Sao chép nhật ký"
+    },
+    "Открыть sysdiagnose": {
+      "ru": "Открыть sysdiagnose",
+      "en": "Open the sysdiagnose",
+      "zh": "打开 sysdiagnose",
+      "ar": "افتح sysdiagnose",
+      "es": "Abrir el sysdiagnose",
+      "pt": "Abrir o sysdiagnose",
+      "vi": "Mở sysdiagnose"
+    },
+    "Файлы в локальной копии": {
+      "ru": "Файлы в локальной копии",
+      "en": "Files in a local backup",
+      "zh": "本地备份中的文件",
+      "ar": "ملفات النسخة المحلية",
+      "es": "Archivos en una copia local",
+      "pt": "Ficheiros numa cópia local",
+      "vi": "Tệp trong bản sao lưu cục bộ"
+    },
+    "Список файлов выбранной копии и выгрузка их на компьютер. Копия только читается. Папка копии и пароль выбираются на странице резервных копий.": {
+      "ru": "Список файлов выбранной копии и выгрузка их на компьютер. Копия только читается. Папка копии и пароль выбираются на странице резервных копий.",
+      "en": "Lists the files in the chosen backup and writes them out to this computer. The backup is only read. The backup folder and password are chosen on the backups page.",
+      "zh": "列出所选备份中的文件并导出到这台电脑。备份只被读取。备份文件夹和密码在备份页面上选择。",
+      "ar": "بيعرض ملفات النسخة اللي اخترتها وبيحطها على الكمبيوتر. النسخة بتتقرا بس. فولدر النسخة والباسورد بيتختاروا من صفحة النسخ الاحتياطي.",
+      "es": "Enumera los archivos de la copia elegida y los extrae a este equipo. La copia solo se lee. La carpeta y la contraseña se eligen en la página de copias.",
+      "pt": "Lista os ficheiros da cópia escolhida e extrai-os para este computador. A cópia só é lida. A pasta e a palavra-passe escolhem-se na página das cópias.",
+      "vi": "Liệt kê tệp trong bản sao lưu đã chọn và ghi chúng ra máy tính này. Bản sao lưu chỉ được đọc. Thư mục và mật khẩu chọn ở trang sao lưu."
+    },
+    "Показать файлы": {
+      "ru": "Показать файлы",
+      "en": "Show the files",
+      "zh": "显示文件",
+      "ar": "اعرض الملفات",
+      "es": "Mostrar los archivos",
+      "pt": "Mostrar os ficheiros",
+      "vi": "Hiện các tệp"
+    },
+    "Выгрузить эти файлы": {
+      "ru": "Выгрузить эти файлы",
+      "en": "Write these files out",
+      "zh": "导出这些文件",
+      "ar": "حوّل الملفات دي",
+      "es": "Extraer estos archivos",
+      "pt": "Extrair estes ficheiros",
+      "vi": "Ghi các tệp này ra"
+    },
+    "Размер, байт": {
+      "ru": "Размер, байт",
+      "en": "Size, bytes",
+      "zh": "大小，字节",
+      "ar": "الحجم، بايت",
+      "es": "Tamaño, bytes",
+      "pt": "Tamanho, bytes",
+      "vi": "Kích thước, byte"
+    },
+    "Домен и путь": {
+      "ru": "Домен и путь",
+      "en": "Domain and path",
+      "zh": "域和路径",
+      "ar": "النطاق والمسار",
+      "es": "Dominio y ruta",
+      "pt": "Domínio e caminho",
+      "vi": "Miền và đường dẫn"
+    },
+    "Файлы телефона: {n} в папке {path}": {
+      "ru": "Файлы телефона: {n} в папке {path}",
+      "en": "Phone files: {n} in {path}",
+      "zh": "手机文件：{path} 中有 {n} 个",
+      "ar": "ملفات التليفون: {n} في {path}",
+      "es": "Archivos del teléfono: {n} en {path}",
+      "pt": "Ficheiros do telefone: {n} em {path}",
+      "vi": "Tệp trên điện thoại: {n} trong {path}"
+    },
+    "Скопировано файлов: {n}": {
+      "ru": "Скопировано файлов: {n}",
+      "en": "Files copied: {n}",
+      "zh": "已复制文件：{n} 个",
+      "ar": "ملفات اتنسخت: {n}",
+      "es": "Archivos copiados: {n}",
+      "pt": "Ficheiros copiados: {n}",
+      "vi": "Tệp đã sao chép: {n}"
+    },
+    "Журналы скопированы: {n}": {
+      "ru": "Журналы скопированы: {n}",
+      "en": "Logs copied: {n}",
+      "zh": "已复制日志：{n} 个",
+      "ar": "السجلات اتنسخت: {n}",
+      "es": "Registros copiados: {n}",
+      "pt": "Registos copiados: {n}",
+      "vi": "Nhật ký đã sao chép: {n}"
+    },
+    "В скопированных журналах нет архива sysdiagnose.": {
+      "ru": "В скопированных журналах нет архива sysdiagnose.",
+      "en": "The copied logs hold no sysdiagnose archive.",
+      "zh": "已复制的日志中没有 sysdiagnose 压缩包。",
+      "ar": "مفيش أرشيف sysdiagnose في السجلات اللي اتنسخت.",
+      "es": "Los registros copiados no contienen ningún archivo sysdiagnose.",
+      "pt": "Os registos copiados não têm nenhum arquivo sysdiagnose.",
+      "vi": "Nhật ký đã sao chép không có tệp sysdiagnose nào."
+    },
+    "Файлов в копии: {n}": {
+      "ru": "Файлов в копии: {n}",
+      "en": "Files in the backup: {n}",
+      "zh": "备份中的文件：{n} 个",
+      "ar": "ملفات في النسخة: {n}",
+      "es": "Archivos en la copia: {n}",
+      "pt": "Ficheiros na cópia: {n}",
+      "vi": "Tệp trong bản sao lưu: {n}"
+    },
+    "Выгружено файлов: {n}": {
+      "ru": "Выгружено файлов: {n}",
+      "en": "Files written out: {n}",
+      "zh": "已导出文件：{n} 个",
+      "ar": "ملفات اتحوّلت: {n}",
+      "es": "Archivos extraídos: {n}",
+      "pt": "Ficheiros extraídos: {n}",
+      "vi": "Tệp đã ghi ra: {n}"
+    },
+    "Отметьте хотя бы один файл.": {
+      "ru": "Отметьте хотя бы один файл.",
+      "en": "Mark at least one file.",
+      "zh": "请至少勾选一个文件。",
+      "ar": "علّم على ملف واحد على الأقل.",
+      "es": "Marque al menos un archivo.",
+      "pt": "Marque pelo menos um ficheiro.",
+      "vi": "Hãy đánh dấu ít nhất một tệp."
+    },
+    "Список, копирование и журналы": {
+      "ru": "Список, копирование и журналы",
+      "en": "Listing, copying and logs",
+      "zh": "列表、复制与日志",
+      "ar": "العرض والنسخ والسجلات",
+      "es": "Listado, copia y registros",
+      "pt": "Listagem, cópia e registos",
+      "vi": "Liệt kê, sao chép và nhật ký"
     }
   }
 }

@@ -18,6 +18,9 @@ import devicenames, devicetable
 import i18n
 import backupdata
 import backupdata_types
+import backupfiles
+import crashlogs
+import devicefiles
 import commands
 import errorcodes
 import logcheck
@@ -322,7 +325,7 @@ class Studio:
     def __init__(self):
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
-        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
+        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._crashlog=None; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         # The firmware page's picker: the catalogue rows for one model, the model they were
         # read for, and the line the page shows under its buttons. Kept apart from _tools
         # because it is not a tool's answer, it is the page's own state.
@@ -409,7 +412,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -3587,6 +3590,142 @@ class Studio:
             self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':[],'items':0,'bytes':0}
         threading.Thread(target=work,daemon=True).start()
         return {'ok':True}
+    def _phone_engine(self):
+        """The engine folder, or the sentence that says why it cannot be used."""
+        return self._paths['engine']
+
+    def files_list(self, path='/'):
+        """One folder on the phone, read only.
+
+        The phone is asked for a listing and nothing else: devicefiles builds the command
+        list and can only emit `ls` and `get`, so this call has no way to change the device.
+        """
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        root = self._phone_engine()
+        folder = (path or '/').strip() or '/'
+        try:
+            udid = x.normal_id(root)
+            rows = devicefiles.listdir(root, udid, folder)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001 - the card reports what the phone answered
+            return {'ok': False, 'error': str(error)[:300]}
+        self._write(self._tr('Файлы телефона: {n} в папке {path}', n=len(rows), path=folder), 'ok')
+        return {'ok': True, 'path': folder, 'rows': rows, 'available': devicefiles.available(root),
+                'limit': devicefiles.MAX_ENTRIES}
+
+    def files_pull(self, paths):
+        """Copy the chosen files off the phone into a fresh folder of our own."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        chosen = [str(p) for p in (paths or []) if str(p).strip()]
+        if not chosen:
+            return {'ok': False, 'error': self._tr('Отметьте хотя бы один файл.')}
+        root = self._phone_engine()
+        try:
+            c.DATA.mkdir(parents=True, exist_ok=True)
+            folder = c.DATA / 'phonefiles' / time.strftime('%Y%m%d-%H%M%S')
+            number = 1
+            while folder.exists():
+                number += 1
+                folder = c.DATA / 'phonefiles' / (time.strftime('%Y%m%d-%H%M%S') + '-' + str(number))
+            udid = x.normal_id(root)
+            result = devicefiles.pull(root, udid, chosen, folder)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+        self._write(self._tr('Скопировано файлов: {n}', n=result['count']), 'ok')
+        return {'ok': True, 'result': result}
+
+    def crashlogs_pull(self):
+        """Copy every report the phone keeps, then say what arrived."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        try:
+            result = crashlogs.pull(self._phone_engine())
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+        with self._lock:
+            self._crashlog = result
+        self._write(self._tr('Журналы скопированы: {n}', n=result['count']), 'ok')
+        return {'ok': True, 'result': result, 'instruction': crashlogs.sysdiagnose_instruction()}
+
+    def crashlogs_open(self):
+        """Open the panic report inside the newest sysdiagnose that was pulled."""
+        with self._lock:
+            pulled = dict(self._crashlog or {})
+        item = crashlogs.newest(pulled.get('items') or [], 'sysdiagnose')
+        if not item:
+            return {'ok': False, 'error': self._tr('В скопированных журналах нет архива sysdiagnose.')}
+        try:
+            inside = crashlogs.open_sysdiagnose(item)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        target = c.DATA / 'logs' / (item['name'] + '.panic')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(inside['data'])
+        reader = self._panic_read(path=target)
+        reader['state'] = 'ok'
+        with self._lock:
+            self._panic_reader = reader
+        return {'ok': True, 'archive': item['name'], 'member': inside['member'],
+                'folder': inside['folder'], 'others': inside['others']}
+
+    def backup_files(self, path, password=None, query=''):
+        """List the files inside a local backup. Read only, encrypted backups need the password."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        try:
+            backup = backupfiles.open_backup(path, password)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        try:
+            rows = backupfiles.rows(backup, query=query or '')
+            domains = backupfiles.domains(backup)
+            device = dict(backup.device)
+            encrypted = backup.encrypted
+        except (ValueError, OSError) as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        finally:
+            backup.close()
+        self._write(self._tr('Файлов в копии: {n}', n=len(rows)), 'ok')
+        return {'ok': True, 'rows': rows, 'domains': domains, 'device': device,
+                'encrypted': encrypted, 'limit': backupfiles.MAX_LIST}
+
+    def backup_extract(self, path, password=None, query=''):
+        """Write the matching files out of a local backup under domain/relativePath."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        try:
+            backup = backupfiles.open_backup(path, password)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        try:
+            c.DATA.mkdir(parents=True, exist_ok=True)
+            folder = c.DATA / ('backup-files-' + time.strftime('%Y%m%d-%H%M%S'))
+            number = 1
+            while folder.exists():
+                number += 1
+                folder = c.DATA / ('backup-files-' + time.strftime('%Y%m%d-%H%M%S') + '-' + str(number))
+            result = backupfiles.extract(backup, folder, query=query or '')
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+        finally:
+            backup.close()
+        self._write(self._tr('Выгружено файлов: {n}', n=result['count']), 'ok')
+        return {'ok': True, 'result': result}
+
     def console_clear(self):
         with self._lock:self._console=[]
         return {'ok':True}

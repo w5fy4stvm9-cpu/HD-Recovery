@@ -21,7 +21,7 @@ BASE = Path(__file__).resolve().parent
 # 23 since the Arduino checkm8 A5 page was added; the count is a tripwire, not a target.
 # 28 since the Apple diagnostics page was added.
 # 29 since the MID lookup page was added.
-SECTIONS_EXPECTED = 29
+SECTIONS_EXPECTED = 30
 
 
 def _hash(path):

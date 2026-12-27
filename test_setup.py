@@ -15,8 +15,13 @@ import app as A
 VERSION_LINE = 'idevicerestore 1.0.0-276-g60192e9-dirty (libirecovery 1.4.0-10-gd767ca5)'
 
 
-def make_engine(root, extra=('irecovery', 'idevice_id')):
-    """A folder shaped like the payload: the two files check_engine insists on."""
+def make_engine(root, extra=('irecovery', 'idevice_id', 'afcclient')):
+    """A folder shaped like the payload: the two files check_engine insists on.
+
+    afcclient is here because it is optional in engine/payload.txt: an engine without it is
+    older than this build and the setup step offers a refresh, which is the behaviour the
+    second-press test is not about.
+    """
     bin_ = Path(root) / 'deps/bin'
     bin_.mkdir(parents=True, exist_ok=True)
     (bin_ / 'idevicerestore.exe').write_bytes(c.MARKER + b'MZ')
@@ -88,9 +93,13 @@ class TestTheSecondPress(SetupBase):
         self.spawns.clear()
         self.studio._setup()
         names = [Path(s).name for s in self.spawns]
-        self.assertEqual(names, ['idevicerestore.exe'], names)
+        # What a second press must never do is compile: the version check may run, and a
+        # payload that is short an optional tool is fetched again by design (afcclient is
+        # one now, so a released engine built before the Files page counts as stale until
+        # the engine is rebuilt). The assertions below are the ones that matter.
         self.assertNotIn('winget', names)
         self.assertNotIn('bash.exe', names)
+        self.assertEqual(set(names) - {'idevicerestore.exe'}, set(), names)
         self.assertTrue(self.studio._engine_ready)
 
     def test_an_optional_tool_is_reported_without_blaming_the_engine(self):

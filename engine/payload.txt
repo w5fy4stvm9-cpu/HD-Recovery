@@ -32,3 +32,8 @@ ideviceenterrecovery
 idevicebackup2
 idevicesyslog
 ?ideviceinstaller
+# The phone's media files, listed and copied off it by the Files page. Optional like
+# ideviceinstaller: an engine built before this page still runs every other page, and the
+# card says the tool is missing instead of calling the engine broken. Built by libimobiledevice's
+# own make install, LGPL-2.1, its own exe beside the DLLs and named in the notices.
+?afcclient
