@@ -1263,11 +1263,13 @@ let last=0,state=null,working=false,logSignature='',polling=false,bootLast=0,sta
    change - writes to the device but the technician can undo it
    wipe   - the pages that erase: Recovery, and Overview, which hosts the same
             restore button and starts the restore from there, not a link to it
+   Files is read: it lists the phone's media, copies files off it, copies the crash
+   reports the phone already wrote, and reads a local backup. It writes to neither.
    Commands and Device Toolbox stay change: the console can start a restore
    through the same gate, and the toolbox enters and leaves Recovery and
    restarts the phone. Firmware, Firmware Center, Updates and Settings only
    read, download or verify, so they are read. */
-const RISK={applediag:'read',bench:'read',nand:'read',dashboard:'wipe',device:'read',apps:'read',logs:'read',logcheck:'read',boot:'read',panic:'read',errors:'read',history:'read',backup:'read',firmware:'read',center:'read',updates:'read',settings:'read',diagnostics:'read',standard:'change',toolbox:'change',console:'change',recovery:'wipe',purple:'change'};document.querySelectorAll('.side [data-page]').forEach(b=>{const risk=RISK[b.dataset.page];if(!risk)return;b.dataset.risk=risk;b.title=(b.title?b.title+' · ':'')+T(RISKWORD[risk])});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));function val(k,v){document.querySelectorAll('[data-val="'+k+'"]').forEach(x=>x.textContent=T(v??'—'))}function log(line){document.querySelectorAll('[data-console]').forEach(e=>{let d=document.createElement('div');// a line the program wrote before a language was chosen arrives as its catalogue key, and is
+const RISK={applediag:'read',bench:'read',nand:'read',dashboard:'wipe',device:'read',apps:'read',logs:'read',logcheck:'read',boot:'read',panic:'read',errors:'read',history:'read',backup:'read',files:'read',firmware:'read',center:'read',updates:'read',settings:'read',diagnostics:'read',standard:'change',toolbox:'change',console:'change',recovery:'wipe',purple:'change'};document.querySelectorAll('.side [data-page]').forEach(b=>{const risk=RISK[b.dataset.page];if(!risk)return;b.dataset.risk=risk;b.title=(b.title?b.title+' · ':'')+T(RISKWORD[risk])});document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));function val(k,v){document.querySelectorAll('[data-val="'+k+'"]').forEach(x=>x.textContent=T(v??'—'))}function log(line){document.querySelectorAll('[data-console]').forEach(e=>{let d=document.createElement('div');// a line the program wrote before a language was chosen arrives as its catalogue key, and is
 // read in the language on screen; it is marked so a language switch re-reads it too, with the
 // values it carried put back into the sentence
 /* A line is a sentence in the page's language with Latin identifiers inside it, and a plain
