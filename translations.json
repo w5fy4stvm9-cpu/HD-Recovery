@@ -25307,6 +25307,433 @@
       "es": "La imagen viene de aquí:",
       "pt": "A imagem vem daqui:",
       "vi": "Ảnh lấy từ đây:"
+    },
+    "Записи устройств": {
+      "en": "Device record",
+      "zh": "设备记录",
+      "ar": "سجل الأجهزة",
+      "es": "Registro de dispositivos",
+      "pt": "Registo de dispositivos",
+      "vi": "Sổ thiết bị"
+    },
+    "Что менялось на телефоне с прошлого раза": {
+      "en": "What changed on this phone since last time",
+      "zh": "这部手机与上次相比有什么变化",
+      "ar": "ما تغيّر في هذا الهاتف منذ آخر مرة",
+      "es": "Qué cambió en este teléfono desde la última vez",
+      "pt": "O que mudou neste telefone desde a última vez",
+      "vi": "Điện thoại này đã thay đổi gì so với lần trước"
+    },
+    "Сверка с записью": {
+      "en": "Comparing with the record",
+      "zh": "与记录比对",
+      "ar": "المقارنة مع السجل",
+      "es": "Comparación con el registro",
+      "pt": "Comparação com o registo",
+      "vi": "Đối chiếu với sổ"
+    },
+    "Приложение записывает то, что прочитало с каждого телефона, в один файл на этом компьютере: ничего не отправляется и не загружается. Запись делается по чтению в обычном режиме, поэтому Recovery и DFU в неё не попадают. Первое чтение — обычное состояние, а не ошибка.": {
+      "en": "The program writes what it read from each phone into one file on this computer: nothing is sent and nothing is uploaded. A record is made from a read in normal mode, so Recovery and DFU do not go into it. A first read is a normal state, not an error.",
+      "zh": "程序把从每部手机读到的内容写进本机的一个文件：不会发送，也不会上传。记录只来自正常模式下的读取，所以 Recovery 和 DFU 不会写进去。第一次读取是正常状态，不是错误。",
+      "ar": "يكتب البرنامج ما قرأه من كل هاتف في ملف واحد على هذا الكمبيوتر: لا شيء يُرسل ولا يُرفع. السجل يُكتب من قراءة في الوضع العادي، لذلك لا تدخل فيه قراءات Recovery وDFU. القراءة الأولى حالة عادية وليست خطأ.",
+      "es": "El programa escribe lo que leyó de cada teléfono en un solo archivo en este equipo: no se envía ni se sube nada. El registro se hace con una lectura en modo normal, así que Recovery y DFU no entran en él. La primera lectura es un estado normal, no un error.",
+      "pt": "O programa escreve o que leu de cada telefone num único ficheiro neste computador: nada é enviado nem carregado. O registo é feito a partir de uma leitura em modo normal, por isso Recovery e DFU não entram nele. A primeira leitura é um estado normal, não um erro.",
+      "vi": "Chương trình ghi những gì đã đọc từ mỗi điện thoại vào một tệp trên máy tính này: không gửi đi và không tải lên. Sổ được ghi từ lần đọc ở chế độ bình thường, nên Recovery và DFU không vào sổ. Lần đọc đầu tiên là trạng thái bình thường, không phải lỗi."
+    },
+    "Сверить с записью": {
+      "en": "Compare with the record",
+      "zh": "与记录比对",
+      "ar": "قارن مع السجل",
+      "es": "Comparar con el registro",
+      "pt": "Comparar com o registo",
+      "vi": "Đối chiếu với sổ"
+    },
+    "Все устройства в записи": {
+      "en": "Every device in the record",
+      "zh": "记录中的全部设备",
+      "ar": "كل الأجهزة في السجل",
+      "es": "Todos los dispositivos del registro",
+      "pt": "Todos os dispositivos no registo",
+      "vi": "Mọi thiết bị trong sổ"
+    },
+    "Поиск по серийному номеру, названию модели или номеру модели. Запись можно удалить по одной или стереть все сразу.": {
+      "en": "Search by serial number, model name or model number. A record can be deleted one at a time, or all at once.",
+      "zh": "按序列号、型号名称或型号编号搜索。记录可以逐条删除，也可以一次全部清除。",
+      "ar": "البحث بالرقم التسلسلي أو اسم الطراز أو رقم الطراز. يمكن حذف سجل واحد أو محو الكل مرة واحدة.",
+      "es": "Búsqueda por número de serie, nombre del modelo o número de modelo. Un registro se puede borrar de uno en uno o borrar todos a la vez.",
+      "pt": "Pesquisa por número de série, nome do modelo ou número do modelo. Um registo pode ser apagado um a um ou todos de uma vez.",
+      "vi": "Tìm theo số sê-ri, tên kiểu máy hoặc số kiểu máy. Có thể xoá từng bản ghi hoặc xoá tất cả cùng lúc."
+    },
+    "Серийный номер, название модели или номер модели": {
+      "en": "Serial number, model name or model number",
+      "zh": "序列号、型号名称或型号编号",
+      "ar": "الرقم التسلسلي أو اسم الطراز أو رقم الطراز",
+      "es": "Número de serie, nombre del modelo o número de modelo",
+      "pt": "Número de série, nome do modelo ou número do modelo",
+      "vi": "Số sê-ri, tên kiểu máy hoặc số kiểu máy"
+    },
+    "Очистить все записи": {
+      "en": "Clear every record",
+      "zh": "清除全部记录",
+      "ar": "امحُ كل السجلات",
+      "es": "Borrar todos los registros",
+      "pt": "Apagar todos os registos",
+      "vi": "Xoá toàn bộ sổ"
+    },
+    "Поле": {
+      "en": "Field",
+      "zh": "字段",
+      "ar": "الحقل",
+      "es": "Campo",
+      "pt": "Campo",
+      "vi": "Trường"
+    },
+    "В записи": {
+      "en": "In the record",
+      "zh": "记录中的值",
+      "ar": "في السجل",
+      "es": "En el registro",
+      "pt": "No registo",
+      "vi": "Trong sổ"
+    },
+    "Сейчас": {
+      "en": "Now",
+      "zh": "现在",
+      "ar": "الآن",
+      "es": "Ahora",
+      "pt": "Agora",
+      "vi": "Hiện tại"
+    },
+    "Забыть": {
+      "en": "Forget",
+      "zh": "忘记",
+      "ar": "تجاهل",
+      "es": "Olvidar",
+      "pt": "Esquecer",
+      "vi": "Quên"
+    },
+    "Нажмите ещё раз": {
+      "en": "Press again",
+      "zh": "再按一次",
+      "ar": "اضغط مرة أخرى",
+      "es": "Pulse otra vez",
+      "pt": "Prima outra vez",
+      "vi": "Nhấn lần nữa"
+    },
+    "Нажмите ещё раз, чтобы удалить все записи": {
+      "en": "Press again to delete every record",
+      "zh": "再按一次以删除全部记录",
+      "ar": "اضغط مرة أخرى لحذف كل السجلات",
+      "es": "Pulse otra vez para borrar todos los registros",
+      "pt": "Prima outra vez para apagar todos os registos",
+      "vi": "Nhấn lần nữa để xoá toàn bộ sổ"
+    },
+    "Записей": {
+      "en": "Records",
+      "zh": "记录",
+      "ar": "السجلات",
+      "es": "Registros",
+      "pt": "Registos",
+      "vi": "Số bản ghi"
+    },
+    "Последнее чтение": {
+      "en": "Last read",
+      "zh": "最后读取",
+      "ar": "آخر قراءة",
+      "es": "Última lectura",
+      "pt": "Última leitura",
+      "vi": "Lần đọc cuối"
+    },
+    "Чтений": {
+      "en": "Reads",
+      "zh": "读取次数",
+      "ar": "عدد القراءات",
+      "es": "Lecturas",
+      "pt": "Leituras",
+      "vi": "Số lần đọc"
+    },
+    "Записей пока нет: приложение запишет телефон при первом чтении.": {
+      "en": "There are no records yet: the program records a phone the first time it reads it.",
+      "zh": "还没有记录：程序第一次读取手机时就会记录。",
+      "ar": "لا توجد سجلات بعد: يسجّل البرنامج الهاتف عند أول قراءة له.",
+      "es": "Todavía no hay registros: el programa registra un teléfono la primera vez que lo lee.",
+      "pt": "Ainda não há registos: o programa regista um telefone na primeira leitura.",
+      "vi": "Chưa có bản ghi nào: chương trình ghi lại điện thoại ngay lần đọc đầu tiên."
+    },
+    "Ничего не найдено по этому запросу.": {
+      "en": "Nothing matches this search.",
+      "zh": "没有与这次搜索相符的记录。",
+      "ar": "لا شيء يطابق هذا البحث.",
+      "es": "Nada coincide con esta búsqueda.",
+      "pt": "Nada corresponde a esta pesquisa.",
+      "vi": "Không có gì khớp với tìm kiếm này."
+    },
+    "Читаю телефон…": {
+      "en": "Reading the phone…",
+      "zh": "正在读取手机…",
+      "ar": "أقرأ الهاتف…",
+      "es": "Leyendo el teléfono…",
+      "pt": "A ler o telefone…",
+      "vi": "Đang đọc điện thoại…"
+    },
+    "Записи для этого серийного номера ещё нет. Это первое чтение, оно сохранено {when}.": {
+      "en": "There is no record for this serial number yet. This is the first read, stored {when}.",
+      "zh": "这个序列号还没有记录。这是第一次读取，已保存于 {when}。",
+      "ar": "لا يوجد سجل لهذا الرقم التسلسلي بعد. هذه أول قراءة، حُفظت في {when}.",
+      "es": "Todavía no hay registro para este número de serie. Esta es la primera lectura, guardada el {when}.",
+      "pt": "Ainda não há registo para este número de série. Esta é a primeira leitura, guardada em {when}.",
+      "vi": "Chưa có bản ghi cho số sê-ri này. Đây là lần đọc đầu tiên, đã lưu lúc {when}."
+    },
+    "Сравнивать пока не с чем: следующее чтение этого телефона будет сравниваться с этой записью.": {
+      "en": "There is nothing to compare with yet: the next read of this phone will be compared with this record.",
+      "zh": "目前还没有可比对的内容：下次读取这部手机时会与这条记录比对。",
+      "ar": "لا شيء للمقارنة به بعد: ستُقارن القراءة التالية لهذا الهاتف بهذا السجل.",
+      "es": "Todavía no hay con qué comparar: la próxima lectura de este teléfono se comparará con este registro.",
+      "pt": "Ainda não há com o que comparar: a próxima leitura deste telefone será comparada com este registo.",
+      "vi": "Chưa có gì để so sánh: lần đọc sau của điện thoại này sẽ được so với bản ghi này."
+    },
+    "Ничего не изменилось: {n} полей совпадают с записью от {when}.": {
+      "en": "Nothing changed: {n} fields match the record from {when}.",
+      "zh": "没有任何变化：{n} 个字段与 {when} 的记录一致。",
+      "ar": "لم يتغيّر شيء: {n} حقلاً تطابق السجل من {when}.",
+      "es": "No cambió nada: {n} campos coinciden con el registro de {when}.",
+      "pt": "Nada mudou: {n} campos coincidem com o registo de {when}.",
+      "vi": "Không có gì thay đổi: {n} trường khớp với bản ghi từ {when}."
+    },
+    "Отличается {k} из {n} полей: {list}.": {
+      "en": "{k} of {n} fields differ: {list}.",
+      "zh": "{n} 个字段中有 {k} 个不同：{list}。",
+      "ar": "يختلف {k} من {n} حقلاً: {list}.",
+      "es": "Difieren {k} de {n} campos: {list}.",
+      "pt": "Diferem {k} de {n} campos: {list}.",
+      "vi": "Có {k} trong {n} trường khác nhau: {list}."
+    },
+    "Запись совпала последний раз: {when}.": {
+      "en": "The record last agreed: {when}.",
+      "zh": "记录上次一致的时间：{when}。",
+      "ar": "آخر تطابق للسجل: {when}.",
+      "es": "El registro coincidió por última vez: {when}.",
+      "pt": "O registo coincidiu pela última vez: {when}.",
+      "vi": "Lần khớp gần nhất của bản ghi: {when}."
+    },
+    "Запись ещё ни разу не совпадала: это первое чтение.": {
+      "en": "The record has never agreed yet: this is the first read.",
+      "zh": "记录还从未一致过：这是第一次读取。",
+      "ar": "لم يتطابق السجل مطلقاً بعد: هذه أول قراءة.",
+      "es": "El registro nunca ha coincidido todavía: es la primera lectura.",
+      "pt": "O registo nunca coincidiu ainda: é a primeira leitura.",
+      "vi": "Bản ghi chưa từng khớp: đây là lần đọc đầu tiên."
+    },
+    "Телефон не отдал серийный номер, поэтому записывать нечего: без него сравнивать не с чем.": {
+      "en": "The phone did not give its serial number, so there is nothing to store: without it there is nothing to compare with.",
+      "zh": "手机没有提供序列号，所以没有可记录的内容：没有它就无法比对。",
+      "ar": "لم يعطِ الهاتف رقمه التسلسلي، فلا شيء يُسجَّل: بدونه لا مقارنة.",
+      "es": "El teléfono no dio su número de serie, así que no hay nada que guardar: sin él no hay con qué comparar.",
+      "pt": "O telefone não deu o número de série, por isso não há nada a guardar: sem ele não há com o que comparar.",
+      "vi": "Điện thoại không đưa số sê-ri, nên không có gì để ghi: không có nó thì không có gì để so sánh."
+    },
+    "Не прочитано в этот раз: {list}. Значения в записи остались прежними.": {
+      "en": "Not read this time: {list}. The values in the record are unchanged.",
+      "zh": "这次没有读到：{list}。记录中的值保持不变。",
+      "ar": "لم تُقرأ هذه المرة: {list}. القيم في السجل كما هي.",
+      "es": "No leído esta vez: {list}. Los valores del registro siguen igual.",
+      "pt": "Não lido desta vez: {list}. Os valores no registo mantêm-se.",
+      "vi": "Lần này không đọc được: {list}. Giá trị trong sổ giữ nguyên."
+    },
+    "Появилось впервые: {list}.": {
+      "en": "Seen for the first time: {list}.",
+      "zh": "首次出现：{list}。",
+      "ar": "ظهرت لأول مرة: {list}.",
+      "es": "Aparece por primera vez: {list}.",
+      "pt": "Aparece pela primeira vez: {list}.",
+      "vi": "Xuất hiện lần đầu: {list}."
+    },
+    "Записано полей: {n} · первое чтение {first} · последнее {last}": {
+      "en": "Fields stored: {n} · first read {first} · last {last}",
+      "zh": "已存字段：{n} · 首次读取 {first} · 最近 {last}",
+      "ar": "الحقول المسجلة: {n} · أول قراءة {first} · آخر قراءة {last}",
+      "es": "Campos guardados: {n} · primera lectura {first} · última {last}",
+      "pt": "Campos guardados: {n} · primeira leitura {first} · última {last}",
+      "vi": "Số trường đã ghi: {n} · lần đọc đầu {first} · lần cuối {last}"
+    },
+    "Файл записей не читается: {error}. Путь: {path}. Записи не изменены; чтобы начать заново, очистите их на странице записей.": {
+      "en": "The record file cannot be read: {error}. Path: {path}. The record is unchanged; to start again, clear it on the record page.",
+      "zh": "无法读取记录文件：{error}。路径：{path}。记录未被改动；要重新开始，请在记录页清除它。",
+      "ar": "لا يمكن قراءة ملف السجل: {error}. المسار: {path}. السجل لم يتغيّر؛ للبدء من جديد امسحه من صفحة السجلات.",
+      "es": "No se puede leer el archivo de registro: {error}. Ruta: {path}. El registro no se ha modificado; para empezar de nuevo, bórrelo en la página de registros.",
+      "pt": "Não é possível ler o ficheiro de registo: {error}. Caminho: {path}. O registo não foi alterado; para começar de novo, apague-o na página de registos.",
+      "vi": "Không đọc được tệp sổ: {error}. Đường dẫn: {path}. Sổ không bị thay đổi; muốn bắt đầu lại, hãy xoá nó ở trang sổ."
+    },
+    "Не удалось сохранить записи: {error}. Путь: {path}.": {
+      "en": "The record could not be saved: {error}. Path: {path}.",
+      "zh": "无法保存记录：{error}。路径：{path}。",
+      "ar": "لم يُحفظ السجل: {error}. المسار: {path}.",
+      "es": "No se pudo guardar el registro: {error}. Ruta: {path}.",
+      "pt": "Não foi possível guardar o registo: {error}. Caminho: {path}.",
+      "vi": "Không lưu được sổ: {error}. Đường dẫn: {path}."
+    },
+    "Не удалось удалить записи: {error}. Путь: {path}.": {
+      "en": "The record could not be deleted: {error}. Path: {path}.",
+      "zh": "无法删除记录：{error}。路径：{path}。",
+      "ar": "لم يُحذف السجل: {error}. المسار: {path}.",
+      "es": "No se pudo borrar el registro: {error}. Ruta: {path}.",
+      "pt": "Não foi possível apagar o registo: {error}. Caminho: {path}.",
+      "vi": "Không xoá được sổ: {error}. Đường dẫn: {path}."
+    },
+    "Не выбран серийный номер для удаления.": {
+      "en": "No serial number was chosen to delete.",
+      "zh": "没有选择要删除的序列号。",
+      "ar": "لم يُحدَّد رقم تسلسلي للحذف.",
+      "es": "No se eligió ningún número de serie para borrar.",
+      "pt": "Não foi escolhido nenhum número de série para apagar.",
+      "vi": "Chưa chọn số sê-ri để xoá."
+    },
+    "Запись {serial} удалена.": {
+      "en": "The record for {serial} was deleted.",
+      "zh": "已删除 {serial} 的记录。",
+      "ar": "حُذف سجل {serial}.",
+      "es": "Se borró el registro de {serial}.",
+      "pt": "O registo de {serial} foi apagado.",
+      "vi": "Đã xoá bản ghi {serial}."
+    },
+    "Записи удалены.": {
+      "en": "The record was deleted.",
+      "zh": "记录已删除。",
+      "ar": "حُذفت السجلات.",
+      "es": "Se borró el registro.",
+      "pt": "O registo foi apagado.",
+      "vi": "Đã xoá sổ."
+    },
+    "Записи удалены: {n}.": {
+      "en": "Records deleted: {n}.",
+      "zh": "已删除记录：{n}。",
+      "ar": "حُذفت السجلات: {n}.",
+      "es": "Registros borrados: {n}.",
+      "pt": "Registos apagados: {n}.",
+      "vi": "Đã xoá bản ghi: {n}."
+    },
+    "Запись устройства не сохранена: {error}": {
+      "en": "The device record was not saved: {error}",
+      "zh": "设备记录未保存：{error}",
+      "ar": "لم يُحفظ سجل الجهاز: {error}",
+      "es": "No se guardó el registro del dispositivo: {error}",
+      "pt": "O registo do dispositivo não foi guardado: {error}",
+      "vi": "Không lưu được sổ thiết bị: {error}"
+    },
+    "Могло измениться по трём причинам: заменена деталь или плата, которая несёт это поле; это другой телефон с тем же серийным номером; прошлое чтение было неполным.": {
+      "en": "It can have changed for three reasons: a part or board that carries this field was replaced; this is another phone with the same serial number; the earlier read was incomplete.",
+      "zh": "可能有三方面原因：承载这个字段的部件或主板被更换；这是另一部手机，但序列号相同；上一次读取不完整。",
+      "ar": "قد يكون تغيّر لثلاثة أسباب: استُبدلت قطعة أو لوحة تحمل هذا الحقل؛ هذا هاتف آخر بالرقم التسلسلي نفسه؛ القراءة السابقة كانت ناقصة.",
+      "es": "Puede haber cambiado por tres motivos: se sustituyó una pieza o placa que lleva este campo; es otro teléfono con el mismo número de serie; la lectura anterior fue incompleta.",
+      "pt": "Pode ter mudado por três motivos: foi substituída uma peça ou placa que leva este campo; é outro telefone com o mesmo número de série; a leitura anterior foi incompleta.",
+      "vi": "Có thể đã thay đổi vì ba lý do: linh kiện hoặc bo mạch mang trường này đã được thay; đây là điện thoại khác nhưng cùng số sê-ri; lần đọc trước chưa đầy đủ."
+    },
+    "Могла измениться по трём причинам: заменена память; это другой телефон с тем же серийным номером; после восстановления была другая разметка разделов.": {
+      "en": "It can have changed for three reasons: the storage was replaced; this is another phone with the same serial number; a restore left a different partition layout.",
+      "zh": "可能有三方面原因：存储芯片被更换；这是另一部手机，但序列号相同；恢复后分区布局不同。",
+      "ar": "قد تكون تغيّرت لثلاثة أسباب: استُبدلت الذاكرة؛ هذا هاتف آخر بالرقم التسلسلي نفسه؛ بعد الاستعادة كانت تقسيمات الأقسام مختلفة.",
+      "es": "Puede haber cambiado por tres motivos: se sustituyó la memoria; es otro teléfono con el mismo número de serie; tras una restauración quedó otro reparto de particiones.",
+      "pt": "Pode ter mudado por três motivos: a memória foi substituída; é outro telefone com o mesmo número de série; após um restauro ficou outra divisão de partições.",
+      "vi": "Có thể đã thay đổi vì ba lý do: bộ nhớ đã được thay; đây là điện thoại khác nhưng cùng số sê-ri; sau khi khôi phục, cách chia phân vùng khác đi."
+    },
+    "Могло измениться по трём причинам: заменён модем или плата; установлена другая SIM или eSIM; это другой телефон с тем же серийным номером.": {
+      "en": "It can have changed for three reasons: the modem or the board was replaced; a different SIM or eSIM is fitted; this is another phone with the same serial number.",
+      "zh": "可能有三方面原因：更换了调制解调器或主板；插入了另一张 SIM 或 eSIM；这是另一部手机，但序列号相同。",
+      "ar": "قد يكون تغيّر لثلاثة أسباب: استُبدل المودم أو اللوحة؛ تُركت شريحة SIM أو eSIM أخرى؛ هذا هاتف آخر بالرقم التسلسلي نفسه.",
+      "es": "Puede haber cambiado por tres motivos: se sustituyó el módem o la placa; hay otra SIM o eSIM puesta; es otro teléfono con el mismo número de serie.",
+      "pt": "Pode ter mudado por três motivos: o modem ou a placa foi substituído; está outra SIM ou eSIM colocada; é outro telefone com o mesmo número de série.",
+      "vi": "Có thể đã thay đổi vì ba lý do: modem hoặc bo mạch đã được thay; đã lắp SIM hoặc eSIM khác; đây là điện thoại khác nhưng cùng số sê-ri."
+    },
+    "Это версия системы: она меняется при обновлении iOS или восстановлении и к записи устройства не относится.": {
+      "en": "This is the system version: it changes with an iOS update or a restore and says nothing about the device record.",
+      "zh": "这是系统版本：它会随 iOS 更新或恢复而改变，与设备记录无关。",
+      "ar": "هذا إصدار النظام: يتغيّر مع تحديث iOS أو الاستعادة، ولا علاقة له بسجل الجهاز.",
+      "es": "Es la versión del sistema: cambia con una actualización de iOS o una restauración y no dice nada sobre el registro del dispositivo.",
+      "pt": "É a versão do sistema: muda com uma atualização do iOS ou um restauro e nada diz sobre o registo do dispositivo.",
+      "vi": "Đây là phiên bản hệ thống: nó thay đổi khi cập nhật iOS hoặc khôi phục và không liên quan đến sổ thiết bị."
+    },
+    "Это настройка владельца: имя, регион или часовой пояс. Меняется вручную и к записи устройства не относится.": {
+      "en": "This is the owner setting: the name, the region or the time zone. It is changed by hand and says nothing about the device record.",
+      "zh": "这是机主的设置：名称、地区或时区。由人手动更改，与设备记录无关。",
+      "ar": "هذا إعداد المالك: الاسم أو المنطقة أو المنطقة الزمنية. يُغيّر يدوياً ولا علاقة له بسجل الجهاز.",
+      "es": "Es un ajuste del propietario: el nombre, la región o la zona horaria. Se cambia a mano y no dice nada sobre el registro del dispositivo.",
+      "pt": "É uma definição do proprietário: o nome, a região ou o fuso horário. Muda-se à mão e nada diz sobre o registo do dispositivo.",
+      "vi": "Đây là thiết lập của chủ máy: tên, khu vực hoặc múi giờ. Được đổi bằng tay và không liên quan đến sổ thiết bị."
+    },
+    "В таблице приложения нет строки для {product}, поэтому плату сверить не с чем.": {
+      "en": "The program's table has no row for {product}, so there is nothing to check the board against.",
+      "zh": "程序的表格中没有 {product} 这一行，因此无法核对主板。",
+      "ar": "لا يوجد في جدول البرنامج صف لـ {product}، فلا شيء لمقارنة اللوحة به.",
+      "es": "La tabla del programa no tiene fila para {product}, así que no hay con qué comprobar la placa.",
+      "pt": "A tabela do programa não tem linha para {product}, por isso não há com que verificar a placa.",
+      "vi": "Bảng của chương trình không có dòng cho {product}, nên không có gì để đối chiếu bo mạch."
+    },
+    "Плата {hardware} совпадает с тем, что таблица приложения даёт для {product}.": {
+      "en": "The board {hardware} matches what the program's table gives for {product}.",
+      "zh": "主板 {hardware} 与程序表格中 {product} 对应的主板一致。",
+      "ar": "اللوحة {hardware} تطابق ما يعطيه جدول البرنامج لـ {product}.",
+      "es": "La placa {hardware} coincide con lo que la tabla del programa da para {product}.",
+      "pt": "A placa {hardware} coincide com o que a tabela do programa dá para {product}.",
+      "vi": "Bo mạch {hardware} khớp với những gì bảng của chương trình đưa ra cho {product}."
+    },
+    "Плата телефона {hardware} не входит в список плат, который таблица приложения даёт для {product}: {boards}. Таблица собрана из списков Apple и знает не все модели.": {
+      "en": "The phone's board {hardware} is not among the boards the program's table gives for {product}: {boards}. The table is built from Apple's own lists and does not cover every model.",
+      "zh": "手机的主板 {hardware} 不在程序表格为 {product} 列出的主板中：{boards}。该表格由 Apple 的列表生成，并未覆盖所有机型。",
+      "ar": "لوحة الهاتف {hardware} ليست ضمن اللوحات التي يعطيها جدول البرنامج لـ {product}: {boards}. الجدول مبني من قوائم Apple ولا يغطي كل الطُرز.",
+      "es": "La placa del teléfono {hardware} no está entre las que la tabla del programa da para {product}: {boards}. La tabla se construye con las listas de Apple y no cubre todos los modelos.",
+      "pt": "A placa do telefone {hardware} não está entre as que a tabela do programa dá para {product}: {boards}. A tabela é feita a partir das listas da Apple e não cobre todos os modelos.",
+      "vi": "Bo mạch của điện thoại {hardware} không nằm trong danh sách bảng của chương trình dành cho {product}: {boards}. Bảng được lập từ danh sách của Apple và không bao gồm mọi kiểu máy."
+    },
+    "Регион системы": {
+      "en": "System region",
+      "zh": "系统地区",
+      "ar": "منطقة النظام",
+      "es": "Región del sistema",
+      "pt": "Região do sistema",
+      "vi": "Khu vực hệ thống"
+    },
+    "ChipID": {
+      "ru": "ChipID",
+      "en": "ChipID",
+      "zh": "ChipID",
+      "ar": "ChipID",
+      "es": "ChipID",
+      "pt": "ChipID",
+      "vi": "ChipID"
+    },
+    "BoardId": {
+      "ru": "BoardId",
+      "en": "BoardId",
+      "zh": "BoardId",
+      "ar": "BoardId",
+      "es": "BoardId",
+      "pt": "BoardId",
+      "vi": "BoardId"
+    },
+    "MEID": {
+      "ru": "MEID",
+      "en": "MEID",
+      "zh": "MEID",
+      "ar": "MEID",
+      "es": "MEID",
+      "pt": "MEID",
+      "vi": "MEID"
+    },
+    "таблица приложения": {
+      "en": "the program table",
+      "zh": "程序表格",
+      "ar": "جدول البرنامج",
+      "es": "la tabla del programa",
+      "pt": "a tabela do programa",
+      "vi": "bảng của chương trình"
+    },
+    "В таблице приложения нет платы для {product}, поэтому сверить не с чем.": {
+      "en": "The program's table has no board for {product}, so there is nothing to check.",
+      "zh": "程序的表格中没有 {product} 的主板，因此无法核对。",
+      "ar": "لا توجد لوحة في جدول البرنامج لـ {product}، فلا شيء للتحقق منه.",
+      "es": "La tabla del programa no tiene placa para {product}, así que no hay con qué comprobar.",
+      "pt": "A tabela do programa não tem placa para {product}, por isso não há o que verificar.",
+      "vi": "Bảng của chương trình không có bo mạch cho {product}, nên không có gì để đối chiếu."
     }
   }
 }

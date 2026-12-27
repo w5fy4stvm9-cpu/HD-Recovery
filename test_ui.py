@@ -87,14 +87,14 @@ with sync_playwright() as pw:
     p.wait_for_function("['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
-    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','boot','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
+    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','boot','console','toolbox','apps','backup','center','history','records','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
     # Every page carries the mark its own danger justifies, and the mark is drawn:
     # a red square for the pages that erase, an amber triangle for the ones that
     # change the phone, nothing for the ones that only read.
     expected_risk={'recovery':'wipe','dashboard':'wipe','console':'change','toolbox':'change','standard':'change'}
     for key in ['dashboard','device','firmware','logs','recovery','settings','diagnostics','panic','errors',
-                'logcheck','boot','console','toolbox','apps','backup','parts','center','history','updates','standard']:
+                'logcheck','boot','console','toolbox','apps','backup','parts','center','history','records','updates','standard']:
         want=expected_risk.get(key,'read')
         got=p.evaluate("(k)=>{const n=document.querySelector('.nav[data-page='+k+']');const cs=getComputedStyle(n,'::before');"
                        "return {risk:n.dataset.risk, drawn:cs.content!=='none'&&cs.content!=='normal', shape:'polygon'===cs.clipPath.slice(0,7)?'triangle':(cs.borderRadius==='1px'?'square':'other')}}", key)

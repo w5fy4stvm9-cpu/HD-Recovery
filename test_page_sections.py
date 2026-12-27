@@ -15,7 +15,7 @@ except ImportError:
 
 VIEWS = ['dashboard', 'device', 'devicefull', 'nand', 'mid', 'firmware', 'logs', 'recovery', 'ramdisk',
          'arduino', 'purple', 'syscfg', 'settings', 'diagnostics', 'panic', 'errors', 'logcheck',
-         'boot', 'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates',
+         'boot', 'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'records', 'updates',
          'standard', 'bench', 'applediag']
 
 

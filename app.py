@@ -15,6 +15,7 @@ import servicewatch
 import selfupdate
 import extensions as x
 import devicenames, devicetable
+import devicerecord
 import i18n
 import backupdata
 import backupdata_types
@@ -3884,6 +3885,72 @@ class Studio:
             self._device_details=card
             self._details_for=(str(root),mode)
             self._details_retry_at=0.0
+        # What this phone looked like, kept in one local file so that the next time it comes in
+        # there is something to compare it with. A fault in the record is logged and never costs
+        # the technician the reading he asked for.
+        self._record_read(card['fields'])
+
+    def _record_read(self, fields):
+        """Put one reading into the local record. Never raises: the card is what he came for."""
+        try:
+            return devicerecord.remember(fields, source='ideviceinfo')
+        except devicerecord.RecordError as error:
+            self._write(str(error), 'warn')
+        except Exception as error:  # noqa: BLE001 - the record is a convenience, not the job
+            self._write(self._tr('Запись устройства не сохранена: {error}', error=str(error)[:200]), 'warn')
+        return None
+
+    def device_record_check(self):
+        """Read the phone again and compare it with the record, storing this read as it goes.
+
+        The read is the same one the details page makes, so the record can never hold a value
+        the page would not show: one answer from the phone, two uses of it.
+        """
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        root = self._paths['engine']
+        try:
+            details = x.device_details(root)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001 - the card names whatever the phone answered
+            return {'ok': False, 'error': str(error)[:300]}
+        try:
+            result = devicerecord.remember(details['fields'], source='ideviceinfo')
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        self._write(result['sentence'], 'ok')
+        return {'ok': True, 'result': result}
+
+    def device_record_list(self, query=''):
+        """Every device in the record, narrowed by one search string."""
+        try:
+            return {'ok': True, 'result': devicerecord.listing(query=query or '')}
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+
+    def device_record_forget(self, serial):
+        """Remove one device from the record."""
+        try:
+            result = devicerecord.forget(serial)
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        if result['removed']:
+            self._write(self._tr('Запись {serial} удалена.', serial=result['serial']), 'ok')
+        return {'ok': True, 'result': result}
+
+    def device_record_clear(self):
+        """Delete the record file. The page asks twice; this method does not ask at all."""
+        try:
+            result = devicerecord.clear()
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        if result['count'] is None:
+            self._write(self._tr('Записи удалены.'), 'ok')
+        else:
+            self._write(self._tr('Записи удалены: {n}.', n=result['count']), 'ok')
+        return {'ok': True, 'result': result}
 
     def _closing(self):
         with self._lock:return not self._busy

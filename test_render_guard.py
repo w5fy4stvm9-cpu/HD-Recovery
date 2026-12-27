@@ -20,7 +20,7 @@ BAD = {'device': None, 'device_details': None, 'evidence': None, 'paths': None, 
        'stage': None, 'ready': None, 'engine_ready': None, 'version': None}
 PAGES = ['dashboard', 'device', 'devicefull', 'nand', 'firmware', 'logs', 'recovery', 'ramdisk',
          'arduino', 'purple', 'settings', 'diagnostics', 'panic', 'errors', 'logcheck', 'boot',
-         'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates', 'standard']
+         'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'records', 'updates', 'standard']
 
 
 @unittest.skipIf(sync_playwright is None, 'needs a browser')
