@@ -28064,6 +28064,60 @@
       "es": "el resultado es una lectura de lo que se hizo, no una prueba de la causa",
       "pt": "o resultado é uma leitura do que foi feito, não uma prova da causa",
       "vi": "kết quả là số đọc của việc đã làm, không phải bằng chứng về nguyên nhân"
+    },
+    "в таблице появилась строка для этого кода; случай всё ещё открыт": {
+      "ru": "в таблице появилась строка для этого кода; случай всё ещё открыт",
+      "en": "the table now has a row for this code; the case is still open",
+      "zh": "表中已出现这个代码的行；该个案仍未结",
+      "ar": "الجدول بقى فيه سطر للكود ده؛ والحالة لسه مفتوحة",
+      "es": "la tabla ya tiene una fila para este código; el caso sigue abierto",
+      "pt": "a tabela já tem uma linha para este código; o caso continua aberto",
+      "vi": "bảng đã có dòng cho mã này; hồ sơ vẫn đang mở"
+    },
+    "строк про baseband в файле": {
+      "ru": "строк про baseband в файле",
+      "en": "lines about baseband in the file",
+      "zh": "文件中关于基带的行数",
+      "ar": "سطور عن الـ baseband في الملف",
+      "es": "líneas sobre baseband en el archivo",
+      "pt": "linhas sobre baseband no ficheiro",
+      "vi": "số dòng về baseband trong tệp"
+    },
+    "ключей в заголовке файла": {
+      "ru": "ключей в заголовке файла",
+      "en": "keys in the file header",
+      "zh": "文件头中的键数",
+      "ar": "مفاتيح في هيدر الملف",
+      "es": "claves en la cabecera del archivo",
+      "pt": "chaves no cabeçalho do ficheiro",
+      "vi": "số khóa trong phần đầu tệp"
+    },
+    "Похоже, строки про baseband в этом файле указывают на {target}": {
+      "ru": "Похоже, строки про baseband в этом файле указывают на {target}",
+      "en": "The baseband lines in this file seem to point at {target}",
+      "zh": "这个文件中关于基带的行似乎指向 {target}",
+      "ar": "يبدو أن سطور الـ baseband في الملف ده بتشاور على {target}",
+      "es": "Las líneas de baseband de este archivo parecen apuntar a {target}",
+      "pt": "As linhas de baseband neste ficheiro parecem apontar para {target}",
+      "vi": "Các dòng baseband trong tệp này có vẻ chỉ vào {target}"
+    },
+    "тот же код в другом файле этого телефона, или восстановление останавливается на модеме": {
+      "ru": "тот же код в другом файле этого телефона, или восстановление останавливается на модеме",
+      "en": "the same code in another file from this phone, or a restore that stops at the modem",
+      "zh": "这台手机的另一份文件中出现相同代码，或恢复过程停在调制解调器",
+      "ar": "نفس الكود في ملف تاني لنفس التليفون، أو الاستعادة بتقف عند المودم",
+      "es": "el mismo código en otro archivo de este teléfono, o una restauración que se detiene en el módem",
+      "pt": "o mesmo código noutro ficheiro deste telefone, ou um restauro que para no modem",
+      "vi": "cùng mã trong một tệp khác của máy này, hoặc phục hồi dừng ở modem"
+    },
+    "тот же код на телефоне, у которого baseband работает, или файл без строк про baseband": {
+      "ru": "тот же код на телефоне, у которого baseband работает, или файл без строк про baseband",
+      "en": "the same code on a phone whose baseband works, or a file with no baseband lines at all",
+      "zh": "基带正常的手机上出现相同代码，或文件中根本没有关于基带的行",
+      "ar": "نفس الكود على تليفون الـ baseband فيه شغال، أو ملف مفيهوش سطور baseband خالص",
+      "es": "el mismo código en un teléfono cuyo baseband funciona, o un archivo sin ninguna línea de baseband",
+      "pt": "o mesmo código num telefone cujo baseband funciona, ou um ficheiro sem qualquer linha de baseband",
+      "vi": "cùng mã trên một máy có baseband hoạt động, hoặc tệp không có dòng baseband nào"
     }
   }
 }

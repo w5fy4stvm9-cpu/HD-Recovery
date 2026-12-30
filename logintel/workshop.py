@@ -44,10 +44,13 @@ LOCK = threading.RLock()
 WHAT_CASE = 'случай'
 WHAT_OPEN = 'открытых случаев'
 WHAT_OUTCOME = 'исход случая — это чтение того, что было сделано, а не доказательство причины'
+# The table learning the code does not close the case: it adds a note the technician can act on.
+WHAT_NOTE = 'в таблице появилась строка для этого кода; случай всё ещё открыт'
 WHAT_CLOSED = 'закрытых случаев'
 WHAT_WITHOUT = 'случаев без исхода'
 
 CODE = re.compile(r'\b(0x[0-9a-fA-F]{2,8})\b')
+CALLER = re.compile(r'caller\s+0x[0-9a-fA-F]+')
 
 
 def path(folder=None):
@@ -131,6 +134,9 @@ def codes_in_message(text):
         value = str((report or {}).get(field) or '')
         if value:
             lines.append(value)
+    # The caller address is part of the panic's own line, and it is an address, not a code: it is
+    # the same on every panic of that kernel and would open a case about nothing.
+    lines = [CALLER.sub('', line) for line in lines]
     found = []
     for line in lines:
         for match in CODE.finditer(line):
@@ -176,6 +182,31 @@ def record_outcome(store, case_id, text, when=None, what_was_done=''):
     raise KeyError(case_id)
 
 
+def note_table(store, table=None):
+    """Say, on a case the table can now name, that the table has added a link for its code.
+
+    The note is information for the technician, not an answer: the case stays open, because the
+    program does not close a case and does not decide that the new row is the cause. He sees that
+    there is something new to try, and closing it stays his.
+    """
+    from . import links as L
+    table = table or L.table()
+    noted = []
+    for record in (store.get('cases') or {}).values():
+        if record.get('status') != 'open':
+            continue
+        hit = table.find('panic', record.get('code') or '', board=record.get('board') or None)
+        matched = hit.get('matched') or []
+        if not matched:
+            continue
+        rule = matched[0]['row']
+        record['table_note'] = {'rule': rule['rule_id'],
+                                'target': rule['mapped_target']['name'],
+                                'at': _stamp()}
+        noted.append(record['id'])
+    return noted
+
+
 def cases_for(store, serial=''):
     """Every case for this phone, open first, each as it stands."""
     found = [record for record in (store.get('cases') or {}).values()
@@ -205,6 +236,12 @@ def claims(store, serial=''):
         if record.get('product'):
             text += ' · ' + record['product']
         made.append(C.count(WHAT_CASE, text, 'workshop_cases.json: %s' % record['id']))
+        note = record.get('table_note') or {}
+        if note.get('target'):
+            # New information, not a new answer: the case is still open and still his to close.
+            made.append(C.count(WHAT_NOTE, '%s — %s' % (note.get('rule', ''),
+                                                        note.get('target', '')),
+                                'workshop_cases.json: %s table_note' % record['id']))
         outcome = record.get('outcome') or {}
         if outcome.get('text'):
             # The outcome is what he did, in his own words, with the moment he wrote it - and

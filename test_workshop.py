@@ -58,6 +58,11 @@ class WhatACaseCarries(AWorkshop):
         self.assertEqual(result['known'], ['0x600000'])
         self.assertEqual(workshop.counts(self.store)['total'], 0)
 
+    def test_the_caller_address_is_not_a_code(self):
+        self.open(text='panic(cpu 0 caller 0xfffffff0): iBoot panic 0x777777\n')
+        codes = [record['code'] for record in self.store['cases'].values()]
+        self.assertEqual(codes, ['0x777777'])
+
     def test_an_address_in_a_backtrace_never_becomes_a_case(self):
         self.open(text=BACKTRACE)
         codes = [record['code'] for record in self.store['cases'].values()]
@@ -114,6 +119,31 @@ class Closing(AWorkshop):
         self.open()
         self.open(incident='INC3')
         self.assertEqual(workshop.counts(self.store)['closed'], 0)
+
+
+class WhenTheTableLearns(AWorkshop):
+    """A row appearing in the table later is news, not an answer: the case stays open."""
+
+    def test_a_new_row_is_noted_and_the_case_stays_open(self):
+        # One case for an unknown code, then a table that can name it.
+        self.open()
+        record = list(self.store['cases'].values())[0]
+
+        class ATable:
+            def find(self, domain, text, board=None):
+                return {'matched': [{'row': {'rule_id': 'PANIC-0x777777-1',
+                                             'mapped_target': {'name': 'Tail Flex Cable'}}}]}
+
+        noted = workshop.note_table(self.store, table=ATable())
+        self.assertEqual(noted, [record['id']])
+        self.assertEqual(record['table_note']['target'], 'Tail Flex Cable')
+        self.assertEqual(record['status'], 'open')
+        self.assertEqual(workshop.counts(self.store)['closed'], 0)
+
+    def test_a_case_the_table_still_cannot_name_gets_no_note(self):
+        self.open()
+        self.assertEqual(workshop.note_table(self.store), [])
+        self.assertNotIn('table_note', list(self.store['cases'].values())[0])
 
 
 class TheStore(AWorkshop):
