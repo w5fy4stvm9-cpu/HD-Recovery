@@ -27632,6 +27632,150 @@
       "es": "No hay compilación seleccionada: elija una fila de la lista de arriba.",
       "pt": "Nenhuma compilação selecionada: escolha uma linha na lista acima.",
       "vi": "Chưa chọn bản dựng: hãy chọn một dòng trong danh sách bên trên."
+    },
+    "Ток": {
+      "ru": "Ток",
+      "en": "Current",
+      "zh": "电流",
+      "ar": "التيار",
+      "es": "Corriente",
+      "pt": "Corrente",
+      "vi": "Dòng điện"
+    },
+    "разряд": {
+      "ru": "разряд",
+      "en": "discharging",
+      "zh": "放电中",
+      "ar": "تفريغ",
+      "es": "descargando",
+      "pt": "descarregando",
+      "vi": "đang xả"
+    },
+    "покой": {
+      "ru": "покой",
+      "en": "idle",
+      "zh": "静止",
+      "ar": "سكون",
+      "es": "en reposo",
+      "pt": "em repouso",
+      "vi": "không tải"
+    },
+    "Прочитано: {time} · {mode}": {
+      "ru": "Прочитано: {time} · {mode}",
+      "en": "Read: {time} · {mode}",
+      "zh": "已读取：{time} · {mode}",
+      "ar": "قُرئ: {time} · {mode}",
+      "es": "Leído: {time} · {mode}",
+      "pt": "Lido: {time} · {mode}",
+      "vi": "Đã đọc: {time} · {mode}"
+    },
+    "Ещё не читалось": {
+      "ru": "Ещё не читалось",
+      "en": "Not read yet",
+      "zh": "尚未读取",
+      "ar": "لم يُقرأ بعد",
+      "es": "Aún no leído",
+      "pt": "Ainda não lido",
+      "vi": "Chưa đọc"
+    },
+    "Обновить": {
+      "ru": "Обновить",
+      "en": "Refresh",
+      "zh": "刷新",
+      "ar": "تحديث",
+      "es": "Actualizar",
+      "pt": "Atualizar",
+      "vi": "Làm mới"
+    },
+    "Устойчивость DFU": {
+      "ru": "Устойчивость DFU",
+      "en": "DFU stability",
+      "zh": "DFU 稳定性",
+      "ar": "استقرار DFU",
+      "es": "Estabilidad en DFU",
+      "pt": "Estabilidade em DFU",
+      "vi": "Độ ổn định DFU"
+    },
+    "В DFU непрерывно": {
+      "ru": "В DFU непрерывно",
+      "en": "Continuously in DFU",
+      "zh": "持续处于 DFU",
+      "ar": "مدة البقاء في DFU",
+      "es": "En DFU sin interrupción",
+      "pt": "Em DFU sem interrupção",
+      "vi": "Ở DFU liên tục"
+    },
+    "Обрывов": {
+      "ru": "Обрывов",
+      "en": "Interruptions",
+      "zh": "中断次数",
+      "ar": "الانقطاعات",
+      "es": "Interrupciones",
+      "pt": "Interrupções",
+      "vi": "Số lần ngắt"
+    },
+    "Самый короткий интервал": {
+      "ru": "Самый короткий интервал",
+      "en": "Shortest interval",
+      "zh": "最短间隔",
+      "ar": "أقصر فاصل",
+      "es": "Intervalo más corto",
+      "pt": "Intervalo mais curto",
+      "vi": "Khoảng ngắn nhất"
+    },
+    "Самый длинный интервал": {
+      "ru": "Самый длинный интервал",
+      "en": "Longest interval",
+      "zh": "最长间隔",
+      "ar": "أطول فاصل",
+      "es": "Intervalo más largo",
+      "pt": "Intervalo mais longo",
+      "vi": "Khoảng dài nhất"
+    },
+    "Наблюдение с {time}. Проверка примерно раз в {n} с: обрыв короче этого может остаться незамеченным.": {
+      "ru": "Наблюдение с {time}. Проверка примерно раз в {n} с: обрыв короче этого может остаться незамеченным.",
+      "en": "Watching since {time}. The check runs about every {n} s: an interruption shorter than that can go unseen.",
+      "zh": "自 {time} 起观察。检查约每 {n} 秒一次：更短的中断可能不会被发现。",
+      "ar": "المراقبة منذ {time}. الفحص كل {n} ث تقريبًا: انقطاع أقصر من ذلك قد لا يُرى.",
+      "es": "Observando desde {time}. La comprobación corre más o menos cada {n} s: una interrupción más corta puede pasar inadvertida.",
+      "pt": "Observando desde {time}. A verificação corre mais ou menos a cada {n} s: uma interrupção mais curta pode passar despercebida.",
+      "vi": "Theo dõi từ {time}. Kiểm tra khoảng mỗi {n} giây: lần ngắt ngắn hơn thế có thể không thấy được."
+    },
+    "Запись остановилась в {time}.": {
+      "ru": "Запись остановилась в {time}.",
+      "en": "Recording stopped at {time}.",
+      "zh": "记录于 {time} 停止。",
+      "ar": "توقف التسجيل في {time}.",
+      "es": "La grabación se detuvo a las {time}.",
+      "pt": "O registro parou às {time}.",
+      "vi": "Ghi nhận dừng lúc {time}."
+    },
+    "В записи был перерыв в {time}.": {
+      "ru": "В записи был перерыв в {time}.",
+      "en": "There is a gap in the recording at {time}.",
+      "zh": "记录在 {time} 有一处中断。",
+      "ar": "في التسجيل فجوة عند {time}.",
+      "es": "Hay un hueco en el registro a las {time}.",
+      "pt": "Há uma lacuna no registro às {time}.",
+      "vi": "Có một khoảng trống trong ghi nhận lúc {time}."
+    },
+    "Это чтение, а не диагноз: причина не называется.": {
+      "ru": "Это чтение, а не диагноз: причина не называется.",
+      "en": "This is a reading, not a diagnosis: no cause is named.",
+      "zh": "这是读数，不是诊断：不指明原因。",
+      "ar": "هذه قراءة وليست تشخيصًا: لا يُذكر سبب.",
+      "es": "Esto es una lectura, no un diagnóstico: no se nombra ninguna causa.",
+      "pt": "Isto é uma leitura, não um diagnóstico: nenhuma causa é nomeada.",
+      "vi": "Đây là số đọc, không phải chẩn đoán: không nêu nguyên nhân."
+    },
+    "Телефон не ответил на запрос аккумулятора.": {
+      "ru": "Телефон не ответил на запрос аккумулятора.",
+      "en": "The phone did not answer the battery request.",
+      "zh": "手机未回应电池请求。",
+      "ar": "لم يجب الهاتف على طلب بيانات البطارية.",
+      "es": "El teléfono no respondió a la consulta de la batería.",
+      "pt": "O telefone não respondeu à consulta da bateria.",
+      "vi": "Điện thoại không trả lời yêu cầu về pin."
     }
   }
 }

@@ -29,6 +29,8 @@ import logcheck
 import bootlog
 import diagnostics
 import gauge
+import power
+import dfutimer
 import mdm
 import iornodes
 import nodefields
@@ -301,27 +303,9 @@ def battery_brief(root):
     will not answer leaves the fields empty and the row says which numbers it did not get.
     """
     try:
-        answer = gauge.read(root)
+        return power.read(root, mode='booted')
     except Exception as error:  # noqa: BLE001 - no engine, no device: a state, not a crash
         return {'state': 'empty', 'reason': str(error)[:200], 'missing': list(gauge.WANTED)}
-    values = answer.get('values') or {}
-    return {
-        'state': answer.get('state', 'empty'),
-        'cycle_count': values.get('cycle_count'),
-        'cycle_count_pack': values.get('cycle_count_pack'),
-        'cycle_count_entry': values.get('cycle_count_entry'),
-        'design_capacity': values.get('design_capacity'),
-        'full_charge_capacity': values.get('full_charge_capacity'),
-        'capacity_ratio': values.get('capacity_ratio'),
-        'max_capacity_percent': values.get('max_capacity_percent'),
-        'temperature': values.get('temperature'),
-        'temperature_celsius': gauge.temperature_celsius(values, values.get('temperature_source', '')),
-        'voltage': values.get('voltage'),
-        'amperage': values.get('amperage'),
-        'source': values.get('source', ''),
-        'layout': values.get('layout', ''),
-        'missing': values.get('missing') or list(gauge.WANTED),
-    }
 
 
 class Studio:
@@ -344,6 +328,12 @@ class Studio:
         # not a card the page repaints from a live read.
         self._forensics=None
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
+        # The DFU stability timer: what the watcher saw, folded in one sample at a time. It is
+        # a reading of the device line, so it lives beside the watch and not in a page.
+        self._dfu=dfutimer.new()
+        # The charging readout: the last snapshot, the mode and moment it was taken in, and the
+        # switch that runs the sampler only while a page showing it is open.
+        self._power=None;self._power_watch=False;self._power_thread=None
         # Every mode the phone was seen in, with the moment this program saw it. One entry per
         # change, not one per probe: a list that repeats 'Normal' every two seconds says nothing.
         self._mode_history=[];self._mode_last=None;self._watch_at='';self._watch_paused=False
@@ -425,7 +415,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_builds_at':self._fw_rows_at,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'run_log':self.run_log(),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'watch_at':self._watch_at,'watch_paused':bool(self._watch_paused),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_builds_at':self._fw_rows_at,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'run_log':self.run_log(),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'watch_at':self._watch_at,'watch_paused':bool(self._watch_paused),'dfu':dfutimer.view(self._dfu,time.time()),'power':(dict(self._power) if self._power else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn,key=None):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -1900,6 +1890,62 @@ class Studio:
             return batteryrecord.record(self._paths['engine'])
         except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
             return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
+
+    def power_watch(self, on=True):
+        """Run the live charging readout while a page that shows it is open.
+
+        The read is a spawned tool, so it is not left running for a window nobody is looking at:
+        the page turns it on when it opens the device card and off when it leaves.
+        """
+        on = bool(on)
+        with self._lock:
+            self._power_watch = on
+            alive = bool(self._power_thread and self._power_thread.is_alive())
+            if on and not alive:
+                self._power_thread = threading.Thread(target=self._power_loop, daemon=True)
+                self._power_thread.start()
+        return {'ok': True, 'on': on}
+
+    def _power_loop(self):
+        """One charging reading every few seconds, and only where it can be read.
+
+        Nothing is read while a job owns the device, while the window has stopped polling, or in
+        a mode that has no diagnostics relay. The snapshot keeps the mode and moment it was taken
+        in, so a card left on screen through a mode change shows a last-known reading and says
+        so, instead of a number that looks current.
+        """
+        time.sleep(self.POWER_FIRST_SECONDS)
+        while True:
+            with self._lock:
+                if not self._power_watch:
+                    return
+                mode = (self._watch or {}).get('mode') or ''
+                busy = self._busy
+                polling = bool(self._watch_last_state) and \
+                    (time.time() - self._watch_last_state) <= self.WATCH_IDLE_POLLS
+            if not busy and polling and mode == 'booted':
+                snapshot = power.read(self._paths['engine'], mode='booted')
+                with self._lock:
+                    # Written only if the phone is still booted: a reading that started before a
+                    # mode change would otherwise land as if it had been taken in the new mode.
+                    if ((self._watch or {}).get('mode') or '') == 'booted':
+                        self._power = snapshot
+            time.sleep(self.POWER_SECONDS)
+
+    def power_read(self):
+        """One reading on demand, for the refresh button. Never raises, never guesses a mode."""
+        mode = (self._watch or {}).get('mode') or ''
+        with self._lock:
+            busy = self._busy
+            held = dict(self._power) if self._power else None
+        if busy or mode != 'booted':
+            # Nothing is spawned where the relay does not exist: the card already has the last
+            # reading with its moment, and a second attempt would only fail more slowly.
+            return held
+        snapshot = power.read(self._paths['engine'], mode='booted')
+        with self._lock:
+            self._power = snapshot
+        return snapshot
 
     def check_parts(self):
         """The check-parts screen: a status per part with the Note that explains it, and the raw strings."""
@@ -4009,12 +4055,25 @@ class Studio:
     WATCH_MAX_SECONDS=10   # a machine with nothing plugged in must not pay for that
     WATCH_PROBE_TIMEOUT=4  # hard stop per probe: command() kills the child on expiry
     WATCH_IDLE_POLLS=6     # no state() for this many seconds means the window is hidden
+    # A phone in DFU is being watched for resets, and a reset is the whole question: at the
+    # idle 2.5 s cadence a phone dropping every three seconds can look like a phone that sat
+    # still. One probe a second is what makes the difference visible, and it stops the moment
+    # the phone leaves DFU or the window stops polling.
+    WATCH_DFU_SECONDS=1.0
+    POWER_SECONDS=5.0     # one charging reading every few seconds while its card is on screen
+    # The first read waits a moment: the identity read has just taken the same numbers, and a
+    # second read a fraction of a second later would only spawn the same tools twice.
+    POWER_FIRST_SECONDS=2.0
     DETAILS_RETRY_SECONDS=10  # a failed identity read is retried this often, never cached
 
     def _watch_loop(self):
         misses=0
         while not self._watch_stop:
             delay=min(self.WATCH_SECONDS*(2**misses),self.WATCH_MAX_SECONDS)
+            with self._lock:
+                mode=(self._watch or {}).get('mode') or ''
+            if mode in dfutimer.DFU_MODES:
+                delay=self.WATCH_DFU_SECONDS
             time.sleep(delay)
             try:reading=self._watch_tick()
             except Exception:continue
@@ -4078,8 +4137,19 @@ class Studio:
         with self._lock:
             self._watch=reading; self._watch_at=datetime.now().isoformat(timespec='seconds'); self._watch_paused=False
         self._note_mode(reading)
+        self._note_dfu(reading)
         self._read_details(root,reading['mode'])
         return reading
+
+    def _note_dfu(self,reading):
+        """One sample into the stability timer.
+
+        Only the watcher writes this state, and it writes one sample per probe it actually made:
+        a tick that returned before probing leaves the timer untouched, so the gap shows up as
+        unwatched time instead of as a phone that stayed.
+        """
+        with self._lock:
+            self._dfu=dfutimer.note(self._dfu,time.time(),(reading or {}).get('mode') or '')
 
     def diagnostics_matrix_view(self):
         """The approved capability matrix, filled with the rows this run can honestly read.
@@ -4375,6 +4445,9 @@ class Studio:
             # Only now is the read recorded as done: a fault while the card was being built
             # used to leave the phone marked as already read, so it was never read again.
             self._device_details=card
+            # The charging card shows the same numbers this read just took, with the mode and the
+            # moment on them; reading them again a second later would spawn the same tools twice.
+            self._power=battery
             self._details_for=(str(root),mode)
             self._details_retry_at=0.0
         # What this phone looked like, kept in one local file so that the next time it comes in
