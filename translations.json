@@ -27776,6 +27776,546 @@
       "es": "El teléfono no respondió a la consulta de la batería.",
       "pt": "O telefone não respondeu à consulta da bateria.",
       "vi": "Điện thoại không trả lời yêu cầu về pin."
+    },
+    "Строка {where}:": {
+      "ru": "Строка {where}:",
+      "en": "Line {where}:",
+      "zh": "第 {where} 行：",
+      "ar": "السطر {where}:",
+      "es": "Línea {where}:",
+      "pt": "Linha {where}:",
+      "vi": "Dòng {where}:"
+    },
+    "Восстановление идёт: журнал читается на ходу, разбор выше.": {
+      "ru": "Восстановление идёт: журнал читается на ходу, разбор выше.",
+      "en": "The restore is running: the log is read as it is written, and the reading is above.",
+      "zh": "恢复正在进行：日志边写边读，解析在上方。",
+      "ar": "الاستعادة شغالة: اللوج بيتقرا وهو بيتكتب، والقراءة فوق.",
+      "es": "La restauración está en marcha: el registro se lee mientras se escribe, y la lectura está arriba.",
+      "pt": "O restauro está a decorrer: o log é lido enquanto é escrito, e a leitura está acima.",
+      "vi": "Đang phục hồi: nhật ký được đọc ngay khi ghi, phần đọc ở phía trên."
+    },
+    "Связь": {
+      "ru": "Связь",
+      "en": "Link",
+      "zh": "关联",
+      "ar": "ربط",
+      "es": "Vínculo",
+      "pt": "Vínculo",
+      "vi": "Liên kết"
+    },
+    "Гипотеза": {
+      "ru": "Гипотеза",
+      "en": "Hypothesis",
+      "zh": "假设",
+      "ar": "احتمال",
+      "es": "Hipótesis",
+      "pt": "Hipótese",
+      "vi": "Giả thuyết"
+    },
+    "Отменит: журнал проходит этот шаг без ошибки.": {
+      "ru": "Отменит: журнал проходит этот шаг без ошибки.",
+      "en": "It is ruled out if the log passes this step without an error.",
+      "zh": "如果日志无错误地通过此步骤，则该假设不成立。",
+      "ar": "يتلغى لو اللوج عدّى الخطوة دي من غير خطأ.",
+      "es": "Se descarta si el registro pasa este paso sin error.",
+      "pt": "É descartado se o log passar esta etapa sem erro.",
+      "vi": "Bị bác bỏ nếu nhật ký vượt qua bước này mà không có lỗi."
+    },
+    "Чтения": {
+      "ru": "Чтения",
+      "en": "Readings",
+      "zh": "读取",
+      "ar": "قراءات",
+      "es": "Lecturas",
+      "pt": "Leituras",
+      "vi": "Đọc được"
+    },
+    "Связи": {
+      "ru": "Связи",
+      "en": "Links",
+      "zh": "关联",
+      "ar": "روابط",
+      "es": "Vínculos",
+      "pt": "Vínculos",
+      "vi": "Liên kết"
+    },
+    "Гипотезы": {
+      "ru": "Гипотезы",
+      "en": "Hypotheses",
+      "zh": "假设",
+      "ar": "احتمالات",
+      "es": "Hipótesis",
+      "pt": "Hipóteses",
+      "vi": "Giả thuyết"
+    },
+    "Чтение журнала идёт · обновлено {when}": {
+      "ru": "Чтение журнала идёт · обновлено {when}",
+      "en": "Reading the log now · updated {when}",
+      "zh": "正在读取日志 · 更新于 {when}",
+      "ar": "بيقرا اللوج دلوقتي · آخر تحديث {when}",
+      "es": "Leyendo el registro ahora · actualizado {when}",
+      "pt": "A ler o log agora · atualizado {when}",
+      "vi": "Đang đọc nhật ký · cập nhật {when}"
+    },
+    "Чтение отстало: не прочитано {lag} байт, поэтому ниже окно журнала, а не весь файл": {
+      "ru": "Чтение отстало: не прочитано {lag} байт, поэтому ниже окно журнала, а не весь файл",
+      "en": "The reading is behind: {lag} bytes are not read yet, so what follows is a window of the log, not the whole file",
+      "zh": "读取落后：还有 {lag} 字节未读，下面显示的是日志的一个窗口，而不是整个文件",
+      "ar": "القراءة متأخرة: {lag} بايت لسه ماتقروش، فاللي تحت ده نافذة من اللوج مش الملف كله",
+      "es": "La lectura va por detrás: {lag} bytes sin leer, así que lo de abajo es una ventana del registro, no el archivo completo",
+      "pt": "A leitura está atrasada: {lag} bytes por ler, por isso o que segue é uma janela do log, não o ficheiro inteiro",
+      "vi": "Đang đọc chậm: còn {lag} byte chưa đọc, nên phần dưới là một cửa sổ của nhật ký, không phải toàn bộ tệp"
+    },
+    "Пока в журнале нет строк.": {
+      "ru": "Пока в журнале нет строк.",
+      "en": "The log has no lines yet.",
+      "zh": "日志里还没有任何行。",
+      "ar": "اللوج لسه مفيهوش سطور.",
+      "es": "El registro aún no tiene líneas.",
+      "pt": "O log ainda não tem linhas.",
+      "vi": "Nhật ký chưa có dòng nào."
+    },
+    "Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.": {
+      "ru": "Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.",
+      "en": "Hypothesis: {claim}. Would confirm it: {verification}. Would kill it: {kills}.",
+      "zh": "假设：{claim}。可证实：{verification}。可推翻：{kills}。",
+      "ar": "احتمال: {claim}. يأكده: {verification}. يلغيه: {kills}.",
+      "es": "Hipótesis: {claim}. Lo confirmaría: {verification}. Lo descartaría: {kills}.",
+      "pt": "Hipótese: {claim}. Confirmaria: {verification}. Descartaria: {kills}.",
+      "vi": "Giả thuyết: {claim}. Xác nhận: {verification}. Bác bỏ: {kills}."
+    },
+    "Это совпадает с правилом {rule} из таблицы.": {
+      "ru": "Это совпадает с правилом {rule} из таблицы.",
+      "en": "This matches rule {rule} in the table.",
+      "zh": "这与表中的规则 {rule} 相符。",
+      "ar": "ده يتفق مع القاعدة {rule} من الجدول.",
+      "es": "Esto coincide con la regla {rule} de la tabla.",
+      "pt": "Isto coincide com a regra {rule} da tabela.",
+      "vi": "Điều này khớp với quy tắc {rule} trong bảng."
+    },
+    "Связь: {subject} → {target} · {confidence}": {
+      "ru": "Связь: {subject} → {target} · {confidence}",
+      "en": "Link: {subject} → {target} · {confidence}",
+      "zh": "关联：{subject} → {target} · {confidence}",
+      "ar": "ربط: {subject} ← {target} · {confidence}",
+      "es": "Vínculo: {subject} → {target} · {confidence}",
+      "pt": "Vínculo: {subject} → {target} · {confidence}",
+      "vi": "Liên kết: {subject} → {target} · {confidence}"
+    },
+    "Связь: {subject} → {target}": {
+      "ru": "Связь: {subject} → {target}",
+      "en": "Link: {subject} → {target}",
+      "zh": "关联：{subject} → {target}",
+      "ar": "ربط: {subject} ← {target}",
+      "es": "Vínculo: {subject} → {target}",
+      "pt": "Vínculo: {subject} → {target}",
+      "vi": "Liên kết: {subject} → {target}"
+    },
+    "Показание: {what} — {value}": {
+      "ru": "Показание: {what} — {value}",
+      "en": "Reading: {what} — {value}",
+      "zh": "读数：{what} — {value}",
+      "ar": "قراءة: {what} — {value}",
+      "es": "Lectura: {what} — {value}",
+      "pt": "Leitura: {what} — {value}",
+      "vi": "Số đọc: {what} — {value}"
+    },
+    "процессов в отчёте": {
+      "ru": "процессов в отчёте",
+      "en": "processes in the report",
+      "zh": "报告中的进程数",
+      "ar": "عدد العمليات في التقرير",
+      "es": "procesos en el informe",
+      "pt": "processos no relatório",
+      "vi": "số tiến trình trong báo cáo"
+    },
+    "из них убито": {
+      "ru": "из них убито",
+      "en": "of them killed",
+      "zh": "其中被终止",
+      "ar": "منها ما تم إنهاؤه",
+      "es": "de ellos terminados",
+      "pt": "deles terminados",
+      "vi": "trong đó bị kết thúc"
+    },
+    "самый большой процесс": {
+      "ru": "самый большой процесс",
+      "en": "largest process",
+      "zh": "最大进程",
+      "ar": "أكبر عملية",
+      "es": "proceso más grande",
+      "pt": "maior processo",
+      "vi": "tiến trình lớn nhất"
+    },
+    "свободных страниц": {
+      "ru": "свободных страниц",
+      "en": "free pages",
+      "zh": "空闲页数",
+      "ar": "صفحات حرة",
+      "es": "páginas libres",
+      "pt": "páginas livres",
+      "vi": "số trang trống"
+    },
+    "Похоже, телефон был под нехваткой памяти, когда система убивала процессы.": {
+      "ru": "Похоже, телефон был под нехваткой памяти, когда система убивала процессы.",
+      "en": "It looks like the phone was under memory pressure when the system killed processes.",
+      "zh": "看起来系统终止进程时手机正处于内存压力之下。",
+      "ar": "يبدو أن التليفون كان تحت ضغط ذاكرة وقت ما النظام أنهى عمليات.",
+      "es": "Parece que el teléfono estaba bajo presión de memoria cuando el sistema terminó procesos.",
+      "pt": "Parece que o telefone estava sob pressão de memória quando o sistema terminou processos.",
+      "vi": "Có vẻ điện thoại đang bị áp lực bộ nhớ khi hệ thống kết thúc tiến trình."
+    },
+    "Подтвердит: другой процесс в этом же отчёте убит с причиной vm-pageshortage или compressor-space.": {
+      "ru": "Подтвердит: другой процесс в этом же отчёте убит с причиной vm-pageshortage или compressor-space.",
+      "en": "Confirms it: another process in this same report was killed for vm-pageshortage or compressor-space.",
+      "zh": "确认：同一份报告中另一个进程因 vm-pageshortage 或 compressor-space 被终止。",
+      "ar": "يأكده: عملية تانية في نفس التقرير اتم إنهاؤها بسبب vm-pageshortage أو compressor-space.",
+      "es": "Lo confirma: otro proceso de este mismo informe fue terminado por vm-pageshortage o compressor-space.",
+      "pt": "Confirma: outro processo neste mesmo relatório foi terminado por vm-pageshortage ou compressor-space.",
+      "vi": "Xác nhận: một tiến trình khác trong cùng báo cáo bị kết thúc vì vm-pageshortage hoặc compressor-space."
+    },
+    "Отменит: в отчёте нет ни одного процесса, убитого по причине нехватки памяти.": {
+      "ru": "Отменит: в отчёте нет ни одного процесса, убитого по причине нехватки памяти.",
+      "en": "Kills it: no process in the report was killed for a memory-shortage reason.",
+      "zh": "推翻：报告中没有任何进程因内存不足被终止。",
+      "ar": "يلغيه: مفيش أي عملية في التقرير اتم إنهاؤها بسبب نقص ذاكرة.",
+      "es": "Lo descarta: ningún proceso del informe fue terminado por falta de memoria.",
+      "pt": "Anula: nenhum processo no relatório foi terminado por falta de memória.",
+      "vi": "Bác bỏ: không có tiến trình nào trong báo cáo bị kết thúc vì thiếu bộ nhớ."
+    },
+    "размер страницы в байтах": {
+      "ru": "размер страницы в байтах",
+      "en": "page size in bytes",
+      "zh": "页面大小（字节）",
+      "ar": "حجم الصفحة بالبايت",
+      "es": "tamaño de página en bytes",
+      "pt": "tamanho da página em bytes",
+      "vi": "kích thước trang tính bằng byte"
+    },
+    "отчётов у этого телефона": {
+      "ru": "отчётов у этого телефона",
+      "en": "reports for this phone",
+      "zh": "这台手机的报告数",
+      "ar": "عدد التقارير للتليفون ده",
+      "es": "informes de este teléfono",
+      "pt": "relatórios deste telefone",
+      "vi": "số báo cáo của máy này"
+    },
+    "отчётов других телефонов отложено": {
+      "ru": "отчётов других телефонов отложено",
+      "en": "reports from other phones set aside",
+      "zh": "其他手机的报告已搁置",
+      "ar": "تقارير تليفونات تانية اتأجلت",
+      "es": "informes de otros teléfonos apartados",
+      "pt": "relatórios de outros telefones postos de parte",
+      "vi": "báo cáo của máy khác được để riêng"
+    },
+    "из них паник": {
+      "ru": "из них паник",
+      "en": "of them panics",
+      "zh": "其中内核恐慌",
+      "ar": "منها حالات بانيك",
+      "es": "de ellos pánicos",
+      "pt": "deles pânicos",
+      "vi": "trong đó có panic"
+    },
+    "из них Jetsam": {
+      "ru": "из них Jetsam",
+      "en": "of them Jetsam",
+      "zh": "其中 Jetsam",
+      "ar": "منها Jetsam",
+      "es": "de ellos Jetsam",
+      "pt": "deles Jetsam",
+      "vi": "trong đó Jetsam"
+    },
+    "период отчётов": {
+      "ru": "период отчётов",
+      "en": "reports span",
+      "zh": "报告时间跨度",
+      "ar": "الفترة اللي غطتها التقارير",
+      "es": "periodo de los informes",
+      "pt": "período dos relatórios",
+      "vi": "khoảng thời gian của báo cáo"
+    },
+    "вопрос семейства: паника ядра": {
+      "ru": "вопрос семейства: паника ядра",
+      "en": "what this family answers: a kernel panic",
+      "zh": "这一类回答的问题：内核恐慌",
+      "ar": "السؤال اللي بترد عليه الفئة دي: بانيك الكيرنل",
+      "es": "qué responde esta familia: un pánico del kernel",
+      "pt": "o que esta família responde: um pânico do kernel",
+      "vi": "nhóm này trả lời câu hỏi: panic của kernel"
+    },
+    "вопрос семейства: нехватка памяти": {
+      "ru": "вопрос семейства: нехватка памяти",
+      "en": "what this family answers: memory pressure",
+      "zh": "这一类回答的问题：内存压力",
+      "ar": "السؤال اللي بترد عليه الفئة دي: ضغط الذاكرة",
+      "es": "qué responde esta familia: presión de memoria",
+      "pt": "o que esta família responde: pressão de memória",
+      "vi": "nhóm này trả lời câu hỏi: áp lực bộ nhớ"
+    },
+    "вопрос семейства: процесс съел ресурс": {
+      "ru": "вопрос семейства: процесс съел ресурс",
+      "en": "what this family answers: a process took the resource",
+      "zh": "这一类回答的问题：进程占满资源",
+      "ar": "السؤال اللي بترد عليه الفئة دي: عملية خدت الموارد",
+      "es": "qué responde esta familia: un proceso consumió el recurso",
+      "pt": "o que esta família responde: um processo consumiu o recurso",
+      "vi": "nhóm này trả lời câu hỏi: một tiến trình chiếm tài nguyên"
+    },
+    "вопрос семейства: падение приложения": {
+      "ru": "вопрос семейства: падение приложения",
+      "en": "what this family answers: an app crashed",
+      "zh": "这一类回答的问题：应用崩溃",
+      "ar": "السؤال اللي بترد عليه الفئة دي: تطبيق وقع",
+      "es": "qué responde esta familia: una app se cerró",
+      "pt": "o que esta família responde: uma app falhou",
+      "vi": "nhóm này trả lời câu hỏi: một ứng dụng bị crash"
+    },
+    "вопрос семейства: другой отчёт": {
+      "ru": "вопрос семейства: другой отчёт",
+      "en": "what this family answers: another report",
+      "zh": "这一类回答的问题：其他报告",
+      "ar": "السؤال اللي بترد عليه الفئة دي: تقرير تاني",
+      "es": "qué responde esta familia: otro informe",
+      "pt": "o que esta família responde: outro relatório",
+      "vi": "nhóm này trả lời câu hỏi: báo cáo khác"
+    },
+    "Похоже, телефон был под нехваткой памяти в нескольких отчётах.": {
+      "ru": "Похоже, телефон был под нехваткой памяти в нескольких отчётах.",
+      "en": "It looks like the phone was under memory pressure in more than one report.",
+      "zh": "看起来这台手机在不止一份报告中处于内存压力之下。",
+      "ar": "يبدو أن التليفون كان تحت ضغط ذاكرة في أكتر من تقرير.",
+      "es": "Parece que el teléfono estuvo bajo presión de memoria en más de un informe.",
+      "pt": "Parece que o telefone esteve sob pressão de memória em mais do que um relatório.",
+      "vi": "Có vẻ điện thoại đã bị áp lực bộ nhớ trong nhiều hơn một báo cáo."
+    },
+    "Подтвердит: ещё один отчёт этого телефона с убийством на vm-pageshortage или compressor-space.": {
+      "ru": "Подтвердит: ещё один отчёт этого телефона с убийством на vm-pageshortage или compressor-space.",
+      "en": "Confirms it: another report for this phone with a kill on vm-pageshortage or compressor-space.",
+      "zh": "确认：这台手机还有一份报告因 vm-pageshortage 或 compressor-space 终止进程。",
+      "ar": "يأكده: تقرير تاني لنفس التليفون فيه إنهاء عملية بسبب vm-pageshortage أو compressor-space.",
+      "es": "Lo confirma: otro informe de este teléfono con un cierre por vm-pageshortage o compressor-space.",
+      "pt": "Confirma: outro relatório deste telefone com um encerramento por vm-pageshortage ou compressor-space.",
+      "vi": "Xác nhận: một báo cáo khác của máy này có kết thúc vì vm-pageshortage hoặc compressor-space."
+    },
+    "Отменит: у этого телефона больше нет отчётов с убийством по причине нехватки памяти.": {
+      "ru": "Отменит: у этого телефона больше нет отчётов с убийством по причине нехватки памяти.",
+      "en": "Kills it: no other report for this phone shows a kill for a memory shortage.",
+      "zh": "推翻：这台手机没有其他因内存不足终止进程的报告。",
+      "ar": "يلغيه: مفيش تقرير تاني لنفس التليفون فيه إنهاء بسبب نقص ذاكرة.",
+      "es": "Lo descarta: ningún otro informe de este teléfono muestra un cierre por falta de memoria.",
+      "pt": "Anula: nenhum outro relatório deste telefone mostra um encerramento por falta de memória.",
+      "vi": "Bác bỏ: không có báo cáo khác của máy này cho thấy kết thúc vì thiếu bộ nhớ."
+    },
+    "اتجاه الأعطال": {
+      "ru": "Направление отказов",
+      "en": "Direction of the crashes",
+      "zh": "故障方向",
+      "ar": "اتجاه الأعطال",
+      "es": "Dirección de los fallos",
+      "pt": "Direção das falhas",
+      "vi": "Hướng của sự cố"
+    },
+    "تقرير {n} لتليفون تاني اتأجل": {
+      "ru": "Отчётов другого телефона отложено: {n}",
+      "en": "Reports from another phone set aside: {n}",
+      "zh": "已搁置其他手机的报告：{n}",
+      "ar": "تقرير {n} لتليفون تاني اتأجل",
+      "es": "Informes de otro teléfono apartados: {n}",
+      "pt": "Relatórios de outro telefone postos de parte: {n}",
+      "vi": "Báo cáo của máy khác được để riêng: {n}"
+    },
+    "отчётов в папке": {
+      "ru": "отчётов в папке",
+      "en": "reports in the folder",
+      "zh": "文件夹中的报告数",
+      "ar": "عدد التقارير في المجلد",
+      "es": "informes en la carpeta",
+      "pt": "relatórios na pasta",
+      "vi": "số báo cáo trong thư mục"
+    },
+    "Нужен подключённый телефон: отчёты принадлежат тому, кто их записал.": {
+      "ru": "Нужен подключённый телефон: отчёты принадлежат тому, кто их записал.",
+      "en": "A connected phone is needed: a report belongs to the phone that wrote it.",
+      "zh": "需要连接手机：报告属于写下它的那台手机。",
+      "ar": "لازم تليفون متوصل: التقرير بيخص التليفون اللي كتبه.",
+      "es": "Hace falta un teléfono conectado: un informe pertenece al teléfono que lo escribió.",
+      "pt": "É preciso um telefone ligado: um relatório pertence ao telefone que o escreveu.",
+      "vi": "Cần kết nối điện thoại: báo cáo thuộc về máy đã ghi ra nó."
+    },
+    "Похоже, паника указывает на {target} — это версия, а не результат": {
+      "ru": "Похоже, паника указывает на {target} — это версия, а не результат",
+      "en": "The panic seems to point at {target} — that is a hypothesis, not a result",
+      "zh": "这次内核恐慌似乎指向 {target} —— 这是推测，不是结论",
+      "ar": "يبدو أن البانيك بيشاور على {target} — ده احتمال، مش نتيجة",
+      "es": "La panic parece apuntar a {target}: es una hipótesis, no un resultado",
+      "pt": "O panic parece apontar para {target}: é uma hipótese, não um resultado",
+      "vi": "Panic có vẻ chỉ vào {target} — đây là giả thuyết, không phải kết quả"
+    },
+    "тот же код в другой панике этого же телефона": {
+      "ru": "тот же код в другой панике этого же телефона",
+      "en": "the same code in another panic from this same phone",
+      "zh": "同一台手机的另一份恐慌日志中出现相同代码",
+      "ar": "نفس الكود في بانيك تاني لنفس التليفون",
+      "es": "el mismo código en otra panic de este mismo teléfono",
+      "pt": "o mesmo código noutro panic deste mesmo telefone",
+      "vi": "cùng mã trong một panic khác của chính máy này"
+    },
+    "код меняется от паники к панике, или проверка на стенде говорит, что деталь цела": {
+      "ru": "код меняется от паники к панике, или проверка на стенде говорит, что деталь цела",
+      "en": "the code changes from one panic to the next, or a bench check says the part is intact",
+      "zh": "代码在每次恐慌中都不一样，或台架检查说该部件完好",
+      "ar": "الكود بيتغير من بانيك للتاني، أو الفحص على البنش قال إن الجزء سليم",
+      "es": "el código cambia de una panic a otra, o una comprobación en banco dice que la pieza está intacta",
+      "pt": "o código muda de um panic para o outro, ou uma verificação em bancada diz que a peça está intacta",
+      "vi": "mã thay đổi giữa các panic, hoặc kiểm tra trên bàn cho thấy linh kiện còn tốt"
+    },
+    "случай": {
+      "ru": "случай",
+      "en": "case",
+      "zh": "个案",
+      "ar": "حالة",
+      "es": "caso",
+      "pt": "caso",
+      "vi": "hồ sơ"
+    },
+    "открытых случаев": {
+      "ru": "открытых случаев",
+      "en": "open cases",
+      "zh": "未结个案",
+      "ar": "حالات مفتوحة",
+      "es": "casos abiertos",
+      "pt": "casos abertos",
+      "vi": "hồ sơ đang mở"
+    },
+    "закрытых случаев": {
+      "ru": "закрытых случаев",
+      "en": "closed cases",
+      "zh": "已结个案",
+      "ar": "حالات مقفولة",
+      "es": "casos cerrados",
+      "pt": "casos fechados",
+      "vi": "hồ sơ đã đóng"
+    },
+    "исход случая — это чтение того, что было сделано, а не доказательство причины": {
+      "ru": "исход случая — это чтение того, что было сделано, а не доказательство причины",
+      "en": "the outcome is a reading of what was done, not proof of a cause",
+      "zh": "结果是对所做处理的读数，不是原因的证明",
+      "ar": "نتيجة الحالة قراءة للي اتعمل، مش دليل على السبب",
+      "es": "el resultado es una lectura de lo que se hizo, no una prueba de la causa",
+      "pt": "o resultado é uma leitura do que foi feito, não uma prova da causa",
+      "vi": "kết quả là số đọc của việc đã làm, không phải bằng chứng về nguyên nhân"
+    },
+    "в таблице появилась строка для этого кода; случай всё ещё открыт": {
+      "ru": "в таблице появилась строка для этого кода; случай всё ещё открыт",
+      "en": "the table now has a row for this code; the case is still open",
+      "zh": "表中已出现这个代码的行；该个案仍未结",
+      "ar": "الجدول بقى فيه سطر للكود ده؛ والحالة لسه مفتوحة",
+      "es": "la tabla ya tiene una fila para este código; el caso sigue abierto",
+      "pt": "a tabela já tem uma linha para este código; o caso continua aberto",
+      "vi": "bảng đã có dòng cho mã này; hồ sơ vẫn đang mở"
+    },
+    "строк про baseband в файле": {
+      "ru": "строк про baseband в файле",
+      "en": "lines about baseband in the file",
+      "zh": "文件中关于基带的行数",
+      "ar": "سطور عن الـ baseband في الملف",
+      "es": "líneas sobre baseband en el archivo",
+      "pt": "linhas sobre baseband no ficheiro",
+      "vi": "số dòng về baseband trong tệp"
+    },
+    "ключей в заголовке файла": {
+      "ru": "ключей в заголовке файла",
+      "en": "keys in the file header",
+      "zh": "文件头中的键数",
+      "ar": "مفاتيح في هيدر الملف",
+      "es": "claves en la cabecera del archivo",
+      "pt": "chaves no cabeçalho do ficheiro",
+      "vi": "số khóa trong phần đầu tệp"
+    },
+    "Похоже, строки про baseband в этом файле указывают на {target}": {
+      "ru": "Похоже, строки про baseband в этом файле указывают на {target}",
+      "en": "The baseband lines in this file seem to point at {target}",
+      "zh": "这个文件中关于基带的行似乎指向 {target}",
+      "ar": "يبدو أن سطور الـ baseband في الملف ده بتشاور على {target}",
+      "es": "Las líneas de baseband de este archivo parecen apuntar a {target}",
+      "pt": "As linhas de baseband neste ficheiro parecem apontar para {target}",
+      "vi": "Các dòng baseband trong tệp này có vẻ chỉ vào {target}"
+    },
+    "тот же код в другом файле этого телефона, или восстановление останавливается на модеме": {
+      "ru": "тот же код в другом файле этого телефона, или восстановление останавливается на модеме",
+      "en": "the same code in another file from this phone, or a restore that stops at the modem",
+      "zh": "这台手机的另一份文件中出现相同代码，或恢复过程停在调制解调器",
+      "ar": "نفس الكود في ملف تاني لنفس التليفون، أو الاستعادة بتقف عند المودم",
+      "es": "el mismo código en otro archivo de este teléfono, o una restauración que se detiene en el módem",
+      "pt": "o mesmo código noutro ficheiro deste telefone, ou um restauro que para no modem",
+      "vi": "cùng mã trong một tệp khác của máy này, hoặc phục hồi dừng ở modem"
+    },
+    "тот же код на телефоне, у которого baseband работает, или файл без строк про baseband": {
+      "ru": "тот же код на телефоне, у которого baseband работает, или файл без строк про baseband",
+      "en": "the same code on a phone whose baseband works, or a file with no baseband lines at all",
+      "zh": "基带正常的手机上出现相同代码，或文件中根本没有关于基带的行",
+      "ar": "نفس الكود على تليفون الـ baseband فيه شغال، أو ملف مفيهوش سطور baseband خالص",
+      "es": "el mismo código en un teléfono cuyo baseband funciona, o un archivo sin ninguna línea de baseband",
+      "pt": "o mesmo código num telefone cujo baseband funciona, ou um ficheiro sem qualquer linha de baseband",
+      "vi": "cùng mã trên một máy có baseband hoạt động, hoặc tệp không có dòng baseband nào"
+    },
+    "путей, задетых тем, что прочитано": {
+      "ru": "путей, задетых тем, что прочитано",
+      "en": "paths touched by what was read",
+      "zh": "被读到的内容涉及的路径数",
+      "ar": "مسارات اتلمست من اللي اتقرا",
+      "es": "rutas tocadas por lo leído",
+      "pt": "caminhos tocados pelo que foi lido",
+      "vi": "số đường bị chạm bởi những gì đã đọc"
+    },
+    "из них совпали все условия": {
+      "ru": "из них совпали все условия",
+      "en": "of them with every condition read",
+      "zh": "其中所有条件都读到的",
+      "ar": "منها اللي اتقرا كل شروطها",
+      "es": "de ellas con todas las condiciones leídas",
+      "pt": "delas com todas as condições lidas",
+      "vi": "trong đó đã đọc đủ mọi điều kiện"
+    },
+    "из них с записанными случаями": {
+      "ru": "из них с записанными случаями",
+      "en": "of them with recorded cases",
+      "zh": "其中有记录个案的",
+      "ar": "منها اللي ليها حالات متسجلة",
+      "es": "de ellas con casos registrados",
+      "pt": "delas com casos registados",
+      "vi": "trong đó có hồ sơ đã ghi"
+    },
+    "Похоже, путь к {target} подтверждается тем, что прочитано": {
+      "ru": "Похоже, путь к {target} подтверждается тем, что прочитано",
+      "en": "The path to {target} seems to be borne out by what was read",
+      "zh": "通往 {target} 的路径似乎被读到的内容印证",
+      "ar": "يبدو أن الطريق لـ {target} متأكد من اللي اتقرا",
+      "es": "El camino a {target} parece confirmarse con lo leído",
+      "pt": "O caminho para {target} parece confirmar-se pelo que foi lido",
+      "vi": "Đường đến {target} có vẻ được những gì đã đọc xác nhận"
+    },
+    "все условия этого пути прочитаны, и хотя бы один случай на стенде закрыт тем же кодом": {
+      "ru": "все условия этого пути прочитаны, и хотя бы один случай на стенде закрыт тем же кодом",
+      "en": "every condition of this path was read, and at least one bench case was closed with the same code",
+      "zh": "这条路径的所有条件都读到了，且至少一个个案以相同代码结案",
+      "ar": "كل شروط الطريق ده اتقرت، وفيه حالة على البنش اتقفلت بنفس الكود",
+      "es": "se leyeron todas las condiciones de este camino y al menos un caso de banco se cerró con el mismo código",
+      "pt": "todas as condições deste caminho foram lidas e pelo menos um caso de bancada foi fechado com o mesmo código",
+      "vi": "mọi điều kiện của đường này đã đọc, và ít nhất một hồ sơ trên bàn đã đóng với cùng mã"
+    },
+    "одно из условий не встречается у этого телефона, или закрытые случаи кончились другим ремонтом": {
+      "ru": "одно из условий не встречается у этого телефона, или закрытые случаи кончились другим ремонтом",
+      "en": "one of the conditions does not appear on this phone, or the closed cases ended in a different repair",
+      "zh": "其中一个条件没有出现在这台手机上，或已结个案以另一种维修结束",
+      "ar": "شرط من الشروط مش موجود على التليفون ده، أو الحالات المقفولة خلصت بإصلاح تاني",
+      "es": "una de las condiciones no aparece en este teléfono, o los casos cerrados acabaron en otra reparación",
+      "pt": "uma das condições não aparece neste telefone, ou os casos fechados terminaram noutra reparação",
+      "vi": "một điều kiện không xuất hiện trên máy này, hoặc các hồ sơ đã đóng kết thúc bằng một sửa chữa khác"
     }
   }
 }

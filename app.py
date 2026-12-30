@@ -26,6 +26,9 @@ import devicefiles
 import commands
 import errorcodes
 import logcheck
+import logintel.restorelive as restorelive
+from logintel import direction as _direction
+from logintel import render as _lrender
 import bootlog
 import diagnostics
 import gauge
@@ -337,7 +340,7 @@ class Studio:
         # Every mode the phone was seen in, with the moment this program saw it. One entry per
         # change, not one per probe: a list that repeats 'Normal' every two seconds says nothing.
         self._mode_history=[];self._mode_last=None;self._watch_at='';self._watch_paused=False
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._iboot_env=None;self._iboot_env_doc=None;self._iboot_env_panel=None;self._schematic=None;self._models=None;self._model=None
+        self._direction=None;self._direction_key=None;self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._iboot_env=None;self._iboot_env_doc=None;self._iboot_env_panel=None;self._schematic=None;self._models=None;self._model=None
         # The update that installs itself: the download runs on its own thread and reports
         # here, the same way the engine payload does, so the page can draw a bar from state.
         self._update_progress=None;self._update_result=None;self._update_running=False;self._update_thread=None
@@ -364,7 +367,7 @@ class Studio:
         # is writing it, the one it finished, or the newest one an earlier session left -
         # each is its own state, because a reading nobody computed must never look like a
         # clean result.
-        self._run_log={'state':'none'}
+        self._run_log={'state':'none'};self._run_live=None
         self._write(None,key='HD Recovery · локальная диагностика. Начните с проверки движка.')
         self._run_log=self._earlier_run_log()
     def _tr(self,text,**fields):
@@ -415,7 +418,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_builds_at':self._fw_rows_at,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'run_log':self.run_log(),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'watch_at':self._watch_at,'watch_paused':bool(self._watch_paused),'dfu':dfutimer.view(self._dfu,time.time()),'power':(dict(self._power) if self._power else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_builds_at':self._fw_rows_at,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'run_log':self.run_log(),'direction':self.direction_card(),'run_live':self.run_log_live(),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'watch_at':self._watch_at,'watch_paused':bool(self._watch_paused),'dfu':dfutimer.view(self._dfu,time.time()),'power':(dict(self._power) if self._power else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn,key=None):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -975,10 +978,15 @@ class Studio:
             # must not fall back to the last log on disk and show it as this run's reading.
             with self._lock:self._run_log={'state':'missing','path':'','name':'','when':'','walk':None}
             raise
+        # The log is read while the engine writes it, so the page can say where the restore is
+        # now instead of where it ended. The reader is read-only: nothing here stops or signals
+        # the restore, and the stop, if it ever exists, stays the technician's button.
+        live=restorelive.Live(log,board=(getattr(p.device,'board','') or getattr(p.device,'product','')))
         with self._lock:
             self._proc=proc
             self._run_log={'state':'running','path':str(log),'name':Path(log).parent.name,
                            'when':time.strftime('%d.%m %H:%M')}
+            self._run_live=live.tick()
         offset=0;tail=''
         while True:
             b=b''
@@ -992,6 +1000,7 @@ class Studio:
                     if token in txt:
                         with self._lock:self._stage=stage
                         break
+            with self._lock:self._run_live=live.tick()
             if proc.poll() is not None:
                 try:
                     if b and log.stat().st_size>offset:continue
@@ -1003,7 +1012,9 @@ class Studio:
         self._write(self._result,'ok' if ok else 'warn')
         # The log this run wrote is read here, by itself, once the engine has stopped. The
         # technician pastes nothing, and the answer is this run's, not a leftover file's.
-        with self._lock:self._run_log=self._read_run_log(log)
+        with self._lock:
+            self._run_live={**live.tick(),'state':'stopped'}
+            self._run_log=self._read_run_log(log)
     def _earlier_run_log(self):
         """The newest log an earlier session left behind, named as one."""
         try:
@@ -1036,9 +1047,39 @@ class Studio:
         # fragment, and saying so is not the same as reporting a finished restore.
         partial=bool(text) and not text.endswith(('\n','\r'))
         return {**record,'state':'done','size':size,'partial':partial,'walk':logcheck.walk(text,self._language)}
+    def direction_card(self):
+        """The crash reports this phone left, counted: the second half of idea 8.
+
+        Read only, and read from the folder the pull already writes. Every report in it counts,
+        not only this session's, because a direction is repetition over time; one incident
+        counts once by its incident_id; a report belonging to another phone is set aside and
+        counted as set aside. Nothing here names a failing part.
+        """
+        with self._lock:
+            device=self._device
+        product=getattr(device,'product','') or ''
+        if not product:
+            return {'claims':[],'reports':0,'folder':'','set_aside':0,'needs_device':True}
+        base=c.DATA/'logs'
+        folders=sorted([item for item in base.glob('*') if item.is_dir()],key=lambda item:item.name) if base.is_dir() else []
+        if not folders:
+            return {'claims':[],'reports':0,'folder':'','set_aside':0,'needs_device':False}
+        folder=folders[-1]
+        key=(str(folder),product,self._language)
+        if self._direction_key!=key:
+            claims,summary=_direction.claims(folder,product=product)
+            self._direction={'claims':_lrender.rows(claims,self._language),
+                             'reports':len(summary['reports']),
+                             'set_aside':summary.get('set_aside',0),
+                             'folder':folder.name,'needs_device':False}
+            self._direction_key=key
+        return self._direction
     def run_log(self):
         """The restore log's reading for the page. Read only."""
         with self._lock:return dict(self._run_log or {'state':'none'})
+    def run_log_live(self):
+        """The same log read while it is being written: claims, and how fresh they are."""
+        with self._lock:return dict(self._run_live) if self._run_live else {'state':'none'}
     def read_run_log(self):
         """Read the log already on hand: the earlier run's, at the technician's ask."""
         with self._lock:record=dict(self._run_log or {})

@@ -38,6 +38,7 @@ import i18n
 import iboot
 import ibootref
 import logcheck
+import logintel.links as logintel_links
 import mids
 import nand
 import nandmatrix
@@ -93,6 +94,9 @@ def files():
         ('data', mids.DATA),
         ('data', panicref.DATA),
         ('data', panicref.CORRECTIONS),
+        # The link table the log-intelligence lines point into: without it a line can only
+        # ever be a reading, because a link with no row is refused by construction.
+        ('data', logintel_links.DATA),
         # The payload's contents, so a downloaded engine can be checked for the tools the code
         # spawns instead of only for the version it answers.
         ('engine', c.ENGINE_MANIFEST),
