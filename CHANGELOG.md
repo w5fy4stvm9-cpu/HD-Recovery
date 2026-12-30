@@ -1,5 +1,17 @@
-## Unreleased
+## 1.28.0 - December 30, 2026
 
+- The ECID was printed in whatever form its reader answered: the device card said
+  3467052660555806 while the recovery card said 0x000E51441A40001E for the same chip. Every
+  screen now prints it the same way, sixteen hex digits with 0x in front - the device card,
+  the recovery card's ECID row and its cross-check, the bootloader card, the purple page's
+  device facts and the two sentences that carried the raw number - and each of those rows
+  keeps the decimal reading in its tooltip, in the technician's language. The readings
+  themselves are untouched: lockdown's decimal and the bootloader's hex both stay in the
+  record, because on one bench phone they differ by a bit and that difference is what the
+  cross-check exists to show.
+- The device card's information rows are now translated with the rest of the page: the
+  card-language work left a full copy of the page, ui.html.orig, tracked in the repository,
+  which nothing read and which is removed.
 - A Normal-mode event in the USB timeline said CPID and ECID were not read, for a phone whose
   device card on the same screen was showing both. A booted phone answers nothing through
   irecovery, so the row now takes those two from the same normal-mode reader the card fills its
