@@ -320,14 +320,19 @@ def _seen_recently(seconds=20.0):
     return bool(_LAST_SEEN['at']) and (time.time() - _LAST_SEEN['at']) < seconds
 
 
-def attached_state(root,timeout=20):
-    """(mode, pwnd) for the phone attached now.
+def attached_reading(root,timeout=20):
+    """Everything one look at the bus says: the mode, the marker, and the text irecovery printed.
+
+    One spawn, and one place the question is answered. The mode the card shows and the mode the
+    timeline writes down are this function's answer, so the two can never name one phone two
+    different ways. The text is kept because the identifiers a technician reads - CPID, ECID,
+    the serial - are in it, and a caller that shows them parses it with devicestate.read.
 
     The engine check comes first: without irecovery nothing was read, and reporting
     "no phone" for a phone nobody looked for is the same mistake as guessing a mode.
     """
     if not (Path(root)/'deps/bin/irecovery.exe').is_file():
-        return ('noengine','')
+        return {'mode':'noengine','pwnd':'','output':''}
     try:
         rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),timeout)
     except (OSError,ValueError,subprocess.SubprocessError):
@@ -335,7 +340,8 @@ def attached_state(root,timeout=20):
     if rc==0:
         m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out)
         if m:
-            mode=mode_name(m.group(1)); _seen(mode); return (mode,pwnd_tag(out))
+            mode=mode_name(m.group(1)); _seen(mode)
+            return {'mode':mode,'pwnd':pwnd_tag(out),'output':out}
     mode='booted' if booted(root,timeout) else 'absent'
     if mode=='absent' and _seen_recently():
         # A phone that answered a moment ago does not leave because one read came back empty:
@@ -350,9 +356,21 @@ def attached_state(root,timeout=20):
         if rc2==0:
             m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out2)
             if m:
-                mode=mode_name(m.group(1)); _seen(mode); return (mode,pwnd_tag(out2))
+                mode=mode_name(m.group(1)); _seen(mode)
+                return {'mode':mode,'pwnd':pwnd_tag(out2),'output':out2}
     if mode!='absent':_seen(mode)
-    return (mode,'')
+    return {'mode':mode,'pwnd':'','output':out}
+
+
+def attached_state(root,timeout=20):
+    """(mode, pwnd) for the phone attached now.
+
+    The two-word summary of attached_reading, kept because half the app asks only which mode
+    the phone is in and never looks at the text.
+    """
+    reading=attached_reading(root,timeout)
+    return (reading['mode'],reading['pwnd'])
+
 
 
 def attached_mode(root):
