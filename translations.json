@@ -15244,9 +15244,9 @@
     },
     "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.": {
       "ru": "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.",
-      "en": "No, the device did not say. That does not mean it is not opened: it means it is silent.",
+      "en": "The device did not announce it: it was silent. Silence is not a no, and does not mean it is not opened.",
       "zh": "没有，设备没有说明。这不表示它没被打开，只表示它没有说话。",
-      "ar": "لا، الجهاز لم يقل. هذا لا يعني أنه غير مفتوح، بل يعني أنه صامت.",
+      "ar": "الجهاز لم يعلن ذلك: صامت. الصمت ليس نفياً، ولا يعني أنه غير مفتوح.",
       "es": "No, el dispositivo no lo dijo. Eso no significa que no esté abierto: significa que calla.",
       "pt": "Não, o aparelho não disse. Isso não significa que não esteja aberto: significa que ele está calado.",
       "vi": "Không, thiết bị không nói. Điều đó không có nghĩa là nó chưa mở: nghĩa là nó im lặng."
@@ -19403,7 +19403,7 @@
       "ru": "Сборки для подключённого iPhone",
       "en": "Builds for the connected iPhone",
       "zh": "已连接 iPhone 的版本",
-      "ar": "البنى المتاحة للآيفون الموصول",
+      "ar": "البنيات المتاحة لآيفون الموصول",
       "es": "Compilaciones para el iPhone conectado",
       "pt": "Compilações para o iPhone ligado",
       "vi": "Bản dựng cho iPhone đang kết nối"

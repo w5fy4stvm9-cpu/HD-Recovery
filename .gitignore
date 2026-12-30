@@ -14,6 +14,9 @@ release/
 *.dmg
 *.ips
 !tests/panic-full-ios11.ips
+# The Jetsam fixture is a real report with the incident id replaced and the device's own
+# identifiers removed; the structure is what the reader is tested against.
+!tests/jetsam-ios12.3.ips
 *.panic
 *.exe
 *.dll

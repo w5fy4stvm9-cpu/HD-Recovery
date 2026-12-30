@@ -23,6 +23,27 @@
   printed again on that row. The ring carries a percentage or a dash now, the reason stays on
   the line that owns it, and the ring clips to its own circle so nothing a card puts in it can
   spill out again.
+- New: the pre-restore verifier. Before a restore it puts the file's own identity beside the
+  phone's and says only whether each row differs, and it asks Apple for a live signing answer
+  for this ECID and this nonce. A check that did not run says so and names why; nothing is
+  inferred from a version list, a cached table or a date.
+- New: the DFU stability timer and live charging telemetry on the bench page. The timer counts
+  the span the phone has sat continuously in DFU, how many times it stopped answering, and the
+  shortest and longest span between stops: a reading, not a diagnosis. The charging card reads
+  the phone's own battery domain and prints each field with where it came from.
+- New: the log-intelligence family. A claim layer and link table, a live reader for the restore
+  the program is running, a baseband check, a Jetsam reader with the direction of the crashes,
+  a panic path from the lines to the parts the table names, workshop memory for the codes that
+  linked to nothing, a modem crash reader, and an offline fault matcher. Each reading says what
+  it was read from, and a count is never attributed to a phone that is not there.
+- The app wears the Wi-Fi deck's palette: one open page in the sidebar, one primary button per
+  group, and the colours come from a set of variables instead of being written into each rule.
+- Two branches fixed the same defect and both fixes are kept, not one deleted: usb-timeline's
+  ring, which holds a number and clips to its own circle, with 1.26.0's rule re-applied on top
+  that a value which is a sentence takes its own line under its label. And usb-timeline moved
+  the bus reading into attached_reading, so 1.26.0's "one more look before absent is believed"
+  was re-applied inside that function: one spawn, one answer, and still one confirming look
+  before the log can say the phone is gone.
 
 ## 1.26.0 - December 30, 2026
 
