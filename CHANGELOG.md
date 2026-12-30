@@ -1,3 +1,39 @@
+## 1.24.0 - December 30, 2026
+
+- A new page, Forensic snapshot, for the case where someone needs a record of what a phone says
+  rather than a repair: you write the operator name, the case reference and the statement that the
+  device is yours and in your hand, press one button, and it writes one HTML report with the
+  manifest inside it, beside the raw answer of every read it made.
+- What it reads: the device identity (model identifier, model number, serial, UDID, ECID in decimal
+  and hex, iOS version and build, board, name, connection mode), whether this computer holds a valid
+  pairing record, the installed applications, the storage capacities in exact bytes, and the battery.
+  Every read is written to the evidence folder exactly as the tool printed it before anything is
+  parsed, so a wrong parser cannot destroy the answer it was given.
+- Read-only, and the page says so: the argument allowlist refuses restore, erase, pair, install,
+  restart and recovery entry by name, `idevicepair` is called with `validate` only, and the package
+  imports no network module - a test asserts that against the source.
+- A backup that already exists is the second source: it lists what the backup holds and pulls the
+  files you name into the same evidence folder and the same manifest. It does not create a backup
+  and it does not write into the backup folder. An encrypted backup is opened with a password read
+  from standard input, used for the length of the call and never written to the evidence, the
+  manifest or the report.
+- The third stage orders what the two stages collected into a timeline, one row per artefact with
+  its hash and its time, and every row says which clock its time came from - this tool's clock, the
+  backup folder's file time, or the time the backup records for itself. It is a timeline of files,
+  not of messages: content parsing is off in this build and the report says so.
+- The report never claims more than was collected. A section that was not read says whether it was
+  not collected or not available, a failed collection is marked partial with its reason, and the
+  list of what this tool never collects - messages, photos, contacts, keychain, account and
+  activation state, network traffic, location history - is printed in every report so that an
+  absence in the document cannot be read as a finding.
+- The engine payload now carries `idevicepair`, so the pairing row is a real check when the payload
+  has the tool; a machine with the older payload gets the derived row and the row says which of the
+  two it is.
+- Not verified at the bench yet: every answer the parsers were built against is a recorded sample,
+  not a live read, and no snapshot has been taken from a real phone or a real backup. The page says
+  that instead of presenting the route as tested.
+- Carries everything 1.23.40 carried.
+
 ## 1.23.40 - December 24, 2026
 
 - If you pressed "Read from the phone" on the SysCfg page and got a line beginning
