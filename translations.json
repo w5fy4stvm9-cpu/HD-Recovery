@@ -52,6 +52,150 @@
     }
   ],
   "strings": {
+    "Устройства": {
+      "ru": "Устройства",
+      "en": "Devices",
+      "zh": "设备",
+      "ar": "الأجهزة",
+      "es": "Dispositivos",
+      "pt": "Dispositivos",
+      "vi": "Thiết bị"
+    },
+    "Коды проблем": {
+      "ru": "Коды проблем",
+      "en": "Problem codes",
+      "zh": "问题代码",
+      "ar": "أكواد المشاكل",
+      "es": "Códigos de problema",
+      "pt": "Códigos de problema",
+      "vi": "Mã sự cố"
+    },
+    "USB-соединение (со стороны компьютера)": {
+      "ru": "USB-соединение (со стороны компьютера)",
+      "en": "USB link (host side)",
+      "zh": "USB 连接（主机侧）",
+      "ar": "وصلة USB (من جهة الحاسوب)",
+      "es": "Enlace USB (lado del equipo)",
+      "pt": "Ligação USB (lado do computador)",
+      "vi": "Kết nối USB (phía máy tính)"
+    },
+    "Читает то, что Windows сама говорит о шине: узлы устройств, коды проблем и свойства соединения. Это чтение до того, как программа откроет телефон, поэтому кабель или разъём, которые не перечислились, видны здесь как узел с кодом проблемы, а не как «телефон не найден».": {
+      "ru": "Читает то, что Windows сама говорит о шине: узлы устройств, коды проблем и свойства соединения. Это чтение до того, как программа откроет телефон, поэтому кабель или разъём, которые не перечислились, видны здесь как узел с кодом проблемы, а не как «телефон не найден».",
+      "en": "Reads what Windows itself says about the bus: the device nodes, the problem codes and the link properties. It reads before any tool opens the phone, so a cable or socket that did not enumerate shows here as a node with a problem code, not as \"no phone found\".",
+      "zh": "读取 Windows 自己对总线的说法：设备节点、问题代码和连接属性。这次读取发生在任何工具打开手机之前，所以未能枚举的线缆或接口会以带问题代码的节点出现，而不是“未找到手机”。",
+      "ar": "يقرأ ما يقوله Windows نفسه عن الناقل: عُقد الأجهزة وأكواد المشاكل وخصائص الوصلة. القراءة تحدث قبل أن يفتح أي أداة الهاتف، فالكابل أو المقبس الذي لم يتعرّف عليه النظام يظهر هنا كعقدة لها كود مشكلة، لا كرسالة «لم يُعثر على هاتف».",
+      "es": "Lee lo que Windows dice del bus: los nodos de dispositivo, los códigos de problema y las propiedades del enlace. Lee antes de que ninguna herramienta abra el teléfono, así que un cable o una toma que no enumeró aparece aquí como un nodo con código de problema, no como «no se encontró teléfono».",
+      "pt": "Lê o que o Windows diz do bus: os nós de dispositivo, os códigos de problema e as propriedades da ligação. Lê antes de qualquer ferramenta abrir o telefone, por isso um cabo ou uma tomada que não enumerou aparece aqui como um nó com código de problema, e não como «telefone não encontrado».",
+      "vi": "Đọc những gì Windows nói về bus: các nút thiết bị, mã sự cố và thuộc tính kết nối. Lần đọc này diễn ra trước khi công cụ nào mở điện thoại, nên cáp hay cổng không liệt kê được sẽ hiện ở đây như một nút có mã sự cố, chứ không phải «không tìm thấy điện thoại»."
+    },
+    "Устройств на шине: {n}.": {
+      "ru": "Устройств на шине: {n}.",
+      "en": "Devices on the bus: {n}.",
+      "zh": "总线上的设备：{n}。",
+      "ar": "الأجهزة على الناقل: {n}.",
+      "es": "Dispositivos en el bus: {n}.",
+      "pt": "Dispositivos no bus: {n}.",
+      "vi": "Thiết bị trên bus: {n}."
+    },
+    "Сбои чтения дескриптора": {
+      "ru": "Сбои чтения дескриптора",
+      "en": "Descriptor read failures",
+      "zh": "描述符读取失败",
+      "ar": "إخفاقات قراءة الواصف",
+      "es": "Fallos de lectura del descriptor",
+      "pt": "Falhas de leitura do descritor",
+      "vi": "Lỗi đọc mô tả"
+    },
+    "Узел": {
+      "ru": "Узел",
+      "en": "Node",
+      "zh": "节点",
+      "ar": "العقدة",
+      "es": "Nodo",
+      "pt": "Nó",
+      "vi": "Nút"
+    },
+    "Код проблемы": {
+      "ru": "Код проблемы",
+      "en": "Problem code",
+      "zh": "问题代码",
+      "ar": "كود المشكلة",
+      "es": "Código de problema",
+      "pt": "Código de problema",
+      "vi": "Mã sự cố"
+    },
+    "Экземпляр": {
+      "ru": "Экземпляр",
+      "en": "Instance",
+      "zh": "实例",
+      "ar": "المعرّف",
+      "es": "Instancia",
+      "pt": "Instância",
+      "vi": "Định danh"
+    },
+    "Скорость соединения": {
+      "ru": "Скорость соединения",
+      "en": "Link speed",
+      "zh": "连接速度",
+      "ar": "سرعة الوصلة",
+      "es": "Velocidad del enlace",
+      "pt": "Velocidade da ligação",
+      "vi": "Tốc độ kết nối"
+    },
+    "Значение": {
+      "ru": "Значение",
+      "en": "Value",
+      "zh": "数值",
+      "ar": "القيمة",
+      "es": "Valor",
+      "pt": "Valor",
+      "vi": "Giá trị"
+    },
+    "Свойство": {
+      "ru": "Свойство",
+      "en": "Property",
+      "zh": "属性",
+      "ar": "الخاصية",
+      "es": "Propiedad",
+      "pt": "Propriedade",
+      "vi": "Thuộc tính"
+    },
+    "Измерено: {list}.": {
+      "ru": "Измерено: {list}.",
+      "en": "Measured: {list}.",
+      "zh": "已测量：{list}。",
+      "ar": "تم قياسه: {list}.",
+      "es": "Medido: {list}.",
+      "pt": "Medido: {list}.",
+      "vi": "Đã đo: {list}."
+    },
+    "Не измерено на этой машине: {list}.": {
+      "ru": "Не измерено на этой машине: {list}.",
+      "en": "Not measured on this machine: {list}.",
+      "zh": "本机未测量：{list}。",
+      "ar": "لم يُقس على هذا الجهاز: {list}.",
+      "es": "No medido en este equipo: {list}.",
+      "pt": "Não medido nesta máquina: {list}.",
+      "vi": "Không đo được trên máy này: {list}."
+    },
+    "Не удалось прочитать данные шины: {why}.": {
+      "ru": "Не удалось прочитать данные шины: {why}.",
+      "en": "The bus could not be read: {why}.",
+      "zh": "无法读取总线数据：{why}。",
+      "ar": "تعذّر قراءة بيانات الناقل: {why}.",
+      "es": "No se pudo leer el bus: {why}.",
+      "pt": "Não foi possível ler o bus: {why}.",
+      "vi": "Không đọc được bus: {why}."
+    },
+    "Читаю…": {
+      "ru": "Читаю…",
+      "en": "Reading…",
+      "zh": "正在读取…",
+      "ar": "جارٍ القراءة…",
+      "es": "Leyendo…",
+      "pt": "A ler…",
+      "vi": "Đang đọc…"
+    },
     "Зарядное устройство": {
       "ru": "Зарядное устройство",
       "en": "Charger",
