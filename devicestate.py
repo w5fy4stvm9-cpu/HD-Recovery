@@ -17,6 +17,18 @@ PWND = re.compile(r'PWND:\[([^\]]*)\]')
 FIELDS = ('CPID', 'CPRV', 'BDID', 'ECID', 'CPFM', 'SCEP', 'IBFL', 'SRTG', 'SRNM', 'IMEI',
           'MODE', 'PRODUCT', 'MODEL', 'NAME')
 
+# The mode as a word the technician reads, one catalogue key per mode the reader can name. The
+# English names in core.MODE_NAMES are the app's own vocabulary, not a sentence for the window:
+# printing them put "Unknown" in an Arabic card.
+MODE_KEYS = {
+    'booted': 'Обычный',
+    'recovery': 'Recovery',
+    'dfu': 'DFU',
+    'portdfu': 'Port DFU',
+    'wtf': 'WTF',
+    'restore': 'Restore',
+}
+
 LABELS = {
     'mode': 'Режим',
     'mode-raw': 'Слово режима от загрузчика',
@@ -30,6 +42,7 @@ LABELS = {
     'ecid': 'ECID',
     'product': 'Модель по идентификатору',
     'unknown': 'неизвестно',
+    'mode-unknown': 'Неизвестно: {marker}',
     'absent': 'Телефон не найден',
     'read-failed': 'Не удалось прочитать состояние: {why}',
 }
@@ -102,8 +115,16 @@ def rows(state):
     pwned_row = ({'label': LABELS['pwned'], 'key': LABELS['pwned-yes'],
                   'marker': state.get('pwned_marker') or ''}
                  if state.get('pwned') else {'label': LABELS['pwned'], 'key': LABELS['pwned-no']})
+    mode = str(state.get('mode') or '')
+    raw = str(state.get('mode_word') or '')
+    # A mode this reader can name is a catalogue key, so the card says it in the technician's
+    # language. One it cannot name keeps the word unknown and carries the bootloader's own word
+    # in the same row: an unknown that prints nothing beside it is a dead end.
+    mode_row = ({'label': LABELS['mode'], 'key': MODE_KEYS[mode]} if mode in MODE_KEYS else
+                {'label': LABELS['mode'], 'key': LABELS['mode-unknown'], 'marker': raw}
+                if raw else {'label': LABELS['mode'], 'key': LABELS['unknown']})
     return [
-        {'label': LABELS['mode'], 'value': state.get('mode_label') or unknown},
+        mode_row,
         {'label': LABELS['mode-raw'], 'value': state.get('mode_word') or unknown},
         pwned_row,
         {'label': LABELS['serial'], 'value': state.get('serial') or unknown},

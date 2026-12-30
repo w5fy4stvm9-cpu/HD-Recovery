@@ -72,6 +72,31 @@ class TestRead(unittest.TestCase):
         self.assertFalse(state['ok'])
         self.assertEqual(state['state'], 'read-failed')
 
+    def mode_row(self, word):
+        state = devicestate.from_reading(word)
+        return [row for row in devicestate.rows(state)
+                if row['label'] == devicestate.LABELS['mode']][0]
+
+    def test_the_three_words_a_phone_answers_with_are_three_different_labels(self):
+        """The card said "Mode: Unknown" over a phone the row beneath it called booted.
+
+        The app reads the bootloader's word and its own name through one function, so every name
+        core.MODE_NAMES carries has to come back as itself. These are the three a technician sees.
+        """
+        booted, recovery, dfu = (self.mode_row(word) for word in ('Booted', 'Recovery', 'DFU'))
+        keys = [booted['key'], recovery['key'], dfu['key']]
+        self.assertEqual(keys, ['Обычный', 'Recovery', 'DFU'])
+        self.assertEqual(len(set(keys)), 3, keys)
+
+    def test_the_apps_own_name_for_a_booted_phone_is_normal_and_not_unknown(self):
+        # core.attached_state hands 'booted' back rather than the bootloader's word.
+        self.assertEqual(self.mode_row('booted')['key'], 'Обычный')
+
+    def test_a_word_the_reader_cannot_name_keeps_unknown_with_the_word_beside_it(self):
+        row = self.mode_row('Something New')
+        self.assertEqual(row['key'], 'Неизвестно: {marker}')
+        self.assertEqual(row['marker'], 'Something New')
+
     def test_an_unrecognised_mode_word_is_unknown_rather_than_a_guess(self):
         state = devicestate.read('MODE: Something New\n')
         self.assertEqual(state['mode'], 'unknown')
