@@ -1,5 +1,13 @@
 ## Unreleased
 
+- A Normal-mode event in the USB timeline said CPID and ECID were not read, for a phone whose
+  device card on the same screen was showing both. A booted phone answers nothing through
+  irecovery, so the row now takes those two from the same normal-mode reader the card fills its
+  own identity rows from, and a phone that is locked or has not trusted this computer still says
+  not read. The CPID is printed in the hex form the rest of the app prints it in, which is the
+  field table's own conversion; the ECID is printed exactly as lockdown answers it, in decimal,
+  because the two forms of that number do not always agree bit for bit and neither is turned
+  into the other.
 - The USB timeline's rows were drawn as a numbered list with their parts run together: the
   stylesheet was rebuilt for the theme tokens and every `.ut-` rule was lost with it, so the
   markup and the script were right and the page was not. The rules are back in the current

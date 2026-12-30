@@ -5,11 +5,15 @@ that an event keeps the time it was observed at rather than the time it was draw
 busy window cannot lose one, and that a field the reading did not carry is empty on that
 event instead of being carried over from the one before it.
 """
+import tempfile
 import threading
 import time
 import unittest
 from datetime import datetime, timedelta
+from pathlib import Path
+from unittest.mock import patch
 
+import core as c
 import devicestate
 import usbtimeline as u
 
@@ -403,6 +407,114 @@ class TheWatcher(unittest.TestCase):
         self.assertTrue(bus.stopped)
         self.assertFalse(timeline.running())
         self.assertFalse(watcher.running())
+
+
+class NormalModeIdentity(unittest.TestCase):
+    """A booted phone prints nothing through irecovery: its identity comes from lockdown.
+
+    The row used to say "not read" for a phone whose ECID the card beside it was showing, which
+    is the panel reporting less than the phone offered. These hold both halves: what is filled
+    when the reader answers, and what stays unread when it does not.
+    """
+
+    def test_the_normal_reader_fills_cpid_and_ecid(self):
+        fields = u.reading_fields({'mode': 'booted', 'output': '',
+                                   'identity': {'cpid': '33025', 'ecid': '2594561234567890'}})
+        self.assertEqual(fields['mode'], 'booted')
+        self.assertEqual(fields['mode_state'], u.READ)
+        self.assertEqual(fields['cpid'], '0x8101')
+        self.assertEqual(fields['ecid'], '2594561234567890')
+
+    def test_the_ecid_keeps_the_form_its_own_reader_printed(self):
+        """Lockdown answers decimal and the bootloader prints hex; neither is rewritten."""
+        fields = u.reading_fields({'mode': 'booted', 'output': '',
+                                   'identity': {'cpid': '33025', 'ecid': '2594561234567890'}})
+        self.assertNotIn('0x', fields['ecid'])
+        self.assertRegex(fields['ecid'], r'^\d+$')
+
+    def test_a_chip_id_that_is_already_hex_is_left_alone(self):
+        self.assertEqual(u.chip_id_text('0x8015'), '0x8015')
+        self.assertEqual(u.chip_id_text('unknown'), 'unknown')
+        self.assertEqual(u.chip_id_text(''), '')
+        self.assertEqual(u.chip_id_text(None), '')
+
+    def test_a_phone_that_answered_nothing_says_the_values_were_not_read(self):
+        for identity in ({}, None, {'cpid': '', 'ecid': ''}):
+            with self.subTest(identity=identity):
+                fields = u.reading_fields({'mode': 'booted', 'output': '', 'identity': identity})
+                self.assertEqual(fields['cpid'], '')
+                self.assertEqual(fields['ecid'], '')
+
+    def test_a_normal_event_is_written_with_what_that_reading_answered(self):
+        timeline = u.Timeline()
+        timeline.start()
+        timeline.note_reading({'mode': 'booted', 'output': '',
+                               'identity': {'cpid': '33025', 'ecid': '2594561234567890'}},
+                              at=at(0))
+        row = timeline.snapshot()[-1]
+        self.assertEqual(row['mode'], 'booted')
+        self.assertEqual(row['cpid'], '0x8101')
+        self.assertEqual(row['ecid'], '2594561234567890')
+        self.assertEqual(row['ids_state'], u.READ)
+
+    def test_a_normal_event_never_borrows_the_identifiers_of_the_event_before_it(self):
+        timeline = u.Timeline()
+        timeline.start()
+        timeline.note_mode(mode='dfu', word='DFU', cpid='0x8015', ecid='0x0016691126F0802E',
+                           at=at(0))
+        timeline.note_reading({'mode': 'booted', 'output': '', 'identity': {}}, at=at(100))
+        row = timeline.snapshot()[-1]
+        self.assertEqual(row['cpid'], '')
+        self.assertEqual(row['ecid'], '')
+        self.assertEqual(row['ids_state'], u.NOT_READ)
+
+    def test_a_recovery_reading_keeps_the_words_irecovery_printed(self):
+        """An identity riding along on a bootloader reading is not used: that text is the source."""
+        fields = u.reading_fields({'mode': 'recovery', 'output': dfu_reading()['output'],
+                                   'identity': {'cpid': '33025', 'ecid': '9'}})
+        self.assertEqual(fields['cpid'], '0x8015')
+        self.assertEqual(fields['ecid'], '0x0016691126F0802E')
+
+
+class TheAppReadsTheNormalIdentity(unittest.TestCase):
+    """The reader the app hands the timeline, with the engine and the phone stubbed out."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.data = c.DATA
+        c.DATA = Path(self.tmp.name)
+        self.addCleanup(setattr, c, 'DATA', self.data)
+        import app as A
+        self.app = A
+        self.studio = A.Studio()
+
+    def test_a_booted_phone_is_read_through_the_normal_mode_reader(self):
+        with patch.object(c, 'attached_reading',
+                          return_value={'mode': 'booted', 'pwnd': '', 'output': ''}), \
+             patch.object(self.app.x, 'device_details',
+                          return_value={'fields': {'chip_id': '33025',
+                                                   'ecid': '2594561234567890'}}):
+            reading = self.studio._usb_read()
+        self.assertEqual(reading['identity'], {'cpid': '33025', 'ecid': '2594561234567890'})
+
+    def test_a_locked_phone_leaves_the_identity_empty_rather_than_guessing(self):
+        def locked(*_args, **_kwargs):
+            raise ValueError('locked')
+
+        with patch.object(c, 'attached_reading',
+                          return_value={'mode': 'booted', 'pwnd': '', 'output': ''}), \
+             patch.object(self.app.x, 'device_details', side_effect=locked):
+            reading = self.studio._usb_read()
+        self.assertEqual(reading['identity'], {})
+
+    def test_a_phone_in_a_bootloader_mode_is_not_asked_for_its_identity(self):
+        with patch.object(c, 'attached_reading',
+                          return_value={'mode': 'dfu', 'pwnd': '', 'output': 'MODE: DFU\n'}), \
+             patch.object(self.app.x, 'device_details') as details:
+            reading = self.studio._usb_read()
+        self.assertNotIn('identity', reading)
+        details.assert_not_called()
 
 
 def dpu():

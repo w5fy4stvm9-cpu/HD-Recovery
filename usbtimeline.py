@@ -56,6 +56,10 @@ DBT_DEVTYP_DEVICEINTERFACE = 0x00000005
 # prints and a pid is not that word.
 VID_PID = re.compile(r'VID_([0-9A-Fa-f]{4})&PID_([0-9A-Fa-f]{4})', re.I)
 
+# A chip id that lockdown printed as a decimal number, and nothing else: an error sentence or
+# a value already in another form is not a number this module may rewrite.
+CHIP_ID = re.compile(r'\d{1,10}')
+
 FIELD_KEYS = ('seq', 'at', 'kind', 'source', 'mode', 'mode_word', 'mode_state', 'cpid',
               'ecid', 'ids_state', 'serial', 'pid', 'pwnd', 'held_ms', 'after_ms', 'read_ms')
 
@@ -76,13 +80,33 @@ def usb_ids(path):
     return '0x' + found.group(1).upper(), '0x' + found.group(2).upper()
 
 
+def chip_id_text(value):
+    """The SoC's chip id as the CPID the rest of the app prints.
+
+    Lockdown answers ChipID in decimal (33025 on an A14) and every other tool prints the same
+    number in hex (0x8015); the app's own field table already turns one into the other the same
+    way (extensions.py, '%04X'). A value that is not a run of digits is left exactly as it came,
+    because then it is not a number this can convert.
+    """
+    text = str(value or '').strip()
+    if CHIP_ID.fullmatch(text):
+        return '0x%04X' % int(text)
+    return text
+
+
 def reading_fields(reading):
     """The mode and the identifiers from one look at the bus.
 
     The parse is devicestate's, the same one the device card shows, so the timeline and the
-    card beside it cannot name the same phone two different ways. A phone in Normal mode
-    prints no fields at all - it answers on usbmux instead - so its identifiers stay not read
-    here: they live behind lockdown, which this reading never opened.
+    card beside it cannot name the same phone two different ways. A phone in Normal mode prints
+    nothing through irecovery - it answers on usbmux instead - so its identifiers come from the
+    normal-mode reader, handed over as `identity` by the caller that took this reading. A phone
+    that was locked or had not trusted the computer answers nothing there, and the event says
+    the values were not read rather than showing a zero.
+
+    The ECID is printed exactly as its own reader printed it: lockdown answers in decimal and
+    the bootloader prints hex, and the two do not always agree bit for bit on the same chip.
+    Turning one into the other would hide that, so each row keeps the form it was given.
     """
     reading = reading or {}
     mode = str(reading.get('mode') or '')
@@ -103,6 +127,10 @@ def reading_fields(reading):
             out['pwnd'] = str(state.get('pwned_marker') or '')
     else:
         out['mode'] = mode
+        identity = reading.get('identity') or {}
+        if mode == 'booted' and isinstance(identity, dict):
+            out['cpid'] = chip_id_text(identity.get('cpid'))
+            out['ecid'] = str(identity.get('ecid') or '')
     if out['mode']:
         out['mode_state'] = READ
     return out
@@ -595,8 +623,12 @@ def text(events, t=None, when=None):
         if event.get('pid'):
             parts.append('PID ' + str(event['pid']))
         if kind == 'mode':
-            parts.append(str(event.get('mode_word') or event.get('mode') or '')
-                         if event.get('mode_state') == READ else say('Режим не определён'))
+            # A booted phone prints no mode word - it answers on usbmux instead - so its name
+            # comes from the same catalogue the card reads, never from the internal key.
+            word = str(event.get('mode_word') or '')
+            if not word and event.get('mode'):
+                word = say(devicestate.MODE_KEYS.get(str(event['mode']), ''))
+            parts.append(word or str(event.get('mode') or '') or say('Режим не определён'))
             if event.get('read_ms') is not None:
                 parts.append('%s ms' % event['read_ms'])
         elif event.get('mode_state') == NOT_READ:

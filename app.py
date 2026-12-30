@@ -3481,8 +3481,30 @@ class Studio:
         Not a second detector: this is core.attached_reading, the same call the card's mode
         row is built from, and the timeline parses its text with devicestate. Two readers
         would be two answers to one question, and the panel sits beside the card.
+
+        A phone in Normal mode prints nothing through irecovery, so its CPID and ECID are read
+        from the same normal-mode reader the card fills its own identity rows from. That is one
+        more spawn per connection, and the row prints how long the reading took when it is slow
+        enough to matter.
         """
-        return c.attached_reading(self._paths.get('engine') or '',self.WATCH_PROBE_TIMEOUT)
+        root=self._paths.get('engine') or ''
+        reading=c.attached_reading(root,self.WATCH_PROBE_TIMEOUT)
+        if reading.get('mode')=='booted':
+            reading['identity']=self._usb_identity(root)
+        return reading
+
+    def _usb_identity(self,root):
+        """CPID and ECID as the normal-mode reader answers them, or nothing.
+
+        A phone that is locked, or that has not trusted this computer, answers nothing here:
+        the timeline then says the values were not read, which is the truth about that moment
+        rather than a number borrowed from an earlier reading.
+        """
+        try:
+            fields=x.device_details(root)['fields']
+        except Exception:  # noqa: BLE001 - a locked phone is a reading of none, not a crash
+            return {}
+        return {'cpid':fields.get('chip_id') or '','ecid':fields.get('ecid') or ''}
 
     def _usb_panel(self):
         watch=getattr(self,'_usb_watch',None)
