@@ -2341,6 +2341,7 @@ async function tick(){if(!api()||polling)return;polling=true;try{const next=awai
   staleLanguageDrops=0;
   if(!languageLoaded){languageLoaded=true;setLanguage(next.language||'en')}render(next);if(currentPage==='boot'||currentPage==='recovery')pullBoot()}catch(e){console.error(e)}finally{polling=false}}async function call(method,...args){if(!api()||working)return;working=true;updateButtons();try{let r=await api()[method](...args);if(r?.error)log({text:r.error,level:'warn'});await tick()}catch(e){log({text:String(e),level:'warn'})}finally{working=false;updateButtons()}}
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{let a=b.dataset.action;if(b.dataset.go)page(b.dataset.go);call('action',a)});
+document.querySelectorAll('[data-browse]').forEach(b=>b.onclick=()=>b.dataset.browse==='capture'?attachBoot():call('browse',b.dataset.browse));
 /* The forensic snapshot: a read-only document, not a card that changes. The page shows the
    last run's status and which sections were read, and the report is the file itself. Every word
    comes from the hidden catalogue elements above, so no sentence lives inside this script. */
