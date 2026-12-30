@@ -12,13 +12,33 @@ from playwright.sync_api import sync_playwright
 
 import app as A
 import core as c
+import i18n
 import prerestore
+import tss
 from test_prerestore import Answer, ask, ipsw, manifest
 
 tmp = tempfile.TemporaryDirectory()
 c.DATA = Path(tmp.name)
 studio = A.Studio()
+# The window is Arabic, so the program's own sentences are read in Arabic too: a sentence
+# built in Python and handed to the page is translated where it is built, and a render with
+# the two sides in different languages would photograph a state the app never shows.
+studio.set_language('ar')
+i18n.set_language('ar')
 base = studio.state()
+
+
+class DeadNetwork:
+    """An opener that cannot open: the request never leaves, which is the state to photograph."""
+
+    def open(self, request, timeout=None):
+        raise OSError('timed out')
+
+
+def unreachable(manifest_, device, timeout=None, apnonce=None, sepnonce=None):
+    """The real `tss.check`, with a network that is not there: its own sentence comes back."""
+    return tss.check(manifest_, device, timeout=timeout, opener=DeadNetwork(),
+                     apnonce=apnonce, sepnonce=sepnonce)
 
 
 def panel(**kwargs):
@@ -29,7 +49,7 @@ def panel(**kwargs):
 
 STATES = [('prerestore-mismatch-ar', panel(build=manifest(board_id=0x0E))),
           ('prerestore-match-ar', panel()),
-          ('prerestore-tss-notrun-ar', panel(ask=ask(ValueError('Не удалось связаться с Apple TSS: timeout')))),
+          ('prerestore-tss-notrun-ar', panel(ask=unreachable)),
           ('prerestore-no-phone-ar', panel(fields={}, mode='booted')),
           ('prerestore-unsigned-ar', panel(ask=ask(Answer(False, 94, "This device isn't eligible for the requested build."))))]
 
