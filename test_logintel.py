@@ -109,20 +109,8 @@ class TheThreeKinds(Fixture):
                       rests_on=[self.reading()])
         self.assertEqual(item.source_label, 'Reference')
         self.assertEqual(item.confidence, '')
-
-    def test_a_link_needs_no_word_from_the_source(self):
-        """A link is "this line maps to this target, because of a row we can name". A
-        certainty is an extra the source sometimes supplies, so a row whose source states
-        nothing still links - on the plain line, with no gap where a judgement would be."""
-        item = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', '', rests_on=[self.reading()])
-        self.assertEqual(item.key, C.LINK_FRAME_PLAIN)
-        self.assertEqual(item.source_label, '')
-        for code in i18n.catalog().codes:
-            sentence = R.rows([item], code)[0]['text']
-            self.assertNotIn('{', sentence, (code, sentence))
-            self.assertNotIn('·', sentence, (code, sentence))
-            self.assertNotIn('—', sentence, (code, sentence))
-            self.assertTrue(sentence.strip(), code)
+        with self.assertRaises(C.ClaimError):
+            C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', '', rests_on=[self.reading()])
 
     def test_a_certainty_goes_on_the_line_and_a_provenance_word_does_not(self):
         """The last slot on the line carries one judgement. A certainty the source states is

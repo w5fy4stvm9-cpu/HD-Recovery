@@ -19,11 +19,7 @@ slot would take it for a level of confidence. `tools/gen_logintel_links.py` clas
 word once, in `LABEL_KIND`, and writes the answer into each row as `source_ref.label_kind`;
 a word the script does not know is `other`, never a confidence, and the script says so when
 it runs. The rows as they stand: 616 carry a certainty, 119 a provenance note, 144 a
-description of the row, and 604 no word at all. All 1483 can still produce a link line,
-because a link is "this line maps to this target, because of a row we can name" and a
-certainty was never part of that: 616 print the frame with the certainty, 867 print the plain
-one, and a row with no word gets no placeholder, no dash and no empty slot where a judgement
-would be.
+description of the row, and 604 no word at all.
 
 `logintel/claim.py` holds the three kinds and their constructors. A reading is refused
 without a quote and a place. A link is refused unless its row is in the table and that row
