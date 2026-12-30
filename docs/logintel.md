@@ -6,8 +6,20 @@ built into the data rather than left to whoever writes the card.
 | Kind | What it says | What it must carry |
 | --- | --- | --- |
 | reading | the log or the device said this | the text verbatim, and where it was read (file and line, or the key the phone answered with) |
-| link | this line maps to this IC, rail or path | the table, the rule id, the target, and the source's own confidence word (the last two are what the line shows; the table and the rule id stay in the tooltip) |
+| link | this line maps to this IC, rail or path | the table, the rule id, the target, and the source's own word about the row. The line shows the code, the target and - only when the source states one - a certainty; the table, the rule id and any word that is not a certainty stay in the tooltip |
 | hypothesis | this is what we think it means | the readings it rests on, the step that would confirm it, and what would kill it |
+
+The last column of a link is where the sheets' own vocabulary had to be read. A source's
+`label` cell holds three different kinds of statement: how sure the row is ("High",
+"Высокая", "Подтверждено", "Estimated / Candidate"), where the row came from ("источник",
+"практика", "Source: Confirmed"), and what kind of row it is ("unclassified", "numeric code
+table", "выборка состояния, не контрольная точка"). Only the first is a judgement about
+certainty, so only the first may stand on the line: a technician who read "source" in that
+slot would take it for a level of confidence. `tools/gen_logintel_links.py` classifies every
+word once, in `LABEL_KIND`, and writes the answer into each row as `source_ref.label_kind`;
+a word the script does not know is `other`, never a confidence, and the script says so when
+it runs. The rows as they stand: 616 carry a certainty, 119 a provenance note, 144 a
+description of the row, and 604 no word at all.
 
 `logintel/claim.py` holds the three kinds and their constructors. A reading is refused
 without a quote and a place. A link is refused unless its row is in the table and that row
@@ -60,12 +72,12 @@ answers with the same claims the rest of the family makes. `app._run_restore` al
 that file for the console; the reader is a second, read-only pass over the same bytes, ticked
 from that loop, and `run_log_live()` hands the card to the page. `ui.html` draws it in the
 run-log card: a reading per line with its number and its text quoted, a link per table row
-that matched as the code, the target and the source's own confidence word, and a hypothesis
-only when a row carries a verification step. The table's file name and the rule id are not on
-the line: they are how the program got there, not something the technician looks up, and a
-`.json` path on a reading line reads like a fault code. Both travel with the claim and are
-shown on the row as a tooltip, so nothing is lost and nothing is on the line that does not
-belong there.
+that matched as the code, the target and - when the source states one - a certainty, and a
+hypothesis only when a row carries a verification step. The table's file name, the rule id
+and any word about the row that is not a certainty are not on the line: they are how the
+program got there, not something the technician looks up, and a `.json` path on a reading
+line reads like a fault code. All of them travel with the claim and are shown on the row as a
+tooltip, so nothing is lost and nothing is on the line that does not belong there.
 
 Two rules the panel keeps, and why:
 

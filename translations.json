@@ -27758,6 +27758,15 @@
       "es": "Vínculo: {subject} → {target} · {confidence}",
       "pt": "Vínculo: {subject} → {target} · {confidence}",
       "vi": "Liên kết: {subject} → {target} · {confidence}"
+    },
+    "Связь: {subject} → {target}": {
+      "ru": "Связь: {subject} → {target}",
+      "en": "Link: {subject} → {target}",
+      "zh": "关联：{subject} → {target}",
+      "ar": "ربط: {subject} ← {target}",
+      "es": "Vínculo: {subject} → {target}",
+      "pt": "Vínculo: {subject} → {target}",
+      "vi": "Liên kết: {subject} → {target}"
     }
   }
 }

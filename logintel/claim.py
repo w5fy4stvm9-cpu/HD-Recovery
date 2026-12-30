@@ -42,18 +42,28 @@ TARGET_KINDS = ('ic', 'rail', 'path', 'signal', 'domain', 'vendor', 'needs_schem
 # left to right, because a log line inside an Arabic sentence is unreadable and a technician
 # comparing it to the file must see it as the file prints it.
 READING_FRAME = 'Строка {where}:'
-# The line a technician reads: the code, what it maps to, and the source's own confidence
-# word. The table's file name and the row id are not on the line - they are how we got there,
-# not what he needs to see, and a repository path on a reading line reads like a fault code.
-# The Claim still carries both, so the interface can put them in a tooltip or a detail panel.
+# The line a technician reads: the code, what it maps to, and - when the source has one - how
+# sure the source says it is. The table's file name and the row id are not on the line: they
+# are how we got there, not what he needs to see, and a repository path on a reading line
+# reads like a fault code. The Claim still carries them, so the interface can put them in a
+# tooltip or a detail panel.
+#
+# The slot at the end carries ONE judgement, which is why there are two frames. The sheets put
+# three different things in the same column - a certainty, where the row came from, and what
+# kind of row it is - and a provenance word like "источник" ("source") sitting where a
+# certainty belongs would be read as one. A row whose word is not a certainty gets the plain
+# frame, and its word travels with the claim to the tooltip with the file name and the id.
 LINK_FRAME = 'Связь: {subject} → {target} · {confidence}'
+LINK_FRAME_PLAIN = 'Связь: {subject} → {target}'
 HYPOTHESIS_FRAME = 'Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.'
 
-SENTENCES = {READING_FRAME: READING, LINK_FRAME: LINK, HYPOTHESIS_FRAME: HYPOTHESIS}
+SENTENCES = {READING_FRAME: READING, LINK_FRAME: LINK, LINK_FRAME_PLAIN: LINK,
+             HYPOTHESIS_FRAME: HYPOTHESIS}
 
 # The fields each frame needs, so a frame can never be rendered with a hole in it.
 FIELDS = {READING_FRAME: ('where',),
           LINK_FRAME: ('subject', 'target', 'confidence'),
+          LINK_FRAME_PLAIN: ('subject', 'target'),
           HYPOTHESIS_FRAME: ('claim', 'verification', 'kills')}
 
 
@@ -74,6 +84,7 @@ class Claim:
     target: str = ''
     target_kind: str = ''
     source_label: str = ''
+    confidence: str = ''
     rests_on: tuple = ()          # the ids of the claims this one stands on
     verification: str = ''
     kills: str = ''
@@ -121,20 +132,26 @@ def reading(quote, where, values=None):
     return Claim(kind=READING, key=key, values=_values(key, data), quote=quote, where=where)
 
 
-def link(subject, target, target_kind, table, rule, source_label, rests_on=()):
+def link(subject, target, target_kind, table, rule, source_label, confidence='', rests_on=()):
     """This line maps to this target because of a row that names its source.
 
     The row must exist in the table and must be one the table itself marks as sourced: a
     row whose source is empty is not a link, whatever else it says. The claims it rests on
     must include at least one reading, because a link with nothing read under it is a guess
     wearing a table's clothes.
+
+    `source_label` is the source's own word about the row, whatever kind of word it is, and
+    it travels with the claim for the tooltip. `confidence` is that word only when it is a
+    certainty - the caller passes it from the row's own `label_kind`, never from a guess -
+    and then it is the one judgement on the line. A word that says where the row came from
+    is not a certainty and does not go on the line.
     """
     from . import links as _links
-    key = LINK_FRAME
     subject = str(subject or '').strip()
     target = str(target or '').strip()
     rule = str(rule or '').strip()
     source_label = str(source_label or '').strip()
+    confidence = str(confidence or '').strip()
     if target_kind not in TARGET_KINDS:
         raise ClaimError('a link points at one of %s, not %r' % (', '.join(TARGET_KINDS), target_kind))
     if not subject:
@@ -142,16 +159,22 @@ def link(subject, target, target_kind, table, rule, source_label, rests_on=()):
     if not rule:
         raise ClaimError('a link names the rule it came from, and this one is empty')
     if not source_label:
-        raise ClaimError('a link carries the source\'s own confidence word, and this one is empty')
+        raise ClaimError('a link carries the source\'s own word about the row, and this one is empty')
+    if confidence and confidence != source_label:
+        raise ClaimError('a link\'s confidence is the source\'s own word, not %r beside %r'
+                         % (confidence, source_label))
     row = _links.table().verify(table, rule)
     if not row.get('source_ref', {}).get('file'):
         raise ClaimError('rule %s has no source file, so it cannot be a link' % (rule,))
     if not any(getattr(item, 'kind', '') == READING for item in rests_on):
         raise ClaimError('a link stands on at least one reading, and this one stands on none')
-    data = {'subject': subject, 'target': target, 'confidence': source_label}
+    key = LINK_FRAME if confidence else LINK_FRAME_PLAIN
+    data = {'subject': subject, 'target': target}
+    if confidence:
+        data['confidence'] = confidence
     return Claim(kind=LINK, key=key, values=_values(key, data), table=table, rule=rule,
                  target=target, target_kind=target_kind, source_label=source_label,
-                 rests_on=tuple(item.id() for item in rests_on))
+                 confidence=confidence, rests_on=tuple(item.id() for item in rests_on))
 
 
 def hypothesis(statement_key, statement_values, rests_on, verification, kills):

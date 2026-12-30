@@ -44,7 +44,8 @@ def rows(claims, language=None):
             row['where'] = item.where
         elif item.kind == _claim.LINK:
             row.update({'table': item.table, 'rule': item.rule, 'target': item.target,
-                        'target_kind': item.target_kind, 'source_label': item.source_label})
+                        'target_kind': item.target_kind, 'source_label': item.source_label,
+                        'confidence': item.confidence})
         else:
             row.update({'rests_on': list(item.rests_on), 'verification': item.verification,
                         'kills': item.kills})

@@ -38,6 +38,55 @@ GENERIC = {'power', 'storage', 'sensor', 'battery', 'camera', 'display', 'memory
            'kernel', 'panic', 'error', 'system', 'service', 'driver', 'timeout',
            'failed', 'failure', 'missing', 'unknown', 'invalid'}
 
+# What the source's own word about a row actually says. The sheets put three different kinds
+# of statement in the same column: how sure the row is, where the row came from, and what kind
+# of row it is. Only the first is a confidence, and only the first may stand on the line a
+# technician reads - "источник" ("source") on that line would be read as a certainty it is not.
+#
+# This is our reading of the sheets' own vocabulary, one word at a time, and it is written
+# here rather than guessed at the call site: a word not listed below is 'other' and the
+# generator says so out loud, so a new word in a new edition of a sheet cannot quietly become
+# a confidence.
+LABEL_KIND = {
+    # how sure: a certainty level, and nothing else
+    'High': 'confidence',
+    'Medium': 'confidence',
+    'Высокая': 'confidence',
+    'Средняя': 'confidence',
+    'Низкая': 'confidence',
+    'Подтверждено': 'confidence',
+    'Confirmed': 'confidence',
+    'Estimated / Candidate': 'confidence',
+    # where the row came from: provenance, not certainty
+    'источник': 'provenance',
+    'практика': 'provenance',
+    'источник + практика': 'provenance',
+    'практика + источник': 'provenance',
+    'Source-Claimed / Marked Confirmed': 'provenance',
+    'Source: Confirmed': 'provenance',
+    'Source: Registry entry': 'provenance',
+    # what kind of row it is, or a caveat about it: neither a confidence nor a source
+    'выборка состояния, не контрольная точка': 'other',
+    'unclassified': 'other',
+    'Numeric diagnostic entry': 'other',
+    'numeric code table': 'other',
+    'HEX/DEC verification table': 'other',
+    'Reference': 'other',
+    'Explicit iBoot Panic': 'other',
+    'Numeric occurrence inside SMC panic': 'other',
+    'Medium - MID from the registry sheet; nothing else in the row verified': 'other',
+    'Low - no MID in the registry sheet; placeholder kept': 'other',
+}
+
+CONFIDENCE, PROVENANCE, OTHER = 'confidence', 'provenance', 'other'
+
+
+def label_kind(label):
+    """Which of the three the source's word is. Unknown words are 'other', never a guess."""
+    word = ' '.join(str(label or '').split())
+    return LABEL_KIND.get(word, OTHER)
+
+
 # A part number as a board prints it: U8100, C4021, J4200, or a manufacturer part number.
 PART = re.compile(r'^(?:[A-Z]{1,2}\d{3,5}|\d{3}[A-Z]\d{5}|[A-Z0-9]{6,})$')
 
@@ -234,6 +283,10 @@ def base_row(rule, domain, pattern, board, tier, name, source_ref, sv, **extra):
         'verified_on': [],
         'provenance': extra.get('provenance', 'documented'),
     }
+    # Recorded on the row, so what the word is can be read and corrected in the data rather
+    # than being re-decided by whatever draws the line.
+    row['source_ref'] = dict(source_ref)
+    row['source_ref']['label_kind'] = label_kind(row['source_ref'].get('label'))
     return row
 
 
@@ -395,6 +448,13 @@ def main():
     iboot(builder)
     mids(builder)
     builder.settle_ids()
+    unknown = sorted({row['source_ref'].get('label') or '' for row in builder.rows}
+                     - set(LABEL_KIND) - {''})
+    if unknown:
+        print('words this build does not classify, kept as other: %s' % '; '.join(unknown))
+    labels = {kind: sum(1 for row in builder.rows
+                        if row['source_ref'].get('label_kind') == kind)
+              for kind in (CONFIDENCE, PROVENANCE, OTHER)}
     documented = sum(1 for row in builder.rows if row['provenance'] == 'documented')
     candidate = sum(1 for row in builder.rows if row['provenance'] == 'candidate')
     meta = {
@@ -408,11 +468,13 @@ def main():
         'documented': documented,
         'candidate': candidate,
         'quarantined': len(builder.kept_out),
+        'labels': labels,
         'rules': {
             'pattern': 'a token or a literal over the log\'s own English text; never a translated sentence',
             'scope': 'unresolved is kept as unresolved and is never widened to all',
             'tier': 'a conditional row ships only with a verification step; without one it is quarantined',
             'target_kind': 'needs_schematic comes from the source; ic is recognised by a part number; the rest are domains',
+            'label_kind': 'the source word is a confidence, a provenance note, or a description of the row; only a confidence is shown on the line',
         },
     }
     write(OUT, meta, builder.rows)

@@ -4059,10 +4059,13 @@ const badge=document.createElement('span');badge.className='claim-badge';badge.t
 const body=document.createElement('div');body.className='claim-body';
 const text=document.createElement('div');text.className='claim-text';text.dir='auto';text.textContent=claimText(row);body.append(text);
 if(kind==='reading'&&row.quote){const quote=document.createElement('div');quote.className='claim-quote';quote.dir='ltr';quote.textContent=row.quote;body.append(quote)}
-/* The table's file name and the row id are how we got here, not what the technician reads.
-   They go on the row as a tooltip; the line itself stays the code, what it maps to, and the
-   source's own confidence word. */
-if(kind==='link'){const bits=[row.table,row.rule].filter(Boolean);if(bits.length)line.title=bits.join(' · ')}
+/* The table's file name, the row id and any word about the row that is not a certainty are
+   how we got here, not what the technician reads. They go on the row as a tooltip; the line
+   itself stays the code, what it maps to, and - only when the source states one - how sure
+   the source says it is. One judgement on the line, and nothing that could be misread as one. */
+if(kind==='link'){const bits=[row.table,row.rule];const onLine=row.values&&row.values.confidence;
+if(row.source_label&&!onLine)bits.push(T(row.source_label));
+const kept=bits.filter(Boolean);if(kept.length)line.title=kept.join(' · ')}
 line.append(body);box.append(line)}}}
 function renderRunLog(run,live){const box=document.querySelector('[data-run-log]');if(!box)return;
 const read=document.querySelector('[data-log-read]');if(read)read.hidden=true;

@@ -108,23 +108,64 @@ class TheThreeKinds(Fixture):
         item = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference',
                       rests_on=[self.reading()])
         self.assertEqual(item.source_label, 'Reference')
+        self.assertEqual(item.confidence, '')
         with self.assertRaises(C.ClaimError):
             C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', '', rests_on=[self.reading()])
 
+    def test_a_certainty_goes_on_the_line_and_a_provenance_word_does_not(self):
+        """The last slot on the line carries one judgement. A certainty the source states is
+        that judgement; a word about where the row came from is not, and a technician who
+        read "source" there would take it for a level of certainty."""
+        reading = self.reading()
+        sure = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Высокая', 'Высокая',
+                      rests_on=[reading])
+        from_where = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'источник',
+                            rests_on=[reading])
+        catalog = i18n.catalog()
+        for code in catalog.codes:
+            certain = R.rows([sure], code)[0]['text']
+            plain = R.rows([from_where], code)[0]['text']
+            self.assertIn(catalog.t('Высокая', code), certain, (code, certain))
+            self.assertNotIn('источник', plain, (code, plain))
+            self.assertNotIn(catalog.t('источник', code), plain, (code, plain))
+        # Both still carry the source's word, so the tooltip can show it.
+        self.assertEqual(from_where.source_label, 'источник')
+        # A certainty that is not the source's own word is refused rather than invented.
+        with self.assertRaises(C.ClaimError):
+            C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'источник', 'Высокая',
+                   rests_on=[reading])
+
     def test_a_link_line_shows_no_file_name_and_no_row_id(self):
-        """What a technician reads on the line is the code, what it maps to and the source's
-        own word. The table's file name and our row id are how we got there: on the line they
-        read like a fault code he is meant to look up, so they are not on it, in any of the
-        seven languages. The claim still carries both for the tooltip."""
-        item = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference',
+        """What a technician reads on the line is the code, what it maps to and, when the
+        source states one, how sure it says it is. The table's file name and our row id are
+        how we got there: on the line they read like a fault code he is meant to look up, so
+        they are not on it, in any of the seven languages. The claim still carries both for
+        the tooltip."""
+        item = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Высокая', 'Высокая',
                       rests_on=[self.reading()])
         self.assertEqual((item.table, item.rule), (L.NAME, 'R-ALL'))
         catalog = i18n.catalog()
         for code in catalog.codes:
-            sentence = catalog.t(item.key, code, **item.data())
+            sentence = R.rows([item], code)[0]['text']
             for unwanted in (L.NAME, '.json', 'R-ALL'):
                 self.assertNotIn(unwanted, sentence, (code, sentence))
-            self.assertIn('Reference', sentence, (code, sentence))
+            self.assertIn(catalog.t('Высокая', code), sentence, (code, sentence))
+
+    def test_the_table_says_what_kind_of_word_each_row_carries(self):
+        """Every row's source word is classified as a certainty, a provenance note or a
+        description of the row, and the classification is in the data so it can be read and
+        corrected there. A word the generator does not know is 'other', never a certainty."""
+        raw = json.loads(Path(L.DATA).read_text(encoding='utf-8'))
+        kinds = {row['source_ref'].get('label_kind') for row in raw['rows']}
+        self.assertTrue(kinds <= {'confidence', 'provenance', 'other'}, kinds)
+        unclassified = [row['rule_id'] for row in raw['rows']
+                        if not row['source_ref'].get('label_kind')]
+        self.assertEqual(unclassified, [])
+        # And no row claims a certainty the source never stated.
+        invented = [row['rule_id'] for row in raw['rows']
+                    if row['source_ref'].get('label_kind') == 'confidence'
+                    and not (row['source_ref'].get('label') or '').strip()]
+        self.assertEqual(invented, [])
 
     def test_a_hypothesis_needs_a_reading_under_it(self):
         with self.assertRaises(C.ClaimError):
@@ -200,7 +241,9 @@ class TheRenderer(Fixture):
 
 class TheSentences(unittest.TestCase):
     def test_every_frame_is_one_kind_and_one_kind_only(self):
-        self.assertEqual(len(C.SENTENCES), 3)
+        # Four frames for three kinds: a link has one with the source's certainty and one
+        # without, because a link whose source states no certainty has no judgement to show.
+        self.assertEqual(len(C.SENTENCES), 4)
         self.assertEqual(set(C.SENTENCES.values()), set(C.KINDS))
 
     def test_every_frame_is_in_the_catalogue_in_all_seven_languages(self):

@@ -211,10 +211,15 @@ class Live:
                 if row['rule_id'] in seen:
                     continue
                 seen.add(row['rule_id'])
+                # The source's word about the row goes with the claim either way; it is
+                # shown on the line only when the table says that word is a certainty, and
+                # a provenance note stays in the tooltip where it belongs.
+                label = row['source_ref'].get('label') or ''
+                certainty = label if row['source_ref'].get('label_kind') == 'confidence' else ''
                 try:
                     made = C.link(hit['matched'], row['mapped_target']['name'],
                                   row['mapped_target']['kind'], L.NAME, row['rule_id'],
-                                  row['source_ref'].get('label') or '', rests_on=[item])
+                                  label, certainty, rests_on=[item])
                 except C.ClaimError:
                     continue
                 links.append(made)
