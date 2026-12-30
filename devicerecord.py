@@ -32,6 +32,7 @@ fields, and mixing the two would make every mode change look like a phone that c
 """
 import json
 import os
+import re
 import threading
 import time
 from pathlib import Path
@@ -299,7 +300,58 @@ def checks(values):
                        'и знает не все модели.', hardware=hardware, product=product, boards=listed)}]
 
 
-def _find(devices, serial='', ecid=''):
+# The ECID's bit 49. On a bench phone here, iOS's own UDID and UniqueChipID carry the same
+# identifier as the bootrom with this one bit cleared: 0x000C51441A40001E in Normal mode against
+# 0x000E51441A40001E in Recovery, with all 48 bits below it identical. Two chips cannot share
+# those 48 bits, so it is one chip and one bit, not a board swap. See docs/device-keys.md.
+ECID_BIT = 1 << 49
+
+
+def _ecid_int(text, form='dec'):
+    """An ECID as an integer, in the form it was printed in: 'dec' from ideviceinfo, 'hex' from
+    irecovery. A form that does not parse returns None, which is "cannot compare", never a match.
+    """
+    raw = str(text or '').strip()
+    if raw[:2].lower() == '0x':
+        raw, form = raw[2:], 'hex'
+    if not raw:
+        return None
+    try:
+        return int(raw, 16 if form == 'hex' else 10)
+    except ValueError:
+        if re.fullmatch(r'[0-9A-Fa-f]+', raw):
+            return int(raw, 16)
+        return None
+
+
+def _same_ecid(first, first_form, second, second_form):
+    """Whether two ECIDs name the same chip: equal, or differing only in bit 49."""
+    one, two = _ecid_int(first, first_form), _ecid_int(second, second_form)
+    if one is None or two is None:
+        return str(first).strip().casefold() == str(second).strip().casefold()
+    return one == two or (one ^ two) == ECID_BIT
+
+
+def _ecid_form(entry):
+    """The form an ECID was printed in, from the read that produced it."""
+    return 'hex' if str((entry or {}).get('read') or '') == 'irecovery' else 'dec'
+
+
+def _ecid_seen(seen, entry, stamp):
+    """Every ECID form this phone has printed, with the read it came from and its date.
+
+    The record keeps the values, not just the one it compares: a Normal-mode read and a Recovery
+    read print the same chip two ways on the phone this was found on, and a technician who sees
+    both, each named for where it came from, can tell a masked bit from a swapped board.
+    """
+    out = [item for item in (seen or []) if isinstance(item, dict)]
+    value = str((entry or {}).get('value') or '').strip()
+    if value and not any(str(item.get('value') or '') == value for item in out):
+        out.append({'value': value, 'source': str((entry or {}).get('read') or ''), 'at': stamp})
+    return out[-4:]
+
+
+def _find(devices, serial='', ecid='', form='dec'):
     """The record this read belongs to, and how it was found: 'ecid', 'serial' or 'new'.
 
     The ECID first. It is etched in the silicon and never repeats, so a phone whose serial was
@@ -319,7 +371,8 @@ def _find(devices, serial='', ecid=''):
         for key, record in devices.items():
             if not isinstance(record, dict):
                 continue
-            if _value(_entry(record, 'ecid').get('value', '')) == ecid:
+            entry = _entry(record, 'ecid')
+            if _same_ecid(_value(entry.get('value', '')), _ecid_form(entry), ecid, form):
                 return key, record, 'ecid'
     if serial:
         for key, record in devices.items():
@@ -345,7 +398,7 @@ def _key_for(devices, serial, ecid):
     return ('ecid:%s' % ecid) if ecid else serial
 
 
-def remember(values, source='ideviceinfo', when=None, file_path=None):
+def remember(values, source='ideviceinfo', when=None, file_path=None, confirmed_ecid=''):
     """Record one read and answer with what changed since the record.
 
     `values` is the same dictionary the details page is built from, so the record can never
@@ -354,10 +407,16 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
     with LOCK:
         stamp = _stamp(when)
         current = _current(values, stamp, source)
+        # The ECID the bootrom printed for this phone, when the app has one from a read that
+        # named the same serial. It is the chip's own word rather than iOS's, so the record keeps
+        # it; the Normal-mode form stays beside it in `ecid_seen`.
+        if confirmed_ecid:
+            current['ecid'] = {'value': _value(confirmed_ecid), 'at': stamp, 'read': 'irecovery'}
         store = load(file_path)
         devices = store.setdefault('devices', {})
         serial = current.get('serial', {}).get('value', '')
-        ecid = current.get('ecid', {}).get('value', '')
+        ecid = _value(current.get('ecid', {}).get('value', ''))
+        ecid_form = _ecid_form(current.get('ecid'))
         where = str(path(file_path))
         if not serial:
             return {'state': 'no_serial', 'serial': '', 'sentence': t(
@@ -365,7 +424,7 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
                 'не с чем.'), 'notes': [], 'changes': [], 'missing': [], 'added': [], 'checks': [],
                 'first_seen': '', 'last_seen': '', 'last_agreed': '', 'reads': 0,
                 'fields': 0, 'path': where}
-        key, found, how = _find(devices, serial, ecid)
+        key, found, how = _find(devices, serial, ecid, ecid_form)
         existing = found if isinstance(found, dict) else {}
         record = dict(existing)
         record.setdefault('serial', serial)
@@ -384,7 +443,9 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
         # entry it was copied from, so reading it after the update below would compare the new
         # ECID with itself and the banner would never appear.
         previous = record.get('last_seen', '')
-        stored_ecid = _value(_entry(record, 'ecid').get('value', ''))
+        stored_entry = _entry(record, 'ecid')
+        stored_ecid = _value(stored_entry.get('value', ''))
+        stored_form = _ecid_form(stored_entry)
         changes, missing, added = [], [], []
         if not first:
             for field, label, group in FIELDS:
@@ -392,7 +453,9 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
                     continue
                 now = current.get(field, {}).get('value', '')
                 had = _value(_entry(record, field).get('value', ''))
-                if now and had and not _same(field, now, had):
+                same = (_same_ecid(now, _ecid_form(current.get(field)), had, stored_form)
+                        if field == 'ecid' else _same(field, now, had))
+                if now and had and not same:
                     changes.append({'field': field, 'label': label, 'group': group,
                                     'old': had, 'old_at': _entry(record, field).get('at', ''),
                                     'old_read': _entry(record, field).get('read', ''),
@@ -425,6 +488,7 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
         # The record keeps the serial this read printed, and stays where it was found: a key is
         # an id, so a record matched by its ECID is not moved when the serial it prints changes.
         record['serial'] = serial
+        record['ecid_seen'] = _ecid_seen(record.get('ecid_seen'), current.get('ecid'), stamp)
         devices[key or _key_for(devices, serial, ecid)] = record
         save(store, file_path)
 
@@ -466,10 +530,12 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
         # looks like from here, and this program cannot tell which of them happened - so the
         # line says what was matched and what differs, and nothing about why.
         banner = ''
-        if how == 'serial' and ecid and stored_ecid and stored_ecid != ecid:
+        if how == 'serial' and ecid and stored_ecid and not _same_ecid(stored_ecid, stored_form,
+                                                                      ecid, ecid_form):
             banner = t('Совпадение по серийному номеру: ECID отличается от записанного ранее.')
         return {'state': state, 'serial': serial, 'ecid': ecid, 'banner': banner,
-                'match': {'how': how, 'ecid_recorded': stored_ecid, 'ecid_now': ecid},
+                'match': {'how': how, 'ecid_recorded': stored_ecid, 'ecid_now': ecid,
+                          'ecid_seen': list(record.get('ecid_seen') or [])},
                 'sentence': sentence, 'notes': notes,
                 'changes': changes, 'missing': missing, 'added': added,
                 'checks': checks(values), 'first_seen': record.get('first_seen', ''),

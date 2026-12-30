@@ -4501,6 +4501,15 @@ class Studio:
                                                      pid=details.get('pid') or x.usb_pid())
             except Exception as error:  # noqa: BLE001 - the card names the fault
                 state = devicestate.read('', error=str(error)[:300])
+        # The two modes side by side, when both reads named this phone: the recovery card shows
+        # the ECID irecovery printed and the one the Normal-mode read printed, each with its
+        # source, so a masked bit and a swapped board cannot be confused for one another.
+        booted=getattr(self,'_booted_identity',{}) or {}
+        if state.get('ecid'):
+            state['ecid_source']='irecovery'
+            if booted.get('ecid') and str(booted.get('serial') or '')==str(state.get('serial') or ''):
+                state['booted_ecid']=str(booted.get('ecid'))
+                state['booted_ecid_source']='ideviceinfo'
         return {'capabilities': ramdisk.capabilities(), 'state': state,
                 'rows': devicestate.rows(state), 'section': ramdisk.section(state)}
 
@@ -4534,6 +4543,10 @@ class Studio:
             # in another mode a minute ago, and prints the second as if it were the first.
             details=dict(details); details['mode']=mode
             details['at']=datetime.now().isoformat(timespec='seconds')
+            # The bootrom's own ECID and serial, kept so the Normal-mode read of the same phone
+            # can be checked against them: the two modes have been seen to print one bit apart.
+            self._recovery_identity={'serial':str((details.get('fields') or {}).get('SRNM') or ''),
+                                     'ecid':str((details.get('fields') or {}).get('ECID') or '')}
             with self._lock:
                 self._recovery_details=details;self._device_details=None
                 self._details_for=(str(root),mode)
@@ -4626,13 +4639,28 @@ class Studio:
             self._details_retry_at=0.0
         # What this phone looked like, kept in one local file so that the next time it comes in
         # there is something to compare it with. A fault in the record is logged and never costs
-        # the technician the reading he asked for.
-        self._record_read(card['fields'])
+        # the technician the reading he asked for. The bootrom's ECID goes with it when the
+        # Recovery read named the same serial, so the record keeps the chip's own value.
+        self._booted_identity={'serial':str(fields.get('serial') or ''),
+                               'ecid':str(fields.get('ecid') or '')}
+        self._record_read(card['fields'], confirmed_ecid=self._confirmed_ecid(fields.get('serial')))
 
-    def _record_read(self, fields):
+    def _confirmed_ecid(self, serial):
+        """The bootrom's ECID for this serial, when a Recovery read printed both.
+
+        Only for the same serial: an ECID from another phone is not evidence about this one, and
+        the bootrom's value is worth keeping precisely because it is not iOS's.
+        """
+        recovery=getattr(self,'_recovery_identity',{}) or {}
+        if not serial or str(recovery.get('serial') or '')!=str(serial):
+            return ''
+        return str(recovery.get('ecid') or '')
+
+    def _record_read(self, fields, confirmed_ecid=''):
         """Put one reading into the local record. Never raises: the card is what he came for."""
         try:
-            return devicerecord.remember(fields, source='ideviceinfo')
+            return devicerecord.remember(fields, source='ideviceinfo',
+                                         confirmed_ecid=confirmed_ecid or '')
         except devicerecord.RecordError as error:
             self._write(str(error), 'warn')
         except Exception as error:  # noqa: BLE001 - the record is a convenience, not the job
@@ -4663,7 +4691,9 @@ class Studio:
         except Exception as error:  # noqa: BLE001 - the card names whatever the phone answered
             return {'ok': False, 'error': str(error)[:300]}
         try:
-            result = devicerecord.remember(details['fields'], source='ideviceinfo')
+            result = devicerecord.remember(details['fields'], source='ideviceinfo',
+                                           confirmed_ecid=self._confirmed_ecid(
+                                               details['fields'].get('serial')))
         except devicerecord.RecordError as error:
             return {'ok': False, 'error': self._tr(str(error))}
         self._write(result['sentence'], 'ok')

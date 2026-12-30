@@ -29234,6 +29234,24 @@
     "es": "Coincidencia por número de serie: el ECID es distinto del registrado antes.",
     "pt": "Correspondência pelo número de série: o ECID é diferente do registado antes.",
     "vi": "Khớp theo số sê-ri: ECID khác với lần ghi trước."
+  },
+"Сверка ECID": {
+    "ru": "Сверка ECID",
+    "en": "ECID cross-check",
+    "zh": "ECID 交叉核对",
+    "ar": "مقارنة ECID",
+    "es": "Cotejo del ECID",
+    "pt": "Conferência do ECID",
+    "vi": "Đối chiếu ECID"
+  },
+"CPID": {
+    "ru": "CPID",
+    "en": "CPID",
+    "zh": "CPID",
+    "ar": "CPID",
+    "es": "CPID",
+    "pt": "CPID",
+    "vi": "CPID"
   }
   }
 }
