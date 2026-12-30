@@ -126,18 +126,23 @@ class ThePanelInThePage(unittest.TestCase):
             "return box&&!box.hidden?pre.textContent:''}")
         self.assertEqual(answer.strip(), "This device isn't eligible.")
 
-    def test_a_check_that_did_not_run_says_so_and_names_whose_words_it_shows(self):
+    def test_a_check_that_did_not_run_says_so_and_keeps_the_detail_on_its_own_line(self):
         self.render('not_run')
         text = self.page.evaluate(
             "()=>document.querySelector('[data-pre-sign]').innerText")
         self.assertIn('не выполнена', text)
-        # The box carries the program's sentence about the request, so its heading says the
-        # program, not Apple: Apple never answered here.
-        head, body = self.page.evaluate(
-            "()=>[document.querySelector('[data-pre-answer-head]').textContent,"
-            "document.querySelector('[data-pre-answer]').textContent]")
-        self.assertEqual(head, 'Ответ программы')
-        self.assertIn('timeout', body)
+        # Apple never answered, so there is no answer box: the check's own fragment sits on a
+        # line of its own, under the sentence, and not inside it.
+        box = self.page.evaluate(
+            "()=>{const b=document.querySelector('[data-pre-answer-box]');return b?!b.hidden:null}")
+        self.assertFalse(box)
+        detail = self.page.evaluate(
+            "()=>{const p=document.querySelector('[data-pre-detail]');"
+            "return p&&!p.hidden?[p.innerText, document.querySelector('[data-pre-detail-text]').textContent]:null}")
+        self.assertIsNotNone(detail)
+        self.assertIn('timeout', detail[1])
+        self.assertIn('Подробность', detail[0])
+        self.assertNotIn('timeout', text)
 
     def test_the_file_side_is_shown_when_the_phone_was_not_read(self):
         got = self.render('no_phone')

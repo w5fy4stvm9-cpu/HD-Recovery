@@ -248,18 +248,37 @@ class TheSigningAnswer(unittest.TestCase):
         self.assertEqual(panel['signing']['nonce']['line']['fields'], {'state': 'zero'})
 
     def test_a_request_that_never_left_says_the_check_did_not_run(self):
-        panel = prerestore.panel(read(answer=ValueError('Не удалось связаться с Apple TSS: timeout')))
+        message = ('Не удалось связаться с Apple TSS: timeout. Без подтверждения подписи запуск '
+                   'заблокирован.')
+        panel = prerestore.panel(read(answer=ValueError(message)))
         signing = panel['signing']
         self.assertEqual((signing['state'], signing['why']), ('not_run', 'error'))
-        self.assertIn('timeout', signing['message'])
         self.assertEqual(signing['sentence']['key'],
                          'Проверка подписи не выполнена: запрос к Apple не ушёл или Apple отказала до выдачи билета.')
+        # The detail keeps the fragment the exception carried, on its own line, and the
+        # sentence it came from does not travel with it: nothing raw sits inside a sentence.
+        self.assertEqual(signing['detail'], 'timeout')
+        self.assertEqual(signing['message'], '')
 
-    def test_a_development_fused_phone_is_refused_before_anything_is_sent(self):
-        """The real `tss.check` stands here: it refuses a chip whose production bit is clear."""
-        panel = prerestore.panel(read(fields={**FIELDS, 'CPFM': '0x01'}, asker=tss.check))
-        self.assertEqual((panel['signing']['state'], panel['signing']['why']), ('not_run', 'error'))
-        self.assertIn('CPFM', panel['signing']['message'])
+    def test_an_error_the_catalogue_does_not_know_is_shown_whole_on_the_detail_line(self):
+        panel = prerestore.panel(read(answer=ValueError('ConnectionResetError 10054')))
+        self.assertEqual(panel['signing']['detail'], 'ConnectionResetError 10054')
+        self.assertEqual(panel['signing']['sentence']['key'],
+                         'Проверка подписи не выполнена: запрос к Apple не ушёл или Apple отказала до выдачи билета.')
+
+    def test_a_development_fused_phone_is_never_asked_about(self):
+        called = []
+
+        def never(manifest_, device, **kwargs):
+            called.append(device)
+            raise AssertionError('no request may be built for a chip whose production bit is clear')
+
+        panel = prerestore.panel(read(fields={**FIELDS, 'CPFM': '0x01'}, asker=never))
+        self.assertEqual(called, [])
+        signing = panel['signing']
+        self.assertEqual((signing['state'], signing['why']), ('not_run', 'fuse'))
+        self.assertEqual(signing['sentence']['fields'], {'cpfm': '0x01'})
+        self.assertIn('CPFM', signing['sentence']['key'])
 
     def test_a_phone_with_no_ecid_is_not_asked_about(self):
         seen = {}
@@ -270,6 +289,12 @@ class TheSigningAnswer(unittest.TestCase):
 
 
 class ThePanelModel(unittest.TestCase):
+    def test_a_reading_with_no_difference_gets_its_own_sentence_not_a_zero(self):
+        panel = prerestore.panel(read())
+        self.assertEqual(panel['sentence']['key'],
+                         'Файл и телефон прочитаны: строк для сравнения {n}, различий нет.')
+        self.assertEqual(panel['sentence']['fields'], {'n': 4})
+
     def test_the_panel_carries_the_sentence_the_reason_and_the_counts(self):
         panel = prerestore.panel(read(build=manifest(board_id=0x0E)))
         self.assertEqual(panel['sentence']['fields'], {'n': 4, 'd': 1})

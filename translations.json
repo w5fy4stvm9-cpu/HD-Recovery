@@ -26748,6 +26748,33 @@
       "es": "La comparación no se hizo.",
       "pt": "A comparação não foi feita.",
       "vi": "Chưa chạy so sánh."
+    },
+    "Проверка подписи не выполнена: телефон сообщает CPFM {cpfm}, бит production не установлен, запрос к Apple не отправлен.": {
+      "ru": "Проверка подписи не выполнена: телефон сообщает CPFM {cpfm}, бит production не установлен, запрос к Apple не отправлен.",
+      "en": "The signing check did not run: the phone reports CPFM {cpfm}, the production bit is not set, so no request was sent to Apple.",
+      "zh": "未执行签名检查：手机报告 CPFM {cpfm}，production 位未置位，因此未向 Apple 发送请求。",
+      "ar": "فحص التوقيع لم يُجرَ: التليفون يبلّغ CPFM {cpfm}، وبت الإنتاج غير مضبوط، فلم يُرسل طلب إلى Apple.",
+      "es": "No se hizo la comprobación de firma: el teléfono informa CPFM {cpfm}, el bit de producción no está puesto, así que no se envió ninguna petición a Apple.",
+      "pt": "A verificação de assinatura não foi feita: o telefone informa CPFM {cpfm}, o bit de produção não está definido, então nenhum pedido foi enviado à Apple.",
+      "vi": "Chưa chạy kiểm tra chữ ký: điện thoại báo CPFM {cpfm}, bit production chưa đặt, nên không gửi yêu cầu nào tới Apple."
+    },
+    "Файл и телефон прочитаны: строк для сравнения {n}, различий нет.": {
+      "ru": "Файл и телефон прочитаны: строк для сравнения {n}, различий нет.",
+      "en": "File and phone read: {n} rows to compare, and none of them differ.",
+      "zh": "已读取文件与手机：可比较 {n} 行，均无差异。",
+      "ar": "قُرئ الملف والتليفون: {n} أسطر للمقارنة، ولا اختلاف بينها.",
+      "es": "Archivo y teléfono leídos: {n} filas para comparar, y ninguna es distinta.",
+      "pt": "Arquivo e telefone lidos: {n} linhas para comparar, e nenhuma é diferente.",
+      "vi": "Đã đọc tệp và điện thoại: {n} dòng để so sánh, không dòng nào khác nhau."
+    },
+    "Подробность от проверки": {
+      "ru": "Подробность от проверки",
+      "en": "Detail from the check",
+      "zh": "检查给出的细节",
+      "ar": "تفاصيل من الفحص",
+      "es": "Detalle de la comprobación",
+      "pt": "Detalhe da verificação",
+      "vi": "Chi tiết từ kiểm tra"
     }
   }
 }

@@ -27,6 +27,7 @@ import plistlib
 from datetime import datetime, timezone
 
 import core as c
+import i18n
 import ibootenv
 import tss
 
@@ -69,6 +70,8 @@ SIGNING = {
     'no_identity': 'Проверка подписи не выполнена: в файле нет идентичности Update для этой платы.',
     'no_ecid': 'Проверка подписи не выполнена: телефон не назвал ECID.',
     'error': 'Проверка подписи не выполнена: запрос к Apple не ушёл или Apple отказала до выдачи билета.',
+    'fuse': 'Проверка подписи не выполнена: телефон сообщает CPFM {cpfm}, бит production не установлен, '
+            'запрос к Apple не отправлен.',
 }
 
 # The nonce line. The value travels as the phone printed it; the source is a word, not a
@@ -215,28 +218,46 @@ def _nonce(fields, name, size):
 
 
 def check_signing(manifest, fields, ask, timeout):
-    """Ask Apple about this build for this phone, or say why the question was not asked."""
+    """Ask Apple about this build for this phone, or say why the question was not asked.
+
+    Four outcomes, and each one has its own sentence: Apple signed it, Apple refused it, the
+    chip's production bit is not set so nothing was sent, or the request came back without an
+    answer. Apple's own words travel in `message`. A raw exception fragment travels in `detail`,
+    on its own line - never inside a translated sentence, where an English fragment would sit
+    in the middle of an Arabic one.
+    """
     apnonce, ap_record = _nonce(fields, 'NONC', 32)
     sepnonce, _sep = _nonce(fields, 'SNON', 20)
     board = str(fields.get('MODEL') or '')
     device = c.Device(int(str(fields['ECID']), 16), str(fields.get('PRODUCT') or ''), board,
                       str(fields.get('NAME') or 'iPhone'),
                       c.cpfm_value(fields.get('CPFM', '')), c.srtg_value(fields.get('SRTG', '')))
-    blank = {'state': 'not_run', 'status': None, 'message': '', 'ticket_bytes': 0,
-             'checked_at': '', 'nonce': ap_record, 'signed': False}
+    blank = {'state': 'not_run', 'why': '', 'status': None, 'message': '', 'detail': '',
+             'ticket_bytes': 0, 'checked_at': '', 'nonce': ap_record, 'signed': False}
+    if tss.fuse_kind(device.cpfm) == 'development':
+        # The same rule `tss.check` applies before it builds a request, asked here so the panel
+        # can say it in its own sentence, with the byte that produced it.
+        return {**blank, 'why': 'fuse',
+                'sentence': {'key': SIGNING['fuse'], 'fields': {'cpfm': '0x%02x' % device.cpfm}}}
     try:
         result = ask(manifest, device, timeout=timeout, apnonce=apnonce, sepnonce=sepnonce)
-    except ValueError as error:
-        # The check refused before or during the request: the message is the module's own
-        # sentence about which of the two happened, and it is shown as it came.
-        return {**blank, 'state': 'not_run', 'why': 'error', 'message': str(error)[:400]}
-    except (OSError, KeyError) as error:
-        return {**blank, 'state': 'not_run', 'why': 'error', 'message': str(error)[:400]}
-    return {'state': 'signed' if result.signed else 'unsigned',
-            'why': '', 'status': result.status, 'message': result.message or '',
-            'ticket_bytes': int(result.ticket_bytes or 0), 'checked_at': result.checked_at or '',
-            'nonce': ap_record, 'signed': bool(result.signed), 'fuse': result.fuse,
-            'version': result.version, 'build': result.build}
+    except (ValueError, OSError, KeyError) as error:
+        text = str(error)[:400]
+        # A message the catalogue knows carries its detail in a field: that fragment is what
+        # goes on the detail line. Anything else is shown whole, on that same line.
+        key, carried = i18n.key_for(text)
+        fragment = str((carried or {}).get('error') or '') if key else ''
+        return {**blank, 'why': 'error', 'detail': fragment or text,
+                'sentence': {'key': SIGNING['error'], 'fields': {}}}
+    state = 'signed' if result.signed else 'unsigned'
+    return {'state': state, 'why': '', 'status': result.status, 'message': result.message or '',
+            'detail': '', 'ticket_bytes': int(result.ticket_bytes or 0),
+            'checked_at': result.checked_at or '', 'nonce': ap_record,
+            'signed': bool(result.signed), 'fuse': result.fuse,
+            'version': result.version, 'build': result.build,
+            'sentence': {'key': SIGNING[state],
+                         'fields': {'status': result.status,
+                                    'bytes': int(result.ticket_bytes or 0)}}}
 
 
 def read(ipsw='', fields=None, mode='recovery', ask=None, timeout=20, when=None):
@@ -304,10 +325,6 @@ def read(ipsw='', fields=None, mode='recovery', ask=None, timeout=20, when=None)
                 'signing': {'state': 'not_run', 'why': why,
                             'sentence': {'key': SIGNING[why], 'fields': {}}}}
     signing = check_signing(manifest, fields, ask, timeout)
-    key = SIGNING[signing.get('why') or signing['state']]
-    signing['sentence'] = {'key': key,
-                           'fields': {'status': signing.get('status'),
-                                      'bytes': signing.get('ticket_bytes') or 0}}
     return {**reading, 'state': 'ok', 'signing': signing}
 
 
@@ -316,9 +333,14 @@ def sentence(reading):
     reading = reading or {}
     if reading.get('state') == 'ok':
         compared = [row for row in reading.get('rows') or [] if row.get('differs') is not None]
+        differ = sum(1 for row in compared if row.get('differs'))
+        # A count of zero in a slot reads like a form, and this is the state he sees whenever
+        # nothing is wrong: it gets the sentence a person would say instead.
+        if not differ:
+            return {'key': 'Файл и телефон прочитаны: строк для сравнения {n}, различий нет.',
+                    'fields': {'n': len(compared)}}
         return {'key': 'Файл и телефон прочитаны: строк для сравнения {n}, из них различных {d}.',
-                'fields': {'n': len(compared),
-                           'd': sum(1 for row in compared if row.get('differs'))}}
+                'fields': {'n': len(compared), 'd': differ}}
     if reading.get('state') == 'no_phone':
         return {'key': 'Телефон не опознан: сравнение показывает только сторону файла.',
                 'fields': {}}
