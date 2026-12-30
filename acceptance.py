@@ -22,7 +22,9 @@ BASE = Path(__file__).resolve().parent
 # 28 since the Apple diagnostics page was added.
 # 29 since the MID lookup page was added.
 # 30 since the forensic snapshot page was added.
-SECTIONS_EXPECTED = 30
+# 27 since the menu was regrouped: Firmware Center and Log check became cards on the page that
+# does the same job, and the Device Toolbox card moved onto Device. Their modules are untouched.
+SECTIONS_EXPECTED = 27
 
 
 def _hash(path):

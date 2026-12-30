@@ -25605,6 +25605,60 @@
       "es": "Restore",
       "pt": "Restore",
       "vi": "Restore"
+    },
+    "Локальные IPSW на этом компьютере": {
+      "ru": "Локальные IPSW на этом компьютере",
+      "en": "Local IPSW on this computer",
+      "zh": "本机上的 IPSW",
+      "ar": "ملفات IPSW المحلية على هذا الجهاز",
+      "es": "IPSW locales en este equipo",
+      "pt": "IPSW locais neste computador",
+      "vi": "IPSW cục bộ trên máy này"
+    },
+    "Локальных IPSW нет.": {
+      "ru": "Локальных IPSW нет.",
+      "en": "No local IPSW found.",
+      "zh": "本机没有 IPSW。",
+      "ar": "لا توجد ملفات IPSW محلية.",
+      "es": "No se encontraron IPSW locales.",
+      "pt": "Nenhum IPSW local encontrado.",
+      "vi": "Không có IPSW cục bộ."
+    },
+    "Проверка IPSW": {
+      "ru": "Проверка IPSW",
+      "en": "IPSW check",
+      "zh": "IPSW 检查",
+      "ar": "فحص IPSW",
+      "es": "Comprobación del IPSW",
+      "pt": "Verificação do IPSW",
+      "vi": "Kiểm tra IPSW"
+    },
+    "Каталог пуст: IPSW.me не вернул ни одной сборки для этой модели.": {
+      "ru": "Каталог пуст: IPSW.me не вернул ни одной сборки для этой модели.",
+      "en": "The catalogue is empty: IPSW.me returned no build for this model.",
+      "zh": "目录为空：IPSW.me 没有返回这款机型的任何版本。",
+      "ar": "الكتالوج فاضي: IPSW.me مرجّعش أي بنية للطراز ده.",
+      "es": "El catálogo está vacío: IPSW.me no devolvió ninguna compilación para este modelo.",
+      "pt": "O catálogo está vazio: o IPSW.me não devolveu nenhuma compilação para este modelo.",
+      "vi": "Danh mục trống: IPSW.me không trả về bản dựng nào cho kiểu máy này."
+    },
+    "Подпись Apple": {
+      "ru": "Подпись Apple",
+      "en": "Apple signing",
+      "zh": "Apple 签名",
+      "ar": "توقيع Apple",
+      "es": "Firma de Apple",
+      "pt": "Assinatura da Apple",
+      "vi": "Chữ ký Apple"
+    },
+    "Ответ Apple": {
+      "ru": "Ответ Apple",
+      "en": "Apple answer",
+      "zh": "Apple 的答复",
+      "ar": "رد Apple",
+      "es": "Respuesta de Apple",
+      "pt": "Resposta da Apple",
+      "vi": "Trả lời của Apple"
     }
   }
 }

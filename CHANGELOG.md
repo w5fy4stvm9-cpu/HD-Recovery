@@ -1,3 +1,25 @@
+## 1.24.4 - December 30, 2026
+
+- The menu was one flat list of thirty pages in the order they were built. It reads in six groups
+  now, in the order a job runs: connect and identify, recovery and firmware, diagnostics, data and
+  backups, the pages that change the phone, and the program's own pages last. Firmware Center and
+  Log check became cards on the page that does the same job, the Device Toolbox card moved onto
+  Device, and the three modules are untouched: docs/navigation.md says where each one's controls
+  went and how to put the page back. SysCfg and Device now carry the "changes the phone" mark they
+  were missing.
+- The firmware card answered with raw JSON: English keys, a byte count beside its own human size,
+  an empty `inventory` array printed as a result. It draws rows now, one per build, with the
+  version and the build as the headline, Apple's answer as a state, and the size from the
+  catalogue's own text. An empty list is one sentence. The JSON is still what the export writes.
+- The Boot RAM disk card read "Mode: Unknown" over a phone the row beneath it called booted:
+  `mode_name` turned the app's own name for a booted phone back into "unknown", and the row printed
+  the app's English vocabulary instead of a sentence for the window. Both fixed; a word the reader
+  cannot name keeps the word beside it.
+- The five recovery steps lit from a flag only a button press ever set, so a program reading a
+  phone through a working engine still said "not checked", and the IPSW step lit only after the
+  check it was meant to precede. The watcher now asks the engine itself, the IPSW step reads the
+  chosen file, and the step to do next carries a ring.
+
 ## 1.24.3 - December 30, 2026
 
 - The customer's wallpaper never appeared, on any phone, and nothing said why. The card read the
