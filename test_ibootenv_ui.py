@@ -39,17 +39,21 @@ def runner(reply, rc=0):
 
 
 def read(reply=GETENV, identity=IDENTITY, mode='recovery', rc=0):
-    return ibootenv.read('/engine', mode=mode, runner=runner(reply, rc), identity=identity)
+    return ibootenv.read('/engine', mode=mode, runner=runner(reply, rc), identity=identity,
+                         identity_argv=['C:/engine/deps/bin/irecovery.exe', '-q'])
 
 
 def payloads():
     """One panel per state, built by the same functions the app calls."""
     ok = read()
     document = ibootenv.document(ok, when=None)
+    # The earlier read differs in two ways: a boot-args value that changed, and an AP nonce
+    # that changed - the two things the diff strip and the nonce line report.
     earlier = ibootenv.document(read(GETENV.replace("boot-args = '-v keepsyms=1 debug=0x2014e'",
-                                                    "boot-args = '-v'")), when=None)
+                                                    "boot-args = '-v'"),
+                                     identity={**IDENTITY, 'NONC': '11223344' * 8}), when=None)
     change = ibootenv.diff(document, earlier, '20261230-073004.json')
-    panel_ok = ibootenv.panel(ok, change)
+    panel_ok = ibootenv.panel(ok, change, ibootenv.nonce_change(earlier, document, 'C:/x/20261230-073004.json'))
     panel_ok['gate'] = ibootenv.gate(document, earlier)
 
     def named_but_silent(tool, args, timeout):
@@ -136,6 +140,36 @@ class OneComponentPerState(unittest.TestCase):
         self.assertIn('auto-boot', text)
         self.assertIn('boot-breadcrumbs', text)
         self.assertIn('20261230-073004.json', text)
+
+    def test_the_commands_are_shown_as_the_engine_ran_them(self):
+        self.render('ok')
+        shown = self.page.evaluate(
+            "()=>{const el=document.querySelector('[data-env-cmd]');return el&&!el.hidden?el.textContent:''}")
+        self.assertIn('irecovery.exe -q', shown)
+        self.assertIn('-c getenv', shown)
+        self.assertEqual(len(shown.splitlines()), 2)
+
+    def test_the_identity_block_copies_its_rows_as_label_equals_value(self):
+        self.render('ok')
+        text = self.page.evaluate(
+            "()=>Array.from(document.querySelectorAll('[data-env-identity] .env-pair .env-text'))"
+            ".map(el=>el.textContent.replace(' = ','=')).join('\\n')")
+        self.assertIn('CPID=0x8030', text)
+        self.assertIn('ECID=0x0016691126F0802E', text)
+        self.assertNotIn(' = ', text)
+        self.assertFalse(self.page.evaluate(
+            "()=>document.querySelector('[data-env-copy-identity]').disabled"))
+
+    def test_a_changed_nonce_says_so_with_the_time_of_the_earlier_read(self):
+        self.render('ok')
+        line = self.page.evaluate(
+            "()=>{const el=document.querySelector('[data-env-nonce]');return el&&!el.hidden?el.innerText.replace(/\\s+/g,' ').trim():''}")
+        self.assertTrue(line, 'the nonce change line is hidden')
+        self.assertIn('2026-12-30', line)
+        self.assertNotIn('random', line.lower())
+        self.assertNotIn('RNG', line)
+        self.assertFalse(self.page.evaluate(
+            "()=>document.querySelector('[data-env-nonce-open]').hidden"))
 
     def test_the_write_lock_shows_its_four_stages_and_stays_shut(self):
         self.render('ok')

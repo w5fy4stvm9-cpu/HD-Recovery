@@ -221,6 +221,54 @@ class WhatTheReadAsksFor(unittest.TestCase):
                          'Среда не прочитана: команда не ушла в телефон.')
 
 
+class TheCommandsThatRan(unittest.TestCase):
+    def test_every_command_that_ran_is_carried_as_the_engine_built_it(self):
+        got = ibootenv.read('/engine', mode='recovery', runner=answer(GETENV), identity=IDENTITY,
+                            identity_argv=['C:\\engine\\deps\\bin\\irecovery.exe', '-q'])
+        self.assertEqual(len(got['commands']), 2)
+        self.assertEqual(got['commands'][0][-1], '-q')
+        self.assertEqual(got['commands'][1][1:], ['-c', 'getenv', '-t', str(ibootenv.DRAIN_MS)])
+
+    def test_a_read_that_never_ran_carries_no_command(self):
+        got = ibootenv.read('/engine', mode='booted', runner=answer(GETENV))
+        self.assertEqual(got['commands'], [])
+
+    def test_the_fallback_lists_the_names_it_asked_for_in_order(self):
+        def runner(tool, args, timeout):
+            if args[1] in ('getenv', 'printenv'):
+                return 0, '] getenv\n auto-boot\n boot-command\n', 'STATUS: received:yes'
+            return 0, 'fsboot\n', 'STATUS: received:yes'
+
+        got = ibootenv.read('/engine', mode='recovery', runner=runner)
+        asked = [argv[2] for argv in got['commands'] if argv[1] == '-c']
+        self.assertEqual(asked[:2], ['getenv', 'printenv'])
+        self.assertIn('getenv auto-boot', asked)
+
+
+class TheNonceChange(unittest.TestCase):
+    def doc(self, value, when='2026-12-30T07:30:04+02:00'):
+        return {'generated': {'local': when}, 'device': {'nonces': {'ap': {'value': value}}}}
+
+    def test_a_difference_is_a_fact_with_the_time_of_the_earlier_read(self):
+        change = ibootenv.nonce_change(self.doc('aa' * 32), self.doc('bb' * 32), 'x.json')
+        self.assertEqual(change['state'], 'differs')
+        self.assertEqual(change['previous_at'], '2026-12-30T07:30:04+02:00')
+        self.assertEqual(change['file'], 'x.json')
+
+    def test_the_same_value_is_not_reported_as_a_change(self):
+        change = ibootenv.nonce_change(self.doc('aa' * 32), self.doc('AA' * 32))
+        self.assertEqual(change['state'], 'same')
+
+    def test_a_first_read_has_nothing_to_compare_with(self):
+        self.assertEqual(ibootenv.nonce_change({}, self.doc('aa' * 32))['state'], 'none')
+
+    def test_the_line_never_carries_a_verdict(self):
+        change = ibootenv.nonce_change(self.doc('aa' * 32), self.doc('bb' * 32))
+        text = json.dumps(change).lower()
+        for word in ('random', 'rng', 'fail', 'healthy', 'nvram', 'good', 'bad'):
+            self.assertNotIn(word, text)
+
+
 class WhatThePanelShows(unittest.TestCase):
     def test_the_summary_pins_the_key_variables_before_the_full_table(self):
         panel = ibootenv.panel(reading())
@@ -499,7 +547,7 @@ class TheControlInTheApp(unittest.TestCase):
         payload = reading()
         with patch.object(A.c, 'attached_state', lambda root, timeout=20: ('recovery', '')), \
                 patch.object(A.x, 'recovery_details', lambda root: {'state': 'ok', 'fields': IDENTITY}), \
-                patch.object(A.ibootenv, 'read', lambda root, mode=None, runner=None, identity=None: payload), \
+                patch.object(A.ibootenv, 'read', lambda root, mode=None, runner=None, identity=None, **_: payload), \
                 patch.object(A.c, 'DATA', studio._data):
             got = studio.iboot_env()
         self.assertTrue(got['ok'])
@@ -517,7 +565,7 @@ class TheControlInTheApp(unittest.TestCase):
         for payload in (first, second):
             with patch.object(A.c, 'attached_state', lambda root, timeout=20: ('recovery', '')), \
                     patch.object(A.x, 'recovery_details', lambda root: {'state': 'ok', 'fields': IDENTITY}), \
-                    patch.object(A.ibootenv, 'read', lambda root, mode=None, runner=None, identity=None, payload=payload: payload), \
+                    patch.object(A.ibootenv, 'read', lambda root, mode=None, runner=None, identity=None, payload=payload, **_: payload), \
                     patch.object(A.c, 'DATA', studio._data):
                 studio.iboot_env()
                 # Two reads a second apart: the snapshot name carries the second, and the
@@ -537,7 +585,7 @@ class TheControlInTheApp(unittest.TestCase):
                    'method': 'none', 'variables': [], 'identity': [], 'asked': 0,
                    'drain_ms': 1500, 'unread': 0, 'said': '', 'names_source': '', 'fields': {}}
         with patch.object(A.c, 'attached_state', lambda root, timeout=20: ('booted', '')), \
-                patch.object(A.ibootenv, 'read', lambda root, mode=None, runner=None, identity=None: blocked), \
+                patch.object(A.ibootenv, 'read', lambda root, mode=None, runner=None, identity=None, **_: blocked), \
                 patch.object(A.c, 'DATA', studio._data):
             studio.iboot_env()
         # The line is stored as its catalogue key, so a language switch re-reads it; the

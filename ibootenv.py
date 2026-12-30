@@ -202,7 +202,7 @@ def group_of(name):
     return ''
 
 
-def read(root, mode=None, runner=None, identity=None):
+def read(root, mode=None, runner=None, identity=None, identity_argv=None):
     """Ask the phone for its whole environment, and report exactly what it answered.
 
     `runner` takes (tool_path, args, timeout) and returns (rc, stdout, stderr); it exists for the
@@ -215,7 +215,10 @@ def read(root, mode=None, runner=None, identity=None):
                'device': {'product': str(fields.get('PRODUCT') or ''),
                           'model': str(fields.get('MODEL') or ''),
                           'name': str(fields.get('NAME') or '')},
-               'fields': fields, 'asked': 0, 'drain_ms': DRAIN_MS, 'unread': 0, 'said': ''}
+               'fields': fields, 'asked': 0, 'drain_ms': DRAIN_MS, 'unread': 0, 'said': '',
+               # Every command that actually ran, in the order it ran, as the engine built
+               # it. The panel prints this list; it never writes a sentence that looks like it.
+               'commands': ([list(identity_argv)] if identity_argv else [])}
     if mode != 'recovery':
         # In DFU the phone runs the DFU image and answers DFU class requests, not iBoot's
         # command interpreter; in Normal there is no bootloader to ask at all.
@@ -229,6 +232,8 @@ def read(root, mode=None, runner=None, identity=None):
             return {**reading, 'state': answer['outcome'], 'command': command,
                     'reason': answer.get('reason') or ('open_failed' if answer['outcome'] == 'blocked' else 'send_failed')}
         answers.append((command, answer.get('reply') or ''))
+        if answer.get('argv'):
+            reading['commands'].append(list(answer['argv']))
         parsed = parse(answer.get('reply'), command)
         if parsed['variables']:
             return {**reading, 'state': 'ok', 'command': command, 'method': 'whole',
@@ -256,6 +261,8 @@ def read(root, mode=None, runner=None, identity=None):
     variables = []
     for name in names:
         answer = ibootconsole.run(root, 'getenv ' + name, mode=mode, runner=runner)
+        if answer.get('argv'):
+            reading['commands'].append(list(answer['argv']))
         if answer.get('outcome') != 'reply':
             continue
         if {line for line in _lines(answer.get('reply') or '')} & refused:
@@ -327,6 +334,29 @@ def sentence(reading):
     return {'key': blocked.get(reason, 'Среда не прочитана: команда не ушла в телефон.'), 'fields': {}}
 
 
+def nonce_change(earlier, current_document, file=''):
+    """What the stored snapshots prove about the AP nonce, and nothing more.
+
+    The line states one fact - the value differs from the previous reading, taken at a stated
+    time - or that there is nothing to compare with yet. It is never a verdict about the RNG or
+    about NVRAM, because a stored snapshot cannot support one.
+    """
+    current = (((current_document or {}).get('device') or {}).get('nonces') or {}).get('ap') or {}
+    earlier = earlier or {}
+    if not earlier:
+        return {'state': 'none', 'current': current.get('value') or '',
+                'previous': '', 'previous_at': '', 'file': ''}
+    previous = (((earlier.get('device') or {}).get('nonces')) or {}).get('ap') or {}
+    at = str((earlier.get('generated') or {}).get('local') or '')
+    if not previous.get('value') or not current.get('value'):
+        return {'state': 'none', 'current': current.get('value') or '',
+                'previous': previous.get('value') or '', 'previous_at': at, 'file': file}
+    same = str(previous['value']).strip().lower() == str(current['value']).strip().lower()
+    return {'state': 'same' if same else 'differs',
+            'current': current['value'], 'previous': previous['value'],
+            'previous_at': at, 'file': file}
+
+
 def method_key(reading):
     """The line that says how the values were obtained, as a catalogue key."""
     reading = reading or {}
@@ -340,7 +370,7 @@ def method_key(reading):
     return ''
 
 
-def panel(reading, change=None):
+def panel(reading, change=None, nonce_change=None):
     """The panel's own model: identity, checks, the pinned summary, then every row as printed.
 
     Rows come from the reading and nowhere else, so a variable the phone did not report has no
@@ -379,6 +409,8 @@ def panel(reading, change=None):
             # The phone's own line is shown where it is an answer: a refusal. In the empty
             # state it is a name from a list, and printing it as a sentence would mislead.
             'said': (reading.get('said') or '') if reading.get('state') == 'restricted' else '',
+            'commands': [list(argv) for argv in (reading.get('commands') or [])],
+            'nonce_change': dict(nonce_change or {}),
             'method_key': method_key(reading),
             'method_fields': {'n': int(reading.get('asked') or 0),
                               'source': reading.get('names_source') or ''}}
@@ -519,7 +551,7 @@ def document(reading, when=None, device=None):
     identity = list(reading.get('identity') or [])
     found = {row['key']: row['value'] for row in identity}
     device = dict(device or reading.get('device') or {})
-    ap, sep = nonces(reading.get('fields') or {})
+    found, checks = nonces(reading.get('fields') or {})
     variables = list(reading.get('variables') or [])
     return {
         'schema': 'iboot-report/1',
@@ -532,7 +564,7 @@ def document(reading, when=None, device=None):
                    'model': device.get('model') or '',
                    'name': device.get('name') or '',
                    'identity': identity,
-                   'nonces': {'ap': ap, 'sep': sep}},
+                   'nonces': {'ap': found['ap'], 'sep': found['sep']}},
         'environment': {'state': reading.get('state') or '',
                         'reason': reading.get('reason') or '',
                         'command': reading.get('command') or '',
@@ -545,7 +577,7 @@ def document(reading, when=None, device=None):
                         'variables': variables},
         'summary': summary(variables),
         'labels': {'sourced': labels_for(variables)},
-        'checks': sep and nonces(reading.get('fields') or {})[1],
+        'checks': checks,
         'source': {'identity': 'irecovery -q',
                    'environment': 'iboot_console -c %s' % (reading.get('command') or 'getenv'),
                    'names': reading.get('names_source') or ''},

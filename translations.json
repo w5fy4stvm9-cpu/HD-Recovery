@@ -26307,6 +26307,33 @@
       "es": "Ponga el teléfono en Recovery y pulse «Leer el entorno».",
       "pt": "Coloque o telefone no Recovery e pressione «Ler o ambiente».",
       "vi": "Đưa điện thoại vào Recovery rồi nhấn «Đọc môi trường»."
+    },
+    "Открыть прошлый снимок": {
+      "ru": "Открыть прошлый снимок",
+      "en": "Open the previous snapshot",
+      "zh": "打开上一次的快照",
+      "ar": "افتح السجل السابق",
+      "es": "Abrir la instantánea anterior",
+      "pt": "Abrir o instantâneo anterior",
+      "vi": "Mở ảnh chụp trước"
+    },
+    "NONC отличается от прошлого чтения ({when}).": {
+      "ru": "NONC отличается от прошлого чтения ({when}).",
+      "en": "NONC differs from the previous reading ({when}).",
+      "zh": "NONC 与上次读取不同（{when}）。",
+      "ar": "NONC مختلف عن القراءة اللي قبلها ({when}).",
+      "es": "NONC difiere de la lectura anterior ({when}).",
+      "pt": "O NONC difere da leitura anterior ({when}).",
+      "vi": "NONC khác lần đọc trước ({when})."
+    },
+    "Сравнивать пока не с чем: это первое чтение для этого телефона.": {
+      "ru": "Сравнивать пока не с чем: это первое чтение для этого телефона.",
+      "en": "There is nothing to compare with yet: this is the first reading for this phone.",
+      "zh": "暂无可对比的内容：这是这台手机的第一次读取。",
+      "ar": "مفيش حاجة نقارن بيها لسه: دي أول قراءة للتليفون ده.",
+      "es": "Todavía no hay con qué comparar: esta es la primera lectura de este teléfono.",
+      "pt": "Ainda não há com o que comparar: esta é a primeira leitura deste telefone.",
+      "vi": "Chưa có gì để so sánh: đây là lần đọc đầu tiên của máy này."
     }
   }
 }

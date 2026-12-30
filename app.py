@@ -1217,31 +1217,39 @@ class Studio:
             root=self._paths.get('engine') or ''
         mode,_pwnd=c.attached_state(root)
         fields={}
+        identity_argv=None
         if mode=='recovery':
             try:
-                fields=dict((x.recovery_details(root) or {}).get('fields') or {})
+                identity=x.recovery_details(root) or {}
+                fields=dict(identity.get('fields') or {})
+                identity_argv=identity.get('argv') or None
             except (ValueError,OSError,subprocess.SubprocessError) as error:
                 # The environment is still worth asking for without the identity rows: the two
                 # reads are separate, and one failing does not cancel the other.
                 self._write(str(error)[:200],'warn')
-        reading=ibootenv.read(root,mode=mode,identity=fields)
+        reading=ibootenv.read(root,mode=mode,identity=fields,identity_argv=identity_argv)
         when=datetime.now()
         document=ibootenv.document(reading,when)
         change={}
         earlier={}
+        previous_name=''
         if reading['state']=='ok':
             # A snapshot on every successful read, so the diff needs no second button: this
             # read is compared with the one before it, and the comparison names that file.
             try:
-                name,earlier=ibootenv.previous_snapshot(c.DATA,document)
-                if earlier:change=ibootenv.diff(document,earlier,name)
+                previous_name,earlier=ibootenv.previous_snapshot(c.DATA,document)
+                if earlier:change=ibootenv.diff(document,earlier,previous_name)
                 document['diff']=change
                 document['snapshot']=ibootenv.save_snapshot(c.DATA,document,when)
             except OSError as error:
                 # A folder that cannot be written is not a failed read: the panel still shows
                 # what the phone said, and the log says the snapshot is missing.
                 self._write(self._tr('Снимок среды не сохранён: {why}',why=str(error)[:200]),'warn')
-        panel=ibootenv.panel(reading,change)
+        # The AP nonce against the previous snapshot for this phone: a fact about two stored
+        # readings, with the moment of the earlier one and the file it lives in.
+        panel=ibootenv.panel(reading,change,
+                             ibootenv.nonce_change(earlier,document,
+                                                   str(Path(c.DATA)/'iboot'/ibootenv.snapshot_key(document)/previous_name) if previous_name else ''))
         # The write lock's first stage: the phone in hand must be the phone the snapshot
         # describes. The gate stays switched off in this build, so this only says whether the
         # identity would let it open.
