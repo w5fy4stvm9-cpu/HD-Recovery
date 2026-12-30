@@ -19,8 +19,8 @@ BAD = {'device': None, 'device_details': None, 'evidence': None, 'paths': None, 
        'lines': 'not-an-array', 'logs': None, 'progress': None, 'seq': None, 'result': None,
        'stage': None, 'ready': None, 'engine_ready': None, 'version': None}
 PAGES = ['dashboard', 'device', 'devicefull', 'nand', 'firmware', 'logs', 'recovery', 'ramdisk',
-         'arduino', 'purple', 'settings', 'diagnostics', 'panic', 'errors', 'logcheck', 'boot',
-         'console', 'toolbox', 'apps', 'backup', 'parts', 'center', 'history', 'updates', 'standard']
+         'arduino', 'purple', 'settings', 'diagnostics', 'panic', 'errors', 'boot',
+         'console', 'apps', 'backup', 'parts', 'history', 'updates', 'standard']
 
 
 @unittest.skipIf(sync_playwright is None, 'needs a browser')

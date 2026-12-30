@@ -25443,6 +25443,69 @@
       "es": "Archivos",
       "pt": "Arquivos",
       "vi": "Tệp"
+    },
+    "Подключение и определение": {
+      "ru": "Подключение и определение",
+      "en": "Connect and identify",
+      "zh": "连接与识别",
+      "ar": "الاتصال والتعرّف",
+      "es": "Conexión e identificación",
+      "pt": "Conexão e identificação",
+      "vi": "Kết nối và nhận diện"
+    },
+    "Восстановление и прошивка": {
+      "ru": "Восстановление и прошивка",
+      "en": "Recovery and firmware",
+      "zh": "恢复与固件",
+      "ar": "الاستعادة والبرنامج الثابت",
+      "es": "Recuperación y firmware",
+      "pt": "Recuperação e firmware",
+      "vi": "Khôi phục và firmware"
+    },
+    "Диагностика": {
+      "ru": "Диагностика",
+      "en": "Diagnostics",
+      "zh": "诊断",
+      "ar": "التشخيص",
+      "es": "Diagnóstico",
+      "pt": "Diagnóstico",
+      "vi": "Chẩn đoán"
+    },
+    "Данные и копии": {
+      "ru": "Данные и копии",
+      "en": "Data and backups",
+      "zh": "数据与备份",
+      "ar": "البيانات والنسخ الاحتياطي",
+      "es": "Datos y copias",
+      "pt": "Dados e backups",
+      "vi": "Dữ liệu và sao lưu"
+    },
+    "Дополнительно": {
+      "ru": "Дополнительно",
+      "en": "Advanced",
+      "zh": "高级",
+      "ar": "أدوات متقدمة",
+      "es": "Avanzado",
+      "pt": "Avançado",
+      "vi": "Nâng cao"
+    },
+    "Программа": {
+      "ru": "Программа",
+      "en": "App",
+      "zh": "程序",
+      "ar": "التطبيق",
+      "es": "Aplicación",
+      "pt": "Aplicativo",
+      "vi": "Ứng dụng"
+    },
+    "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.": {
+      "ru": "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.",
+      "en": "The IPSW.me catalogue for the connected phone's model. Each build says whether Apple signs it right now. The download checks the size and the checksum against the catalogue; an unsigned build cannot be installed on this phone.",
+      "zh": "目录来自 IPSW.me，按已连接手机的型号列出。每个版本都注明 Apple 现在是否为它签名。下载时按目录核对大小和校验和；未签名的版本无法安装到这台手机。",
+      "ar": "الفهرس من IPSW.me لطراز الهاتف الموصول. كل بنية مكتوب أمامها هل توقّعها Apple الآن. التنزيل يطابق الحجم والتحقّق مع الفهرس، والبنية غير الموقّعة لا يمكن تثبيتها على هذا الهاتف.",
+      "es": "El catálogo de IPSW.me para el modelo del teléfono conectado. Cada compilación indica si Apple la firma ahora. La descarga comprueba el tamaño y la suma de verificación con el catálogo; una compilación sin firma no se puede instalar en este teléfono.",
+      "pt": "O catálogo do IPSW.me para o modelo do telefone ligado. Cada compilação indica se a Apple a assina agora. O download confere o tamanho e a soma de verificação com o catálogo; uma compilação sem assinatura não pode ser instalada neste telefone.",
+      "vi": "Danh mục IPSW.me cho kiểu máy của điện thoại đang kết nối. Mỗi bản dựng ghi rõ Apple có ký hay không ở thời điểm này. Khi tải, ứng dụng đối chiếu kích thước và mã kiểm tra với danh mục; bản dựng chưa được ký không cài được lên điện thoại này."
     }
   }
 }
