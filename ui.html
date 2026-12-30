@@ -195,7 +195,7 @@ html[data-theme=light] .dtable-extra{color:var(--muted-2)}
 .iboot-cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .iboot-cmds button{font-size:12px;padding:3px 8px}
 .iboot-out{max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin-top:10px}
-.mini-ring{--p:0;width:62px;height:62px;flex:0 0 62px;border-radius:50%;background:conic-gradient(var(--green-fill-2) calc(var(--p)*1%),var(--green-deep) 0);display:grid;place-items:center;position:relative}.mini-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--surface-2)}.mini-ring span{position:relative;font-size:13px;font-weight:700}.mini-ring small{position:relative;font-size:9px;color:var(--muted);display:block;text-align:center}.power-row{display:flex;align-items:center;gap:14px}.power-lines{min-width:0;flex:1}.power-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2);padding:3px 0}.power-line b{color:var(--white);font-weight:600;text-align:end;overflow-wrap:anywhere;min-width:0}
+.mini-ring{--p:0;width:62px;height:62px;flex:0 0 62px;border-radius:50%;overflow:hidden;background:conic-gradient(var(--green-fill-2) calc(var(--p)*1%),var(--green-deep) 0);display:grid;place-items:center;position:relative}.mini-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--surface-2)}.mini-ring span{position:relative;font-size:13px;font-weight:700}.mini-ring small{position:relative;font-size:9px;color:var(--muted);display:block;text-align:center}.power-row{display:flex;align-items:center;gap:14px}.power-lines{min-width:0;flex:1}.power-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2);padding:3px 0}.power-line b{color:var(--white);font-weight:600;text-align:end;overflow-wrap:anywhere;min-width:0}
 .power-line{flex-direction:column;align-items:stretch;gap:1px}
 .power-line span{min-width:0;overflow-wrap:anywhere}
 .power-line b{flex:0 1 auto;text-align:start;min-width:0}
@@ -988,6 +988,30 @@ html[data-theme=light] .pr-rows .pr-action{color:var(--green)}
 .mh-list li{white-space:normal}
 .mh-list time{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:.75;margin-inline-end:8px}
 .mh-list .mh-pwnd{opacity:.85;unicode-bidi:isolate}
+/* The USB timeline: one row per event, the time in a fixed-width column so a list of them
+   reads as a column of times, and every identifier isolated so the bidi algorithm cannot
+   reorder a CPID against the Arabic around it. */
+.ut-wrap{max-height:280px;overflow:auto;margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.ut-list{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.55}
+.ut-list li{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;padding:5px 2px;border-bottom:1px solid var(--line)}
+.ut-list li:last-child{border-bottom:0}
+.ut-time{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink-2);flex:0 0 auto;unicode-bidi:isolate;letter-spacing:.2px}
+.ut-kind{font-weight:650}
+.ut-list li[data-kind=connect] .ut-kind{color:var(--green-2)}
+.ut-list li[data-kind=disconnect] .ut-kind{color:var(--accent-2)}
+.ut-mode{font-weight:650}
+.ut-pid,.ut-ids,.ut-read,.ut-held{unicode-bidi:isolate;color:var(--muted)}
+/* A label and its value are two boxes, not one string: in an Arabic row the label stays on the
+   right and the value on its left, which is the way the rest of the page prints a reading. */
+.ut-ids{display:inline-flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.ut-id{display:inline-flex;gap:5px;align-items:baseline;unicode-bidi:isolate}
+.ut-k{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:var(--muted-2)}
+.ut-v{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;unicode-bidi:isolate}
+/* An identifier that was not read is a sentence, not a value: it keeps the page's own font and
+   sits quieter than a CPID that is really there. */
+.ut-v.ut-missing{font-family:inherit;font-size:12px;font-style:italic;color:var(--muted-2)}
+.ut-none{font-weight:400;font-style:italic;color:var(--muted-2)}
+.ut-held{font-variant-numeric:tabular-nums}
 html[data-theme=light] .watch-line{color:var(--muted)}
 html[data-theme=light] .verdict-group{color:var(--muted)}
 html[data-theme=light] .nand-row[data-tone=idle]{border-color:rgba(var(--rgb-ink-2),.18);background:rgba(var(--rgb-surface),.66)}

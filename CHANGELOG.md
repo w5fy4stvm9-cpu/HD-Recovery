@@ -1,3 +1,12 @@
+## Unreleased
+
+- The USB timeline's rows were drawn as a numbered list with their parts run together: the
+  stylesheet was rebuilt for the theme tokens and every `.ut-` rule was lost with it, so the
+  markup and the script were right and the page was not. The rules are back in the current
+  tokens, the power card's ring is clipped to its own circle again, and a test now reads the
+  computed style of a row and of the ring, so a stylesheet that loses them fails the build
+  instead of the screen.
+
 ## 1.27.0 - December 30, 2026
 
 - New: the USB and mode timeline on the Device page. It writes down the moment a device
