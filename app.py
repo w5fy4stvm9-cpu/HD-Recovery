@@ -1088,7 +1088,11 @@ class Studio:
                         self._tools['panic']=x.panic_from_bytes(data)
                     result=info
             elif name=='backup':result=x.encrypted_backup(root,Path(path)/('HDRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
-            elif name=='inventory':result=x.firmware_inventory()
+            elif name=='inventory':
+                # Same treatment as the catalogue rows: the size is printed once, by fw_size,
+                # so a file cannot read 11.6 GB in one place and 11.6 GB in another by two
+                # different roundings.
+                result=[{**row,'size_text':fw_size(row.get('size'))} for row in x.firmware_inventory()]
             elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])
             elif name=='resume_ipsw':
                 d=c.get_device(root);e=c.analyse(c.read_log(self._paths['log']))
