@@ -28028,6 +28028,42 @@
       "es": "el código cambia de una panic a otra, o una comprobación en banco dice que la pieza está intacta",
       "pt": "o código muda de um panic para o outro, ou uma verificação em bancada diz que a peça está intacta",
       "vi": "mã thay đổi giữa các panic, hoặc kiểm tra trên bàn cho thấy linh kiện còn tốt"
+    },
+    "случай": {
+      "ru": "случай",
+      "en": "case",
+      "zh": "个案",
+      "ar": "حالة",
+      "es": "caso",
+      "pt": "caso",
+      "vi": "hồ sơ"
+    },
+    "открытых случаев": {
+      "ru": "открытых случаев",
+      "en": "open cases",
+      "zh": "未结个案",
+      "ar": "حالات مفتوحة",
+      "es": "casos abiertos",
+      "pt": "casos abertos",
+      "vi": "hồ sơ đang mở"
+    },
+    "закрытых случаев": {
+      "ru": "закрытых случаев",
+      "en": "closed cases",
+      "zh": "已结个案",
+      "ar": "حالات مقفولة",
+      "es": "casos cerrados",
+      "pt": "casos fechados",
+      "vi": "hồ sơ đã đóng"
+    },
+    "исход случая — это чтение того, что было сделано, а не доказательство причины": {
+      "ru": "исход случая — это чтение того, что было сделано, а не доказательство причины",
+      "en": "the outcome is a reading of what was done, not proof of a cause",
+      "zh": "结果是对所做处理的读数，不是原因的证明",
+      "ar": "نتيجة الحالة قراءة للي اتعمل، مش دليل على السبب",
+      "es": "el resultado es una lectura de lo que se hizo, no una prueba de la causa",
+      "pt": "o resultado é uma leitura do que foi feito, não uma prova da causa",
+      "vi": "kết quả là số đọc của việc đã làm, không phải bằng chứng về nguyên nhân"
     }
   }
 }
