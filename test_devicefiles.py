@@ -38,6 +38,7 @@ for line in sys.stdin.read().splitlines():
 '''
 
 
+@unittest.skipIf(os.name == 'nt', 'the fake engine tool is a POSIX script; Windows cannot start it')
 class DeviceFiles(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())

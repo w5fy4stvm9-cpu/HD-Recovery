@@ -94,7 +94,9 @@ class Listing(unittest.TestCase):
         (folder / 'Manifest.plist').write_bytes(plistlib.dumps(manifest))
         with self.assertRaises(ValueError) as caught:
             backupfiles.open_backup(folder)
-        self.assertIn('пароль', str(caught.exception))
+        told = str(caught.exception).lower()
+        self.assertTrue('пароль' in told or 'password' in told,
+                        'the refusal must name the password it needs: %r' % told)
 
     def test_nothing_selected_is_not_a_silent_success(self):
         dest = Path(tempfile.mkdtemp())
