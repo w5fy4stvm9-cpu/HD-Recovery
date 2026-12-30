@@ -68,6 +68,7 @@ FIELDS = (
     # every row below.
     ('mlb_serial', 'Серийный номер платы', 'board'),
     ('wifi_serial', 'Серийный номер Wi-Fi', 'board'),
+    ('battery_serial', 'Серийный номер аккумулятора', 'board'),
     ('ecid', 'ECID', 'board'),
     ('die_id', 'DieID', 'board'),
     ('udid', 'UDID', 'board'),

@@ -512,3 +512,63 @@ class ThePartSerialRows(unittest.TestCase):
         found = rows(page(parts={}))
         self.assertEqual(found['board_serial']['state'], 'refused')
         self.assertEqual(found['board_serial']['reason'], 'mg_closed')
+
+
+class TheModeGate(unittest.TestCase):
+    """A phone that is not booted: every row says the mode it needs, and none reads as a fault.
+
+    Recovery and DFU have no lockdown, so not one row of this page can be answered there. The
+    page keeps every row and its label - so the technician sees what he will get back when the
+    phone boots - and each row says it is not available in the current mode. "The phone did not
+    report this" and "the phone is not in a mode that can report it" are different sentences,
+    and only the second one is true here.
+    """
+
+    def not_booted(self, mode='recovery'):
+        return details.build(fields={}, mode=mode)
+
+    def test_every_row_keeps_its_place_and_its_label(self):
+        booted, unread = page(), self.not_booted()
+        self.assertEqual([group['id'] for group in booted['groups']],
+                         [group['id'] for group in unread['groups']])
+        self.assertEqual([[row['key'] for row in group['rows']] for group in booted['groups']],
+                         [[row['key'] for row in group['rows']] for group in unread['groups']])
+        self.assertEqual([[row['label'] for row in group['rows']] for group in booted['groups']],
+                         [[row['label'] for row in group['rows']] for group in unread['groups']])
+
+    def test_no_row_reads_as_a_missing_value_or_a_failed_read(self):
+        for group in self.not_booted('dfu')['groups']:
+            for row in group['rows']:
+                self.assertEqual(row['state'], 'refused', row['key'])
+                self.assertEqual(row['reason'], 'not_in_mode', row['key'])
+                self.assertEqual(row['value'], '', row['key'])
+
+    def test_the_sentence_is_the_mode_and_it_is_in_the_catalogue(self):
+        built = self.not_booted()
+        for group in built['groups']:
+            for row in group['rows']:
+                self.assertEqual(built['reasons'][row['reason']], details.REASONS['not_in_mode'])
+                self.assertIn(built['reasons'][row['reason']], CATALOG)
+
+    def test_nothing_is_counted_as_read(self):
+        self.assertEqual(self.not_booted()['counts']['read'], 0)
+
+    def test_the_page_does_not_ask_the_phone_at_all_when_it_is_not_booted(self):
+        import app as A
+        asked = []
+        original = A.x.device_details
+
+        def refuse(root):
+            asked.append(root)
+            raise AssertionError('the details page read the phone in a mode that cannot answer')
+
+        A.x.device_details = refuse
+        try:
+            studio = A.Studio()
+            studio._watch = {'mode': 'recovery'}
+            built = studio.details_page()
+        finally:
+            A.x.device_details = original
+        self.assertEqual(asked, [])
+        self.assertEqual({row['reason'] for group in built['groups'] for row in group['rows']},
+                         {'not_in_mode'})

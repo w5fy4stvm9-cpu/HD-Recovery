@@ -58,6 +58,11 @@ REASONS = {
     'not_checked': 'Не проверено.',
     'mg_closed': 'MobileGestalt закрыт с iOS 17.4.',
     'no_answer': 'Источник ответил без этого ключа.',
+    # The phone is not booted. Nothing on this page is answered in Recovery or DFU, so no row
+    # is a missing value and none is a failed read: each keeps its place and says the mode it
+    # needs, which is the sentence the baseband card already uses for a row it cannot measure.
+    'not_in_mode': 'Недоступно в текущем режиме: этот запрос к телефону возможен только когда '
+                   'он загружен и разблокирован.',
     'cable_error': 'Телефон не ответил на этот запрос по кабелю.',
     # Two sentences, because four identical paragraphs under one another is a card that looks
     # broken: the row a technician reads first says where the answer lives, and the rows under
@@ -272,7 +277,7 @@ def pre_intake(mdm=None, egypt=None):
 
 
 def build(fields=None, model_name='', chip='', battery=None, parts=None, udid='', nodes=None,
-          mdm=None, egypt=None):
+          mdm=None, egypt=None, mode=''):
     """The page: eight groups, every row present, each with a value or its reason.
 
     Every argument is an answer that was actually read. Nothing here invents a value: a row
@@ -586,6 +591,16 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     rows.append(_row('mdm_summary', 'Строка для клиента', summary, 'read', '',
                      translate=True, fields=summary_fields, written=True))
     group('mdm', rows)
+
+    if mode and mode != 'booted':
+        # A phone in Recovery or DFU has no lockdown to answer any of this. The page keeps every
+        # row and its label, so the technician sees the shape of what he will get back when the
+        # phone boots, and each row says the mode it needs instead of reading as a value the
+        # phone refused to give.
+        for block in out:
+            for row in block['rows']:
+                row.update({'state': 'refused', 'value': '', 'note': '', 'reason': 'not_in_mode',
+                            'fields': {'mode': mode}, 'written': False})
 
     counts = {'read': 0, 'refused': 0}
     for block in out:

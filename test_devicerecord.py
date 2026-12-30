@@ -334,8 +334,9 @@ class TestThePartSerials(RecordBase):
     """
 
     PARTS = {'mlb_serial': 'F3Y03660MK4P5577', 'wifi_serial': '62532703AD',
-             'baseband_serial': 'EE16F6C9', 'die_id': '3523153951724',
-             'udid': '00008101-000A1B2C3D4E5F6G', 'iboot': 'iBoot-7459.140.15'}
+             'battery_serial': 'F8Y0095128LM6YMA6', 'baseband_serial': 'EE16F6C9',
+             'die_id': '3523153951724', 'udid': '00008101-000A1B2C3D4E5F6G',
+             'iboot': 'iBoot-7459.140.15'}
 
     def test_the_identifiers_are_stored_with_the_read_that_produced_them(self):
         self.remember(**self.PARTS)
@@ -384,6 +385,26 @@ class TestThePartSerials(RecordBase):
         self.assertEqual(result['state'], 'same')
         self.assertEqual(result['changes'], [])
         self.assertEqual(sorted(item['field'] for item in result['added']), sorted(self.PARTS))
+
+
+class TheRecordInAnotherMode(unittest.TestCase):
+    """The record is a comparison of Normal-mode readings, and it says so when it cannot be one."""
+
+    def test_a_phone_that_is_not_booted_is_told_the_mode_instead_of_being_read(self):
+        import app as A
+        i18n.set_language('ru')
+        studio = A.Studio()
+        studio._watch = {'mode': 'dfu'}
+        result = studio.device_record_check()
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['mode'], 'dfu')
+        # The sentence is a catalogue string, so it is translated like every other one: the
+        # message is one of its languages, never a sentence written at the call site.
+        catalogue = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+        source = ('Недоступно в текущем режиме: записи сравниваются только на загруженном '
+                  'телефоне.')
+        self.assertIn(source, catalogue)
+        self.assertIn(result['error'], set(catalogue[source].values()))
 
 
 if __name__ == '__main__':

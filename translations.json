@@ -28946,6 +28946,24 @@
     "es": "Plataforma del chip",
     "pt": "Plataforma do chip",
     "vi": "Nền tảng chip"
+  },
+"Недоступно в текущем режиме: этот запрос к телефону возможен только когда он загружен и разблокирован.": {
+    "ru": "Недоступно в текущем режиме: этот запрос к телефону возможен только когда он загружен и разблокирован.",
+    "en": "Not available in the current mode: this request to the phone is possible only when it is booted and unlocked.",
+    "zh": "当前模式下不可用：只有在手机开机并解锁后才可以发出此请求。",
+    "ar": "مش متاحة في الوضع الحالي: هذا الطلب إلى الهاتف ممكن فقط عندما يكون الهاتف مُقلعًا ومفتوح القفل.",
+    "es": "No disponible en el modo actual: esta consulta al teléfono solo es posible cuando está encendido y desbloqueado.",
+    "pt": "Não disponível no modo atual: este pedido ao telefone só é possível quando ele está ligado e desbloqueado.",
+    "vi": "Không khả dụng ở chế độ hiện tại: yêu cầu này tới điện thoại chỉ thực hiện được khi máy đã khởi động và mở khoá."
+  },
+"Недоступно в текущем режиме: записи сравниваются только на загруженном телефоне.": {
+    "ru": "Недоступно в текущем режиме: записи сравниваются только на загруженном телефоне.",
+    "en": "Not available in the current mode: records are compared only on a booted phone.",
+    "zh": "当前模式下不可用：只有在手机开机时才会比较记录。",
+    "ar": "مش متاحة في الوضع الحالي: تُقارن السجلات فقط على هاتف مُقلع.",
+    "es": "No disponible en el modo actual: los registros se comparan solo con el teléfono encendido.",
+    "pt": "Não disponível no modo atual: os registos só são comparados com o telefone ligado.",
+    "vi": "Không khả dụng ở chế độ hiện tại: chỉ so sánh bản ghi khi điện thoại đã khởi động."
   }
   }
 }

@@ -2060,6 +2060,13 @@ class Studio:
         root = self._paths.get('engine') or ''
         with self._lock:
             cached = dict(self._device_details or {})
+        # The mode gate, before anything is asked of the phone: in Recovery or DFU there is no
+        # lockdown to answer a single row of this page, and asking would spawn ideviceinfo
+        # against a phone that cannot answer it. Every row keeps its place and says the mode it
+        # needs, which is a different sentence from "the phone did not report this".
+        mode = str((self._watch or {}).get('mode') or '')
+        if mode and mode != 'booted':
+            return details.build(fields={}, mode=mode)
         fields = dict(cached.get('fields') or {})
         udid = cached.get('udid') or ''
         battery = {}
@@ -4546,12 +4553,17 @@ class Studio:
             # The cellular rows are optional by hardware: a single-SIM phone has no second IMEI
             # and a phone with no SIM has no ICCID, so their absence is not a partial read.
             reportable={key:value for key,value in fields.items()
-                        if key not in ('cycles','storage_reclaimable')+tuple(x.OPTIONAL_KEYS)}
+                        if key not in ('cycles','storage_reclaimable','battery_serial')
+                        +tuple(x.OPTIONAL_KEYS)}
             filled=sum(1 for value in reportable.values() if value)
             # The battery's own counters, read here so the card shows them: the cycle count and
             # the capacity ratio are what the card called "not available in this mode" before.
             battery=battery_brief(self._paths.get('engine'))
             fields['cycles']='' if battery.get('cycle_count') is None else str(battery['cycle_count'])
+            # The battery's serial comes from the same battery read, not from the identity
+            # answer: it is the entry's own Serial string. It is carried in the fields so the
+            # record can compare it like the board's and the modem's.
+            fields['battery_serial']=battery.get('battery_serial') or ''
             card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
                   'mode':mode,'at':datetime.now().isoformat(timespec='seconds'),
                   'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip,
@@ -4612,6 +4624,13 @@ class Studio:
         with self._lock:
             if self._busy:
                 return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        # Same gate as the page: the record is a comparison of Normal-mode readings, so a phone
+        # in Recovery or DFU is told so instead of being read and found empty.
+        mode = str((self._watch or {}).get('mode') or '')
+        if mode and mode != 'booted':
+            return {'ok': False, 'mode': mode,
+                    'error': self._tr('Недоступно в текущем режиме: записи сравниваются только '
+                                      'на загруженном телефоне.')}
         root = self._paths['engine']
         try:
             details = x.device_details(root)

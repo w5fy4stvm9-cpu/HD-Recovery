@@ -20,6 +20,28 @@ class TheBatteryRead(unittest.TestCase):
         self.assertEqual(values['full_charge_capacity'], 2950)
         self.assertEqual(values['temperature'], 3012)
 
+    def test_the_chargers_own_numbers_are_read_from_its_adapter_details(self):
+        """AdapterDetails is the charger's report inside the battery entry, not the phone's."""
+        text = answer({'CycleCount': 512, 'Voltage': 4300,
+                       'AdapterDetails': {'Watts': 20, 'Current': 3000, 'Voltage': 9000,
+                                          'FamilyCode': 2147483648, 'Name': 'usb'}})
+        values = gauge.parse(text)
+        self.assertEqual(values['adapter_watts'], 20)
+        self.assertEqual(values['adapter_current_ma'], 3000)
+        self.assertEqual(values['adapter_voltage_mv'], 9000)
+        self.assertEqual(values['adapter_family'], 2147483648)
+        # The phone's own voltage is still the phone's, not the charger's.
+        self.assertEqual(values['voltage'], 4300)
+
+    def test_a_phone_on_battery_has_no_adapter_and_that_is_not_a_missing_number(self):
+        values = gauge.parse(answer({'CycleCount': 512, 'Voltage': 3900}))
+        self.assertNotIn('adapter_watts', values)
+        self.assertNotIn('adapter_voltage_mv', values)
+
+    def test_a_voltage_outside_adapter_details_is_not_the_chargers(self):
+        values = gauge.parse(answer({'Voltage': 3900, 'Watts': 20}))
+        self.assertNotIn('adapter_watts', values)
+
     def test_output_that_is_not_a_plist_is_no_answer_rather_than_a_zero(self):
         self.assertEqual(gauge.parse('ERROR: Unable to retrieve diagnostics from device.'), {})
         self.assertEqual(gauge.parse(''), {})

@@ -144,6 +144,7 @@ Read from the one global answer, so no extra call per key:
 | `die_id` | DieID | DieID | yes |
 | `mlb_serial` | MLBSerialNumber (and the lockdown cache) | Серийный номер платы | yes |
 | `wifi_serial` | WirelessBoardSerialNumber | Серийный номер Wi-Fi | yes |
+| `battery_serial` | the battery entry's `Serial` | Серийный номер аккумулятора | yes |
 | `baseband_serial` | BasebandSerialNumber | Серийный номер модема | yes |
 | `iboot` | FirmwareVersion | Версия iBoot | yes |
 | `hardware_platform` | HardwarePlatform | Платформа процессора | no, a chip family does not change |
@@ -152,10 +153,32 @@ Two sentences on the device page were wrong and are fixed with them: the board s
 value is not on the phone after MobileGestalt closed (the phone prints it itself), and the Wi-Fi
 serial said the same about a value the phone prints as `WirelessBoardSerialNumber`.
 
+The battery's serial is the one field of the four he named that is not in the identity answer:
+it comes from the battery read (`ioregentry AppleSmartBattery`, `Serial`), so it is carried into
+the same fields before the record compares them.
+
+### The mode gate
+
+Recovery and DFU have no lockdown, so not one row of this page can be answered there. The page
+keeps every row and its label and says, per row, that the request is not available in the current
+mode - the same sentence the baseband card uses for a row it cannot measure in the mode the phone
+is in. It never says a value is missing, and it never asks the phone: `details_page` returns the
+mode page before `ideviceinfo` is spawned. The record does the same: a comparison is a comparison
+of Normal-mode readings, so a phone in DFU is told the mode instead of being read and found
+empty.
+
+### The charger's numbers
+
+`AdapterDetails` lives inside the battery entry while a charger is connected. `gauge.parse` now
+reads `Watts`, `Current`, `Voltage` and `FamilyCode` from that dictionary only - a `Voltage` at
+the entry's top level is the phone's, not the charger's - and `power.brief` carries them as
+`adapter`, with `present: False` when the phone is on battery. That is a state, not a missing
+number. The charging card's two extra lines are not drawn yet: that is a `ui.html` change, and
+this sandbox has no browser to verify a page with, so it is left for a pass that can run the UI
+tests.
+
 Still not read, with the reason:
 
-* `AdapterDetails` - the charger's own report, which belongs to the charging card and not to the
-  phone's identity, and which is absent whenever no charger is connected;
 * `FusingStatus`, `DeviceColor`, `BrickState`, `TimeIntervalSince1970`, the baseband hashes - real
   keys, none of which a repair bench compares against a second visit;
 * `EthernetAddress` - the Wi-Fi address plus one;
