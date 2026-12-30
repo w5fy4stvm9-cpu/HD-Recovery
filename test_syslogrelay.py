@@ -230,3 +230,51 @@ class States(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TheKernelLines(unittest.TestCase):
+    """The filtered view beside the whole log, fed from the same stream in the same order."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        (root / 'deps' / 'bin').mkdir(parents=True)
+        (root / 'deps' / 'bin' / s.TOOL).write_text('x', encoding='utf-8')
+        self.process = FakeProcess()
+        self.relay = make_relay(root, self.process)
+
+    def tearDown(self):
+        self.relay.stop()
+        self.tmp.cleanup()
+
+    def test_a_driver_line_reaches_the_filtered_view_and_a_userland_line_does_not(self):
+        self.relay.start()
+        self.process.stdout.write_line('Dec 30 12:40:11.221 iPhone kernel[0] <Notice>: AppleANS2::read 4096 bytes')
+        self.process.stdout.write_line('Dec 30 12:40:11.300 iPhone SpringBoard(SpringBoard)[52] <Notice>: assertion created')
+        wait_for(lambda: self.relay.snapshot()['count'] == 2)
+        wait_for(lambda: self.relay.snapshot()['bus']['dropped'] == 1)
+        bus = self.relay.snapshot()['bus']
+        self.assertEqual(bus['kept'], 1)
+        self.assertEqual(bus['dropped'], 1)
+        self.assertEqual(bus['lines'][0]['driver'], 'AppleANS2')
+        self.assertIn('AppleANS2::read 4096 bytes', bus['lines'][0]['text'])
+
+    def test_the_whole_log_is_still_there_beside_it(self):
+        self.relay.start()
+        self.process.stdout.write_line('Dec 30 12:40:11.300 iPhone SpringBoard(SpringBoard)[52] <Notice>: assertion created')
+        wait_for(lambda: self.relay.snapshot()['count'] == 1)
+        snapshot = self.relay.snapshot()
+        self.assertEqual(len(snapshot['lines']), 1)
+        self.assertEqual(snapshot['bus']['kept'], 0)
+
+    def test_a_new_run_starts_both_counts_again(self):
+        self.relay.start()
+        self.process.stdout.write_line('Dec 30 12:40:11.221 iPhone kernel[0] <Notice>: AppleSPU::tick')
+        wait_for(lambda: self.relay.snapshot()['bus']['kept'] == 1)
+        self.relay.stop()
+        wait_for(lambda: not self.relay.running())
+        self.process2 = FakeProcess()
+        self.relay._popen = lambda *a, **k: self.process2
+        self.relay.start()
+        self.assertEqual(self.relay.snapshot()['bus'], {'lines': [], 'kept': 0, 'dropped': 0,
+                                                       'showing': 0})
