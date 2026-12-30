@@ -37,11 +37,21 @@ REASONS = (
     'device-absent', 'multiple-devices', 'device-locked', 'untrusted', 'wrong-mode',
     'tool-missing', 'tool-failed', 'key-not-returned', 'disconnected', 'timeout',
     'refused', 'not-in-this-stage', 'out-of-scope',
+    # Stage two: the five things that can be wrong with a backup, and the two things that can
+    # be wrong with one file inside it.
+    'backup-not-found', 'backup-unreadable', 'backup-incomplete', 'backup-newer-version',
+    'backup-encrypted-no-password', 'backup-wrong-password', 'backup-manifest-mismatch',
+    'file-absent', 'file-unreadable', 'file-too-large',
+    'not-in-this-run',
 )
 
 # The sections a stage-one snapshot always reports on, in the order the report prints them.
 # A section that was not read still appears: it is a result, not a gap in the document.
 SECTIONS = ('device', 'pairing', 'applications', 'storage', 'battery')
+# Stage two's section is ordered after the device's, and a snapshot that never asked for a
+# backup does not create it: a section that exists says something, and "not asked for" would
+# otherwise have to be invented for every device-only run.
+ALL_SECTIONS = SECTIONS + ('backup',)
 
 # What this tool never collects, whatever the device would answer. Stated in the report so a
 # reader cannot read an absence as a negative finding.
@@ -183,7 +193,7 @@ class EvidenceSet:
 
     def order(self):
         """Sections in the fixed order, with anything unexpected after them in arrival order."""
-        known = {key: index for index, key in enumerate(SECTIONS)}
+        known = {key: index for index, key in enumerate(ALL_SECTIONS)}
         return sorted(self.sections, key=lambda s: (known.get(s.key, len(known)),))
 
     def add_artifact(self, artifact):

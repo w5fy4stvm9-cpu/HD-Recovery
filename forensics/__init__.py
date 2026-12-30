@@ -30,6 +30,7 @@ Stage two (an existing backup) and stage three (a timeline) have their interface
 import json
 from pathlib import Path
 
+import forensics.backup as backup
 import forensics.collect as collect
 import forensics.manifest as manifest
 import forensics.model as model
@@ -44,6 +45,9 @@ EvidenceSet = model.EvidenceSet
 Section = model.Section
 Field = model.Field
 Artifact = model.Artifact
+BackupRequest = backup.BackupRequest
+BackupEvidence = backup.BackupEvidence
+read_backup = backup.read_backup
 OWNERSHIP_STATEMENT = policy.OWNERSHIP_STATEMENT
 confirm_ownership = policy.confirm_ownership
 require_ownership = policy.require_ownership
@@ -51,16 +55,55 @@ PolicyError = policy.PolicyError
 ConsentError = policy.ConsentError
 
 
-def snapshot(root, folder, operator, language='en', runner=None, timeout=45):
+def snapshot(root, folder, operator, language='en', runner=None, timeout=45, backup_request=None):
     """Collect, hash and report in one call, and return where each file went.
 
     The order is the order of trust: the reads, then the manifest of what they wrote, then the
     document that carries that manifest and its hash. The document is written last because it
     embeds the manifest, and the manifest is written before it because it lists the artefacts
     and not the document.
+
+    `backup_request` adds stage two to the same document: the backup's files are pulled into the
+    same evidence folder and hashed into the same manifest, so one report carries the device and
+    the backup together. A backup that cannot be read is a section with its reason, never a
+    reason the snapshot fails.
     """
     folder = Path(folder)
     evidence = collect.collect_snapshot(root, folder, operator, runner=runner, timeout=timeout)
+    if backup_request is not None:
+        try:
+            backup.read_backup(backup_request, operator, folder, evidence)
+        except Exception as error:  # noqa: BLE001 - a refused backup is a section, not a crash
+            section = evidence.section('backup')
+            section.state, section.reason = model.NOT_COLLECTED, 'backup-unreadable'
+            section.notes.append(str(error)[:300])
+            evidence.mark_partial('backup-unreadable', str(error)[:300])
+    return _finish(evidence, folder, language)
+
+
+def snapshot_backup(request, folder, operator, language='en'):
+    """Stage two on its own: one backup, its files, and the same manifest and report.
+
+    A run that reads a backup has no device section to fill, and the sections stage one would
+    have filled say so by name rather than sitting there as unread blanks.
+    """
+    policy.require_ownership(operator)
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    evidence = model.EvidenceSet(operator=operator, started_at=model.now(),
+                                 tool=collect.tool_info(), folder=str(folder))
+    evidence.sections = [model.Section(key=key, title=key) for key in model.ALL_SECTIONS]
+    for key in model.SECTIONS:
+        if key != 'backup':
+            section = evidence.section(key)
+            section.state, section.reason = model.NOT_COLLECTED, 'not-in-this-run'
+    backup.read_backup(request, operator, folder, evidence)
+    evidence.finished_at = model.now()
+    return _finish(evidence, folder, language)
+
+
+def _finish(evidence, folder, language):
+    """The manifest, then the document that carries it. The order the hashes depend on."""
     manifest_path, manifest_sha, manifest_size = manifest.write(evidence, folder)
     manifest_text = Path(manifest_path).read_text(encoding='utf-8')
     report_path, report_sha, report_size = report.write(

@@ -29,7 +29,7 @@ import forensics.model as model
 TEXT = {
     'en': {
         'title': 'Forensic evidence snapshot',
-        'subtitle': 'HD Recovery · read-only collection from a connected device',
+        'subtitle': 'HD Recovery · read-only collection from a device or a local backup',
         'case': 'Case reference',
         'operator': 'Operator',
         'organisation': 'Organisation',
@@ -80,13 +80,16 @@ TEXT = {
         'notes': 'Notes',
         'scope_intro': 'This snapshot is a read of the device as it was at the moment of collection. '
                        'It is not a backup and it does not extract content.',
+        'scope_intro_backup': 'This snapshot reads the device and the backup as they were at the '
+                              'moment of collection. The files listed under the backup are copies '
+                              'of what it held, hashed as they were read.',
         'footer': 'HD Recovery · forensic evidence snapshot · format {format}',
         'page': 'Page',
         'of': 'of',
     },
     'ar': {
         'title': 'لقطة أدلة فنية',
-        'subtitle': 'HD Recovery · قراءة فقط من جهاز متصل',
+        'subtitle': 'HD Recovery · قراءة فقط من جهاز أو نسخة احتياطية محلية',
         'case': 'رقم القضية',
         'operator': 'الفني',
         'organisation': 'الجهة',
@@ -135,6 +138,8 @@ TEXT = {
         'manifest_json': 'ملف الحصر كما كُتب',
         'notes': 'ملاحظات',
         'scope_intro': 'هذه اللقطة قراءة للجهاز في لحظة الجمع. ليست نسخة احتياطية ولا تستخرج محتوى.',
+        'scope_intro_backup': 'هذه اللقطة تقرأ الجهاز والنسخة الاحتياطية كما كانا في لحظة الجمع. '
+                              'الملفات المذكورة تحت النسخة هي صور لما كانت تحمله، ببصماتها كما قُرئت.',
         'footer': 'HD Recovery · لقطة أدلة فنية · إصدار {format}',
         'page': 'صفحة',
         'of': 'من',
@@ -157,6 +162,17 @@ REASONS = {
         'refused': 'the device refused the read',
         'not-in-this-stage': 'not built yet: this belongs to a later stage of the module',
         'out-of-scope': 'outside what this tool collects',
+        'backup-not-found': 'no local backup in that folder',
+        'backup-unreadable': 'the backup could not be read',
+        'backup-incomplete': 'the backup was never finished: copy it again before reading it',
+        'backup-newer-version': 'the backup comes from a newer iOS than this build knows',
+        'backup-encrypted-no-password': 'the backup is encrypted and no password was given',
+        'backup-wrong-password': 'the password did not unlock the backup',
+        'backup-manifest-mismatch': 'the index lists files that are not in the folder',
+        'file-absent': 'the index lists this file and it is not in the folder',
+        'file-unreadable': 'the file could not be decrypted or read',
+        'file-too-large': 'the file is larger than this stage reads in one piece',
+        'not-in-this-run': 'this run read a backup, not a device',
     },
     'ar': {
         'device-absent': 'لا يوجد جهاز استجاب على USB',
@@ -172,6 +188,17 @@ REASONS = {
         'refused': 'الجهاز رفض القراءة',
         'not-in-this-stage': 'غير مبني بعد: هذا يخص مرحلة لاحقة من الموديول',
         'out-of-scope': 'خارج ما تجمعه هذه الأداة',
+        'backup-not-found': 'لا توجد نسخة احتياطية محلية في هذا المجلد',
+        'backup-unreadable': 'لم نتمكن من قراءة النسخة الاحتياطية',
+        'backup-incomplete': 'النسخة الاحتياطية لم تكتمل: انسخها مرة أخرى قبل قراءتها',
+        'backup-newer-version': 'النسخة من إصدار iOS أحدث من اللي يعرفه هذا البناء',
+        'backup-encrypted-no-password': 'النسخة مشفّرة ولم تُعطَ كلمة سر',
+        'backup-wrong-password': 'كلمة السر لم تفتح النسخة',
+        'backup-manifest-mismatch': 'الفهرس يذكر ملفات غير موجودة في المجلد',
+        'file-absent': 'الفهرس يذكر هذا الملف وهو غير موجود في المجلد',
+        'file-unreadable': 'لم نتمكن من فك تشفير الملف أو قراءته',
+        'file-too-large': 'حجم الملف أكبر مما تقرأه هذه المرحلة مرة واحدة',
+        'not-in-this-run': 'هذه الجولة قرأت نسخة احتياطية، لا جهازاً',
     },
 }
 
@@ -211,6 +238,17 @@ LABELS = {
         'battery.capacity_ratio': 'Full charge / design capacity',
         'battery.temperature': 'Temperature (raw)',
         'battery.serial': 'Battery serial',
+        'backup.folder': 'Backup folder',
+        'backup.device': 'Device the backup came from',
+        'backup.last_backup': 'Backup written',
+        'backup.encrypted': 'Encrypted',
+        'backup.snapshot_state': 'Backup state (Status.plist)',
+        'backup.listed': 'Files listed in the index',
+        'backup.extracted': 'Files pulled out',
+        'backup.domain': 'Domain',
+        'backup.path': 'Path in the backup',
+        'backup.bytes': 'Bytes',
+        'backup.sha256': 'SHA-256',
     },
     'ar': {
         'device.model': 'معرّف الطراز (ProductType)',
@@ -246,16 +284,27 @@ LABELS = {
         'battery.capacity_ratio': 'السعة الكاملة / التصميمية',
         'battery.temperature': 'درجة الحرارة (رقم خام)',
         'battery.serial': 'سيريال البطارية',
+        'backup.folder': 'مجلد النسخة الاحتياطية',
+        'backup.device': 'الجهاز اللي جت منه النسخة',
+        'backup.last_backup': 'وقت كتابة النسخة',
+        'backup.encrypted': 'مشفّرة',
+        'backup.snapshot_state': 'حالة النسخة (Status.plist)',
+        'backup.listed': 'ملفات مذكورة في الفهرس',
+        'backup.extracted': 'ملفات مسحوبة',
+        'backup.domain': 'النطاق',
+        'backup.path': 'المسار في النسخة',
+        'backup.bytes': 'الحجم',
+        'backup.sha256': 'SHA-256',
     },
 }
 
 SECTIONS = {
     'en': {'device': 'Device identity', 'pairing': 'Pairing state',
            'applications': 'Installed applications', 'storage': 'Storage',
-           'battery': 'Battery and charging'},
+           'battery': 'Battery and charging', 'backup': 'Local backup'},
     'ar': {'device': 'هوية الجهاز', 'pairing': 'حالة الاقتران',
            'applications': 'التطبيقات المثبتة', 'storage': 'التخزين',
-           'battery': 'البطارية والشحن'},
+           'battery': 'البطارية والشحن', 'backup': 'نسخة احتياطية محلية'},
 }
 
 OUT_OF_SCOPE = {
@@ -468,6 +517,23 @@ def _apps_table(section, language):
     return ''.join(out)
 
 
+def _backup_table(section, language):
+    """The pulled files. A row with no hash carries its reason, translated, not a bare code."""
+    table = section.table
+    out = ['<table><tr><th style="width:16%%">%s</th><th>%s</th><th style="width:11%%">%s</th>'
+           '<th style="width:30%%">%s</th></tr>'
+           % (_e(_label(language, 'backup.domain')), _e(_label(language, 'backup.path')),
+              _e(_label(language, 'backup.bytes')), _e(_label(language, 'backup.sha256')))]
+    for row in table.rows:
+        last = row[3] if len(row) > 3 else ''
+        cell = ('<span class="mono">%s</span>' % _e(last) if len(str(last)) == 64
+                else '<span class="missing">%s</span>' % _e(_reason(language, str(last))))
+        out.append('<tr><td class="mono">%s</td><td class="mono">%s</td><td class="mono">%s</td>'
+                   '<td>%s</td></tr>' % (_e(row[0]), _e(row[1]), _e(row[2]), cell))
+    out.append('</table>')
+    return ''.join(out)
+
+
 def _section_block(section, language):
     out = ['<h2>%s %s</h2>' % (_e(_section_title(language, section.key)),
                                _pill(language, section.state))]
@@ -478,6 +544,8 @@ def _section_block(section, language):
         out.append(_fields_table(section, language))
     if section.key == 'applications':
         out.append(_apps_table(section, language))
+    if section.key == 'backup' and section.table is not None and section.table.rows:
+        out.append(_backup_table(section, language))
     for note in section.notes:
         out.append('<p class="note">%s</p>' % _e(note))
     return ''.join(out)
@@ -528,7 +596,10 @@ def document(evidence, language='en', manifest=None, manifest_sha='', manifest_t
                         _bdi(evidence.operator.statement, 'auto')))
     for section in evidence.order():
         parts.append(_section_block(section, language))
-    parts.append('<div class="scope">%s</div>' % _e(_t(language, 'scope_intro')))
+    has_backup = any(section.key == 'backup' and section.state == model.COLLECTED
+                     for section in evidence.sections)
+    parts.append('<div class="scope">%s</div>'
+                 % _e(_t(language, 'scope_intro_backup' if has_backup else 'scope_intro')))
     parts.append(_artifacts_block(evidence, language, manifest_sha))
     if manifest_text:
         parts.append('<h2>%s</h2><pre>%s</pre>' % (_e(_t(language, 'manifest_json')),

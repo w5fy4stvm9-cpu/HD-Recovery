@@ -243,11 +243,15 @@ class TestPackagePromises(unittest.TestCase):
 
 class TestStages(unittest.TestCase):
 
-    def test_stage_two_is_an_interface_and_says_so(self):
+    def test_stage_two_reads_through_the_same_gate_as_stage_one(self):
+        # Stage two is built now; what still has to hold is that it cannot run without the
+        # ownership confirmation and that its request shape is the one the stub promised.
         self.assertEqual(backup.STAGE, 2)
-        with self.assertRaises(backup.StageNotBuilt):
-            backup.open_backup(backup.BackupRequest(path='C:/backup'))
-        self.assertTrue(backup.BackupRequest(path='x').files == ())
+        self.assertTrue(callable(backup.read_backup))
+        with self.assertRaises(policy.ConsentError):
+            backup.read_backup(backup.BackupRequest(path='C:/backup'),
+                               model.Operator(name='Hamedo'))
+        self.assertEqual(backup.BackupRequest(path='x').files, ())
 
     def test_stage_three_is_an_interface_and_says_so(self):
         self.assertEqual(timeline.STAGE, 3)
