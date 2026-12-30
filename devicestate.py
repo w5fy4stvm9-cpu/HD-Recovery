@@ -34,7 +34,10 @@ LABELS = {
     'mode-raw': 'Слово режима от загрузчика',
     'pwned': 'Объявлен pwned',
     'pwned-yes': 'Да, устройство объявило: {marker}',
-    'pwned-no': 'Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.',
+    # A value cell carries a state, not a sentence: the sentence belongs under the table, where
+    # it can be read once instead of sizing the column it sits in.
+    'pwned-no': 'Молчит',
+    'pwned-note': 'Устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.',
     'serial': 'Серийный номер',
     'pid': 'USB PID',
     'cpid': 'CPID',
@@ -99,7 +102,7 @@ def from_reading(mode_word, pwned_marker='', fields=None, pid=None):
         'fields': {key: fields.get(key, '') for key in FIELDS},
     }
     if not out['pwned_marker']:
-        out['pwned_note'] = LABELS['pwned-no']
+        out['pwned_note'] = LABELS['pwned-note']
     return out
 
 

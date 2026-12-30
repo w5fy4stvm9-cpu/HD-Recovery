@@ -4510,8 +4510,15 @@ class Studio:
             if booted.get('ecid') and str(booted.get('serial') or '')==str(state.get('serial') or ''):
                 state['booted_ecid']=str(booted.get('ecid'))
                 state['booted_ecid_source']='ideviceinfo'
+        # The identifier is in the payload, so the model name beside it is a lookup, not a
+        # reading: the same table the header uses, asked here so the row cannot say unknown over
+        # an identifier the card has already printed.
+        product = str((details.get('fields') or {}).get('PRODUCT') or details.get('product') or '')
+        if not state.get('product'):
+            state['product'] = devicenames.marketing_name(product) or product
         return {'capabilities': ramdisk.capabilities(), 'state': state,
-                'rows': devicestate.rows(state), 'section': ramdisk.section(state)}
+                'rows': devicestate.rows(state), 'section': ramdisk.section(state),
+                'note': str(state.get('pwned_note') or '')}
 
     def ramdisk_extract(self):
         """Take the restore image out of the IPSW the technician chose on the firmware page."""
