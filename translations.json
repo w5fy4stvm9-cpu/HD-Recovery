@@ -28001,6 +28001,33 @@
       "es": "Hace falta un teléfono conectado: un informe pertenece al teléfono que lo escribió.",
       "pt": "É preciso um telefone ligado: um relatório pertence ao telefone que o escreveu.",
       "vi": "Cần kết nối điện thoại: báo cáo thuộc về máy đã ghi ra nó."
+    },
+    "Похоже, паника указывает на {target} — это версия, а не результат": {
+      "ru": "Похоже, паника указывает на {target} — это версия, а не результат",
+      "en": "The panic seems to point at {target} — that is a hypothesis, not a result",
+      "zh": "这次内核恐慌似乎指向 {target} —— 这是推测，不是结论",
+      "ar": "يبدو أن البانيك بيشاور على {target} — ده احتمال، مش نتيجة",
+      "es": "La panic parece apuntar a {target}: es una hipótesis, no un resultado",
+      "pt": "O panic parece apontar para {target}: é uma hipótese, não um resultado",
+      "vi": "Panic có vẻ chỉ vào {target} — đây là giả thuyết, không phải kết quả"
+    },
+    "тот же код в другой панике этого же телефона": {
+      "ru": "тот же код в другой панике этого же телефона",
+      "en": "the same code in another panic from this same phone",
+      "zh": "同一台手机的另一份恐慌日志中出现相同代码",
+      "ar": "نفس الكود في بانيك تاني لنفس التليفون",
+      "es": "el mismo código en otra panic de este mismo teléfono",
+      "pt": "o mesmo código noutro panic deste mesmo telefone",
+      "vi": "cùng mã trong một panic khác của chính máy này"
+    },
+    "код меняется от паники к панике, или проверка на стенде говорит, что деталь цела": {
+      "ru": "код меняется от паники к панике, или проверка на стенде говорит, что деталь цела",
+      "en": "the code changes from one panic to the next, or a bench check says the part is intact",
+      "zh": "代码在每次恐慌中都不一样，或台架检查说该部件完好",
+      "ar": "الكود بيتغير من بانيك للتاني، أو الفحص على البنش قال إن الجزء سليم",
+      "es": "el código cambia de una panic a otra, o una comprobación en banco dice que la pieza está intacta",
+      "pt": "o código muda de um panic para o outro, ou uma verificação em bancada diz que a peça está intacta",
+      "vi": "mã thay đổi giữa các panic, hoặc kiểm tra trên bàn cho thấy linh kiện còn tốt"
     }
   }
 }
