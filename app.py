@@ -742,6 +742,15 @@ class Studio:
         with self._lock:self._paths['ipsw']=str(p)
         self._fw_say('main',key='IPSW скачана, размер и контрольная сумма проверены.',level='ok')
         self._write(self._tr('IPSW скачана, размер и контрольная сумма проверены.'),'ok')
+    def _say_route(self):
+        """One line when the catalogue had to go round the proxy this machine names.
+
+        A proxy that the browser uses and urllib cannot resolve is a fact about the
+        machine, not about the build, and the technician is the one who can change it.
+        """
+        if c.LAST_ROUTE=='direct':
+            self._write(self._tr('Каталог прочитан без прокси: системный прокси не разрешил имя хоста.'),'warn')
+
     def _fw_say(self,slot,key=None,level='warn',text=None,**fields):
         """One line under the button that produced it.
 
@@ -804,6 +813,7 @@ class Studio:
             try:
                 product=self._fw_model(root)
                 rows=x.catalog(product)
+                self._say_route()
             except (ValueError,OSError,subprocess.SubprocessError) as error:
                 self._fw_say('pick',text=str(error)[:300],level='warn');raise
             with self._lock:
@@ -840,7 +850,9 @@ class Studio:
             prompt='Скачать iOS {version} ({build}) для модели {model}? Файл занимает {size}.'
             if not self._window.create_confirmation_dialog('HD Recovery',self._tr(prompt,version=str(row.get('version','')),build=row['build'],model=product,size=fw_size(row.get('size')))):return {'ok':False}
         def task():
-            try:path=c.download_build(product,row['build'],lambda text:self._fw_progress('pick',text),signed_only=False)
+            try:
+                path=c.download_build(product,row['build'],lambda text:self._fw_progress('pick',text),signed_only=False)
+                self._say_route()
             except ValueError as error:
                 self._fw_say('pick',text=str(error)[:300],level='warn');raise
             except (OSError,subprocess.SubprocessError) as error:
@@ -875,7 +887,8 @@ class Studio:
             except (OSError,ValueError):pass
         # Never choose silently among distinct historical attempts; identical copies are OK.
         if not self._paths['log']:
-            c.require(candidates,self._tr('Нет журнала с подтверждённым ECID. Выберите оригинальный лог Apple.'))
+            roots=[p for p in c.candidate_roots(self._extra) if p.is_dir()] or list(c.candidate_roots(self._extra))[:2]
+            c.require(candidates,self._tr('Нет журнала с подтверждённым ECID. Выберите оригинальный лог Apple или положите его в одну из папок: {folders}.',folders=' · '.join(str(p) for p in roots[:3])))
             c.require(len({c.sha(r['path']) for r,e in candidates})==1,self._tr('Найдено несколько попыток этого телефона. Выберите именно последнюю в разделе «Журналы».'))
             r,e=candidates[0];c.require(e.kind=='confirmed' and e.update,self._tr('Журнал не подтверждает подходящую ошибку Update.'))
             with self._lock:self._paths['log']=r['path']
@@ -3851,10 +3864,16 @@ class Studio:
         else:
             try:
                 mode, pwnd = c.attached_state(root, self.WATCH_PROBE_TIMEOUT)
-                fields = {}
+                details = {}
                 if mode in ('recovery', 'wtf', 'dfu', 'portdfu'):
-                    fields = (x.recovery_details(root) or {}).get('fields') or {}
-                state = devicestate.from_reading(mode, pwnd, fields)
+                    details = x.recovery_details(root) or {}
+                if details.get('state') == 'failed':
+                    # A read that failed is not a phone that said nothing. Dropping the
+                    # reason left eight rows of "unknown" over a fault the card could name.
+                    state = devicestate.read('', error=str(details.get('message') or '')[:300])
+                else:
+                    state = devicestate.from_reading(mode, pwnd, details.get('fields') or {},
+                                                     pid=details.get('pid') or x.usb_pid())
             except Exception as error:  # noqa: BLE001 - the card names the fault
                 state = devicestate.read('', error=str(error)[:300])
         return {'capabilities': ramdisk.capabilities(), 'state': state,

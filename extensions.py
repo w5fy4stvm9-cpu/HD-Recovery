@@ -531,8 +531,12 @@ RECOVERY_KEYS = ('CPID', 'CPRV', 'BDID', 'ECID', 'CPFM', 'SCEP', 'IBFL', 'SRTG',
 
 def recovery_fields(output):
     """The key: value lines irecovery -q prints, uppercase keys only."""
+    # The line end is not anchored. irecovery on Windows prints \r\n, and a `$` that has
+    # to sit in front of the \n cannot match in front of the \r: a phone in Recovery
+    # answered with every field blank while the same binary, read by the parser that does
+    # not anchor, named the phone. A field the phone did not print is still absent.
     return {key: value.strip() for key, value in
-            re.findall(r'(?m)^([A-Z]+):[ \t]*([^\r\n]*)$', output or '')}
+            re.findall(r'(?m)^([A-Z]+):[ \t]*([^\r\n]*)', output or '')}
 
 
 def recovery_details(root):
@@ -578,6 +582,25 @@ def device_info(root):
                     'cpfm':fields.get('CPFM','').strip(),'fuse':c.tss.fuse_kind(cpfm),'srtg':c.srtg_value(fields.get('SRTG',''))}
     except (ValueError,OSError,subprocess.SubprocessError):pass
     return normal_info(root)
+
+def usb_pid():
+    """The USB product id Windows reports for the attached Apple device, or ''.
+
+    Read from the same PnP tree `usb_check` walks, because in Recovery and in DFU the phone
+    is present as a USB device whose id names the mode. It is read and never derived from
+    the chip or the mode: a table of mode-to-PID would answer for a phone that is not on the
+    cable. '' means nothing was read, and the card says unknown rather than a number.
+    """
+    cmd=("Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match 'VID_05AC' } | "
+         "ForEach-Object { if ($_.InstanceId -match 'PID_([0-9A-Fa-f]{4})') { $matches[1].ToUpper() } } | "
+         "Select-Object -First 1")
+    try:
+        rc,out=c.command(['powershell.exe','-NoProfile','-NonInteractive','-Command',cmd],timeout=20)
+    except (OSError,ValueError):
+        return ''
+    found=(out or '').strip().splitlines()
+    return found[0].strip() if rc==0 and found and re.fullmatch(r'[0-9A-Fa-f]{4}',found[0].strip()) else ''
+
 
 def usb_check():
     c.require(os.name=='nt',t('Только Windows.'))

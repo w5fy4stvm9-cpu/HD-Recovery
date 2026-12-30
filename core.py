@@ -1,11 +1,11 @@
 """HD Recovery — local Windows workflow; no erase or automatic retries."""
 from pathlib import Path
-import os, re, subprocess, zipfile, plistlib, json, urllib.request, hashlib, shutil, time, base64
+import os, re, subprocess, zipfile, plistlib, json, urllib.request, urllib.parse, hashlib, shutil, time, base64
 from dataclasses import dataclass
 import tss
 from i18n import t, said
 
-VERSION='1.24.1'
+VERSION='1.24.2'
 # The one place the official release repository is written down. Everything that builds a
 # release URL or checks a checksum file reads it from here, so a second copy cannot drift.
 OFFICIAL_REPO='w5fy4stvm9-cpu/HD-Recovery'
@@ -497,10 +497,56 @@ def get_device(root):
 def get_fingerprint(p):
     s=Path(p).stat(); return (s.st_size,s.st_mtime_ns)
 
+# Which way the last catalogue read went: 'system' through the proxy Windows names, or
+# 'direct' with the proxies switched off. The page says so when it had to go direct,
+# because that is a fact about this machine and not about the build.
+LAST_ROUTE=''
+
+
+def _resolution_fault(error):
+    """True when the name itself never resolved: the fault a proxy or a VPN leaves behind.
+
+    A proxy that urllib picks up and cannot use answers getaddrinfo failed on a machine
+    whose browser is online, so the same URL is worth one more try without it.
+    """
+    text=str(error).lower()
+    return ('getaddrinfo' in text or 'name or service not known' in text or '11001' in text
+            or 'name resolution' in text or 'temporary failure' in text)
+
+
+def open_url(url,headers=None,timeout=18,data=None,opener=None):
+    """(body, route) for one URL: through the system proxy, then once without it.
+
+    Two things this fixes. A system proxy or VPN that the browser is fine with can make
+    urllib fail on the name, so the second attempt goes out with ProxyHandler({}); the
+    route that answered is returned so the caller can say which one it was. And a failure
+    names the host and the exact URL, because "urlopen error" on its own cannot be traced
+    back to the call that raised it.
+    """
+    host=urllib.parse.urlsplit(url).hostname or url
+    req=urllib.request.Request(url,data=data,headers=dict(headers or {}))
+    if opener is not None:
+        with opener.open(req,timeout=timeout) as res:return res.read(8*1024*1024),'given'
+    last=None
+    for route in ('system','direct'):
+        op=None if route=='system' else urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        try:
+            with (op.open(req,timeout=timeout) if op else urllib.request.urlopen(req,timeout=timeout)) as res:
+                return res.read(8*1024*1024),route
+        except Exception as error:
+            last=error
+            if route=='system' and not _resolution_fault(error):break
+    raise ValueError(t('Не удалось открыть {host}: {error}. Адрес: {url}',
+                       host=host,error=str(last)[:200],url=url)) from None
+
+
 def ipsw_catalog(product,timeout=18):
     """The public IPSW.me catalog for one model. Nothing about the device is sent."""
-    req=urllib.request.Request('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',headers={'User-Agent':USER_AGENT})
-    with urllib.request.urlopen(req,timeout=timeout) as res:return json.loads(res.read(4*1024*1024))
+    global LAST_ROUTE
+    body,route=open_url('https://api.ipsw.me/v4/device/'+product+'?type=ipsw',
+                        {'User-Agent':USER_AGENT},timeout)
+    LAST_ROUTE=route
+    return json.loads(body)
 
 def catalog_row(product,build,signed_only=True):
     """The catalogue's own row for one build of one model. Nothing about the device is sent.

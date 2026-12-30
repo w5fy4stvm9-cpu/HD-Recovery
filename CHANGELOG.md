@@ -1,3 +1,23 @@
+## 1.24.2 - December 30, 2026
+
+- The Boot RAM disk card showed eight rows of "unknown" over a phone sitting in Recovery.
+  The reader that turns `irecovery -q` into fields was anchored to the end of the line, and
+  irecovery on Windows ends its lines with CRLF: a `$` that has to sit in front of the `\n`
+  matched nothing in front of the `\r`. The same binary, read by the parser that does not
+  anchor, named the phone in the log beside it. Both readers now read the line without
+  anchoring its end.
+- A read that fails on that card now says why instead of drawing the same eight unknowns,
+  so "the phone printed nothing" and "the read did not happen" are no longer the same
+  picture. The USB PID row stays empty on purpose: no read in the app reports a PID for
+  the phone, and a number derived from the chip or the mode would be a guess.
+- The refusal that gates a restore now names the folders it searched for an Apple log, so
+  the one thing that opens the button is also the one thing the sentence tells him to do.
+- A network call goes out through the proxy the system names and, when that proxy cannot
+  resolve the host, once more with the proxies switched off; the log says when that
+  happened. A failure now names the host and the exact URL, because `urlopen error` alone
+  could not be traced back to the call that raised it. The same route covers the signing
+  check at Apple.
+
 ## 1.24.1 - December 30, 2026
 
 - A new page, Forensic snapshot, for the case where what is needed is a record of what a phone

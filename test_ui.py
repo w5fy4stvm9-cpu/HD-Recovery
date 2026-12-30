@@ -735,6 +735,34 @@ with sync_playwright() as pw:
     # Every row that carries a value meant to be pasted has one copy button, and no row has two.
     assert fresh.evaluate("()=>document.querySelectorAll('[data-egypt-body] .detail-copy').length")==4
     _reg.cleanup()
+    # The log pane, measured rather than eyeballed. A sentence in Arabic with a Latin name
+    # inside it has to come out in the order it was written: the first word of the line sits
+    # to the right of the last one. The Latin device line has to stay left to right on the
+    # same pane. The pane is pinned to direction:ltr for the technical lines, so this is the
+    # check that the pinning does not reach into the Arabic, and it is the one thing a
+    # screenshot cannot settle: the script reads backwards to a Latin eye either way.
+    p.locator('[data-page=recovery]').click()
+    pick_language(p,'ar')
+    _ENDS=("(t)=>{const box=[...document.querySelectorAll('[data-console]')].find(e=>e.offsetParent!==null);"
+           "const line=[...box.children].filter(d=>d.textContent.includes(t)).pop();if(!line)return null;"
+           "const w=document.createTreeWalker(line,NodeFilter.SHOW_TEXT);const words=[];let n;"
+           "while(n=w.nextNode()){const txt=n.textContent;if(!txt.trim())continue;"
+           "for(const m of txt.matchAll(/\\S+/g)){const r=document.createRange();r.setStart(n,m.index);"
+           "r.setEnd(n,m.index+m[0].length);words.push([m[0],Math.round(r.getBoundingClientRect().left)])}}"
+           "return words.length?{first:words[0],last:words[words.length-1]}:null}")
+    _CONNECT=tr('Подключите ровно один разблокированный и доверенный iPhone в обычном режиме.','ar')
+    _DEVICE='iPhone 12 · iPhone13,2 · d53gAP · Recovery'
+    for _line,_rtl in ((_CONNECT,True),(_DEVICE,False)):
+        p.evaluate("(t)=>log({text:t})",_line)
+        p.wait_for_timeout(150)
+        _ends=p.evaluate(_ENDS,_line)
+        assert _ends,('the log line was not drawn',_line)
+        _first,_last=_ends['first'],_ends['last']
+        if _rtl:
+            assert _first[1]>_last[1],('the Arabic line is laid out backwards',_first,_last)
+        else:
+            assert _first[1]<_last[1],('the device line lost its left-to-right order',_first,_last)
+    pick_language(p,'en')
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)
     browser.close()

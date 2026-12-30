@@ -256,4 +256,71 @@ class TestAppleCdn(unittest.TestCase):
         req=c.urllib.request.Request('https://updates.cdn-apple.com/a.ipsw')
         with self.assertRaises(ValueError):handler.redirect_request(req,None,302,'Found',{},'https://evil.example/a.ipsw')
 
+
+class TestNetworkRoutes(unittest.TestCase):
+    """A proxy the browser is fine with can still make urllib fail on the name.
+
+    getaddrinfo failed on a machine whose browser opens Google is a proxy or VPN the
+    system names and urllib cannot use, so the call is worth one more try without it. The
+    failure has to name the host and the exact URL: "urlopen error" on its own could not be
+    traced back to the call that raised it.
+    """
+
+    class Reply:
+        def __init__(self, body=b'{"firmwares":[]}'):
+            self.body = body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+        def read(self, size=-1):
+            return self.body
+
+    class Direct:
+        def __init__(self, reply, seen):
+            self.reply, self.seen = reply, seen
+
+        def open(self, req, timeout=None):
+            self.seen.append(str(req.full_url))
+            return self.reply
+
+    def test_a_name_that_does_not_resolve_is_retried_without_the_proxy(self):
+        seen = []
+        with patch('urllib.request.urlopen', side_effect=c.urllib.error.URLError(OSError(11001, 'getaddrinfo failed'))), \
+             patch('urllib.request.build_opener', lambda handler: self.Direct(self.Reply(), seen)):
+            body, route = c.open_url('https://api.ipsw.me/v4/device/iPhone13,2?type=ipsw')
+        self.assertEqual(route, 'direct')
+        self.assertEqual(seen, ['https://api.ipsw.me/v4/device/iPhone13,2?type=ipsw'])
+        self.assertEqual(c.json.loads(body), {'firmwares': []})
+
+    def test_a_failure_names_the_host_and_the_exact_address(self):
+        url = 'https://api.ipsw.me/v4/device/iPhone13,2?type=ipsw'
+        with patch('urllib.request.urlopen', side_effect=c.urllib.error.URLError(OSError(11001, 'getaddrinfo failed'))), \
+             patch('urllib.request.build_opener', lambda handler: self.Direct(_Raiser(), [])):
+            with self.assertRaises(ValueError) as caught:
+                c.open_url(url)
+        message = str(caught.exception)
+        self.assertIn('api.ipsw.me', message)
+        self.assertIn(url, message)
+
+    def test_an_http_answer_is_not_retried(self):
+        """A 404 is the site answering. Trying again without the proxy would hide it."""
+        calls = []
+        def once(req, timeout=None):
+            calls.append(1)
+            raise c.urllib.error.HTTPError('https://api.ipsw.me/x', 404, 'Not Found', {}, None)
+        with patch('urllib.request.urlopen', once), \
+             patch('urllib.request.build_opener', lambda handler: self.Direct(self.Reply(), [])):
+            with self.assertRaises(ValueError):
+                c.open_url('https://api.ipsw.me/x')
+        self.assertEqual(len(calls), 1)
+
+
+class _Raiser:
+    def open(self, req, timeout=None):
+        raise c.urllib.error.URLError(OSError(11001, 'getaddrinfo failed'))
+
 if __name__=='__main__':unittest.main(verbosity=2)

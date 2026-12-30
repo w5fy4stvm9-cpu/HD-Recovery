@@ -25443,6 +25443,33 @@
       "es": "Archivos",
       "pt": "Arquivos",
       "vi": "Tệp"
+    },
+    "Не удалось открыть {host}: {error}. Адрес: {url}": {
+      "ru": "Не удалось открыть {host}: {error}. Адрес: {url}",
+      "en": "Could not open {host}: {error}. Address: {url}",
+      "zh": "无法打开 {host}：{error}。地址：{url}",
+      "ar": "تعذّر الوصول إلى {host}: {error}. العنوان: {url}",
+      "es": "No se pudo abrir {host}: {error}. Dirección: {url}",
+      "pt": "Não foi possível abrir {host}: {error}. Endereço: {url}",
+      "vi": "Không mở được {host}: {error}. Địa chỉ: {url}"
+    },
+    "Каталог прочитан без прокси: системный прокси не разрешил имя хоста.": {
+      "ru": "Каталог прочитан без прокси: системный прокси не разрешил имя хоста.",
+      "en": "The catalogue was read without the proxy: the system proxy could not resolve the host name.",
+      "zh": "目录在绕过代理后读取成功：系统代理无法解析主机名。",
+      "ar": "قُرئ الكتالوج بدون الوسيط: وسيط النظام لم يتمكّن من تحليل اسم المضيف.",
+      "es": "El catálogo se leyó sin el proxy: el proxy del sistema no pudo resolver el nombre del host.",
+      "pt": "O catálogo foi lido sem o proxy: o proxy do sistema não conseguiu resolver o nome do host.",
+      "vi": "Đã đọc danh mục mà không qua proxy: proxy của hệ thống không phân giải được tên máy chủ."
+    },
+    "Нет журнала с подтверждённым ECID. Выберите оригинальный лог Apple или положите его в одну из папок: {folders}.": {
+      "ru": "Нет журнала с подтверждённым ECID. Выберите оригинальный лог Apple или положите его в одну из папок: {folders}.",
+      "en": "There is no log with a confirmed ECID. Choose the original Apple log, or put it in one of these folders: {folders}.",
+      "zh": "没有带已确认 ECID 的日志。请选择 Apple 原始日志，或把它放进以下任一文件夹：{folders}。",
+      "ar": "لا يوجد سجل برقم ECID مؤكد. اختر سجل Apple الأصلي أو ضعه في أحد هذه المجلدات: {folders}.",
+      "es": "No hay ningún registro con un ECID confirmado. Elija el registro original de Apple o colóquelo en una de estas carpetas: {folders}.",
+      "pt": "Não há nenhum registro com ECID confirmado. Escolha o registro original da Apple ou coloque-o em uma destas pastas: {folders}.",
+      "vi": "Không có nhật ký với ECID đã xác nhận. Hãy chọn nhật ký Apple gốc hoặc đặt nó vào một trong các thư mục sau: {folders}."
     }
   }
 }

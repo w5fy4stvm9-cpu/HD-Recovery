@@ -196,11 +196,13 @@ def check(manifest, device, timeout=45, opener=None, apnonce=None, sepnonce=None
                    request_id,
                    production=True, security=True)
     payload = plistlib.dumps(body, fmt=plistlib.FMT_XML)
-    req = urllib.request.Request(TSS_URL, data=payload, headers={
-        'Content-Type': 'text/xml; charset="utf-8"', 'User-Agent': 'InetURL/1.0', 'Cache-Control': 'no-cache'})
     try:
-        with (opener or urllib.request.urlopen)(req, timeout=timeout) as response:
-            raw = response.read(2 * 1024 * 1024).decode('utf-8', 'replace')
+        # The same two routes the catalogue takes: a proxy that cannot resolve the name
+        # must not turn a signing check into a refusal on a machine that is online.
+        import core as _core
+        raw = _core.open_url(TSS_URL, headers={'Content-Type': 'text/xml; charset="utf-8"',
+                                               'User-Agent': 'InetURL/1.0', 'Cache-Control': 'no-cache'},
+                             timeout=timeout, data=payload, opener=opener)[0].decode('utf-8', 'replace')
     except Exception as error:
         raise ValueError(t('Не удалось связаться с Apple TSS: {error}. Без подтверждения подписи запуск заблокирован.',
                            error=str(error)[:200]))

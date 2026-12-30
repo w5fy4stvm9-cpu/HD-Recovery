@@ -1,8 +1,10 @@
-import unittest, time
+import unittest, time, tempfile
 from unittest.mock import patch, Mock
 from pathlib import Path
 from app import Studio, AGREEMENT_VERSION
 import core as c
+import devicestate
+import extensions as x
 
 class TestStudio(unittest.TestCase):
     def setUp(self):self.s=Studio()
@@ -116,3 +118,71 @@ class TestTheBridgeMethodsThePageCalls(unittest.TestCase):
     def test_the_models_list_is_callable_the_way_the_page_calls_it(self):
         answer = self.s.models_list()
         self.assertIsInstance(answer, dict)
+
+class TestRamdiskCard(unittest.TestCase):
+    """The Boot RAM disk card, driven through the call the page itself makes.
+
+    irecovery on Windows prints CRLF, and the card read its fields with a `$`-anchored
+    pattern that cannot match in front of a \r: a phone sitting in Recovery answered with
+    every row "unknown" while the device line beside it named the same phone, from the same
+    binary. The parser passing on its own is what hid this, so both tests press
+    ramdisk_state() rather than the parser.
+    """
+
+    ANSWER = ('CPID: 0x8030\r\nCPRV: 0x11\r\nBDID: 0x0C\r\nECID: 0x000E7056282B60A6\r\n'
+              'SRNM: [FFMW341JGRYG]\r\nMODE: Recovery\r\nPRODUCT: iPhone13,2\r\n'
+              'MODEL: d53gAP\r\nNAME: iPhone 12\r\n')
+
+    def setUp(self):
+        self.s = Studio()
+        self._tmp = tempfile.TemporaryDirectory()
+        binary = Path(self._tmp.name) / 'deps' / 'bin'
+        binary.mkdir(parents=True)
+        (binary / 'irecovery.exe').write_bytes(b'')
+        self.s._paths['engine'] = self._tmp.name
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def card(self, mode, pid):
+        """One press of the page's read button, over a real CRLF answer and a real PID."""
+        answer = self.ANSWER.replace('MODE: Recovery', 'MODE: ' + mode)
+        def fake(args, env=None, timeout=None):
+            a = [str(x) for x in args]
+            if a and 'powershell' in a[0].lower():
+                return 0, pid + '\r\n'
+            return 0, answer
+        with patch.object(c, 'command', fake):
+            return self.s.ramdisk_state()
+
+    def test_a_crlf_answer_fills_the_card_in_recovery_and_in_dfu(self):
+        """Both modes, because the page is the same page and the read is the same read.
+
+        irecovery prints CRLF on Windows and the field reader used to be anchored to the
+        line end, so every row came back "unknown" over a phone that was answering. The
+        identifiers have to land in Recovery and in DFU alike: ECID, CPID, BDID, the serial
+        and the USB PID the machine reports.
+        """
+        labels = devicestate.LABELS
+        for mode, pid in (('Recovery', '1281'), ('DFU', '1227')):
+            with self.subTest(mode=mode):
+                state = self.card(mode, pid)
+                rows = {row['label']: row.get('value') for row in state['rows']}
+                self.assertEqual(rows[labels['mode']], c.MODE_NAMES[mode.lower()])
+                self.assertEqual(rows[labels['ecid']], '0x000E7056282B60A6')
+                self.assertEqual(rows[labels['cpid']], '0x8030')
+                self.assertEqual(rows[labels['bdid']], '0x0C')
+                self.assertEqual(rows[labels['serial']], '[FFMW341JGRYG]')
+                self.assertEqual(rows[labels['pid']], pid)
+                self.assertEqual(rows[labels['product']], 'iPhone13,2')
+                self.assertNotIn(labels['unknown'], rows.values(), rows)
+
+    def test_a_failed_read_says_why_instead_of_eight_unknowns(self):
+        reason = 'irecovery ничего не ответил: телефон не в Recovery и не в DFU.'
+        failed = {'state': 'failed', 'message': reason, 'fields': {}}
+        with patch.object(c, 'attached_state', return_value=('recovery', '')), \
+             patch.object(x, 'recovery_details', return_value=failed):
+            state = self.s.ramdisk_state()
+        self.assertEqual(len(state['rows']), 1, state['rows'])
+        self.assertIn('irecovery', state['rows'][0].get('marker', ''))
+        self.assertIn('Recovery', state['rows'][0].get('marker', ''))

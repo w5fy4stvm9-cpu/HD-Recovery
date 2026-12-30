@@ -26,6 +26,7 @@ LABELS = {
     'serial': 'Серийный номер',
     'pid': 'USB PID',
     'cpid': 'CPID',
+    'bdid': 'BDID',
     'ecid': 'ECID',
     'product': 'Модель по идентификатору',
     'unknown': 'неизвестно',
@@ -36,8 +37,11 @@ LABELS = {
 
 def parse(output):
     """The key: value lines irecovery prints, uppercase keys only."""
+    # Not anchored to the line end: Windows prints \r\n, and a `$` before the \n matches
+    # nothing in front of the \r, which read a phone in Recovery as a phone that said
+    # nothing. See extensions.recovery_fields for the same fault.
     return {key: value.strip() for key, value in
-            re.findall(r'(?m)^([A-Z]+):[ \t]*([^\r\n]*)$', output or '')}
+            re.findall(r'(?m)^([A-Z]+):[ \t]*([^\r\n]*)', output or '')}
 
 
 def read(output, pid=None, error=''):
@@ -73,6 +77,7 @@ def from_reading(mode_word, pwned_marker='', fields=None, pid=None):
         'pwned_marker': str(pwned_marker or ''),
         'serial': fields.get('SRNM') or fields.get('serial') or '',
         'cpid': fields.get('CPID') or fields.get('cpid') or '',
+        'bdid': fields.get('BDID') or fields.get('bdid') or '',
         'ecid': fields.get('ECID') or fields.get('ecid') or '',
         'product': fields.get('PRODUCT') or fields.get('product') or '',
         'board': fields.get('MODEL') or '',
@@ -104,6 +109,7 @@ def rows(state):
         {'label': LABELS['serial'], 'value': state.get('serial') or unknown},
         {'label': LABELS['pid'], 'value': state.get('pid') or unknown},
         {'label': LABELS['cpid'], 'value': state.get('cpid') or unknown},
+        {'label': LABELS['bdid'], 'value': state.get('bdid') or unknown},
         {'label': LABELS['ecid'], 'value': state.get('ecid') or unknown},
         {'label': LABELS['product'], 'value': state.get('product') or unknown},
     ]
