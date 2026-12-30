@@ -203,7 +203,11 @@ def srtg_value(value):
 # words and localises only the word "mode" around them, so a technician reads the same
 # names here as in the tools he already runs. Nothing here reads a USB PID.
 MODE_NAMES={'recovery':'Recovery','dfu':'DFU','portdfu':'Port DFU','wtf':'WTF','restore':'Restore','booted':'Normal','unknown':'Unknown','absent':''}
-MODE_ALIASES={'recovery':'recovery','dfu':'dfu','port dfu':'portdfu','dfu via debug usb (kis)':'portdfu','wtf':'wtf','restore':'restore','normal':'booted','unknown':'unknown'}
+# Every name MODE_NAMES carries maps to itself, because the app reads the bootloader's word and
+# its own name through the same function: core.attached_state has already turned "Booted" into
+# 'booted', and passing that back through here read as 'unknown'. The card said "Mode: Unknown"
+# over a phone the row beneath it called booted.
+MODE_ALIASES={'recovery':'recovery','dfu':'dfu','port dfu':'portdfu','portdfu':'portdfu','dfu via debug usb (kis)':'portdfu','wtf':'wtf','restore':'restore','normal':'booted','booted':'booted','unknown':'unknown','absent':'absent'}
 
 
 def mode_name(raw):

@@ -25587,6 +25587,60 @@
       "es": "El catálogo de IPSW.me para el modelo del teléfono conectado. Cada compilación indica si Apple la firma ahora. La descarga comprueba el tamaño y la suma de verificación con el catálogo; una compilación sin firma no se puede instalar en este teléfono.",
       "pt": "O catálogo do IPSW.me para o modelo do telefone ligado. Cada compilação indica se a Apple a assina agora. O download confere o tamanho e a soma de verificação com o catálogo; uma compilação sem assinatura não pode ser instalada neste telefone.",
       "vi": "Danh mục IPSW.me cho kiểu máy của điện thoại đang kết nối. Mỗi bản dựng ghi rõ Apple có ký hay không ở thời điểm này. Khi tải, ứng dụng đối chiếu kích thước và mã kiểm tra với danh mục; bản dựng chưa được ký không cài được lên điện thoại này."
+    },
+    "Неизвестно: {marker}": {
+      "ru": "Неизвестно: {marker}",
+      "en": "Unknown: {marker}",
+      "zh": "未知：{marker}",
+      "ar": "غير معروف: {marker}",
+      "es": "Desconocido: {marker}",
+      "pt": "Desconhecido: {marker}",
+      "vi": "Không rõ: {marker}"
+    },
+    "Обычный": {
+      "ru": "Обычный",
+      "en": "Normal",
+      "zh": "正常",
+      "ar": "عادي",
+      "es": "Normal",
+      "pt": "Normal",
+      "vi": "Bình thường"
+    },
+    "DFU": {
+      "ru": "DFU",
+      "en": "DFU",
+      "zh": "DFU",
+      "ar": "DFU",
+      "es": "DFU",
+      "pt": "DFU",
+      "vi": "DFU"
+    },
+    "Port DFU": {
+      "ru": "Port DFU",
+      "en": "Port DFU",
+      "zh": "Port DFU",
+      "ar": "Port DFU",
+      "es": "Port DFU",
+      "pt": "Port DFU",
+      "vi": "Port DFU"
+    },
+    "WTF": {
+      "ru": "WTF",
+      "en": "WTF",
+      "zh": "WTF",
+      "ar": "WTF",
+      "es": "WTF",
+      "pt": "WTF",
+      "vi": "WTF"
+    },
+    "Restore": {
+      "ru": "Restore",
+      "en": "Restore",
+      "zh": "Restore",
+      "ar": "Restore",
+      "es": "Restore",
+      "pt": "Restore",
+      "vi": "Restore"
     }
   }
 }

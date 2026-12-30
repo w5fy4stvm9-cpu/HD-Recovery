@@ -168,7 +168,11 @@ class TestRamdiskCard(unittest.TestCase):
             with self.subTest(mode=mode):
                 state = self.card(mode, pid)
                 rows = {row['label']: row.get('value') for row in state['rows']}
-                self.assertEqual(rows[labels['mode']], c.MODE_NAMES[mode.lower()])
+                # The mode row is a catalogue key now, so the card says it in the technician's
+                # language instead of printing the app's own English word.
+                mode_row = [row for row in state['rows'] if row['label'] == labels['mode']][0]
+                self.assertEqual(mode_row['key'], devicestate.MODE_KEYS[mode.lower()])
+                self.assertNotIn('value', mode_row)
                 self.assertEqual(rows[labels['ecid']], '0x000E7056282B60A6')
                 self.assertEqual(rows[labels['cpid']], '0x8030')
                 self.assertEqual(rows[labels['bdid']], '0x0C')
