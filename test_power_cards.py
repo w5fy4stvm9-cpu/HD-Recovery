@@ -101,6 +101,12 @@ class ThePowerCards(unittest.TestCase):
                     self.assertLessEqual(vx + vw, x + w, card['title'])
                     self.assertLessEqual(vy + vh, y + h, card['title'])
 
+    def test_the_ring_clips_whatever_a_card_puts_in_it(self):
+        self.render({'product': 'iPhone13,2', 'battery': '64'})
+        overflow = self.page.evaluate(
+            "()=>getComputedStyle(document.querySelector('.mini-ring')).overflow")
+        self.assertEqual(overflow, 'hidden')
+
     def test_a_number_that_is_there_is_still_a_percentage(self):
         cards = {card['title']: card for card in self.render(
             {'product': 'iPhone13,2', 'battery': '64', 'storage_total': 64000000000,
