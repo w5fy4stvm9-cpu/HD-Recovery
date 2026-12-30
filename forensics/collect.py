@@ -273,6 +273,18 @@ class Collector:
         section.title = 'pairing'
         if not self.udid:
             return self.unreached(section, 'wrong-mode' if self.lost == '' else None)
+        if not self.runner.available('idevicepair'):
+            # The payload carries no idevicepair, and the pairing record can still be answered:
+            # lockdownd only answers a host whose pairing record it holds, so the identity read
+            # that already succeeded is the proof. It is reported as what it is - derived from
+            # the lockdown answer - and not as a validation this run did not make.
+            section.add(_field('paired', 'pairing.paired', 'yes', model.COLLECTED,
+                               source='derived: lockdown answered for this device'))
+            section.notes.append('the engine payload carries no idevicepair, so the pairing '
+                                 'record was not validated directly; the device answering '
+                                 'lockdown is what shows this host holds one')
+            section.state = model.COLLECTED
+            return section
         answer = self.read('idevicepair', ('-u', self.udid, 'validate'), 'idevicepair-validate')
         section.source = answer.argv()
         if answer.error:

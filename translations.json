@@ -25307,6 +25307,142 @@
       "es": "La imagen viene de aquí:",
       "pt": "A imagem vem daqui:",
       "vi": "Ảnh lấy từ đây:"
+    },
+    "Снимок для экспертизы": {
+      "en": "Forensic snapshot",
+      "zh": "取证快照",
+      "ar": "لقطة للتحقيق الفني",
+      "es": "Copia forense",
+      "pt": "Instantâneo forense",
+      "vi": "Bản chụp pháp chứng"
+    },
+    "Чтение устройства без записи: личность, приложения, память, батарея и отчёт с хешами.": {
+      "en": "Read-only device read: identity, applications, storage, battery, and a report with hashes.",
+      "zh": "只读读取设备：身份、应用、存储、电池，以及带哈希的报告。",
+      "ar": "قراءة للجهاز بدون كتابة: الهوية والتطبيقات والتخزين والبطارية وتقرير بالبصمات.",
+      "es": "Lectura del dispositivo sin escritura: identidad, aplicaciones, almacenamiento, batería e informe con hashes.",
+      "pt": "Leitura do aparelho sem escrita: identidade, aplicativos, armazenamento, bateria e relatório com hashes.",
+      "vi": "Đọc thiết bị không ghi: danh tính, ứng dụng, bộ nhớ, pin và báo cáo kèm mã băm."
+    },
+    "Имя оператора": {
+      "en": "Operator name",
+      "zh": "操作员姓名",
+      "ar": "اسم الفني",
+      "es": "Nombre del operador",
+      "pt": "Nome do operador",
+      "vi": "Tên kỹ thuật viên"
+    },
+    "Номер дела": {
+      "en": "Case reference",
+      "zh": "案件编号",
+      "ar": "رقم القضية",
+      "es": "Referencia del caso",
+      "pt": "Referência do caso",
+      "vi": "Số hồ sơ"
+    },
+    "Я владелец устройства или уполномочен его владельцем; устройство подключено по USB и находится у меня в руках. Снимок только читает устройство и ничего в него не пишет.": {
+      "en": "I own this device or I am authorised by its owner; it is connected over USB and it is in my hands. The snapshot only reads the device and writes nothing to it.",
+      "zh": "我是该设备的所有者或获其所有者授权；设备通过 USB 连接并在我手中。快照只读取设备，不写入任何内容。",
+      "ar": "أنا مالك الجهاز أو مفوَّض من مالكه؛ والجهاز متصل عبر USB وفي يدي. اللقطة تقرأ الجهاز فقط ولا تكتب فيه شيئاً.",
+      "es": "Soy el propietario del dispositivo o estoy autorizado por él; está conectado por USB y lo tengo en mis manos. La copia solo lee el dispositivo y no escribe nada en él.",
+      "pt": "Sou o dono do aparelho ou estou autorizado por ele; ele está ligado por USB e está nas minhas mãos. O instantâneo apenas lê o aparelho e não escreve nada nele.",
+      "vi": "Tôi là chủ thiết bị hoặc được chủ thiết bị uỷ quyền; thiết bị kết nối qua USB và đang trong tay tôi. Bản chụp chỉ đọc thiết bị và không ghi gì vào đó."
+    },
+    "Сделать снимок": {
+      "en": "Take snapshot",
+      "zh": "生成快照",
+      "ar": "خذ اللقطة",
+      "es": "Tomar copia",
+      "pt": "Tirar instantâneo",
+      "vi": "Chụp bản sao"
+    },
+    "Подтвердите владение устройством: без этого снимок не начнётся.": {
+      "en": "Confirm that the device is yours: the snapshot does not start without it.",
+      "zh": "请确认设备归属：未确认不会开始。",
+      "ar": "أكّد ملكية الجهاز: اللقطة لا تبدأ بدون ذلك.",
+      "es": "Confirma que el dispositivo es tuyo: sin eso la copia no empieza.",
+      "pt": "Confirme que o aparelho é seu: sem isso o instantâneo não começa.",
+      "vi": "Xác nhận thiết bị là của bạn: không có xác nhận thì bản chụp không bắt đầu."
+    },
+    "Укажите имя оператора: без него снимок не подписан.": {
+      "en": "Enter the operator name: without it the snapshot is unsigned.",
+      "zh": "请填写操作员姓名：没有姓名快照无法署名。",
+      "ar": "اكتب اسم الفني: بدونه اللقطة غير موقّعة.",
+      "es": "Escribe el nombre del operador: sin él la copia no queda firmada.",
+      "pt": "Informe o nome do operador: sem ele o instantâneo fica sem assinatura.",
+      "vi": "Nhập tên kỹ thuật viên: không có tên thì bản chụp không được ký."
+    },
+    "Собрано": {
+      "en": "Collected",
+      "zh": "已采集",
+      "ar": "تم جمعه",
+      "es": "Recogido",
+      "pt": "Coletado",
+      "vi": "Đã thu thập"
+    },
+    "Не собрано": {
+      "en": "Not collected",
+      "zh": "未采集",
+      "ar": "لم يُجمع",
+      "es": "No recogido",
+      "pt": "Não coletado",
+      "vi": "Chưa thu thập"
+    },
+    "Память": {
+      "en": "Storage",
+      "zh": "存储",
+      "ar": "التخزين",
+      "es": "Almacenamiento",
+      "pt": "Armazenamento",
+      "vi": "Bộ nhớ"
+    },
+    "Батарея": {
+      "en": "Battery",
+      "zh": "电池",
+      "ar": "البطارية",
+      "es": "Batería",
+      "pt": "Bateria",
+      "vi": "Pin"
+    },
+    "Сопряжение": {
+      "en": "Pairing",
+      "zh": "配对",
+      "ar": "الاقتران",
+      "es": "Emparejamiento",
+      "pt": "Emparelhamento",
+      "vi": "Ghép cặp"
+    },
+    "Снимок собирается…": {
+      "en": "Collecting the snapshot…",
+      "zh": "正在采集快照…",
+      "ar": "اللقطة تُجمع…",
+      "es": "Recopilando la copia…",
+      "pt": "Coletando o instantâneo…",
+      "vi": "Đang thu thập bản chụp…"
+    },
+    "Отчёта пока нет: сделайте снимок.": {
+      "en": "No report yet: take a snapshot.",
+      "zh": "还没有报告：请先生成快照。",
+      "ar": "لا يوجد تقرير بعد: خذ لقطة.",
+      "es": "Todavía no hay informe: toma una copia.",
+      "pt": "Ainda não há relatório: tire um instantâneo.",
+      "vi": "Chưa có báo cáo: hãy chụp bản sao."
+    },
+    "Собрано частично": {
+      "en": "Partially collected",
+      "zh": "部分采集",
+      "ar": "تم جمعه جزئياً",
+      "es": "Recogido en parte",
+      "pt": "Coletado em parte",
+      "vi": "Thu thập một phần"
+    },
+    "Файлов": {
+      "en": "Files",
+      "zh": "文件",
+      "ar": "الملفات",
+      "es": "Archivos",
+      "pt": "Arquivos",
+      "vi": "Tệp"
     }
   }
 }

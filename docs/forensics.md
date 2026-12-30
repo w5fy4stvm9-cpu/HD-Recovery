@@ -1,8 +1,13 @@
 # Forensic evidence module
 
 A read-only evidence snapshot of a connected iPhone, taken from inside HD Recovery and written
-as one document plus the files it was built from. Stage one is built. Stage two (an existing
-backup) and stage three (a timeline) are interfaces with their contracts written down.
+as one document plus the files it was built from. Stage one (the device) and stage two (an
+existing backup) are built, and both feed one evidence set, one manifest and one report. Stage
+three (a timeline) is an interface with its contract written down.
+
+In the app it is the **Forensic snapshot** page: operator name, case reference, the ownership
+confirmation, one button, and the report opened from the page. From the command line it is
+`py -m forensics collect` and `py -m forensics backup`.
 
     py -m forensics collect --engine-root "<engine folder>" --out "<folder>" \
         --operator "<name>" --case "<reference>" --confirm-ownership
@@ -71,13 +76,35 @@ The snapshot is written in all of these cases; the difference is what it says.
 | The payload has no `ideviceinstaller` | the application list is `not-collected` (`tool-missing`) instead of an empty list |
 | The cable is pulled mid-collection | partial, `disconnected`; the sections not reached say so; the artefacts already written stay, with their hashes |
 
-## Stage two — an existing backup (interface only)
+## Stage two — an existing backup
 
-`forensics/backup.py`: `BackupRequest` in, `BackupEvidence` out. It will read a backup that
-already exists, through the app's own `backupdata`/`backupcrypto` (keybag, PBKDF2, RFC 3394,
-AES-CBC — all this project's own code), pull the files an examiner names into the same evidence
-set with their own hashes, and leave the keychain, accounts and address book opt-in per file. A
-file time inside a backup is returned as a file time, never as the time of an event.
+`forensics/backup.py`: `BackupRequest` in, `BackupEvidence` out, behind the same ownership gate
+as stage one. It reads a backup that already exists, through this project's own
+`backupdata`/`backupcrypto` (keybag, PBKDF2, RFC 3394, AES-CBC), lists what it holds, and pulls
+the files an examiner names into the same evidence folder and the same manifest, each with its
+own SHA-256.
+
+    py -m forensics backup --folder "<backup>" --out "<evidence folder>" \
+        --operator "<name>" --case "<reference>" --confirm-ownership \
+        --password-stdin --file HomeDomain:Library/SMS/sms.db --reason "message list for the case"
+
+What it will not do: create a backup, write anything into the backup folder, or store the
+password. The password is read from stdin, used for the length of the call, and never written to
+the evidence, the manifest or the report - a test greps the whole output folder for it, and
+another asserts the backup folder's files and times are unchanged afterwards.
+
+Five states, each read as itself:
+
+| State | What it means | What the report says |
+| --- | --- | --- |
+| `incomplete` | no `Status.plist`, or its state is not `finished` | copy the backup again |
+| `unsupported-version` | from an iOS newer than this build knows (27) | the list is shown, extraction refused, the version printed |
+| `encrypted-no-password` | encrypted, no password given | the backup is encrypted and no password was given |
+| `wrong-password` | the password did not unlock it | the password did not unlock the backup |
+| `manifest-mismatch` | `Manifest.db` lists files that are not in the folder | the index and the files disagree, nothing extracted |
+
+A file the examiner names that is not in the backup is one row saying so, not a failed run.
+A file above 256 MB is reported with its size and not pulled in one piece.
 
 ## Stage three — a timeline (interface only)
 
@@ -87,9 +114,15 @@ printed itself — and points back at the artefact that says so.
 
 ## What is owed
 
-- Both stages above.
-- A page in the app that calls `forensics.snapshot` and hands the report to the WebView2 to
-  print, plus the payload/`resources.py` line if the module is to ship inside the frozen exe.
-  Today the module runs from source (`py -m forensics`), which is what the branch delivers.
-- Verification on a real device. Every answer the parsers were built against is a recorded
-  sample, not a live read; see the branch report for the exact split.
+- Stage three (the timeline).
+- Verification on a real device, and on a real backup. Every answer the parsers were built
+  against is a recorded sample, not a live read; the tests use a synthetic backup with a real
+  keybag, which proves the crypto path, not that a Finder backup from a 2026 iPhone looks the
+  same.
+- `idevicepair` is not in `engine/payload.txt`, so the pairing row is derived: the device
+  answering lockdown is what shows this host holds a pairing record, and the report says so in
+  the row's source. Adding the tool to the payload would make it a direct validation.
+- The decrypted `Manifest.db` of an encrypted backup is written to a temporary folder by
+  `backupdata` and removed when the backup is closed, which this module always does. If that
+  temporary copy ever matters for the case, `backupdata._index` should decrypt into memory
+  (`sqlite3.Connection.deserialize` on 3.11+) instead.

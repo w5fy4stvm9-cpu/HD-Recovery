@@ -18,6 +18,7 @@ import devicenames, devicetable
 import i18n
 import backupdata
 import backupdata_types
+import forensics
 import commands
 import errorcodes
 import logcheck
@@ -333,6 +334,10 @@ class Studio:
         self._boot=bootlog.Stream();self._stream=console.Console();self._boot_path='';self._boot_offset=0;self._boot_codec=None
         # The device line is a reading, not a memory of a button press. This is the
         # last answer the watcher got, and it is all state() ever reports about it.
+        # The forensic snapshot: the last run's answer, or the reason it did not start. Kept
+        # apart from _device_details because it is a document with its own folder and hashes,
+        # not a card the page repaints from a live read.
+        self._forensics=None
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
         # Every mode the phone was seen in, with the moment this program saw it. One entry per
         # change, not one per probe: a list that repeats 'Normal' every two seconds says nothing.
@@ -409,7 +414,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -3770,6 +3775,69 @@ class Studio:
         window = webview.create_window('HD Recovery — تقرير', Path(path).as_uri(), width=980, height=1180)
         webview.start(lambda: window.evaluate_js('window.print()'), private_mode=False)
         return {'ok': True, 'path': path}
+
+    def forensics_snapshot(self, operator='', case='', confirmed=False):
+        """Stage one on this phone: a read-only snapshot, its manifest and its report.
+
+        The ownership confirmation is the gate the module itself enforces; this method only
+        carries the technician's answer to it, and refuses before anything is read when the
+        answer is missing. Nothing here writes to the phone: the module refuses every engine
+        call outside its read-only table, so a page cannot ask for one.
+        """
+        name = str(operator or '').strip()
+        if not name:
+            return {'ok': False, 'error': self._tr('Укажите имя оператора: без него снимок не подписан.')}
+        if not confirmed:
+            return {'ok': False, 'error': self._tr('Подтвердите владение устройством: без этого снимок не начнётся.')}
+        record = forensics.confirm_ownership(
+            forensics.Operator(name=name, case=str(case or '').strip()))
+        folder = Path(c.DATA) / 'forensics' / datetime.now().strftime('%Y%m%d-%H%M%S')
+        language = 'ar' if self._language == 'ar' else 'en'
+        root = self._paths.get('engine') or ''
+        with self._lock:
+            previous = self._forensics
+            self._forensics = {'state': 'running', 'operator': name, 'case': str(case or '')}
+
+        def run():
+            try:
+                result = forensics.snapshot(root, folder, record, language=language)
+                payload = {'state': 'done', 'status': result['status'],
+                           'reason': result['status_reason'] or '',
+                           'report': result['report'], 'folder': str(folder),
+                           'manifest': result['manifest'],
+                           'manifest_sha256': result['manifest_sha256'],
+                           'artifacts': result['artifacts'], 'operator': name,
+                           'case': str(case or ''),
+                           'when': datetime.now().isoformat(timespec='seconds'),
+                           'sections': [{'key': s.key, 'state': s.state}
+                                        for s in result['evidence'].order()]}
+            except Exception as error:  # noqa: BLE001 - the page prints what stopped it
+                payload = {'state': 'failed', 'error': str(error)[:300]}
+            with self._lock:
+                self._forensics = payload
+
+        started = self._job('Снимок для экспертизы', run)
+        if not started.get('ok'):
+            # The run never started (something else is busy): the last finished snapshot is
+            # still the last snapshot, so it stays on the page instead of being cleared.
+            with self._lock:
+                self._forensics = previous
+            return started
+        return {'ok': True}
+
+    def forensics_open(self, path=''):
+        """Open the snapshot's report. The document is a file on this machine, nothing else."""
+        path = path or ((self._forensics or {}).get('report') or '')
+        if not path or not Path(path).is_file():
+            return {'ok': False, 'error': self._tr('Отчёта пока нет: сделайте снимок.')}
+        try:
+            if os.name == 'nt':
+                os.startfile(path)  # noqa: S606 - the technician asked for this document
+                return {'ok': True, 'path': path}
+            webbrowser.open(Path(path).as_uri())
+            return {'ok': True, 'path': path}
+        except OSError as error:
+            return {'ok': False, 'error': str(error)[:200]}
 
     def ramdisk_state(self):
         """What the phone says about itself, and what each chip family can do. Reads only.
