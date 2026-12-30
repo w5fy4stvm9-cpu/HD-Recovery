@@ -116,7 +116,14 @@ class Wiring(unittest.TestCase):
         text = WORKFLOW.read_text(encoding='utf-8')
         self.assertIn('tools/lock_moved_line.py', text)
         self.assertIn('hd-recovery-engine-lock', text)
-        self.assertLess(text.index('tools/lock_moved_line.py'), text.index('gh release create'))
+        # The command, not the words: the workflow mentions "gh release create" in a comment near
+        # the top, and comparing against the first occurrence of the phrase measured the comment
+        # instead of the step - which is why this test failed on a workflow that is in the right
+        # order. A line that starts the command is the command.
+        import re
+        command = re.search(r'(?m)^\s*gh release create\b', text)
+        self.assertIsNotNone(command, 'the workflow no longer runs gh release create')
+        self.assertLess(text.index('tools/lock_moved_line.py'), command.start())
 
     def test_no_separate_review_job_was_added(self):
         """The line belongs in the notes he already reads, not in another job he has to watch."""
