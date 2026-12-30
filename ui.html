@@ -7080,6 +7080,11 @@ function recordRow(cells){const tr=document.createElement('tr');cells.forEach(c=
 function recordTable(box,titles,rows){const table=document.createElement('table');table.className='nm-table';const head=document.createElement('tr');titles.forEach(t=>{const th=document.createElement('th');th.textContent=t;head.append(th)});table.append(head);rows.forEach(r=>table.append(r));box.append(table);return table}
 function recordPaint(result){const box=document.querySelector('[data-record-body]');const note=document.querySelector('[data-record-note]');const file=document.querySelector('[data-record-file]');
   if(!box)return;box.replaceChildren();
+  /* The one line the match itself has to state: the serial found a record whose ECID is a
+     different one, which is what a serial moved onto a donor board or a duplicated serial looks
+     like from here. It sits above the comparison and says what was matched and what differs -
+     never why, and never a word about the part. */
+  if(result.banner){const banner=document.createElement('p');banner.className='notice';banner.setAttribute('data-record-banner','');banner.append(ltrText(result.banner));box.append(banner)}
   if(file)file.textContent=recordWord('file')+': '+(result.path||'');
   recordNote(note,result.sentence,'small');
   const meta=document.createElement('p');meta.className='small';meta.append(ltrText(result.meta||''));box.append(meta);

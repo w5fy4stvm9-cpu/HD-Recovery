@@ -185,17 +185,37 @@ Still not read, with the reason:
 * anything behind `com.apple.PurpleBuddy` - the setup state is a state of the phone, not an
   identity, and it belongs to the restore page.
 
+## Which record a read belongs to
+
+The record used to be keyed by the serial number, and that is exactly the case it could not
+show: a phone whose serial was rewritten arrived as a new record instead of as a change. The
+match is now two-step, and both steps are needed because each one alone loses the other case.
+
+* **The ECID first.** It is etched in the silicon and never repeats, so a phone whose serial was
+  rewritten - a SysCfg edit, an unlink - is still the same phone. The comparison then shows the
+  serial and the wireless module's serial as the change.
+* **The serial second.** A board swap carries the NAND, and the serial with it, onto a different
+  chip, so the ECID is new and the serial is the only thread back to the record the technician
+  has been keeping. The comparison then shows the ECID, DieID, the board's serial and the
+  wireless module's serial as the change.
+* **When the serial is what matched and the ECID it lands on is a different one**, the page says
+  so above the comparison, in one neutral line: «تطابق عبر السيريال — الـ ECID مختلف عن السجل
+  السابق». That is what a serial moved onto a donor board, or a duplicated serial, looks like
+  from here, and this program cannot tell which of them happened - so the line states the match
+  and the difference and nothing about the cause.
+
+The dictionary key is an id and nothing more: the serial when it is free, the ECID when two
+phones carry one serial and a serial key would keep only the second. Every lookup goes through
+the stored fields, so a record file written by 1.27.0 - keyed by the bare serial, with no matcher
+behind it - is read without loss: nothing is migrated, no record is moved, and the next save
+writes the same key it read.
+
 ## Open, and why
 
 * **The charging card's two lines.** `AdapterDetails` is read and carried on the charging
   reading, but the card itself draws four numbers and has no rows for the charger's. Drawing
   them is a `ui.html` change, and it needs a machine that can run the page tests; it is not
   lost, it is one small edit away.
-* **The record is keyed by the serial number.** A phone whose serial was rewritten (the SysCfg
-  case) arrives as a new record rather than as a change, so the comparison cannot show it. The
-  fix under consideration is to match a record on the serial **or** the ECID, whichever one
-  matches: the serial survives a board swap and the ECID survives a serial rewrite, and either
-  one alone leaves the other case broken. It changes the file format, so it waits for a decision.
 * **`com.apple.mobile.battery` on the newest builds.** The six keys are documented from a dump
   and from the capability matrix; whether a build adds a seventh is not something any source
   read here settles, and a key that does not come back is reported as the source answering

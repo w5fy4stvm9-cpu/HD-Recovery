@@ -218,8 +218,10 @@ class TestWhatItRefusesToSay(RecordBase):
 
 class TestTheList(RecordBase):
     def test_every_device_is_listed_newest_read_first(self):
+        # Two phones, so the second needs its own ECID: the record matches on the ECID first
+        # now, and a second read with the same one is the same phone, not a second entry.
         self.remember(when='2026-12-20 10:00')
-        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI')
+        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI', ecid='9876543210987654')
         rows = r.listing(file_path=self.file)
         self.assertEqual(rows['count'], 2)
         self.assertEqual([row['serial'] for row in rows['rows']], ['F17ABCDEFGHI', 'DNPDD2620F00'])
@@ -246,7 +248,7 @@ class TestTheList(RecordBase):
 class TestForgetting(RecordBase):
     def test_one_device_can_be_removed_and_the_rest_stays(self):
         self.remember(when='2026-12-20 10:00')
-        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI')
+        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI', ecid='9876543210987654')
         result = r.forget('DNPDD2620F00', file_path=self.file)
         self.assertTrue(result['removed'])
         self.assertEqual(result['total'], 1)
@@ -260,7 +262,7 @@ class TestForgetting(RecordBase):
 
     def test_clearing_removes_the_file_and_counts_what_was_in_it(self):
         self.remember(when='2026-12-20 10:00')
-        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI')
+        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI', ecid='9876543210987654')
         result = r.clear(file_path=self.file)
         self.assertEqual(result['count'], 2)
         self.assertFalse(self.file.exists())
@@ -385,6 +387,93 @@ class TestThePartSerials(RecordBase):
         self.assertEqual(result['state'], 'same')
         self.assertEqual(result['changes'], [])
         self.assertEqual(sorted(item['field'] for item in result['added']), sorted(self.PARTS))
+
+
+class TestTheMatch(RecordBase):
+    """Which record a read belongs to: the ECID first, the serial second, and the banner between.
+
+    Two real cases decide the design. A board swap carries the NAND, and the serial with it,
+    onto a different chip, so the serial is the only thread back to the record. A SysCfg edit or
+    an unlink leaves the board and the ECID in place and changes the serial, so the ECID is the
+    only thread. Matching on either one alone breaks the other case, so both are tried.
+    """
+
+    SWAP = {'ecid': '1111111111111111', 'die_id': '3523153951724',
+            'mlb_serial': 'F3Y03660MK4P5577', 'wifi_serial': '62532703AD'}
+    DONOR = {'ecid': '2222222222222222', 'die_id': '9999999999999999',
+             'mlb_serial': 'F3Y11111MK4P0000', 'wifi_serial': '62532703AE'}
+
+    def test_a_board_swap_is_found_by_its_serial_and_the_chip_fields_are_the_change(self):
+        self.remember(**self.SWAP)
+        result = self.remember(when='2026-12-21 09:00', **self.DONOR)
+        self.assertEqual(result['match']['how'], 'serial')
+        self.assertEqual(result['state'], 'changed')
+        fields = {item['field'] for item in result['changes']}
+        for name in ('ecid', 'die_id', 'mlb_serial', 'wifi_serial'):
+            self.assertIn(name, fields)
+        self.assertNotIn('serial', fields)
+        self.assertEqual(r.listing(file_path=self.file)['count'], 1)
+
+    def test_a_rewritten_serial_is_found_by_its_ecid_and_the_serial_is_the_change(self):
+        self.remember(serial='DNPDD2620F00', wifi_serial='62532703AD')
+        result = self.remember(when='2026-12-21 09:00', serial='F17ABCDEFGHI',
+                               wifi_serial='62532703AE')
+        self.assertEqual(result['match']['how'], 'ecid')
+        self.assertEqual(result['state'], 'changed')
+        fields = {item['field'] for item in result['changes']}
+        self.assertIn('serial', fields)
+        self.assertIn('wifi_serial', fields)
+        # Same phone, so it is one record and the record prints the serial it reads now.
+        self.assertEqual(r.listing(file_path=self.file)['count'], 1)
+        self.assertEqual(r.listing(file_path=self.file)['rows'][0]['serial'], 'F17ABCDEFGHI')
+
+    def test_a_serial_match_with_another_ecid_says_so_and_judges_nothing(self):
+        self.remember(**self.SWAP)
+        result = self.remember(when='2026-12-21 09:00', **self.DONOR)
+        catalogue = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+        source = 'Совпадение по серийному номеру: ECID отличается от записанного ранее.'
+        self.assertEqual(result['banner'], i18n.t(source))
+        self.assertIn(source, catalogue)
+        self.assertEqual(result['match']['ecid_recorded'], '1111111111111111')
+        self.assertEqual(result['match']['ecid_now'], '2222222222222222')
+        # A fact about the match, not a verdict about the phone.
+        for word in ('поддел', 'замен', 'восстановлен'):
+            self.assertNotIn(word, result['banner'])
+
+    def test_two_reads_of_one_phone_are_not_a_match_at_all(self):
+        first = self.remember(**self.SWAP)
+        second = self.remember(when='2026-12-21 09:00', **self.SWAP)
+        self.assertEqual(first['match']['how'], 'new')
+        self.assertEqual(second['match']['how'], 'ecid')
+        self.assertEqual(second['banner'], '')
+
+    def test_a_file_written_before_the_matcher_is_read_without_loss(self):
+        """1.27.0 keyed the dict by the serial and stored no ECID. Nothing is migrated or lost."""
+        old = {'version': 1, 'devices': {'DNPDD2620F00': {
+            'serial': 'DNPDD2620F00', 'first_seen': '2026-12-01 10:00',
+            'last_seen': '2026-12-01 10:00', 'last_agreed': '2026-12-01 10:00', 'reads': 1,
+            'history': [],
+            'fields': {'serial': {'value': 'DNPDD2620F00', 'at': '2026-12-01 10:00',
+                                  'read': 'ideviceinfo'},
+                       'ecid': {'value': '1234567890123456', 'at': '2026-12-01 10:00',
+                                'read': 'ideviceinfo'}}}}}
+        self.file.write_text(json.dumps(old), encoding='utf-8')
+        result = self.remember(when='2026-12-20 10:00')
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual(result['match']['how'], 'ecid')
+        store = self.store()
+        self.assertEqual(list(store['devices']), ['DNPDD2620F00'])
+        self.assertEqual(store['devices']['DNPDD2620F00']['reads'], 2)
+
+    def test_two_phones_with_one_serial_are_two_records(self):
+        """A duplicated serial: the second phone is stored under its ECID, and neither is lost."""
+        self.remember(serial='DNPDD2620F00', ecid='1111111111111111')
+        # The first record's serial is rewritten by its ECID match, which frees the key.
+        self.remember(when='2026-12-21 09:00', serial='F17ABCDEFGHI', ecid='1111111111111111')
+        second = self.remember(when='2026-12-22 09:00', serial='DNPDD2620F00',
+                               ecid='2222222222222222')
+        self.assertEqual(second['match']['how'], 'new')
+        self.assertEqual(r.listing(file_path=self.file)['count'], 2)
 
 
 class TheRecordInAnotherMode(unittest.TestCase):

@@ -28964,6 +28964,15 @@
     "es": "No disponible en el modo actual: los registros se comparan solo con el teléfono encendido.",
     "pt": "Não disponível no modo atual: os registos só são comparados com o telefone ligado.",
     "vi": "Không khả dụng ở chế độ hiện tại: chỉ so sánh bản ghi khi điện thoại đã khởi động."
+  },
+"Совпадение по серийному номеру: ECID отличается от записанного ранее.": {
+    "ru": "Совпадение по серийному номеру: ECID отличается от записанного ранее.",
+    "en": "Matched by serial number: the ECID differs from the one recorded before.",
+    "zh": "按序列号匹配：ECID 与之前记录的不同。",
+    "ar": "تطابق عبر السيريال — الـ ECID مختلف عن السجل السابق",
+    "es": "Coincidencia por número de serie: el ECID es distinto del registrado antes.",
+    "pt": "Correspondência pelo número de série: o ECID é diferente do registado antes.",
+    "vi": "Khớp theo số sê-ri: ECID khác với lần ghi trước."
   }
   }
 }
