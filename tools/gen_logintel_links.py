@@ -1,0 +1,376 @@
+# -*- coding: utf-8 -*-
+"""Build the link table from the tables the app already ships.
+
+Nothing here is typed by hand and nothing is inferred about a part. Each row is a copy of
+one row from a source table, keeping the words that source printed: its target, its
+confidence word, and the place the row can be found. What this script decides, it decides
+by a rule written below, and it writes down what it decided.
+
+The one thing it will not do is put a row in the table that cannot stand on its own:
+
+  * a row with no source file is not written at all;
+  * a row whose scope the source never stated keeps that answer ('unresolved') instead of
+    being widened to every board;
+  * a conditional row with no verification step goes to the quarantine file with the
+    reason, and the app never loads it.
+
+Run: py tools/gen_logintel_links.py
+"""
+import hashlib
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
+OUT = BASE / 'data' / 'logintel_links.json'
+QUARANTINE = BASE / 'data' / 'logintel_links.quarantine.json'
+
+NAME = 'logintel_links.json'
+MIN_TOKEN = 2
+MIN_LITERAL = 6
+
+# A word that appears in almost any log line is not a pattern: it would turn every line
+# into a match for one component. These go to the quarantine file with that reason rather
+# than into the table as a rule that always fires.
+GENERIC = {'power', 'storage', 'sensor', 'battery', 'camera', 'display', 'memory',
+           'kernel', 'panic', 'error', 'system', 'service', 'driver', 'timeout',
+           'failed', 'failure', 'missing', 'unknown', 'invalid'}
+
+# A part number as a board prints it: U8100, C4021, J4200, or a manufacturer part number.
+PART = re.compile(r'^(?:[A-Z]{1,2}\d{3,5}|\d{3}[A-Z]\d{5}|[A-Z0-9]{6,})$')
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def load(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+
+def token(text, minimum=MIN_TOKEN):
+    text = str(text or '').strip()
+    return {'kind': 'token', 'text': text, 'min_len': minimum} if len(text) >= minimum else None
+
+
+def literal(text, minimum=MIN_LITERAL):
+    text = ' '.join(str(text or '').split())
+    return {'kind': 'literal', 'text': text, 'min_len': minimum} if len(text) >= minimum else None
+
+
+def boards_from_prose(models):
+    """The ProductTypes a source's model prose covers, from the app's own model table.
+
+    A workbook writes 'iPhone 12 – 18' or 'iPhone 13 (iphone13dcp)'. The numbers in that
+    prose are the generations it means, and device_names.json already maps every ProductType
+    to its marketing name, so the range is expanded here rather than guessed at. A prose with
+    no generation in it returns nothing, and the row keeps 'unresolved'.
+    """
+    found = [int(number) for number in re.findall(r'iPhone\s*(\d{1,2})', str(models or ''))]
+    if not found:
+        return []
+    low, high = min(found), max(found)
+    names = (load(BASE / 'device_names.json').get('names') or {})
+    tokens = []
+    for product, name in names.items():
+        match = re.match(r'iPhone\s*(\d{1,2})', str(name or ''))
+        if match and low <= int(match.group(1)) <= high:
+            tokens.append(product)
+    return tokens
+
+
+def scope(kind, tokens=(), note=''):
+    return {'kind': kind, 'tokens': sorted({str(t) for t in tokens if t}), 'note': note}
+
+
+def target_kind(name):
+    """What a target is, from the source's own words where it says so.
+
+    'needs_schematic' is the source's answer and is kept as one. A part number is an IC.
+    Everything else is a path or a domain, and this script marks the ones it decided itself
+    so a reader can tell the source's word from ours.
+    """
+    text = str(name or '')
+    if re.search(r'schematic|схем|схем[аы]', text, re.I):
+        return 'needs_schematic', 'source'
+    if PART.match(text.strip()):
+        return 'ic', 'generator'
+    return 'domain', 'generator'
+
+
+class Builder:
+    def __init__(self):
+        self.rows, self.kept_out = [], []
+        self.seen = set()
+
+    def add(self, row):
+        rule = row['rule_id']
+        problem = self.problem(row)
+        if problem:
+            row = dict(row)
+            row['quarantine_reason'] = problem
+            self.kept_out.append(row)
+            return None
+        if rule in self.seen:
+            # Two source rows for one subject are the source's own two readings. Both are
+            # kept, the second under its own id, and both say they contest each other: the
+            # app shows both and picks neither.
+            original = rule
+            number = 2
+            while rule in self.seen:
+                rule = '%s-%d' % (original, number)
+                number += 1
+            row = dict(row)
+            row['rule_id'] = rule
+            row['contested'] = True
+            row['contested_with'] = original
+        self.seen.add(row['rule_id'])
+        self.rows.append(row)
+        return row
+
+    @staticmethod
+    def problem(row):
+        if not (row.get('source_ref') or {}).get('file'):
+            return 'no-source-file'
+        pattern = row.get('match_pattern') or {}
+        if not pattern.get('text'):
+            return 'no-pattern'
+        if len(str(pattern.get('text'))) < int(pattern.get('min_len') or 0):
+            return 'pattern-too-short'
+        if pattern.get('kind') == 'literal' and str(pattern.get('text')).strip().lower() in GENERIC:
+            return 'generic-pattern'
+        if not (row.get('mapped_target') or {}).get('name'):
+            return 'no-target'
+        if row.get('claim_tier') == 'CONDITIONAL_HINT' and not row.get('verification_step'):
+            return 'no-verification-step'
+        return ''
+
+
+def version_of(path, fallback=''):
+    raw = load(path)
+    meta = raw.get('meta') or raw.get('source') or {}
+    for key in ('generated_at', 'generated', 'workbook'):
+        value = meta.get(key) if isinstance(meta, dict) else None
+        if value:
+            return str(value)
+    return fallback or str(date.today())
+
+
+def source_version(path):
+    return {'file': str(Path(path).relative_to(BASE)).replace('\\', '/'),
+            'version': version_of(path), 'sha256': sha(path)}
+
+
+def base_row(rule, domain, pattern, board, tier, name, source_ref, sv, **extra):
+    kind, kind_source = target_kind(name)
+    row = {
+        'rule_id': rule,
+        'log_domain': list(domain),
+        'match_pattern': pattern,
+        'board_scope': board,
+        'claim_tier': tier,
+        'mapped_target': {'kind': kind, 'name': str(name or ''), 'series': '',
+                          'kind_source': kind_source},
+        'source_ref': source_ref,
+        'source_version': sv,
+        'verification_step': extra.get('verification_step', ''),
+        'do_not_assume': extra.get('do_not_assume', ''),
+        'priority': int(extra.get('priority', 100)),
+        'exclude': list(extra.get('exclude') or []),
+        'requires': list(extra.get('requires') or []),
+        'verified_on': [],
+        'provenance': extra.get('provenance', 'documented'),
+    }
+    return row
+
+
+def error_codes(builder):
+    path = BASE / 'error_codes.json'
+    raw = load(path)
+    sv = source_version(path)
+    for entry in raw['codes']:
+        code = str(entry.get('code'))
+        domains = entry.get('domains') or []
+        name = (domains[0] or {}).get('name') if domains else ''
+        source = entry.get('source') or {}
+        builder.add(base_row(
+            'ERR-%s' % code, ['restore'], token(code), scope('all', note='the catalogue gives no model scope'),
+            'FACT_TABLE', name,
+            {'file': source.get('file') or raw['meta'].get('workbook', ''), 'sheet': entry.get('source_sheet') or '',
+             'locator': '', 'level': 'sheet', 'label': source.get('label') or '', 'meaning': source.get('meaning') or ''},
+            sv, do_not_assume=entry.get('do_not_assume') or '',
+            verification_step=entry.get('action') if entry.get('blocking') else ''))
+
+
+def checkpoints(builder):
+    path = BASE / 'checkpoints.json'
+    raw = load(path)
+    sv = source_version(path)
+    meta = raw['meta']
+    for code, entry in raw['checkpoints'].items():
+        name = entry.get('function') or entry.get('gloss') or entry.get('identifier') or ''
+        models = str(entry.get('models') or '')
+        if re.search(r'\ball\b', models, re.I):
+            board = scope('all', note=models)
+        else:
+            covered = boards_from_prose(models)
+            board = scope('family', covered, models) if covered else scope('unresolved', note=models)
+        builder.add(base_row(
+            'CP-%s' % code, ['restore'], token('0x' + code.lstrip('0x')), board, 'FACT_TABLE', name,
+            {'file': meta.get('workbook', ''), 'sheet': meta.get('sheet', ''), 'locator': '',
+             'level': 'sheet', 'label': entry.get('confidence') or '', 'meaning': ''},
+            sv))
+
+
+def panic_reference(builder):
+    path = BASE / 'data' / 'panic_reference.json'
+    raw = load(path)
+    sv = source_version(path)
+    conflicts = {str(item.get('subject', '')).lower() for item in raw.get('conflicts') or []}
+    for record in raw['records']:
+        kind = record.get('record_type')
+        code = str(record.get('code') or '')
+        pattern = token(record.get('code_normalized') or '') if record.get('code_normalized') else literal(code)
+        if not pattern:
+            continue
+        model = str(record.get('model_range') or '')
+        if re.search(r'\b(all|universal)\b', model, re.I):
+            board = scope('all', note=model)
+        else:
+            covered = boards_from_prose(model)
+            board = scope('family', covered, model) if covered else scope('unresolved', note=model)
+        conditional = kind == 'model_dependent_code' or code.lower() in conflicts
+        source = record.get('source') or {}
+        name = record.get('component') or ''
+        if re.search(r'schematic', str(name), re.I):
+            conditional = True
+        builder.add(base_row(
+            'PANIC-%s' % (record.get('id') or code), ['panic'], pattern, board,
+            'CONDITIONAL_HINT' if conditional else 'FACT_TABLE', name,
+            {'file': source.get('file') or '', 'sheet': source.get('sheet') or '',
+             'locator': source.get('location') or '', 'level': 'row',
+             'label': record.get('confidence') or '', 'meaning': record.get('meaning') or ''},
+            sv, do_not_assume='' if record.get('action') else '',
+            verification_step=record.get('action') if (conditional and record.get('action')) else ''))
+
+
+def sensors(builder):
+    path = BASE / 'panic_sensors.json'
+    raw = load(path)
+    sv = source_version(path)
+    by_series = {}
+    for product, series in (raw.get('product_types') or {}).items():
+        by_series.setdefault(str(series), []).append(product)
+    for row in raw.get('rows') or []:
+        code = str(row.get('code') or '')
+        series = str(row.get('series') or '')
+        if re.search(r'universal', series, re.I):
+            board = scope('all', note=series)
+        else:
+            board = scope('family', by_series.get(series, ()), series)
+        builder.add(base_row(
+            'SENSOR-%s-%s' % (code, re.sub(r'\W+', '', series) or 'all'), ['panic'], token(code), board,
+            'FACT_TABLE', row.get('component') or '',
+            {'file': 'panic_sensors.json', 'sheet': row.get('source') or '', 'locator': '',
+             'level': 'sheet', 'label': row.get('confidence') or '', 'meaning': row.get('traces') or ''},
+            sv, verification_step=row.get('action') or ''))
+
+
+def iboot(builder):
+    path = BASE / 'iboot_panic_reference.json'
+    raw = load(path)
+    sv = source_version(path)
+    for record in raw.get('records') or []:
+        lookup = record.get('lookup') or {}
+        claim = record.get('claim') or {}
+        pattern = token(lookup.get('code_hex') or (str(lookup.get('code_dec')) if lookup.get('code_dec') else ''))
+        if not pattern:
+            continue
+        models = claim.get('applicable_models') or claim.get('board') or ''
+        board = scope('family', [models], models) if models else scope('unresolved', note='the reference names no board')
+        sources = record.get('sources') or [{}]
+        first = sources[0]
+        name = claim.get('subsystem') or claim.get('label') or ''
+        conditional = bool(record.get('conflict_group'))
+        builder.add(base_row(
+            'IBOOT-%s' % (record.get('id') or pattern['text']), ['iboot'], pattern, board,
+            'CONDITIONAL_HINT' if conditional else 'FACT_TABLE', name,
+            {'file': first.get('file') or '', 'sheet': first.get('sheet') or '',
+             'locator': ('row %s' % first.get('row')) if first.get('row') else '', 'level': 'row',
+             'label': (record.get('status') or {}).get('source_status') or '',
+             'meaning': (record.get('status') or {}).get('evidence_status') or ''},
+            sv, verification_step=(record.get('repair') or '') if conditional else ''))
+
+
+def mids(builder):
+    """The MID registry: the manufacturer behind a MIPI MID.
+
+    These are the only rows in the table that come from the technician's own reference work
+    rather than from the app's own tables, so they are marked unconfirmed. A MID names who
+    made a part, not which rail it sits on: the target is the vendor, and the row says so.
+    """
+    path = BASE / 'data' / 'mids.json'
+    raw = load(path)
+    sv = source_version(path)
+    source = raw.get('source') or {}
+    for row in raw.get('mids') or []:
+        mid = str(row.get('mid') or '')
+        builder.add(base_row(
+            'MID-%s' % mid, ['register'], token(mid, 3), scope('all', note='the registry is not model-scoped'),
+            'FACT_TABLE', row.get('company') or '',
+            {'file': source.get('workbook') or 'mids.json', 'sheet': (source.get('sheets') or [''])[0],
+             'locator': '', 'level': 'sheet', 'label': row.get('confidence') or '',
+             'meaning': row.get('notes') or ''},
+            sv, provenance='candidate'))
+
+
+def write(path, meta, rows):
+    """One row per line, so a change to one row is one line in a diff."""
+    body = ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in rows)
+    path.write_text('{\n "meta": ' + json.dumps(meta, ensure_ascii=False) +
+                    ',\n "rows": [\n' + body + '\n ]\n}\n', encoding='utf-8')
+
+
+def main():
+    builder = Builder()
+    error_codes(builder)
+    checkpoints(builder)
+    panic_reference(builder)
+    sensors(builder)
+    iboot(builder)
+    mids(builder)
+    documented = sum(1 for row in builder.rows if row['provenance'] == 'documented')
+    candidate = sum(1 for row in builder.rows if row['provenance'] == 'candidate')
+    meta = {
+        'name': NAME,
+        'generated': str(date.today()),
+        'generated_by': 'tools/gen_logintel_links.py',
+        'sources': [source_version(BASE / name) for name in
+                    ('error_codes.json', 'checkpoints.json', 'data/panic_reference.json',
+                     'panic_sensors.json', 'iboot_panic_reference.json', 'data/mids.json')],
+        'rows': len(builder.rows),
+        'documented': documented,
+        'candidate': candidate,
+        'quarantined': len(builder.kept_out),
+        'rules': {
+            'pattern': 'a token or a literal over the log\'s own English text; never a translated sentence',
+            'scope': 'unresolved is kept as unresolved and is never widened to all',
+            'tier': 'a conditional row ships only with a verification step; without one it is quarantined',
+            'target_kind': 'needs_schematic comes from the source; ic is recognised by a part number; the rest are domains',
+        },
+    }
+    write(OUT, meta, builder.rows)
+    reasons = {}
+    for row in builder.kept_out:
+        reasons[row['quarantine_reason']] = reasons.get(row['quarantine_reason'], 0) + 1
+    write(QUARANTINE, {'generated': meta['generated'], 'reasons': reasons,
+                       'rows': len(builder.kept_out)}, builder.kept_out)
+    print('rows %d (documented %d, candidate %d), quarantined %d %s'
+          % (len(builder.rows), documented, candidate, len(builder.kept_out), reasons))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

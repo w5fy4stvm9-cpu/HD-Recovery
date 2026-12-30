@@ -1,0 +1,392 @@
+"""The three kinds, the table, and the rules that make them structural.
+
+The point of this file is not coverage. It is that the four things the family promises are
+checked by the build and not by care:
+
+  * a line cannot be printed as the wrong kind, because only the constructors make claims and
+    each one refuses the kind without the fields that make it true;
+  * a link cannot exist without a row that names its source, and a conditional row cannot
+    ship without a verification step;
+  * nothing in the package can carry a probability, because there is no field for one and no
+    identifier that names one;
+  * no row can go quietly stale: its source_version carries the hash of the file it came
+    from, and this file recomputes that hash.
+"""
+import ast
+import hashlib
+import json
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+import i18n
+from logintel import claim as C
+from logintel import links as L
+from logintel import render as R
+
+BASE = Path(__file__).resolve().parent
+PACKAGE = BASE / 'logintel'
+ARABIC = re.compile(r'[\u0600-\u06FF]')
+
+
+def fixture_table(path, rows):
+    path.write_text(json.dumps({'meta': {'name': L.NAME}, 'rows': rows}, ensure_ascii=False),
+                    encoding='utf-8')
+    return path
+
+
+def a_row(rule, **extra):
+    row = {
+        'rule_id': rule,
+        'log_domain': ['panic'],
+        'match_pattern': {'kind': 'token', 'text': '0x200000', 'min_len': 2},
+        'board_scope': {'kind': 'all', 'tokens': [], 'note': ''},
+        'claim_tier': 'FACT_TABLE',
+        'mapped_target': {'kind': 'domain', 'name': 'Face ID', 'series': '', 'kind_source': 'generator'},
+        'source_ref': {'file': 'reference.docx', 'sheet': '', 'locator': 'row 2', 'level': 'row',
+                       'label': 'Reference', 'meaning': ''},
+        'source_version': {'file': 'data/panic_reference.json', 'version': '1', 'sha256': '0'},
+        'verification_step': '', 'do_not_assume': '', 'priority': 100, 'exclude': [],
+        'requires': [], 'verified_on': [], 'provenance': 'documented',
+    }
+    row.update(extra)
+    return row
+
+
+class Fixture(unittest.TestCase):
+    """A table of three rows, so the constructors and the order have something to refuse."""
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.path = Path(self.folder.name) / 'table.json'
+        fixture_table(self.path, [
+            a_row('R-ALL'),
+            a_row('R-EXACT', board_scope={'kind': 'exact', 'tokens': ['iPhone14,2'], 'note': ''}),
+            a_row('R-UNSOURCED', source_ref={'file': '', 'sheet': '', 'locator': '', 'level': 'file',
+                                             'label': '', 'meaning': ''}),
+        ])
+        L.use(str(self.path), str(Path(self.folder.name) / 'q.json'))
+
+    def tearDown(self):
+        L.use(None)
+        self.folder.cleanup()
+
+    def reading(self):
+        return C.reading('panic(cpu 0 caller 0xfffffff01a2b3c4d): "i2c0::timeout"',
+                         'panic-full-2026-12-28.ips line 12')
+
+
+class TheThreeKinds(Fixture):
+    def test_a_reading_carries_the_text_and_the_place(self):
+        item = self.reading()
+        self.assertEqual(item.kind, C.READING)
+        self.assertIn('i2c0::timeout', item.quote)
+        self.assertIn('line 12', item.where)
+
+    def test_a_reading_without_a_quote_or_a_place_is_refused(self):
+        with self.assertRaises(C.ClaimError):
+            C.reading('', 'file line 1')
+        with self.assertRaises(C.ClaimError):
+            C.reading('panic', '')
+
+    def test_a_link_needs_a_row_that_exists(self):
+        with self.assertRaises(L.UnknownRow):
+            C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-NOT-THERE', 'Reference',
+                   rests_on=[self.reading()])
+
+    def test_a_link_refuses_a_row_with_no_source(self):
+        with self.assertRaises(C.ClaimError):
+            C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-UNSOURCED', 'Reference',
+                   rests_on=[self.reading()])
+
+    def test_a_link_stands_on_at_least_one_reading(self):
+        with self.assertRaises(C.ClaimError):
+            C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference', rests_on=[])
+
+    def test_a_link_carries_the_sources_own_word_and_no_number(self):
+        item = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference',
+                      rests_on=[self.reading()])
+        self.assertEqual(item.source_label, 'Reference')
+        with self.assertRaises(C.ClaimError):
+            C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', '', rests_on=[self.reading()])
+
+    def test_a_hypothesis_needs_a_reading_under_it(self):
+        with self.assertRaises(C.ClaimError):
+            C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'}, [],
+                         'measure i2c0 on the board', 'the bus answers in a second read')
+
+    def test_a_hypothesis_needs_a_step_that_would_confirm_it(self):
+        with self.assertRaises(C.ClaimError):
+            C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+                         [self.reading()], '', 'the bus answers in a second read')
+
+    def test_a_hypothesis_needs_what_would_kill_it(self):
+        with self.assertRaises(C.ClaimError):
+            C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+                         [self.reading()], 'measure i2c0', '')
+
+    def test_a_hypothesis_is_built_when_all_three_are_there(self):
+        item = C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+                            [self.reading()], 'measure i2c0 on the board',
+                            'the bus answers in a second read')
+        self.assertEqual(item.kind, C.HYPOTHESIS)
+        self.assertEqual(item.verification, 'measure i2c0 on the board')
+        self.assertTrue(item.rests_on)
+
+    def test_there_is_no_field_for_a_sentence_or_a_probability(self):
+        names = {field for field in C.Claim.__dataclass_fields__}
+        for banned in ('text', 'sentence', 'percent', 'probability', 'score', 'confidence_number'):
+            self.assertNotIn(banned, names)
+
+    def test_the_same_claim_built_twice_has_the_same_id(self):
+        first = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference',
+                       rests_on=[self.reading()])
+        second = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference',
+                        rests_on=[self.reading()])
+        self.assertEqual(first.id(), second.id())
+
+
+class TheRenderer(Fixture):
+    def claims(self):
+        reading = self.reading()
+        return [reading,
+                C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference', rests_on=[reading]),
+                C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+                             [reading], 'measure i2c0', 'the bus answers')]
+
+    def test_the_badge_is_the_kind_and_comes_from_the_claim(self):
+        rows = R.rows(self.claims())
+        self.assertEqual([row['kind'] for row in rows], [C.READING, C.LINK, C.HYPOTHESIS])
+
+    def test_every_kind_carries_only_its_own_fields(self):
+        reading, link, hypothesis = R.rows(self.claims())
+        self.assertIn('quote', reading)
+        self.assertNotIn('target', reading)
+        self.assertIn('rule', link)
+        self.assertNotIn('verification', link)
+        self.assertIn('verification', hypothesis)
+        self.assertNotIn('target', hypothesis)
+
+    def test_nothing_but_a_claim_reaches_the_renderer(self):
+        with self.assertRaises(C.ClaimError):
+            R.rows([{'kind': 'reading', 'text': 'i2c0 timeout'}])
+
+    def test_every_line_renders_in_every_language_without_a_hole(self):
+        catalog = i18n.catalog()
+        for code in catalog.codes:
+            for row in R.rows(self.claims(), code):
+                self.assertNotIn('{', row['text'], (code, row['key']))
+                self.assertTrue(row['text'].strip())
+
+    def test_the_counts_add_up(self):
+        self.assertEqual(R.kinds(self.claims()), {C.READING: 1, C.LINK: 1, C.HYPOTHESIS: 1})
+
+
+class TheSentences(unittest.TestCase):
+    def test_every_frame_is_one_kind_and_one_kind_only(self):
+        self.assertEqual(len(C.SENTENCES), 3)
+        self.assertEqual(set(C.SENTENCES.values()), set(C.KINDS))
+
+    def test_every_frame_is_in_the_catalogue_in_all_seven_languages(self):
+        catalog = i18n.catalog()
+        for key in C.SENTENCES:
+            self.assertIn(key, catalog.strings)
+            for code in catalog.codes:
+                self.assertTrue(str(catalog.strings[key].get(code, '')).strip()
+                                or code == catalog.source, (key, code))
+        self.assertEqual(catalog.missing(), [])
+
+
+class TheTableOnDisk(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.table = L.Table()
+        cls.raw = json.loads(Path(L.DATA).read_text(encoding='utf-8'))
+        cls.quarantine = json.loads(Path(L.QUARANTINE).read_text(encoding='utf-8'))
+
+    def test_the_table_is_not_empty(self):
+        self.assertGreater(len(self.table.rows), 1000)
+
+    def test_rule_ids_are_unique(self):
+        ids = [row['rule_id'] for row in self.table.rows]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_every_row_names_a_source_file(self):
+        missing = [row['rule_id'] for row in self.table.rows
+                   if not (row.get('source_ref') or {}).get('file')]
+        self.assertEqual(missing, [])
+
+    def test_every_conditional_row_ships_with_a_verification_step(self):
+        missing = [row['rule_id'] for row in self.table.rows
+                   if row['claim_tier'] == 'CONDITIONAL_HINT' and not row.get('verification_step')]
+        self.assertEqual(missing, [])
+
+    def test_no_pattern_carries_arabic(self):
+        # The pattern matches the log's own English text whatever the interface language is.
+        found = [(row['rule_id'], row['match_pattern']['text']) for row in self.table.rows
+                 if ARABIC.search(row['match_pattern']['text'])]
+        self.assertEqual(found, [])
+
+    def test_every_pattern_is_long_enough_to_mean_something(self):
+        short = [row['rule_id'] for row in self.table.rows
+                 if len(row['match_pattern']['text']) < int(row['match_pattern'].get('min_len') or 0)]
+        self.assertEqual(short, [])
+
+    def test_every_target_is_a_kind_this_build_knows(self):
+        unknown = sorted({row['mapped_target']['kind'] for row in self.table.rows}
+                         - set(C.TARGET_KINDS))
+        self.assertEqual(unknown, [])
+
+    def test_every_scope_is_a_kind_this_build_knows(self):
+        unknown = sorted({row['board_scope']['kind'] for row in self.table.rows} - set(L.SCOPES))
+        self.assertEqual(unknown, [])
+
+    def test_every_tier_is_one_of_the_two(self):
+        self.assertEqual(sorted({row['claim_tier'] for row in self.table.rows}), sorted(L.TIERS))
+
+    def test_no_row_carries_a_probability_field(self):
+        banned = ('percent', 'percentage', 'probability', 'score', 'chance', 'weight')
+        for row in self.table.rows:
+            for key in row:
+                self.assertNotIn(key.lower(), banned, row['rule_id'])
+
+    def test_a_row_whose_source_changed_is_flagged(self):
+        # The row carries the hash of the file it came from. When that file changes, the row
+        # is stale until the generator runs again, and this is what says so.
+        stale = []
+        for row in self.table.rows:
+            version = row.get('source_version') or {}
+            path = BASE / str(version.get('file') or '')
+            if not path.is_file():
+                stale.append((row['rule_id'], 'missing'))
+                continue
+            if hashlib.sha256(path.read_bytes()).hexdigest() != version.get('sha256'):
+                stale.append((row['rule_id'], 'hash'))
+        self.assertEqual(stale[:5], [])
+
+    def test_every_row_in_the_quarantine_says_why_it_is_there(self):
+        rows = self.quarantine.get('rows') or []
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertTrue(row.get('quarantine_reason'), row.get('rule_id'))
+
+    def test_the_quarantine_holds_every_conditional_row_without_a_step(self):
+        rows = self.quarantine.get('rows') or []
+        reasons = {row['quarantine_reason'] for row in rows}
+        self.assertIn('no-verification-step', reasons)
+
+    def test_the_meta_counts_match_the_rows(self):
+        meta = self.raw['meta']
+        self.assertEqual(meta['rows'], len(self.table.rows))
+        self.assertEqual(meta['documented'] + meta['candidate'], len(self.table.rows))
+        self.assertEqual(meta['quarantined'], len(self.quarantine.get('rows') or []))
+
+
+class TheOrder(Fixture):
+    def test_a_row_whose_conditions_were_met_comes_first(self):
+        fixture_table(self.path, [
+            a_row('R-PLAIN'),
+            a_row('R-CONDITIONAL', requires=[{'kind': 'log_names', 'value': 'seal_system_volume'}]),
+        ])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000 seal_system_volume',
+                               facts={'named': ['seal_system_volume']})
+        self.assertEqual([hit['row']['rule_id'] for hit in found['matched']],
+                         ['R-CONDITIONAL', 'R-PLAIN'])
+
+    def test_a_condition_that_was_not_met_puts_the_row_last(self):
+        fixture_table(self.path, [
+            a_row('R-CONDITIONAL', requires=[{'kind': 'log_names', 'value': 'seal_system_volume'}]),
+            a_row('R-PLAIN'),
+        ])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000')
+        self.assertEqual([hit['row']['rule_id'] for hit in found['matched']],
+                         ['R-PLAIN', 'R-CONDITIONAL'])
+
+    def test_an_exact_board_beats_all(self):
+        fixture_table(self.path, [a_row('R-ALL'),
+                                  a_row('R-EXACT', board_scope={'kind': 'exact',
+                                                                'tokens': ['iPhone14,2'], 'note': ''})])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000', board='iPhone14,2')
+        self.assertEqual([hit['row']['rule_id'] for hit in found['matched']], ['R-EXACT', 'R-ALL'])
+
+    def test_a_candidate_row_sits_below_a_documented_one(self):
+        fixture_table(self.path, [a_row('R-CANDIDATE', provenance='candidate'),
+                                  a_row('R-DOCUMENTED')])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000')
+        self.assertEqual([hit['row']['rule_id'] for hit in found['matched']],
+                         ['R-DOCUMENTED', 'R-CANDIDATE'])
+
+    def test_a_verified_row_sits_above_both(self):
+        fixture_table(self.path, [a_row('R-CANDIDATE', provenance='candidate'),
+                                  a_row('R-VERIFIED', verified_on=[{'board': 'iPhone14,2', 'date': '2026-12-30'}])])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000')
+        self.assertEqual([hit['row']['rule_id'] for hit in found['matched']],
+                         ['R-VERIFIED', 'R-CANDIDATE'])
+
+    def test_unresolved_is_not_all(self):
+        fixture_table(self.path, [a_row('R-UNRESOLVED',
+                                        board_scope={'kind': 'unresolved', 'tokens': [], 'note': 'context A'})])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000', board='iPhone14,2')
+        self.assertEqual(found['matched'], [])
+        self.assertEqual([hit['row']['rule_id'] for hit in found['unresolved']], ['R-UNRESOLVED'])
+
+    def test_an_exact_row_with_no_board_known_is_unresolved_not_absent(self):
+        fixture_table(self.path, [a_row('R-EXACT', board_scope={'kind': 'exact',
+                                                                 'tokens': ['iPhone14,2'], 'note': ''})])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000')
+        self.assertEqual(found['matched'], [])
+        self.assertEqual([hit['row']['rule_id'] for hit in found['unresolved']], ['R-EXACT'])
+
+    def test_a_row_can_exclude_a_line_that_also_contains_something_else(self):
+        fixture_table(self.path, [a_row('R-EXCLUDES', exclude=[{'kind': 'token', 'text': 'baseband'}])])
+        L.use(str(self.path))
+        self.assertEqual(L.table().find('panic', '0x200000 baseband panic')['matched'], [])
+        self.assertEqual(len(L.table().find('panic', '0x200000 panic')['matched']), 1)
+
+    def test_a_condition_this_build_cannot_check_is_not_met(self):
+        fixture_table(self.path, [a_row('R-ODD', requires=[{'kind': 'something_new', 'value': 'x'}])])
+        L.use(str(self.path))
+        found = L.table().find('panic', '0x200000')
+        self.assertEqual(found['matched'][0]['row']['rule_id'], 'R-ODD')
+        self.assertFalse(L.table().requires_met(L.table().rows[0], {}))
+
+
+class NoProbabilityAnywhere(unittest.TestCase):
+    """The words are banned in the package's source, not only in the table."""
+
+    BANNED = re.compile(r'percent|probabilit|probability|chance|weight', re.I)
+
+    def test_no_identifier_in_the_package_names_a_probability(self):
+        found = []
+        for path in sorted(PACKAGE.glob('*.py')):
+            tree = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Name) and self.BANNED.search(node.id):
+                    found.append((path.name, node.id))
+                elif isinstance(node, ast.arg) and self.BANNED.search(node.arg):
+                    found.append((path.name, node.arg))
+                elif isinstance(node, ast.keyword) and node.arg and self.BANNED.search(node.arg):
+                    found.append((path.name, node.arg))
+        self.assertEqual(found, [])
+
+    def test_no_string_in_the_package_renders_a_percentage(self):
+        found = []
+        for path in sorted(PACKAGE.glob('*.py')):
+            tree = ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    if '%' in node.value and re.search(r'\d', node.value):
+                        found.append((path.name, node.value[:40]))
+        self.assertEqual(found, [])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -52,6 +52,42 @@
     }
   ],
   "strings": {
+    "Строка {where}: «{quote}»": {
+      "ru": "Строка {where}: «{quote}»",
+      "en": "Line {where}: “{quote}”",
+      "zh": "第 {where} 行：「{quote}」",
+      "ar": "السطر {where}: «{quote}»",
+      "es": "Línea {where}: «{quote}»",
+      "pt": "Linha {where}: «{quote}»",
+      "vi": "Dòng {where}: «{quote}»"
+    },
+    "Связь: {subject} → {target} — {table}, правило {rule}, источник: {label}": {
+      "ru": "Связь: {subject} → {target} — {table}, правило {rule}, источник: {label}",
+      "en": "Link: {subject} → {target} — {table}, rule {rule}, source: {label}",
+      "zh": "关联：{subject} → {target} — {table}，规则 {rule}，来源：{label}",
+      "ar": "ربط: {subject} ← {target} — {table}، القاعدة {rule}، المصدر: {label}",
+      "es": "Vínculo: {subject} → {target} — {table}, regla {rule}, fuente: {label}",
+      "pt": "Vínculo: {subject} → {target} — {table}, regra {rule}, fonte: {label}",
+      "vi": "Liên kết: {subject} → {target} — {table}, quy tắc {rule}, nguồn: {label}"
+    },
+    "Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.": {
+      "ru": "Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.",
+      "en": "Hypothesis: {claim}. Would confirm it: {verification}. Would kill it: {kills}.",
+      "zh": "假设：{claim}。可证实：{verification}。可推翻：{kills}。",
+      "ar": "احتمال: {claim}. يأكده: {verification}. يلغيه: {kills}.",
+      "es": "Hipótesis: {claim}. Lo confirmaría: {verification}. Lo descartaría: {kills}.",
+      "pt": "Hipótese: {claim}. Confirmaria: {verification}. Descartaria: {kills}.",
+      "vi": "Giả thuyết: {claim}. Xác nhận: {verification}. Bác bỏ: {kills}."
+    },
+    "Это совпадает с правилом {rule} из таблицы.": {
+      "ru": "Это совпадает с правилом {rule} из таблицы.",
+      "en": "This matches rule {rule} in the table.",
+      "zh": "这与表中的规则 {rule} 相符。",
+      "ar": "ده يتفق مع القاعدة {rule} من الجدول.",
+      "es": "Esto coincide con la regla {rule} de la tabla.",
+      "pt": "Isto coincide com a regra {rule} da tabela.",
+      "vi": "Điều này khớp với quy tắc {rule} trong bảng."
+    },
     "Отчёты об аварийных перезагрузках": {
       "ru": "Отчёты об аварийных перезагрузках",
       "en": "Panic reports",
