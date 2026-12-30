@@ -694,7 +694,8 @@ html[data-theme=light] .boot-line[data-kind=error][data-sev=warn] .boot-text,htm
 .env-row{display:flex;flex-wrap:nowrap;gap:7px;align-items:baseline;font-size:12px;line-height:1.55;padding:2px 0;border-bottom:1px solid rgba(33,51,72,.55)}
 .env-name{flex:0 0 auto;color:#a9bcd1;direction:ltr;unicode-bidi:isolate;max-width:46%;overflow-wrap:anywhere}
 .env-val{flex:0 1 auto;min-width:0;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
-.env-pair{flex:0 1 auto;min-width:0;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:inherit}
+.env-pair{display:inline-flex;flex-wrap:nowrap;gap:8px;align-items:baseline;min-width:0;max-width:100%;direction:ltr;unicode-bidi:isolate;color:inherit}
+.env-text{min-width:0;overflow-wrap:anywhere}
 .env-copy{flex:0 0 auto}
 .env-say{margin:5px 0 2px}
 .env-check{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-top:4px}
@@ -1345,13 +1346,17 @@ function envCopy(text,button){
   button.onclick=async()=>{try{await navigator.clipboard.writeText(text);button.textContent=T('Скопировано')}
     catch(e){button.textContent=T('Копировать')}};
   return button}
+function envPair(name,value,raw){
+  const pair=envText('bdi','env-pair','','ltr');
+  pair.append(envText('span','env-text',name+' = '+value));
+  pair.append(envCopy(raw||(name+' = '+value),envText('button','env-copy','')));
+  return pair}
 function envRow(row){
   const line=envText('div','env-row'+(row.change==='changed'?' is-changed':row.change==='added'?' is-added':''));
   if(row.label)line.append(envText('span','iboot-label',T(row.label)));
-  line.append(envText('bdi','env-pair',row.name+' = '+row.value,'ltr'));
+  line.append(envPair(row.name,row.value,row.raw));
   if(row.change==='changed'&&row.before)line.append(envText('span','env-before',envSay({key:'Было: {value}',fields:{value:row.before}})));
   else if(row.change==='added')line.append(envText('span','iboot-label',T('Добавлено')));
-  line.append(envCopy(row.raw||(row.name+' = '+row.value),envText('button','env-copy','')));
   return line}
 let envFilter='',envOnlyChanged=false,envRows=[],envFolder='';
 function envPaint(){
@@ -1380,7 +1385,7 @@ function envPinned(summary){
     if(row.flag==='warning')flag.style.color='#ffc07a';
     line.append(flag);
     if(row.label)line.append(envText('span','iboot-label',T(row.label)));
-    line.append(envText('bdi','env-pair',row.name+' = '+row.value,'ltr'));
+    line.append(envPair(row.name,row.value,''));
     box.append(line)}
   return box}
 function envChecks(checks){
