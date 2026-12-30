@@ -61,7 +61,6 @@ VID_PID = re.compile(r'VID_([0-9A-Fa-f]{4})&PID_([0-9A-Fa-f]{4})', re.I)
 CHIP_ID = re.compile(r'\d{1,10}')
 # A chip id or an ECID printed as bare hex, with no 0x in front: letters in it settle that it
 # is not a decimal number, which is the only case where guessing the base is safe.
-BARE_HEX = re.compile(r'[0-9A-Fa-f]{9,16}')
 
 FIELD_KEYS = ('seq', 'at', 'kind', 'source', 'mode', 'mode_word', 'mode_state', 'cpid',
               'ecid', 'cpid_hex', 'ecid_hex', 'ids_state', 'serial', 'pid', 'pwnd',
@@ -87,21 +86,11 @@ def usb_ids(path):
 def ecid_text(value):
     """The ECID in the one form the app shows everywhere: sixteen hex digits, 0x in front.
 
-    The readers do not agree on a form - lockdown answers UniqueChipID in decimal, the bootloader
-    prints hex - and the technician compares this number across screens, so the display is
-    normalised here and only here. What each reader answered stays on the event beside it: the
-    two forms of this number do not always agree bit for bit, and the record keeps both.
+    The implementation lives in devicestate, beside the reader that takes the number off the
+    bootloader, so the timeline, the state card and the device card cannot drift apart. This
+    name stays for the timeline's own tests and for the events it formats.
     """
-    text = str(value or '').strip()
-    if not text:
-        return ''
-    try:
-        return '0x%016X' % int(text, 0)
-    except ValueError:
-        pass
-    if BARE_HEX.fullmatch(text):
-        return '0x%016X' % int(text, 16)
-    return text
+    return devicestate.ecid_text(value)
 
 
 def chip_id_text(value):

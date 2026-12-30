@@ -2081,14 +2081,14 @@ function showDeviceFacts(s){const box=document.querySelector('[data-device-facts
   const recRead=!!(rec&&rec.fields&&Object.keys(rec.fields).length);
   if(rec&&(st==='recovery'||st==='dfu'||(recRead&&(recMode==='recovery'||recMode==='dfu'||recMode==='wtf')))){
     const f=rec.fields||{},rows=[];
-    const add=(k,v)=>{if(v)rows.push([k,v])};
+    const add=(k,v,note)=>{if(v)rows.push([k,v,note||''])};
     const na=T('Недоступно в этом режиме');
     add('Режим',f.MODE);
     if(rec.name)add('Модель',rec.name+(rec.name_source==='table'&&f.PRODUCT?' · '+T('по PRODUCT'):''));
     add('Идентификатор',f.PRODUCT);
     if(f.CPID)add('Чип',((rec.chip&&rec.chip.name)?rec.chip.name+' · ':'')+f.CPID+' · '+T('по CPID'));
     if(f.MODEL||f.BDID)add('Плата',[f.MODEL,f.BDID?(T('BDID')+' '+f.BDID):''].filter(Boolean).join(' · '));
-    add('ECID',f.ECID);
+    add('ECID',f.ECID?ecidHex(f.ECID):'',f.ECID?ecidTooltip(f.ECID):'');
     add('Загрузчик',f.SRTG&&f.SRTG!=='N/A'?f.SRTG:'');
     add('CPRV',f.CPRV);add('CPFM',f.CPFM);add('SCEP',f.SCEP);add('IBFL',f.IBFL);
     add('Серийный номер',f.SRNM&&f.SRNM!=='N/A'?f.SRNM:'');
@@ -2098,7 +2098,8 @@ function showDeviceFacts(s){const box=document.querySelector('[data-device-facts
     if(rec.message){const n=document.createElement('div');n.className='notice';n.textContent=T(rec.message);box.append(n)}
     for(const [label,value,why] of rows){const line=document.createElement('div');line.className='fact';
       const k=document.createElement('span');k.className='fact-k';k.textContent=T(label);
-      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';v.textContent=value;line.append(k,v);box.append(line)}
+      const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';v.textContent=value;
+      if(why)v.title=why;line.append(k,v);box.append(line)}
     for(const label of ['iOS','Сборка','Накопитель','Аккумулятор','Циклы аккумулятора','UDID']){
       const line=document.createElement('div');line.className='fact';
       const k=document.createElement('span');k.className='fact-k';k.textContent=T(label);
@@ -2556,10 +2557,10 @@ const PURPLE_WHY={
   'too-large':'iBSS в IPSW больше 8 МБ: это не тот файл.'
 };
 function purpleWhy(reason,fields){const tpl=PURPLE_WHY[reason];return tpl?fillKey(tpl,fields||{}):String(reason||'')}
-function purpleFact(box,label,value){
+function purpleFact(box,label,value,marker,note){
   const line=document.createElement('div');line.className='fact';
   const k=document.createElement('span');k.className='fact-k';k.textContent=T(label);
-  const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';v.textContent=value||'—';
+  const v=document.createElement('bdi');v.dir='ltr';v.className='fact-v';if(note)v.title=note;v.textContent=value||'—';
   line.append(k,v);box.append(line)}
 function renderPurpleDevice(d){
   const box=document.querySelector('[data-purple-device]');if(!box)return;
@@ -2567,7 +2568,7 @@ function renderPurpleDevice(d){
   if(!d){const n=document.createElement('div');n.className='notice';n.textContent=T('Телефон ещё не читался.');box.append(n);return}
   if(!d.ok){const n=document.createElement('div');n.className='notice';n.textContent=purpleWhy(d.reason);box.append(n);return}
   purpleFact(box,'Режим',d.mode);purpleFact(box,'Плата',d.board);purpleFact(box,'Идентификатор',d.product);
-  purpleFact(box,'Чип',d.cpid);purpleFact(box,'BDID',d.bdid);purpleFact(box,'ECID',d.ecid)}
+  purpleFact(box,'Чип',d.cpid);purpleFact(box,'BDID',d.bdid);purpleFact(box,'ECID',d.ecid?ecidHex(d.ecid):d.ecid,'',d.ecid?ecidTooltip(d.ecid):'')}
 function renderPurpleBoards(p){
   const box=document.querySelector('[data-purple-boards]');if(!box)return;
   const sig=JSON.stringify((p.boards||[]).map(r=>[r.board,r.selected,r.connected,r.complete,r.status_key,r.status_fields,r.stage1,r.stage2]));
@@ -2681,7 +2682,7 @@ function renderPurpleExit(p){
   const exit=p&&p.exit;
   if(rec){
     rec.textContent=p&&p.record&&p.record.set
-      ? fillKey('Приложение записало boot-args для телефона {ecid}: выход их очистит.',{ecid:p.record.ecid||'—'})
+      ? fillKey('Приложение записало boot-args для телефона {ecid}: выход их очистит.',{ecid:ecidHex(p.record.ecid)||'—'})
       : T('Приложение не меняло boot-args: выход их не трогает.');
   }
   if(box){
@@ -3147,6 +3148,9 @@ function renderRamdisk(r){
          to put in it. The sentence is translated here, not built in Python. */
       const text=row.key?T(row.key).replace('{marker}',row.marker||''):T(row.value);
       const v=document.createElement('bdi');v.dir='auto';v.textContent=text;
+      /* An ECID is shown in hex and carries the reading it came from in decimal: the booted
+         value and the recovery value are two readings of one chip and both stay reachable. */
+      if(row.ecid_raw)v.title=(row.ecid_raw||[]).map(ecidTooltip).filter(Boolean).join(' · ');
       el.append(k,v);box.append(el)})
     if(r.note){const note=document.createElement('p');note.className='small';note.textContent=T(r.note);box.append(note)}}
 }
@@ -4134,7 +4138,7 @@ function renderLogWalk(r,into){const box=into||document.querySelector('[data-log
 if(r.saved_debug)box.append(savedDebugCard(r.saved_debug));
 if(r.baseband&&r.baseband.length)box.append(basebandCard(r.baseband));
 if(!r.stages||!r.stages.length){if(r.errors&&r.errors.length)box.append(logErrorsLine(r));box.append(logLine(T('В журнале нет строк шагов'),'notice'));return}
-const d=r.device||{};const parts=[];if(d.product)parts.push(T('Модель')+': '+d.product);if(d.build)parts.push(T('Сборка')+': '+d.build);if(d.ios)parts.push(T('Версия iOS')+': '+d.ios);if(d.ecid)parts.push('ECID: '+d.ecid);
+const d=r.device||{};const parts=[];if(d.product)parts.push(T('Модель')+': '+d.product);if(d.build)parts.push(T('Сборка')+': '+d.build);if(d.ios)parts.push(T('Версия iOS')+': '+d.ios);if(d.ecid)parts.push('ECID: '+ecidHex(d.ecid));
 if(parts.length){const info=document.createElement('div');info.className='error-meta';info.append(document.createTextNode(T('Устройство из журнала')+': '));info.append(joinedLtr(parts));box.append(info)}
 else box.append(logLine(T('Значения нет в журнале'),'error-meta'));
 const steps=document.createElement('div');steps.className='small';steps.append(document.createTextNode(T('Шагов в журнале')+': '));steps.append(ltrValue(String(r.stages.length)));box.append(steps);
@@ -4961,12 +4965,12 @@ function renderIdentity(s){
   const act=f.activation?(ACT[String(f.activation).trim()]?T(ACT[String(f.activation).trim()]):f.activation):'';
   const rows=[[T('Версия iOS'),f.version],[T('Серийный номер'),f.serial],[T('IMEI 1'),f.imei],
     [T('Идентификатор модели'),f.product],[T('Имя'),f.name],[T('Регион продажи'),f.region],
-    [T('Активация'),act],['ECID',f.ecid]];
-  for(const [label,value,why] of rows){
+    [T('Активация'),act],['ECID',f.ecid?ecidHex(f.ecid):'',f.ecid?ecidTooltip(f.ecid):'']];
+  for(const [label,value,why,note] of rows){
     /* A row with a reason carries a dash and keeps the reason in its tooltip. The four rows this
        program cannot read at all - jailbreak, ID lock, manufacturing date, warranty - are gone:
        they listed a limit four times on a card a customer reads. */
-    box.append(identityRow(label, value||(why?'—':na), why||(value&&lastKnown?lastKnown:''), value?'ltr':'auto'));
+    box.append(identityRow(label, value||(why?'—':na), note||why||(value&&lastKnown?lastKnown:''), value?'ltr':'auto'));
   }
   const stale=document.querySelector('[data-stale-line]');
   if(stale){const msg=dd&&dd.stale?(dd.stale_message||''):'';
@@ -5440,6 +5444,33 @@ function clockText(iso){if(!iso)return '';const d=new Date(iso);return (d&&!isNa
 /* A number and its unit read left to right whatever the page does; the word beside them follows
    the page, so an Arabic row is not re-ordered around "−412 mA". */
 function ltrValueText(value){return '\u2066'+String(value)+'\u2069'}
+/* The ECID in the one form the app shows everywhere: sixteen hex digits, 0x in front, the form
+   Apple, TSS and irecovery ask for. Lockdown answers it in decimal and the bootloader prints
+   hex, and a technician compares this number across four screens, so the page normalises it
+   here and devicestate.ecid_text does the same for the rows Python builds. The decimal is
+   never lost: it goes in the tooltip of whatever row prints the hex. */
+function ecidHex(value){
+  const text=String(value===null||value===undefined?'':value).trim();
+  if(!text)return '';
+  let number=null;
+  if(/^0[xX][0-9a-fA-F]+$/.test(text))number=parseInt(text,16);
+  else if(/^[0-9]+$/.test(text))number=parseInt(text,10);
+  else if(/^[0-9a-fA-F]{9,16}$/.test(text))number=parseInt(text,16);
+  if(number===null||!isFinite(number)||number<0)return text;
+  return '0x'+number.toString(16).toUpperCase().padStart(16,'0');
+}
+function ecidDecimal(value){
+  const hex=ecidHex(value);
+  if(!/^0x[0-9A-F]{16}$/.test(hex))return '';
+  return BigInt(hex).toString(10);
+}
+function ecidTooltip(value){
+  /* The rule is the same whichever reader answered: the hex form is what the row prints, the
+     decimal form is what the tooltip carries. A bootloader that already printed hex gets a
+     decimal tooltip too, because the technician may be holding either form on another screen. */
+  const decimal=ecidDecimal(value);
+  return decimal?fillKey('В десятичном виде: {n}',{n:decimal}):'';
+}
 
 /* The field names the "did not report" sentence lists, in the vocabulary the battery table
    already carries, so one field is not named two ways on two cards. */

@@ -127,10 +127,13 @@ class TheEcidCrossCheck(unittest.TestCase):
         found = self.rows(booted_ecid='3467052660555806', booted_ecid_source='ideviceinfo',
                           ecid_source='irecovery')
         row = found['Сверка ECID']
-        self.assertIn('3467052660555806', row['value'])
+        # Both numbers in the one form the whole app prints, each with the read that gave it.
+        self.assertIn('0x000C51441A40001E', row['value'])
         self.assertIn('ideviceinfo', row['value'])
         self.assertIn('0x000E51441A40001E', row['value'])
         self.assertIn('irecovery', row['value'])
+        # The readings themselves are kept in decimal, for the tooltip that carries them.
+        self.assertEqual(row['ecid_raw'], ['3467052660555806', '0x000E51441A40001E'])
 
     def test_with_no_normal_mode_read_there_is_nothing_to_cross(self):
         self.assertNotIn('Сверка ECID', self.rows())
@@ -139,3 +142,4 @@ class TheEcidCrossCheck(unittest.TestCase):
         found = self.rows(booted_ecid='3467052660555806', booted_ecid_source='ideviceinfo',
                           ecid_source='irecovery')
         self.assertEqual(found['ECID']['value'], '0x000E51441A40001E')
+        self.assertEqual(found['ECID']['ecid_raw'], ['0x000E51441A40001E'])
