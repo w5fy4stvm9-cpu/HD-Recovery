@@ -61,7 +61,16 @@ FIELDS = (
     ('model_number', 'Номер модели', 'board'),
     ('hardware', 'Модель платы', 'board'),
     ('serial', 'Серийный номер', 'board'),
+    # The serials of the parts that move between phones. A serial that changed under the same
+    # serial number is the one comparison this file can make that a technician cannot make by
+    # looking: the board, the wireless module and the modem each carry their own number, and a
+    # board that was swapped while the NAND stayed put keeps this phone's serial and changes
+    # every row below.
+    ('mlb_serial', 'Серийный номер платы', 'board'),
+    ('wifi_serial', 'Серийный номер Wi-Fi', 'board'),
     ('ecid', 'ECID', 'board'),
+    ('die_id', 'DieID', 'board'),
+    ('udid', 'UDID', 'board'),
     ('chip_id', 'ChipID', 'board'),
     ('board_id', 'BoardId', 'board'),
     ('region', 'Регион продажи', 'board'),
@@ -71,8 +80,12 @@ FIELDS = (
     ('imei', 'IMEI 1', 'radio'),
     ('imei2', 'IMEI 2', 'radio'),
     ('meid', 'MEID', 'radio'),
+    ('baseband_serial', 'Серийный номер модема', 'radio'),
     ('version', 'Версия iOS', 'software'),
     ('build', 'Сборка iOS', 'software'),
+    # The bootloader's version moves with an iOS update like the two above it, and stays put
+    # when they do not; it is a software fact, not a part.
+    ('iboot', 'Версия iBoot', 'software'),
     ('activation', 'Состояние активации', 'software'),
     ('name', 'Имя устройства', 'user'),
     ('locale', 'Регион системы', 'user'),

@@ -445,3 +445,70 @@ class ThePreIntakeStrip(unittest.TestCase):
                 self.assertIn(cell['word'], CATALOG, cell['word'])
                 self.assertIn(cell['line'], CATALOG, cell['line'][:40])
 
+
+
+class ThePartSerialRows(unittest.TestCase):
+    """The serials of the parts that move between phones, and where each one is read.
+
+    The page read three of these values and did not print them, and it answered a fourth with
+    a sentence that said the value is not on the phone - while the phone prints it in the same
+    answer the card is built from. A row here carries the phone's own word, or the reason the
+    source answered without it.
+    """
+
+    def test_the_die_id_is_its_own_row_beside_the_chip_id(self):
+        found = rows(page(fields={**FIELDS, 'die_id': '3523153951724'}))
+        self.assertEqual(found['die_id']['value'], '3523153951724')
+        self.assertEqual(found['die_id']['note'], 'lockdown/DieID')
+        self.assertEqual(found['die_id']['label'], 'DieID')
+        # Not a second name for ECID: the two are different rows with different values.
+        self.assertNotEqual(found['die_id']['label'], found['ecid']['label'])
+
+    def test_a_phone_that_does_not_print_the_die_id_keeps_the_row(self):
+        found = rows(page())
+        self.assertEqual(found['die_id']['state'], 'refused')
+        self.assertEqual(found['die_id']['reason'], 'no_answer')
+
+    def test_the_bootloader_version_is_its_own_row_beside_the_ios_version(self):
+        found = rows(page(fields={**FIELDS, 'iboot': 'iBoot-7459.140.15'}))
+        self.assertEqual(found['iboot']['value'], 'iBoot-7459.140.15')
+        self.assertEqual(found['iboot']['label'], 'Версия iBoot')
+        self.assertEqual(found['iboot']['note'], 'lockdown/FirmwareVersion')
+        self.assertNotEqual(found['iboot']['label'], found['firmware']['label'])
+
+    def test_the_chip_platform_is_printed_when_the_phone_reports_it(self):
+        found = rows(page(fields={**FIELDS, 'hardware_platform': 't8030'}))
+        self.assertEqual(found['platform']['value'], 't8030')
+        self.assertEqual(found['platform']['note'], 'lockdown/HardwarePlatform')
+
+    def test_a_phone_without_the_platform_keeps_the_row_and_says_why(self):
+        found = rows(page())
+        self.assertEqual(found['platform']['state'], 'refused')
+        self.assertEqual(found['platform']['reason'], 'no_answer')
+
+    def test_the_wifi_serial_comes_from_the_phones_own_key_before_any_node(self):
+        found = rows(page(fields={**FIELDS, 'wifi_serial': '62532703AD'}))
+        self.assertEqual(found['wifi_serial']['state'], 'read')
+        self.assertEqual(found['wifi_serial']['value'], '62532703AD')
+        self.assertEqual(found['wifi_serial']['note'], 'lockdown/WirelessBoardSerialNumber')
+
+    def test_the_board_serial_falls_back_to_the_lockdown_answer(self):
+        """MobileGestalt closed at 17.4; the phone still prints the board serial itself.
+
+        The row answered "MobileGestalt is closed" over a value the global lockdown answer
+        carries on the builds that print it, and the cache of values the phone has already
+        given out carries on the others.
+        """
+        found = rows(page(parts={}, fields={**FIELDS, 'mlb_serial': 'F3Y03660MK4P5577'}))
+        self.assertEqual(found['board_serial']['state'], 'read')
+        self.assertEqual(found['board_serial']['value'], 'F3Y03660MK4P5577')
+        self.assertEqual(found['board_serial']['note'], 'lockdown/MLBSerialNumber')
+
+    def test_the_parts_read_still_wins_when_it_answered(self):
+        found = rows(page(fields={**FIELDS, 'mlb_serial': 'F3Y00000MK4P0000'}))
+        self.assertEqual(found['board_serial']['value'], PARTS['board'])
+
+    def test_with_no_board_serial_anywhere_the_row_still_says_where_it_lives(self):
+        found = rows(page(parts={}))
+        self.assertEqual(found['board_serial']['state'], 'refused')
+        self.assertEqual(found['board_serial']['reason'], 'mg_closed')

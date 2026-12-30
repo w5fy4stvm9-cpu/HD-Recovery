@@ -325,5 +325,66 @@ class TestTheTrailIsBounded(RecordBase):
         self.assertEqual(trail[-1]['at'], '2026-12-25 10:00')
 
 
+class TestThePartSerials(RecordBase):
+    """The serials of the parts that move between phones are compared, not only stored.
+
+    A phone whose NAND stayed put keeps its serial number through a board swap, so the serial
+    is the one field that cannot show that repair. The board's, the wireless module's and the
+    modem's own serials can, and the record keeps them beside the identity it already held.
+    """
+
+    PARTS = {'mlb_serial': 'F3Y03660MK4P5577', 'wifi_serial': '62532703AD',
+             'baseband_serial': 'EE16F6C9', 'die_id': '3523153951724',
+             'udid': '00008101-000A1B2C3D4E5F6G', 'iboot': 'iBoot-7459.140.15'}
+
+    def test_the_identifiers_are_stored_with_the_read_that_produced_them(self):
+        self.remember(**self.PARTS)
+        fields = self.store()['devices']['DNPDD2620F00']['fields']
+        for name, value in self.PARTS.items():
+            self.assertEqual(fields[name]['value'], value, name)
+            self.assertEqual(fields[name]['read'], 'ideviceinfo', name)
+            self.assertEqual(fields[name]['at'], '2026-12-20 10:00', name)
+
+    def test_a_swapped_board_under_the_same_serial_is_a_change_with_its_causes(self):
+        self.remember(mlb_serial='F3Y03660MK4P5577')
+        result = self.remember(when='2026-12-21 09:00', mlb_serial='F3Y11111MK4P0000')
+        self.assertEqual(result['state'], 'changed')
+        found = {item['field']: item for item in result['changes']}
+        self.assertEqual(found['mlb_serial']['old'], 'F3Y03660MK4P5577')
+        self.assertEqual(found['mlb_serial']['new'], 'F3Y11111MK4P0000')
+        self.assertEqual(found['mlb_serial']['label'], 'Серийный номер платы')
+        self.assertEqual(found['mlb_serial']['group'], 'board')
+        self.assertFalse(found['mlb_serial']['normal'])
+        self.assertIn('заменена деталь', found['mlb_serial']['cause'])
+
+    def test_a_swapped_wireless_module_is_named_by_its_own_row(self):
+        self.remember(wifi_serial='62532703AD')
+        result = self.remember(when='2026-12-21 09:00', wifi_serial='62532703AE')
+        self.assertEqual([item['field'] for item in result['changes']], ['wifi_serial'])
+
+    def test_a_new_bootloader_version_is_a_software_change(self):
+        self.remember(iboot='iBoot-7459.140.15')
+        result = self.remember(when='2026-12-21 09:00', iboot='iBoot-8422.0.15')
+        found = {item['field']: item for item in result['changes']}
+        self.assertEqual(found['iboot']['group'], 'software')
+        self.assertTrue(found['iboot']['normal'])
+
+    def test_a_part_serial_the_phone_did_not_print_this_time_is_not_a_change(self):
+        self.remember(wifi_serial='62532703AD')
+        result = self.remember(when='2026-12-21 09:00')
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual(result['changes'], [])
+        self.assertEqual([item['field'] for item in result['missing']], ['wifi_serial'])
+
+    def test_a_phone_read_before_these_fields_existed_gets_them_as_new_not_as_changes(self):
+        # A record written by 1.27.0 carries none of these keys. The next read must not look
+        # like a phone that changed its board, its module and its modem at once.
+        self.remember()
+        result = self.remember(when='2026-12-21 09:00', **self.PARTS)
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual(result['changes'], [])
+        self.assertEqual(sorted(item['field'] for item in result['added']), sorted(self.PARTS))
+
+
 if __name__ == '__main__':
     unittest.main()
