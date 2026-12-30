@@ -476,6 +476,81 @@ class TestTheMatch(RecordBase):
         self.assertEqual(r.listing(file_path=self.file)['count'], 2)
 
 
+class TestTheEcidBit(unittest.TestCase):
+    """One bit of the ECID, seen on the bench: 0x000C51441A40001E in Normal mode against
+    0x000E51441A40001E in Recovery, with the 48 bits below it identical.
+
+    Two chips cannot share those 48 bits, so it is one chip and one bit. The record must not call
+    that a board swap, must keep both forms with the read that printed each, and must still show
+    a real swap - which is every other bit.
+    """
+
+    NORMAL = '3467052660555806'          # 0x000C51441A40001E, as ideviceinfo prints it
+    RECOVERY = '000E51441A40001E'        # as irecovery prints it
+    OTHER = '000C51441A40001F'           # one bit below the 49th: a different chip
+
+    def setUp(self):
+        i18n.set_language('ru')
+        self.tmp = tempfile.TemporaryDirectory()
+        self.file = Path(self.tmp.name) / 'devices.json'
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def read(self, **changes):
+        values = dict(READING)
+        values.update(changes)
+        return values
+
+    def test_the_two_forms_of_one_chip_are_not_a_change_and_raise_no_banner(self):
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-20 10:00', file_path=self.file)
+        result = r.remember(self.read(ecid=self.NORMAL), when='2026-12-21 09:00',
+                            file_path=self.file, confirmed_ecid=self.RECOVERY)
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual(result['changes'], [])
+        self.assertEqual(result['banner'], '')
+        self.assertEqual(result['match']['how'], 'ecid')
+
+    def test_the_record_keeps_the_bootroms_value_and_both_forms_with_their_sources(self):
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-20 10:00', file_path=self.file)
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-21 09:00', file_path=self.file,
+                   confirmed_ecid=self.RECOVERY)
+        record = json.loads(self.file.read_text(encoding='utf-8'))['devices']['DNPDD2620F00']
+        self.assertEqual(record['fields']['ecid']['value'], self.RECOVERY)
+        self.assertEqual(record['fields']['ecid']['read'], 'irecovery')
+        seen = {item['value']: item['source'] for item in record['ecid_seen']}
+        self.assertEqual(seen, {self.NORMAL: 'ideviceinfo', self.RECOVERY: 'irecovery'})
+
+    def test_a_normal_read_after_the_bootroms_value_is_still_the_same_chip(self):
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-20 10:00', file_path=self.file)
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-21 09:00', file_path=self.file,
+                   confirmed_ecid=self.RECOVERY)
+        result = r.remember(self.read(ecid=self.NORMAL), when='2026-12-22 09:00',
+                            file_path=self.file)
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual(result['changes'], [])
+        self.assertEqual(result['banner'], '')
+
+    def test_a_chip_one_bit_lower_is_still_a_board_swap_and_still_shows(self):
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-20 10:00', file_path=self.file)
+        result = r.remember(self.read(ecid=self.OTHER), when='2026-12-21 09:00',
+                            file_path=self.file)
+        self.assertEqual(result['match']['how'], 'serial')
+        self.assertEqual(result['state'], 'changed')
+        self.assertIn('ecid', {item['field'] for item in result['changes']})
+        self.assertTrue(result['banner'])
+
+    def test_a_record_holding_the_hex_form_is_found_by_a_decimal_read(self):
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-20 10:00', file_path=self.file)
+        r.remember(self.read(ecid=self.NORMAL), when='2026-12-21 09:00', file_path=self.file,
+                   confirmed_ecid=self.RECOVERY)
+        # A different serial, so only the ECID can find it.
+        result = r.remember(self.read(ecid=self.NORMAL, serial='F17ABCDEFGHI'),
+                            when='2026-12-22 09:00', file_path=self.file)
+        self.assertEqual(result['match']['how'], 'ecid')
+        self.assertEqual(r.listing(file_path=self.file)['count'], 1)
+
+
 class TheRecordInAnotherMode(unittest.TestCase):
     """The record is a comparison of Normal-mode readings, and it says so when it cannot be one."""
 

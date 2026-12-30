@@ -105,3 +105,37 @@ class TestRead(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TheEcidCrossCheck(unittest.TestCase):
+    """Both ECIDs on one card, each named for the read that printed it.
+
+    The same phone printed 0x000C51441A40001E in Normal mode and 0x000E51441A40001E in Recovery.
+    Which of them is the chip's own is a question this card does not answer; it shows both and
+    where each came from, so the answer is visible instead of being guessed at.
+    """
+
+    def rows(self, **state):
+        base = {'ok': True, 'state': 'present', 'mode': 'recovery', 'mode_word': 'Recovery',
+                'serial': 'C39Q1234N72J', 'cpid': '0x8010', 'bdid': '0x0C',
+                'ecid': '0x000E51441A40001E', 'product': 'iPhone9,3', 'pwned': False,
+                'pwned_marker': ''}
+        base.update(state)
+        return {row['label']: row for row in devicestate.rows(base)}
+
+    def test_both_values_and_both_sources_are_on_the_card(self):
+        found = self.rows(booted_ecid='3467052660555806', booted_ecid_source='ideviceinfo',
+                          ecid_source='irecovery')
+        row = found['Сверка ECID']
+        self.assertIn('3467052660555806', row['value'])
+        self.assertIn('ideviceinfo', row['value'])
+        self.assertIn('0x000E51441A40001E', row['value'])
+        self.assertIn('irecovery', row['value'])
+
+    def test_with_no_normal_mode_read_there_is_nothing_to_cross(self):
+        self.assertNotIn('Сверка ECID', self.rows())
+
+    def test_the_card_still_carries_the_ecid_row_itself(self):
+        found = self.rows(booted_ecid='3467052660555806', booted_ecid_source='ideviceinfo',
+                          ecid_source='irecovery')
+        self.assertEqual(found['ECID']['value'], '0x000E51441A40001E')

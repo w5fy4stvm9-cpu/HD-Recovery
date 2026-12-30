@@ -41,6 +41,7 @@ LABELS = {
     'bdid': 'BDID',
     'ecid': 'ECID',
     'product': 'Модель по идентификатору',
+    'ecid-check': 'Сверка ECID',
     'unknown': 'неизвестно',
     'mode-unknown': 'Неизвестно: {marker}',
     'absent': 'Телефон не найден',
@@ -123,6 +124,16 @@ def rows(state):
     mode_row = ({'label': LABELS['mode'], 'key': MODE_KEYS[mode]} if mode in MODE_KEYS else
                 {'label': LABELS['mode'], 'key': LABELS['mode-unknown'], 'marker': raw}
                 if raw else {'label': LABELS['mode'], 'key': LABELS['unknown']})
+    # The same chip read in two modes, side by side. Both values with the read that printed
+    # each, because the two have been seen one bit apart on one phone, and a technician holding
+    # both numbers can tell a bit the Normal-mode answer clears from a board that was swapped.
+    ecid_check = []
+    here = str(state.get('ecid') or '').strip()
+    booted = str(state.get('booted_ecid') or '').strip()
+    if here and booted:
+        ecid_check.append({'label': LABELS['ecid-check'],
+                           'value': '%s (%s) · %s (%s)' % (booted, state.get('booted_ecid_source') or '',
+                                                           here, state.get('ecid_source') or '')})
     return [
         mode_row,
         {'label': LABELS['mode-raw'], 'value': state.get('mode_word') or unknown},
@@ -131,6 +142,6 @@ def rows(state):
         {'label': LABELS['pid'], 'value': state.get('pid') or unknown},
         {'label': LABELS['cpid'], 'value': state.get('cpid') or unknown},
         {'label': LABELS['bdid'], 'value': state.get('bdid') or unknown},
-        {'label': LABELS['ecid'], 'value': state.get('ecid') or unknown},
+        {'label': LABELS['ecid'], 'value': state.get('ecid') or unknown}] + ecid_check + [
         {'label': LABELS['product'], 'value': state.get('product') or unknown},
     ]

@@ -185,6 +185,37 @@ Still not read, with the reason:
 * anything behind `com.apple.PurpleBuddy` - the setup state is a state of the phone, not an
   identity, and it belongs to the restore page.
 
+## The ECID, one bit apart
+
+On the bench phone this was found on, the two modes print the same chip differently:
+
+| read | value | as a number |
+| --- | --- | --- |
+| `ideviceinfo`, Normal mode (`UniqueChipID`) | 3467052660555806 | 0x000C51441A40001E |
+| `irecovery`, Recovery mode (`ECID`) | 0x000E51441A40001E | 4030002613977118 |
+
+The difference is exactly 0x2000000000000, which is bit 49. All 48 bits below it are identical.
+Two chips cannot share 48 bits, so this is one chip and one bit - and the record must not read
+it as a board swap.
+
+What the code does with it:
+
+* the record compares ECIDs as numbers in the form each was printed in (decimal from
+  `ideviceinfo`, hex from `irecovery`), and two values that differ only in bit 49 are the same
+  chip: no change, no banner;
+* when a Recovery read printed the same serial, its ECID is the one the record keeps, because it
+  is the bootrom's own word, and the Normal-mode form stays beside it in `ecid_seen` with the
+  read that produced each;
+* every other difference is still a change, and a serial match with an ECID that differs by more
+  than that bit still raises the banner;
+* the recovery card carries both values with their sources, so a masked bit and a swapped board
+  can be told apart by looking rather than by guessing.
+
+**The cause is not established.** "iOS masks bit 49 in the lockdown answer" is one reading of
+the evidence and it is not proven; another is that the Normal-mode reader takes a different field
+than the one it names. The cross-check row exists so the next phone that shows this settles which
+it is. Nothing in the app prints a cause for the difference.
+
 ## Which record a read belongs to
 
 The record used to be keyed by the serial number, and that is exactly the case it could not
