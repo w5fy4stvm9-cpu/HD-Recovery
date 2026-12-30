@@ -97,6 +97,11 @@ def files():
         # The link table the log-intelligence lines point into: without it a line can only
         # ever be a reading, because a link with no row is refused by construction.
         ('data', logintel_links.DATA),
+        # The generator writes two files and the reader opens both: the table, and the
+        # rows it would not put in the table. Only the first one shipped in the batch
+        # that added this package, so a packaged build could not answer how many rows
+        # were kept out. Named here and in BUILD_EXE.cmd, it ships or the build fails.
+        ('data', logintel_links.QUARANTINE),
         # The payload's contents, so a downloaded engine can be checked for the tools the code
         # spawns instead of only for the version it answers.
         ('engine', c.ENGINE_MANIFEST),

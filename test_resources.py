@@ -59,10 +59,25 @@ def collected():
             for source, folder in pairs}
 
 
+def runtime_modules():
+    """Every module the packaged app runs: the top level, and each package beside it.
+
+    A package was invisible here until `logintel` arrived. Its reader opens two files of its
+    own, `data/logintel_links.json` and `data/logintel_links.quarantine.json`, and only the
+    first one was registered, so the scan below passed while the second one was never carried
+    into the build.
+    """
+    modules = list(Path(c.BASE).glob('*.py'))
+    for package in sorted(Path(c.BASE).iterdir()):
+        if package.is_dir() and (package / '__init__.py').is_file() and not package.name.startswith('.'):
+            modules.extend(package.glob('*.py'))
+    return sorted(modules)
+
+
 def opened_in_source():
     """(module, path) for every file a runtime module opens beside itself."""
     found = []
-    for module in sorted(Path(c.BASE).glob('*.py')):
+    for module in runtime_modules():
         if module.name.startswith('test_') or module.name.startswith('_'):
             continue
         if module.name in BUILD_MACHINE_ONLY:
@@ -117,6 +132,7 @@ class TheCode(unittest.TestCase):
         # read through its own constant cannot be missed by the scan above.
         import devicenames, devicetable, iboot, errorcodes, logcheck
         import panicsensors, panic_terms, i18n, nand, nandmatrix, panicref, ibootref
+        import logintel.links as logintel_links
         declared = {
             'device_names.json': devicenames.TABLE,
             'device_ids.json': devicetable.DATA,
@@ -132,6 +148,8 @@ class TheCode(unittest.TestCase):
             'data/nand_matrix.json': nandmatrix.DATA,
             'data/panic_reference.json': panicref.DATA,
             'data/panic_reference_corrections.json': panicref.CORRECTIONS,
+            'data/logintel_links.json': logintel_links.DATA,
+            'data/logintel_links.quarantine.json': logintel_links.QUARANTINE,
         }
         known = {Path(path).resolve() for _, path in resources.files()}
         missing = sorted(name for name, path in declared.items()
