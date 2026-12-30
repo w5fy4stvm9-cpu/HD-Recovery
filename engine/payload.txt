@@ -26,6 +26,9 @@ iboot_console
 ?wallpaper_fetch
 ideviceinfo
 idevice_id
+# Whether this computer holds a valid pairing record for the phone. Read-only in the one form
+# the app uses (`validate`); the tool also pairs, which nothing in the app asks it to do.
+idevicepair
 idevicecrashreport
 idevicediagnostics
 ideviceenterrecovery
