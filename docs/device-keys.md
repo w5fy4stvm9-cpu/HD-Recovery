@@ -185,6 +185,22 @@ Still not read, with the reason:
 * anything behind `com.apple.PurpleBuddy` - the setup state is a state of the phone, not an
   identity, and it belongs to the restore page.
 
+## Open, and why
+
+* **The charging card's two lines.** `AdapterDetails` is read and carried on the charging
+  reading, but the card itself draws four numbers and has no rows for the charger's. Drawing
+  them is a `ui.html` change, and it needs a machine that can run the page tests; it is not
+  lost, it is one small edit away.
+* **The record is keyed by the serial number.** A phone whose serial was rewritten (the SysCfg
+  case) arrives as a new record rather than as a change, so the comparison cannot show it. The
+  fix under consideration is to match a record on the serial **or** the ECID, whichever one
+  matches: the serial survives a board swap and the ECID survives a serial rewrite, and either
+  one alone leaves the other case broken. It changes the file format, so it waits for a decision.
+* **`com.apple.mobile.battery` on the newest builds.** The six keys are documented from a dump
+  and from the capability matrix; whether a build adds a seventh is not something any source
+  read here settles, and a key that does not come back is reported as the source answering
+  without it, never as a part that is missing.
+
 ## Sources
 
 * `tools/ideviceinfo.c` and `tools/idevicediagnostics.c` in libimobiledevice (the `-x` flag, the
