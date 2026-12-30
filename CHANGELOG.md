@@ -57,10 +57,16 @@
   phone's and says only whether each row differs, and it asks Apple for a live signing answer
   for this ECID and this nonce. A check that did not run says so and names why; nothing is
   inferred from a version list, a cached table or a date.
-- New: the DFU stability timer and live charging telemetry on the bench page. The timer counts
-  the span the phone has sat continuously in DFU, how many times it stopped answering, and the
-  shortest and longest span between stops: a reading, not a diagnosis. The charging card reads
-  the phone's own battery domain and prints each field with where it came from.
+- New: the DFU stability timer and the live charging card. Neither of them is on the bench
+  check page, which is where this line first said they were: the timer sits inside the Device
+  card on the Overview page and appears only while the phone is in DFU or Port DFU. The timer
+  counts the span the phone has sat continuously in DFU, how many times it stopped answering,
+  and the shortest and longest span between stops: a reading, not a diagnosis. The charging
+  numbers are in the Battery block of the Device state card on the Device page; the same four
+  are also read out key by key in the Battery and charging card on Smart Diagnostics, which
+  adds health, both capacities, charging state, level, serial and the authentication answer.
+  Neither has run against a real phone yet: both are written against what the tool and its
+  documentation say, and the first bench reading is what will confirm them.
 - New: the log-intelligence family. A claim layer and link table, a live reader for the restore
   the program is running, a baseband check, a Jetsam reader with the direction of the crashes,
   a panic path from the lines to the parts the table names, workshop memory for the codes that
