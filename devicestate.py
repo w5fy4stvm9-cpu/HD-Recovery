@@ -14,6 +14,29 @@ import core
 # output as a PWND token; the exact surroundings differ between builds, so the token is what is
 # looked for and the whole token is reported as it came.
 PWND = re.compile(r'PWND:\[([^\]]*)\]')
+
+# A bare hex ECID as the bootloader prints it: no 0x, digits and letters only.
+BARE_HEX = re.compile(r'[0-9A-Fa-f]{9,16}')
+
+
+def ecid_text(value):
+    """The ECID in the one form the app shows everywhere: sixteen hex digits, 0x in front.
+
+    The readers do not agree on a form - lockdown answers UniqueChipID in decimal, the bootloader
+    prints hex - and the technician compares this number across screens, so the display is
+    normalised here and only here. What each reader answered stays in the record beside it: the
+    two forms of this number do not always agree bit for bit, and the record keeps both.
+    """
+    text = str(value or '').strip()
+    if not text:
+        return ''
+    try:
+        return '0x%016X' % int(text, 0)
+    except ValueError:
+        pass
+    if BARE_HEX.fullmatch(text):
+        return '0x%016X' % int(text, 16)
+    return text
 FIELDS = ('CPID', 'CPRV', 'BDID', 'ECID', 'CPFM', 'SCEP', 'IBFL', 'SRTG', 'SRNM', 'IMEI',
           'MODE', 'PRODUCT', 'MODEL', 'NAME')
 
@@ -135,8 +158,12 @@ def rows(state):
     booted = str(state.get('booted_ecid') or '').strip()
     if here and booted:
         ecid_check.append({'label': LABELS['ecid-check'],
-                           'value': '%s (%s) · %s (%s)' % (booted, state.get('booted_ecid_source') or '',
-                                                           here, state.get('ecid_source') or '')})
+                           'value': '%s (%s) · %s (%s)' % (ecid_text(booted), state.get('booted_ecid_source') or '',
+                                                           ecid_text(here), state.get('ecid_source') or ''),
+                           # Both readings in decimal for the tooltip: the card shows the hex
+                           # form and the decimal is never lost, because the two readers that
+                           # answered them are what a technician compares.
+                           'ecid_raw': [booted, here]})
     return [
         mode_row,
         {'label': LABELS['mode-raw'], 'value': state.get('mode_word') or unknown},
@@ -145,6 +172,7 @@ def rows(state):
         {'label': LABELS['pid'], 'value': state.get('pid') or unknown},
         {'label': LABELS['cpid'], 'value': state.get('cpid') or unknown},
         {'label': LABELS['bdid'], 'value': state.get('bdid') or unknown},
-        {'label': LABELS['ecid'], 'value': state.get('ecid') or unknown}] + ecid_check + [
+        {'label': LABELS['ecid'], 'value': ecid_text(state.get('ecid')) or unknown,
+         'ecid_raw': [state.get('ecid') or '']}] + ecid_check + [
         {'label': LABELS['product'], 'value': state.get('product') or unknown},
     ]
