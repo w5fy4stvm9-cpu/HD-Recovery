@@ -48,6 +48,7 @@ import iboot
 import ibootenv
 import prerestore
 import syslogrelay
+import usbhost
 import usbtimeline
 import ramdisk
 import devicestate
@@ -3822,6 +3823,15 @@ class Studio:
         if self._syslog is None or str(getattr(self._syslog,'_root',''))!=root:
             self._syslog=syslogrelay.Relay(root)
         return self._syslog
+
+    def usb_host(self):
+        """What Windows itself says about the USB link, before any tool opens the phone.
+
+        One query, read-only: the device tree the host built, the problem code it put on each
+        node, and any property it answers about the link. A number the host does not answer is
+        named as not read, never filled in.
+        """
+        return usbhost.read()
 
     def syslog_start(self):
         """Ask a booted, paired phone for its log. Read only: nothing is written to it."""
