@@ -306,6 +306,20 @@ class TestToolsMissing(unittest.TestCase):
         self.assertEqual(apps.reason, 'tool-missing')
         self.assertIsNone(apps.table)
 
+    def test_a_payload_without_idevicepair_reports_the_pairing_as_derived(self):
+        table = healthy()
+        del table[('idevicepair', ('-u', UDID, 'validate'))]
+        evidence = forensics.collect.collect_snapshot(
+            '.', self.folder.name, operator(),
+            runner=runner(table, available={'idevice_id', 'ideviceinfo', 'ideviceinstaller',
+                                            'idevicediagnostics'}))
+        pairing = evidence.section('pairing')
+        self.assertEqual(pairing.state, model.COLLECTED)
+        field = [f for f in pairing.fields if f.name == 'paired'][0]
+        self.assertEqual(field.value, 'yes')
+        self.assertIn('derived', field.source)
+        self.assertTrue(any('idevicepair' in note for note in pairing.notes))
+
     def test_a_payload_without_the_relay_still_reports_the_charge_keys(self):
         table = healthy()
         del table[('idevicediagnostics', ('-u', UDID, 'ioregentry', 'AppleSmartBattery'))]
