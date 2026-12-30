@@ -28118,6 +28118,60 @@
       "es": "el mismo código en un teléfono cuyo baseband funciona, o un archivo sin ninguna línea de baseband",
       "pt": "o mesmo código num telefone cujo baseband funciona, ou um ficheiro sem qualquer linha de baseband",
       "vi": "cùng mã trên một máy có baseband hoạt động, hoặc tệp không có dòng baseband nào"
+    },
+    "путей, задетых тем, что прочитано": {
+      "ru": "путей, задетых тем, что прочитано",
+      "en": "paths touched by what was read",
+      "zh": "被读到的内容涉及的路径数",
+      "ar": "مسارات اتلمست من اللي اتقرا",
+      "es": "rutas tocadas por lo leído",
+      "pt": "caminhos tocados pelo que foi lido",
+      "vi": "số đường bị chạm bởi những gì đã đọc"
+    },
+    "из них совпали все условия": {
+      "ru": "из них совпали все условия",
+      "en": "of them with every condition read",
+      "zh": "其中所有条件都读到的",
+      "ar": "منها اللي اتقرا كل شروطها",
+      "es": "de ellas con todas las condiciones leídas",
+      "pt": "delas com todas as condições lidas",
+      "vi": "trong đó đã đọc đủ mọi điều kiện"
+    },
+    "из них с записанными случаями": {
+      "ru": "из них с записанными случаями",
+      "en": "of them with recorded cases",
+      "zh": "其中有记录个案的",
+      "ar": "منها اللي ليها حالات متسجلة",
+      "es": "de ellas con casos registrados",
+      "pt": "delas com casos registados",
+      "vi": "trong đó có hồ sơ đã ghi"
+    },
+    "Похоже, путь к {target} подтверждается тем, что прочитано": {
+      "ru": "Похоже, путь к {target} подтверждается тем, что прочитано",
+      "en": "The path to {target} seems to be borne out by what was read",
+      "zh": "通往 {target} 的路径似乎被读到的内容印证",
+      "ar": "يبدو أن الطريق لـ {target} متأكد من اللي اتقرا",
+      "es": "El camino a {target} parece confirmarse con lo leído",
+      "pt": "O caminho para {target} parece confirmar-se pelo que foi lido",
+      "vi": "Đường đến {target} có vẻ được những gì đã đọc xác nhận"
+    },
+    "все условия этого пути прочитаны, и хотя бы один случай на стенде закрыт тем же кодом": {
+      "ru": "все условия этого пути прочитаны, и хотя бы один случай на стенде закрыт тем же кодом",
+      "en": "every condition of this path was read, and at least one bench case was closed with the same code",
+      "zh": "这条路径的所有条件都读到了，且至少一个个案以相同代码结案",
+      "ar": "كل شروط الطريق ده اتقرت، وفيه حالة على البنش اتقفلت بنفس الكود",
+      "es": "se leyeron todas las condiciones de este camino y al menos un caso de banco se cerró con el mismo código",
+      "pt": "todas as condições deste caminho foram lidas e pelo menos um caso de bancada foi fechado com o mesmo código",
+      "vi": "mọi điều kiện của đường này đã đọc, và ít nhất một hồ sơ trên bàn đã đóng với cùng mã"
+    },
+    "одно из условий не встречается у этого телефона, или закрытые случаи кончились другим ремонтом": {
+      "ru": "одно из условий не встречается у этого телефона, или закрытые случаи кончились другим ремонтом",
+      "en": "one of the conditions does not appear on this phone, or the closed cases ended in a different repair",
+      "zh": "其中一个条件没有出现在这台手机上，或已结个案以另一种维修结束",
+      "ar": "شرط من الشروط مش موجود على التليفون ده، أو الحالات المقفولة خلصت بإصلاح تاني",
+      "es": "una de las condiciones no aparece en este teléfono, o los casos cerrados acabaron en otra reparación",
+      "pt": "uma das condições não aparece neste telefone, ou os casos fechados terminaram noutra reparação",
+      "vi": "một điều kiện không xuất hiện trên máy này, hoặc các hồ sơ đã đóng kết thúc bằng một sửa chữa khác"
     }
   }
 }
