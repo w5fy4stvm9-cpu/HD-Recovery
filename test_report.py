@@ -40,10 +40,10 @@ class TestSections(unittest.TestCase):
 
     def test_every_page_is_numbered_and_the_total_is_right(self):
         doc = report.document(build({}))
-        pages = doc.count('class="page"')
-        self.assertEqual(pages, 4)
-        self.assertIn('صفحة ١ من ٤', doc)
-        self.assertIn('صفحة ٤ من ٤', doc)
+        total = len(report.SECTIONS)
+        self.assertEqual(doc.count('class="page"'), total)
+        self.assertIn('صفحة %s من %s' % (report._num(1), report._num(total)), doc)
+        self.assertIn('صفحة %s من %s' % (report._num(total), report._num(total)), doc)
 
     def test_a_read_section_prints_its_rows_and_its_source(self):
         doc = report.document(build({'fuse': session.artifact('read', source='dump.txt',
