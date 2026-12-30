@@ -1,4 +1,4 @@
-## Unreleased
+## 1.27.0 - December 30, 2026
 
 - New: the USB and mode timeline on the Device page. It writes down the moment a device
   enumerated, the mode the same reader the device card uses named for it, and the moment it
