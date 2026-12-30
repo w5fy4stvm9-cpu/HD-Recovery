@@ -38,15 +38,18 @@ TARGET_KINDS = ('ic', 'rail', 'path', 'signal', 'domain', 'vendor', 'needs_schem
 
 # The frames. Russian source text, because that is the catalogue's key language; the values
 # are data and are filled in by the constructor, never by the caller.
-READING_FRAME = 'Строка {where}: «{quote}»'
-LINK_FRAME = 'Связь: {subject} → {target} — {table}, правило {rule}, источник: {label}'
+# A frame carries the place, not the log's text: the quote is rendered as its own block,
+# left to right, because a log line inside an Arabic sentence is unreadable and a technician
+# comparing it to the file must see it as the file prints it.
+READING_FRAME = 'Строка {where}:'
+LINK_FRAME = 'Связь: {subject} → {target} — {table}'
 HYPOTHESIS_FRAME = 'Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.'
 
 SENTENCES = {READING_FRAME: READING, LINK_FRAME: LINK, HYPOTHESIS_FRAME: HYPOTHESIS}
 
 # The fields each frame needs, so a frame can never be rendered with a hole in it.
-FIELDS = {READING_FRAME: ('where', 'quote'),
-          LINK_FRAME: ('subject', 'target', 'table', 'rule', 'label'),
+FIELDS = {READING_FRAME: ('where',),
+          LINK_FRAME: ('subject', 'target', 'table'),
           HYPOTHESIS_FRAME: ('claim', 'verification', 'kills')}
 
 
@@ -109,7 +112,7 @@ def reading(quote, where, values=None):
         raise ClaimError('a reading carries the text that was read, and this one is empty')
     if not where:
         raise ClaimError('a reading carries where it was read from, and this one is empty')
-    data = {'quote': quote, 'where': where}
+    data = {'where': where}
     data.update(dict(values or ()))
     return Claim(kind=READING, key=key, values=_values(key, data), quote=quote, where=where)
 
@@ -141,8 +144,7 @@ def link(subject, target, target_kind, table, rule, source_label, rests_on=()):
         raise ClaimError('rule %s has no source file, so it cannot be a link' % (rule,))
     if not any(getattr(item, 'kind', '') == READING for item in rests_on):
         raise ClaimError('a link stands on at least one reading, and this one stands on none')
-    data = {'subject': subject, 'target': target, 'table': table, 'rule': rule,
-            'label': source_label}
+    data = {'subject': subject, 'target': target, 'table': table}
     return Claim(kind=LINK, key=key, values=_values(key, data), table=table, rule=rule,
                  target=target, target_kind=target_kind, source_label=source_label,
                  rests_on=tuple(item.id() for item in rests_on))

@@ -53,12 +53,38 @@ longer pattern; then `priority`; then `rule_id`.
 
 It prints the row count, the documented and candidate counts, and the quarantine reasons.
 
+## The live restore log (idea 20)
+
+`logintel/restorelive.py` reads `sessions/<stamp>/restore.log` while the engine writes it, and
+answers with the same claims the rest of the family makes. `app._run_restore` already tails
+that file for the console; the reader is a second, read-only pass over the same bytes, ticked
+from that loop, and `run_log_live()` hands the card to the page. `ui.html` draws it in the
+run-log card: a reading per line with its number and its text quoted, a link per table row
+that matched with the rule id, and a hypothesis only when a row carries a verification step.
+
+Two rules the panel keeps, and why:
+
+* **It says when it is behind.** A restore log is written in bursts and the reading can fall
+  behind. When it does, the reader jumps to the last `WINDOW` bytes, counts what it skipped,
+  and the card says so: the line numbers stay the file's line numbers (the skipped lines are
+  counted), and the panel prints that what follows is a window, not the whole file. A panel
+  showing old lines as if they were current is worse than one that admits it has not caught up.
+* **Nothing here touches the restore.** The module cannot stop, pause or signal anything, and
+  a test asserts that against its source. Stopping a restore is a decision about a phone whose
+  state afterwards this program cannot describe, so it stays the technician's own action with
+  that sentence beside it, and it is not part of the reading panel.
+
 ## What is not built yet
 
-The seven ideas this family is for (live restore interception, the baseband check before a
-restore, Jetsam trends, panic-to-part, the workshop memory, modem crash reading, and the
-offline pattern matcher) are designed but not built. This branch is the layer they stand on:
-the kinds, the table, and the tests.
+Six of the seven ideas are designed but not built: the baseband check before a restore, Jetsam
+trends, panic-to-part, the workshop memory, modem crash reading, and the offline pattern
+matcher. This branch is the layer they stand on - the kinds, the table, the tests - plus the
+live restore panel, which is the first of the seven.
+
+One question is open on the live panel and it belongs to the next one: a hypothesis carries the
+row's verification step in the words the source wrote it in, and the sources are Russian. A
+conditional row therefore cannot ship until its step has a localisation story, which is why the
+hypothesis path is built and tested but produces nothing today.
 
 Two limits worth knowing before reading the table: most rows carry `board_scope:
 unresolved` because the references do not name models, and only a handful of rows reach a

@@ -24,7 +24,11 @@ def rows(claims, language=None):
         if item.kind not in _claim.KINDS:
             raise _claim.ClaimError('a claim is one of %s, and this one is %r'
                                     % (', '.join(_claim.KINDS), item.kind))
-        row = {'kind': item.kind, 'id': item.id(), 'key': item.key,
+        # The key and its values travel with the sentence, so a card painted after the
+        # technician switched language is painted in the language he switched to. A finished
+        # sentence with nothing left to say which language it was made in is the fault the
+        # catalogue's `said` exists to prevent.
+        row = {'kind': item.kind, 'id': item.id(), 'key': item.key, 'values': item.data(),
                'text': i18n.catalog().t(item.key, code, **item.data())}
         if item.kind == _claim.READING:
             row['quote'] = item.quote

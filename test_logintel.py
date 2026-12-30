@@ -388,5 +388,164 @@ class NoProbabilityAnywhere(unittest.TestCase):
         self.assertEqual(found, [])
 
 
+class TheLiveRestoreLog(Fixture):
+    """The panel during a restore: what it reads, and what it says when it cannot keep up."""
+
+    LOG = ('22:14:01.118 <Notice>: Checkpoint started id: 0x68B (seal_system_volume)\n'
+           '22:14:02.006 <Notice>: Checkpoint completed id: 0x68B result=0\n'
+           '22:14:09.771 <Error>: Checkpoint FAILURE id: 0x1503 result=-1: update_rose_postseal\n'
+           '22:14:10.004 <Notice>: Unable to fetch Baseband TSS\n'
+           '22:14:11.500 <Notice>: Congratulations! Flashing completed successfully\n')
+
+    def setUp(self):
+        super().setUp()
+        from logintel import restorelive
+        self.module = restorelive
+        self.folder2 = tempfile.TemporaryDirectory()
+        self.log = Path(self.folder2.name) / 'restore.log'
+        # The panel reads the real table; a test that wants a fixture points it again below.
+        L.use(None)
+
+    def tearDown(self):
+        self.folder2.cleanup()
+        super().tearDown()
+
+    def live(self, board='iPhone14,2'):
+        return self.module.Live(self.log, board=board)
+
+    def test_it_reads_what_was_appended_and_keeps_the_line_number(self):
+        self.log.write_text(self.LOG, encoding='utf-8')
+        card = self.live().tick()
+        self.assertEqual(card['state'], 'live')
+        readings = [row for row in card['claims'] if row['kind'] == C.READING]
+        self.assertTrue(readings)
+        self.assertTrue(any(row['where'] == '3' for row in readings))
+
+    def test_a_line_still_being_written_is_not_a_line(self):
+        self.log.write_text('Checkpoint started id: 0x68B (seal', encoding='utf-8')
+        card = self.live().tick()
+        self.assertGreater(card['carry'], 0)
+        self.assertEqual(card['counts'][C.READING], 0)
+
+    def test_the_stop_point_becomes_a_link_that_names_its_rule(self):
+        self.log.write_text(self.LOG, encoding='utf-8')
+        card = self.live().tick()
+        rules = [row['rule'] for row in card['claims'] if row['kind'] == C.LINK]
+        self.assertIn('CP-1503', rules)
+        link = next(row for row in card['claims'] if row.get('rule') == 'CP-1503')
+        self.assertEqual(link['kind'], C.LINK)
+        self.assertTrue(link['source_label'])
+
+    def test_a_row_that_does_not_claim_this_board_is_not_used(self):
+        self.log.write_text(self.LOG, encoding='utf-8')
+        card = self.live(board=None).tick()
+        rules = [row['rule'] for row in card['claims'] if row['kind'] == C.LINK]
+        self.assertNotIn('CP-1503', rules)
+
+    def test_a_hypothesis_needs_a_row_with_a_verification_step(self):
+        fixture_table(self.path, [a_row('R-STEP', claim_tier='CONDITIONAL_HINT',
+                                        verification_step='measure i2c0 on the board',
+                                        log_domain=['restore'],
+                                        match_pattern={'kind': 'token', 'text': '0x1503',
+                                                       'min_len': 2})])
+        L.use(str(self.path))
+        self.log.write_text(self.LOG, encoding='utf-8')
+        card = self.live().tick()
+        made = [row for row in card['claims'] if row['kind'] == C.HYPOTHESIS]
+        self.assertEqual(len(made), 1)
+        self.assertEqual(made[0]['verification'], 'measure i2c0 on the board')
+
+    def test_no_hypothesis_when_the_row_has_no_step(self):
+        fixture_table(self.path, [a_row('R-NOSTEP', log_domain=['restore'],
+                                        match_pattern={'kind': 'token', 'text': '0x1503',
+                                                       'min_len': 2})])
+        L.use(str(self.path))
+        self.log.write_text(self.LOG, encoding='utf-8')
+        card = self.live().tick()
+        self.assertEqual([row for row in card['claims'] if row['kind'] == C.HYPOTHESIS], [])
+
+    def test_when_it_falls_behind_it_says_so_and_counts_what_it_skipped(self):
+        filler = ('22:00:00.000 <Notice>: filler line for the window\n'
+                  * ((self.module.LIMIT + self.module.WINDOW) // 45))
+        self.log.write_text(filler + self.LOG, encoding='utf-8')
+        card = self.live().tick()
+        self.assertGreater(card['dropped'], 0)
+        self.assertTrue(card['windowed'])
+        self.assertEqual(card['state'], 'behind')
+        rules = [row['rule'] for row in card['claims'] if row['kind'] == C.LINK]
+        self.assertIn('CP-1503', rules)
+
+    def test_a_clock_reading_is_never_a_code(self):
+        # 21:59:09 must not match error code 21: the catalogue strips timestamps for this
+        # reason, and a pattern that fires on the time of day links every line to something.
+        found = L.table().find('restore',
+                               '21:59:09.001 <Error>: Checkpoint FAILURE id: 0x1503 result=-1',
+                               board='iPhone14,2')
+        rules = [hit['row']['rule_id'] for hit in found['matched']]
+        self.assertNotIn('ERR-21', rules)
+        self.assertIn('CP-1503', rules)
+
+    def test_a_line_number_stays_the_files_line_number_after_a_jump(self):
+        filler = '22:00:00.000 <Notice>: filler line for the window\n' * 20000
+        self.log.write_text(filler + self.LOG, encoding='utf-8')
+        card = self.live().tick()
+        self.assertTrue(card['windowed'])
+        readings = [row for row in card['claims'] if row['kind'] == C.READING]
+        self.assertTrue(readings)
+        self.assertTrue(all(int(row['where']) > 19000 for row in readings), readings)
+
+    def test_a_new_log_under_the_same_name_is_not_read_as_this_runs(self):
+        self.log.write_text(self.LOG, encoding='utf-8')
+        reader = self.live()
+        reader.tick()
+        self.log.write_text('22:20:00.000 <Notice>: a new run\n', encoding='utf-8')
+        card = reader.tick()
+        self.assertTrue(card['restarted'])
+        rules = [row['rule'] for row in card['claims'] if row['kind'] == C.LINK]
+        self.assertEqual(rules, [])
+
+    def test_the_panel_speaks_the_language_it_is_painted_in(self):
+        # A Russian sentence on an Arabic screen means a string that never entered the
+        # catalogue. Readings and links are checked here; a hypothesis carries the source's
+        # own verification step, which is source text and a separate question.
+        self.log.write_text(self.LOG, encoding='utf-8')
+        card = self.live().tick()
+        catalog = i18n.catalog()
+        for code in ('ar', 'en'):
+            for row in card['claims']:
+                if row['kind'] == C.HYPOTHESIS:
+                    continue
+                values = dict(row.get('values') or {})
+                if values.get('target'):
+                    values['target'] = catalog.t(values['target'], code)
+                painted = catalog.t(row['key'], code, **values)
+                self.assertFalse(re.search(r'[\u0400-\u04FF]', painted), (code, painted))
+
+    def test_it_reads_only_what_is_new(self):
+        self.log.write_text('22:14:01.118 <Notice>: Checkpoint started id: 0x68B (seal_system_volume)\n',
+                            encoding='utf-8')
+        reader = self.live()
+        first = reader.tick()
+        with self.log.open('a', encoding='utf-8') as handle:
+            handle.write('22:14:09.771 <Error>: Checkpoint FAILURE id: 0x1503 result=-1\n')
+        second = reader.tick()
+        self.assertGreater(second['lines'], first['lines'])
+        self.assertEqual(second['lag'], 0)
+
+    def test_nothing_here_can_touch_the_restore(self):
+        source = (PACKAGE / 'restorelive.py').read_text(encoding='utf-8')
+        tree = ast.parse(source)
+        banned = {'subprocess', 'signal', 'os.kill', 'terminate', 'kill', 'Popen'}
+        found = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                found += [alias.name for alias in node.names if alias.name in banned]
+            elif isinstance(node, ast.ImportFrom) and node.module in banned:
+                found.append(node.module)
+            elif isinstance(node, ast.Attribute) and node.attr in banned:
+                found.append(node.attr)
+        self.assertEqual(found, [])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -40,6 +40,16 @@ _SCOPE_RANK = {'exact': 0, 'family': 1, 'all': 2, 'unresolved': 3}
 _PROVENANCE_RANK = {'verified': 0, 'documented': 1, 'candidate': 2}
 
 
+# A clock reading is not a code: 21:59:09.001 must never match the error code 21. The error
+# catalogue strips timestamps before it looks a code up for exactly this reason, and a pattern
+# that fires on the time of day would link every line in the log to something.
+CLOCK = re.compile(r'\b\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?\b')
+
+
+def without_clock(text):
+    return CLOCK.sub(' ', str(text or ''))
+
+
 class TableError(RuntimeError):
     """The table cannot answer, or the row asked for is not in it."""
 
@@ -103,6 +113,7 @@ class Table:
         text = str(text or '')
         if not text:
             return ''
+        text = without_clock(text)
         for excluded in row.get('exclude') or []:
             pattern = excluded.get('text') or ''
             if pattern and re.search(_boundary(pattern), text, re.I):

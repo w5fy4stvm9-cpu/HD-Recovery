@@ -201,7 +201,9 @@ def error_codes(builder):
             {'file': source.get('file') or raw['meta'].get('workbook', ''), 'sheet': entry.get('source_sheet') or '',
              'locator': '', 'level': 'sheet', 'label': source.get('label') or '', 'meaning': source.get('meaning') or ''},
             sv, do_not_assume=entry.get('do_not_assume') or '',
-            verification_step=entry.get('action') if entry.get('blocking') else ''))
+            # The catalogue's action is what the technician does, not a step that would
+            # confirm the reading, so it is not written into verification_step.
+            verification_step=''))
 
 
 def checkpoints(builder):

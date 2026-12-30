@@ -52,23 +52,122 @@
     }
   ],
   "strings": {
-    "Строка {where}: «{quote}»": {
-      "ru": "Строка {where}: «{quote}»",
-      "en": "Line {where}: “{quote}”",
-      "zh": "第 {where} 行：「{quote}」",
-      "ar": "السطر {where}: «{quote}»",
-      "es": "Línea {where}: «{quote}»",
-      "pt": "Linha {where}: «{quote}»",
-      "vi": "Dòng {where}: «{quote}»"
+    "Строка {where}:": {
+      "ru": "Строка {where}:",
+      "en": "Line {where}:",
+      "zh": "第 {where} 行：",
+      "ar": "السطر {where}:",
+      "es": "Línea {where}:",
+      "pt": "Linha {where}:",
+      "vi": "Dòng {where}:"
     },
-    "Связь: {subject} → {target} — {table}, правило {rule}, источник: {label}": {
-      "ru": "Связь: {subject} → {target} — {table}, правило {rule}, источник: {label}",
-      "en": "Link: {subject} → {target} — {table}, rule {rule}, source: {label}",
-      "zh": "关联：{subject} → {target} — {table}，规则 {rule}，来源：{label}",
-      "ar": "ربط: {subject} ← {target} — {table}، القاعدة {rule}، المصدر: {label}",
-      "es": "Vínculo: {subject} → {target} — {table}, regla {rule}, fuente: {label}",
-      "pt": "Vínculo: {subject} → {target} — {table}, regra {rule}, fonte: {label}",
-      "vi": "Liên kết: {subject} → {target} — {table}, quy tắc {rule}, nguồn: {label}"
+    "Связь: {subject} → {target} — {table}": {
+      "ru": "Связь: {subject} → {target} — {table}",
+      "en": "Link: {subject} → {target} — {table}",
+      "zh": "关联：{subject} → {target} — {table}",
+      "ar": "ربط: {subject} ← {target} — {table}",
+      "es": "Vínculo: {subject} → {target} — {table}",
+      "pt": "Vínculo: {subject} → {target} — {table}",
+      "vi": "Liên kết: {subject} → {target} — {table}"
+    },
+    "Восстановление идёт: журнал читается на ходу, разбор выше.": {
+      "ru": "Восстановление идёт: журнал читается на ходу, разбор выше.",
+      "en": "The restore is running: the log is read as it is written, and the reading is above.",
+      "zh": "恢复正在进行：日志边写边读，解析在上方。",
+      "ar": "الاستعادة شغالة: اللوج بيتقرا وهو بيتكتب، والقراءة فوق.",
+      "es": "La restauración está en marcha: el registro se lee mientras se escribe, y la lectura está arriba.",
+      "pt": "O restauro está a decorrer: o log é lido enquanto é escrito, e a leitura está acima.",
+      "vi": "Đang phục hồi: nhật ký được đọc ngay khi ghi, phần đọc ở phía trên."
+    },
+    "Чтение": {
+      "ru": "Чтение",
+      "en": "Reading",
+      "zh": "读取",
+      "ar": "قراءة",
+      "es": "Lectura",
+      "pt": "Leitura",
+      "vi": "Đọc"
+    },
+    "Связь": {
+      "ru": "Связь",
+      "en": "Link",
+      "zh": "关联",
+      "ar": "ربط",
+      "es": "Vínculo",
+      "pt": "Vínculo",
+      "vi": "Liên kết"
+    },
+    "Гипотеза": {
+      "ru": "Гипотеза",
+      "en": "Hypothesis",
+      "zh": "假设",
+      "ar": "احتمال",
+      "es": "Hipótesis",
+      "pt": "Hipótese",
+      "vi": "Giả thuyết"
+    },
+    "Отменит: журнал проходит этот шаг без ошибки.": {
+      "ru": "Отменит: журнал проходит этот шаг без ошибки.",
+      "en": "It is ruled out if the log passes this step without an error.",
+      "zh": "如果日志无错误地通过此步骤，则该假设不成立。",
+      "ar": "يتلغى لو اللوج عدّى الخطوة دي من غير خطأ.",
+      "es": "Se descarta si el registro pasa este paso sin error.",
+      "pt": "É descartado se o log passar esta etapa sem erro.",
+      "vi": "Bị bác bỏ nếu nhật ký vượt qua bước này mà không có lỗi."
+    },
+    "Чтения": {
+      "ru": "Чтения",
+      "en": "Readings",
+      "zh": "读取",
+      "ar": "قراءات",
+      "es": "Lecturas",
+      "pt": "Leituras",
+      "vi": "Đọc được"
+    },
+    "Связи": {
+      "ru": "Связи",
+      "en": "Links",
+      "zh": "关联",
+      "ar": "روابط",
+      "es": "Vínculos",
+      "pt": "Vínculos",
+      "vi": "Liên kết"
+    },
+    "Гипотезы": {
+      "ru": "Гипотезы",
+      "en": "Hypotheses",
+      "zh": "假设",
+      "ar": "احتمالات",
+      "es": "Hipótesis",
+      "pt": "Hipóteses",
+      "vi": "Giả thuyết"
+    },
+    "Чтение журнала идёт · обновлено {when}": {
+      "ru": "Чтение журнала идёт · обновлено {when}",
+      "en": "Reading the log now · updated {when}",
+      "zh": "正在读取日志 · 更新于 {when}",
+      "ar": "بيقرا اللوج دلوقتي · آخر تحديث {when}",
+      "es": "Leyendo el registro ahora · actualizado {when}",
+      "pt": "A ler o log agora · atualizado {when}",
+      "vi": "Đang đọc nhật ký · cập nhật {when}"
+    },
+    "Чтение отстало: не прочитано {lag} байт, поэтому ниже окно журнала, а не весь файл": {
+      "ru": "Чтение отстало: не прочитано {lag} байт, поэтому ниже окно журнала, а не весь файл",
+      "en": "The reading is behind: {lag} bytes are not read yet, so what follows is a window of the log, not the whole file",
+      "zh": "读取落后：还有 {lag} 字节未读，下面显示的是日志的一个窗口，而不是整个文件",
+      "ar": "القراءة متأخرة: {lag} بايت لسه ماتقروش، فاللي تحت ده نافذة من اللوج مش الملف كله",
+      "es": "La lectura va por detrás: {lag} bytes sin leer, así que lo de abajo es una ventana del registro, no el archivo completo",
+      "pt": "A leitura está atrasada: {lag} bytes por ler, por isso o que segue é uma janela do log, não o ficheiro inteiro",
+      "vi": "Đang đọc chậm: còn {lag} byte chưa đọc, nên phần dưới là một cửa sổ của nhật ký, không phải toàn bộ tệp"
+    },
+    "Пока в журнале нет строк.": {
+      "ru": "Пока в журнале нет строк.",
+      "en": "The log has no lines yet.",
+      "zh": "日志里还没有任何行。",
+      "ar": "اللوج لسه مفيهوش سطور.",
+      "es": "El registro aún no tiene líneas.",
+      "pt": "O log ainda não tem linhas.",
+      "vi": "Nhật ký chưa có dòng nào."
     },
     "Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.": {
       "ru": "Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.",
