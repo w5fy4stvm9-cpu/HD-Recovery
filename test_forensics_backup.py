@@ -180,6 +180,57 @@ class TestBrokenBackups(Base):
         self.assertIn('not in the folder', ' '.join(section.notes))
 
 
+class TestIndexOnDisk(Base):
+    """Where the decrypted index lives: memory when the runtime can, a temp folder when it cannot."""
+
+    def test_the_index_stays_in_memory_when_the_runtime_can_deserialize(self):
+        import unittest.mock as mock
+        import backupdata
+
+        class Fake:
+            deserialized = False
+
+            def deserialize(self, blob):
+                Fake.deserialized = True
+
+            def close(self):
+                pass
+
+        build_backup(self.source, encrypted=True, password=PASSWORD)
+        finished(self.source)
+        bag = backupdata.Backup(self.source)
+        with mock.patch.object(backupdata, 'MEMORY_INDEX', True), \
+                mock.patch.object(backupdata.sqlite3, 'connect', return_value=Fake()):
+            database = bag._memory_index(b'not really a database')
+        self.assertIsNotNone(database)
+        self.assertTrue(Fake.deserialized)
+        self.assertTrue(bag.index_in_memory)
+
+    def test_a_runtime_without_deserialize_falls_back_to_none(self):
+        import unittest.mock as mock
+        import backupdata
+        build_backup(self.source, encrypted=True, password=PASSWORD)
+        finished(self.source)
+        bag = backupdata.Backup(self.source)
+        with mock.patch.object(backupdata, 'MEMORY_INDEX', False):
+            self.assertIsNone(bag._memory_index(b'anything'))
+        self.assertFalse(bag.index_in_memory)
+
+    def test_the_report_says_which_of_the_two_happened(self):
+        import backupdata
+        build_backup(self.source, encrypted=True, password=PASSWORD)
+        finished(self.source)
+        result = self.read(password=PASSWORD, files=(ACCOUNTS,))
+        section = result['evidence'].section('backup')
+        field = [f for f in section.fields if f.name == 'index_in_memory'][0]
+        expected = 'yes' if backupdata.MEMORY_INDEX else 'no'
+        self.assertEqual(field.value, expected)
+        text = Path(result['report']).read_text(encoding='utf-8')
+        if not backupdata.MEMORY_INDEX:
+            self.assertIn('temporary folder', text)
+            self.assertIn('Index decrypted in memory', text)
+
+
 class TestGateAndReport(Base):
 
     def test_a_backup_read_without_the_ownership_confirmation_is_refused(self):
@@ -220,10 +271,19 @@ class TestGateAndReport(Base):
 
 class TestStages(Base):
 
-    def test_stage_three_is_still_an_interface(self):
+    def test_stage_three_orders_what_stage_one_and_two_collected(self):
+        build_backup(self.source, encrypted=False)
+        finished(self.source)
+        result = self.read(files=(ACCOUNTS,))
+        import json
+        timeline_json = json.loads((self.out / 'timeline.json').read_text(encoding='utf-8'))
+        kinds = [event['kind'] for event in timeline_json['events']]
+        self.assertIn('collection-start', kinds)
+        self.assertIn('artifact', kinds)
+        self.assertIn('collection-finish', kinds)
+        self.assertEqual(timeline_json['about'], 'a timeline of files, not of messages or events')
+        self.assertFalse(timeline_json['content_parsing']['enabled'])
         self.assertEqual(timeline.STAGE, 3)
-        with self.assertRaises(timeline.StageNotBuilt):
-            timeline.build(model.EvidenceSet(operator=operator()))
 
     def test_the_request_shape_is_what_stage_two_implements(self):
         request = backup.BackupRequest(path='x', files=(ACCOUNTS,), reason='why')

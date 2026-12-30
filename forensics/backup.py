@@ -239,6 +239,7 @@ def _inspect(backup, request, result):
     listed, missing = _scan_index(backup)
     result.counts['listed'] = listed
     result.counts['missing'] = missing
+    result.counts['index_in_memory'] = bool(getattr(backup, 'index_in_memory', False))
     if not listed:
         result.state = STATE_EMPTY
         result.reason = 'the index lists no files'
@@ -270,6 +271,21 @@ def _scan_index(backup):
         if not (Path(backup.folder) / file_id[:2] / file_id).is_file():
             missing += 1
     return listed, missing
+
+
+def _source_time(folder, file_id):
+    """The mtime of the file in the backup folder, as an ISO string, or '' when it is gone.
+
+    It is the one timestamp the backup itself carries for a file, and it is what stage three
+    orders against the collection clock. It is not the time of any event on the phone.
+    """
+    from datetime import datetime, timezone
+    try:
+        path = Path(folder) / str(file_id)[:2] / str(file_id)
+        stamp = path.stat().st_mtime
+    except (OSError, ValueError):
+        return ''
+    return datetime.fromtimestamp(stamp, timezone.utc).astimezone().replace(microsecond=0).isoformat()
 
 
 def _safe_name(domain, relative_path):
@@ -315,6 +331,9 @@ def _extract(backup, request, result, folder, evidence):
             continue
         record.byte_size = len(data)
         record.state = model.COLLECTED
+        # The time the backup folder records for the file itself. It is a file time, not the
+        # time anything happened on the phone, and stage three labels it as one.
+        record.recorded_at = _source_time(backup.folder, found[0])
         if folder is not None and evidence is not None:
             record.artifact = _write(folder, evidence, record, data, request.reason)
         if backup.encrypted:
@@ -417,14 +436,23 @@ def _section(evidence, result, request):
                               reason='' if result.counts.get('listed') else 'backup-unreadable',
                               source='Manifest.db'))
     extracted = [f for f in result.files if f.state == model.COLLECTED]
+    if result.counts.get('encrypted'):
+        in_memory = bool(result.counts.get('index_in_memory'))
+        fields.append(model.Field(name='index_in_memory', label='backup.index_in_memory',
+                                  value='yes' if in_memory else 'no', state=model.COLLECTED,
+                                  source='Manifest.db'))
+        if not in_memory:
+            section.notes.append('the decrypted index was written to a temporary folder and '
+                                 'removed when the read ended')
     fields.append(model.Field(name='extracted', label='backup.extracted',
                               value=str(len(extracted)), state=model.COLLECTED,
                               source='this run'))
     if result.files:
         section.table = model.Table(columns=['backup.domain', 'backup.path', 'backup.bytes',
-                                             'backup.sha256'],
+                                             'backup.sha256', 'backup.recorded_at'],
                                     rows=[[f.domain, f.relative_path, str(f.byte_size),
-                                           f.sha256 or f.reason] for f in result.files])
+                                           f.sha256 or f.reason, f.recorded_at]
+                                          for f in result.files])
     if request.reason:
         section.notes.append('requested: %s' % request.reason)
     if result.counts.get('missing'):

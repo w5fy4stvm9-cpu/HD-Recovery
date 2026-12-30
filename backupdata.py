@@ -49,6 +49,12 @@ MAX_VALUES = 20
 MAX_DPIC = 20_000_000
 MAX_ITER = 1_000_000
 
+# Whether this runtime can hold a decrypted SQLite index in memory instead of writing it to a
+# temporary folder. `Connection.deserialize` arrived in Python 3.11; on 3.10 the decrypted
+# Manifest.db still goes to a temp folder that is removed when the backup is closed, and
+# `Backup.index_in_memory` says which of the two happened so a report can say it too.
+MEMORY_INDEX = hasattr(sqlite3.Connection, 'deserialize')
+
 
 class Keybag:
     """The backup keybag: the class keys, wrapped by the password-derived key."""
@@ -183,6 +189,9 @@ class Backup:
         self.manifest_key = None
         self._temp = None
         self._db = None
+        # True when the decrypted index never touched the disk. False when it was written to a
+        # temporary folder, which is the 3.10 path and is removed in close().
+        self.index_in_memory = False
         self.device = {}
         lockdown = self.manifest.get('Lockdown') or {}
         for key, name in (('DeviceName', 'name'), ('ProductVersion', 'ios'),
@@ -207,6 +216,26 @@ class Backup:
         self.manifest_key = self.keybag.unwrap(protection_class, manifest_key[4:])
         return True
 
+    def _memory_index(self, plain):
+        """The decrypted index as an in-memory database, or None when this runtime cannot.
+
+        The plaintext of a backup index is the whole file list of somebody's phone. Keeping it
+        off the disk is worth the branch: it is the difference between a read that leaves
+        nothing behind and one that leaves a file in the temp folder until it is closed.
+        """
+        if not MEMORY_INDEX:
+            return None
+        database = None
+        try:
+            database = sqlite3.connect(':memory:')
+            database.deserialize(plain)
+        except (sqlite3.Error, AttributeError):
+            if database is not None:
+                database.close()
+            return None
+        self.index_in_memory = True
+        return database
+
     def close(self):
         if self._db is not None:
             self._db.close()
@@ -229,6 +258,10 @@ class Backup:
             if len(data) % 16:
                 raise ValueError('Файл Manifest.db повреждён.')
             plain = crypto.pkcs7_unpad(crypto.cbc_decrypt(self.manifest_key, data))
+            memory = self._memory_index(plain)
+            if memory is not None:
+                self._db = memory
+                return self._db
             self._temp = tempfile.mkdtemp(prefix='hd-recovery-backup-')
             target = Path(self._temp) / 'Manifest.db'
             target.write_bytes(plain)
