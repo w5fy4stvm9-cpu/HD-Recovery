@@ -21,11 +21,23 @@ every time: a row whose conditions were met, then a verified row before a docume
 before an unconfirmed one, then an exact board before a family before 'all' ('unresolved'
 never competes as 'all'), then the longer pattern, then the row's own priority, then its id.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
+def source_sha256(path):
+    """The hash a row carries of the file it came from, the same on every machine.
+
+    The table is generated on one machine and read on another, and a Windows checkout turns
+    the sources' LF into CRLF before anyone sees them. Hashing the raw bytes would call every
+    row stale on that machine, and would rewrite every hash if the table were regenerated
+    there. So the hash is taken over the text with CRLF folded to LF: one file gives one
+    answer everywhere, and a file whose content really changed still gives a different one."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+
+
 DATA = BASE / 'data' / 'logintel_links.json'
 QUARANTINE = BASE / 'data' / 'logintel_links.quarantine.json'
 
