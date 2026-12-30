@@ -42,6 +42,10 @@ TARGET_KINDS = ('ic', 'rail', 'path', 'signal', 'domain', 'vendor', 'needs_schem
 # left to right, because a log line inside an Arabic sentence is unreadable and a technician
 # comparing it to the file must see it as the file prints it.
 READING_FRAME = 'Строка {where}:'
+# A reading can be a count rather than a quoted line: a report that says "149 processes" is the
+# file's own number, and it belongs to the same kind as a quoted log line. The frame names what
+# was counted, so a number never arrives on the screen without saying what it is a number of.
+READING_COUNT_FRAME = 'Показание: {what} — {value}'
 # The line a technician reads: the code, what it maps to, and - when the source has one - how
 # sure the source says it is. The table's file name and the row id are not on the line: they
 # are how we got there, not what he needs to see, and a repository path on a reading line
@@ -57,11 +61,12 @@ LINK_FRAME = 'Связь: {subject} → {target} · {confidence}'
 LINK_FRAME_PLAIN = 'Связь: {subject} → {target}'
 HYPOTHESIS_FRAME = 'Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.'
 
-SENTENCES = {READING_FRAME: READING, LINK_FRAME: LINK, LINK_FRAME_PLAIN: LINK,
-             HYPOTHESIS_FRAME: HYPOTHESIS}
+SENTENCES = {READING_FRAME: READING, READING_COUNT_FRAME: READING, LINK_FRAME: LINK,
+             LINK_FRAME_PLAIN: LINK, HYPOTHESIS_FRAME: HYPOTHESIS}
 
 # The fields each frame needs, so a frame can never be rendered with a hole in it.
 FIELDS = {READING_FRAME: ('where',),
+          READING_COUNT_FRAME: ('what', 'value'),
           LINK_FRAME: ('subject', 'target', 'confidence'),
           LINK_FRAME_PLAIN: ('subject', 'target'),
           HYPOTHESIS_FRAME: ('claim', 'verification', 'kills')}
@@ -130,6 +135,27 @@ def reading(quote, where, values=None):
     data = {'where': where}
     data.update(dict(values or ()))
     return Claim(kind=READING, key=key, values=_values(key, data), quote=quote, where=where)
+
+
+def count(what, value, where):
+    """The file said this number: how many, of what, and where in the file it stands.
+
+    `what` is a catalogue key, so the count is named in the language on screen; `value` is the
+    file's own number, already formatted by the caller; `where` is the path inside the file, so
+    a technician can open it and see the same figure.
+    """
+    key = READING_COUNT_FRAME
+    what = str(what or '').strip()
+    value = str(value if value is not None else '').strip()
+    where = str(where or '').strip()
+    if not what:
+        raise ClaimError('a count names what it counted, and this one is empty')
+    if not value:
+        raise ClaimError('a count carries the number it read, and this one is empty')
+    if not where:
+        raise ClaimError('a count says where in the file it stands, and this one is empty')
+    data = {'what': what, 'value': value}
+    return Claim(kind=READING, key=key, values=_values(key, data), quote=value, where=where)
 
 
 def link(subject, target, target_kind, table, rule, source_label, confidence='', rests_on=()):

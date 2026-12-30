@@ -27767,6 +27767,87 @@
       "es": "Vínculo: {subject} → {target}",
       "pt": "Vínculo: {subject} → {target}",
       "vi": "Liên kết: {subject} → {target}"
+    },
+    "Показание: {what} — {value}": {
+      "ru": "Показание: {what} — {value}",
+      "en": "Reading: {what} — {value}",
+      "zh": "读数：{what} — {value}",
+      "ar": "قراءة: {what} — {value}",
+      "es": "Lectura: {what} — {value}",
+      "pt": "Leitura: {what} — {value}",
+      "vi": "Số đọc: {what} — {value}"
+    },
+    "процессов в отчёте": {
+      "ru": "процессов в отчёте",
+      "en": "processes in the report",
+      "zh": "报告中的进程数",
+      "ar": "عدد العمليات في التقرير",
+      "es": "procesos en el informe",
+      "pt": "processos no relatório",
+      "vi": "số tiến trình trong báo cáo"
+    },
+    "из них убито": {
+      "ru": "из них убито",
+      "en": "of them killed",
+      "zh": "其中被终止",
+      "ar": "منها ما تم إنهاؤه",
+      "es": "de ellos terminados",
+      "pt": "deles terminados",
+      "vi": "trong đó bị kết thúc"
+    },
+    "самый большой процесс": {
+      "ru": "самый большой процесс",
+      "en": "largest process",
+      "zh": "最大进程",
+      "ar": "أكبر عملية",
+      "es": "proceso más grande",
+      "pt": "maior processo",
+      "vi": "tiến trình lớn nhất"
+    },
+    "свободных страниц": {
+      "ru": "свободных страниц",
+      "en": "free pages",
+      "zh": "空闲页数",
+      "ar": "صفحات حرة",
+      "es": "páginas libres",
+      "pt": "páginas livres",
+      "vi": "số trang trống"
+    },
+    "Похоже, телефон был под нехваткой памяти, когда система убивала процессы.": {
+      "ru": "Похоже, телефон был под нехваткой памяти, когда система убивала процессы.",
+      "en": "It looks like the phone was under memory pressure when the system killed processes.",
+      "zh": "看起来系统终止进程时手机正处于内存压力之下。",
+      "ar": "يبدو أن التليفون كان تحت ضغط ذاكرة وقت ما النظام أنهى عمليات.",
+      "es": "Parece que el teléfono estaba bajo presión de memoria cuando el sistema terminó procesos.",
+      "pt": "Parece que o telefone estava sob pressão de memória quando o sistema terminou processos.",
+      "vi": "Có vẻ điện thoại đang bị áp lực bộ nhớ khi hệ thống kết thúc tiến trình."
+    },
+    "Подтвердит: другой процесс в этом же отчёте убит с причиной vm-pageshortage или compressor-space.": {
+      "ru": "Подтвердит: другой процесс в этом же отчёте убит с причиной vm-pageshortage или compressor-space.",
+      "en": "Confirms it: another process in this same report was killed for vm-pageshortage or compressor-space.",
+      "zh": "确认：同一份报告中另一个进程因 vm-pageshortage 或 compressor-space 被终止。",
+      "ar": "يأكده: عملية تانية في نفس التقرير اتم إنهاؤها بسبب vm-pageshortage أو compressor-space.",
+      "es": "Lo confirma: otro proceso de este mismo informe fue terminado por vm-pageshortage o compressor-space.",
+      "pt": "Confirma: outro processo neste mesmo relatório foi terminado por vm-pageshortage ou compressor-space.",
+      "vi": "Xác nhận: một tiến trình khác trong cùng báo cáo bị kết thúc vì vm-pageshortage hoặc compressor-space."
+    },
+    "Отменит: в отчёте нет ни одного процесса, убитого по причине нехватки памяти.": {
+      "ru": "Отменит: в отчёте нет ни одного процесса, убитого по причине нехватки памяти.",
+      "en": "Kills it: no process in the report was killed for a memory-shortage reason.",
+      "zh": "推翻：报告中没有任何进程因内存不足被终止。",
+      "ar": "يلغيه: مفيش أي عملية في التقرير اتم إنهاؤها بسبب نقص ذاكرة.",
+      "es": "Lo descarta: ningún proceso del informe fue terminado por falta de memoria.",
+      "pt": "Anula: nenhum processo no relatório foi terminado por falta de memória.",
+      "vi": "Bác bỏ: không có tiến trình nào trong báo cáo bị kết thúc vì thiếu bộ nhớ."
+    },
+    "размер страницы в байтах": {
+      "ru": "размер страницы в байтах",
+      "en": "page size in bytes",
+      "zh": "页面大小（字节）",
+      "ar": "حجم الصفحة بالبايت",
+      "es": "tamaño de página en bytes",
+      "pt": "tamanho da página em bytes",
+      "vi": "kích thước trang tính bằng byte"
     }
   }
 }

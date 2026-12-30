@@ -242,9 +242,10 @@ class TheRenderer(Fixture):
 
 class TheSentences(unittest.TestCase):
     def test_every_frame_is_one_kind_and_one_kind_only(self):
-        # Four frames for three kinds: a link has one with the source's certainty and one
-        # without, because a link whose source states no certainty has no judgement to show.
-        self.assertEqual(len(C.SENTENCES), 4)
+        # Five frames for three kinds: a link has one with the source's certainty and one
+        # without, because a link whose source states no certainty has no judgement to show, and
+        # a reading has one for a quoted line and one for a number the file printed.
+        self.assertEqual(len(C.SENTENCES), 5)
         self.assertEqual(set(C.SENTENCES.values()), set(C.KINDS))
 
     def test_every_frame_is_in_the_catalogue_in_all_seven_languages(self):

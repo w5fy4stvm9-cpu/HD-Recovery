@@ -4039,6 +4039,9 @@ if(values.target)values.target=T(values.target);
 // The source's confidence word is the source's, not ours: it is shown through the catalogue
 // when the catalogue carries it and exactly as the source wrote it when it does not.
 if(values.confidence)values.confidence=T(values.confidence);
+// A count names what it counted with a catalogue key, so the sentence says what the number is
+// a number of in the language on screen.
+if(values.what)values.what=T(values.what);
 return Object.keys(values).length?fillKey(row.key,values):T(row.key)}
 function renderRunLive(live){const box=document.querySelector('[data-run-live]');if(!box)return;
 const st=(live&&live.state)||'';const show=(st==='live'||st==='behind');
