@@ -15,10 +15,14 @@ import servicewatch
 import selfupdate
 import extensions as x
 import devicenames, devicetable
+import devicerecord
 import i18n
 import backupdata
 import backupdata_types
 import forensics
+import backupfiles
+import crashlogs
+import devicefiles
 import commands
 import errorcodes
 import logcheck
@@ -324,11 +328,11 @@ class Studio:
     def __init__(self):
         self._language=load_language();i18n.set_language(self._language); self._update_check=bool(load_preferences().get('update_check',True)); self._lock=threading.RLock(); self._window=None; self._plan=None; self._device=None; self._evidence=None
         self._busy=False; self._proc=None; self._lines=[]; self._seq=0; self._logs=[]; self._extra=None
-        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
+        self._paths={'engine':str(c.default_engine()),'log':'','ipsw':'','sysdiagnose':''}; self._crashlog=None; self._stage='Готово к диагностике'; self._engine_ready=False; self._result=''; self._fw=''; self._progress=None
         # The firmware page's picker: the catalogue rows for one model, the model they were
         # read for, and the line the page shows under its buttons. Kept apart from _tools
         # because it is not a tool's answer, it is the page's own state.
-        self._fw_rows=[]; self._fw_model_name=''; self._fw_notice_data=None; self._fw_pick_data=None
+        self._fw_rows=[]; self._fw_rows_at=''; self._fw_model_name=''; self._fw_notice_data=None; self._fw_pick_data=None
         self._watch_services=None
         self._tools={};self._standard_plan=None;self._update_checking=False
         self._console=[];self._accounts=None;self._backup_survey=None;self._backup_export=None
@@ -342,7 +346,7 @@ class Studio:
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
         # Every mode the phone was seen in, with the moment this program saw it. One entry per
         # change, not one per probe: a list that repeats 'Normal' every two seconds says nothing.
-        self._mode_history=[];self._mode_last=None
+        self._mode_history=[];self._mode_last=None;self._watch_at='';self._watch_paused=False
         self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._iboot_env=None;self._iboot_env_doc=None;self._iboot_env_panel=None;self._schematic=None;self._models=None;self._model=None
         # The update that installs itself: the download runs on its own thread and reports
         # here, the same way the engine payload does, so the page can draw a bar from state.
@@ -366,7 +370,13 @@ class Studio:
         self._serial_auto={'state':'idle','best':None,'scores':[]};self._serial_rate_source='manual'
         self._serial_stop_flag=threading.Event()
         self._stage_key=None;self._stage_fields={}
+        # The restore log the program writes itself, and what reading it says. The run that
+        # is writing it, the one it finished, or the newest one an earlier session left -
+        # each is its own state, because a reading nobody computed must never look like a
+        # clean result.
+        self._run_log={'state':'none'}
         self._write(None,key='HD Recovery · локальная диагностика. Начните с проверки движка.')
+        self._run_log=self._earlier_run_log()
     def _tr(self,text,**fields):
         return i18n.t(text,**fields)
     def _set_stage(self,key,**fields):
@@ -415,8 +425,8 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
-    def _job(self,title,fn):
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_builds_at':self._fw_rows_at,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'run_log':self.run_log(),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'watch_at':self._watch_at,'watch_paused':bool(self._watch_paused),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+    def _job(self,title,fn,key=None):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
             self._busy=True; self._stage_key=title; self._stage_fields={}; self._stage=self._tr(title); self._progress=None
@@ -425,8 +435,18 @@ class Studio:
                 fn()
                 with self._lock:self._stage_key='Операция завершена';self._stage_fields={};self._stage=self._tr('Операция завершена')
             except Exception as e:
-                with self._lock:self._plan=None; self._standard_plan=None; self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
-                self._write(str(e),'warn')
+                message=str(e)[:300]
+                with self._lock:
+                    self._plan=None; self._standard_plan=None; self._stage_key='Требуется проверка';self._stage_fields={};self._stage=self._tr('Требуется проверка'); self._result=self._tr('Остановлено')
+                    # The refusal belongs where the press happened. The stage line renders on
+                    # the Dashboard, and the page that raised it has no console, so a refusal
+                    # written only to the log and the stage left the card looking untouched:
+                    # the press read as a dead button. It is stored under the same key the
+                    # success path uses, so the card that owns the button shows it.
+                    if key:
+                        said=i18n.said(message)
+                        self._tools[key]={'ok':False,'error':said['text'],'error_key':said['key'],'error_fields':said['fields']}
+                self._write(message,'warn')
             finally:
                 with self._lock:self._busy=False; self._proc=None
         threading.Thread(target=run,daemon=True).start(); return {'ok':True}
@@ -445,6 +465,7 @@ class Studio:
         if kind=='syscfg_text':kw.update(save_filename='syscfg-backup.txt',file_types=('Text (*.txt)',))
         if kind=='sysdiagnose':kw['file_types']=('Sysdiagnose (*.tar.gz;*.tgz;*.tar;*.zip)', 'All files (*.*)')
         if kind=='log':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
+        if kind=='logfile':kw['file_types']=('Logs (*.log;*.txt;*.md)', 'All files (*.*)')
         if kind=='schematic':kw['file_types']=('Schematic (*.png;*.jpg;*.jpeg;*.webp;*.bmp;*.json)', 'All files (*.*)')
         if kind=='capture':kw['file_types']=('Console capture (*.log;*.txt;*.uart)', 'All files (*.*)')
         if save:kw.update(save_filename='HD-Recovery-summary.txt',file_types=('Text (*.txt)',))
@@ -465,12 +486,19 @@ class Studio:
             return {'ok':True}
         return chosen
     def browse(self,kind):
-        if kind not in ('engine','log','ipsw','folder','backupfolder','capture','sysdiagnose','panic'):return {'ok':False}
+        if kind not in ('engine','log','logfile','ipsw','folder','backupfolder','capture','sysdiagnose','panic'):return {'ok':False}
         if kind=='capture':return self.boot_attach()
         with self._lock:
             if self._busy:return {'ok':False}
         p=self._dialog(kind)
         if not p:return {'ok':False,'error':self._tr('Файл или папка не выбраны: ничего не изменилось.')}
+        if kind=='logfile':
+            # The log check page's own picker. It reads the file it was given and touches
+            # nothing else: not the Fix card's log, not the plan, not a restore.
+            try:text=c.read_log(p)
+            except (OSError,ValueError) as error:return {'ok':False,'error':str(error)}
+            return {'ok':True,'name':Path(p).name,'partial':bool(text) and not text.endswith(('\n','\r')),
+                    'walk':logcheck.walk(text,self._language)}
         if kind=='sysdiagnose':
             # Picking the archive is the whole action: the report inside it is read at once,
             # so a technician holding a sysdiagnose with no phone attached gets an answer.
@@ -849,7 +877,7 @@ class Studio:
             except (ValueError,OSError,subprocess.SubprocessError) as error:
                 self._fw_say('pick',text=str(error)[:300],level='warn');raise
             with self._lock:
-                self._fw_rows=rows;self._fw_model_name=product
+                self._fw_rows=rows;self._fw_model_name=product;self._fw_rows_at=datetime.now().isoformat(timespec='seconds')
             if not rows:
                 self._fw_say('pick',key='Каталог IPSW.me не вернул ни одной сборки для модели {model}.',level='warn',model=product)
                 return
@@ -949,8 +977,18 @@ class Studio:
             return self._job('Восстановление · не отключайте iPhone',lambda:self._run_restore(p))
     def _run_restore(self,p,launcher=None):
         self._write(self._tr('Повторная проверка устройства, IPSW и подписи. Затем отдельная интерактивная консоль.'),'warn')
-        proc,log=(launcher or c.launch_restore)(p)
-        with self._lock:self._proc=proc
+        with self._lock:self._run_log={'state':'starting'}
+        try:
+            proc,log=(launcher or c.launch_restore)(p)
+        except Exception:
+            # A restore that never started wrote no log, and that is its own answer: the page
+            # must not fall back to the last log on disk and show it as this run's reading.
+            with self._lock:self._run_log={'state':'missing','path':'','name':'','when':'','walk':None}
+            raise
+        with self._lock:
+            self._proc=proc
+            self._run_log={'state':'running','path':str(log),'name':Path(log).parent.name,
+                           'when':time.strftime('%d.%m %H:%M')}
         offset=0;tail=''
         while True:
             b=b''
@@ -973,6 +1011,52 @@ class Studio:
         ok=proc.returncode==0 and 'Status: Restore Finished' in tail
         with self._lock:self._result=self._tr('Restore Finished · проверьте загрузку и данные') if ok else self._tr('Успех не подтверждён · код {code}',code=proc.returncode);self._progress=100 if ok else None;self._device=None
         self._write(self._result,'ok' if ok else 'warn')
+        # The log this run wrote is read here, by itself, once the engine has stopped. The
+        # technician pastes nothing, and the answer is this run's, not a leftover file's.
+        with self._lock:self._run_log=self._read_run_log(log)
+    def _earlier_run_log(self):
+        """The newest log an earlier session left behind, named as one."""
+        try:
+            logs=sorted((c.DATA/'sessions').glob('*/restore.log'),key=lambda item:item.stat().st_mtime,reverse=True)
+        except OSError:
+            return {'state':'none'}
+        for log in logs[:1]:
+            try:when=time.strftime('%d.%m %H:%M',time.localtime(log.stat().st_mtime))
+            except OSError:continue
+            return {'state':'earlier','path':str(log),'name':log.parent.name,'when':when,'walk':None}
+        return {'state':'none'}
+    def _read_run_log(self,path):
+        """What the log the program wrote says, in whatever state it is actually in.
+
+        Read only. A missing file, an empty file, a file cut mid-write and a file that reads
+        are four different answers, and none of them is allowed to read as a clean restore.
+        """
+        log=Path(path)
+        record={'path':str(log),'name':log.parent.name,'when':'','walk':None}
+        try:record['when']=time.strftime('%d.%m %H:%M',time.localtime(log.stat().st_mtime))
+        except OSError:pass
+        try:
+            if not log.is_file():return {**record,'state':'missing'}
+            size=log.stat().st_size
+            if size==0:return {**record,'state':'empty','size':0}
+            text=c.read_log(log)
+        except (OSError,ValueError) as error:
+            return {**record,'state':'unreadable','error':str(error)[:200]}
+        # No line break at the end means the writer stopped inside a line: the last line is a
+        # fragment, and saying so is not the same as reporting a finished restore.
+        partial=bool(text) and not text.endswith(('\n','\r'))
+        return {**record,'state':'done','size':size,'partial':partial,'walk':logcheck.walk(text,self._language)}
+    def run_log(self):
+        """The restore log's reading for the page. Read only."""
+        with self._lock:return dict(self._run_log or {'state':'none'})
+    def read_run_log(self):
+        """Read the log already on hand: the earlier run's, at the technician's ask."""
+        with self._lock:record=dict(self._run_log or {})
+        if not record.get('path'):return {'ok':False,'error':self._tr('Журнала восстановления нет.')}
+        result=self._read_run_log(record['path'])
+        if record.get('state')=='earlier':result['earlier']=True
+        with self._lock:self._run_log=result
+        return {'ok':True,'run_log':self.run_log()}
     def reports(self):
         c.DATA.mkdir(parents=True,exist_ok=True)
         if os.name=='nt':os.startfile(str(c.DATA))
@@ -1039,7 +1123,7 @@ class Studio:
             self._tools['panic']=x.panic_from_bytes(c.read_bytes(path))
             return {'ok':True,'analyzed':Path(path).name,'others':len(self._panic_files)-self._panic_index-1}
 
-    def utility(self,name,path=None):
+    def utility(self,name,path=None,options=None):
         names={'diagnostics','panic','copy_panics','panic_pull','panic_archive','mode_check','apps','device_info','usb','enter_recovery','exit_recovery','restart','backup','inventory','catalog','history','updates','standard_prepare','verify_firmware','resume_ipsw','inspect_installer'}
         if name not in names:return {'ok':False,'error':self._tr('Неизвестный инструмент.')}
         if name=='updates':return self.check_updates()
@@ -1125,7 +1209,11 @@ class Studio:
                 # so a file cannot read 11.6 GB in one place and 11.6 GB in another by two
                 # different roundings.
                 result=[{**row,'size_text':fw_size(row.get('size'))} for row in x.firmware_inventory()]
-            elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])
+            elif name=='verify_firmware':
+                # The row the technician selected is part of the question: a build named on the
+                # card is the one the answer must be about, and a file that is a different build
+                # is a refusal, not a silent verification of something else.
+                result=x.verify_firmware(root,self._paths['ipsw'],build=str((options or {}).get('build') or ''))
             elif name=='resume_ipsw':
                 d=c.get_device(root);e=c.analyse(c.read_log(self._paths['log']))
                 c.require(e.kind=='confirmed' and e.update and e.ecids==(d.ecid,) and e.build,self._tr('Нужен подтверждённый журнал Update для этого телефона.'))
@@ -1175,7 +1263,7 @@ class Studio:
                 # The phone leaves the bus and comes back in the new mode, so the next
                 # reading is taken at once instead of on the next slow tick.
                 self._watch_last_state=0.0
-            return self._job('HD Recovery · '+name,task)
+            return self._job('HD Recovery · '+name,task,key=name)
     def iboot(self,line):
         """One line to iBoot over USB, with the phone's own answer kept in the panel."""
         with self._lock:
@@ -3738,6 +3826,142 @@ class Studio:
             self._backup_export={'locked':False,'running':True,'folder':str(folder),'types':[],'items':0,'bytes':0}
         threading.Thread(target=work,daemon=True).start()
         return {'ok':True}
+    def _phone_engine(self):
+        """The engine folder, or the sentence that says why it cannot be used."""
+        return self._paths['engine']
+
+    def files_list(self, path='/'):
+        """One folder on the phone, read only.
+
+        The phone is asked for a listing and nothing else: devicefiles builds the command
+        list and can only emit `ls` and `get`, so this call has no way to change the device.
+        """
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        root = self._phone_engine()
+        folder = (path or '/').strip() or '/'
+        try:
+            udid = x.normal_id(root)
+            rows = devicefiles.listdir(root, udid, folder)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001 - the card reports what the phone answered
+            return {'ok': False, 'error': str(error)[:300]}
+        self._write(self._tr('Файлы телефона: {n} в папке {path}', n=len(rows), path=folder), 'ok')
+        return {'ok': True, 'path': folder, 'rows': rows, 'available': devicefiles.available(root),
+                'limit': devicefiles.MAX_ENTRIES}
+
+    def files_pull(self, paths):
+        """Copy the chosen files off the phone into a fresh folder of our own."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        chosen = [str(p) for p in (paths or []) if str(p).strip()]
+        if not chosen:
+            return {'ok': False, 'error': self._tr('Отметьте хотя бы один файл.')}
+        root = self._phone_engine()
+        try:
+            c.DATA.mkdir(parents=True, exist_ok=True)
+            folder = c.DATA / 'phonefiles' / time.strftime('%Y%m%d-%H%M%S')
+            number = 1
+            while folder.exists():
+                number += 1
+                folder = c.DATA / 'phonefiles' / (time.strftime('%Y%m%d-%H%M%S') + '-' + str(number))
+            udid = x.normal_id(root)
+            result = devicefiles.pull(root, udid, chosen, folder)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+        self._write(self._tr('Скопировано файлов: {n}', n=result['count']), 'ok')
+        return {'ok': True, 'result': result}
+
+    def crashlogs_pull(self):
+        """Copy every report the phone keeps, then say what arrived."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        try:
+            result = crashlogs.pull(self._phone_engine())
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+        with self._lock:
+            self._crashlog = result
+        self._write(self._tr('Журналы скопированы: {n}', n=result['count']), 'ok')
+        return {'ok': True, 'result': result, 'instruction': crashlogs.sysdiagnose_instruction()}
+
+    def crashlogs_open(self):
+        """Open the panic report inside the newest sysdiagnose that was pulled."""
+        with self._lock:
+            pulled = dict(self._crashlog or {})
+        item = crashlogs.newest(pulled.get('items') or [], 'sysdiagnose')
+        if not item:
+            return {'ok': False, 'error': self._tr('В скопированных журналах нет архива sysdiagnose.')}
+        try:
+            inside = crashlogs.open_sysdiagnose(item)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        target = c.DATA / 'logs' / (item['name'] + '.panic')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(inside['data'])
+        reader = self._panic_read(path=target)
+        reader['state'] = 'ok'
+        with self._lock:
+            self._panic_reader = reader
+        return {'ok': True, 'archive': item['name'], 'member': inside['member'],
+                'folder': inside['folder'], 'others': inside['others']}
+
+    def backup_files(self, path, password=None, query=''):
+        """List the files inside a local backup. Read only, encrypted backups need the password."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        try:
+            backup = backupfiles.open_backup(path, password)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        try:
+            rows = backupfiles.rows(backup, query=query or '')
+            domains = backupfiles.domains(backup)
+            device = dict(backup.device)
+            encrypted = backup.encrypted
+        except (ValueError, OSError) as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        finally:
+            backup.close()
+        self._write(self._tr('Файлов в копии: {n}', n=len(rows)), 'ok')
+        return {'ok': True, 'rows': rows, 'domains': domains, 'device': device,
+                'encrypted': encrypted, 'limit': backupfiles.MAX_LIST}
+
+    def backup_extract(self, path, password=None, query=''):
+        """Write the matching files out of a local backup under domain/relativePath."""
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        try:
+            backup = backupfiles.open_backup(path, password)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        try:
+            c.DATA.mkdir(parents=True, exist_ok=True)
+            folder = c.DATA / ('backup-files-' + time.strftime('%Y%m%d-%H%M%S'))
+            number = 1
+            while folder.exists():
+                number += 1
+                folder = c.DATA / ('backup-files-' + time.strftime('%Y%m%d-%H%M%S') + '-' + str(number))
+            result = backupfiles.extract(backup, folder, query=query or '')
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001
+            return {'ok': False, 'error': str(error)[:300]}
+        finally:
+            backup.close()
+        self._write(self._tr('Выгружено файлов: {n}', n=result['count']), 'ok')
+        return {'ok': True, 'result': result}
+
     def console_clear(self):
         with self._lock:self._console=[]
         return {'ok':True}
@@ -3813,6 +4037,11 @@ class Studio:
             self._mode_history.append({'at':datetime.now().isoformat(timespec='seconds'),
                                        'mode':mode,'pwnd':mark[1]})
             del self._mode_history[:-60]
+            # A result about the move into Recovery is about the phone that was here a moment
+            # ago. Kept, it sat under the button row next to the exit button and read as the
+            # answer to a press nobody made; the note must name the action that just ran.
+            if mode in ('recovery','dfu','portdfu','wtf'):
+                self._tools.pop('enter_recovery',None)
 
     def _watch_tick(self):
         """One reading of the device line. Never spawns anything without a prepared engine."""
@@ -3822,7 +4051,12 @@ class Studio:
             # The window polls state() about once a second while it is visible. A gap
             # longer than a few seconds means it is hidden or minimised, and a probe is a
             # spawned process: no reader, no probe.
-            if self._watch_last_state and time.time()-self._watch_last_state>self.WATCH_IDLE_POLLS:return None
+            if self._watch_last_state and time.time()-self._watch_last_state>self.WATCH_IDLE_POLLS:
+                # The window is not polling, so no probe runs. That is deliberate - a probe is a
+                # spawned process - but the page must not look live while recording has stopped:
+                # the card says when it stopped, and the first poll after the page is back resumes.
+                with self._lock:self._watch_paused=True
+                return None
         if not self._engine_ready:
             # "Ready" is a property of the engine, not a record of someone having pressed
             # Prepare: this program was reading a phone through an engine it called unchecked,
@@ -3841,7 +4075,8 @@ class Studio:
         else:
             mode,pwnd=c.attached_state(root,self.WATCH_PROBE_TIMEOUT)
             reading={'mode':mode,'pwnd':pwnd}
-        with self._lock:self._watch=reading
+        with self._lock:
+            self._watch=reading; self._watch_at=datetime.now().isoformat(timespec='seconds'); self._watch_paused=False
         self._note_mode(reading)
         self._read_details(root,reading['mode'])
         return reading
@@ -4069,6 +4304,11 @@ class Studio:
                 details=x.recovery_details(root)
             except Exception as error:  # noqa: BLE001 - the card names the fault
                 details={'state':'failed','message':str(error)[:300],'fields':{}}
+            # Every identity reading carries the mode it was read in and the moment it was
+            # read. Without that stamp a page cannot tell a value read now from a value read
+            # in another mode a minute ago, and prints the second as if it were the first.
+            details=dict(details); details['mode']=mode
+            details['at']=datetime.now().isoformat(timespec='seconds')
             with self._lock:
                 self._recovery_details=details;self._device_details=None
                 self._details_for=(str(root),mode)
@@ -4105,6 +4345,7 @@ class Studio:
             battery=battery_brief(self._paths.get('engine'))
             fields['cycles']='' if battery.get('cycle_count') is None else str(battery['cycle_count'])
             card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
+                  'mode':mode,'at':datetime.now().isoformat(timespec='seconds'),
                   'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip,
                   'battery':battery}
         except Exception as error:  # noqa: BLE001 - see below
@@ -4136,6 +4377,72 @@ class Studio:
             self._device_details=card
             self._details_for=(str(root),mode)
             self._details_retry_at=0.0
+        # What this phone looked like, kept in one local file so that the next time it comes in
+        # there is something to compare it with. A fault in the record is logged and never costs
+        # the technician the reading he asked for.
+        self._record_read(card['fields'])
+
+    def _record_read(self, fields):
+        """Put one reading into the local record. Never raises: the card is what he came for."""
+        try:
+            return devicerecord.remember(fields, source='ideviceinfo')
+        except devicerecord.RecordError as error:
+            self._write(str(error), 'warn')
+        except Exception as error:  # noqa: BLE001 - the record is a convenience, not the job
+            self._write(self._tr('Запись устройства не сохранена: {error}', error=str(error)[:200]), 'warn')
+        return None
+
+    def device_record_check(self):
+        """Read the phone again and compare it with the record, storing this read as it goes.
+
+        The read is the same one the details page makes, so the record can never hold a value
+        the page would not show: one answer from the phone, two uses of it.
+        """
+        with self._lock:
+            if self._busy:
+                return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        root = self._paths['engine']
+        try:
+            details = x.device_details(root)
+        except ValueError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        except Exception as error:  # noqa: BLE001 - the card names whatever the phone answered
+            return {'ok': False, 'error': str(error)[:300]}
+        try:
+            result = devicerecord.remember(details['fields'], source='ideviceinfo')
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        self._write(result['sentence'], 'ok')
+        return {'ok': True, 'result': result}
+
+    def device_record_list(self, query=''):
+        """Every device in the record, narrowed by one search string."""
+        try:
+            return {'ok': True, 'result': devicerecord.listing(query=query or '')}
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+
+    def device_record_forget(self, serial):
+        """Remove one device from the record."""
+        try:
+            result = devicerecord.forget(serial)
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        if result['removed']:
+            self._write(self._tr('Запись {serial} удалена.', serial=result['serial']), 'ok')
+        return {'ok': True, 'result': result}
+
+    def device_record_clear(self):
+        """Delete the record file. The page asks twice; this method does not ask at all."""
+        try:
+            result = devicerecord.clear()
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        if result['count'] is None:
+            self._write(self._tr('Записи удалены.'), 'ok')
+        else:
+            self._write(self._tr('Записи удалены: {n}.', n=result['count']), 'ok')
+        return {'ok': True, 'result': result}
 
     def _closing(self):
         with self._lock:return not self._busy

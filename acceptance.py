@@ -21,10 +21,8 @@ BASE = Path(__file__).resolve().parent
 # 23 since the Arduino checkm8 A5 page was added; the count is a tripwire, not a target.
 # 28 since the Apple diagnostics page was added.
 # 29 since the MID lookup page was added.
-# 30 since the forensic snapshot page was added.
-# 27 since the menu was regrouped: Firmware Center and Log check became cards on the page that
-# does the same job, and the Device Toolbox card moved onto Device. Their modules are untouched.
-SECTIONS_EXPECTED = 27
+# 29 since the device record page was added.
+SECTIONS_EXPECTED = 29
 
 
 def _hash(path):

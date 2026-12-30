@@ -17,8 +17,11 @@ import plistlib
 import zipfile
 from pathlib import Path
 
+# The document stays in the code for whoever has to check the decision; it is not printed on
+# a reading line, because a technician cannot open it. The line carries the decision and its
+# date, which is what he can act on.
 DOC = 'docs/ram-disk-design.ar.md'
-AGREEMENT = 'اتفاق 16 ديسمبر (Boot RAM disk)، ومكتوب في %s §1' % DOC
+AGREEMENT = 'اتفاق 16 ديسمبر (Boot RAM disk)'
 
 # (family, state, needs, source). state: 'planned' is buildable in phase A and B for that
 # family; 'blocked' waits on something outside the app; 'unknown' is not known at all.

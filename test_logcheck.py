@@ -126,7 +126,7 @@ class TestWalk(unittest.TestCase):
             self.assertIn(entry['category'], catalog, code)
             self.assertIn(entry['confidence'], catalog, code)
         self.assertEqual(DATA['meta']['kinds'],
-                         {'identifier': 65, 'identifier+gloss': 106, 'prose': 76})
+                         {'identifier': 65, 'identifier+gloss': 105, 'prose': 23, 'sample': 54})
 
     def test_a_known_stage_is_answered_in_the_language_asked_for(self):
         log = BASE + 'Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed to install splat)\n'
@@ -168,6 +168,134 @@ class TestReadOnly(unittest.TestCase):
 
     def test_the_answer_is_json_for_the_window(self):
         json.dumps(logcheck.walk(BASE, 'ar'))
+
+
+NOTE_KEY = 'Строка модема опознана по записи; причина из неё не выводится.'
+ENGLISH_NOTE = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings'][NOTE_KEY]['en']
+
+
+class TestBaseband(unittest.TestCase):
+    """A log carrying only the baseband rejection used to produce no answer at all."""
+
+    LINE = "ERROR: device didn't accept BasebandData\n"
+
+    def test_a_log_with_only_that_line_is_answered(self):
+        result = logcheck.walk(self.LINE, 'en')
+        self.assertEqual(len(result['baseband']), 1)
+        self.assertEqual(result['baseband'][0]['kind'], 'rejected')
+        self.assertEqual(result['baseband'][0]['line'], 1)
+        self.assertIn('BasebandData', result['baseband'][0]['text'])
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['stages'], [])
+        self.assertIsNone(result['stopped'])
+
+    def test_the_record_is_quoted_and_no_cause_is_invented(self):
+        row = logcheck.walk(self.LINE, 'en')['baseband'][0]
+        self.assertEqual(set(row), {'line', 'kind', 'label', 'text', 'record'})
+        record = row['record']
+        self.assertEqual(record['code'], '0x132A-S')
+        self.assertTrue(record['reading'])
+        self.assertTrue(record['confidence'])
+
+    def test_the_line_is_recognised_in_the_shapes_logs_print_it(self):
+        for line in ("ERROR: device didn't accept BasebandData",
+                     'ERROR: device didn’t accept BasebandData',
+                     'error: Device did not accept BasebandData'):
+            result = logcheck.walk(line + '\n', 'en')
+            self.assertEqual([row['kind'] for row in result['baseband']], ['rejected'], line)
+
+    def test_the_other_baseband_failure_lines_are_named(self):
+        cases = {'ERROR: Unable to send BasebandData data': 'send',
+                 'ERROR: Unable to fetch Baseband TSS': 'ticket',
+                 'error sending data request message (BasebandData): -1': 'device'}
+        for line, kind in cases.items():
+            rows = logcheck.walk(line + '\n', 'en')['baseband']
+            self.assertEqual([row['kind'] for row in rows], [kind], line)
+
+    def test_a_log_that_sent_the_data_cleanly_is_not_a_failure(self):
+        log = ('About to send BasebandData...\nSending BasebandData now...\n'
+               'Done sending BasebandData\nUpdating Baseband in progress...\n')
+        self.assertEqual(logcheck.walk(log, 'en')['baseband'], [])
+
+    def test_the_stop_point_is_unchanged_by_a_baseband_line(self):
+        log = BASE + 'Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed)\n' + self.LINE
+        result = logcheck.walk(log, 'en')
+        self.assertEqual(result['stopped']['code'], '0x06A6')
+        self.assertEqual(len(result['baseband']), 1)
+
+    def test_a_log_without_the_line_says_nothing_about_the_modem(self):
+        result = logcheck.walk(BASE, 'en')
+        self.assertEqual(result['baseband'], [])
+        self.assertNotIn(ENGLISH_NOTE, result['notes'])
+
+    def test_the_labels_and_the_note_are_translated_everywhere(self):
+        catalog = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+        keys = list(logcheck.BASEBAND_LABELS.values()) + [NOTE_KEY]
+        for key in keys:
+            self.assertIn(key, catalog)
+            for code in ('en', 'zh', 'ar', 'es', 'pt', 'vi'):
+                self.assertTrue(str(catalog[key].get(code, '')).strip(), (key, code))
+        self.assertIn(ENGLISH_NOTE, logcheck.walk(self.LINE, 'en')['notes'])
+
+
+class TestTheImporterFixes(unittest.TestCase):
+    """The two rows the workbook writes with a suffix, and the samples the importer used to trust.
+
+    The workbook files the BasebandData step and the rejection line as 0X132A-D and 0X132A-S.
+    Stripping non-hex characters turned one into 132AD (a code no log prints) and the other
+    into 132A, where it was dropped as a duplicate, so the line could never be recognised.
+    """
+
+    def test_a_suffixed_code_keeps_its_suffix(self):
+        import sys
+        sys.path.insert(0, str(c.BASE / 'tools'))
+        import gen_checkpoints
+        self.assertEqual(gen_checkpoints.normalise('0X132A-S'), '132A-S')
+        self.assertEqual(gen_checkpoints.normalise('0X132A-D'), '132A-D')
+        self.assertEqual(gen_checkpoints.normalise('0x067B-F1'), '067B-F1')
+        self.assertEqual(gen_checkpoints.normalise('0X68B'), '068B')
+        self.assertEqual(gen_checkpoints.normalise('068b'), '068B')
+
+    def test_both_variants_are_in_the_data_as_their_own_entries(self):
+        self.assertIn('132A-S', DATA['checkpoints'])
+        self.assertIn('132A-D', DATA['checkpoints'])
+        self.assertNotIn('132AD', DATA['checkpoints'])
+        self.assertEqual(DATA['checkpoints']['132A-S']['code'], '0x132A-S')
+
+    def test_the_rejection_row_is_not_limited_to_the_newest_phones(self):
+        models = DATA['checkpoints']['132A-S']['models']
+        self.assertNotIn('16 – 18', models)
+        for model in ('iPhone 6s', 'iPhone 7', 'iPhone 12 Pro'):
+            self.assertIn(model, models)
+
+    def test_a_status_sample_is_labelled_and_never_read_as_a_checkpoint(self):
+        samples = [code for code, entry in DATA['checkpoints'].items() if entry['kind'] == 'sample']
+        self.assertEqual(len(samples), 54)
+        for code in samples:
+            entry = DATA['checkpoints'][code]
+            self.assertIn('выборка состояния', entry['confidence'], code)
+            self.assertTrue(entry['workbook_confidence'], code)
+        log = 'Checkpoint started id: 0x1001 (kernel_start)\n'
+        stage = logcheck.walk(log, 'en')['stages'][0]
+        self.assertFalse(stage['known'])
+        self.assertEqual(stage['function'], 'kernel_start')
+
+    def test_the_tools_own_closing_line_is_read(self):
+        errors = logcheck.walk('Failed to restore device(-1)\n', 'en')['errors']
+        self.assertEqual([(item['code'], item['source']) for item in errors], [('-1', 'restore')])
+
+    def test_the_rejection_and_the_plain_132a_do_not_collapse(self):
+        """One means the phone rejected the data; the other means the programmer is missing."""
+        rejection = logcheck.walk("ERROR: device didn't accept BasebandData\n", 'en')
+        self.assertEqual(rejection['baseband'][0]['record']['code'], '0x132A-S')
+        self.assertEqual(rejection['baseband'][0]['record']['reading'],
+                         "Device didn't accept BasebandData (Error)")
+        self.assertEqual(rejection['stages'], [])
+        plain = logcheck.walk('Checkpoint FAILURE id: 0x132A result=-1: [0]D(baseband)\n', 'en')
+        self.assertEqual(plain['baseband'], [])
+        self.assertEqual(plain['stopped']['code'], '0x132A')
+        self.assertIn('Programmer', plain['stopped']['bridge']['domain'])
+        self.assertNotEqual(plain['stopped']['bridge']['how'], rejection['baseband'][0]['record']['reading'])
 
 
 if __name__ == '__main__':
@@ -248,7 +376,7 @@ class TheCorrectionsLayer(unittest.TestCase):
 
     def test_every_correction_carries_its_reason_and_what_it_did(self):
         applied = DATA['meta'].get('corrections') or []
-        self.assertEqual(len(applied), 2)
+        self.assertEqual(len(applied), 4)
         for entry in applied:
             self.assertTrue(entry.get('why'), entry)
             self.assertIn(entry['result'], ('patched', 'removed', 'unchanged', 'absent'))
@@ -258,6 +386,6 @@ class TheCorrectionsLayer(unittest.TestCase):
         from pathlib import Path
         data = json.loads(Path('data/checkpoints_corrections.json').read_text(encoding='utf-8'))
         codes = {entry['code'] for entry in data['corrections']}
-        self.assertEqual(codes, {'0x1330', '0x067BF1'})
+        self.assertEqual(codes, {'0x1330', '0x067B-F1', '0x132A-S', '0x132A-D'})
         for entry in data['corrections']:
             self.assertGreater(len(entry.get('why', '')), 80, entry['code'])

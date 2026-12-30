@@ -93,7 +93,7 @@ with sync_playwright() as pw:
     p.wait_for_function("['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
-    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','boot','console','apps','backup','history','updates','standard','dashboard']:
+    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','boot','console','apps','backup','history','updates','standard','dashboard', 'records']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
     # Every page carries the mark its own danger justifies, and the mark is drawn:
     # a red square for the pages that erase, an amber triangle for the ones that

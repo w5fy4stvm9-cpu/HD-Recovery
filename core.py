@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import tss
 from i18n import t, said
 
-VERSION='1.25.0'
+VERSION='1.26.0'
 # The one place the official release repository is written down. Everything that builds a
 # release URL or checks a checksum file reads it from here, so a second copy cannot drift.
 OFFICIAL_REPO='w5fy4stvm9-cpu/HD-Recovery'
@@ -307,6 +307,19 @@ def pwnd_tag(out):
     return re.sub(r'[^A-Za-z0-9._-]','',(m.group(1) if m else '').strip())[:40]
 
 
+_LAST_SEEN = {'at': 0.0}
+
+
+def _seen(mode):
+    """Remember when a phone last answered, so one empty read is not taken for a departure."""
+    if mode and mode != 'absent':
+        _LAST_SEEN['at'] = time.time()
+
+
+def _seen_recently(seconds=20.0):
+    return bool(_LAST_SEEN['at']) and (time.time() - _LAST_SEEN['at']) < seconds
+
+
 def attached_state(root,timeout=20):
     """(mode, pwnd) for the phone attached now.
 
@@ -321,8 +334,25 @@ def attached_state(root,timeout=20):
         rc,out=1,''
     if rc==0:
         m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out)
-        if m:return (mode_name(m.group(1)),pwnd_tag(out))
-    return ('booted' if booted(root,timeout) else 'absent','')
+        if m:
+            mode=mode_name(m.group(1)); _seen(mode); return (mode,pwnd_tag(out))
+    mode='booted' if booted(root,timeout) else 'absent'
+    if mode=='absent' and _seen_recently():
+        # A phone that answered a moment ago does not leave because one read came back empty:
+        # the bus re-enumerates while a mode changes, and another program holding the device
+        # makes irecovery print nothing. One more look before "not found" is written down, so
+        # the log cannot say the phone is gone while the card beside it still shows its identity.
+        time.sleep(0.4)
+        try:
+            rc2,out2=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),timeout)
+        except (OSError,ValueError,subprocess.SubprocessError):
+            rc2,out2=1,''
+        if rc2==0:
+            m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out2)
+            if m:
+                mode=mode_name(m.group(1)); _seen(mode); return (mode,pwnd_tag(out2))
+    if mode!='absent':_seen(mode)
+    return (mode,'')
 
 
 def attached_mode(root):

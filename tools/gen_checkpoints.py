@@ -75,10 +75,37 @@ def classify(description):
 
 
 def normalise(code):
-    """0x68B, 0X068B and 068b are the same checkpoint."""
+    """0x68B, 0X068B and 068b are the same checkpoint; 0X132A-S is not 0x132A.
+
+    The workbook writes a variant of a checkpoint as the code plus a suffix after a
+    separator: 0X132A-D is the BasebandData sub-step and 0X132A-S the line the tool prints
+    when the phone rejects that data. Stripping every non-hex character turned the first
+    into 132AD, a code no log prints, and the second into 132A, where it was dropped as a
+    duplicate. The suffix is part of the row's identity, so it is kept.
+    """
     text = str(code).strip().upper().replace('0X', '')
+    match = re.fullmatch(r'\s*([0-9A-F]{1,4})\s*[-_/ ]\s*([A-Z][A-Z0-9]{0,3})\s*', text)
+    if match:
+        return match.group(1).zfill(4) + '-' + match.group(2)
     text = re.sub(r'[^0-9A-F]', '', text)
     return text.zfill(4) if text else ''
+
+
+SAMPLE = 'Status sample, not a checkpoint'
+
+
+def is_status_sample(notes):
+    """A row whose Notes column is a status reading is a sample, not a checkpoint.
+
+    The workbook marks 54 rows From Restore Log with High confidence while their notes say
+    "Status: Pass", "Status: Loop" and so on: a fabricated modem sample that runs from
+    "Baseband Init Start" to "End of sample" and carries measurements such as "Throughput
+    860 Mbps" and "Temp 42 °C". Two of them sit on 0x1001 and 0x2001, the codes
+    08-Collisions-Rules says mean something else. They are kept and labelled, never deleted,
+    so the sheet and the app still agree on what was there; logcheck refuses to read one as
+    a checkpoint.
+    """
+    return str(notes or '').strip().lower().startswith('status:')
 
 
 def clean(value):
@@ -119,7 +146,7 @@ def build(path, table=None):
     for row in sheet.iter_rows(min_row=2, values_only=True):
         if not row[0]:
             continue
-        code, description, category, kind, namespace, _platform, models, _notes, confidence = row[:9]
+        code, description, category, kind, namespace, _platform, models, notes, confidence = row[:9]
         kind = clean(kind)
         if kind != KEEP:
             excluded[kind] = excluded.get(kind, 0) + 1
@@ -143,7 +170,7 @@ def build(path, table=None):
             gloss_out = reading(table, description, '0x' + key, missing)
             function = gloss_out or description
             description_out = gloss_out or description
-        kept[key] = {
+        entry = {
             'code': '0x' + key,
             'function': function,
             'identifier': identifier,
@@ -155,6 +182,13 @@ def build(path, table=None):
             'models': clean(models),
             'confidence': reading(table, clean(confidence), '0x' + key, missing),
         }
+        if is_status_sample(notes):
+            # Labelled for what it is: the workbook's own confidence moves to its own field
+            # so the app can never show a status sample as a confirmed checkpoint.
+            entry['kind'] = 'sample'
+            entry['workbook_confidence'] = entry['confidence']
+            entry['confidence'] = reading(table, SAMPLE, '0x' + key, missing)
+        kept[key] = entry
 
     collisions = []
     for row in book[COLLISIONS].iter_rows(min_row=4, values_only=True):
@@ -195,7 +229,7 @@ def build(path, table=None):
             'excluded': excluded,
             'categories': sorted({entry['category'] for entry in kept.values()}),
             'kinds': {kind: sum(1 for entry in kept.values() if entry['kind'] == kind)
-                      for kind in ('identifier', 'identifier+gloss', 'prose')},
+                      for kind in ('identifier', 'identifier+gloss', 'prose', 'sample')},
             'prose_strings': len({entry['gloss'] for entry in kept.values() if entry['gloss']}),
             'namespaces': sorted({entry['namespace'] for entry in kept.values()}),
             'cleanup': cleanup,
@@ -207,6 +241,7 @@ def build(path, table=None):
                 'Identifiers are the workbook\'s log function names and stay verbatim in every language.',
                 'Prose is translated; every prose string is a key in translations.json.',
                 'Cleanup checkpoints replay an earlier failure and are never a stop point.',
+                'A row whose notes are a status reading is kept as a sample and is never read as a checkpoint.',
                 'Rows the workbook gets wrong are corrected by data/checkpoints_corrections.json, which records why.',
             ],
             'corrections': applied,

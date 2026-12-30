@@ -1111,8 +1111,13 @@ def launch_standard(p):
     proc=subprocess.Popen(c.restore_args(p,log),env=env,cwd=dest,creationflags=c.NEW_CONSOLE)
     return proc,log
 
-def verify_firmware(root,path):
-    d=c.get_device(root);f=c.firmware(path,d);c.verify_local_ipsw(path,c.sign_info(d.product,f.build))
+def verify_firmware(root,path,build=''):
+    d=c.get_device(root);f=c.firmware(path,d)
+    c.require(not build or f.build==build,t('Выбрана сборка {build}, а файл — сборка {file}. Выберите файл этой сборки или снимите выбор строки.',build=build,file=f.build))
+    # The catalogue's word is not the verdict: the row is read without the signing gate, and
+    # Apple is asked below. A build IPSW.me calls unsigned can still be signed now, and the
+    # card says what Apple answered instead of refusing on the catalogue's behalf.
+    c.verify_local_ipsw(path,c.catalog_row(d.product,f.build,signed_only=False))
     # The catalog row says what was true when IPSW.me last looked; Apple says what is true now.
     sign=c.tss.check(c.read_manifest(path),d)
     return {'version':f.version,'build':f.build,'signing':{'signed':sign.signed,'status':sign.status,'message':sign.message,'ticket_bytes':sign.ticket_bytes,'checked_at':sign.checked_at},'status':t('Хеш файла и строка каталога проверены. Подпись у Apple TSS для этого iPhone: {state}',state=t('подписывается' if sign.signed else 'не подписывается'))}

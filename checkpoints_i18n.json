@@ -1320,6 +1320,18 @@
    "ru": "1110 часто означает цикл загрузки из-за заполненной памяти или ошибку класса ENOSPC. Освободите место / Fix Flash до работ по плате. 100 связан с install_splat result=100.",
    "zh": "1110 常因存储满导致开机循环，或属于 ENOSPC 类错误。先释放空间 / Fix Flash 再做主板作业。100 与 install_splat result=100 对应。",
    "ar": "غالبًا 1110 يعني إعادة إقلاع متكرّرة بسبب امتلاء الذاكرة أو خطأ من فئة ENOSPC. أفرغ مساحة / Fix Flash قبل العمل على اللوحة. و100 يقترن بـ install_splat result=100."
+  },
+  {
+   "en": "Device didn't accept BasebandData (Error)",
+   "ru": "устройство не приняло BasebandData (ошибка)",
+   "zh": "设备未接受 BasebandData（错误）",
+   "ar": "الجهاز لم يقبل BasebandData (خطأ)"
+  },
+  {
+   "en": "Status sample, not a checkpoint",
+   "ru": "выборка состояния, не контрольная точка",
+   "zh": "状态样本，不是检查点",
+   "ar": "عيّنة حالة وليست نقطة تحقق"
   }
  ],
  "ui": [

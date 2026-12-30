@@ -244,6 +244,10 @@ class Backup:
             shutil.rmtree(self._temp, ignore_errors=True)
             self._temp = None
 
+    def index(self):
+        """The manifest's Files table, read-only. Public so the file browser can query it."""
+        return self._index()
+
     def _index(self):
         """Manifest.db as a read-only SQLite database, decrypted in a temp folder."""
         if self._db is not None:

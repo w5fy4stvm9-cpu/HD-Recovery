@@ -1,3 +1,32 @@
+## 1.26.0 - December 30, 2026
+
+- Three modules that were built and never shipped are in this build. Phone files: list a folder on
+  the phone and copy files off it with afcclient, copy the crash reports and sysdiagnose the phone
+  already wrote, and list or extract the files inside a local backup. Device record: one local file
+  per serial number, with the fields the phone answered last time and a field-level diff against
+  this reading, each change carrying the date it was seen. Restore log: the app reads the log its
+  own restore wrote, recognises the baseband failure line, and shows the baseband rows, the last
+  journal code and the stop card without the technician pasting anything. None of the three has
+  been run against a real phone yet: that is stated here rather than left to be discovered.
+- The IPSW build list is an input. A row is selected, marked, and the verify, download and export
+  controls carry that build; a refusal says what is missing instead of leaving the card untouched.
+- A refusal now lands on the card that raised it. The stage line renders on the dashboard, so a
+  refusal that was only written there left the page that raised it looking like a dead button.
+- Verifying an IPSW asks Apple. The catalogue's word no longer blocks the check before Apple is
+  asked, and the signing column says it is the catalogue's reading, with the time it was read.
+- Identity values carry the mode and the moment they were read. A value read in Normal and shown
+  while the phone is in Recovery says so, with its time, instead of passing for a reading now.
+- The status dot says waiting, phone seen or plan ready, and is never red in any theme.
+- The mode log says when it stopped recording, and resumes on the first check after the page is
+  back; it no longer looks live while it is frozen.
+- The storage ring shows a dash when there is no number and the reason is said once, under its
+  label, instead of a sentence wrapped inside the circle.
+- The device card's illustration has one soft shadow instead of a second frame offset behind it.
+- No Cyrillic reaches the screen in a language that is not Russian, and a test fails if it does.
+  The build runs that test with the rest of the suite.
+- Sentences that carry a Latin word keep its direction: the Latin run is wrapped, so an Arabic
+  sentence is not re-ordered around it.
+
 ## 1.25.0 - December 30, 2026
 
 - New: the iBoot environment panel. It asks the phone for the whole environment the bootloader

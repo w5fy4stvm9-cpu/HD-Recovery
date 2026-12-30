@@ -15244,9 +15244,9 @@
     },
     "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.": {
       "ru": "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.",
-      "en": "No, the device did not say. That does not mean it is not opened: it means it is silent.",
+      "en": "The device did not announce it: it was silent. Silence is not a no, and does not mean it is not opened.",
       "zh": "没有，设备没有说明。这不表示它没被打开，只表示它没有说话。",
-      "ar": "لا، الجهاز لم يقل. هذا لا يعني أنه غير مفتوح، بل يعني أنه صامت.",
+      "ar": "الجهاز لم يعلن ذلك: صامت. الصمت ليس نفياً، ولا يعني أنه غير مفتوح.",
       "es": "No, el dispositivo no lo dijo. Eso no significa que no esté abierto: significa que calla.",
       "pt": "Não, o aparelho não disse. Isso não significa que não esteja aberto: significa que ele está calado.",
       "vi": "Không, thiết bị không nói. Điều đó không có nghĩa là nó chưa mở: nghĩa là nó im lặng."
@@ -19403,7 +19403,7 @@
       "ru": "Сборки для подключённого iPhone",
       "en": "Builds for the connected iPhone",
       "zh": "已连接 iPhone 的版本",
-      "ar": "البنى المتاحة للآيفون الموصول",
+      "ar": "البنيات المتاحة لآيفون الموصول",
       "es": "Compilaciones para el iPhone conectado",
       "pt": "Compilações para o iPhone ligado",
       "vi": "Bản dựng cho iPhone đang kết nối"
@@ -25543,15 +25543,6 @@
       "pt": "Aplicativo",
       "vi": "Ứng dụng"
     },
-    "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.": {
-      "ru": "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.",
-      "en": "The IPSW.me catalogue for the connected phone's model. Each build says whether Apple signs it right now. The download checks the size and the checksum against the catalogue; an unsigned build cannot be installed on this phone.",
-      "zh": "目录来自 IPSW.me，按已连接手机的型号列出。每个版本都注明 Apple 现在是否为它签名。下载时按目录核对大小和校验和；未签名的版本无法安装到这台手机。",
-      "ar": "الفهرس من IPSW.me لطراز الهاتف الموصول. كل بنية مكتوب أمامها هل توقّعها Apple الآن. التنزيل يطابق الحجم والتحقّق مع الفهرس، والبنية غير الموقّعة لا يمكن تثبيتها على هذا الهاتف.",
-      "es": "El catálogo de IPSW.me para el modelo del teléfono conectado. Cada compilación indica si Apple la firma ahora. La descarga comprueba el tamaño y la suma de verificación con el catálogo; una compilación sin firma no se puede instalar en este teléfono.",
-      "pt": "O catálogo do IPSW.me para o modelo do telefone ligado. Cada compilação indica se a Apple a assina agora. O download confere o tamanho e a soma de verificação com o catálogo; uma compilação sem assinatura não pode ser instalada neste telefone.",
-      "vi": "Danh mục IPSW.me cho kiểu máy của điện thoại đang kết nối. Mỗi bản dựng ghi rõ Apple có ký hay không ở thời điểm này. Khi tải, ứng dụng đối chiếu kích thước và mã kiểm tra với danh mục; bản dựng chưa được ký không cài được lên điện thoại này."
-    },
     "Неизвестно: {marker}": {
       "ru": "Неизвестно: {marker}",
       "en": "Unknown: {marker}",
@@ -26343,6 +26334,1304 @@
       "es": "El comando ejecutado",
       "pt": "O comando executado",
       "vi": "Lệnh đã chạy"
+    },
+    "В движке нет afcclient: файлы телефона этим движком не читаются. Соберите движок заново.": {
+      "ru": "В движке нет afcclient: файлы телефона этим движком не читаются. Соберите движок заново.",
+      "en": "The engine has no afcclient, so this engine cannot read the phone's files. Rebuild the engine.",
+      "zh": "引擎里没有 afcclient，这个引擎读不了手机文件。请重新构建引擎。",
+      "ar": "مفيش afcclient في المحرك، يعني المحرك ده مش بيقرا ملفات التليفون. ركّب المحرك تاني.",
+      "es": "El motor no incluye afcclient, así que este motor no puede leer los archivos del teléfono. Vuelva a compilar el motor.",
+      "pt": "O motor não tem o afcclient, por isso este motor não lê os ficheiros do telefone. Reconstrua o motor.",
+      "vi": "Bộ máy không có afcclient nên không đọc được tệp của điện thoại. Hãy dựng lại bộ máy."
+    },
+    "Путь на телефоне должен начинаться с «/».": {
+      "ru": "Путь на телефоне должен начинаться с «/».",
+      "en": "A path on the phone has to start with \"/\".",
+      "zh": "手机上的路径必须以「/」开头。",
+      "ar": "المسار على التليفون لازم يبدأ بـ «/».",
+      "es": "La ruta en el teléfono debe empezar por «/».",
+      "pt": "O caminho no telefone tem de começar por «/».",
+      "vi": "Đường dẫn trên điện thoại phải bắt đầu bằng «/»."
+    },
+    "В пути недопустимый символ.": {
+      "ru": "В пути недопустимый символ.",
+      "en": "The path contains a character that is not allowed.",
+      "zh": "路径中有不允许的字符。",
+      "ar": "في المسار حرف مش مسموح.",
+      "es": "La ruta contiene un carácter no permitido.",
+      "pt": "O caminho tem um caractere não permitido.",
+      "vi": "Đường dẫn có ký tự không được phép."
+    },
+    "Нечего копировать: все выбранные файлы с пробелом в имени, а afcclient такое имя не отдаёт.": {
+      "ru": "Нечего копировать: все выбранные файлы с пробелом в имени, а afcclient такое имя не отдаёт.",
+      "en": "Nothing to copy: every selected file has a space in its name, and afcclient cannot fetch such a name.",
+      "zh": "没有可复制的文件：所选文件名都带空格，afcclient 取不了这种名字。",
+      "ar": "مفيش حاجة تتنسخ: كل الملفات اللي اخترتها في اسمها مسافة، وafcclient مش بيجيب الاسم ده.",
+      "es": "No hay nada que copiar: todos los archivos elegidos llevan un espacio en el nombre y afcclient no puede traer ese nombre.",
+      "pt": "Não há nada para copiar: todos os ficheiros escolhidos têm um espaço no nome e o afcclient não traz esse nome.",
+      "vi": "Không có gì để sao chép: mọi tệp đã chọn đều có dấu cách trong tên và afcclient không lấy được tên đó."
+    },
+    "Слишком много файлов за один раз: {n}.": {
+      "ru": "Слишком много файлов за один раз: {n}.",
+      "en": "Too many files in one go: {n}.",
+      "zh": "一次选的文件太多：{n}。",
+      "ar": "ملفات كتير في مرة واحدة: {n}.",
+      "es": "Demasiados archivos de una vez: {n}.",
+      "pt": "Demasiados ficheiros de uma vez: {n}.",
+      "vi": "Quá nhiều tệp trong một lần: {n}."
+    },
+    "Недопустимая команда для файлов телефона: {verb}.": {
+      "ru": "Недопустимая команда для файлов телефона: {verb}.",
+      "en": "Not an allowed command for phone files: {verb}.",
+      "zh": "手机文件不允许的命令：{verb}。",
+      "ar": "أمر مش مسموح لملفات التليفون: {verb}.",
+      "es": "Comando no permitido para los archivos del teléfono: {verb}.",
+      "pt": "Comando não permitido para os ficheiros do telefone: {verb}.",
+      "vi": "Lệnh không được phép cho tệp điện thoại: {verb}."
+    },
+    "В команде недопустимый символ.": {
+      "ru": "В команде недопустимый символ.",
+      "en": "The command contains a character that is not allowed.",
+      "zh": "命令中有不允许的字符。",
+      "ar": "في الأمر حرف مش مسموح.",
+      "es": "El comando contiene un carácter no permitido.",
+      "pt": "O comando tem um caractere não permitido.",
+      "vi": "Lệnh có ký tự không được phép."
+    },
+    "Телефон не отдал список файлов: {why}": {
+      "ru": "Телефон не отдал список файлов: {why}",
+      "en": "The phone did not give the file list: {why}",
+      "zh": "手机没有给出文件列表：{why}",
+      "ar": "التليفون ماعطاش قائمة الملفات: {why}",
+      "es": "El teléfono no dio la lista de archivos: {why}",
+      "pt": "O telefone não deu a lista de ficheiros: {why}",
+      "vi": "Điện thoại không đưa danh sách tệp: {why}"
+    },
+    "Ни один файл не скопирован: {why}": {
+      "ru": "Ни один файл не скопирован: {why}",
+      "en": "No file was copied: {why}",
+      "zh": "没有复制任何文件：{why}",
+      "ar": "مفيش ملف اتنسخ: {why}",
+      "es": "No se copió ningún archivo: {why}",
+      "pt": "Nenhum ficheiro foi copiado: {why}",
+      "vi": "Không tệp nào được sao chép: {why}"
+    },
+    "Телефон не ответил за {n} секунд. Проверьте кабель и повторите.": {
+      "ru": "Телефон не ответил за {n} секунд. Проверьте кабель и повторите.",
+      "en": "The phone did not answer within {n} seconds. Check the cable and try again.",
+      "zh": "手机在 {n} 秒内没有回应。检查数据线后重试。",
+      "ar": "التليفون ماردش في {n} ثانية. اتأكد من الكابل وجرب تاني.",
+      "es": "El teléfono no respondió en {n} segundos. Revise el cable y repita.",
+      "pt": "O telefone não respondeu em {n} segundos. Verifique o cabo e repita.",
+      "vi": "Điện thoại không trả lời trong {n} giây. Kiểm tra cáp và thử lại."
+    },
+    "Не удалось запустить afcclient: файл не найден.": {
+      "ru": "Не удалось запустить afcclient: файл не найден.",
+      "en": "Could not start afcclient: the file was not found.",
+      "zh": "无法启动 afcclient：找不到文件。",
+      "ar": "مقدرناش نشغّل afcclient: الملف مش موجود.",
+      "es": "No se pudo iniciar afcclient: no se encontró el archivo.",
+      "pt": "Não foi possível iniciar o afcclient: o ficheiro não foi encontrado.",
+      "vi": "Không chạy được afcclient: không tìm thấy tệp."
+    },
+    "в имени пробел: afcclient не умеет такое имя": {
+      "ru": "в имени пробел: afcclient не умеет такое имя",
+      "en": "the name has a space: afcclient cannot handle that name",
+      "zh": "文件名带空格：afcclient 处理不了这种名字",
+      "ar": "في الاسم مسافة: afcclient مش بيتعامل مع الاسم ده",
+      "es": "el nombre lleva un espacio: afcclient no maneja ese nombre",
+      "pt": "o nome tem um espaço: o afcclient não trata esse nome",
+      "vi": "tên có dấu cách: afcclient không xử lý được tên đó"
+    },
+    "телефон не отдал файл": {
+      "ru": "телефон не отдал файл",
+      "en": "the phone did not hand over the file",
+      "zh": "手机没有交出该文件",
+      "ar": "التليفون ماعطاش الملف",
+      "es": "el teléfono no entregó el archivo",
+      "pt": "o telefone não entregou o ficheiro",
+      "vi": "điện thoại không đưa tệp ra"
+    },
+    "afcclient завершился с кодом {rc}.": {
+      "ru": "afcclient завершился с кодом {rc}.",
+      "en": "afcclient exited with code {rc}.",
+      "zh": "afcclient 退出，代码 {rc}。",
+      "ar": "afcclient خرج بكود {rc}.",
+      "es": "afcclient terminó con el código {rc}.",
+      "pt": "o afcclient terminou com o código {rc}.",
+      "vi": "afcclient thoát với mã {rc}."
+    },
+    "Sysdiagnose с телефона приложение не запускает: у libimobiledevice нет такой команды. Разблокируйте телефон и зажмите одновременно громкость+, громкость− и боковую кнопку примерно на полторы секунды, отпустите и подождите. Архив появится в папке Crash Reporter, и кнопка «Скопировать журналы» заберёт его вместе с остальными.": {
+      "ru": "Sysdiagnose с телефона приложение не запускает: у libimobiledevice нет такой команды. Разблокируйте телефон и зажмите одновременно громкость+, громкость− и боковую кнопку примерно на полторы секунды, отпустите и подождите. Архив появится в папке Crash Reporter, и кнопка «Скопировать журналы» заберёт его вместе с остальными.",
+      "en": "The app does not start a sysdiagnose on the phone: libimobiledevice has no such command. Unlock the phone and hold volume up, volume down and the side button together for about a second and a half, release and wait. The archive appears in the Crash Reporter folder, and \"Copy the logs\" takes it with the rest.",
+      "zh": "应用无法在手机上启动 sysdiagnose：libimobiledevice 没有这个命令。解锁手机，同时按住音量加、音量减和侧边按钮约一秒半，松开并等待。压缩包会出现在 Crash Reporter 文件夹里，「复制日志」会把它和其余日志一起取回。",
+      "ar": "التطبيق مش بيشغّل sysdiagnose على التليفون: libimobiledevice ماعندهاش الأمر ده. افتح قفل التليفون واضغط زرار الصوت العالي والواطي والزرار الجانبي مع بعض حوالي ثانية ونص، وبعدين سيبهم واستنى. الأرشيف بيظهر في فولدر Crash Reporter، وزرار «انسخ السجلات» بياخده مع الباقي.",
+      "es": "La aplicación no inicia un sysdiagnose en el teléfono: libimobiledevice no tiene ese comando. Desbloquee el teléfono y mantenga pulsados a la vez subir volumen, bajar volumen y el botón lateral durante un segundo y medio, suelte y espere. El archivo aparece en la carpeta Crash Reporter y «Copiar los registros» lo trae con el resto.",
+      "pt": "A aplicação não inicia um sysdiagnose no telefone: o libimobiledevice não tem esse comando. Desbloqueie o telefone e mantenha premidos ao mesmo tempo aumentar volume, baixar volume e o botão lateral durante cerca de um segundo e meio, largue e espere. O arquivo aparece na pasta Crash Reporter e «Copiar os registos» traz-o com os restantes.",
+      "vi": "Ứng dụng không khởi động sysdiagnose trên điện thoại: libimobiledevice không có lệnh đó. Mở khoá điện thoại và giữ đồng thời tăng âm lượng, giảm âm lượng và nút nguồn khoảng một giây rưỡi, thả ra và chờ. Tệp nén xuất hiện trong thư mục Crash Reporter và nút «Sao chép nhật ký» sẽ lấy nó cùng các tệp khác."
+    },
+    "Архив sysdiagnose не выбран или уже удалён.": {
+      "ru": "Архив sysdiagnose не выбран или уже удалён.",
+      "en": "No sysdiagnose archive is selected, or it has already been deleted.",
+      "zh": "没有选择 sysdiagnose 压缩包，或它已被删除。",
+      "ar": "مفيش أرشيف sysdiagnose متحدد، أو اتمسح خلاص.",
+      "es": "No hay ningún archivo sysdiagnose seleccionado, o ya se borró.",
+      "pt": "Não há nenhum arquivo sysdiagnose escolhido, ou já foi apagado.",
+      "vi": "Chưa chọn tệp sysdiagnose nào, hoặc nó đã bị xoá."
+    },
+    "Телефон не отдал журналы: {why}": {
+      "ru": "Телефон не отдал журналы: {why}",
+      "en": "The phone did not hand over the logs: {why}",
+      "zh": "手机没有交出日志：{why}",
+      "ar": "التليفون ماعطاش السجلات: {why}",
+      "es": "El teléfono no entregó los registros: {why}",
+      "pt": "O telefone não entregou os registos: {why}",
+      "vi": "Điện thoại không đưa nhật ký ra: {why}"
+    },
+    "Телефон ответил, но отчётов в папке Crash Reporter нет: он мог не сохранить ни одного.": {
+      "ru": "Телефон ответил, но отчётов в папке Crash Reporter нет: он мог не сохранить ни одного.",
+      "en": "The phone answered, but the Crash Reporter folder holds no reports: it may never have saved one.",
+      "zh": "手机有回应，但 Crash Reporter 文件夹里没有报告：它可能一个都没保存。",
+      "ar": "التليفون رد، بس مفيش تقارير في فولدر Crash Reporter: يمكن ماحفظش ولا واحد.",
+      "es": "El teléfono respondió, pero la carpeta Crash Reporter no tiene informes: puede que no haya guardado ninguno.",
+      "pt": "O telefone respondeu, mas a pasta Crash Reporter não tem relatórios: pode nunca ter guardado nenhum.",
+      "vi": "Điện thoại trả lời nhưng thư mục Crash Reporter không có báo cáo nào: có thể nó chưa từng lưu cái nào."
+    },
+    "код выхода {rc}.": {
+      "ru": "код выхода {rc}.",
+      "en": "exit code {rc}.",
+      "zh": "退出代码 {rc}。",
+      "ar": "كود الخروج {rc}.",
+      "es": "código de salida {rc}.",
+      "pt": "código de saída {rc}.",
+      "vi": "mã thoát {rc}."
+    },
+    "Путь файла выходит за папку назначения.": {
+      "ru": "Путь файла выходит за папку назначения.",
+      "en": "The file path would land outside the destination folder.",
+      "zh": "文件路径会落到目标文件夹之外。",
+      "ar": "مسار الملف بيطلع برّه فولدر الوجهة.",
+      "es": "La ruta del archivo se saldría de la carpeta de destino.",
+      "pt": "O caminho do ficheiro sairia da pasta de destino.",
+      "vi": "Đường dẫn tệp sẽ ra ngoài thư mục đích."
+    },
+    "В копии нет файлов по этому отбору.": {
+      "ru": "В копии нет файлов по этому отбору.",
+      "en": "The backup has no files matching this selection.",
+      "zh": "备份里没有符合这个筛选的文件。",
+      "ar": "مفيش ملفات في النسخة تطابق الاختيار ده.",
+      "es": "La copia no tiene archivos con esta selección.",
+      "pt": "A cópia não tem ficheiros com esta seleção.",
+      "vi": "Bản sao lưu không có tệp nào khớp lựa chọn này."
+    },
+    "Ни один файл не записан: все пропущены.": {
+      "ru": "Ни один файл не записан: все пропущены.",
+      "en": "No file was written: all were skipped.",
+      "zh": "没有写入任何文件：全部被跳过。",
+      "ar": "مفيش ملف اتكتب: كله اتخطى.",
+      "es": "No se escribió ningún archivo: se omitieron todos.",
+      "pt": "Nenhum ficheiro foi escrito: todos foram omitidos.",
+      "vi": "Không tệp nào được ghi: tất cả bị bỏ qua."
+    },
+    "Копия зашифрована: нужен пароль копии.": {
+      "ru": "Копия зашифрована: нужен пароль копии.",
+      "en": "The backup is encrypted: the backup password is needed.",
+      "zh": "备份已加密：需要备份密码。",
+      "ar": "النسخة مشفّرة: محتاج باسورد النسخة.",
+      "es": "La copia está cifrada: hace falta la contraseña de la copia.",
+      "pt": "A cópia está cifrada: é precisa a palavra-passe da cópia.",
+      "vi": "Bản sao lưu đã mã hoá: cần mật khẩu của bản sao lưu."
+    },
+    "достигнут предел объёма за один раз": {
+      "ru": "достигнут предел объёма за один раз",
+      "en": "the size limit for one go was reached",
+      "zh": "已达到单次体积上限",
+      "ar": "وصلنا لحد الحجم في المرة الواحدة",
+      "es": "se alcanzó el límite de tamaño por vez",
+      "pt": "atingiu-se o limite de tamanho por vez",
+      "vi": "đã đạt giới hạn dung lượng mỗi lần"
+    },
+    "файла нет в папке копии": {
+      "ru": "файла нет в папке копии",
+      "en": "the file is not in the backup folder",
+      "zh": "备份文件夹里没有该文件",
+      "ar": "الملف مش موجود في فولدر النسخة",
+      "es": "el archivo no está en la carpeta de la copia",
+      "pt": "o ficheiro não está na pasta da cópia",
+      "vi": "tệp không có trong thư mục bản sao lưu"
+    },
+    "Sysdiagnose запускается на самом телефоне.": {
+      "ru": "Sysdiagnose запускается на самом телефоне.",
+      "en": "A sysdiagnose is started on the phone itself.",
+      "zh": "sysdiagnose 是在手机本身上启动的。",
+      "ar": "sysdiagnose بيتبدأ على التليفون نفسه.",
+      "es": "El sysdiagnose se inicia en el propio teléfono.",
+      "pt": "O sysdiagnose é iniciado no próprio telefone.",
+      "vi": "sysdiagnose được khởi động trên chính điện thoại."
+    },
+    "panic": {
+      "ru": "panic",
+      "en": "panic",
+      "zh": "panic",
+      "ar": "panic",
+      "es": "panic",
+      "pt": "panic",
+      "vi": "panic"
+    },
+    "В этой папке ничего нет.": {
+      "ru": "В этой папке ничего нет.",
+      "en": "This folder is empty.",
+      "zh": "这个文件夹是空的。",
+      "ar": "الفولدر ده فاضي.",
+      "es": "Esta carpeta está vacía.",
+      "pt": "Esta pasta está vazia.",
+      "vi": "Thư mục này trống."
+    },
+    "Выгружено": {
+      "ru": "Выгружено",
+      "en": "Written out",
+      "zh": "已导出",
+      "ar": "اتحوّل",
+      "es": "Extraído",
+      "pt": "Extraído",
+      "vi": "Đã ghi ra"
+    },
+    "Открыт отчёт": {
+      "ru": "Открыт отчёт",
+      "en": "Report opened",
+      "zh": "已打开报告",
+      "ar": "التقرير اتفتح",
+      "es": "Informe abierto",
+      "pt": "Relatório aberto",
+      "vi": "Đã mở báo cáo"
+    },
+    "Папка на телефоне, например /DCIM": {
+      "ru": "Папка на телефоне, например /DCIM",
+      "en": "A folder on the phone, for example /DCIM",
+      "zh": "手机上的文件夹，例如 /DCIM",
+      "ar": "فولدر على التليفون، مثلاً /DCIM",
+      "es": "Una carpeta del teléfono, por ejemplo /DCIM",
+      "pt": "Uma pasta no telefone, por exemplo /DCIM",
+      "vi": "Thư mục trên điện thoại, ví dụ /DCIM"
+    },
+    "Часть пути, например Library/SMS": {
+      "ru": "Часть пути, например Library/SMS",
+      "en": "Part of a path, for example Library/SMS",
+      "zh": "路径的一部分，例如 Library/SMS",
+      "ar": "جزء من المسار، مثلاً Library/SMS",
+      "es": "Parte de una ruta, por ejemplo Library/SMS",
+      "pt": "Parte de um caminho, por exemplo Library/SMS",
+      "vi": "Một phần đường dẫn, ví dụ Library/SMS"
+    },
+    "домены": {
+      "ru": "домены",
+      "en": "domains",
+      "zh": "域",
+      "ar": "نطاقات",
+      "es": "dominios",
+      "pt": "domínios",
+      "vi": "miền"
+    },
+    "копия зашифрована": {
+      "ru": "копия зашифрована",
+      "en": "the backup is encrypted",
+      "zh": "备份已加密",
+      "ar": "النسخة مشفّرة",
+      "es": "la copia está cifrada",
+      "pt": "a cópia está cifrada",
+      "vi": "bản sao lưu đã mã hoá"
+    },
+    "папка": {
+      "ru": "папка",
+      "en": "folder",
+      "zh": "文件夹",
+      "ar": "فولدر",
+      "es": "carpeta",
+      "pt": "pasta",
+      "vi": "thư mục"
+    },
+    "пропущено": {
+      "ru": "пропущено",
+      "en": "skipped",
+      "zh": "已跳过",
+      "ar": "اتخطى",
+      "es": "omitidos",
+      "pt": "omitidos",
+      "vi": "bỏ qua"
+    },
+    "сбои": {
+      "ru": "сбои",
+      "en": "crashes",
+      "zh": "崩溃",
+      "ar": "انهيارات",
+      "es": "fallos",
+      "pt": "falhas",
+      "vi": "lỗi"
+    },
+    "файлов": {
+      "ru": "файлов",
+      "en": "files",
+      "zh": "个文件",
+      "ar": "ملفات",
+      "es": "archivos",
+      "pt": "ficheiros",
+      "vi": "tệp"
+    },
+    "Файлы телефона": {
+      "ru": "Файлы телефона",
+      "en": "Phone files",
+      "zh": "手机文件",
+      "ar": "ملفات التليفون",
+      "es": "Archivos del teléfono",
+      "pt": "Ficheiros do telefone",
+      "vi": "Tệp trên điện thoại"
+    },
+    "Список папок и файлов на телефоне и копирование их на этот компьютер. Только чтение: на телефоне ничего не меняется, не удаляется и не создаётся. Телефон разблокирован и доверен этому компьютеру.": {
+      "ru": "Список папок и файлов на телефоне и копирование их на этот компьютер. Только чтение: на телефоне ничего не меняется, не удаляется и не создаётся. Телефон разблокирован и доверен этому компьютеру.",
+      "en": "Lists folders and files on the phone and copies them to this computer. Read only: nothing on the phone is changed, deleted or created. The phone is unlocked and trusted by this computer.",
+      "zh": "列出手机上的文件夹和文件，并把它们复制到这台电脑。只读：手机上不改动、不删除、不新建任何东西。手机已解锁并已信任这台电脑。",
+      "ar": "بيعرض الفولدرات والملفات اللي على التليفون وبيcopyها على الكمبيوتر ده. قراءة بس: مفيش حاجة على التليفون بتتغير ولا بتتمسح ولا بتتعمل. التليفون مفتوح ومتثق في الكمبيوتر ده.",
+      "es": "Enumera carpetas y archivos del teléfono y los copia a este equipo. Solo lectura: en el teléfono no se cambia, borra ni crea nada. El teléfono está desbloqueado y confía en este equipo.",
+      "pt": "Lista pastas e ficheiros do telefone e copia-os para este computador. Apenas leitura: no telefone nada é alterado, apagado ou criado. O telefone está desbloqueado e confia neste computador.",
+      "vi": "Liệt kê thư mục và tệp trên điện thoại và sao chép chúng sang máy tính này. Chỉ đọc: không thay đổi, xoá hay tạo gì trên điện thoại. Điện thoại đã mở khoá và tin cậy máy tính này."
+    },
+    "Файлы телефона читает afcclient, а в этом движке его нет. Соберите движок заново, и страница заработает.": {
+      "ru": "Файлы телефона читает afcclient, а в этом движке его нет. Соберите движок заново, и страница заработает.",
+      "en": "Phone files are read by afcclient, and this engine does not have it. Rebuild the engine and the page works.",
+      "zh": "手机文件由 afcclient 读取，而这个引擎里没有它。重新构建引擎后本页即可使用。",
+      "ar": "ملفات التليفون بيقراها afcclient، والمحرك ده مافيهوش. ركّب المحرك تاني والصفحة هتشتغل.",
+      "es": "Los archivos del teléfono los lee afcclient, y este motor no lo tiene. Vuelva a compilar el motor y la página funciona.",
+      "pt": "Os ficheiros do telefone são lidos pelo afcclient, e este motor não o tem. Reconstrua o motor e a página funciona.",
+      "vi": "Tệp trên điện thoại do afcclient đọc, mà bộ máy này không có nó. Dựng lại bộ máy là trang chạy được."
+    },
+    "Показать": {
+      "ru": "Показать",
+      "en": "Show",
+      "zh": "显示",
+      "ar": "اعرض",
+      "es": "Mostrar",
+      "pt": "Mostrar",
+      "vi": "Hiện"
+    },
+    "Скопировать отмеченные": {
+      "ru": "Скопировать отмеченные",
+      "en": "Copy the marked files",
+      "zh": "复制已勾选的文件",
+      "ar": "انسخ اللي متعلّم عليه",
+      "es": "Copiar los marcados",
+      "pt": "Copiar os marcados",
+      "vi": "Sao chép các tệp đã đánh dấu"
+    },
+    "Журналы и sysdiagnose": {
+      "ru": "Журналы и sysdiagnose",
+      "en": "Logs and sysdiagnose",
+      "zh": "日志与 sysdiagnose",
+      "ar": "السجلات وsysdiagnose",
+      "es": "Registros y sysdiagnose",
+      "pt": "Registos e sysdiagnose",
+      "vi": "Nhật ký và sysdiagnose"
+    },
+    "Копирует журналы, которые телефон уже сохранил: отчёты о сбоях, panic и архивы sysdiagnose. Копии на телефоне остаются, ничего не удаляется.": {
+      "ru": "Копирует журналы, которые телефон уже сохранил: отчёты о сбоях, panic и архивы sysdiagnose. Копии на телефоне остаются, ничего не удаляется.",
+      "en": "Copies the logs the phone has already saved: crash reports, panic reports and sysdiagnose archives. The phone keeps its own copies; nothing is deleted.",
+      "zh": "复制手机已经保存的日志：崩溃报告、panic 报告和 sysdiagnose 压缩包。手机上的副本会保留，不会删除任何东西。",
+      "ar": "بينسخ السجلات اللي التليفون حفظها خلاص: تقارير الانهيار وتقارير panic وأرشيفات sysdiagnose. النسخ بتفضل على التليفون، ومفيش حاجة بتتمسح.",
+      "es": "Copia los registros que el teléfono ya guardó: informes de fallos, informes de panic y archivos sysdiagnose. El teléfono conserva sus copias y no se borra nada.",
+      "pt": "Copia os registos que o telefone já guardou: relatórios de falhas, relatórios de panic e arquivos sysdiagnose. O telefone mantém as suas cópias e nada é apagado.",
+      "vi": "Sao chép nhật ký điện thoại đã lưu: báo cáo lỗi, báo cáo panic và tệp sysdiagnose. Điện thoại vẫn giữ bản của nó, không xoá gì."
+    },
+    "Скопировать журналы": {
+      "ru": "Скопировать журналы",
+      "en": "Copy the logs",
+      "zh": "复制日志",
+      "ar": "انسخ السجلات",
+      "es": "Copiar los registros",
+      "pt": "Copiar os registos",
+      "vi": "Sao chép nhật ký"
+    },
+    "Открыть sysdiagnose": {
+      "ru": "Открыть sysdiagnose",
+      "en": "Open the sysdiagnose",
+      "zh": "打开 sysdiagnose",
+      "ar": "افتح sysdiagnose",
+      "es": "Abrir el sysdiagnose",
+      "pt": "Abrir o sysdiagnose",
+      "vi": "Mở sysdiagnose"
+    },
+    "Файлы в локальной копии": {
+      "ru": "Файлы в локальной копии",
+      "en": "Files in a local backup",
+      "zh": "本地备份中的文件",
+      "ar": "ملفات النسخة المحلية",
+      "es": "Archivos en una copia local",
+      "pt": "Ficheiros numa cópia local",
+      "vi": "Tệp trong bản sao lưu cục bộ"
+    },
+    "Список файлов выбранной копии и выгрузка их на компьютер. Копия только читается. Папка копии и пароль выбираются на странице резервных копий.": {
+      "ru": "Список файлов выбранной копии и выгрузка их на компьютер. Копия только читается. Папка копии и пароль выбираются на странице резервных копий.",
+      "en": "Lists the files in the chosen backup and writes them out to this computer. The backup is only read. The backup folder and password are chosen on the backups page.",
+      "zh": "列出所选备份中的文件并导出到这台电脑。备份只被读取。备份文件夹和密码在备份页面上选择。",
+      "ar": "بيعرض ملفات النسخة اللي اخترتها وبيحطها على الكمبيوتر. النسخة بتتقرا بس. فولدر النسخة والباسورد بيتختاروا من صفحة النسخ الاحتياطي.",
+      "es": "Enumera los archivos de la copia elegida y los extrae a este equipo. La copia solo se lee. La carpeta y la contraseña se eligen en la página de copias.",
+      "pt": "Lista os ficheiros da cópia escolhida e extrai-os para este computador. A cópia só é lida. A pasta e a palavra-passe escolhem-se na página das cópias.",
+      "vi": "Liệt kê tệp trong bản sao lưu đã chọn và ghi chúng ra máy tính này. Bản sao lưu chỉ được đọc. Thư mục và mật khẩu chọn ở trang sao lưu."
+    },
+    "Показать файлы": {
+      "ru": "Показать файлы",
+      "en": "Show the files",
+      "zh": "显示文件",
+      "ar": "اعرض الملفات",
+      "es": "Mostrar los archivos",
+      "pt": "Mostrar os ficheiros",
+      "vi": "Hiện các tệp"
+    },
+    "Выгрузить эти файлы": {
+      "ru": "Выгрузить эти файлы",
+      "en": "Write these files out",
+      "zh": "导出这些文件",
+      "ar": "حوّل الملفات دي",
+      "es": "Extraer estos archivos",
+      "pt": "Extrair estes ficheiros",
+      "vi": "Ghi các tệp này ra"
+    },
+    "Размер, байт": {
+      "ru": "Размер, байт",
+      "en": "Size, bytes",
+      "zh": "大小，字节",
+      "ar": "الحجم، بايت",
+      "es": "Tamaño, bytes",
+      "pt": "Tamanho, bytes",
+      "vi": "Kích thước, byte"
+    },
+    "Домен и путь": {
+      "ru": "Домен и путь",
+      "en": "Domain and path",
+      "zh": "域和路径",
+      "ar": "النطاق والمسار",
+      "es": "Dominio y ruta",
+      "pt": "Domínio e caminho",
+      "vi": "Miền và đường dẫn"
+    },
+    "Файлы телефона: {n} в папке {path}": {
+      "ru": "Файлы телефона: {n} в папке {path}",
+      "en": "Phone files: {n} in {path}",
+      "zh": "手机文件：{path} 中有 {n} 个",
+      "ar": "ملفات التليفون: {n} في {path}",
+      "es": "Archivos del teléfono: {n} en {path}",
+      "pt": "Ficheiros do telefone: {n} em {path}",
+      "vi": "Tệp trên điện thoại: {n} trong {path}"
+    },
+    "Скопировано файлов: {n}": {
+      "ru": "Скопировано файлов: {n}",
+      "en": "Files copied: {n}",
+      "zh": "已复制文件：{n} 个",
+      "ar": "ملفات اتنسخت: {n}",
+      "es": "Archivos copiados: {n}",
+      "pt": "Ficheiros copiados: {n}",
+      "vi": "Tệp đã sao chép: {n}"
+    },
+    "Журналы скопированы: {n}": {
+      "ru": "Журналы скопированы: {n}",
+      "en": "Logs copied: {n}",
+      "zh": "已复制日志：{n} 个",
+      "ar": "السجلات اتنسخت: {n}",
+      "es": "Registros copiados: {n}",
+      "pt": "Registos copiados: {n}",
+      "vi": "Nhật ký đã sao chép: {n}"
+    },
+    "В скопированных журналах нет архива sysdiagnose.": {
+      "ru": "В скопированных журналах нет архива sysdiagnose.",
+      "en": "The copied logs hold no sysdiagnose archive.",
+      "zh": "已复制的日志中没有 sysdiagnose 压缩包。",
+      "ar": "مفيش أرشيف sysdiagnose في السجلات اللي اتنسخت.",
+      "es": "Los registros copiados no contienen ningún archivo sysdiagnose.",
+      "pt": "Os registos copiados não têm nenhum arquivo sysdiagnose.",
+      "vi": "Nhật ký đã sao chép không có tệp sysdiagnose nào."
+    },
+    "Файлов в копии: {n}": {
+      "ru": "Файлов в копии: {n}",
+      "en": "Files in the backup: {n}",
+      "zh": "备份中的文件：{n} 个",
+      "ar": "ملفات في النسخة: {n}",
+      "es": "Archivos en la copia: {n}",
+      "pt": "Ficheiros na cópia: {n}",
+      "vi": "Tệp trong bản sao lưu: {n}"
+    },
+    "Выгружено файлов: {n}": {
+      "ru": "Выгружено файлов: {n}",
+      "en": "Files written out: {n}",
+      "zh": "已导出文件：{n} 个",
+      "ar": "ملفات اتحوّلت: {n}",
+      "es": "Archivos extraídos: {n}",
+      "pt": "Ficheiros extraídos: {n}",
+      "vi": "Tệp đã ghi ra: {n}"
+    },
+    "Отметьте хотя бы один файл.": {
+      "ru": "Отметьте хотя бы один файл.",
+      "en": "Mark at least one file.",
+      "zh": "请至少勾选一个文件。",
+      "ar": "علّم على ملف واحد على الأقل.",
+      "es": "Marque al menos un archivo.",
+      "pt": "Marque pelo menos um ficheiro.",
+      "vi": "Hãy đánh dấu ít nhất một tệp."
+    },
+    "Список, копирование и журналы": {
+      "ru": "Список, копирование и журналы",
+      "en": "Listing, copying and logs",
+      "zh": "列表、复制与日志",
+      "ar": "العرض والنسخ والسجلات",
+      "es": "Listado, copia y registros",
+      "pt": "Listagem, cópia e registos",
+      "vi": "Liệt kê, sao chép và nhật ký"
+    },
+    "Записи устройств": {
+      "en": "Device record",
+      "zh": "设备记录",
+      "ar": "سجل الأجهزة",
+      "es": "Registro de dispositivos",
+      "pt": "Registo de dispositivos",
+      "vi": "Sổ thiết bị"
+    },
+    "Что менялось на телефоне с прошлого раза": {
+      "en": "What changed on this phone since last time",
+      "zh": "这部手机与上次相比有什么变化",
+      "ar": "ما تغيّر في هذا الهاتف منذ آخر مرة",
+      "es": "Qué cambió en este teléfono desde la última vez",
+      "pt": "O que mudou neste telefone desde a última vez",
+      "vi": "Điện thoại này đã thay đổi gì so với lần trước"
+    },
+    "Сверка с записью": {
+      "en": "Comparing with the record",
+      "zh": "与记录比对",
+      "ar": "المقارنة مع السجل",
+      "es": "Comparación con el registro",
+      "pt": "Comparação com o registo",
+      "vi": "Đối chiếu với sổ"
+    },
+    "Приложение записывает то, что прочитало с каждого телефона, в один файл на этом компьютере: ничего не отправляется и не загружается. Запись делается по чтению в обычном режиме, поэтому Recovery и DFU в неё не попадают. Первое чтение — обычное состояние, а не ошибка.": {
+      "en": "The program writes what it read from each phone into one file on this computer: nothing is sent and nothing is uploaded. A record is made from a read in normal mode, so Recovery and DFU do not go into it. A first read is a normal state, not an error.",
+      "zh": "程序把从每部手机读到的内容写进本机的一个文件：不会发送，也不会上传。记录只来自正常模式下的读取，所以 Recovery 和 DFU 不会写进去。第一次读取是正常状态，不是错误。",
+      "ar": "يكتب البرنامج ما قرأه من كل هاتف في ملف واحد على هذا الكمبيوتر: لا شيء يُرسل ولا يُرفع. السجل يُكتب من قراءة في الوضع العادي، لذلك لا تدخل فيه قراءات Recovery وDFU. القراءة الأولى حالة عادية وليست خطأ.",
+      "es": "El programa escribe lo que leyó de cada teléfono en un solo archivo en este equipo: no se envía ni se sube nada. El registro se hace con una lectura en modo normal, así que Recovery y DFU no entran en él. La primera lectura es un estado normal, no un error.",
+      "pt": "O programa escreve o que leu de cada telefone num único ficheiro neste computador: nada é enviado nem carregado. O registo é feito a partir de uma leitura em modo normal, por isso Recovery e DFU não entram nele. A primeira leitura é um estado normal, não um erro.",
+      "vi": "Chương trình ghi những gì đã đọc từ mỗi điện thoại vào một tệp trên máy tính này: không gửi đi và không tải lên. Sổ được ghi từ lần đọc ở chế độ bình thường, nên Recovery và DFU không vào sổ. Lần đọc đầu tiên là trạng thái bình thường, không phải lỗi."
+    },
+    "Сверить с записью": {
+      "en": "Compare with the record",
+      "zh": "与记录比对",
+      "ar": "قارن مع السجل",
+      "es": "Comparar con el registro",
+      "pt": "Comparar com o registo",
+      "vi": "Đối chiếu với sổ"
+    },
+    "Все устройства в записи": {
+      "en": "Every device in the record",
+      "zh": "记录中的全部设备",
+      "ar": "كل الأجهزة في السجل",
+      "es": "Todos los dispositivos del registro",
+      "pt": "Todos os dispositivos no registo",
+      "vi": "Mọi thiết bị trong sổ"
+    },
+    "Поиск по серийному номеру, названию модели или номеру модели. Запись можно удалить по одной или стереть все сразу.": {
+      "en": "Search by serial number, model name or model number. A record can be deleted one at a time, or all at once.",
+      "zh": "按序列号、型号名称或型号编号搜索。记录可以逐条删除，也可以一次全部清除。",
+      "ar": "البحث بالرقم التسلسلي أو اسم الطراز أو رقم الطراز. يمكن حذف سجل واحد أو محو الكل مرة واحدة.",
+      "es": "Búsqueda por número de serie, nombre del modelo o número de modelo. Un registro se puede borrar de uno en uno o borrar todos a la vez.",
+      "pt": "Pesquisa por número de série, nome do modelo ou número do modelo. Um registo pode ser apagado um a um ou todos de uma vez.",
+      "vi": "Tìm theo số sê-ri, tên kiểu máy hoặc số kiểu máy. Có thể xoá từng bản ghi hoặc xoá tất cả cùng lúc."
+    },
+    "Серийный номер, название модели или номер модели": {
+      "en": "Serial number, model name or model number",
+      "zh": "序列号、型号名称或型号编号",
+      "ar": "الرقم التسلسلي أو اسم الطراز أو رقم الطراز",
+      "es": "Número de serie, nombre del modelo o número de modelo",
+      "pt": "Número de série, nome do modelo ou número do modelo",
+      "vi": "Số sê-ri, tên kiểu máy hoặc số kiểu máy"
+    },
+    "Очистить все записи": {
+      "en": "Clear every record",
+      "zh": "清除全部记录",
+      "ar": "امحُ كل السجلات",
+      "es": "Borrar todos los registros",
+      "pt": "Apagar todos os registos",
+      "vi": "Xoá toàn bộ sổ"
+    },
+    "Поле": {
+      "en": "Field",
+      "zh": "字段",
+      "ar": "الحقل",
+      "es": "Campo",
+      "pt": "Campo",
+      "vi": "Trường"
+    },
+    "В записи": {
+      "en": "In the record",
+      "zh": "记录中的值",
+      "ar": "في السجل",
+      "es": "En el registro",
+      "pt": "No registo",
+      "vi": "Trong sổ"
+    },
+    "Сейчас": {
+      "en": "Now",
+      "zh": "现在",
+      "ar": "الآن",
+      "es": "Ahora",
+      "pt": "Agora",
+      "vi": "Hiện tại"
+    },
+    "Забыть": {
+      "en": "Forget",
+      "zh": "忘记",
+      "ar": "تجاهل",
+      "es": "Olvidar",
+      "pt": "Esquecer",
+      "vi": "Quên"
+    },
+    "Нажмите ещё раз": {
+      "en": "Press again",
+      "zh": "再按一次",
+      "ar": "اضغط مرة أخرى",
+      "es": "Pulse otra vez",
+      "pt": "Prima outra vez",
+      "vi": "Nhấn lần nữa"
+    },
+    "Нажмите ещё раз, чтобы удалить все записи": {
+      "en": "Press again to delete every record",
+      "zh": "再按一次以删除全部记录",
+      "ar": "اضغط مرة أخرى لحذف كل السجلات",
+      "es": "Pulse otra vez para borrar todos los registros",
+      "pt": "Prima outra vez para apagar todos os registos",
+      "vi": "Nhấn lần nữa để xoá toàn bộ sổ"
+    },
+    "Записей": {
+      "en": "Records",
+      "zh": "记录",
+      "ar": "السجلات",
+      "es": "Registros",
+      "pt": "Registos",
+      "vi": "Số bản ghi"
+    },
+    "Последнее чтение": {
+      "en": "Last read",
+      "zh": "最后读取",
+      "ar": "آخر قراءة",
+      "es": "Última lectura",
+      "pt": "Última leitura",
+      "vi": "Lần đọc cuối"
+    },
+    "Чтений": {
+      "en": "Reads",
+      "zh": "读取次数",
+      "ar": "عدد القراءات",
+      "es": "Lecturas",
+      "pt": "Leituras",
+      "vi": "Số lần đọc"
+    },
+    "Записей пока нет: приложение запишет телефон при первом чтении.": {
+      "en": "There are no records yet: the program records a phone the first time it reads it.",
+      "zh": "还没有记录：程序第一次读取手机时就会记录。",
+      "ar": "لا توجد سجلات بعد: يسجّل البرنامج الهاتف عند أول قراءة له.",
+      "es": "Todavía no hay registros: el programa registra un teléfono la primera vez que lo lee.",
+      "pt": "Ainda não há registos: o programa regista um telefone na primeira leitura.",
+      "vi": "Chưa có bản ghi nào: chương trình ghi lại điện thoại ngay lần đọc đầu tiên."
+    },
+    "Ничего не найдено по этому запросу.": {
+      "en": "Nothing matches this search.",
+      "zh": "没有与这次搜索相符的记录。",
+      "ar": "لا شيء يطابق هذا البحث.",
+      "es": "Nada coincide con esta búsqueda.",
+      "pt": "Nada corresponde a esta pesquisa.",
+      "vi": "Không có gì khớp với tìm kiếm này."
+    },
+    "Читаю телефон…": {
+      "en": "Reading the phone…",
+      "zh": "正在读取手机…",
+      "ar": "أقرأ الهاتف…",
+      "es": "Leyendo el teléfono…",
+      "pt": "A ler o telefone…",
+      "vi": "Đang đọc điện thoại…"
+    },
+    "Записи для этого серийного номера ещё нет. Это первое чтение, оно сохранено {when}.": {
+      "en": "There is no record for this serial number yet. This is the first read, stored {when}.",
+      "zh": "这个序列号还没有记录。这是第一次读取，已保存于 {when}。",
+      "ar": "لا يوجد سجل لهذا الرقم التسلسلي بعد. هذه أول قراءة، حُفظت في {when}.",
+      "es": "Todavía no hay registro para este número de serie. Esta es la primera lectura, guardada el {when}.",
+      "pt": "Ainda não há registo para este número de série. Esta é a primeira leitura, guardada em {when}.",
+      "vi": "Chưa có bản ghi cho số sê-ri này. Đây là lần đọc đầu tiên, đã lưu lúc {when}."
+    },
+    "Сравнивать пока не с чем: следующее чтение этого телефона будет сравниваться с этой записью.": {
+      "en": "There is nothing to compare with yet: the next read of this phone will be compared with this record.",
+      "zh": "目前还没有可比对的内容：下次读取这部手机时会与这条记录比对。",
+      "ar": "لا شيء للمقارنة به بعد: ستُقارن القراءة التالية لهذا الهاتف بهذا السجل.",
+      "es": "Todavía no hay con qué comparar: la próxima lectura de este teléfono se comparará con este registro.",
+      "pt": "Ainda não há com o que comparar: a próxima leitura deste telefone será comparada com este registo.",
+      "vi": "Chưa có gì để so sánh: lần đọc sau của điện thoại này sẽ được so với bản ghi này."
+    },
+    "Ничего не изменилось: {n} полей совпадают с записью от {when}.": {
+      "en": "Nothing changed: {n} fields match the record from {when}.",
+      "zh": "没有任何变化：{n} 个字段与 {when} 的记录一致。",
+      "ar": "لم يتغيّر شيء: {n} حقلاً تطابق السجل من {when}.",
+      "es": "No cambió nada: {n} campos coinciden con el registro de {when}.",
+      "pt": "Nada mudou: {n} campos coincidem com o registo de {when}.",
+      "vi": "Không có gì thay đổi: {n} trường khớp với bản ghi từ {when}."
+    },
+    "Отличается {k} из {n} полей: {list}.": {
+      "en": "{k} of {n} fields differ: {list}.",
+      "zh": "{n} 个字段中有 {k} 个不同：{list}。",
+      "ar": "يختلف {k} من {n} حقلاً: {list}.",
+      "es": "Difieren {k} de {n} campos: {list}.",
+      "pt": "Diferem {k} de {n} campos: {list}.",
+      "vi": "Có {k} trong {n} trường khác nhau: {list}."
+    },
+    "Запись совпала последний раз: {when}.": {
+      "en": "The record last agreed: {when}.",
+      "zh": "记录上次一致的时间：{when}。",
+      "ar": "آخر تطابق للسجل: {when}.",
+      "es": "El registro coincidió por última vez: {when}.",
+      "pt": "O registo coincidiu pela última vez: {when}.",
+      "vi": "Lần khớp gần nhất của bản ghi: {when}."
+    },
+    "Запись ещё ни разу не совпадала: это первое чтение.": {
+      "en": "The record has never agreed yet: this is the first read.",
+      "zh": "记录还从未一致过：这是第一次读取。",
+      "ar": "لم يتطابق السجل مطلقاً بعد: هذه أول قراءة.",
+      "es": "El registro nunca ha coincidido todavía: es la primera lectura.",
+      "pt": "O registo nunca coincidiu ainda: é a primeira leitura.",
+      "vi": "Bản ghi chưa từng khớp: đây là lần đọc đầu tiên."
+    },
+    "Телефон не отдал серийный номер, поэтому записывать нечего: без него сравнивать не с чем.": {
+      "en": "The phone did not give its serial number, so there is nothing to store: without it there is nothing to compare with.",
+      "zh": "手机没有提供序列号，所以没有可记录的内容：没有它就无法比对。",
+      "ar": "لم يعطِ الهاتف رقمه التسلسلي، فلا شيء يُسجَّل: بدونه لا مقارنة.",
+      "es": "El teléfono no dio su número de serie, así que no hay nada que guardar: sin él no hay con qué comparar.",
+      "pt": "O telefone não deu o número de série, por isso não há nada a guardar: sem ele não há com o que comparar.",
+      "vi": "Điện thoại không đưa số sê-ri, nên không có gì để ghi: không có nó thì không có gì để so sánh."
+    },
+    "Не прочитано в этот раз: {list}. Значения в записи остались прежними.": {
+      "en": "Not read this time: {list}. The values in the record are unchanged.",
+      "zh": "这次没有读到：{list}。记录中的值保持不变。",
+      "ar": "لم تُقرأ هذه المرة: {list}. القيم في السجل كما هي.",
+      "es": "No leído esta vez: {list}. Los valores del registro siguen igual.",
+      "pt": "Não lido desta vez: {list}. Os valores no registo mantêm-se.",
+      "vi": "Lần này không đọc được: {list}. Giá trị trong sổ giữ nguyên."
+    },
+    "Появилось впервые: {list}.": {
+      "en": "Seen for the first time: {list}.",
+      "zh": "首次出现：{list}。",
+      "ar": "ظهرت لأول مرة: {list}.",
+      "es": "Aparece por primera vez: {list}.",
+      "pt": "Aparece pela primeira vez: {list}.",
+      "vi": "Xuất hiện lần đầu: {list}."
+    },
+    "Записано полей: {n} · первое чтение {first} · последнее {last}": {
+      "en": "Fields stored: {n} · first read {first} · last {last}",
+      "zh": "已存字段：{n} · 首次读取 {first} · 最近 {last}",
+      "ar": "الحقول المسجلة: {n} · أول قراءة {first} · آخر قراءة {last}",
+      "es": "Campos guardados: {n} · primera lectura {first} · última {last}",
+      "pt": "Campos guardados: {n} · primeira leitura {first} · última {last}",
+      "vi": "Số trường đã ghi: {n} · lần đọc đầu {first} · lần cuối {last}"
+    },
+    "Файл записей не читается: {error}. Путь: {path}. Записи не изменены; чтобы начать заново, очистите их на странице записей.": {
+      "en": "The record file cannot be read: {error}. Path: {path}. The record is unchanged; to start again, clear it on the record page.",
+      "zh": "无法读取记录文件：{error}。路径：{path}。记录未被改动；要重新开始，请在记录页清除它。",
+      "ar": "لا يمكن قراءة ملف السجل: {error}. المسار: {path}. السجل لم يتغيّر؛ للبدء من جديد امسحه من صفحة السجلات.",
+      "es": "No se puede leer el archivo de registro: {error}. Ruta: {path}. El registro no se ha modificado; para empezar de nuevo, bórrelo en la página de registros.",
+      "pt": "Não é possível ler o ficheiro de registo: {error}. Caminho: {path}. O registo não foi alterado; para começar de novo, apague-o na página de registos.",
+      "vi": "Không đọc được tệp sổ: {error}. Đường dẫn: {path}. Sổ không bị thay đổi; muốn bắt đầu lại, hãy xoá nó ở trang sổ."
+    },
+    "Не удалось сохранить записи: {error}. Путь: {path}.": {
+      "en": "The record could not be saved: {error}. Path: {path}.",
+      "zh": "无法保存记录：{error}。路径：{path}。",
+      "ar": "لم يُحفظ السجل: {error}. المسار: {path}.",
+      "es": "No se pudo guardar el registro: {error}. Ruta: {path}.",
+      "pt": "Não foi possível guardar o registo: {error}. Caminho: {path}.",
+      "vi": "Không lưu được sổ: {error}. Đường dẫn: {path}."
+    },
+    "Не удалось удалить записи: {error}. Путь: {path}.": {
+      "en": "The record could not be deleted: {error}. Path: {path}.",
+      "zh": "无法删除记录：{error}。路径：{path}。",
+      "ar": "لم يُحذف السجل: {error}. المسار: {path}.",
+      "es": "No se pudo borrar el registro: {error}. Ruta: {path}.",
+      "pt": "Não foi possível apagar o registo: {error}. Caminho: {path}.",
+      "vi": "Không xoá được sổ: {error}. Đường dẫn: {path}."
+    },
+    "Не выбран серийный номер для удаления.": {
+      "en": "No serial number was chosen to delete.",
+      "zh": "没有选择要删除的序列号。",
+      "ar": "لم يُحدَّد رقم تسلسلي للحذف.",
+      "es": "No se eligió ningún número de serie para borrar.",
+      "pt": "Não foi escolhido nenhum número de série para apagar.",
+      "vi": "Chưa chọn số sê-ri để xoá."
+    },
+    "Запись {serial} удалена.": {
+      "en": "The record for {serial} was deleted.",
+      "zh": "已删除 {serial} 的记录。",
+      "ar": "حُذف سجل {serial}.",
+      "es": "Se borró el registro de {serial}.",
+      "pt": "O registo de {serial} foi apagado.",
+      "vi": "Đã xoá bản ghi {serial}."
+    },
+    "Записи удалены.": {
+      "en": "The record was deleted.",
+      "zh": "记录已删除。",
+      "ar": "حُذفت السجلات.",
+      "es": "Se borró el registro.",
+      "pt": "O registo foi apagado.",
+      "vi": "Đã xoá sổ."
+    },
+    "Записи удалены: {n}.": {
+      "en": "Records deleted: {n}.",
+      "zh": "已删除记录：{n}。",
+      "ar": "حُذفت السجلات: {n}.",
+      "es": "Registros borrados: {n}.",
+      "pt": "Registos apagados: {n}.",
+      "vi": "Đã xoá bản ghi: {n}."
+    },
+    "Запись устройства не сохранена: {error}": {
+      "en": "The device record was not saved: {error}",
+      "zh": "设备记录未保存：{error}",
+      "ar": "لم يُحفظ سجل الجهاز: {error}",
+      "es": "No se guardó el registro del dispositivo: {error}",
+      "pt": "O registo do dispositivo não foi guardado: {error}",
+      "vi": "Không lưu được sổ thiết bị: {error}"
+    },
+    "Могло измениться по трём причинам: заменена деталь или плата, которая несёт это поле; это другой телефон с тем же серийным номером; прошлое чтение было неполным.": {
+      "en": "It can have changed for three reasons: a part or board that carries this field was replaced; this is another phone with the same serial number; the earlier read was incomplete.",
+      "zh": "可能有三方面原因：承载这个字段的部件或主板被更换；这是另一部手机，但序列号相同；上一次读取不完整。",
+      "ar": "قد يكون تغيّر لثلاثة أسباب: استُبدلت قطعة أو لوحة تحمل هذا الحقل؛ هذا هاتف آخر بالرقم التسلسلي نفسه؛ القراءة السابقة كانت ناقصة.",
+      "es": "Puede haber cambiado por tres motivos: se sustituyó una pieza o placa que lleva este campo; es otro teléfono con el mismo número de serie; la lectura anterior fue incompleta.",
+      "pt": "Pode ter mudado por três motivos: foi substituída uma peça ou placa que leva este campo; é outro telefone com o mesmo número de série; a leitura anterior foi incompleta.",
+      "vi": "Có thể đã thay đổi vì ba lý do: linh kiện hoặc bo mạch mang trường này đã được thay; đây là điện thoại khác nhưng cùng số sê-ri; lần đọc trước chưa đầy đủ."
+    },
+    "Могла измениться по трём причинам: заменена память; это другой телефон с тем же серийным номером; после восстановления была другая разметка разделов.": {
+      "en": "It can have changed for three reasons: the storage was replaced; this is another phone with the same serial number; a restore left a different partition layout.",
+      "zh": "可能有三方面原因：存储芯片被更换；这是另一部手机，但序列号相同；恢复后分区布局不同。",
+      "ar": "قد تكون تغيّرت لثلاثة أسباب: استُبدلت الذاكرة؛ هذا هاتف آخر بالرقم التسلسلي نفسه؛ بعد الاستعادة كانت تقسيمات الأقسام مختلفة.",
+      "es": "Puede haber cambiado por tres motivos: se sustituyó la memoria; es otro teléfono con el mismo número de serie; tras una restauración quedó otro reparto de particiones.",
+      "pt": "Pode ter mudado por três motivos: a memória foi substituída; é outro telefone com o mesmo número de série; após um restauro ficou outra divisão de partições.",
+      "vi": "Có thể đã thay đổi vì ba lý do: bộ nhớ đã được thay; đây là điện thoại khác nhưng cùng số sê-ri; sau khi khôi phục, cách chia phân vùng khác đi."
+    },
+    "Могло измениться по трём причинам: заменён модем или плата; установлена другая SIM или eSIM; это другой телефон с тем же серийным номером.": {
+      "en": "It can have changed for three reasons: the modem or the board was replaced; a different SIM or eSIM is fitted; this is another phone with the same serial number.",
+      "zh": "可能有三方面原因：更换了调制解调器或主板；插入了另一张 SIM 或 eSIM；这是另一部手机，但序列号相同。",
+      "ar": "قد يكون تغيّر لثلاثة أسباب: استُبدل المودم أو اللوحة؛ تُركت شريحة SIM أو eSIM أخرى؛ هذا هاتف آخر بالرقم التسلسلي نفسه.",
+      "es": "Puede haber cambiado por tres motivos: se sustituyó el módem o la placa; hay otra SIM o eSIM puesta; es otro teléfono con el mismo número de serie.",
+      "pt": "Pode ter mudado por três motivos: o modem ou a placa foi substituído; está outra SIM ou eSIM colocada; é outro telefone com o mesmo número de série.",
+      "vi": "Có thể đã thay đổi vì ba lý do: modem hoặc bo mạch đã được thay; đã lắp SIM hoặc eSIM khác; đây là điện thoại khác nhưng cùng số sê-ri."
+    },
+    "Это версия системы: она меняется при обновлении iOS или восстановлении и к записи устройства не относится.": {
+      "en": "This is the system version: it changes with an iOS update or a restore and says nothing about the device record.",
+      "zh": "这是系统版本：它会随 iOS 更新或恢复而改变，与设备记录无关。",
+      "ar": "هذا إصدار النظام: يتغيّر مع تحديث iOS أو الاستعادة، ولا علاقة له بسجل الجهاز.",
+      "es": "Es la versión del sistema: cambia con una actualización de iOS o una restauración y no dice nada sobre el registro del dispositivo.",
+      "pt": "É a versão do sistema: muda com uma atualização do iOS ou um restauro e nada diz sobre o registo do dispositivo.",
+      "vi": "Đây là phiên bản hệ thống: nó thay đổi khi cập nhật iOS hoặc khôi phục và không liên quan đến sổ thiết bị."
+    },
+    "Это настройка владельца: имя, регион или часовой пояс. Меняется вручную и к записи устройства не относится.": {
+      "en": "This is the owner setting: the name, the region or the time zone. It is changed by hand and says nothing about the device record.",
+      "zh": "这是机主的设置：名称、地区或时区。由人手动更改，与设备记录无关。",
+      "ar": "هذا إعداد المالك: الاسم أو المنطقة أو المنطقة الزمنية. يُغيّر يدوياً ولا علاقة له بسجل الجهاز.",
+      "es": "Es un ajuste del propietario: el nombre, la región o la zona horaria. Se cambia a mano y no dice nada sobre el registro del dispositivo.",
+      "pt": "É uma definição do proprietário: o nome, a região ou o fuso horário. Muda-se à mão e nada diz sobre o registo do dispositivo.",
+      "vi": "Đây là thiết lập của chủ máy: tên, khu vực hoặc múi giờ. Được đổi bằng tay và không liên quan đến sổ thiết bị."
+    },
+    "В таблице приложения нет строки для {product}, поэтому плату сверить не с чем.": {
+      "en": "The program's table has no row for {product}, so there is nothing to check the board against.",
+      "zh": "程序的表格中没有 {product} 这一行，因此无法核对主板。",
+      "ar": "لا يوجد في جدول البرنامج صف لـ {product}، فلا شيء لمقارنة اللوحة به.",
+      "es": "La tabla del programa no tiene fila para {product}, así que no hay con qué comprobar la placa.",
+      "pt": "A tabela do programa não tem linha para {product}, por isso não há com que verificar a placa.",
+      "vi": "Bảng của chương trình không có dòng cho {product}, nên không có gì để đối chiếu bo mạch."
+    },
+    "Плата {hardware} совпадает с тем, что таблица приложения даёт для {product}.": {
+      "en": "The board {hardware} matches what the program's table gives for {product}.",
+      "zh": "主板 {hardware} 与程序表格中 {product} 对应的主板一致。",
+      "ar": "اللوحة {hardware} تطابق ما يعطيه جدول البرنامج لـ {product}.",
+      "es": "La placa {hardware} coincide con lo que la tabla del programa da para {product}.",
+      "pt": "A placa {hardware} coincide com o que a tabela do programa dá para {product}.",
+      "vi": "Bo mạch {hardware} khớp với những gì bảng của chương trình đưa ra cho {product}."
+    },
+    "Плата телефона {hardware} не входит в список плат, который таблица приложения даёт для {product}: {boards}. Таблица собрана из списков Apple и знает не все модели.": {
+      "en": "The phone's board {hardware} is not among the boards the program's table gives for {product}: {boards}. The table is built from Apple's own lists and does not cover every model.",
+      "zh": "手机的主板 {hardware} 不在程序表格为 {product} 列出的主板中：{boards}。该表格由 Apple 的列表生成，并未覆盖所有机型。",
+      "ar": "لوحة الهاتف {hardware} ليست ضمن اللوحات التي يعطيها جدول البرنامج لـ {product}: {boards}. الجدول مبني من قوائم Apple ولا يغطي كل الطُرز.",
+      "es": "La placa del teléfono {hardware} no está entre las que la tabla del programa da para {product}: {boards}. La tabla se construye con las listas de Apple y no cubre todos los modelos.",
+      "pt": "A placa do telefone {hardware} não está entre as que a tabela do programa dá para {product}: {boards}. A tabela é feita a partir das listas da Apple e não cobre todos os modelos.",
+      "vi": "Bo mạch của điện thoại {hardware} không nằm trong danh sách bảng của chương trình dành cho {product}: {boards}. Bảng được lập từ danh sách của Apple và không bao gồm mọi kiểu máy."
+    },
+    "Регион системы": {
+      "en": "System region",
+      "zh": "系统地区",
+      "ar": "منطقة النظام",
+      "es": "Región del sistema",
+      "pt": "Região do sistema",
+      "vi": "Khu vực hệ thống"
+    },
+    "ChipID": {
+      "ru": "ChipID",
+      "en": "ChipID",
+      "zh": "ChipID",
+      "ar": "ChipID",
+      "es": "ChipID",
+      "pt": "ChipID",
+      "vi": "ChipID"
+    },
+    "BoardId": {
+      "ru": "BoardId",
+      "en": "BoardId",
+      "zh": "BoardId",
+      "ar": "BoardId",
+      "es": "BoardId",
+      "pt": "BoardId",
+      "vi": "BoardId"
+    },
+    "MEID": {
+      "ru": "MEID",
+      "en": "MEID",
+      "zh": "MEID",
+      "ar": "MEID",
+      "es": "MEID",
+      "pt": "MEID",
+      "vi": "MEID"
+    },
+    "таблица приложения": {
+      "en": "the program table",
+      "zh": "程序表格",
+      "ar": "جدول البرنامج",
+      "es": "la tabla del programa",
+      "pt": "a tabela do programa",
+      "vi": "bảng của chương trình"
+    },
+    "В таблице приложения нет платы для {product}, поэтому сверить не с чем.": {
+      "en": "The program's table has no board for {product}, so there is nothing to check.",
+      "zh": "程序的表格中没有 {product} 的主板，因此无法核对。",
+      "ar": "لا توجد لوحة في جدول البرنامج لـ {product}، فلا شيء للتحقق منه.",
+      "es": "La tabla del programa no tiene placa para {product}, así que no hay con qué comprobar.",
+      "pt": "A tabela do programa não tem placa para {product}, por isso não há o que verificar.",
+      "vi": "Bảng của chương trình không có bo mạch cho {product}, nên không có gì để đối chiếu."
+    },
+    "Журнал последнего восстановления": {
+      "ru": "Журнал последнего восстановления",
+      "en": "The last restore's log",
+      "zh": "最近一次恢复的日志",
+      "ar": "سجل آخر استعادة",
+      "es": "El registro de la última restauración",
+      "pt": "O registro da última restauração",
+      "vi": "Nhật ký của lần khôi phục gần nhất"
+    },
+    "После восстановления, которое запустил HD Recovery, журнал читается сам: вставлять и выбирать ничего не нужно.": {
+      "ru": "После восстановления, которое запустил HD Recovery, журнал читается сам: вставлять и выбирать ничего не нужно.",
+      "en": "After a restore started by HD Recovery, the log is read by itself: nothing has to be pasted or picked.",
+      "zh": "HD Recovery 启动的恢复结束后，日志会自动读取：无需粘贴或选择任何文件。",
+      "ar": "بعد الاستعادة التي يبدأها HD Recovery يُقرأ السجل تلقائيًا: لا حاجة للصق أو اختيار أي شيء.",
+      "es": "Después de una restauración lanzada por HD Recovery, el registro se lee solo: no hay que pegar ni elegir nada.",
+      "pt": "Depois de uma restauração iniciada pelo HD Recovery, o registro é lido sozinho: não é preciso colar nem escolher nada.",
+      "vi": "Sau khi HD Recovery chạy khôi phục, nhật ký được đọc tự động: không cần dán hay chọn gì."
+    },
+    "Прочитать журнал прошлого запуска": {
+      "ru": "Прочитать журнал прошлого запуска",
+      "en": "Read the earlier run's log",
+      "zh": "读取上一次运行的日志",
+      "ar": "قراءة سجل تشغيل سابق",
+      "es": "Leer el registro de una ejecución anterior",
+      "pt": "Ler o registro de uma execução anterior",
+      "vi": "Đọc nhật ký của lần chạy trước"
+    },
+    "Выбрать файл журнала": {
+      "ru": "Выбрать файл журнала",
+      "en": "Choose a log file",
+      "zh": "选择日志文件",
+      "ar": "اختيار ملف سجل",
+      "es": "Elegir un archivo de registro",
+      "pt": "Escolher um arquivo de registro",
+      "vi": "Chọn tệp nhật ký"
+    },
+    "Восстановление ещё не запускалось в этом сеансе: здесь появится журнал того восстановления, которое запустит программа.": {
+      "ru": "Восстановление ещё не запускалось в этом сеансе: здесь появится журнал того восстановления, которое запустит программа.",
+      "en": "No restore has run in this session yet: the log of the restore this program runs will appear here.",
+      "zh": "本次会话尚未运行恢复：程序启动的恢复日志会显示在这里。",
+      "ar": "لم تُشغَّل استعادة في هذه الجلسة بعد: سيظهر هنا سجل الاستعادة التي يشغّلها البرنامج.",
+      "es": "En esta sesión aún no se ha ejecutado ninguna restauración: aquí aparecerá el registro de la restauración que lance el programa.",
+      "pt": "Nenhuma restauração foi executada nesta sessão ainda: aqui aparecerá o registro da restauração que o programa iniciar.",
+      "vi": "Phiên này chưa chạy khôi phục lần nào: nhật ký của lần khôi phục do chương trình chạy sẽ hiện ở đây."
+    },
+    "Восстановление запускается: журнал ещё не создан.": {
+      "ru": "Восстановление запускается: журнал ещё не создан.",
+      "en": "The restore is starting: the log does not exist yet.",
+      "zh": "恢复正在启动：日志尚未创建。",
+      "ar": "الاستعادة تبدأ: السجل لم يُنشأ بعد.",
+      "es": "La restauración está empezando: el registro aún no existe.",
+      "pt": "A restauração está começando: o registro ainda não existe.",
+      "vi": "Quá trình khôi phục đang bắt đầu: nhật ký chưa được tạo."
+    },
+    "Восстановление идёт: журнал пишется прямо сейчас, разбор появится, когда оно закончится.": {
+      "ru": "Восстановление идёт: журнал пишется прямо сейчас, разбор появится, когда оно закончится.",
+      "en": "The restore is running: the log is being written right now, and the reading appears when it ends.",
+      "zh": "恢复正在进行：日志正在写入，结束后才会显示解析结果。",
+      "ar": "الاستعادة جارية: السجل يُكتب الآن، وسيظهر التحليل عندما تنتهي.",
+      "es": "La restauración está en curso: el registro se está escribiendo ahora y el análisis aparecerá cuando termine.",
+      "pt": "A restauração está em curso: o registro está sendo gravado agora e a análise aparece quando ela terminar.",
+      "vi": "Quá trình khôi phục đang chạy: nhật ký đang được ghi và phần phân tích sẽ hiện khi kết thúc."
+    },
+    "Восстановление закончилось, но журнал не создан: движок не записал ни строки. Читать нечего, и это не чистый результат.": {
+      "ru": "Восстановление закончилось, но журнал не создан: движок не записал ни строки. Читать нечего, и это не чистый результат.",
+      "en": "The restore ended and no log was created: the engine wrote not one line. There is nothing to read, and this is not a clean result.",
+      "zh": "恢复已结束，但没有生成日志：引擎一行也没写。没有可读取的内容，这也不算干净的结果。",
+      "ar": "انتهت الاستعادة ولم يُنشأ أي سجل: المحرّك لم يكتب سطرًا واحدًا. لا شيء لقراءته، وهذه ليست نتيجة سليمة.",
+      "es": "La restauración terminó y no se creó ningún registro: el motor no escribió ni una línea. No hay nada que leer, y esto no es un resultado limpio.",
+      "pt": "A restauração terminou e nenhum registro foi criado: o motor não gravou uma linha. Não há nada para ler, e isto não é um resultado limpo.",
+      "vi": "Quá trình khôi phục đã kết thúc mà không có nhật ký: engine không ghi dòng nào. Không có gì để đọc, và đây không phải kết quả sạch."
+    },
+    "Файл журнала создан, но он пуст: ноль байт.": {
+      "ru": "Файл журнала создан, но он пуст: ноль байт.",
+      "en": "The log file was created but it is empty: zero bytes.",
+      "zh": "日志文件已创建，但是空的：零字节。",
+      "ar": "أُنشئ ملف السجل لكنه فارغ: صفر بايت.",
+      "es": "El archivo de registro se creó pero está vacío: cero bytes.",
+      "pt": "O arquivo de registro foi criado mas está vazio: zero byte.",
+      "vi": "Tệp nhật ký đã được tạo nhưng rỗng: không byte nào."
+    },
+    "Журнал не читается: {error}": {
+      "ru": "Журнал не читается: {error}",
+      "en": "The log cannot be read: {error}",
+      "zh": "无法读取日志：{error}",
+      "ar": "لا يمكن قراءة السجل: {error}",
+      "es": "No se puede leer el registro: {error}",
+      "pt": "Não é possível ler o registro: {error}",
+      "vi": "Không đọc được nhật ký: {error}"
+    },
+    "Это журнал прошлого запуска": {
+      "ru": "Это журнал прошлого запуска",
+      "en": "This is the log of an earlier run",
+      "zh": "这是上一次运行的日志",
+      "ar": "هذا سجل تشغيل سابق",
+      "es": "Este es el registro de una ejecución anterior",
+      "pt": "Este é o registro de uma execução anterior",
+      "vi": "Đây là nhật ký của một lần chạy trước"
+    },
+    "Он не от этого сеанса. Можно прочитать его как есть.": {
+      "ru": "Он не от этого сеанса. Можно прочитать его как есть.",
+      "en": "It is not from this session. It can be read as it stands.",
+      "zh": "它不是本次会话的。可以按原样读取。",
+      "ar": "ليس من هذه الجلسة. يمكن قراءته كما هو.",
+      "es": "No es de esta sesión. Se puede leer tal como está.",
+      "pt": "Não é desta sessão. Pode ser lido como está.",
+      "vi": "Nó không thuộc phiên này. Có thể đọc nguyên trạng."
+    },
+    "Это журнал прошлого запуска ({when}), а не этого сеанса.": {
+      "ru": "Это журнал прошлого запуска ({when}), а не этого сеанса.",
+      "en": "This is the log of an earlier run ({when}), not of this session.",
+      "zh": "这是上一次运行（{when}）的日志，不是本次会话的。",
+      "ar": "هذا سجل تشغيل سابق ({when}) وليس هذه الجلسة.",
+      "es": "Este es el registro de una ejecución anterior ({when}), no de esta sesión.",
+      "pt": "Este é o registro de uma execução anterior ({when}), não desta sessão.",
+      "vi": "Đây là nhật ký của lần chạy trước ({when}), không phải của phiên này."
+    },
+    "Журнал оборвался на середине строки: последняя строка не дописана, ниже то, что успело записаться.": {
+      "ru": "Журнал оборвался на середине строки: последняя строка не дописана, ниже то, что успело записаться.",
+      "en": "The log stops inside a line: the last line was never finished, and below is what did get written.",
+      "zh": "日志在一行中间截断：最后一行没有写完，下面只是已经写入的部分。",
+      "ar": "انقطع السجل في منتصف سطر: السطر الأخير لم يكتمل، وما بالأسفل هو ما كُتب فعلًا.",
+      "es": "El registro se corta a mitad de una línea: la última línea no se terminó y abajo está lo que sí se escribió.",
+      "pt": "O registro termina no meio de uma linha: a última linha não foi concluída e abaixo está o que chegou a ser gravado.",
+      "vi": "Nhật ký dừng giữa dòng: dòng cuối chưa viết xong, phần dưới là những gì đã kịp ghi."
+    },
+    "Файл обрывается на середине строки: последняя строка не дописана.": {
+      "ru": "Файл обрывается на середине строки: последняя строка не дописана.",
+      "en": "The file stops inside a line: its last line was never finished.",
+      "zh": "文件在一行中间截断：最后一行没有写完。",
+      "ar": "الملف ينقطع في منتصف سطر: السطر الأخير لم يكتمل.",
+      "es": "El archivo se corta a mitad de una línea: su última línea no se terminó.",
+      "pt": "O arquivo termina no meio de uma linha: sua última linha não foi concluída.",
+      "vi": "Tệp dừng giữa dòng: dòng cuối chưa viết xong."
+    },
+    "Строки модема в журнале": {
+      "ru": "Строки модема в журнале",
+      "en": "Baseband lines in the log",
+      "zh": "日志中的基带行",
+      "ar": "أسطر المودم في السجل",
+      "es": "Líneas de módem en el registro",
+      "pt": "Linhas de modem no registro",
+      "vi": "Các dòng modem trong nhật ký"
+    },
+    "Что записано об этом в справочнике": {
+      "ru": "Что записано об этом в справочнике",
+      "en": "What the record says about this",
+      "zh": "参考记录对此的说明",
+      "ar": "ما تقوله السجلات عن هذا",
+      "es": "Lo que el registro dice de esto",
+      "pt": "O que o registro diz sobre isto",
+      "vi": "Những gì bản ghi nói về điều này"
+    },
+    "Это запись техника, а не документация Apple, и она не измерена. Строка опознана; причина из неё не выводится.": {
+      "ru": "Это запись техника, а не документация Apple, и она не измерена. Строка опознана; причина из неё не выводится.",
+      "en": "This is a technician's note, not Apple documentation, and it was not measured. The line is recognised; no cause is drawn from it.",
+      "zh": "这是技术员的记录，不是 Apple 文档，也没有经过测量。该行已被识别，但不会据此推断原因。",
+      "ar": "هذه ملاحظة فني وليست توثيق Apple، ولم تُقَس. السطر تم التعرف عليه، ولا يُستنتج منه سبب.",
+      "es": "Es una nota de técnico, no documentación de Apple, y no está medida. La línea está reconocida; de ella no se deduce ninguna causa.",
+      "pt": "É uma nota de técnico, não documentação da Apple, e não foi medida. A linha foi reconhecida; dela não se tira nenhuma causa.",
+      "vi": "Đây là ghi chú của kỹ thuật viên, không phải tài liệu Apple, và chưa được đo. Dòng đã được nhận ra; không suy ra nguyên nhân từ đó."
+    },
+    "Телефон не принял данные модема (BasebandData)": {
+      "ru": "Телефон не принял данные модема (BasebandData)",
+      "en": "The phone did not accept the baseband data (BasebandData)",
+      "zh": "手机没有接受基带数据（BasebandData）",
+      "ar": "الهاتف لم يقبل بيانات المودم (BasebandData)",
+      "es": "El teléfono no aceptó los datos del módem (BasebandData)",
+      "pt": "O telefone não aceitou os dados do modem (BasebandData)",
+      "vi": "Điện thoại không nhận dữ liệu modem (BasebandData)"
+    },
+    "Данные модема не удалось отправить": {
+      "ru": "Данные модема не удалось отправить",
+      "en": "The baseband data could not be sent",
+      "zh": "基带数据未能发送",
+      "ar": "تعذّر إرسال بيانات المودم",
+      "es": "No se pudieron enviar los datos del módem",
+      "pt": "Não foi possível enviar os dados do modem",
+      "vi": "Không gửi được dữ liệu modem"
+    },
+    "Билет TSS модема не получен": {
+      "ru": "Билет TSS модема не получен",
+      "en": "The baseband TSS ticket was not obtained",
+      "zh": "未取得基带 TSS 票据",
+      "ar": "لم يتم الحصول على تذكرة TSS للمودم",
+      "es": "No se obtuvo el billete TSS del módem",
+      "pt": "O bilhete TSS do modem não foi obtido",
+      "vi": "Không lấy được vé TSS của modem"
+    },
+    "Телефон сообщил об ошибке отправки данных модема": {
+      "ru": "Телефон сообщил об ошибке отправки данных модема",
+      "en": "The phone reported an error sending the baseband data",
+      "zh": "手机报告发送基带数据出错",
+      "ar": "الهاتف أبلغ عن خطأ في إرسال بيانات المودم",
+      "es": "El teléfono informó de un error al enviar los datos del módem",
+      "pt": "O telefone relatou um erro ao enviar os dados do modem",
+      "vi": "Điện thoại báo lỗi khi gửi dữ liệu modem"
+    },
+    "Строка модема опознана по записи; причина из неё не выводится.": {
+      "ru": "Строка модема опознана по записи; причина из неё не выводится.",
+      "en": "The baseband line is recognised against the record; no cause is drawn from it.",
+      "zh": "基带行已按记录识别；不会据此推断原因。",
+      "ar": "سطر المودم تم التعرف عليه من السجلات، ولا يُستنتج منه سبب.",
+      "es": "La línea de módem se reconoce según el registro; de ella no se deduce ninguna causa.",
+      "pt": "A linha de modem é reconhecida segundo o registro; dela não se tira nenhuma causa.",
+      "vi": "Dòng modem được nhận ra theo bản ghi; không suy ra nguyên nhân từ đó."
+    },
+    "Журнала восстановления нет.": {
+      "ru": "Журнала восстановления нет.",
+      "en": "There is no restore log.",
+      "zh": "没有恢复日志。",
+      "ar": "لا يوجد سجل استعادة.",
+      "es": "No hay registro de restauración.",
+      "pt": "Não há registro de restauração.",
+      "vi": "Không có nhật ký khôi phục."
+    },
+    "устройство не приняло BasebandData (ошибка)": {
+      "en": "Device didn't accept BasebandData (Error)",
+      "zh": "设备未接受 BasebandData（错误）",
+      "ar": "الجهاز لم يقبل BasebandData (خطأ)",
+      "es": "el dispositivo no aceptó BasebandData (error)",
+      "pt": "o dispositivo não aceitou BasebandData (erro)",
+      "vi": "thiết bị không nhận BasebandData (lỗi)"
+    },
+    "выборка состояния, не контрольная точка": {
+      "en": "Status sample, not a checkpoint",
+      "zh": "状态样本，不是检查点",
+      "ar": "عيّنة حالة وليست نقطة تحقق",
+      "es": "muestra de estado, no un punto de control",
+      "pt": "amostra de estado, não um ponto de verificação",
+      "vi": "mẫu trạng thái, không phải điểm kiểm tra"
+    },
+    "Эта строка значит, что телефон отклонил данные модема. Сам по себе 0x132A значит другое: в прошивке нет программатора модема. Это два разных чтения.": {
+      "ru": "Эта строка значит, что телефон отклонил данные модема. Сам по себе 0x132A значит другое: в прошивке нет программатора модема. Это два разных чтения.",
+      "en": "This line means the phone rejected the baseband data. 0x132A on its own means something else: the firmware has no baseband programmer. They are two different readings.",
+      "zh": "这一行表示手机拒绝了基带数据。0x132A 本身另有含义：固件中没有基带编程器。这是两种不同的解读。",
+      "ar": "هذا السطر يعني أن الهاتف رفض بيانات المودم. أما 0x132A وحده فيعني شيئًا آخر: لا يوجد مبرمج للمودم في البرنامج الثابت. هذان قراءتان مختلفتان.",
+      "es": "Esta línea significa que el teléfono rechazó los datos del módem. 0x132A por sí solo significa otra cosa: el firmware no tiene programador de módem. Son dos lecturas distintas.",
+      "pt": "Esta linha significa que o telefone recusou os dados do modem. 0x132A sozinho significa outra coisa: o firmware não tem programador de modem. São duas leituras diferentes.",
+      "vi": "Dòng này nghĩa là điện thoại từ chối dữ liệu modem. Còn 0x132A một mình nghĩa là khác: firmware không có bộ nạp modem. Đây là hai cách đọc khác nhau."
+    },
+    "В записи помечено: «{value}»": {
+      "ru": "В записи помечено: «{value}»",
+      "en": "Marked in the record: \"{value}\"",
+      "zh": "记录中标记为「{value}」",
+      "ar": "مكتوب في السجل: «{value}»",
+      "es": "En el registro figura: «{value}»",
+      "pt": "No registro consta: «{value}»",
+      "vi": "Trong bản ghi ghi là: «{value}»"
+    },
+    "Значения прочитаны в режиме {mode} в {time}. Сейчас телефон в режиме {now}.": {
+      "en": "These values were read in {mode} at {time}. The phone is now in {now}.",
+      "zh": "这些值是在{time}、{mode}下读取的。手机现在是{now}。",
+      "ar": "القيم دي اتقرأت في {mode} الساعة {time}. التليفون دلوقتي في {now}.",
+      "es": "Estos valores se leyeron en {mode} a las {time}. El teléfono está ahora en {now}.",
+      "pt": "Estes valores foram lidos em {mode} às {time}. O telefone está agora em {now}.",
+      "vi": "Các giá trị này được đọc ở {mode} lúc {time}. Hiện điện thoại đang ở {now}."
+    },
+    "Последнее известное значение: прочитано в режиме {mode} в {time}.": {
+      "en": "Last known value: read in {mode} at {time}.",
+      "zh": "最后已知值：于{time}在{mode}下读取。",
+      "ar": "آخر قيمة معروفة: اتقرأت في {mode} الساعة {time}.",
+      "es": "Último valor conocido: leído en {mode} a las {time}.",
+      "pt": "Último valor conhecido: lido em {mode} às {time}.",
+      "vi": "Giá trị biết gần nhất: đọc ở {mode} lúc {time}."
+    },
+    "Каталог IPSW.me прочитан в {time}. Подпись в этой таблице — чтение каталога, а не ответ Apple: подпись проверяет Apple TSS при проверке IPSW.": {
+      "en": "The IPSW.me catalogue was read at {time}. The signing column in this table is the catalogue's reading, not Apple's answer: Apple TSS answers when the IPSW is checked.",
+      "zh": "IPSW.me 目录读取于 {time}。此表中的签名一列是目录的读数，不是 Apple 的答复：检查 IPSW 时由 Apple TSS 回答。",
+      "ar": "كاتالوج IPSW.me اتقرأ الساعة {time}. خانة التوقيع في الجدول ده هي قراءة الكاتالوج، مش رد Apple: Apple TSS هو اللي بيرد وقت فحص IPSW.",
+      "es": "El catálogo IPSW.me se leyó a las {time}. La columna de firma de esta tabla es la lectura del catálogo, no la respuesta de Apple: Apple TSS responde al comprobar el IPSW.",
+      "pt": "O catálogo IPSW.me foi lido às {time}. A coluna de assinatura desta tabela é a leitura do catálogo, não a resposta da Apple: a Apple TSS responde ao verificar o IPSW.",
+      "vi": "Danh mục IPSW.me được đọc lúc {time}. Cột chữ ký trong bảng này là số đọc của danh mục, không phải câu trả lời của Apple: Apple TSS trả lời khi kiểm tra IPSW."
+    },
+    "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, что каталог думает о подписи, и время, когда каталог читали: это не ответ Apple, его даёт Apple TSS при проверке IPSW. Скачивание сверяет размер и контрольную сумму с каталогом.": {
+      "en": "The IPSW.me catalogue for the connected phone's model. Each build shows what the catalogue thinks about its signing, and when the catalogue was read: that is not Apple's answer, which Apple TSS gives when the IPSW is checked. The download checks the size and the checksum against the catalogue.",
+      "zh": "用于所连接手机机型的 IPSW.me 目录。每条构建显示目录对其签名的看法，以及读取目录的时间：这不是 Apple 的答复，Apple TSS 在检查 IPSW 时才会给出答复。下载时按目录核对大小和校验和。",
+      "ar": "كاتالوج IPSW.me لموديل التليفون الموصول. كل بناء مكتوب جنبه رأي الكاتالوج في التوقيع، والوقت اللي اتقرأ فيه الكاتالوج: ده مش رد Apple، الرد بيجي من Apple TSS وقت فحص IPSW. التنزيل بيطابق الحجم والتحقق مع الكاتالوج.",
+      "es": "El catálogo IPSW.me para el modelo del teléfono conectado. Cada compilación muestra lo que el catálogo opina sobre su firma y cuándo se leyó el catálogo: eso no es la respuesta de Apple, que la da Apple TSS al comprobar el IPSW. La descarga comprueba el tamaño y la suma de verificación con el catálogo.",
+      "pt": "O catálogo IPSW.me para o modelo do telefone ligado. Cada compilação mostra o que o catálogo pensa da assinatura e quando o catálogo foi lido: isso não é a resposta da Apple, que é dada pela Apple TSS ao verificar o IPSW. A transferência confere o tamanho e a soma de verificação com o catálogo.",
+      "vi": "Danh mục IPSW.me cho kiểu máy đang kết nối. Mỗi bản dựng ghi điều danh mục nghĩ về chữ ký và thời điểm đọc danh mục: đó không phải câu trả lời của Apple, câu trả lời do Apple TSS đưa ra khi kiểm tra IPSW. Việc tải xuống đối chiếu kích thước và mã kiểm tra với danh mục."
+    },
+    "Каталог: подписывается": {
+      "en": "Catalogue: signed",
+      "zh": "目录：已签名",
+      "ar": "الكاتالوج: موقّعة",
+      "es": "Catálogo: firmada",
+      "pt": "Catálogo: assinada",
+      "vi": "Danh mục: có ký"
+    },
+    "Каталог: не подписывается": {
+      "en": "Catalogue: not signed",
+      "zh": "目录：未签名",
+      "ar": "الكاتالوج: غير موقّعة",
+      "es": "Catálogo: no firmada",
+      "pt": "Catálogo: não assinada",
+      "vi": "Danh mục: không ký"
+    },
+    "Запись режимов остановлена в {time}: окно было не на экране, и проверки не шли. Она возобновится с первой же проверки после возврата на страницу.": {
+      "en": "Mode recording stopped at {time}: the window was off screen, so no checks ran. It resumes with the first check after the page comes back.",
+      "zh": "模式记录已于 {time} 停止：窗口不在屏幕上，检查没有运行。回到该页面后的第一次检查就会恢复。",
+      "ar": "تسجيل الأوضاع وقف الساعة {time}: الشباك كان مش على الشاشة، فمفيش فحوصات اتعملت. هيرجع من أول فحص بعد ما ترجع للصفحة.",
+      "es": "El registro de modos se detuvo a las {time}: la ventana no estaba en pantalla y no se hicieron comprobaciones. Se reanuda con la primera comprobación al volver a la página.",
+      "pt": "O registo de modos parou às {time}: a janela não estava no ecrã e não houve verificações. Retoma na primeira verificação depois de voltar à página.",
+      "vi": "Việc ghi chế độ đã dừng lúc {time}: cửa sổ không ở trên màn hình nên không có lần kiểm tra nào. Nó tiếp tục ở lần kiểm tra đầu tiên khi quay lại trang."
+    },
+    "Выбрана сборка {build}, а файл — сборка {file}. Выберите файл этой сборки или снимите выбор строки.": {
+      "en": "The selected build is {build} and the file is build {file}. Choose the file for this build, or clear the row selection.",
+      "zh": "所选构建为 {build}，而文件是构建 {file}。请选择该构建的文件，或取消行选择。",
+      "ar": "البناء المختار {build} والملف بناء {file}. اختار ملف البناء ده، أو شيل اختيار السطر.",
+      "es": "La compilación seleccionada es {build} y el archivo es la compilación {file}. Elija el archivo de esta compilación o quite la selección de la fila.",
+      "pt": "A compilação selecionada é {build} e o ficheiro é a compilação {file}. Escolha o ficheiro desta compilação ou retire a seleção da linha.",
+      "vi": "Bản dựng đã chọn là {build} còn tệp là bản dựng {file}. Hãy chọn tệp của bản dựng này hoặc bỏ chọn dòng."
+    },
+    "Сборка не выбрана: выберите строку в списке выше.": {
+      "en": "No build selected: choose a row in the list above.",
+      "zh": "未选择构建：请在上方列表中选择一行。",
+      "ar": "لم تُختَر بنية: اختار سطر من القائمة اللي فوق.",
+      "es": "No hay compilación seleccionada: elija una fila de la lista de arriba.",
+      "pt": "Nenhuma compilação selecionada: escolha uma linha na lista acima.",
+      "vi": "Chưa chọn bản dựng: hãy chọn một dòng trong danh sách bên trên."
     }
   }
 }

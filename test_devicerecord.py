@@ -1,0 +1,329 @@
+"""The device record: one local file, keyed by serial, and what it says when a phone comes back.
+
+These tests build their own readings and their own file. Nothing here needs a phone: the record
+is a function of the values the details read produces, and that is what it is given.
+"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import core as c
+import devicerecord as r
+import i18n
+
+READING = {
+    'name': 'iPhone Hamedo', 'product': 'iPhone13,2', 'version': '18.3.1', 'build': '22D72',
+    'serial': 'DNPDD2620F00', 'ecid': '1234567890123456', 'model_number': 'MG6C4',
+    'hardware': 'D53gAP', 'chip_id': '33025', 'board_id': '12', 'region': 'VC/A',
+    'storage_total': '64000000000', 'wifi': '0E:56:C8:C0:03:09', 'bluetooth': '0E:56:C8:C0:03:0A',
+    'imei': '353045112130650', 'imei2': '353045112130651', 'meid': '',
+    'activation': 'Activated', 'locale': 'en_EG', 'timezone': 'Africa/Cairo',
+}
+
+
+class RecordBase(unittest.TestCase):
+    def setUp(self):
+        i18n.set_language('ru')
+        self.tmp = tempfile.TemporaryDirectory()
+        self.file = Path(self.tmp.name) / 'devices.json'
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def read(self, **changes):
+        values = dict(READING)
+        for key, value in changes.items():
+            values[key] = value
+        return values
+
+    def remember(self, when='2026-12-20 10:00', **changes):
+        return r.remember(self.read(**changes), when=when, file_path=self.file)
+
+    def store(self):
+        return json.loads(self.file.read_text(encoding='utf-8'))
+
+
+class TestTheFirstRead(RecordBase):
+    def test_a_serial_with_no_record_is_a_first_read_and_not_a_warning(self):
+        result = self.remember()
+        self.assertEqual(result['state'], 'first')
+        self.assertIn('первое чтение', result['sentence'])
+        self.assertEqual(result['changes'], [])
+        self.assertEqual(result['missing'], [])
+        self.assertEqual(result['reads'], 1)
+        self.assertTrue(self.file.is_file())
+
+    def test_the_first_read_stores_what_it_read_and_when(self):
+        self.remember()
+        record = self.store()['devices']['DNPDD2620F00']
+        self.assertEqual(record['first_seen'], '2026-12-20 10:00')
+        self.assertEqual(record['last_seen'], '2026-12-20 10:00')
+        self.assertEqual(record['reads'], 1)
+        self.assertEqual(record['fields']['serial']['value'], 'DNPDD2620F00')
+        self.assertEqual(record['fields']['serial']['at'], '2026-12-20 10:00')
+        self.assertEqual(record['fields']['serial']['read'], 'ideviceinfo')
+
+    def test_the_derived_name_says_it_came_from_the_table_not_from_the_phone(self):
+        result = self.remember()
+        record = self.store()['devices']['DNPDD2620F00']
+        self.assertEqual(record['fields']['model_name']['read'], 'таблица приложения')
+        self.assertTrue(record['fields']['model_name']['value'])
+        self.assertEqual(result['state'], 'first')
+
+    def test_a_read_without_a_serial_stores_nothing(self):
+        result = self.remember(serial='')
+        self.assertEqual(result['state'], 'no_serial')
+        self.assertEqual(result['serial'], '')
+        self.assertFalse(self.file.exists())
+        self.assertIn('серийный номер', result['sentence'])
+
+
+class TestTheSecondRead(RecordBase):
+    def test_an_unchanged_phone_says_nothing_changed_and_moves_the_agreement(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42')
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual(result['changes'], [])
+        self.assertIn('Ничего не изменилось', result['sentence'])
+        self.assertIn('2026-12-20 10:00', result['sentence'])
+        record = self.store()['devices']['DNPDD2620F00']
+        self.assertEqual(record['last_agreed'], '2026-12-27 15:42')
+        self.assertEqual(record['last_seen'], '2026-12-27 15:42')
+        self.assertEqual(record['reads'], 2)
+
+    def test_a_changed_field_names_the_old_value_its_date_and_the_new_one(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42', model_number='MQ0G2')
+        self.assertEqual(result['state'], 'changed')
+        self.assertEqual(len(result['changes']), 1)
+        change = result['changes'][0]
+        self.assertEqual(change['field'], 'model_number')
+        self.assertEqual(change['old'], 'MG6C4')
+        self.assertEqual(change['new'], 'MQ0G2')
+        self.assertEqual(change['old_at'], '2026-12-20 10:00')
+        self.assertEqual(change['old_read'], 'ideviceinfo')
+        self.assertIn('Номер модели', result['sentence'])
+
+    def test_a_change_does_not_move_the_last_agreement(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-27 15:42', model_number='MQ0G2')
+        record = self.store()['devices']['DNPDD2620F00']
+        self.assertEqual(record['last_agreed'], '2026-12-20 10:00')
+        self.assertEqual(record['fields']['model_number']['value'], 'MQ0G2')
+
+    def test_the_change_is_kept_in_the_trail_with_its_date(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-27 15:42', model_number='MQ0G2')
+        trail = self.store()['devices']['DNPDD2620F00']['history']
+        self.assertEqual(len(trail), 1)
+        self.assertEqual(trail[0]['at'], '2026-12-27 15:42')
+        self.assertEqual(trail[0]['changes'][0]['old'], 'MG6C4')
+        self.assertEqual(trail[0]['changes'][0]['new'], 'MQ0G2')
+
+    def test_several_changes_are_counted_and_listed(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42', product='iPhone18,3',
+                               model_number='MG6C4', storage_total='256000000000')
+        fields = {item['field'] for item in result['changes']}
+        # The name is derived from the identifier, so it moves with it: three rows, two causes.
+        self.assertEqual(fields, {'product', 'model_name', 'storage_total'})
+        self.assertIn('3 из', result['sentence'])
+
+
+class TestWhatIsNotAChange(RecordBase):
+    def test_a_field_the_phone_did_not_answer_is_not_read_this_time_not_a_change(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42', imei='')
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual([item['field'] for item in result['missing']], ['imei'])
+        self.assertIn('Не прочитано в этот раз', ' '.join(result['notes']))
+        self.assertEqual(self.store()['devices']['DNPDD2620F00']['fields']['imei']['value'],
+                         '353045112130650')
+
+    def test_the_same_field_read_again_after_a_gap_is_not_a_change(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-27 15:42', imei='')
+        result = self.remember(when='2026-12-27 16:10')
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual(result['changes'], [])
+        self.assertEqual(result['missing'], [])
+
+    def test_a_field_the_record_never_had_appears_as_new_not_as_a_change(self):
+        self.remember(when='2026-12-20 10:00', meid='')
+        result = self.remember(when='2026-12-27 15:42', meid='35304511213065')
+        self.assertEqual(result['state'], 'same')
+        self.assertEqual([item['field'] for item in result['added']], ['meid'])
+        self.assertIn('Появилось впервые', ' '.join(result['notes']))
+
+    def test_storage_that_moved_by_a_few_megabytes_is_the_same_phone(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42', storage_total='64010000000')
+        self.assertEqual(result['state'], 'same')
+
+    def test_storage_that_really_changed_is_a_change(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42', storage_total='256000000000')
+        self.assertEqual(result['state'], 'changed')
+        self.assertEqual(result['changes'][0]['field'], 'storage_total')
+
+    def test_a_version_change_is_marked_as_normal_and_a_board_change_is_not(self):
+        self.remember(when='2026-12-20 10:00')
+        software = self.remember(when='2026-12-27 15:42', version='19.0', build='23A341')
+        self.assertTrue(all(item['normal'] for item in software['changes']))
+        board = self.remember(when='2026-12-27 16:00', model_number='MQ0G2')
+        self.assertFalse(board['changes'][0]['normal'])
+
+
+class TestWhatItRefusesToSay(RecordBase):
+    def test_there_is_no_score_and_no_verdict(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42', product='iPhone18,3', model_number='MG6C4')
+        self.assertNotIn('score', result)
+        self.assertNotIn('verdict', result)
+        text = ' '.join([result['sentence']] + result['notes'] +
+                        [item.get('cause', '') for item in result['changes']]).casefold()
+        for word in ('восстановлен', 'refurbished', 'подделка', 'оценка', 'балл'):
+            self.assertNotIn(word, text)
+
+    def test_every_change_lists_its_causes_instead_of_choosing_one(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-27 15:42', product='iPhone18,3',
+                               model_number='MG6C4', imei='353045112130999')
+        self.assertEqual(len(result['changes']), 3)
+        for change in result['changes']:
+            self.assertIn('причин', change['cause'])
+            self.assertGreaterEqual(change['cause'].count(';'), 2)
+
+    def test_the_board_check_compares_the_phone_with_the_app_table(self):
+        same = r.checks({'product': 'iPhone13,2', 'hardware': 'D53gAP'})
+        self.assertEqual(same[0]['state'], 'same')
+        other = r.checks({'product': 'iPhone18,3', 'hardware': 'D53gAP'})
+        self.assertEqual(other[0]['state'], 'differs')
+        self.assertIn('V57AP', other[0]['text'])
+        unknown = r.checks({'product': 'iPhone99,9', 'hardware': 'D53gAP'})
+        self.assertEqual(unknown[0]['state'], 'no_row')
+
+    def test_a_row_with_no_board_says_there_is_no_board_to_check(self):
+        with patch.object(r.devicetable, 'by_product', return_value={'product_type': 'iPhone13,2'}):
+            answer = r.checks({'product': 'iPhone13,2', 'hardware': 'D53gAP'})
+        self.assertEqual(answer[0]['state'], 'no_row')
+        self.assertIn('платы', answer[0]['text'])
+
+    def test_a_reading_with_no_board_or_no_model_says_nothing_about_either(self):
+        self.assertEqual(r.checks({'product': 'iPhone13,2', 'hardware': ''}), [])
+        self.assertEqual(r.checks({}), [])
+
+
+class TestTheList(RecordBase):
+    def test_every_device_is_listed_newest_read_first(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI')
+        rows = r.listing(file_path=self.file)
+        self.assertEqual(rows['count'], 2)
+        self.assertEqual([row['serial'] for row in rows['rows']], ['F17ABCDEFGHI', 'DNPDD2620F00'])
+
+    def test_the_search_finds_a_device_by_serial_model_name_or_model_number(self):
+        self.remember(when='2026-12-20 10:00')
+        for query in ('DNPDD', 'dnpdd', 'iPhone 12', 'MG6C4', '353045112130650'):
+            found = r.listing(file_path=self.file, query=query)
+            self.assertEqual(found['count'], 1, query)
+            self.assertEqual(found['rows'][0]['serial'], 'DNPDD2620F00')
+
+    def test_a_search_that_matches_nothing_answers_with_nothing(self):
+        self.remember(when='2026-12-20 10:00')
+        found = r.listing(file_path=self.file, query='iPhone 17')
+        self.assertEqual(found['count'], 0)
+        self.assertEqual(found['total'], 1)
+
+    def test_an_empty_record_is_an_empty_list_and_not_an_error(self):
+        found = r.listing(file_path=self.file)
+        self.assertEqual(found, {'rows': [], 'count': 0, 'query': '', 'total': 0,
+                                 'path': str(self.file)})
+
+
+class TestForgetting(RecordBase):
+    def test_one_device_can_be_removed_and_the_rest_stays(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI')
+        result = r.forget('DNPDD2620F00', file_path=self.file)
+        self.assertTrue(result['removed'])
+        self.assertEqual(result['total'], 1)
+        self.assertEqual([row['serial'] for row in r.listing(file_path=self.file)['rows']],
+                         ['F17ABCDEFGHI'])
+
+    def test_removing_a_device_that_is_not_there_says_so(self):
+        self.remember(when='2026-12-20 10:00')
+        result = r.forget('NOPE', file_path=self.file)
+        self.assertFalse(result['removed'])
+
+    def test_clearing_removes_the_file_and_counts_what_was_in_it(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-27 15:42', serial='F17ABCDEFGHI')
+        result = r.clear(file_path=self.file)
+        self.assertEqual(result['count'], 2)
+        self.assertFalse(self.file.exists())
+
+    def test_clearing_works_even_when_the_file_cannot_be_parsed(self):
+        self.file.write_text('{not json', encoding='utf-8')
+        result = r.clear(file_path=self.file)
+        self.assertIsNone(result['count'])
+        self.assertFalse(self.file.exists())
+
+
+class TestTheFile(RecordBase):
+    def test_the_record_lives_in_the_app_data_folder_by_default(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c, 'DATA', Path(tmp)):
+            self.assertEqual(r.path(), Path(tmp) / 'devices.json')
+            result = r.remember(dict(READING), when='2026-12-20 10:00')
+            self.assertTrue((Path(tmp) / 'devices.json').is_file())
+            self.assertEqual(result['path'], str(Path(tmp) / 'devices.json'))
+
+    def test_a_file_that_cannot_be_parsed_is_refused_and_left_alone(self):
+        self.file.write_text('{not json', encoding='utf-8')
+        with self.assertRaises(r.RecordError):
+            r.remember(dict(READING), when='2026-12-20 10:00', file_path=self.file)
+        self.assertEqual(self.file.read_text(encoding='utf-8'), '{not json')
+
+    def test_a_file_with_the_wrong_shape_is_refused_too(self):
+        self.file.write_text('{"devices": []}', encoding='utf-8')
+        with self.assertRaises(r.RecordError):
+            r.load(self.file)
+
+    def test_saving_leaves_no_temporary_file_behind(self):
+        self.remember(when='2026-12-20 10:00')
+        leftovers = [item.name for item in self.file.parent.iterdir() if item.name != 'devices.json']
+        self.assertEqual(leftovers, [])
+
+    def test_a_hand_edited_entry_does_not_stop_a_read(self):
+        self.file.write_text(json.dumps({'version': 1, 'devices': {
+            'DNPDD2620F00': {'serial': 'DNPDD2620F00', 'fields': 'not-a-map', 'reads': 4}}}),
+            encoding='utf-8')
+        result = self.remember(when='2026-12-27 15:42')
+        self.assertEqual(result['state'], 'first')
+        self.assertEqual(result['reads'], 5)
+
+    def test_an_entry_that_is_not_a_record_is_skipped_by_the_list(self):
+        self.file.write_text(json.dumps({'version': 1, 'devices': {'X': 'nope'}}), encoding='utf-8')
+        self.assertEqual(r.listing(file_path=self.file)['count'], 0)
+
+    def test_nothing_here_leaves_the_computer(self):
+        source = (c.BASE / 'devicerecord.py').read_text(encoding='utf-8')
+        for name in ('urllib', 'socket', 'http', 'requests', 'telemetry', 'upload'):
+            self.assertNotIn('import ' + name, source, name)
+        self.assertNotIn('open(', source.replace('json.loads(', ''))
+
+
+class TestTheTrailIsBounded(RecordBase):
+    def test_the_trail_keeps_the_last_twenty_changes_only(self):
+        self.remember(when='2026-12-01 10:00')
+        for day in range(1, 26):
+            self.remember(when='2026-12-%02d 10:00' % day, model_number='MQ0G%d' % day)
+        trail = self.store()['devices']['DNPDD2620F00']['history']
+        self.assertEqual(len(trail), r.HISTORY)
+        self.assertEqual(trail[-1]['at'], '2026-12-25 10:00')
+
+
+if __name__ == '__main__':
+    unittest.main()

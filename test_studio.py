@@ -91,6 +91,115 @@ class TestStudio(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 
+class TestRestoreLog(unittest.TestCase):
+    """The log the program writes is read by itself, and every state it can be in reads as itself.
+
+    The failure this guards against is a reading nobody computed looking like a clean one: a
+    restore that wrote no log, an empty log, a log cut mid-write and a log left from an earlier
+    run each have to be their own answer.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        patcher = patch.object(c, 'DATA', Path(self.tmp.name))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _run(self, write=None):
+        studio = Studio()
+        run = c.DATA / 'sessions' / '20261227-160000'
+        run.mkdir(parents=True, exist_ok=True)
+        log = run / 'restore.log'
+        if write is not None:
+            write(log)
+
+        class Proc:
+            returncode = 0
+
+            def poll(self):
+                return 0
+
+        studio._run_restore(Mock(), launcher=lambda plan: (Proc(), log))
+        return studio
+
+    def _leftover(self):
+        run = c.DATA / 'sessions' / '20261226-140300'
+        run.mkdir(parents=True, exist_ok=True)
+        log = run / 'restore.log'
+        log.write_text('Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed)\n', encoding='utf-8')
+        return log
+
+    def test_a_finished_restore_is_read_without_pasting_anything(self):
+        studio = self._run(lambda log: log.write_text(
+            'Checkpoint FAILURE id: 0x6A6 result=100: [0]D(failed)\n', encoding='utf-8'))
+        record = studio.state()['run_log']
+        self.assertEqual(record['state'], 'done')
+        self.assertEqual(record['walk']['stopped']['code'], '0x06A6')
+        self.assertFalse(record['partial'])
+
+    def test_a_restore_that_wrote_no_log_says_so(self):
+        record = self._run().state()['run_log']
+        self.assertEqual(record['state'], 'missing')
+        self.assertIsNone(record['walk'])
+
+    def test_an_empty_log_is_not_a_clean_result(self):
+        record = self._run(lambda log: log.write_bytes(b'')).state()['run_log']
+        self.assertEqual(record['state'], 'empty')
+        self.assertIsNone(record['walk'])
+
+    def test_a_log_cut_mid_write_says_it_was_cut(self):
+        record = self._run(lambda log: log.write_text(
+            'Checkpoint started id: 0x06B4 (await_system_image_invert_retry)',
+            encoding='utf-8')).state()['run_log']
+        self.assertEqual(record['state'], 'done')
+        self.assertTrue(record['partial'])
+        self.assertEqual(record['walk']['stopped']['code'], '0x06B4')
+
+    def test_a_restore_that_never_started_does_not_borrow_the_old_log(self):
+        self._leftover()
+        studio = Studio()
+        self.assertEqual(studio.state()['run_log']['state'], 'earlier')
+
+        def refuse(plan):
+            raise ValueError('no phone')
+
+        with self.assertRaises(ValueError):
+            studio._run_restore(Mock(), launcher=refuse)
+        record = studio.state()['run_log']
+        self.assertEqual(record['state'], 'missing')
+        self.assertIsNone(record['walk'])
+
+    def test_a_leftover_log_is_named_as_an_earlier_run_until_it_is_read(self):
+        self._leftover()
+        studio = Studio()
+        record = studio.state()['run_log']
+        self.assertEqual(record['state'], 'earlier')
+        self.assertIsNone(record['walk'])
+        read = studio.read_run_log()
+        self.assertTrue(read['ok'])
+        self.assertEqual(read['run_log']['state'], 'done')
+        self.assertTrue(read['run_log']['earlier'])
+        self.assertEqual(read['run_log']['walk']['stopped']['code'], '0x06A6')
+
+    def test_the_page_can_pick_a_log_file_without_touching_the_plan(self):
+        studio = Studio()
+        plan = Mock()
+        studio._plan = plan
+        path = Path(self.tmp.name) / 'picked.log'
+        path.write_text("ERROR: device didn't accept BasebandData\n", encoding='utf-8')
+        with patch.object(studio, '_dialog', return_value=str(path)):
+            answer = studio.browse('logfile')
+        self.assertTrue(answer['ok'])
+        self.assertEqual(answer['walk']['baseband'][0]['kind'], 'rejected')
+        self.assertIs(studio._plan, plan)
+
+    def test_the_page_reads_no_restore_log_before_one_exists(self):
+        studio = Studio()
+        self.assertEqual(studio.state()['run_log'], {'state': 'none'})
+        self.assertFalse(studio.read_run_log()['ok'])
+
+
 class TestTheBridgeMethodsThePageCalls(unittest.TestCase):
     """Every method the page calls has to be callable on the instance it is given.
 

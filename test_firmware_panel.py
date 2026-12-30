@@ -68,8 +68,8 @@ class TheFirmwarePanelIsAResult(unittest.TestCase):
         self.assertIn('27.3.1', text)
         self.assertIn('24C101', text)
         self.assertIn('11.6 GB', text)
-        self.assertIn('Signed by Apple', text)
-        self.assertIn('Not signed by Apple', text)
+        self.assertIn('Catalogue: signed', text)
+        self.assertIn('Catalogue: not signed', text)
 
     def test_each_build_carries_its_own_state(self):
         self.draw({'catalog': ROWS})
@@ -114,9 +114,9 @@ class TheFirmwarePanelIsAResult(unittest.TestCase):
     def test_the_arabic_panel_is_arabic(self):
         panel = self.draw({'catalog': ROWS}, 'ar')
         text = panel.inner_text()
-        self.assertIn('موقّعة من Apple', text)
-        self.assertIn('غير موقّعة من Apple', text)
-        self.assertIn('البنى المتاحة للآيفون الموصول', text)
+        self.assertIn('الكاتالوج: موقّعة', text)
+        self.assertIn('الكاتالوج: غير موقّعة', text)
+        self.assertIn('البنيات المتاحة لآيفون الموصول', text)
         self.assertNotIn('{', text)
         # The build and the size stay Latin, and they stay in one piece inside an RTL line.
         self.assertIn('24C101', text)
