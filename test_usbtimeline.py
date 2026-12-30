@@ -422,15 +422,25 @@ class NormalModeIdentity(unittest.TestCase):
                                    'identity': {'cpid': '33025', 'ecid': '2594561234567890'}})
         self.assertEqual(fields['mode'], 'booted')
         self.assertEqual(fields['mode_state'], u.READ)
-        self.assertEqual(fields['cpid'], '0x8101')
+        self.assertEqual(fields['cpid'], '33025')
         self.assertEqual(fields['ecid'], '2594561234567890')
 
-    def test_the_ecid_keeps_the_form_its_own_reader_printed(self):
-        """Lockdown answers decimal and the bootloader prints hex; neither is rewritten."""
+    def test_the_value_as_read_is_kept_and_the_hex_is_a_display_form(self):
+        """Lockdown answers decimal: the data keeps that, and the page is given the hex."""
         fields = u.reading_fields({'mode': 'booted', 'output': '',
                                    'identity': {'cpid': '33025', 'ecid': '2594561234567890'}})
         self.assertNotIn('0x', fields['ecid'])
         self.assertRegex(fields['ecid'], r'^\d+$')
+        self.assertEqual(u.ecid_text(fields['ecid']), '0x000937BD5CBC02D2')
+        self.assertEqual(u.chip_id_text(fields['cpid']), '0x8101')
+
+    def test_both_readers_land_on_one_form_for_the_same_number(self):
+        decimal = str(0x000E51441A40001E)
+        self.assertEqual(u.ecid_text(decimal), '0x000E51441A40001E')
+        self.assertEqual(u.ecid_text('0x000E51441A40001E'), '0x000E51441A40001E')
+        self.assertEqual(u.ecid_text('000E51441A40001E'), '0x000E51441A40001E')
+        self.assertEqual(u.ecid_text(''), '')
+        self.assertEqual(u.ecid_text('n/a'), 'n/a')
 
     def test_a_chip_id_that_is_already_hex_is_left_alone(self):
         self.assertEqual(u.chip_id_text('0x8015'), '0x8015')
@@ -453,9 +463,29 @@ class NormalModeIdentity(unittest.TestCase):
                               at=at(0))
         row = timeline.snapshot()[-1]
         self.assertEqual(row['mode'], 'booted')
-        self.assertEqual(row['cpid'], '0x8101')
+        self.assertEqual(row['cpid'], '33025')
         self.assertEqual(row['ecid'], '2594561234567890')
+        self.assertEqual(row['cpid_hex'], '0x8101')
+        self.assertEqual(row['ecid_hex'], '0x000937BD5CBC02D2')
         self.assertEqual(row['ids_state'], u.READ)
+
+    def test_a_recovery_row_and_a_normal_row_print_the_same_ecid_the_same_way(self):
+        """The two readers answer in different forms; the timeline shows one, and keeps both."""
+        number = 0x000E51441A40001E
+        timeline = u.Timeline()
+        timeline.start()
+        timeline.note_reading({'mode': 'recovery', 'pwnd': '',
+                               'output': 'MODE: Recovery\r\nECID: 0x%016X\r\nCPID: 0x8015\r\n'
+                                         % number}, at=at(0))
+        timeline.connect(at=at(100))
+        timeline.note_reading({'mode': 'booted', 'output': '',
+                               'identity': {'cpid': '33025', 'ecid': str(number)}}, at=at(200))
+        modes = [row for row in timeline.snapshot() if row['kind'] == 'mode']
+        recovery, normal = modes[0], modes[1]
+        self.assertEqual(recovery['ecid_hex'], normal['ecid_hex'])
+        self.assertEqual(normal['ecid_hex'], '0x000E51441A40001E')
+        self.assertEqual(normal['ecid'], str(number), 'the decimal the phone answered is lost')
+        self.assertEqual(recovery['ecid'], '0x000E51441A40001E', 'the hex irecovery printed is lost')
 
     def test_a_normal_event_never_borrows_the_identifiers_of_the_event_before_it(self):
         timeline = u.Timeline()

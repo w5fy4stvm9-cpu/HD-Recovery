@@ -23,10 +23,15 @@ import core as c
 import extensions as x
 import usbtimeline as u
 
-DFU = {'mode': 'dfu', 'pwnd': '',
-       'output': ('CPID: 0x8015\r\nCPRV: 0x11\r\nBDID: 0x0C\r\nECID: 0x0016691126F0802E\r\n'
-                  'IBFL: 0x3C\r\nSRTG: [iBoot-6723.0.0]\r\nPRODUCT: iPhone13,2\r\n'
-                  'MODEL: d53gAP\r\nSRNM: [CPID:8015 ECID:0016691126F0802E]\r\nMODE: DFU\r\n')}
+# One chip, written the way each reader writes it: the bootloader prints hex, lockdown answers
+# the same number in decimal. The panel shows one form for both rows.
+NUMBER = 0x000E51441A40001E
+
+RECOVERY = {'mode': 'recovery', 'pwnd': '',
+            'output': ('CPID: 0x8015\r\nCPRV: 0x11\r\nBDID: 0x0C\r\nECID: 0x%016X\r\n'
+                       'IBFL: 0x3C\r\nSRTG: [iBoot-6723.0.0]\r\nPRODUCT: iPhone13,2\r\n'
+                       'MODEL: d53gAP\r\nSRNM: [CPID:8015 ECID:%016X]\r\n'
+                       'MODE: Recovery\r\n') % (NUMBER, NUMBER)}
 
 UDID = '00008101-000A1B2C3D4E5F6'
 
@@ -38,14 +43,14 @@ ProductVersion: 17.1
 BuildVersion: 21B74
 SerialNumber: F17ABCD12345
 UniqueDeviceID: %s
-UniqueChipID: 2594561234567890
-ChipID: 33025
+UniqueChipID: %s
+ChipID: 32789
 HardwareModel: D53gAP
 HardwarePlatform: t8030
 DeviceName: iPhone
 DeviceClass: iPhone
 CPUArchitecture: arm64e
-""" % UDID
+""" % (UDID, NUMBER)
 
 
 def fake_command(args, env=None, timeout=60):
@@ -88,7 +93,7 @@ def run(studio):
                               read_ms=int(round((time.monotonic() - started) * 1000)))
 
     timeline.connect(pid='0x1281')
-    read(DFU)
+    read(RECOVERY)
     time.sleep(2.05)
     timeline.disconnect()
 

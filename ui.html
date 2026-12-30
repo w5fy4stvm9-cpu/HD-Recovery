@@ -1833,11 +1833,14 @@ function modeHistoryRender(s){
   }
 }
 function utWord(k){const n=document.querySelector('[data-ut-text] [data-k="'+k+'"]');return n?T(n.textContent.trim()):k}
-function utPair(label,value){
+/* One form on every row: the page prints the hex the app shows everywhere, and keeps the value
+   the reader actually gave in the tooltip, where a decimal ECID can still be read. */
+function utPair(label,value,raw){
   const pair=document.createElement('span');pair.className='ut-id';
   const k=document.createElement('span');k.className='ut-k';k.dir='ltr';k.textContent=label;
   const v=document.createElement('span');v.className=value?'ut-v':'ut-v ut-missing';v.dir='auto';
   v.textContent=value||utWord('ids');
+  if(raw&&raw!==value)pair.title=label+': '+raw;
   pair.append(k,v);return pair;
 }
 /* The USB timeline. Every row prints the time the event carries, which is the moment the event
@@ -1882,7 +1885,8 @@ function renderUsbTimeline(u){
          printing it on every row would be a number the technician learns to skip. */
       if(row.mode_state==='read'&&row.read_ms>500){const ms=document.createElement('span');ms.className='ut-read';ms.dir='ltr';ms.textContent='· '+row.read_ms+' ms';li.append(ms)}
       const ids=document.createElement('span');ids.className='ut-ids';
-      ids.append(utPair('CPID',row.cpid),utPair('ECID',row.ecid));
+      ids.append(utPair('CPID',row.cpid_hex||row.cpid,row.cpid),
+                 utPair('ECID',row.ecid_hex||row.ecid,row.ecid));
       li.append(ids);
     }else if(row.kind==='connect'){
       const mode=document.createElement('span');mode.className='ut-mode ut-none';mode.textContent=utWord('notread');li.append(mode);

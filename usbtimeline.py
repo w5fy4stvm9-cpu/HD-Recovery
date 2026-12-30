@@ -59,9 +59,13 @@ VID_PID = re.compile(r'VID_([0-9A-Fa-f]{4})&PID_([0-9A-Fa-f]{4})', re.I)
 # A chip id that lockdown printed as a decimal number, and nothing else: an error sentence or
 # a value already in another form is not a number this module may rewrite.
 CHIP_ID = re.compile(r'\d{1,10}')
+# A chip id or an ECID printed as bare hex, with no 0x in front: letters in it settle that it
+# is not a decimal number, which is the only case where guessing the base is safe.
+BARE_HEX = re.compile(r'[0-9A-Fa-f]{9,16}')
 
 FIELD_KEYS = ('seq', 'at', 'kind', 'source', 'mode', 'mode_word', 'mode_state', 'cpid',
-              'ecid', 'ids_state', 'serial', 'pid', 'pwnd', 'held_ms', 'after_ms', 'read_ms')
+              'ecid', 'cpid_hex', 'ecid_hex', 'ids_state', 'serial', 'pid', 'pwnd',
+              'held_ms', 'after_ms', 'read_ms')
 
 KIND_KEYS = {'connect': 'Устройство подключилось', 'mode': 'Режим сменился',
              'disconnect': 'Устройство отключилось'}
@@ -78,6 +82,26 @@ def usb_ids(path):
     if not found:
         return '', ''
     return '0x' + found.group(1).upper(), '0x' + found.group(2).upper()
+
+
+def ecid_text(value):
+    """The ECID in the one form the app shows everywhere: sixteen hex digits, 0x in front.
+
+    The readers do not agree on a form - lockdown answers UniqueChipID in decimal, the bootloader
+    prints hex - and the technician compares this number across screens, so the display is
+    normalised here and only here. What each reader answered stays on the event beside it: the
+    two forms of this number do not always agree bit for bit, and the record keeps both.
+    """
+    text = str(value or '').strip()
+    if not text:
+        return ''
+    try:
+        return '0x%016X' % int(text, 0)
+    except ValueError:
+        pass
+    if BARE_HEX.fullmatch(text):
+        return '0x%016X' % int(text, 16)
+    return text
 
 
 def chip_id_text(value):
@@ -129,7 +153,7 @@ def reading_fields(reading):
         out['mode'] = mode
         identity = reading.get('identity') or {}
         if mode == 'booted' and isinstance(identity, dict):
-            out['cpid'] = chip_id_text(identity.get('cpid'))
+            out['cpid'] = str(identity.get('cpid') or '')
             out['ecid'] = str(identity.get('ecid') or '')
     if out['mode']:
         out['mode_state'] = READ
@@ -294,6 +318,10 @@ class Timeline:
                              mode_word=str(word or '') if named else '',
                              mode_state=state, cpid=str(cpid or '') if named else '',
                              ecid=str(ecid or '') if named else '',
+                             # The two forms the page prints, beside the values as they were
+                             # read: one form on every row, both readers' own values kept.
+                             cpid_hex=chip_id_text(cpid) if named else '',
+                             ecid_hex=ecid_text(ecid) if named else '',
                              serial=str(serial or '') if named else '',
                              pwnd=str(pwnd or '') if named else '',
                              ids_state=READ if (named and (cpid or ecid)) else NOT_READ,
@@ -633,8 +661,10 @@ def text(events, t=None, when=None):
                 parts.append('%s ms' % event['read_ms'])
         elif event.get('mode_state') == NOT_READ:
             parts.append(say('Режим не прочитан'))
-        parts.append('CPID ' + (str(event['cpid']) if event.get('cpid') else say('не прочитано')))
-        parts.append('ECID ' + (str(event['ecid']) if event.get('ecid') else say('не прочитано')))
+        parts.append('CPID ' + (str(event.get('cpid_hex') or event.get('cpid') or '')
+                                or say('не прочитано')))
+        parts.append('ECID ' + (str(event.get('ecid_hex') or event.get('ecid') or '')
+                                or say('не прочитано')))
         if event.get('held_ms') is not None:
             parts.append(say('был на шине {s} с', s='%.1f' % (int(event['held_ms']) / 1000.0)))
         lines.append('  '.join(part for part in parts if part))
