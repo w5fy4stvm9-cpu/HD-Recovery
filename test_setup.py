@@ -10,17 +10,28 @@ import json, tempfile, time, unittest
 from pathlib import Path
 from unittest.mock import patch
 import core as c
+import extensions as x
 import app as A
 
 VERSION_LINE = 'idevicerestore 1.0.0-276-g60192e9-dirty (libirecovery 1.4.0-10-gd767ca5)'
 
 
-def make_engine(root, extra=('irecovery', 'idevice_id')):
-    """A folder shaped like the payload: the two files check_engine insists on."""
+def make_engine(root, extra=None):
+    """A folder shaped like the payload: every required tool the manifest names.
+
+    The list comes from `engine/payload.txt` rather than from a hand-written pair, because a
+    hand-written list is exactly how a fixture stops describing the payload it claims to
+    describe: adding idevicepair to the manifest left this folder one tool short, and the app
+    then did the right thing - it treated the engine as incomplete - while the test called that
+    a second spawn.
+    """
     bin_ = Path(root) / 'deps/bin'
     bin_.mkdir(parents=True, exist_ok=True)
     (bin_ / 'idevicerestore.exe').write_bytes(c.MARKER + b'MZ')
-    for name in extra:
+    names = extra if extra is not None else tuple(
+        name for name, required in c.engine_tools()
+        if required and name != 'idevicerestore')
+    for name in names:
         (bin_ / f'{name}.exe').write_bytes(b'MZ')
     return Path(root)
 
@@ -33,6 +44,13 @@ class SetupBase(unittest.TestCase):
         self.msys = Path(self.tmp.name) / 'msys'
         (self.msys / 'home').mkdir(parents=True)
         self.patchers = [patch.object(c, 'DATA', self.data), patch.object(c, 'MSYS', self.msys)]
+        # No test in this file may reach the network. The payload refresh is part of `_setup`,
+        # so leaving it live made these tests describe whatever archive the release happened to
+        # serve that day: once the published payload was older than the manifest in this tree,
+        # the second press refreshed again and a test about a second press failed for a reason
+        # that had nothing to do with the second press.
+        self.patchers.append(patch.object(x, 'verified_latest_sums',
+                                          side_effect=OSError('no network in this test')))
         for patcher in self.patchers:
             patcher.start()
         self.spawns = []
