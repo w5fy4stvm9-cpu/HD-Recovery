@@ -1,3 +1,24 @@
+## Unreleased
+
+- New: the USB and mode timeline on the Device page. It writes down the moment a device
+  enumerated, the mode the same reader the device card uses named for it, and the moment it
+  went away, so a phone that sits in DFU for two seconds and drops leaves a record with
+  millisecond stamps instead of nothing at all.
+- The arrival and removal times come from the operating system's own device notification,
+  taken at the top of the window procedure before the message is unpacked. Where Windows does
+  not give that notification, the app's own probe stamps the events and the panel says so on
+  its face: a time taken by a check that runs every few seconds is not the moment the bus
+  moved.
+- A row says what that event read and nothing else. A connection has no mode yet and says the
+  mode was not read; a reading that came back without CPID or ECID says so on its own row and
+  never repeats the row above it; a disconnection carries how long the device had been there.
+  Nothing on the panel says why a device dropped, because nothing in it can know that.
+- The list is written on the thread that observed the event, so a page that is drawing cannot
+  delay one or lose one, and it repaints only when the revision moves, which keeps a live list
+  from jumping while it is being read.
+- The timeline exports as a text file with the clock its times were taken on, one line per
+  event.
+
 ## 1.25.0 - December 30, 2026
 
 - New: the iBoot environment panel. It asks the phone for the whole environment the bootloader

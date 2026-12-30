@@ -15,7 +15,7 @@ Thirty buttons, no groups, one scroll. The order below is the order they appeare
 | # | Page | What it does | State |
 | --- | --- | --- | --- |
 | 1 | Overview (`dashboard`) | device card, the five recovery steps, log analysis, IPSW, the calculation, the restore buttons | working |
-| 2 | Device (`device`) | USB, mode, model, the facts the phone reports, a quick details panel and a quick diagnostics panel | working |
+| 2 | Device (`device`) | USB, mode, model, the facts the phone reports, the USB and mode timeline, a quick details panel and a quick diagnostics panel | working |
 | 3 | Device details (`devicefull`) | the full field table, the pre-intake check, the IMEI registration card | working |
 | 4 | NAND (`nand`) | part number → capacity, the package table, the chip table by model | working; its "Read from the phone" button is dead (see below) |
 | 5 | Firmware (`firmware`) | choose an IPSW, find it on the PC, download the build the log names, preflight, the build list | working |

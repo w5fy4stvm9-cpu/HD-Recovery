@@ -934,6 +934,34 @@ html[data-theme=light] .pr-rows .pr-action{color:#0b6f52}
 .mh-list li{white-space:normal}
 .mh-list time{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:.75;margin-inline-end:8px}
 .mh-list .mh-pwnd{opacity:.85;unicode-bidi:isolate}
+/* The USB timeline: one row per event, the time in a fixed-width column so a list of them
+   reads as a column of times, and every identifier isolated so the bidi algorithm cannot
+   reorder a CPID against the Arabic around it. */
+.ut-wrap{max-height:280px;overflow:auto;margin-top:10px;border-top:1px solid rgba(127,127,127,.28);padding-top:6px}
+.ut-list{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.55}
+.ut-list li{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:baseline;padding:5px 2px;border-bottom:1px solid rgba(127,127,127,.12)}
+.ut-list li:last-child{border-bottom:0}
+.ut-time{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#aec4de;flex:0 0 auto;unicode-bidi:isolate;letter-spacing:.2px}
+.ut-kind{font-weight:650}
+.ut-list li[data-kind=connect] .ut-kind{color:var(--green)}
+.ut-list li[data-kind=disconnect] .ut-kind{color:var(--amber)}
+.ut-mode{font-weight:650}
+.ut-pid,.ut-ids,.ut-read,.ut-held{unicode-bidi:isolate;color:var(--muted)}
+/* A label and its value are two boxes, not one string: in an Arabic row the label stays on the
+   right and the value on its left, which is the way the rest of the page prints a reading.
+   One string with a Latin label in front of an Arabic word puts the two in the wrong order. */
+.ut-ids{display:inline-flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+.ut-id{display:inline-flex;gap:5px;align-items:baseline;unicode-bidi:isolate}
+.ut-k{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;color:#8fa2b8}
+.ut-v{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;unicode-bidi:isolate}
+html[data-theme=light] .ut-k{color:#5d7d97}
+/* The words for an identifier that was not read are a sentence, not a value: they keep the
+   page's own font and sit quieter than a CPID that is really there. */
+.ut-v.ut-missing{font-family:inherit;font-size:12px;font-style:italic;color:#8fa2b8}
+.ut-none{font-weight:400;font-style:italic;color:#8fa2b8}
+html[data-theme=light] .ut-none{color:#5d7d97}
+.ut-held{font-variant-numeric:tabular-nums}
+html[data-theme=light] .ut-time{color:#3b5b73}
 html[data-theme=light] .watch-line{color:#3b5b73}
 html[data-theme=light] .verdict-group{color:#4a6c88}
 html[data-theme=light] .nand-row[data-tone=idle]{border-color:rgba(56,85,111,.18);background:rgba(255,255,255,.66)}
@@ -1191,7 +1219,7 @@ html[data-theme=light] [data-egypt-set][data-on="1"]{background:rgba(70,187,236,
 <div class="pair"><div class="card"><h2><span class="icon" data-icon="file"></span>Анализ журналов</h2><div class="data-label">Apple / iTunes / 3uTools</div><div class="row"><div class="file" data-path="log" data-key="Не выбран">Не выбран</div><button data-browse="log">…</button></div><div class="row" style="margin-top:9px"><button data-action="logs" data-go="logs">Найти логи</button><button data-action="analyse">Анализ</button></div><div class="row" style="margin-top:9px"><button data-flash-check>Применим ли ремонт хранилища?</button></div><p class="small" data-flash-result hidden></p><div class="row" style="margin-top:9px"><button class="primary" data-flash-fix>Исправить запись</button></div><div class="metric" style="display:block"><div data-val="issue" style="font-weight:650" data-key="Нет журнала">Нет журнала</div><div class="small" data-val="reason" data-key="Нужен журнал последнего сбоя">Нужен журнал последнего сбоя</div></div><div class="row" style="margin-top:9px"><button class="ghost" data-open="logs">Вставить журнал вместо файла</button></div></div><div class="card"><h2><span class="icon" data-icon="box"></span>Прошивка / Cryptex</h2><div class="row"><div class="file" data-path="ipsw" data-key="Не выбрана">Не выбрана</div><button data-browse="ipsw">…</button></div><div class="row" style="margin-top:9px"><button data-action="find_ipsw">Найти IPSW</button><button data-action="download">Скачать</button></div><div class="metric"><div><div class="small">Расчёт, МиБ</div><strong data-val="cryptex">—</strong></div><div class="small wrap" data-val="formula" data-key="По полному журналу">По полному журналу</div></div></div></div>
 <div class="actions"><button class="primary" data-action="auto">✧ Автоматическая диагностика</button><button data-action="check">Проверить и рассчитать</button></div><div class="card"><h2><span class="icon" data-icon="rotate"></span>Запуск обновления</h2><div class="row" style="margin-top:12px"><button class="primary danger" data-restore disabled>Начать восстановление</button><span class="small" data-val="result" data-key="Требуется диагностика">Требуется диагностика</span></div></div><div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0"><span class="icon" data-icon="terminal"></span>Журнал / LIVE</h2><button class="ghost" data-reports>Отчёты</button></div><div class="log" data-console style="margin-top:10px"></div></div></div>
 <div class="right"><div class="card phone-card"><div class="phone-area"><div class="ring"></div><div class="avatar-pct" aria-live="off"></div><div class="phone"><svg viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="22" rx="2"/><path d="M4 33h40M24 37v8m-4-4 4-4 4 4"/></svg><span>RECOVERY</span></div></div><h3 data-val="device" data-key="Не подключено">Не подключено</h3><span class="pill conn" data-conn-pill data-kind="usb" hidden><svg class="connicon usbicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6v13" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="12" cy="3.4" r="2.1" fill="currentColor"/><path d="M12 11.4l-3.6-2.6M12 14.4l3.6-2.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><rect x="6.6" y="7.4" width="3" height="3" rx=".7" fill="currentColor"/><rect x="14.4" y="10.4" width="3" height="3" rx=".7" fill="currentColor"/></svg><svg class="connicon comicon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="9" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="9" cy="10.6" r="1.1"/><circle cx="12" cy="10.6" r="1.1"/><circle cx="15" cy="10.6" r="1.1"/><circle cx="10.5" cy="13.6" r="1.1"/><circle cx="13.5" cy="13.6" r="1.1"/></g></svg><span data-val="usb">USB</span></span></div><div class="card"><h2><span class="icon" data-icon="activity"></span>Live Diagnostics</h2><div class="diag">USB <b data-val="usb">—</b></div><div class="diag">Сборка <b data-val="build">—</b></div><div class="diag">Cryptex <b data-val="cryptex">—</b></div><div class="diag">Движок <b data-val="engine">—</b></div><div class="diag">IPSW <b data-val="firmware">—</b></div><div class="diag"><span data-val="signing-label" data-key="Подпись">Подпись</span> <b data-val="signing">—</b></div><div class="diag"><span data-val="scope-label" data-key="Область работы">Область работы</span> <b data-val="scope">—</b></div></div><div class="card"><h2><span class="icon" data-icon="shield"></span>Защита данных</h2><p class="notice" style="margin:0">Без автоматического стирания, без DFU и без автоповторов. </p><div class="progress"><span></span></div><p class="small" data-val="stage" data-key="Готово">Готово</p></div></div></div></section>
-<section class="page" data-view="device" hidden><div class="grid"><div class="left"><div class="card big"><div class="row" data-charge-strip style="justify-content:flex-end;gap:8px;margin-bottom:8px" hidden><span class="pill" data-charge-pill>—</span></div><h2>Сведения</h2><div class="device-row"><div class="phone-cell"><div class="phone-art" data-phone-art></div><div class="phone-state" data-phone-label dir="ltr"></div></div><div><div class="device-title" data-val="device" data-key="Не подключено">Не подключено</div><div class="small" data-val="model">—</div><div class="small" data-val="board">—</div></div></div><div class="row" style="margin-top:12px"><button data-utility="restart">Перезагрузить iPhone</button><button data-action="detect">Проверить подключение</button></div><p class="notice" data-stale-line hidden></p><div class="device-facts" data-identity-rows style="margin-top:14px"></div><div class="row" style="margin-top:12px"><button class="primary" data-open-details>Сведения об устройстве</button><button class="primary" data-open-diag>Диагностика устройства</button></div></div><div class="card big" data-details-panel hidden><h2>Сведения об устройстве</h2><div data-details-body></div></div><div class="card big" data-diag-panel hidden><h2>Диагностика устройства</h2><p class="notice" data-diag-intro>Здесь то, что телефон сообщает о себе сам.</p><div class="row"><button class="primary" data-diag-start>Начать диагностику</button></div><div data-diag-run hidden><div class="power-row" style="margin-top:12px"><div class="mini-ring" data-diag-ring><div><span data-diag-pct>0%</span><small></small></div></div><div class="power-lines"><div class="small" data-diag-line></div></div></div><div class="row" data-diag-chips style="flex-wrap:wrap;margin-top:10px"></div></div><div data-diag-results style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button data-ioreg-dump>Сохранить журнал IORegistry (для разбора)</button></div><p class="small" data-ioreg-state hidden></p><p class="small" data-diag-note hidden>Результаты справочные: они основаны на том, что сообщает телефон, и не являются заключением.</p></div></div><div class="right"><div data-power-cards hidden></div><div class="card"><h2>Проверки устройства</h2><div class="small" data-check-summary>—</div><div data-check-rows style="margin-top:8px"></div></div><div class="card"><h2>Журналы сбоев</h2><div class="small" data-crash-logs>—</div></div></div></div><div class="card big"><h2>Инструменты устройства</h2><p class="notice">Подключите один iPhone. В Normal требуется разблокировка и доверие компьютеру.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="device_info">Информация и аккумулятор</button><button class="primary" data-utility="usb">Проверить USB</button><button class="primary" data-utility="enter_recovery">Войти в Recovery</button><button class="primary" data-utility="exit_recovery">Выйти из Recovery</button><button data-utility-export="toolbox">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="toolbox">—</pre></div></section>
+<section class="page" data-view="device" hidden><div class="grid"><div class="left"><div class="card big"><div class="row" data-charge-strip style="justify-content:flex-end;gap:8px;margin-bottom:8px" hidden><span class="pill" data-charge-pill>—</span></div><h2>Сведения</h2><div class="device-row"><div class="phone-cell"><div class="phone-art" data-phone-art></div><div class="phone-state" data-phone-label dir="ltr"></div></div><div><div class="device-title" data-val="device" data-key="Не подключено">Не подключено</div><div class="small" data-val="model">—</div><div class="small" data-val="board">—</div></div></div><div class="row" style="margin-top:12px"><button data-utility="restart">Перезагрузить iPhone</button><button data-action="detect">Проверить подключение</button></div><p class="notice" data-stale-line hidden></p><div class="device-facts" data-identity-rows style="margin-top:14px"></div><div class="row" style="margin-top:12px"><button class="primary" data-open-details>Сведения об устройстве</button><button class="primary" data-open-diag>Диагностика устройства</button></div></div><div class="card big" data-usb-timeline><h2>Хронология USB и режимов</h2><p class="notice" data-ut-note>—</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-ut-start>Начать запись</button><button data-ut-stop>Остановить</button><button data-ut-clear>Очистить</button><button data-ut-export>Экспорт хронологии</button></div><p class="small" data-ut-export-note hidden></p><p class="small" data-ut-count hidden></p><div class="ut-wrap" data-ut-wrap hidden><ol class="ut-list" data-ut-list></ol></div><p class="small" data-ut-empty hidden>Записанных событий нет.</p><div data-ut-text hidden><span data-k="connect">Устройство подключилось</span><span data-k="mode">Режим сменился</span><span data-k="disconnect">Устройство отключилось</span><span data-k="notread">Режим не прочитан</span><span data-k="undetermined">Режим не определён</span><span data-k="ids">не прочитано</span><span data-k="held">был на шине {s} с</span><span data-k="count">Событий: {n}</span><span data-k="saved">Хронология сохранена: {path}</span><span data-k="failed">Не удалось сохранить хронологию: {why}</span><span data-k="idle">Запись не начата: список наполнится, когда вы её начнёте.</span><span data-k="usb">Время каждого события — момент, когда Windows сообщила об изменении на шине. Режим читает та же проверка, что и карточку устройства.</span><span data-k="probe">Windows не сообщает об изменениях на шине, поэтому время — момент, когда состояние увидела обычная проверка режима. Она идёт раз в несколько секунд, и короткое окно может остаться незамеченным.</span></div></div><div class="card big" data-details-panel hidden><h2>Сведения об устройстве</h2><div data-details-body></div></div><div class="card big" data-diag-panel hidden><h2>Диагностика устройства</h2><p class="notice" data-diag-intro>Здесь то, что телефон сообщает о себе сам.</p><div class="row"><button class="primary" data-diag-start>Начать диагностику</button></div><div data-diag-run hidden><div class="power-row" style="margin-top:12px"><div class="mini-ring" data-diag-ring><div><span data-diag-pct>0%</span><small></small></div></div><div class="power-lines"><div class="small" data-diag-line></div></div></div><div class="row" data-diag-chips style="flex-wrap:wrap;margin-top:10px"></div></div><div data-diag-results style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button data-ioreg-dump>Сохранить журнал IORegistry (для разбора)</button></div><p class="small" data-ioreg-state hidden></p><p class="small" data-diag-note hidden>Результаты справочные: они основаны на том, что сообщает телефон, и не являются заключением.</p></div></div><div class="right"><div data-power-cards hidden></div><div class="card"><h2>Проверки устройства</h2><div class="small" data-check-summary>—</div><div data-check-rows style="margin-top:8px"></div></div><div class="card"><h2>Журналы сбоев</h2><div class="small" data-crash-logs>—</div></div></div></div><div class="card big"><h2>Инструменты устройства</h2><p class="notice">Подключите один iPhone. В Normal требуется разблокировка и доверие компьютеру.</p><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="device_info">Информация и аккумулятор</button><button class="primary" data-utility="usb">Проверить USB</button><button class="primary" data-utility="enter_recovery">Войти в Recovery</button><button class="primary" data-utility="exit_recovery">Выйти из Recovery</button><button data-utility-export="toolbox">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="toolbox">—</pre></div></section>
 <section class="page" data-view="firmware" hidden><div class="card big"><h2>Оригинальная прошивка IPSW</h2><div class="row"><div class="file" data-path="ipsw">—</div><button data-browse="ipsw">Выбрать файл</button></div><div class="row" style="margin-top:14px"><button data-action="find_ipsw">Найти на ПК</button><button data-action="download">Скачать совпадающую сборку</button><button data-action="check">Проверить IPSW</button></div><p class="small warn" data-fw-note hidden></p><p class="notice">Загрузка с CDN Apple, проверка метаданных и хеша из IPSW.me. Подпись сборки для подключённого iPhone проверяется у Apple TSS до запуска. Неподписанные или несовпадающие сборки блокируются.</p><div class="metric"><div><div class="small">Cryptex, МиБ</div><strong data-val="cryptex">—</strong></div><div class="small" data-val="formula">—</div></div></div><div class="card big"><h2>Сборки для подключённого iPhone</h2><p class="notice">Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.</p><div class="row"><span class="small">Модель</span><b class="ltr-value" data-fw-model>—</b><button data-fw-load>Показать сборки</button></div><div class="row" style="margin-top:12px"><label class="small" for="fw-build">Версия iOS</label><select id="fw-build" data-fw-build class="error-input" dir="ltr" style="min-width:320px"></select><button class="primary" data-fw-download>Скачать выбранную сборку</button></div><p class="small ltr-value" data-fw-detail>—</p><p class="small warn" data-fw-pick-note hidden></p></div><div class="card big"><h2>Локальные IPSW и каталог подписания</h2><div class="row" style="flex-wrap:wrap"><button class="primary" data-utility="inventory">Найти локальные IPSW</button><button class="primary" data-utility="catalog">Каталог для подключённого iPhone</button><button data-utility="verify_firmware">Проверить выбранную IPSW</button><button data-utility="resume_ipsw">Скачать / продолжить IPSW</button><button data-utility-export="center">Экспорт результата</button></div><div class="small" style="margin:16px 0">Выберите действие</div><pre class="utility-result" data-tool-output="center">—</pre></div></section>
 <section class="page" data-view="logs" hidden><div class="card big"><h2>Поиск журналов Apple и 3uTools</h2><div class="row"><button class="primary" data-action="logs">Сканировать папки</button><button data-browse="folder">Добавить папку</button><button data-browse="log">Выбрать файл</button></div><p class="notice">Выберите последнюю неудачную попытку именно этого устройства. Лог 3uTools может указать на −100, но для расчёта необходим подробный журнал Apple. Никакие журналы не загружаются в интернет.</p><div class="file" data-path="log">—</div><p data-val="reason" class="small"></p><div id="found" class="list"></div></div><div class="card big"><h2>Проверка журнала восстановления</h2><p class="notice">Вставьте полный журнал idevicerestore, iTunes или 3uTools. Шаги идут по порядку, место остановки и последний код показаны отдельно. Журнал остаётся на этом компьютере.</p><div class="row"><textarea id="log-input" class="log-input" data-placeholder="Вставьте журнал сюда" spellcheck="false"></textarea></div><div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="primary" data-log-check>Проверить журнал</button><button data-log-clear>Очистить</button></div><div class="small" style="margin:14px 0">Этот раздел ничего не блокирует: восстановление работает как раньше</div><div data-log-result></div></div></section>
 <section class="page" data-view="recovery" hidden><div class="recovery-layout"><aside class="boot-dock" data-boot-dock data-dock-open="1"><button class="boot-dock-tab" data-boot-dock-toggle>Терминал загрузки</button><div class="boot-dock-body"><div class="boot-dock-head"><h2>Терминал загрузки</h2><button data-boot-dock-toggle data-aria="Свернуть" aria-label="Свернуть">×</button></div><p class="small" data-boot-empty data-key="Запись не выбрана">Запись не выбрана</p><div data-boot-verdict></div><div class="boot-facts" data-boot-summary></div><div class="boot-term" data-boot-out dir="ltr" data-cap="400"></div></div></aside><div class="content"><div class="card big"><h2>Контролируемое обновление</h2><p class="notice">Подготовьте журнал, IPSW и выполните предварительную проверку. Ход операции отображается в журнале.</p><div class="row"><button data-action="auto">Автодиагностика</button><button data-action="check">Проверить и рассчитать</button></div><p data-val="result" class="small"></p><button style="margin-top:14px" class="primary danger" data-restore disabled>Начать восстановление</button><div class="progress"><span></span></div><p data-val="stage" class="small"></p></div><div class="card"><h2>Журнал процесса</h2><div class="log" data-console style="height:320px"></div><div class="row" style="margin-top:12px"><button data-reports>Открыть отчёты</button><button data-export>Экспорт сводки</button></div></div></div></div></section>
@@ -1593,6 +1621,67 @@ function modeHistoryRender(s){
     note.textContent=head+T('С начала работы программы. Время — момент, когда программа увидела состояние: проверка идёт каждые несколько секунд.');
   }
 }
+function utWord(k){const n=document.querySelector('[data-ut-text] [data-k="'+k+'"]');return n?T(n.textContent.trim()):k}
+function utPair(label,value){
+  const pair=document.createElement('span');pair.className='ut-id';
+  const k=document.createElement('span');k.className='ut-k';k.dir='ltr';k.textContent=label;
+  const v=document.createElement('span');v.className=value?'ut-v':'ut-v ut-missing';v.dir='auto';
+  v.textContent=value||utWord('ids');
+  pair.append(k,v);return pair;
+}
+/* The USB timeline. Every row prints the time the event carries, which is the moment the event
+   was observed - never the moment this function ran. A mode that was not read says so on its
+   own row; it never inherits the identifiers of the row above it. */
+function renderUsbTimeline(u){
+  const card=document.querySelector('[data-usb-timeline]');if(!card)return;
+  const key=(u&&u.revision?u.revision:0)+'|'+language;
+  if(key===card.dataset.painted)return;
+  card.dataset.painted=key;
+  const note=card.querySelector('[data-ut-note]'),list=card.querySelector('[data-ut-list]');
+  const empty=card.querySelector('[data-ut-empty]'),count=card.querySelector('[data-ut-count]');
+  const wrap=card.querySelector('[data-ut-wrap]');
+  const start=card.querySelector('[data-ut-start]'),stop=card.querySelector('[data-ut-stop]');
+  const exp=card.querySelector('[data-ut-export]');
+  const running=!!(u&&u.running);
+  if(start)start.disabled=running;if(stop)stop.disabled=!running;
+  if(exp)exp.disabled=!(u&&u.count);
+  if(note)note.textContent=!running?utWord('idle'):(u.source==='usb'?utWord('usb'):utWord('probe'));
+  const rows=(u&&u.events)||[];
+  if(count){count.hidden=!rows.length;count.textContent=utWord('count').replace('{n}',String((u&&u.count)||rows.length))}
+  if(empty)empty.hidden=!!rows.length;
+  if(!list||!wrap)return;
+  const atBottom=wrap.hidden||wrap.scrollTop+wrap.clientHeight>=wrap.scrollHeight-8;
+  const word=(row)=>utWord(row.kind==='connect'?'connect':row.kind==='disconnect'?'disconnect':'mode');
+  /* A row carries what that event actually read. A connection has no mode yet and a
+     disconnection has no device to ask, so neither prints identifiers: the mode column says
+     not read, and a reading that came back without CPID or ECID says so on its own row rather
+     than repeating the row above it. */
+  list.replaceChildren(...rows.map(row=>{
+    const li=document.createElement('li');li.dataset.kind=row.kind||'';
+    const when=document.createElement('time');when.className='ut-time';when.dir='ltr';
+    when.dateTime=row.at||'';when.textContent=String(row.at||'').slice(11);
+    li.append(when);
+    const kind=document.createElement('span');kind.className='ut-kind';kind.textContent=word(row);li.append(kind);
+    if(row.pid){const pid=document.createElement('span');pid.className='ut-pid';pid.dir='ltr';pid.textContent='PID '+row.pid;li.append(pid)}
+    if(row.kind==='mode'){
+      const mode=document.createElement('span');mode.className='ut-mode';
+      mode.textContent=row.mode_state==='read'?modeLabel(row.mode):utWord('undetermined');
+      li.append(mode);
+      /* A read that took a noticeable time is the one where the stamp is late by that much:
+         printing it on every row would be a number the technician learns to skip. */
+      if(row.mode_state==='read'&&row.read_ms>500){const ms=document.createElement('span');ms.className='ut-read';ms.dir='ltr';ms.textContent='· '+row.read_ms+' ms';li.append(ms)}
+      const ids=document.createElement('span');ids.className='ut-ids';
+      ids.append(utPair('CPID',row.cpid),utPair('ECID',row.ecid));
+      li.append(ids);
+    }else if(row.kind==='connect'){
+      const mode=document.createElement('span');mode.className='ut-mode ut-none';mode.textContent=utWord('notread');li.append(mode);
+    }
+    if(row.held_ms!=null){const held=document.createElement('span');held.className='ut-held';held.textContent=utWord('held').replace('{s}',(row.held_ms/1000).toFixed(1));li.append(held)}
+    return li;
+  }));
+  wrap.hidden=!rows.length;
+  if(!wrap.hidden&&atBottom)wrap.scrollTop=wrap.scrollHeight;
+}
 function showDeviceFacts(s){const box=document.querySelector('[data-device-facts]');if(!box)return;const d=s.device_details;
   /* Recovery and DFU: the phone answers through libirecovery, so the rows are the fields it
      prints. Rows that need a booted phone stay on the card and say why they are empty,
@@ -1644,6 +1733,7 @@ function render(s){
   guardRender('renderDetailsPanel',()=>renderDetailsPanel(s));guardRender('renderDiagnostics',()=>renderDiagnostics(s));
   guardRender('renderPurple',()=>renderPurple(s.purple));guardRender('renderChargeStrip',()=>renderChargeStrip(s));
   guardRender('renderCheckCard',()=>renderCheckCard(s));guardRender('renderForensics',()=>renderForensics(s.forensics));
+  guardRender('renderUsbTimeline',()=>renderUsbTimeline(s.usb_timeline));
 /* The body below is one pass over every section. It runs through the same guard as the
    renderers, so a throw anywhere in it is named in the log with the value it choked on
    instead of leaving the page half painted. */
@@ -2718,6 +2808,22 @@ function renderForensics(f){const note=document.querySelector('[data-fs-note]'),
  body.innerHTML=row(fsWord('files'),String(f.artifacts||0))+(f.sections||[]).map(s=>row(fsWord(FS_SECTION[s.key]||s.key),fsWord(FS_STATE[s.state]||'unavailable'))).join('')}
 document.querySelectorAll('[data-fs-go]').forEach(b=>b.onclick=()=>{const op=document.querySelector('[data-fs-operator]'),cs=document.querySelector('[data-fs-case]'),ck=document.querySelector('[data-fs-confirm]');call('forensics_snapshot',op?op.value:'',cs?cs.value:'',!!(ck&&ck.checked))});
 document.querySelectorAll('[data-fs-open]').forEach(b=>b.onclick=()=>call('forensics_open',b.dataset.report||''));
+/* The USB timeline's controls. Start, stop and clear go through call(); the export answers with
+   the file it wrote, so it is asked directly and the path is shown where the technician looks. */
+document.querySelectorAll('[data-ut-start]').forEach(b=>b.onclick=()=>call('usb_timeline_start'));
+document.querySelectorAll('[data-ut-stop]').forEach(b=>b.onclick=()=>call('usb_timeline_stop'));
+document.querySelectorAll('[data-ut-clear]').forEach(b=>b.onclick=()=>call('usb_timeline_clear'));
+document.querySelectorAll('[data-ut-export]').forEach(b=>b.onclick=async()=>{
+  const line=document.querySelector('[data-ut-export-note]');
+  if(!line||!api())return;
+  line.hidden=false;line.textContent='…';
+  try{
+    const r=await api().usb_timeline_export();
+    const text=r&&r.ok?utWord('saved').replace('{path}',String(r.path||''))
+                      :utWord('failed').replace('{why}',String((r&&r.error)||''));
+    line.replaceChildren(ltrText(text));
+  }catch(e){line.replaceChildren(ltrText(utWord('failed').replace('{why}',String(e))))}
+});
 
 document.querySelectorAll('[data-matrix-read]').forEach(b=>b.onclick=async()=>{
   if(!api()||working)return;

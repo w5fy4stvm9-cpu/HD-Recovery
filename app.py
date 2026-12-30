@@ -38,6 +38,7 @@ import serialport
 import iboot
 import ibootenv
 import syslogrelay
+import usbtimeline
 import ramdisk
 import devicestate
 import session
@@ -343,6 +344,10 @@ class Studio:
         # Every mode the phone was seen in, with the moment this program saw it. One entry per
         # change, not one per probe: a list that repeats 'Normal' every two seconds says nothing.
         self._mode_history=[];self._mode_last=None
+        # The USB line, timed. The device card says which mode the phone is in now; this keeps
+        # the order of the events and the moment each one was seen, which is the one thing a
+        # technician cannot do by eye on a phone that drops out of DFU after two seconds.
+        self._usb=usbtimeline.Timeline();self._usb_watch=None
         self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._iboot_env=None;self._iboot_env_doc=None;self._iboot_env_panel=None;self._schematic=None;self._models=None;self._model=None
         # The update that installs itself: the download runs on its own thread and reports
         # here, the same way the engine payload does, so the page can draw a bar from state.
@@ -415,7 +420,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'usb_timeline':self._usb_panel(),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -3247,6 +3252,59 @@ class Studio:
     def service_watch_state(self):
         return self._service_watch().status()
 
+    def _usb_watcher(self):
+        if getattr(self,'_usb_watch',None) is None:
+            self._usb_watch=usbtimeline.Watcher(self._usb,self._usb_read)
+        return self._usb_watch
+
+    def _usb_read(self):
+        """One look at the bus, through the reader the device card uses.
+
+        Not a second detector: this is core.attached_reading, the same call the card's mode
+        row is built from, and the timeline parses its text with devicestate. Two readers
+        would be two answers to one question, and the panel sits beside the card.
+        """
+        return c.attached_reading(self._paths.get('engine') or '',self.WATCH_PROBE_TIMEOUT)
+
+    def _usb_panel(self):
+        watch=getattr(self,'_usb_watch',None)
+        return self._usb.panel(source=(watch.source() if watch else 'none'),
+                               reason=(watch.reason() if watch else ''))
+
+    def usb_timeline_start(self):
+        """Start writing down what the USB line does, and say which clock stamps the times.
+
+        The bus notification is the source when Windows gives it. Without it the app's own
+        probe is, and the panel says so, because a time taken by a probe that runs every few
+        seconds is not the moment the bus moved.
+        """
+        status=self._usb_watcher().start()
+        return {'ok':True,'running':status['running'],'source':status['source'],
+                'reason':status['reason']}
+
+    def usb_timeline_stop(self):
+        status=self._usb_watcher().stop()
+        return {'ok':True,'running':status['running'],'source':status['source'],
+                'reason':status['reason']}
+
+    def usb_timeline_clear(self):
+        self._usb.clear()
+        return {'ok':True}
+
+    def usb_timeline_export(self):
+        """Write the timeline to a file, with the clock its times were taken on."""
+        events=self._usb.snapshot()
+        if not events:
+            return {'ok':False,'error':'Записанных событий нет.'}
+        folder=Path(c.DATA)/'usb-timeline'
+        try:
+            folder.mkdir(parents=True,exist_ok=True)
+            path=folder/('usb-%s.txt'%time.strftime('%Y%m%d-%H%M%S'))
+            path.write_text(usbtimeline.text(events,t=self._tr),encoding='utf-8')
+        except OSError as error:
+            return {'ok':False,'error':self._tr('Не удалось сохранить хронологию: {why}',why=str(error)[:200])}
+        return {'ok':True,'path':str(path)}
+
     def mid_lookup(self, query):
         """One MID or part name, answered from the table the app carries.
 
@@ -3813,6 +3871,10 @@ class Studio:
             self._mode_history.append({'at':datetime.now().isoformat(timespec='seconds'),
                                        'mode':mode,'pwnd':mark[1]})
             del self._mode_history[:-60]
+        # The same reading feeds the timeline. While the bus notification runs it owns the
+        # connect and disconnect times and this only names the mode; without it, this is
+        # also where the presence events come from, and the panel says so.
+        self._usb.note_probe(mode,mark[1])
 
     def _watch_tick(self):
         """One reading of the device line. Never spawns anything without a prepared engine."""
@@ -4138,6 +4200,12 @@ class Studio:
             self._details_retry_at=0.0
 
     def _closing(self):
+        # The bus watcher holds a hidden window and a thread: it goes when the window does,
+        # not when the process is torn down around it.
+        watch=getattr(self,'_usb_watch',None)
+        if watch:
+            try:watch.stop()
+            except Exception:pass
         with self._lock:return not self._busy
 
 def main():

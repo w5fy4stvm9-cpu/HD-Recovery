@@ -307,22 +307,37 @@ def pwnd_tag(out):
     return re.sub(r'[^A-Za-z0-9._-]','',(m.group(1) if m else '').strip())[:40]
 
 
-def attached_state(root,timeout=20):
-    """(mode, pwnd) for the phone attached now.
+def attached_reading(root,timeout=20):
+    """Everything one look at the bus says: the mode, the marker, and the text irecovery printed.
+
+    One spawn, and one place the question is answered. The mode the card shows and the mode the
+    timeline writes down are this function's answer, so the two can never name one phone two
+    different ways. The text is kept because the identifiers a technician reads - CPID, ECID,
+    the serial - are in it, and a caller that shows them parses it with devicestate.read.
 
     The engine check comes first: without irecovery nothing was read, and reporting
     "no phone" for a phone nobody looked for is the same mistake as guessing a mode.
     """
     if not (Path(root)/'deps/bin/irecovery.exe').is_file():
-        return ('noengine','')
+        return {'mode':'noengine','pwnd':'','output':''}
     try:
         rc,out=command([Path(root)/'deps/bin/irecovery.exe','-q'],env_for(root),timeout)
     except (OSError,ValueError,subprocess.SubprocessError):
         rc,out=1,''
     if rc==0:
         m=re.search(r'(?m)^MODE:\s*([^\r\n]+)',out)
-        if m:return (mode_name(m.group(1)),pwnd_tag(out))
-    return ('booted' if booted(root,timeout) else 'absent','')
+        if m:return {'mode':mode_name(m.group(1)),'pwnd':pwnd_tag(out),'output':out}
+    return {'mode':'booted' if booted(root,timeout) else 'absent','pwnd':'','output':out}
+
+
+def attached_state(root,timeout=20):
+    """(mode, pwnd) for the phone attached now.
+
+    The two-word summary of attached_reading, kept because half the app asks only which mode
+    the phone is in and never looks at the text.
+    """
+    reading=attached_reading(root,timeout)
+    return (reading['mode'],reading['pwnd'])
 
 
 def attached_mode(root):
