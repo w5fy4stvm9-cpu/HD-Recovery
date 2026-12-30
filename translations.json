@@ -27632,6 +27632,60 @@
       "es": "No hay compilación seleccionada: elija una fila de la lista de arriba.",
       "pt": "Nenhuma compilação selecionada: escolha uma linha na lista acima.",
       "vi": "Chưa chọn bản dựng: hãy chọn một dòng trong danh sách bên trên."
+    },
+    "Проверка Baseband перед восстановлением": {
+      "ru": "Проверка Baseband перед восстановлением",
+      "en": "Baseband check before a restore",
+      "zh": "恢复前的基带检查",
+      "ar": "فحص البيزباند قبل الاستعادة",
+      "es": "Comprobación del baseband antes de restaurar",
+      "pt": "Verificação do baseband antes de restaurar",
+      "vi": "Kiểm tra baseband trước khi phục hồi"
+    },
+    "Ключи недоступны в текущем режиме ({mode}).": {
+      "ru": "Ключи недоступны в текущем режиме ({mode}).",
+      "en": "The keys are not available in the current mode ({mode}).",
+      "zh": "当前模式（{mode}）下无法读取这些键。",
+      "ar": "المفاتيح مش متاحة في الوضع الحالي ({mode}).",
+      "es": "Las claves no están disponibles en el modo actual ({mode}).",
+      "pt": "As chaves não estão disponíveis no modo atual ({mode}).",
+      "vi": "Các khóa không khả dụng ở chế độ hiện tại ({mode})."
+    },
+    "Последнее чтение в обычном режиме: {when}": {
+      "ru": "Последнее чтение в обычном режиме: {when}",
+      "en": "Last reading in Normal mode: {when}",
+      "zh": "普通模式下的最后一次读取：{when}",
+      "ar": "آخر قراءة في الوضع العادي: {when}",
+      "es": "Última lectura en modo Normal: {when}",
+      "pt": "Última leitura em modo Normal: {when}",
+      "vi": "Lần đọc cuối ở chế độ Normal: {when}"
+    },
+    "Телефон не ответил на этот ключ": {
+      "ru": "Телефон не ответил на этот ключ",
+      "en": "The phone did not answer this key",
+      "zh": "手机没有回应这个键",
+      "ar": "التليفون مردّش على المفتاح ده",
+      "es": "El teléfono no respondió a esta clave",
+      "pt": "O telefone não respondeu a esta chave",
+      "vi": "Điện thoại không trả lời khóa này"
+    },
+    "Остановилось на {code}: это все варианты, ни один не выбран.": {
+      "ru": "Остановилось на {code}: это все варианты, ни один не выбран.",
+      "en": "Stopped on {code}: these are all the possibilities, none of them chosen.",
+      "zh": "停在 {code}：这些是全部可能，没有选定其中任何一个。",
+      "ar": "وقف عند {code}: دي كل الاحتمالات، ومفيش واحد منها مختار.",
+      "es": "Se detuvo en {code}: estas son todas las posibilidades, ninguna elegida.",
+      "pt": "Parou em {code}: estas são todas as possibilidades, nenhuma escolhida.",
+      "vi": "Dừng ở {code}: đây là tất cả khả năng, không chọn cái nào."
+    },
+    "Не считать: {text}": {
+      "ru": "Не считать: {text}",
+      "en": "Do not assume: {text}",
+      "zh": "不要假定：{text}",
+      "ar": "ما تفترضهوش: {text}",
+      "es": "No asumir: {text}",
+      "pt": "Não assumir: {text}",
+      "vi": "Đừng mặc định: {text}"
     }
   }
 }
