@@ -498,3 +498,34 @@ class TheRecordInAnotherMode(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TheBatteryAcrossVisits(RecordBase):
+    """The gauge's counters are compared across visits; the live numbers are kept, not compared."""
+
+    def test_a_cycle_count_that_moved_and_a_capacity_that_fell_are_changes_in_the_power_group(self):
+        self.remember(cycle_count='412', design_capacity='2815', full_charge_capacity='2611')
+        result = self.remember(when='2026-12-30 11:40', cycle_count='430', design_capacity='2815',
+                               full_charge_capacity='2590')
+        self.assertEqual(sorted(item['field'] for item in result['changes']),
+                         ['cycle_count', 'full_charge_capacity'])
+        for item in result['changes']:
+            self.assertEqual(item['group'], 'power')
+            # The record says what a change in this group can mean and never which one happened.
+            self.assertIn('батарея', item['cause'])
+        self.assertEqual(result['changes'][0]['old_text'], '412')
+
+    def test_a_voltage_that_moved_is_stored_with_its_moment_and_never_called_a_change(self):
+        self.remember(voltage_mv='4123', current_ma='1180', temperature_c='30.1')
+        result = self.remember(when='2026-12-30 11:40', voltage_mv='4080', current_ma='900',
+                               temperature_c='31.4')
+        self.assertEqual(result['changes'], [])
+        stored = self.store()['devices']['DNPDD2620F00']['fields']['voltage_mv']
+        self.assertEqual(stored['value'], '4080')
+        self.assertEqual(stored['at'], '2026-12-30 11:40')
+
+    def test_the_charger_is_recorded_as_the_profile_it_negotiated(self):
+        self.remember(adapter_watts='18', adapter_family='8')
+        result = self.remember(when='2026-12-30 11:40', adapter_watts='5', adapter_family='4')
+        self.assertEqual(sorted(item['field'] for item in result['changes']),
+                         ['adapter_family', 'adapter_watts'])

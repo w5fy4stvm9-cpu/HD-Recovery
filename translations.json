@@ -52,6 +52,60 @@
     }
   ],
   "strings": {
+    "Мощность зарядного устройства": {
+      "ru": "Мощность зарядного устройства",
+      "en": "Charger power",
+      "zh": "充电器功率",
+      "ar": "قدرة الشاحن",
+      "es": "Potencia del cargador",
+      "pt": "Potência do carregador",
+      "vi": "Công suất bộ sạc"
+    },
+    "Семейство зарядного устройства": {
+      "ru": "Семейство зарядного устройства",
+      "en": "Charger family",
+      "zh": "充电器系列",
+      "ar": "عائلة الشاحن",
+      "es": "Familia del cargador",
+      "pt": "Família do carregador",
+      "vi": "Họ bộ sạc"
+    },
+    "Напряжение при последнем чтении": {
+      "ru": "Напряжение при последнем чтении",
+      "en": "Voltage at the last read",
+      "zh": "上次读取的电压",
+      "ar": "الجهد عند آخر قراءة",
+      "es": "Voltaje en la última lectura",
+      "pt": "Tensão na última leitura",
+      "vi": "Điện áp ở lần đọc cuối"
+    },
+    "Ток при последнем чтении": {
+      "ru": "Ток при последнем чтении",
+      "en": "Current at the last read",
+      "zh": "上次读取的电流",
+      "ar": "التيار عند آخر قراءة",
+      "es": "Corriente en la última lectura",
+      "pt": "Corrente na última leitura",
+      "vi": "Dòng điện ở lần đọc cuối"
+    },
+    "Температура при последнем чтении": {
+      "ru": "Температура при последнем чтении",
+      "en": "Temperature at the last read",
+      "zh": "上次读取的温度",
+      "ar": "الحرارة عند آخر قراءة",
+      "es": "Temperatura en la última lectura",
+      "pt": "Temperatura na última leitura",
+      "vi": "Nhiệt độ ở lần đọc cuối"
+    },
+    "Это батарея или зарядное устройство: число циклов растёт и ёмкость падает от износа, заменённая батарея даёт другие числа сразу, а другое зарядное устройство называет другую мощность и другое семейство. Что из этого произошло, здесь не сказать.": {
+      "ru": "Это батарея или зарядное устройство: число циклов растёт и ёмкость падает от износа, заменённая батарея даёт другие числа сразу, а другое зарядное устройство называет другую мощность и другое семейство. Что из этого произошло, здесь не сказать.",
+      "en": "This is the battery or the charger: the cycle count rises and the capacity falls with wear, a replaced battery gives different numbers at once, and another charger names another power and another family. Which of these happened cannot be told here.",
+      "zh": "这属于电池或充电器：循环次数随使用上升、容量随之下降；更换电池会立刻给出不同的数字；换用充电器会给出不同的功率和系列。究竟发生了哪一种，这里无法判断。",
+      "ar": "هذا يخص البطارية أو الشاحن: عدد الدورات يزيد والسعة تنقص مع الاستهلاك، والبطارية المستبدلة تعطي أرقامًا مختلفة فورًا، والشاحن الآخر يذكر قدرة أخرى وعائلة أخرى. وأي ذلك حدث لا يمكن قوله هنا.",
+      "es": "Esto es la batería o el cargador: el número de ciclos sube y la capacidad baja con el uso, una batería sustituida da otros números de inmediato y otro cargador declara otra potencia y otra familia. Cuál de estas cosas ocurrió no se puede decir aquí.",
+      "pt": "Isto é a bateria ou o carregador: o número de ciclos sobe e a capacidade desce com o uso, uma bateria substituída dá outros números de imediato e outro carregador declara outra potência e outra família. Qual destas coisas aconteceu não se pode dizer aqui.",
+      "vi": "Đây là pin hoặc bộ sạc: số chu kỳ tăng và dung lượng giảm theo hao mòn, pin thay mới cho số khác ngay, bộ sạc khác ghi công suất và họ khác. Không thể nói ở đây là điều nào đã xảy ra."
+    },
     "Зарядное устройство": {
       "ru": "Зарядное устройство",
       "en": "Charger",
