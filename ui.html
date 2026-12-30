@@ -223,7 +223,7 @@ html[data-theme=light] .dtable-extra{color:var(--muted-2)}
 select:disabled{opacity:.45;cursor:not-allowed}
 .fact-n{color:var(--muted);min-width:1.2em;text-align:center;flex:0 0 auto}.rd-cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:12px;padding:7px 0;border-bottom:1px solid rgba(var(--rgb-muted-2),0.267)}.rd-cap:last-child{border-bottom:0}.rd-cap b{font-weight:600;color:var(--white);min-width:96px}.rd-cap span{flex:1 1 auto;min-width:0;color:var(--ink-2);overflow-wrap:anywhere}.rd-cap .rd-pill{flex:0 0 auto}.rd-pill{font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid var(--line-strong);white-space:nowrap}.rd-planned{border-color:var(--green-2);color:var(--green-2)}.rd-blocked{border-color:var(--accent);color:var(--accent)}.rd-unknown{border-style:dashed;color:var(--ink-2)}.rd-line{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:12px;color:var(--ink-2);padding:4px 0;border-bottom:1px solid rgba(var(--rgb-muted-2),0.2)}
 /* A value longer than the row wraps under its label instead of running past the card's edge: the ECID cross-check prints two ids and two sources on one line. */
-.rd-line>span{flex:0 1 auto;min-width:0}
+.rd-line>span{flex:0 0 auto;max-width:45%}
 .rd-line>bdi{flex:1 1 auto;min-width:0;text-align:end;overflow-wrap:anywhere}.rd-line:last-child{border-bottom:0}.rd-line bdi{flex:1 1 auto;min-width:0;color:var(--white);overflow-wrap:anywhere;text-align:end}.mx-card{margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--white);display:flex;gap:10px;align-items:baseline}.mx-count{font-size:10px;font-weight:500;color:var(--ink-2)}.mx-row{display:flex;gap:10px;align-items:baseline;font-size:12px;padding:5px 0;border-bottom:1px solid rgba(var(--rgb-muted-2),0.2)}.mx-row:last-child{border-bottom:0}.mx-cap{flex:1 1 auto;min-width:0;color:var(--white)}.mx-why{display:block;font-size:11px;color:var(--ink-2);margin-top:2px}.mx-mode{flex:0 0 auto;font:11px Consolas,monospace;color:var(--accent-2)}.mx-pill{flex:0 0 auto;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid var(--line-strong);white-space:nowrap}.mx-head{text-align:start;margin:2px 0 6px}
 .mx-val{font-size:13px;font-weight:700;color:var(--on-fill);margin-top:2px}
 .mx-src{font-size:10px;font-weight:400;color:var(--ink-2)}
@@ -2919,7 +2919,8 @@ function renderRamdisk(r){
          to put in it. The sentence is translated here, not built in Python. */
       const text=row.key?T(row.key).replace('{marker}',row.marker||''):T(row.value);
       const v=document.createElement('bdi');v.dir='auto';v.textContent=text;
-      el.append(k,v);box.append(el)})}
+      el.append(k,v);box.append(el)})
+    if(r.note){const note=document.createElement('p');note.className='small';note.textContent=T(r.note);box.append(note)}}
 }
 function updateStatusText(u){
   return u.status==='checking'?T('Проверка обновлений…'):u.status==='check_failed'?T('Не удалось проверить обновления'):u.status==='no_eligible_release'?T('Обновлений нет'):u.status==='unverified_release'?T('Есть более новый выпуск, но он не подтверждён подписью'):u.newer?T('Доступно обновление'):T('Установлена актуальная версия');

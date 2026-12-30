@@ -52,6 +52,24 @@
     }
   ],
   "strings": {
+    "Молчит": {
+      "ru": "Молчит",
+      "en": "Silent",
+      "zh": "无宣告",
+      "ar": "صامت",
+      "es": "Silencioso",
+      "pt": "Silencioso",
+      "vi": "Im lặng"
+    },
+    "Устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.": {
+      "ru": "Устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.",
+      "en": "The device did not announce it. That does not mean it is not opened: it means it is silent.",
+      "zh": "设备没有宣告此事。这并不表示它没有被打开：只表示它保持沉默。",
+      "ar": "لم يعلن الجهاز ذلك. هذا لا يعني أنه غير مفتوح: يعني أنه صامت.",
+      "es": "El dispositivo no lo anunció. Eso no significa que no esté abierto: significa que calla.",
+      "pt": "O dispositivo não o anunciou. Isso não significa que não esteja aberto: significa que está em silêncio.",
+      "vi": "Thiết bị không công bố điều đó. Không có nghĩa là nó chưa được mở: nghĩa là nó im lặng."
+    },
     "Устройства": {
       "ru": "Устройства",
       "en": "Devices",
