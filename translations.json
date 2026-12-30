@@ -26334,6 +26334,15 @@
       "es": "Todavía no hay con qué comparar: esta es la primera lectura de este teléfono.",
       "pt": "Ainda não há com o que comparar: esta é a primeira leitura deste telefone.",
       "vi": "Chưa có gì để so sánh: đây là lần đọc đầu tiên của máy này."
+    },
+    "Выполненная команда": {
+      "ru": "Выполненная команда",
+      "en": "The command that ran",
+      "zh": "已执行的命令",
+      "ar": "الأمر المنفَّذ",
+      "es": "El comando ejecutado",
+      "pt": "O comando executado",
+      "vi": "Lệnh đã chạy"
     }
   }
 }

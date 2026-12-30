@@ -38,9 +38,14 @@ def runner(reply, rc=0):
     return lambda tool, args, timeout: (rc, reply, 'STATUS: sent:plain received:yes window:1500')
 
 
+# One engine root, as the app has: both tools are spawned from the same folder, so both
+# commands carry the same path shape. Nothing in the code normalises a path for display.
+ENGINE = 'C:/Users/bench/AppData/Local/HDRecovery/engine'
+
+
 def read(reply=GETENV, identity=IDENTITY, mode='recovery', rc=0):
-    return ibootenv.read('/engine', mode=mode, runner=runner(reply, rc), identity=identity,
-                         identity_argv=['C:/engine/deps/bin/irecovery.exe', '-q'])
+    return ibootenv.read(ENGINE, mode=mode, runner=runner(reply, rc), identity=identity,
+                         identity_argv=[ENGINE + '/deps/bin/irecovery.exe', '-q'])
 
 
 def payloads():
