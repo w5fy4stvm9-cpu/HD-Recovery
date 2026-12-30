@@ -27848,6 +27848,141 @@
       "es": "tamaño de página en bytes",
       "pt": "tamanho da página em bytes",
       "vi": "kích thước trang tính bằng byte"
+    },
+    "отчётов у этого телефона": {
+      "ru": "отчётов у этого телефона",
+      "en": "reports for this phone",
+      "zh": "这台手机的报告数",
+      "ar": "عدد التقارير للتليفون ده",
+      "es": "informes de este teléfono",
+      "pt": "relatórios deste telefone",
+      "vi": "số báo cáo của máy này"
+    },
+    "отчётов других телефонов отложено": {
+      "ru": "отчётов других телефонов отложено",
+      "en": "reports from other phones set aside",
+      "zh": "其他手机的报告已搁置",
+      "ar": "تقارير تليفونات تانية اتأجلت",
+      "es": "informes de otros teléfonos apartados",
+      "pt": "relatórios de outros telefones postos de parte",
+      "vi": "báo cáo của máy khác được để riêng"
+    },
+    "из них паник": {
+      "ru": "из них паник",
+      "en": "of them panics",
+      "zh": "其中内核恐慌",
+      "ar": "منها حالات بانيك",
+      "es": "de ellos pánicos",
+      "pt": "deles pânicos",
+      "vi": "trong đó có panic"
+    },
+    "из них Jetsam": {
+      "ru": "из них Jetsam",
+      "en": "of them Jetsam",
+      "zh": "其中 Jetsam",
+      "ar": "منها Jetsam",
+      "es": "de ellos Jetsam",
+      "pt": "deles Jetsam",
+      "vi": "trong đó Jetsam"
+    },
+    "период отчётов": {
+      "ru": "период отчётов",
+      "en": "reports span",
+      "zh": "报告时间跨度",
+      "ar": "الفترة اللي غطتها التقارير",
+      "es": "periodo de los informes",
+      "pt": "período dos relatórios",
+      "vi": "khoảng thời gian của báo cáo"
+    },
+    "вопрос семейства: паника ядра": {
+      "ru": "вопрос семейства: паника ядра",
+      "en": "what this family answers: a kernel panic",
+      "zh": "这一类回答的问题：内核恐慌",
+      "ar": "السؤال اللي بترد عليه الفئة دي: بانيك الكيرنل",
+      "es": "qué responde esta familia: un pánico del kernel",
+      "pt": "o que esta família responde: um pânico do kernel",
+      "vi": "nhóm này trả lời câu hỏi: panic của kernel"
+    },
+    "вопрос семейства: нехватка памяти": {
+      "ru": "вопрос семейства: нехватка памяти",
+      "en": "what this family answers: memory pressure",
+      "zh": "这一类回答的问题：内存压力",
+      "ar": "السؤال اللي بترد عليه الفئة دي: ضغط الذاكرة",
+      "es": "qué responde esta familia: presión de memoria",
+      "pt": "o que esta família responde: pressão de memória",
+      "vi": "nhóm này trả lời câu hỏi: áp lực bộ nhớ"
+    },
+    "вопрос семейства: процесс съел ресурс": {
+      "ru": "вопрос семейства: процесс съел ресурс",
+      "en": "what this family answers: a process took the resource",
+      "zh": "这一类回答的问题：进程占满资源",
+      "ar": "السؤال اللي بترد عليه الفئة دي: عملية خدت الموارد",
+      "es": "qué responde esta familia: un proceso consumió el recurso",
+      "pt": "o que esta família responde: um processo consumiu o recurso",
+      "vi": "nhóm này trả lời câu hỏi: một tiến trình chiếm tài nguyên"
+    },
+    "вопрос семейства: падение приложения": {
+      "ru": "вопрос семейства: падение приложения",
+      "en": "what this family answers: an app crashed",
+      "zh": "这一类回答的问题：应用崩溃",
+      "ar": "السؤال اللي بترد عليه الفئة دي: تطبيق وقع",
+      "es": "qué responde esta familia: una app se cerró",
+      "pt": "o que esta família responde: uma app falhou",
+      "vi": "nhóm này trả lời câu hỏi: một ứng dụng bị crash"
+    },
+    "вопрос семейства: другой отчёт": {
+      "ru": "вопрос семейства: другой отчёт",
+      "en": "what this family answers: another report",
+      "zh": "这一类回答的问题：其他报告",
+      "ar": "السؤال اللي بترد عليه الفئة دي: تقرير تاني",
+      "es": "qué responde esta familia: otro informe",
+      "pt": "o que esta família responde: outro relatório",
+      "vi": "nhóm này trả lời câu hỏi: báo cáo khác"
+    },
+    "Похоже, телефон был под нехваткой памяти в нескольких отчётах.": {
+      "ru": "Похоже, телефон был под нехваткой памяти в нескольких отчётах.",
+      "en": "It looks like the phone was under memory pressure in more than one report.",
+      "zh": "看起来这台手机在不止一份报告中处于内存压力之下。",
+      "ar": "يبدو أن التليفون كان تحت ضغط ذاكرة في أكتر من تقرير.",
+      "es": "Parece que el teléfono estuvo bajo presión de memoria en más de un informe.",
+      "pt": "Parece que o telefone esteve sob pressão de memória em mais do que um relatório.",
+      "vi": "Có vẻ điện thoại đã bị áp lực bộ nhớ trong nhiều hơn một báo cáo."
+    },
+    "Подтвердит: ещё один отчёт этого телефона с убийством на vm-pageshortage или compressor-space.": {
+      "ru": "Подтвердит: ещё один отчёт этого телефона с убийством на vm-pageshortage или compressor-space.",
+      "en": "Confirms it: another report for this phone with a kill on vm-pageshortage or compressor-space.",
+      "zh": "确认：这台手机还有一份报告因 vm-pageshortage 或 compressor-space 终止进程。",
+      "ar": "يأكده: تقرير تاني لنفس التليفون فيه إنهاء عملية بسبب vm-pageshortage أو compressor-space.",
+      "es": "Lo confirma: otro informe de este teléfono con un cierre por vm-pageshortage o compressor-space.",
+      "pt": "Confirma: outro relatório deste telefone com um encerramento por vm-pageshortage ou compressor-space.",
+      "vi": "Xác nhận: một báo cáo khác của máy này có kết thúc vì vm-pageshortage hoặc compressor-space."
+    },
+    "Отменит: у этого телефона больше нет отчётов с убийством по причине нехватки памяти.": {
+      "ru": "Отменит: у этого телефона больше нет отчётов с убийством по причине нехватки памяти.",
+      "en": "Kills it: no other report for this phone shows a kill for a memory shortage.",
+      "zh": "推翻：这台手机没有其他因内存不足终止进程的报告。",
+      "ar": "يلغيه: مفيش تقرير تاني لنفس التليفون فيه إنهاء بسبب نقص ذاكرة.",
+      "es": "Lo descarta: ningún otro informe de este teléfono muestra un cierre por falta de memoria.",
+      "pt": "Anula: nenhum outro relatório deste telefone mostra um encerramento por falta de memória.",
+      "vi": "Bác bỏ: không có báo cáo khác của máy này cho thấy kết thúc vì thiếu bộ nhớ."
+    },
+    "اتجاه الأعطال": {
+      "ru": "Направление отказов",
+      "en": "Direction of the crashes",
+      "zh": "故障方向",
+      "ar": "اتجاه الأعطال",
+      "es": "Dirección de los fallos",
+      "pt": "Direção das falhas",
+      "vi": "Hướng của sự cố"
+    },
+    "تقرير {n} لتليفون تاني اتأجل": {
+      "ru": "Отчётов другого телефона отложено: {n}",
+      "en": "Reports from another phone set aside: {n}",
+      "zh": "已搁置其他手机的报告：{n}",
+      "ar": "تقرير {n} لتليفون تاني اتأجل",
+      "es": "Informes de otro teléfono apartados: {n}",
+      "pt": "Relatórios de outro telefone postos de parte: {n}",
+      "vi": "Báo cáo của máy khác được để riêng: {n}"
     }
   }
 }
