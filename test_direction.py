@@ -52,7 +52,8 @@ class TheSameIncidentCountsOnce(AFolder):
         self.assertEqual(len(summary['reports']), 1)
         values = {dict(item.values)['what']: dict(item.values)['value']
                   for item in claims if item.kind == C.READING}
-        self.assertEqual(values[direction.WHAT_REPORTS], '1')
+        self.assertEqual(values[direction.WHAT_IN_FOLDER], '1')
+        self.assertNotIn(direction.WHAT_REPORTS, values)
 
 
 class ThisPhoneOnly(AFolder):
@@ -76,6 +77,32 @@ class BothDates(AFolder):
         self.assertEqual(reports[0]['pulled_at'], '2026-12-31 00:00')
 
 
+class NoPhoneNoAttribution(AFolder):
+    def test_without_a_connected_phone_the_count_is_the_folders_and_not_a_phones(self):
+        """A report belongs to the phone that wrote it. With nothing connected the card cannot
+        say whose reports these are, so it counts the folder and says so, and it sets nothing
+        aside, because nothing was compared."""
+        shutil.copy(JETSAM, self.root / 'JetsamEvent-a.ips')
+        shutil.copy(PANIC, self.root / 'panic-full-b.ips')
+        claims, summary = self.card()
+        values = {dict(item.values)['what']: dict(item.values)['value']
+                  for item in claims if item.kind == C.READING}
+        self.assertEqual(values[direction.WHAT_IN_FOLDER], '2')
+        self.assertNotIn(direction.WHAT_REPORTS, values)
+        self.assertNotIn(direction.WHAT_SET_ASIDE, values)
+        self.assertEqual(summary['set_aside'], 0)
+
+    def test_with_a_phone_the_other_devices_reports_are_set_aside(self):
+        shutil.copy(JETSAM, self.root / 'JetsamEvent-ipod.ips')          # iPod7,1
+        shutil.copy(PANIC, self.root / 'panic-full-iphone.ips')          # iPhone9,2
+        claims, summary = self.card(product='iPod7,1')
+        values = {dict(item.values)['what']: dict(item.values)['value']
+                  for item in claims if item.kind == C.READING}
+        self.assertEqual(values[direction.WHAT_REPORTS], '1')
+        self.assertEqual(values[direction.WHAT_SET_ASIDE], '1')
+        self.assertEqual(summary['set_aside'], 1)
+
+
 class TheFamilies(AFolder):
     def test_each_report_is_named_by_its_own_family(self):
         shutil.copy(JETSAM, self.root / 'JetsamEvent-a.ips')
@@ -94,7 +121,7 @@ class TheFamilies(AFolder):
         self.assertEqual(summary['counts']['jetsam'], 1)
         values = {dict(item.values)['what']: dict(item.values)['value']
                   for item in claims if item.kind == C.READING}
-        self.assertEqual(values[direction.WHAT_REPORTS], '2')
+        self.assertEqual(values[direction.WHAT_IN_FOLDER], '2')
         self.assertEqual(values[direction.WHAT_PANICS], '1')
         self.assertEqual(values[direction.WHAT_JETSAM], '1')
         self.assertIn('→', values[direction.WHAT_PERIOD])

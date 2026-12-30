@@ -27983,6 +27983,24 @@
       "es": "Informes de otro teléfono apartados: {n}",
       "pt": "Relatórios de outro telefone postos de parte: {n}",
       "vi": "Báo cáo của máy khác được để riêng: {n}"
+    },
+    "отчётов в папке": {
+      "ru": "отчётов в папке",
+      "en": "reports in the folder",
+      "zh": "文件夹中的报告数",
+      "ar": "عدد التقارير في المجلد",
+      "es": "informes en la carpeta",
+      "pt": "relatórios na pasta",
+      "vi": "số báo cáo trong thư mục"
+    },
+    "Нужен подключённый телефон: отчёты принадлежат тому, кто их записал.": {
+      "ru": "Нужен подключённый телефон: отчёты принадлежат тому, кто их записал.",
+      "en": "A connected phone is needed: a report belongs to the phone that wrote it.",
+      "zh": "需要连接手机：报告属于写下它的那台手机。",
+      "ar": "لازم تليفون متوصل: التقرير بيخص التليفون اللي كتبه.",
+      "es": "Hace falta un teléfono conectado: un informe pertenece al teléfono que lo escribió.",
+      "pt": "É preciso um telefone ligado: um relatório pertence ao telefone que o escreveu.",
+      "vi": "Cần kết nối điện thoại: báo cáo thuộc về máy đã ghi ra nó."
     }
   }
 }

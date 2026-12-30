@@ -4050,10 +4050,12 @@ return Object.keys(values).length?fillKey(row.key,values):T(row.key)}
 function renderDirection(d){const box=document.querySelector('[data-direction-card]');if(!box)return;
 const sig=JSON.stringify([language,d]);if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
 const claims=(d&&d.claims)||[];
+if(d&&d.needs_device){box.hidden=false;box.replaceChildren();
+const head=document.createElement('div');head.className='data-label';head.textContent=T('اتجاه الأعطال');box.append(head);
+box.append(errorLine(T('Нужен подключённый телефон: отчёты принадлежат тому, кто их записал.'),'notice'));return}
 if(!claims.length){box.hidden=true;return}
 box.hidden=false;
 const head=document.createElement('div');head.className='data-label';head.textContent=T('اتجاه الأعطال')+' · '+(d.reports||0);box.append(head);
-if(d.set_aside)box.append(errorLine(fillKey('تقرير {n} لتليفون تاني اتأجل',{n:String(d.set_aside)}),'small'));
 const BADGE={reading:'Чтение',link:'Связь',hypothesis:'Гипотеза'};
 for(const row of claims){const line=document.createElement('div');line.className='claim claim-'+row.kind;
 const badge=document.createElement('span');badge.className='claim-badge';badge.textContent=T(BADGE[row.kind]||'Чтение');line.append(badge);

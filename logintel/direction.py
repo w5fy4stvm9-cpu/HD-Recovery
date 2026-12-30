@@ -47,6 +47,9 @@ FAMILY_QUESTION = {
 }
 
 WHAT_REPORTS = 'отчётов у этого телефона'
+# Without a connected phone there is no "this phone": the same count is then the folder's own,
+# and it says so rather than attributing another device's reports to a phone that is not here.
+WHAT_IN_FOLDER = 'отчётов в папке'
 WHAT_PANICS = 'из них паник'
 WHAT_JETSAM = 'из них Jetsam'
 WHAT_PERIOD = 'период отчётов'
@@ -157,7 +160,8 @@ def claims(folder, product=''):
     and one hypothesis when the reports themselves show a memory shortage."""
     found, set_aside = scan(folder, product)
     made = []
-    made.append(C.count(WHAT_REPORTS, len(found), 'folder: one per incident_id'))
+    made.append(C.count(WHAT_REPORTS if product else WHAT_IN_FOLDER, len(found),
+                        'folder: one per incident_id'))
     if set_aside:
         made.append(C.count(WHAT_SET_ASIDE, set_aside, 'folder: other products'))
     if not found:
