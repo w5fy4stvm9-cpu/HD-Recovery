@@ -211,6 +211,14 @@ IDENTITY_KEYS=(('ecid','UniqueChipID'),('model_number','ModelNumber'),('region',
                ('activation','ActivationState'),('timezone','TimeZone'),('cpu','CPUArchitecture'),
                ('hardware','HardwareModel'),('password_protected','PasswordProtected'),
                ('chip_id','ChipID'),('board_id','BoardId'),('hardware_platform','HardwarePlatform'),
+               # Four the identity read carried all along on the builds that print them, and
+               # this program never kept: the die's own identifier beside the chip's, the logic
+               # board's serial, the wireless module's board serial, and the bootloader's
+               # version. Each is a value the phone printed in the same one answer, so reading
+               # them costs no extra call; a build that does not print one leaves the field
+               # empty and the row says the source answered without it.
+               ('die_id','DieID'),('mlb_serial','MLBSerialNumber'),
+               ('wifi_serial','WirelessBoardSerialNumber'),('iboot','FirmwareVersion'),
                # The four the reference dialog shows and this card did not: the partition scheme
                # the volume uses, the radio the phone is registered on, whether the hardware
                # supports telephony at all, and the locale region the phone is set to, which is
@@ -224,7 +232,10 @@ CACHE_DOMAIN='com.apple.mobile.lockdown_cache'
 CACHE_KEYS=(('partition','PartitionType'),('wireless_technology','ActiveWirelessTechnology'),
             ('telephony','TelephonyCapability'),('locale','Locale'),
             ('protocol','ProtocolVersion'),('sim_tray','SIMTrayStatus'),
-            ('imsi','InternationalMobileSubscriberIdentity'))
+            ('imsi','InternationalMobileSubscriberIdentity'),
+            # The board's serial is the one identity key a build can leave out of the global
+            # answer and still hold in the cache of values it has already answered with.
+            ('mlb_serial','MLBSerialNumber'))
 
 # The domain the phone keeps its language and region settings in, asked once when the global
 # answer carried no locale. AppleLocale is the name iOS uses for the same value.
@@ -356,6 +367,11 @@ def device_details(root):
                                 rc=rc,lockdown=(' · lockdownd '+code.group(1)) if code else '',out=text[:200]),'unavailable')
     lines=dict(re.findall(r'(?m)^([A-Za-z0-9_]+):[ \t]*(.*)$',text))
     result={'udid':udid,'fields':{},'untrusted':False}
+    # The UDID is the handle every tool asks for and the record is keyed by serial, so it is
+    # kept as a field too: a phone whose NAND or serial was rewritten keeps this number while
+    # its serial changes, and that difference is the one that tells a technician the board did
+    # not move.
+    result['fields']['udid']=udid
     for field,key in DETAIL_KEYS: result['fields'][field]=lines.get(key,'')[:120]
     for field,key in IDENTITY_KEYS: result['fields'][field]=lines.get(key,'')[:120]
     for field,key in CELLULAR_KEYS:

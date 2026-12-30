@@ -81,6 +81,11 @@ PLAIN = (('cycle_count', ('CycleCount',)),
          ('trusted_battery', ('TrustedBatteryEnabled',)),
          ('auth_pass', ('TrustedBatteryAuthPass',)))
 
+# The charger's own report, which sits inside the battery entry while a charger is connected.
+# Absent with no charger is a state, not a missing number: a phone on battery has no adapter.
+ADAPTER = (('adapter_watts', 'Watts', 'W'), ('adapter_current_ma', 'Current', 'mA'),
+           ('adapter_voltage_mv', 'Voltage', 'mV'), ('adapter_family', 'FamilyCode', ''))
+
 # Asked in this order. A later source fills only the keys the earlier ones did not answer.
 SOURCES = (
     ('entry:AppleSmartBattery', ('ioregentry', 'AppleSmartBattery')),
@@ -230,6 +235,14 @@ def parse(text):
             values['current_capacity_mah'] = value
             keys['current_capacity_mah'] = path
             units['current_capacity_mah'] = 'mAh'
+
+    for name, key, _unit in ADAPTER:
+        for path, found, value in entries:
+            if found == key and 'AdapterDetails' in path \
+                    and isinstance(value, (int, float)) and not isinstance(value, bool):
+                values[name] = int(value)
+                keys[name] = '.'.join(path + (key,))
+                break
 
     if not values:
         return {}

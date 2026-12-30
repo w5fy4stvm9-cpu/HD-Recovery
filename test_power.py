@@ -41,6 +41,25 @@ class EveryNumberCarriesItsKey(unittest.TestCase):
         self.assertEqual(brief['fields']['temperature_c']['value'], 30.12)
         self.assertEqual(brief['missing_fields'], [])
 
+    def test_the_chargers_numbers_travel_with_the_reading_and_say_they_are_the_chargers(self):
+        with_adapter = dict(FULL)
+        with_adapter['values'] = dict(FULL['values'], adapter_watts=20, adapter_current_ma=3000,
+                                      adapter_voltage_mv=9000, adapter_family=2147483648)
+        adapter = power.brief(with_adapter, DOMAIN)['adapter']
+        self.assertTrue(adapter['present'])
+        self.assertEqual(adapter['watts'], 20)
+        self.assertEqual(adapter['current_ma'], 3000)
+        self.assertEqual(adapter['voltage_mv'], 9000)
+        self.assertEqual(adapter['source'], 'AdapterDetails')
+        # The phone's own numbers are untouched by the charger's.
+        self.assertEqual(power.brief(with_adapter, DOMAIN)['fields']['voltage_mv']['value'], 4013)
+
+    def test_no_charger_is_a_state_and_not_a_missing_number(self):
+        adapter = power.brief(FULL, DOMAIN)['adapter']
+        self.assertFalse(adapter['present'])
+        self.assertIsNone(adapter['watts'])
+        self.assertEqual(adapter['source'], '')
+
     def test_the_card_keeps_the_names_the_battery_card_already_reads(self):
         brief = power.brief(FULL, DOMAIN)
         for name in ('cycle_count', 'design_capacity', 'full_charge_capacity', 'capacity_ratio',

@@ -190,6 +190,16 @@ def brief(answer, domain=None, mode='booted', at=None):
         'fully_charged': fully,
         'charge_percent': _number(domain.get('BatteryCurrentCapacity')),
         'direction': _direction(charging, current),
+        # The charger's own report, when one is connected. Each number is the adapter's, not the
+        # phone's, and the card that shows them says so; with no charger every one is None and
+        # `present` is False, which is a phone on battery rather than a reading that failed.
+        'adapter': {'watts': values.get('adapter_watts'),
+                    'current_ma': values.get('adapter_current_ma'),
+                    'voltage_mv': values.get('adapter_voltage_mv'),
+                    'family': values.get('adapter_family'),
+                    'present': any(values.get(name) is not None for name, _key, _unit in gauge.ADAPTER),
+                    'source': 'AdapterDetails' if any(values.get(name) is not None
+                                                      for name, _key, _unit in gauge.ADAPTER) else ''},
         'answered': list(answer.get('answered') or []),
         'reason': answer.get('reason', ''),
     }

@@ -61,7 +61,17 @@ FIELDS = (
     ('model_number', 'Номер модели', 'board'),
     ('hardware', 'Модель платы', 'board'),
     ('serial', 'Серийный номер', 'board'),
+    # The serials of the parts that move between phones. A serial that changed under the same
+    # serial number is the one comparison this file can make that a technician cannot make by
+    # looking: the board, the wireless module and the modem each carry their own number, and a
+    # board that was swapped while the NAND stayed put keeps this phone's serial and changes
+    # every row below.
+    ('mlb_serial', 'Серийный номер платы', 'board'),
+    ('wifi_serial', 'Серийный номер Wi-Fi', 'board'),
+    ('battery_serial', 'Серийный номер аккумулятора', 'board'),
     ('ecid', 'ECID', 'board'),
+    ('die_id', 'DieID', 'board'),
+    ('udid', 'UDID', 'board'),
     ('chip_id', 'ChipID', 'board'),
     ('board_id', 'BoardId', 'board'),
     ('region', 'Регион продажи', 'board'),
@@ -71,8 +81,12 @@ FIELDS = (
     ('imei', 'IMEI 1', 'radio'),
     ('imei2', 'IMEI 2', 'radio'),
     ('meid', 'MEID', 'radio'),
+    ('baseband_serial', 'Серийный номер модема', 'radio'),
     ('version', 'Версия iOS', 'software'),
     ('build', 'Сборка iOS', 'software'),
+    # The bootloader's version moves with an iOS update like the two above it, and stays put
+    # when they do not; it is a software fact, not a part.
+    ('iboot', 'Версия iBoot', 'software'),
     ('activation', 'Состояние активации', 'software'),
     ('name', 'Имя устройства', 'user'),
     ('locale', 'Регион системы', 'user'),
@@ -263,6 +277,52 @@ def checks(values):
                        'и знает не все модели.', hardware=hardware, product=product, boards=listed)}]
 
 
+def _find(devices, serial='', ecid=''):
+    """The record this read belongs to, and how it was found: 'ecid', 'serial' or 'new'.
+
+    The ECID first. It is etched in the silicon and never repeats, so a phone whose serial was
+    rewritten - the SysCfg case, or an unlink - is still the same phone and the comparison is
+    still against its own history.
+
+    The serial second. A board swap carries the NAND, and with it the serial, onto a different
+    chip, so the ECID is new and the serial is the only thread back to the record the technician
+    has been keeping.
+
+    Neither alone is enough: the ECID match loses the board swap, the serial match loses the
+    rewritten serial. So both are tried, and when the serial is what matched and the ECID it
+    lands on is a different one, that is returned as the serial match it is - the caller names
+    the difference rather than hiding it.
+    """
+    if ecid:
+        for key, record in devices.items():
+            if not isinstance(record, dict):
+                continue
+            if _value(_entry(record, 'ecid').get('value', '')) == ecid:
+                return key, record, 'ecid'
+    if serial:
+        for key, record in devices.items():
+            if not isinstance(record, dict):
+                continue
+            if _value(_entry(record, 'serial').get('value', '')) == serial \
+                    or _value(record.get('serial', '')) == serial:
+                return key, record, 'serial'
+    return '', {}, 'new'
+
+
+def _key_for(devices, serial, ecid):
+    """The id a new record is stored under: the serial, unless that id is already taken.
+
+    Two phones can arrive with the same serial - a duplicated serial is one of the cases this
+    matcher exists for - and a dict keyed by the serial would keep only the second, so the
+    second goes under its ECID instead. Every lookup goes through the fields rather than the
+    key, so a file written by 1.27.0 needs no migration: its keys are the serials they always
+    were, and a record found by its ECID is never moved to a new key when its serial changes.
+    """
+    if serial and not isinstance(devices.get(serial), dict):
+        return serial
+    return ('ecid:%s' % ecid) if ecid else serial
+
+
 def remember(values, source='ideviceinfo', when=None, file_path=None):
     """Record one read and answer with what changed since the record.
 
@@ -275,6 +335,7 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
         store = load(file_path)
         devices = store.setdefault('devices', {})
         serial = current.get('serial', {}).get('value', '')
+        ecid = current.get('ecid', {}).get('value', '')
         where = str(path(file_path))
         if not serial:
             return {'state': 'no_serial', 'serial': '', 'sentence': t(
@@ -282,7 +343,8 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
                 'не с чем.'), 'notes': [], 'changes': [], 'missing': [], 'added': [], 'checks': [],
                 'first_seen': '', 'last_seen': '', 'last_agreed': '', 'reads': 0,
                 'fields': 0, 'path': where}
-        existing = devices.get(serial) if isinstance(devices.get(serial), dict) else {}
+        key, found, how = _find(devices, serial, ecid)
+        existing = found if isinstance(found, dict) else {}
         record = dict(existing)
         record.setdefault('serial', serial)
         record.setdefault('fields', {})
@@ -295,8 +357,12 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
         # carries: a hand-edited or half-written entry reads as a first read, not as a phone
         # that changed every field at once.
         first = not record['fields']
-        # The read this one is compared with, taken before the record is touched.
+        # The read this one is compared with, taken before the record is touched. The ECID the
+        # record already held is read here too: `record` shares its fields dictionary with the
+        # entry it was copied from, so reading it after the update below would compare the new
+        # ECID with itself and the banner would never appear.
         previous = record.get('last_seen', '')
+        stored_ecid = _value(_entry(record, 'ecid').get('value', ''))
         changes, missing, added = [], [], []
         if not first:
             for field, label, group in FIELDS:
@@ -332,7 +398,10 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
                                      for item in changes]}])[-HISTORY:]
         elif not first:
             record['last_agreed'] = stamp
-        devices[serial] = record
+        # The record keeps the serial this read printed, and stays where it was found: a key is
+        # an id, so a record matched by its ECID is not moved when the serial it prints changes.
+        record['serial'] = serial
+        devices[key or _key_for(devices, serial, ecid)] = record
         save(store, file_path)
 
         compared = [field for field, _label, _group in FIELDS
@@ -368,7 +437,16 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
         for item in changes:
             item['cause'] = t(CAUSES.get(item['group'], CAUSES['board']))
             item['normal'] = item['group'] in NORMAL
-        return {'state': state, 'serial': serial, 'sentence': sentence, 'notes': notes,
+        # The one case the match itself has to state: the serial found a record whose ECID is a
+        # different one. That is what a serial moved onto a donor board, or a duplicated serial,
+        # looks like from here, and this program cannot tell which of them happened - so the
+        # line says what was matched and what differs, and nothing about why.
+        banner = ''
+        if how == 'serial' and ecid and stored_ecid and stored_ecid != ecid:
+            banner = t('Совпадение по серийному номеру: ECID отличается от записанного ранее.')
+        return {'state': state, 'serial': serial, 'ecid': ecid, 'banner': banner,
+                'match': {'how': how, 'ecid_recorded': stored_ecid, 'ecid_now': ecid},
+                'sentence': sentence, 'notes': notes,
                 'changes': changes, 'missing': missing, 'added': added,
                 'checks': checks(values), 'first_seen': record.get('first_seen', ''),
                 'last_seen': record.get('last_seen', ''),
@@ -422,7 +500,13 @@ def forget(serial, file_path=None):
             raise RecordError(t('Не выбран серийный номер для удаления.'))
         store = load(file_path)
         devices = store.get('devices') or {}
-        gone = devices.pop(wanted, None) is not None
+        # The dict key is an id, not the serial: a record matched by its ECID keeps the key it
+        # was stored under while printing the serial it prints now, so the row the technician
+        # clicks carries the serial and the entry is found by it.
+        key = wanted if isinstance(devices.get(wanted), dict) else ''
+        if not key:
+            key = _find(devices, serial=wanted)[0]
+        gone = devices.pop(key, None) is not None if key else False
         if gone:
             save(store, file_path)
         return {'removed': gone, 'serial': wanted, 'total': len(devices),

@@ -58,6 +58,11 @@ REASONS = {
     'not_checked': 'Не проверено.',
     'mg_closed': 'MobileGestalt закрыт с iOS 17.4.',
     'no_answer': 'Источник ответил без этого ключа.',
+    # The phone is not booted. Nothing on this page is answered in Recovery or DFU, so no row
+    # is a missing value and none is a failed read: each keeps its place and says the mode it
+    # needs, which is the sentence the baseband card already uses for a row it cannot measure.
+    'not_in_mode': 'Недоступно в текущем режиме: этот запрос к телефону возможен только когда '
+                   'он загружен и разблокирован.',
     'cable_error': 'Телефон не ответил на этот запрос по кабелю.',
     # Two sentences, because four identical paragraphs under one another is a card that looks
     # broken: the row a technician reads first says where the answer lives, and the rows under
@@ -272,7 +277,7 @@ def pre_intake(mdm=None, egypt=None):
 
 
 def build(fields=None, model_name='', chip='', battery=None, parts=None, udid='', nodes=None,
-          mdm=None, egypt=None):
+          mdm=None, egypt=None, mode=''):
     """The page: eight groups, every row present, each with a value or its reason.
 
     Every argument is an answer that was actually read. Nothing here invents a value: a row
@@ -296,11 +301,26 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      '' if model_name else 'not_published'))
     rows.append(_row('serial', 'Серийный номер', f.get('serial', ''), 'read' if f.get('serial') else 'refused',
                      '' if f.get('serial') else 'not_published'))
+    # The board's serial comes from MobileGestalt first, because that is the answer the parts
+    # read already takes. iOS 17.4 closed that path, and the sentence the row carried after it
+    # was that the value is not on the phone - which was wrong: the phone prints
+    # MLBSerialNumber in its own global answer on the builds that answer it, and the cache of
+    # values it has already given out can carry it too. Both are the phone's word, so the row
+    # takes them in that order and names the one that answered.
     board = p.get('board', '')
+    board_note = ''
+    if not board and f.get('mlb_serial'):
+        board = f['mlb_serial']
+        board_note = 'lockdown/MLBSerialNumber'
     rows.append(_row('board_serial', 'Серийный номер платы', board, 'read' if board else 'refused',
-                     '' if board else 'mg_closed'))
+                     '' if board else 'mg_closed', note=board_note))
     rows.append(_row('ecid', 'ECID', f.get('ecid', ''), 'read' if f.get('ecid') else 'refused',
                      '' if f.get('ecid') else 'not_published'))
+    # The die's own identifier, printed beside the chip id in the same answer. On some
+    # generations it is the same number as UniqueChipID and on others it is a different one,
+    # so it is its own row rather than a second name for ECID.
+    rows.append(_row('die_id', 'DieID', f.get('die_id', ''), 'read' if f.get('die_id') else 'refused',
+                     '' if f.get('die_id') else 'no_answer', note='lockdown/DieID'))
     rows.append(_row('udid', 'UDID', udid or f.get('udid', ''), 'read' if (udid or f.get('udid')) else 'refused',
                      '' if (udid or f.get('udid')) else 'not_published'))
     # Capacity and colour are one row in the reference and two different facts here: the
@@ -328,6 +348,11 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
         note = (note + ' · ' + f['version_source']).strip()
     rows.append(_row('firmware', 'Версия iOS', f.get('version', ''), 'read' if f.get('version') else 'refused',
                      '' if f.get('version') else 'not_published', note=note))
+    # The bootloader's own version, which the phone prints as FirmwareVersion (iBoot-7459.140.15)
+    # and which is a different fact from the iOS version above it: a phone restored to the same
+    # iOS can carry a different iBoot, and a chain-of-trust question is answered by this one.
+    rows.append(_row('iboot', 'Версия iBoot', f.get('iboot', ''), 'read' if f.get('iboot') else 'refused',
+                     '' if f.get('iboot') else 'no_answer', note='lockdown/FirmwareVersion'))
     rows.append(_row('model_number', 'Номер модели', f.get('model_number', ''), 'read' if f.get('model_number') else 'refused',
                      '' if f.get('model_number') else 'not_published'))
     # RegionInfo is the region the phone was sold in, and the card has always shown it under
@@ -461,7 +486,15 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
                      'read' if f.get('wireless_technology') else 'refused',
                      '' if f.get('wireless_technology') else 'no_answer',
                      note='lockdown/ActiveWirelessTechnology'))
-    rows.append(_node_row('wifi_serial', 'Серийный номер Wi-Fi', nodes, 'nand_syscfg'))
+    # The wireless module's board serial, which the phone prints in its global answer as
+    # WirelessBoardSerialNumber. The row said this value lives only on the NAND, which was
+    # wrong on every build that prints the key; the NAND sentence is now the answer only when
+    # the phone did not print it and no node named it either.
+    if f.get('wifi_serial'):
+        rows.append(_row('wifi_serial', 'Серийный номер Wi-Fi', f['wifi_serial'], 'read', '',
+                         note='lockdown/WirelessBoardSerialNumber'))
+    else:
+        rows.append(_node_row('wifi_serial', 'Серийный номер Wi-Fi', nodes, 'nand_syscfg'))
     group('radio', rows)
 
     # ---- processor and storage
@@ -480,6 +513,12 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     rows.append(_row('hardware_version', 'Версия платы', f.get('hardware_version', ''),
                      'read' if f.get('hardware_version') else 'refused',
                      '' if f.get('hardware_version') else 'no_answer', note='lockdown/ChipID'))
+    # HardwarePlatform is the chip family the board was built on (t8030, s8003), which the
+    # reference dialog shows beside the board name and this page read and then did not print.
+    rows.append(_row('platform', 'Платформа процессора', f.get('hardware_platform', ''),
+                     'read' if f.get('hardware_platform') else 'refused',
+                     '' if f.get('hardware_platform') else 'no_answer',
+                     note='lockdown/HardwarePlatform'))
     rows.append(_row('partition', 'Тип раздела', f.get('partition', ''), 'read' if f.get('partition') else 'refused',
                      '' if f.get('partition') else 'no_answer', note='lockdown/PartitionType'))
     rows.append(_fact_row('screen_size', 'Размер экрана',
@@ -552,6 +591,16 @@ def build(fields=None, model_name='', chip='', battery=None, parts=None, udid=''
     rows.append(_row('mdm_summary', 'Строка для клиента', summary, 'read', '',
                      translate=True, fields=summary_fields, written=True))
     group('mdm', rows)
+
+    if mode and mode != 'booted':
+        # A phone in Recovery or DFU has no lockdown to answer any of this. The page keeps every
+        # row and its label, so the technician sees the shape of what he will get back when the
+        # phone boots, and each row says the mode it needs instead of reading as a value the
+        # phone refused to give.
+        for block in out:
+            for row in block['rows']:
+                row.update({'state': 'refused', 'value': '', 'note': '', 'reason': 'not_in_mode',
+                            'fields': {'mode': mode}, 'written': False})
 
     counts = {'read': 0, 'refused': 0}
     for block in out:

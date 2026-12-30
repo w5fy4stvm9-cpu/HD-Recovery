@@ -1239,7 +1239,7 @@ html[data-theme=light] [data-egypt-set][data-on="1"]{background:rgba(var(--rgb-a
 
 /* A value that is a sentence, not a number, takes its own line under its label and wraps inside its card. At 1280x720 the identity card ran off the window edge with horizontal overflow hidden, so it neither fitted nor scrolled. */
 .power-line.wide{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.power-line.wide b{text-align:start;overflow-wrap:anywhere}
+.power-line.wide b{text-align:start;overflow-wrap:anywhere;white-space:pre-line}/* a value longer than the card wraps onto its own lines instead of being clipped at the edge */
 .card{min-width:0}
 .fact{align-items:flex-start}
 .fact-v{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere}
@@ -1686,7 +1686,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
 function sendIboot(){const f=document.getElementById('iboot-line');if(!f)return;const line=f.value.trim();if(!line)return;window.pywebview?.api?.iboot?.(line).then(r=>{if(r&&r.ok){f.value=''}else if(r&&r.error){const b=document.querySelector('[data-iboot-out]');if(b)b.textContent=r.error}})}
 
 const staticNodes=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const n=walk.currentNode,p=n.parentElement,k=n.textContent.trim();if(k&&dictionary[k]&&!p.closest('script,style,[data-val],[data-path],#heading,#subheading,#top-label,#agreement-copy,[data-console],#found'))staticNodes.push([n,k]);}
-function setLanguage(l){const meta=LANGUAGES.find(x=>x.code===l);if(!meta)return;language=l;staleLanguageDrops=0;document.querySelectorAll('[data-key]').forEach(el=>{el.replaceChildren(ltrText(el.dataset.fields?fillKey(el.dataset.key,JSON.parse(el.dataset.fields)):T(el.dataset.key)))});document.documentElement.lang=meta.lang||l;document.documentElement.dir=meta.dir||'ltr';staticNodes.forEach(([n,k])=>{n.textContent=T(k)});document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=T(e.dataset.placeholder));document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.aria)));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===l)));if(window.__langPick)window.__langPick.sync(l);if(typeof loadArduinoPorts==='function'&&typeof api==='function'&&api())loadArduinoPorts();document.querySelectorAll('.side .risk').forEach(w=>{if(w.dataset.k)w.textContent=T(w.dataset.k)});page(currentPage);backupSignature='';exportSignature='';panicSignature='';loadBackupTypes(true);if(state){logSignature='';render({...state,lines:[]})}}
+function setLanguage(l){const meta=LANGUAGES.find(x=>x.code===l);if(!meta)return;language=l;staleLanguageDrops=0;document.querySelectorAll('[data-key]').forEach(el=>{el.replaceChildren(ltrText(el.dataset.fields?fillKey(el.dataset.key,JSON.parse(el.dataset.fields)):T(el.dataset.key)))});document.documentElement.lang=meta.lang||l;document.documentElement.dir=meta.dir||'ltr';staticNodes.forEach(([n,k])=>{n.textContent=T(k)});document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=T(e.dataset.placeholder));document.querySelectorAll('[data-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.aria)));document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===l)));if(window.__langPick)window.__langPick.sync(l);if(typeof loadArduinoPorts==='function'&&typeof api==='function'&&api())loadArduinoPorts();document.querySelectorAll('.side .risk').forEach(w=>{if(w.dataset.k)w.textContent=T(w.dataset.k)});page(currentPage);backupSignature='';exportSignature='';panicSignature='';/* A card that redraws only when its data moved keeps that decision in a signature, and no signature carries the language: without this, every memoised card stays in the language the page was in when it last drew. Clearing them all here means a language change reaches every card, not only the ones that happened to redraw. */document.querySelectorAll('[data-sig]').forEach(n=>n.removeAttribute('data-sig'));loadBackupTypes(true);if(state){logSignature='';render({...state,lines:[]})}}
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=async()=>{if(agreement.open)return;languageLoaded=true;try{await api()?.set_language(b.dataset.lang)}catch(e){console.error(e)}setLanguage(b.dataset.lang)});
 let last=0,state=null,working=false,logSignature='',polling=false,bootLast=0,staleLanguageDrops=0;const api=()=>window.pywebview?.api;function page(p){if(!titles[p])return;if(p==='nand'){nmOpen();npOpen();if(api())setTimeout(()=>nandIdentityLoad(),60)}if(p==='syscfg'){scOpen();ubOpen()}if(p==='panic'&&api()){setTimeout(()=>call('utility','mode_check'),50);setTimeout(()=>panicRankLoad(),60)}if(p==='purple'&&api())setTimeout(()=>purpleOpen(),50);if(p==='arduino'&&api())loadArduinoPorts();/* The model list is a local file, and the page's own buttons need it: an empty pick-list that only fills after a second press reads as a page that did not load. */if(p==='diagnostics'&&api())setTimeout(()=>loadModels(),50);if(p==='devicefull'&&api())setTimeout(()=>loadDetailsPage(),50);if(p==='bench'&&api())setTimeout(()=>benchLoad(),50);if(p==='applediag'&&api())setTimeout(()=>appleDiagLoad(),50);/* The charging readout is a spawned tool, so it runs only while the page that shows it is
    open, and stops when the technician leaves. The DFU timer needs no such switch: it is fed
@@ -5176,6 +5176,28 @@ function powerReason(p){
   if(!names.length)return '';
   return T('Телефон не сообщил: {list}.').split('{list}').join(names.join(', '));
 }
+/* The charger's own four numbers, beside the battery's: the voltage it gives, the maximum current
+   it offers, its watts, and the charger/protocol identifier FamilyCode carries. The adapter
+   reports these about itself, not about the phone, so they sit on their own rows and each value
+   carries its field name in the cell: a key the adapter did not answer reads as not present with
+   its own name on it, and never as a zero the phone did not send. With no charger connected the
+   row says that, instead of drawing four absences. Nothing here is derived from another number. */
+const ADAPTER_NAME={watts:'Мощность',current_ma:'Ток',voltage_mv:'Напряжение',family:'Семейство'};
+function adapterValue(a,key,unit){
+  const v=a[key];
+  if(v===null||v===undefined)return T(ADAPTER_NAME[key])+': '+T('Не сообщено');
+  return T(ADAPTER_NAME[key])+': '+ltrValueText(v+(unit||''));
+}
+function adapterRows(p){
+  const a=(p&&p.adapter)||null;if(!a)return [];
+  if(!a.present)return p.state==='reported'?[[T('Зарядное устройство'),T('Не подключено')]]:[];
+  // One value per line: three names and three numbers joined by a separator wrap into a block
+  // that reads as a run-on in either direction, and a wrapped separator lands at the start of a
+  // line in Arabic. A line each keeps every field name beside its own number.
+  return [[T('Зарядное устройство'),adapterValue(a,'watts',' W')],
+          [T('Адаптер'),[adapterValue(a,'current_ma',' mA'),adapterValue(a,'voltage_mv',' mV'),
+                         adapterValue(a,'family','')].join('\n')]];
+}
 function powerRows(p){
   const f=(p&&p.fields)||{},na='—';
   const word=p?(p.direction==='charging'?T('заряд'):p.direction==='discharging'?T('разряд'):p.direction==='idle'?T('покой'):''):'';
@@ -5196,7 +5218,7 @@ function renderPower(s){
   const bat=p||(dd&&dd.battery)||{};
   const mode=watchMode(s);
   const sig=JSON.stringify([f.battery,f.storage_total,f.storage_free,f.storage_reclaimable,f.cycles,dd?1:0,
-    p?p.at:null,p?p.mode:null,p?p.fields:null,p?p.missing_fields:null,p?p.direction:null,p?p.state:null,mode,powerOpen]);
+    p?p.at:null,p?p.mode:null,p?p.fields:null,p?p.missing_fields:null,p?p.direction:null,p?p.state:null,p?p.adapter:null,mode,powerOpen]);
   if(host.dataset.sig===sig)return;host.dataset.sig=sig;host.replaceChildren();
   if(!dd){host.hidden=true;return}
   host.hidden=false;
@@ -5216,7 +5238,7 @@ function renderPower(s){
   if(!got(bat.capacity_ratio))reasons.push(nandTextV('k_why_no_ratio'));
   if(!got(bat.cycle_count))reasons.push(nandTextV('k_why_no_cycles'));
   if(why)reasons.push(why);
-  const lines=powerRows(p);
+  const lines=powerRows(p).concat(adapterRows(p));
   const extra=[[nandTextV('k_capacity_ratio'),ratio],[nandTextV('k_design_capacity'),design],
     [nandTextV('k_full_capacity'),full]];
   if(reasons.length)extra.push([T('Не прочитано'),reasons.join(' ')]);
@@ -7080,6 +7102,11 @@ function recordRow(cells){const tr=document.createElement('tr');cells.forEach(c=
 function recordTable(box,titles,rows){const table=document.createElement('table');table.className='nm-table';const head=document.createElement('tr');titles.forEach(t=>{const th=document.createElement('th');th.textContent=t;head.append(th)});table.append(head);rows.forEach(r=>table.append(r));box.append(table);return table}
 function recordPaint(result){const box=document.querySelector('[data-record-body]');const note=document.querySelector('[data-record-note]');const file=document.querySelector('[data-record-file]');
   if(!box)return;box.replaceChildren();
+  /* The one line the match itself has to state: the serial found a record whose ECID is a
+     different one, which is what a serial moved onto a donor board or a duplicated serial looks
+     like from here. It sits above the comparison and says what was matched and what differs -
+     never why, and never a word about the part. */
+  if(result.banner){const banner=document.createElement('p');banner.className='notice';banner.setAttribute('data-record-banner','');banner.append(ltrText(result.banner));box.append(banner)}
   if(file)file.textContent=recordWord('file')+': '+(result.path||'');
   recordNote(note,result.sentence,'small');
   const meta=document.createElement('p');meta.className='small';meta.append(ltrText(result.meta||''));box.append(meta);
