@@ -61,15 +61,6 @@
       "pt": "Linha {where}:",
       "vi": "Dòng {where}:"
     },
-    "Связь: {subject} → {target} — {table}": {
-      "ru": "Связь: {subject} → {target} — {table}",
-      "en": "Link: {subject} → {target} — {table}",
-      "zh": "关联：{subject} → {target} — {table}",
-      "ar": "ربط: {subject} ← {target} — {table}",
-      "es": "Vínculo: {subject} → {target} — {table}",
-      "pt": "Vínculo: {subject} → {target} — {table}",
-      "vi": "Liên kết: {subject} → {target} — {table}"
-    },
     "Восстановление идёт: журнал читается на ходу, разбор выше.": {
       "ru": "Восстановление идёт: журнал читается на ходу, разбор выше.",
       "en": "The restore is running: the log is read as it is written, and the reading is above.",
@@ -80,10 +71,9 @@
       "vi": "Đang phục hồi: nhật ký được đọc ngay khi ghi, phần đọc ở phía trên."
     },
     "Чтение": {
-      "ru": "Чтение",
       "en": "Reading",
       "zh": "读取",
-      "ar": "قراءة",
+      "ar": "القراءة",
       "es": "Lectura",
       "pt": "Leitura",
       "vi": "Đọc"
@@ -24537,14 +24527,6 @@
       "pt": "Não foi possível ler o registo de armazenamento: {error}",
       "vi": "Không đọc được bản ghi lưu trữ: {error}"
     },
-    "Чтение": {
-      "en": "Reading",
-      "zh": "读取",
-      "ar": "القراءة",
-      "es": "Lectura",
-      "pt": "Leitura",
-      "vi": "Đọc"
-    },
     "Форматирование": {
       "en": "Formatting",
       "zh": "格式化",
@@ -27767,6 +27749,15 @@
       "es": "No hay compilación seleccionada: elija una fila de la lista de arriba.",
       "pt": "Nenhuma compilação selecionada: escolha uma linha na lista acima.",
       "vi": "Chưa chọn bản dựng: hãy chọn một dòng trong danh sách bên trên."
+    },
+    "Связь: {subject} → {target} · {confidence}": {
+      "ru": "Связь: {subject} → {target} · {confidence}",
+      "en": "Link: {subject} → {target} · {confidence}",
+      "zh": "关联：{subject} → {target} · {confidence}",
+      "ar": "ربط: {subject} ← {target} · {confidence}",
+      "es": "Vínculo: {subject} → {target} · {confidence}",
+      "pt": "Vínculo: {subject} → {target} · {confidence}",
+      "vi": "Liên kết: {subject} → {target} · {confidence}"
     }
   }
 }

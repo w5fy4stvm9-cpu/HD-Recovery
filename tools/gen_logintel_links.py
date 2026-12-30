@@ -100,6 +100,23 @@ def target_kind(name):
     return 'domain', 'generator'
 
 
+def slug(text, limit=40):
+    # The minus sign is part of the code: error -1 and error 1 are different rows and must not
+    # collapse onto one id, so it is kept rather than trimmed.
+    value = re.sub(r'[^a-z0-9-]+', '-', str(text or '').lower())[:limit]
+    return value if value.strip('-') else 'x'
+
+
+def subject_id(prefix, subject):
+    """An id from the thing the row is about, never from where it sits in the file.
+
+    A technician may quote an id back to us, so an id has to mean the same row after the
+    table is regenerated: the code, the MID, the iBoot number or the log text it matches,
+    not a counter that a new source row would shift.
+    """
+    return '%s-%s' % (prefix, slug(subject, 60))
+
+
 class Builder:
     def __init__(self):
         self.rows, self.kept_out = [], []
@@ -113,22 +130,56 @@ class Builder:
             row['quarantine_reason'] = problem
             self.kept_out.append(row)
             return None
-        if rule in self.seen:
-            # Two source rows for one subject are the source's own two readings. Both are
-            # kept, the second under its own id, and both say they contest each other: the
-            # app shows both and picks neither.
-            original = rule
-            number = 2
-            while rule in self.seen:
-                rule = '%s-%d' % (original, number)
-                number += 1
-            row = dict(row)
-            row['rule_id'] = rule
-            row['contested'] = True
-            row['contested_with'] = original
-        self.seen.add(row['rule_id'])
+        row = dict(row)
+        row['_base_id'] = rule
         self.rows.append(row)
         return row
+
+    def settle_ids(self):
+        """Give every row its final id once the whole set is known.
+
+        One row for a subject keeps the plain id. When the source holds more than one row for
+        the same subject - the panic reference documents one bitmask code in several sheets -
+        each takes a suffix made from where it sits in the source, so the id is the same after
+        any regeneration and two rows can never swap places. A row that repeats the same
+        subject, target and place is the same row and is kept out rather than numbered.
+        """
+        groups = {}
+        for row in self.rows:
+            groups.setdefault(row['_base_id'], []).append(row)
+        for base, group in groups.items():
+            unique, seen = [], set()
+            for row in group:
+                source = row.get('source_ref') or {}
+                key = (source.get('file'), source.get('sheet'), source.get('locator'),
+                       (row.get('mapped_target') or {}).get('name'))
+                if key in seen:
+                    row['quarantine_reason'] = 'duplicate-row'
+                    row['rule_id'] = None
+                    self.kept_out.append(row)
+                    continue
+                seen.add(key)
+                unique.append(row)
+            groups[base] = unique
+            if len(unique) == 1:
+                unique[0]['rule_id'] = base
+                continue
+            for row in unique:
+                source = row.get('source_ref') or {}
+                place = '|'.join([source.get('sheet') or '', source.get('locator') or '',
+                                  (row.get('mapped_target') or {}).get('name') or ''])
+                digest = hashlib.sha1(place.encode('utf-8')).hexdigest()[:5]
+                row['rule_id'] = '%s-%s' % (base, digest)
+                row['contested'] = True
+                row['contested_with'] = base
+        self.rows = [row for row in self.rows if row.get('rule_id')]
+        for row in self.rows:
+            row.pop('_base_id', None)
+        seen = set()
+        for row in self.rows:
+            if row['rule_id'] in seen:
+                raise SystemExit('two rows would share the id %s' % row['rule_id'])
+            seen.add(row['rule_id'])
 
     @staticmethod
     def problem(row):
@@ -196,7 +247,7 @@ def error_codes(builder):
         name = (domains[0] or {}).get('name') if domains else ''
         source = entry.get('source') or {}
         builder.add(base_row(
-            'ERR-%s' % code, ['restore'], token(code), scope('all', note='the catalogue gives no model scope'),
+            subject_id('ERR', code), ['restore'], token(code), scope('all', note='the catalogue gives no model scope'),
             'FACT_TABLE', name,
             {'file': source.get('file') or raw['meta'].get('workbook', ''), 'sheet': entry.get('source_sheet') or '',
              'locator': '', 'level': 'sheet', 'label': source.get('label') or '', 'meaning': source.get('meaning') or ''},
@@ -220,7 +271,7 @@ def checkpoints(builder):
             covered = boards_from_prose(models)
             board = scope('family', covered, models) if covered else scope('unresolved', note=models)
         builder.add(base_row(
-            'CP-%s' % code, ['restore'], token('0x' + code.lstrip('0x')), board, 'FACT_TABLE', name,
+            subject_id('CP', code), ['restore'], token('0x' + code.lstrip('0x')), board, 'FACT_TABLE', name,
             {'file': meta.get('workbook', ''), 'sheet': meta.get('sheet', ''), 'locator': '',
              'level': 'sheet', 'label': entry.get('confidence') or '', 'meaning': ''},
             sv))
@@ -249,7 +300,7 @@ def panic_reference(builder):
         if re.search(r'schematic', str(name), re.I):
             conditional = True
         builder.add(base_row(
-            'PANIC-%s' % (record.get('id') or code), ['panic'], pattern, board,
+            subject_id('PANIC', record.get('code_normalized') or code), ['panic'], pattern, board,
             'CONDITIONAL_HINT' if conditional else 'FACT_TABLE', name,
             {'file': source.get('file') or '', 'sheet': source.get('sheet') or '',
              'locator': source.get('location') or '', 'level': 'row',
@@ -273,7 +324,7 @@ def sensors(builder):
         else:
             board = scope('family', by_series.get(series, ()), series)
         builder.add(base_row(
-            'SENSOR-%s-%s' % (code, re.sub(r'\W+', '', series) or 'all'), ['panic'], token(code), board,
+            subject_id('SENSOR', '%s-%s' % (code, series or 'all')), ['panic'], token(code), board,
             'FACT_TABLE', row.get('component') or '',
             {'file': 'panic_sensors.json', 'sheet': row.get('source') or '', 'locator': '',
              'level': 'sheet', 'label': row.get('confidence') or '', 'meaning': row.get('traces') or ''},
@@ -297,7 +348,7 @@ def iboot(builder):
         name = claim.get('subsystem') or claim.get('label') or ''
         conditional = bool(record.get('conflict_group'))
         builder.add(base_row(
-            'IBOOT-%s' % (record.get('id') or pattern['text']), ['iboot'], pattern, board,
+            subject_id('IBOOT', pattern['text']), ['iboot'], pattern, board,
             'CONDITIONAL_HINT' if conditional else 'FACT_TABLE', name,
             {'file': first.get('file') or '', 'sheet': first.get('sheet') or '',
              'locator': ('row %s' % first.get('row')) if first.get('row') else '', 'level': 'row',
@@ -320,7 +371,7 @@ def mids(builder):
     for row in raw.get('mids') or []:
         mid = str(row.get('mid') or '')
         builder.add(base_row(
-            'MID-%s' % mid, ['register'], token(mid, 3), scope('all', note='the registry is not model-scoped'),
+            subject_id('MID', mid), ['register'], token(mid, 3), scope('all', note='the registry is not model-scoped'),
             'FACT_TABLE', row.get('company') or '',
             {'file': source.get('workbook') or 'mids.json', 'sheet': (source.get('sheets') or [''])[0],
              'locator': '', 'level': 'sheet', 'label': row.get('confidence') or '',
@@ -343,6 +394,7 @@ def main():
     sensors(builder)
     iboot(builder)
     mids(builder)
+    builder.settle_ids()
     documented = sum(1 for row in builder.rows if row['provenance'] == 'documented')
     candidate = sum(1 for row in builder.rows if row['provenance'] == 'candidate')
     meta = {

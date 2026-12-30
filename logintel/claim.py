@@ -42,14 +42,18 @@ TARGET_KINDS = ('ic', 'rail', 'path', 'signal', 'domain', 'vendor', 'needs_schem
 # left to right, because a log line inside an Arabic sentence is unreadable and a technician
 # comparing it to the file must see it as the file prints it.
 READING_FRAME = 'Строка {where}:'
-LINK_FRAME = 'Связь: {subject} → {target} — {table}'
+# The line a technician reads: the code, what it maps to, and the source's own confidence
+# word. The table's file name and the row id are not on the line - they are how we got there,
+# not what he needs to see, and a repository path on a reading line reads like a fault code.
+# The Claim still carries both, so the interface can put them in a tooltip or a detail panel.
+LINK_FRAME = 'Связь: {subject} → {target} · {confidence}'
 HYPOTHESIS_FRAME = 'Гипотеза: {claim}. Проверит: {verification}. Отменит: {kills}.'
 
 SENTENCES = {READING_FRAME: READING, LINK_FRAME: LINK, HYPOTHESIS_FRAME: HYPOTHESIS}
 
 # The fields each frame needs, so a frame can never be rendered with a hole in it.
 FIELDS = {READING_FRAME: ('where',),
-          LINK_FRAME: ('subject', 'target', 'table'),
+          LINK_FRAME: ('subject', 'target', 'confidence'),
           HYPOTHESIS_FRAME: ('claim', 'verification', 'kills')}
 
 
@@ -144,7 +148,7 @@ def link(subject, target, target_kind, table, rule, source_label, rests_on=()):
         raise ClaimError('rule %s has no source file, so it cannot be a link' % (rule,))
     if not any(getattr(item, 'kind', '') == READING for item in rests_on):
         raise ClaimError('a link stands on at least one reading, and this one stands on none')
-    data = {'subject': subject, 'target': target, 'table': table}
+    data = {'subject': subject, 'target': target, 'confidence': source_label}
     return Claim(kind=LINK, key=key, values=_values(key, data), table=table, rule=rule,
                  target=target, target_kind=target_kind, source_label=source_label,
                  rests_on=tuple(item.id() for item in rests_on))

@@ -6,7 +6,7 @@ built into the data rather than left to whoever writes the card.
 | Kind | What it says | What it must carry |
 | --- | --- | --- |
 | reading | the log or the device said this | the text verbatim, and where it was read (file and line, or the key the phone answered with) |
-| link | this line maps to this IC, rail or path | the table, the rule id, the target, and the source's own confidence word |
+| link | this line maps to this IC, rail or path | the table, the rule id, the target, and the source's own confidence word (the last two are what the line shows; the table and the rule id stay in the tooltip) |
 | hypothesis | this is what we think it means | the readings it rests on, the step that would confirm it, and what would kill it |
 
 `logintel/claim.py` holds the three kinds and their constructors. A reading is refused
@@ -60,7 +60,12 @@ answers with the same claims the rest of the family makes. `app._run_restore` al
 that file for the console; the reader is a second, read-only pass over the same bytes, ticked
 from that loop, and `run_log_live()` hands the card to the page. `ui.html` draws it in the
 run-log card: a reading per line with its number and its text quoted, a link per table row
-that matched with the rule id, and a hypothesis only when a row carries a verification step.
+that matched as the code, the target and the source's own confidence word, and a hypothesis
+only when a row carries a verification step. The table's file name and the rule id are not on
+the line: they are how the program got there, not something the technician looks up, and a
+`.json` path on a reading line reads like a fault code. Both travel with the claim and are
+shown on the row as a tooltip, so nothing is lost and nothing is on the line that does not
+belong there.
 
 Two rules the panel keeps, and why:
 

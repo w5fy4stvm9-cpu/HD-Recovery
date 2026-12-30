@@ -111,6 +111,21 @@ class TheThreeKinds(Fixture):
         with self.assertRaises(C.ClaimError):
             C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', '', rests_on=[self.reading()])
 
+    def test_a_link_line_shows_no_file_name_and_no_row_id(self):
+        """What a technician reads on the line is the code, what it maps to and the source's
+        own word. The table's file name and our row id are how we got there: on the line they
+        read like a fault code he is meant to look up, so they are not on it, in any of the
+        seven languages. The claim still carries both for the tooltip."""
+        item = C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference',
+                      rests_on=[self.reading()])
+        self.assertEqual((item.table, item.rule), (L.NAME, 'R-ALL'))
+        catalog = i18n.catalog()
+        for code in catalog.codes:
+            sentence = catalog.t(item.key, code, **item.data())
+            for unwanted in (L.NAME, '.json', 'R-ALL'):
+                self.assertNotIn(unwanted, sentence, (code, sentence))
+            self.assertIn('Reference', sentence, (code, sentence))
+
     def test_a_hypothesis_needs_a_reading_under_it(self):
         with self.assertRaises(C.ClaimError):
             C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'}, [],
@@ -516,8 +531,12 @@ class TheLiveRestoreLog(Fixture):
                 if row['kind'] == C.HYPOTHESIS:
                     continue
                 values = dict(row.get('values') or {})
-                if values.get('target'):
-                    values['target'] = catalog.t(values['target'], code)
+                # Every value that is itself a catalogue key - a target name, the source's
+                # confidence word - is shown in the language on screen; a source word the
+                # catalogue does not carry is shown exactly as the source wrote it.
+                for name, value in list(values.items()):
+                    if value in catalog.strings:
+                        values[name] = catalog.t(value, code)
                 painted = catalog.t(row['key'], code, **values)
                 self.assertFalse(re.search(r'[\u0400-\u04FF]', painted), (code, painted))
 

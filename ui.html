@@ -4036,6 +4036,9 @@ const values=Object.assign({},row.values||{});
 // has it, so it is shown in the language on screen; anything the catalogue does not carry
 // stays exactly as the source wrote it.
 if(values.target)values.target=T(values.target);
+// The source's confidence word is the source's, not ours: it is shown through the catalogue
+// when the catalogue carries it and exactly as the source wrote it when it does not.
+if(values.confidence)values.confidence=T(values.confidence);
 return Object.keys(values).length?fillKey(row.key,values):T(row.key)}
 function renderRunLive(live){const box=document.querySelector('[data-run-live]');if(!box)return;
 const st=(live&&live.state)||'';const show=(st==='live'||st==='behind');
@@ -4056,9 +4059,10 @@ const badge=document.createElement('span');badge.className='claim-badge';badge.t
 const body=document.createElement('div');body.className='claim-body';
 const text=document.createElement('div');text.className='claim-text';text.dir='auto';text.textContent=claimText(row);body.append(text);
 if(kind==='reading'&&row.quote){const quote=document.createElement('div');quote.className='claim-quote';quote.dir='ltr';quote.textContent=row.quote;body.append(quote)}
-const meta=document.createElement('div');meta.className='claim-meta';
-if(kind==='link'&&row.rule){meta.append(codeMark(row.rule))}
-if(meta.childNodes.length)body.append(meta);
+/* The table's file name and the row id are how we got here, not what the technician reads.
+   They go on the row as a tooltip; the line itself stays the code, what it maps to, and the
+   source's own confidence word. */
+if(kind==='link'){const bits=[row.table,row.rule].filter(Boolean);if(bits.length)line.title=bits.join(' · ')}
 line.append(body);box.append(line)}}}
 function renderRunLog(run,live){const box=document.querySelector('[data-run-log]');if(!box)return;
 const read=document.querySelector('[data-log-read]');if(read)read.hidden=true;

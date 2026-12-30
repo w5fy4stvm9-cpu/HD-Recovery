@@ -28,8 +28,17 @@ def rows(claims, language=None):
         # technician switched language is painted in the language he switched to. A finished
         # sentence with nothing left to say which language it was made in is the fault the
         # catalogue's `said` exists to prevent.
-        row = {'kind': item.kind, 'id': item.id(), 'key': item.key, 'values': item.data(),
-               'text': i18n.catalog().t(item.key, code, **item.data())}
+        # A value can itself be a catalogue key - a target name the workbook wrote in its own
+        # language, the source's confidence word - and then the sentence is built with it in
+        # the language on screen, the same way the interface paints it. The row keeps the raw
+        # values so a card repainted after a language switch is built from the source's words,
+        # not from the last language's.
+        catalog = i18n.catalog()
+        data = item.data()
+        shown = {name: (catalog.t(value, code) if value in catalog.strings else value)
+                 for name, value in data.items()}
+        row = {'kind': item.kind, 'id': item.id(), 'key': item.key, 'values': data,
+               'text': catalog.t(item.key, code, **shown)}
         if item.kind == _claim.READING:
             row['quote'] = item.quote
             row['where'] = item.where
