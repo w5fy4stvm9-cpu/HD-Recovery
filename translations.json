@@ -52,6 +52,42 @@
     }
   ],
   "strings": {
+    "Только драйверы": {
+      "ru": "Только драйверы",
+      "en": "Drivers only",
+      "zh": "仅驱动",
+      "ar": "برامج التشغيل فقط",
+      "es": "Solo controladores",
+      "pt": "Apenas controladores",
+      "vi": "Chỉ trình điều khiển"
+    },
+    "Драйверы": {
+      "ru": "Драйверы",
+      "en": "Driver lines",
+      "zh": "驱动行",
+      "ar": "أسطر برامج التشغيل",
+      "es": "Líneas de controlador",
+      "pt": "Linhas de controlador",
+      "vi": "Dòng trình điều khiển"
+    },
+    "Показано": {
+      "ru": "Показано",
+      "en": "Shown",
+      "zh": "已显示",
+      "ar": "معروض",
+      "es": "Mostrado",
+      "pt": "Mostrado",
+      "vi": "Đã hiện"
+    },
+    "Строк от драйверов пока нет.": {
+      "ru": "Строк от драйверов пока нет.",
+      "en": "No driver lines yet.",
+      "zh": "暂无驱动行。",
+      "ar": "لا توجد أسطر من برامج التشغيل بعد.",
+      "es": "Aún no hay líneas de controlador.",
+      "pt": "Ainda não há linhas de controlador.",
+      "vi": "Chưa có dòng trình điều khiển nào."
+    },
     "Мощность зарядного устройства": {
       "ru": "Мощность зарядного устройства",
       "en": "Charger power",
