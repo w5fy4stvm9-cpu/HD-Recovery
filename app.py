@@ -4564,6 +4564,20 @@ class Studio:
             # answer: it is the entry's own Serial string. It is carried in the fields so the
             # record can compare it like the board's and the modem's.
             fields['battery_serial']=battery.get('battery_serial') or ''
+            # The gauge's counters and the charger's profile ride in the same fields dictionary, so
+            # the record compares them across visits the way it compares the serials: a cycle count
+            # that moved and a capacity that fell are what a second visit is for. The three live
+            # numbers go too, stored with the moment they were taken and never compared.
+            _adapter=battery.get('adapter') or {}
+            for _name,_value in (('cycle_count',battery.get('cycle_count')),
+                                 ('design_capacity',battery.get('design_capacity')),
+                                 ('full_charge_capacity',battery.get('full_charge_capacity')),
+                                 ('voltage_mv',battery.get('voltage')),
+                                 ('current_ma',battery.get('amperage')),
+                                 ('temperature_c',battery.get('temperature_celsius')),
+                                 ('adapter_watts',_adapter.get('watts')),
+                                 ('adapter_family',_adapter.get('family'))):
+                fields[_name]='' if _value is None else str(_value)
             card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
                   'mode':mode,'at':datetime.now().isoformat(timespec='seconds'),
                   'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip,

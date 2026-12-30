@@ -91,11 +91,29 @@ FIELDS = (
     ('name', 'Имя устройства', 'user'),
     ('locale', 'Регион системы', 'user'),
     ('timezone', 'Часовой пояс', 'user'),
+    # What the gauge chip and the charger reported about the battery. The counters are compared,
+    # because that is the point of keeping them: a cycle count that moved and a capacity that fell
+    # are the two facts a technician reads across visits. The three live numbers are stored with
+    # the moment they were taken and are never counted as a change - a voltage read twice is two
+    # readings, not a defect.
+    ('cycle_count', 'Число циклов', 'power'),
+    ('design_capacity', 'Ёмкость по проекту', 'power'),
+    ('full_charge_capacity', 'Ёмкость полного заряда', 'power'),
+    ('adapter_watts', 'Мощность зарядного устройства', 'power'),
+    ('adapter_family', 'Семейство зарядного устройства', 'power'),
+    ('voltage_mv', 'Напряжение при последнем чтении', 'power'),
+    ('current_ma', 'Ток при последнем чтении', 'power'),
+    ('temperature_c', 'Температура при последнем чтении', 'power'),
 )
 
 # The one field the app builds rather than reads. Kept in the table above, marked here, so the
 # record can say where the value came from instead of passing it off as the phone's answer.
 DERIVED = {'model_name': 'таблица приложения'}
+
+# Numbers that are a moment rather than a state: the record keeps the last one it read, with the
+# moment it was taken, and never counts a difference between two of them as a change. A voltage
+# that moved by 40 mV is the phone doing its job, not a fact about the device.
+LIVE = ('voltage_mv', 'current_ma', 'temperature_c')
 
 # What a difference in each group can mean. Never one answer: the point of listing them is that
 # this program cannot tell which of them happened.
@@ -110,6 +128,10 @@ CAUSES = {
                 'устройства не относится.',
     'user': 'Это настройка владельца: имя, регион или часовой пояс. Меняется вручную и к записи '
             'устройства не относится.',
+    'power': 'Это батарея или зарядное устройство: число циклов растёт и ёмкость падает от '
+             'износа, заменённая батарея даёт другие числа сразу, а другое зарядное устройство '
+             'называет другую мощность и другое семейство. Что из этого произошло, здесь не '
+             'сказать.',
 }
 
 # The groups whose change is a normal event, not something to look at. The page draws the
@@ -366,6 +388,8 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
         changes, missing, added = [], [], []
         if not first:
             for field, label, group in FIELDS:
+                if field in LIVE:
+                    continue
                 now = current.get(field, {}).get('value', '')
                 had = _value(_entry(record, field).get('value', ''))
                 if now and had and not _same(field, now, had):
