@@ -87,14 +87,17 @@ with sync_playwright() as pw:
     p.wait_for_function("['Not connected','Engine not prepared'].includes(document.querySelector('[data-val=device]').textContent.trim())")
     assert p.locator('[data-action=demo]').count()==0
     assert p.locator('[data-restore]').first.is_disabled()
-    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','logcheck','boot','console','toolbox','apps','backup','center','history','updates','standard','dashboard']:
+    for key in ['device','firmware','logs','recovery','settings','diagnostics','panic','errors','boot','console','apps','backup','history','updates','standard','dashboard']:
         p.locator('[data-page='+key+']').click(); assert p.locator('[data-view='+key+']').is_visible()
     # Every page carries the mark its own danger justifies, and the mark is drawn:
     # a red square for the pages that erase, an amber triangle for the ones that
     # change the phone, nothing for the ones that only read.
-    expected_risk={'recovery':'wipe','dashboard':'wipe','console':'change','toolbox':'change','standard':'change'}
-    for key in ['dashboard','device','firmware','logs','recovery','settings','diagnostics','panic','errors',
-                'logcheck','boot','console','toolbox','apps','backup','parts','center','history','updates','standard']:
+    expected_risk={'recovery':'wipe','dashboard':'wipe','console':'change','device':'change',
+                   'standard':'change','syscfg':'change','purple':'change'}
+    # Every button in the menu, in the order the menu shows them: a page that enters or leaves
+    # Recovery, restarts the phone or writes to it carries its mark, and a page that only reads
+    # carries none. Walking the menu instead of a list typed here is what keeps the two in step.
+    for key in p.evaluate("()=>[...document.querySelectorAll('.side [data-page]')].map(b=>b.dataset.page)"):
         want=expected_risk.get(key,'read')
         got=p.evaluate("(k)=>{const n=document.querySelector('.nav[data-page='+k+']');const cs=getComputedStyle(n,'::before');"
                        "return {risk:n.dataset.risk, drawn:cs.content!=='none'&&cs.content!=='normal', shape:'polygon'===cs.clipPath.slice(0,7)?'triangle':(cs.borderRadius==='1px'?'square':'other')}}", key)
@@ -169,8 +172,8 @@ with sync_playwright() as pw:
     legend=p.locator('[data-nm-legend]').inner_text()
     assert 'R ✓' in legend and 'F ✓' in legend and tr('неизвестно','en') in legend, legend
     # Log check view: a pasted log is walked in order, and the restore stays gated by the plan only.
-    p.locator('[data-page=logcheck]').click()
-    assert p.locator('[data-view=logcheck]').is_visible()
+    p.locator('[data-page=logs]').click()
+    assert p.locator('[data-view=logs]').is_visible()
     p.fill('#log-input','ProductType: iPhone12,1\nProduct BuildVersion: 21C62\nProduct Version: 17.2\nCheckpoint started id: 0x680 (read_new_os_build_version)\nCheckpoint FAILURE id: 0x6A6 result=100: [0]D(failed to install splat)\nCheckpoint FAILURE id: 0x648 result=0: [0]D(failed to install splat)\nCongratulations! Flashing completed successfully!\n')
     p.locator('[data-log-check]').click(); p.wait_for_selector('.log-row')
     assert p.locator('.log-row').count()>=3
@@ -182,7 +185,7 @@ with sync_playwright() as pw:
     # the stop point hands its error over to the Errors view
     p.locator('.stop-card button').first.click(); p.wait_for_selector('.error-card')
     assert p.locator('[data-view=errors]').is_visible() and p.locator('.error-card').count()>=1
-    p.locator('[data-page=logcheck]').click(); p.locator('[data-log-clear]').click()
+    p.locator('[data-page=logs]').click(); p.locator('[data-log-clear]').click()
     assert p.locator('.log-row').count()==0
     # The phone's own restore record: the previous exit status and its panic log, and
     # "not reported" when the log carries no record at all. It has to appear even in a
@@ -435,7 +438,7 @@ with sync_playwright() as pw:
                "if(ratio<1.6)bad.push(t.slice(0,40)+' :: '+ratio.toFixed(2))}return bad}")
     for _theme in ('dark', 'light', 'violet'):
         p.evaluate("t=>{document.documentElement.dataset.theme=t}", _theme)
-        for _page in ('dashboard', 'panic', 'logcheck'):
+        for _page in ('dashboard', 'panic', 'logs'):
             p.locator('[data-page=%s]' % _page).click(); p.wait_for_timeout(350)
             _bad = p.evaluate("window.__contrastScan('[data-view=%s]')" % _page)
             assert _bad == [], (_theme, _page, _bad)
@@ -495,7 +498,11 @@ with sync_playwright() as pw:
         assert leaks==[], (lang, leaks)
         if lang=='ru':
             sidebar=p.locator('.side').inner_text()
-            for token in (tr(k,'ru') for k in ('WORKSPACE','Smart Diagnostics','Panic Analyzer','Device Toolbox','Firmware Center')):
+            # The menu is read in groups now, so the words a Russian technician sees are the six
+            # group labels and the two page names that stay in English on purpose.
+            for token in (tr(k,'ru') for k in ('Подключение и определение','Восстановление и прошивка',
+                                               'Диагностика','Данные и копии','Дополнительно','Программа',
+                                               'Smart Diagnostics','Panic Analyzer')):
                 assert token in sidebar, (token, sidebar)
             tall=p.locator('[data-page=recovery]').bounding_box()['height']
             short=p.locator('[data-page=settings]').bounding_box()['height']
@@ -514,7 +521,7 @@ with sync_playwright() as pw:
     p.wait_for_function("document.querySelector('[data-backup-types]').textContent.includes("+repr(photos)+")")
     assert photos in p.locator('[data-backup-types]').inner_text()
     assert '+20 100 000 0001' in p.locator('.contact-row').first.inner_text()
-    p.locator('[data-page=logcheck]').click()
+    p.locator('[data-page=logs]').click()
     p.fill('#log-input','Product BuildVersion: 21C62\nCheckpoint FAILURE id: 0x6B4 result=1113: failed to restore APFS image\n21:35:12.500    <Info> Previous restore exit status: 0\n21:35:12.502    <Info> Panic log is available:\npanic(cpu 0 caller 0xfffffff0273d4a10): "userspace watchdog timeout"\nDebugger message: panic\n')
     p.locator('[data-log-check]').click(); p.wait_for_selector('.log-row')
     leaks=p.evaluate("window.__bidiLeaks('[data-log-result]')")
@@ -560,7 +567,7 @@ with sync_playwright() as pw:
     # folded section before the loop, so a button inside one is reachable and the loop still
     # proves that every utility control on every page can be pressed.
     p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-    for key in ['diagnostics','panic','toolbox','apps','backup','parts','center','history','updates','standard']:
+    for key in ['diagnostics','panic','apps','backup','parts','history','updates','standard','device','firmware']:
         p.locator('[data-page='+key+']').click()
         p.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
         buttons=p.locator('[data-view='+key+'] [data-utility]')
@@ -579,7 +586,7 @@ with sync_playwright() as pw:
             # selector found the first match with that name, which for exit_recovery is the
             # dashboard's button - one the device card hides and disables unless the phone is in
             # Recovery - so the sweep waited on a control it had not pressed and called a live
-            # toolbox button gated.
+            # card button gated.
             try:
                 p.wait_for_function("([view,n])=>{if(document.body.getAttribute('aria-busy')==='true')return false;"
                                     "const e=document.querySelector('[data-view=\"'+view+'\"] [data-utility=\"'+n+'\"]');"
