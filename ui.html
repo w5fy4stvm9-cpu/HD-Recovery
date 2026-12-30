@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none';"><title>HD Recovery</title><script>/* The theme is decided before the first paint, so a light-mode launch never shows the dark top bar for a moment. */try{var __t=localStorage.getItem('hd-theme');if(__t==='light'||__t==='dark'||__t==='violet'){document.documentElement.dataset.theme=__t}else{document.documentElement.dataset.theme='light'}var __m=localStorage.getItem('hd-motion');if(__m==='off'||(!__m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.dataset.motion='off'}}catch(e){}</script><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: file:; connect-src 'none';"><title>HD Recovery</title><script>/* The theme is decided before the first paint, so a light-mode launch never shows the dark top bar for a moment. */try{var __t=localStorage.getItem('hd-theme');if(__t==='light'||__t==='dark'||__t==='violet'){document.documentElement.dataset.theme=__t}else{document.documentElement.dataset.theme='light'}var __m=localStorage.getItem('hd-motion');if(__m==='off'||(!__m&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.dataset.motion='off'}}catch(e){}</script><style>
 .nand-row{border:1px solid #3a5370;background:#111d2b;border-radius:12px;padding:10px 12px;margin:8px 0 0}
 .nand-row[data-tone=good]{border-color:#2f7f63;background:#132b26}
 .nand-row[data-tone=warn]{border-color:#7a5c2a;background:#241f14}
@@ -1192,7 +1192,7 @@ return null}
 /* The customer's own screen: the wallpaper the phone gave us, with the icon grid drawn on
    top of it the way the home screen carries one. Nothing is invented: the picture is the
    phone's, and when there is no picture the card keeps the plain outline it always had. */
-let wallpaperFile=null,wallpaperAsked=false;
+let wallpaperFile=null,wallpaperAsked=false,wallpaperSaid='';
 function wallpaperDraw(){
   const box=document.querySelector('[data-phone-art]');if(!box||!wallpaperFile)return false;
   const tpl=document.querySelector('[data-phone-tpls] template[data-phone="wallpaper"]');
@@ -1200,7 +1200,11 @@ function wallpaperDraw(){
   box.replaceChildren(tpl.content.cloneNode(true));
   const img=box.querySelector('[data-wall-img]');
   if(!img)return false;
-  img.setAttribute('href',wallpaperFile);
+  /* The page is the only place that learns the browser refused the picture, and a refusal used
+     to look exactly like a phone with no wallpaper: the frame, the icons and a placeholder, and
+     nothing anywhere saying why. One line per distinct source, handed to Python to write. */
+  img.onerror=()=>{const s=String(wallpaperFile||'');const why=s.indexOf(':')>0?s.slice(0,s.indexOf(':')+1):'file:';if(why===wallpaperSaid)return;wallpaperSaid=why;try{if(api()&&api().wallpaper_missing)api().wallpaper_missing(why)}catch(e){}};
+img.setAttribute('href',wallpaperFile);
   img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',wallpaperFile);
   box.dataset.state='wallpaper';box.title=T(PHONE_LABELS.normal);return true}
 function wallpaperAsk(){
@@ -1211,7 +1215,7 @@ function showPhoneArt(s){const box=document.querySelector('[data-phone-art]');if
   /* Only a phone that is running has a home screen to show. Anything else drops the picture,
      so the next phone to arrive asks for its own. */
   if(key==='normal'){wallpaperAsk();if(wallpaperFile&&wallpaperDraw())return}
-  else if(key==='none'){wallpaperFile=null;wallpaperAsked=false}
+  else if(key==='none'){wallpaperFile=null;wallpaperAsked=false;wallpaperSaid=''}
   if(box.dataset.state===key)return;/* The templates sit outside the box on purpose: drawing replaces the box's children, and templates kept inside it would be gone after the first draw. */const tpl=document.querySelector('[data-phone-tpls] template[data-phone="'+key+'"]');if(!tpl)return;box.dataset.state=key;box.replaceChildren(tpl.content.cloneNode(true));box.title=T(PHONE_LABELS[key])}
 function ibootKey(k){const n=document.querySelector('[data-iboot-text] [data-k="'+k+'"]');return n?T(n.textContent.trim()):k}
 function ibootWhy(reason,mode){

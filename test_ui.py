@@ -68,6 +68,12 @@ with sync_playwright() as pw:
     _csp=_re.search(r'Content-Security-Policy"\s+content="([^"]*)"',ui_html()).group(1)
     assert "'unsafe-eval'" not in _csp, 'the page must not need unsafe-eval'
     assert "connect-src 'none'" in _csp and "default-src 'none'" in _csp, _csp
+    # The device card hands the page a file name in the folder the page itself is opened from,
+    # and the page loads it as an image. 1.24.2 shipped `img-src data:` alone, so the policy
+    # refused every wallpaper, the card drew a broken placeholder and no test could see it: every
+    # browser test here bypasses the CSP, and the strict context below never asks for a picture.
+    _img = _re.search(r"img-src([^;]*);", _csp)
+    assert _img and 'file:' in _img.group(1), 'the card sets a file name, so the policy must allow file: images: ' + _csp
     _strict=browser.new_context(viewport={'width':1400,'height':900}).new_page(); _violations=[]
     _strict.on('console',lambda m:_violations.append(m.text) if 'Content Security Policy' in m.text else None)
     _strict.on('pageerror',lambda e:_violations.append(str(e)) if 'Content Security Policy' in str(e) else None)

@@ -633,6 +633,37 @@ class Studio:
                 {'at':time.strftime('%Y-%m-%dT%H:%M:%S'),'missing':sorted(missing)},ensure_ascii=False),
                 encoding='utf-8')
         except OSError:pass
+    def engine_self_check(self):
+        """The engine the app owns brings itself up to date at start, without a dialog.
+
+        1.23.28 said the payload is fetched again when a tool this build names is absent, and it
+        was: inside _setup, which only the "Prepare engine" button reaches. A machine that
+        updated by installing the new exe never pressed it, so an optional tool the new build
+        can use - the wallpaper reader is the one that reached a technician - stayed missing for
+        good, and the changelog promised otherwise. This is the same check, at start: only the
+        app's own payload folder, only when a tool is absent or the engine does not answer, and
+        not again inside the same six hours. The button stays as the manual way.
+        """
+        with self._lock:
+            root=Path(self._paths['engine'])
+        payload=c.payload_engine()
+        if str(root)!=str(payload):
+            # A folder the technician chose is named, never overwritten: the same rule _setup
+            # keeps. Only the payload this program downloaded is its own to replace.
+            return {'ok':False,'skipped':True,'reason':'foreign'}
+        ok,_detail=self._engine_ok(root)
+        absent=c.absent_tools(root) if ok else ()
+        if ok and not absent:
+            return {'ok':False,'skipped':True,'reason':'ready'}
+        marker=absent or tuple(name for name,_required in c.engine_tools())
+        if not self._engine_refresh_due(marker):
+            return {'ok':False,'skipped':True,'reason':'recent'}
+        self._write(self._tr('Движок на этом компьютере старше программы или неполный: скачиваю его заново.'),'info')
+        if not ok:
+            # A folder with no engine has no other record of the attempt, and a machine without
+            # internet must not try eight megabytes on every start.
+            self._note_engine_refresh(marker)
+        return self._job('Подготовка движка',self._setup)
     def _download_payload(self,reason='no_engine',tools=()):
         """Fetch, verify and unpack the release payload. Returns (folder, file count).
 
@@ -2179,6 +2210,18 @@ class Studio:
                 self._write(key, 'info' if reason in ('no-tool', 'no-device') else 'warn')
             return {'state': 'none'}
         return {'state': 'ok', 'file': card['file'], 'bytes': card.get('bytes', 0)}
+
+    def wallpaper_missing(self, reason=''):
+        """The page could not load the picture the card handed it: one line, in the log.
+
+        The card itself stays quiet on purpose, but a technician whose wallpaper never appears
+        needs one sentence that says the program tried and the page refused. The page's own
+        onerror calls this with the source it was given, so the line names what the browser
+        was asked for: 'file:' for the picture on this computer, 'data:' for an inlined one.
+        """
+        self._write(self._tr('Обои не показаны: страница отказалась загрузить картинку ({reason}).',
+                             reason=str(reason or '')[:40]), 'warn')
+        return {'ok': True}
 
     def arduino_ports(self):
         """The COM ports this machine has, and the five models the sketch knows.
@@ -4006,6 +4049,10 @@ def main():
         api._window=w;w.events.closing+=api._closing
         loaded=threading.Event();w.events.loaded+=lambda *_: loaded.set()
         api.check_updates()
+        # The updater installs an exe and leaves the payload as it was, so a tool this build can
+        # use would never arrive on a machine that updates that way. The engine brings itself up
+        # to date here, once, without a dialog and without touching a folder he chose.
+        api.engine_self_check()
         webview.start(func=_watch_first_paint,args=(loaded,),gui='edgechromium' if os.name=='nt' else None,debug=False)
     finally:
         if mutex:kernel.CloseHandle(mutex)

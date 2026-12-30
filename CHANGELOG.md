@@ -1,3 +1,21 @@
+## 1.24.3 - December 30, 2026
+
+- The customer's wallpaper never appeared, on any phone, and nothing said why. The card read the
+  picture correctly and handed the page a file name; the page's own Content-Security-Policy
+  allows images from `data:` only, so the browser refused every one of them and drew a broken
+  placeholder inside the phone frame. The policy now allows `file:` beside `data:` - the page is
+  always opened from a file in the folder the picture is written to - and a real Chromium run of
+  the shipped page, with the strict policy on and a real PNG beside it, draws the picture.
+- A picture the page refuses is no longer silent: the card's own error handler writes one log
+  line naming what the browser was asked for, so the next failure says so on his machine instead
+  of leaving a placeholder to be interpreted.
+- The engine now replaces itself when the program starts. 1.23.28 promised exactly that and put
+  the check inside the "Prepare engine" button, which a machine that updates by installing the
+  new exe never presses, so an optional tool the new build can use - the wallpaper reader is the
+  one that reached a technician - could stay missing for good. It runs at start on the app's own
+  payload folder only, once per six hours, without a dialog and with a line in the log; a folder
+  the technician chose is still never touched, and the button stays as the manual way.
+
 ## 1.24.2 - December 30, 2026
 
 - The Boot RAM disk card showed eight rows of "unknown" over a phone sitting in Recovery.

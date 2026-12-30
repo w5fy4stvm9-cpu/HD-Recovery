@@ -25470,6 +25470,24 @@
       "es": "No hay ningún registro con un ECID confirmado. Elija el registro original de Apple o colóquelo en una de estas carpetas: {folders}.",
       "pt": "Não há nenhum registro com ECID confirmado. Escolha o registro original da Apple ou coloque-o em uma destas pastas: {folders}.",
       "vi": "Không có nhật ký với ECID đã xác nhận. Hãy chọn nhật ký Apple gốc hoặc đặt nó vào một trong các thư mục sau: {folders}."
+    },
+    "Обои не показаны: страница отказалась загрузить картинку ({reason}).": {
+      "ru": "Обои не показаны: страница отказалась загрузить картинку ({reason}).",
+      "en": "The wallpaper did not show: the page refused to load the picture ({reason}).",
+      "zh": "壁纸没有显示：页面拒绝加载图片（{reason}）。",
+      "ar": "الخلفية لم تظهر: الصفحة رفضت تحميل الصورة ({reason}).",
+      "es": "El fondo no se mostró: la página rechazó cargar la imagen ({reason}).",
+      "pt": "O papel de parede não apareceu: a página recusou carregar a imagem ({reason}).",
+      "vi": "Hình nền không hiển thị: trang đã từ chối tải ảnh ({reason})."
+    },
+    "Движок на этом компьютере старше программы или неполный: скачиваю его заново.": {
+      "ru": "Движок на этом компьютере старше программы или неполный: скачиваю его заново.",
+      "en": "The engine on this computer is older than the program or incomplete: downloading it again.",
+      "zh": "本机的引擎比程序旧或不完整：正在重新下载。",
+      "ar": "المحرّك على هذا الحاسوب أقدم من البرنامج أو ناقص: أعيد تنزيله.",
+      "es": "El motor de este equipo es más antiguo que el programa o está incompleto: lo descargo de nuevo.",
+      "pt": "O motor neste computador é mais antigo que o programa ou está incompleto: vou baixá-lo de novo.",
+      "vi": "Bộ máy trên máy này cũ hơn chương trình hoặc thiếu tệp: đang tải lại."
     }
   }
 }

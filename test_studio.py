@@ -119,6 +119,31 @@ class TestTheBridgeMethodsThePageCalls(unittest.TestCase):
         answer = self.s.models_list()
         self.assertIsInstance(answer, dict)
 
+class TestTheWallpaperThatDidNotLoad(unittest.TestCase):
+    """A picture the page refused reaches the log, once, with what the browser was asked for.
+
+    The card stays quiet on purpose: a sentence on it would be a second thing to read over the
+    phone. But silence everywhere is how 1.24.2 left him with a placeholder and no reason at
+    all, so the page hands the refusal back here and this is what says it out loud.
+    """
+
+    def setUp(self):
+        self.s = Studio()
+
+    def test_the_refusal_is_one_warning_line_naming_the_source(self):
+        before = self.s._seq
+        self.assertTrue(self.s.wallpaper_missing('file:')['ok'])
+        lines = self.s.state(before)['lines']
+        self.assertEqual(len(lines), 1, lines)
+        self.assertEqual(lines[0]['level'], 'warn')
+        self.assertIn('file:', lines[0]['text'])
+
+    def test_the_page_hands_the_refusal_back(self):
+        page = (c.BASE / 'ui.html').read_text(encoding='utf-8')
+        self.assertIn('img.onerror=', page)
+        self.assertIn('api().wallpaper_missing(', page)
+
+
 class TestRamdiskCard(unittest.TestCase):
     """The Boot RAM disk card, driven through the call the page itself makes.
 
