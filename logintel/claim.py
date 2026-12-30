@@ -141,10 +141,13 @@ def link(subject, target, target_kind, table, rule, source_label, confidence='',
     wearing a table's clothes.
 
     `source_label` is the source's own word about the row, whatever kind of word it is, and
-    it travels with the claim for the tooltip. `confidence` is that word only when it is a
-    certainty - the caller passes it from the row's own `label_kind`, never from a guess -
+    it travels with the claim for the tooltip; a row whose source states nothing passes an
+    empty one, because a link is "this line maps to this target, because of a row we can
+    name" and a certainty was never part of that. `confidence` is that word only when it is
+    a certainty - the caller passes it from the row's own `label_kind`, never from a guess -
     and then it is the one judgement on the line. A word that says where the row came from
-    is not a certainty and does not go on the line.
+    is not a certainty and does not go on the line, and a row with no word gets the plain
+    frame rather than a gap where a judgement would be.
     """
     from . import links as _links
     subject = str(subject or '').strip()
@@ -158,8 +161,6 @@ def link(subject, target, target_kind, table, rule, source_label, confidence='',
         raise ClaimError('a link names the text it matched, and this one is empty')
     if not rule:
         raise ClaimError('a link names the rule it came from, and this one is empty')
-    if not source_label:
-        raise ClaimError('a link carries the source\'s own word about the row, and this one is empty')
     if confidence and confidence != source_label:
         raise ClaimError('a link\'s confidence is the source\'s own word, not %r beside %r'
                          % (confidence, source_label))
