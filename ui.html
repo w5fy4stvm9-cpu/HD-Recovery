@@ -1246,9 +1246,14 @@ html[data-theme=light] [data-egypt-set][data-on="1"]{background:rgba(var(--rgb-a
 .fact{align-items:flex-start}
 .fact-v{flex:1 1 auto;min-width:0;white-space:normal;overflow-wrap:anywhere}
 
-/* The catalogue's signing column is a reading with a date, not a live verdict: neutral ink,
-   so it cannot be taken for Apple's answer. */
-.fw-sign[data-source=catalogue]{background:rgba(var(--rgb-muted-2),.16);color:var(--muted-2);border:1px solid rgba(var(--rgb-line-strong),.38)}
+/* Signed and unsigned have to be told apart at a glance, whatever the answer came from: the
+   signed badge carries the accent, the unsigned one is a desaturated grey with no accent in it.
+   The catalogue is still marked - a dashed edge - so a catalogue answer is never taken for
+   Apple's own, but the edge no longer decides the colour. It did: one rule painted both states
+   the same muted grey, so a signed build and an unsigned one read the same on the row. */
+.fw-sign[data-signed="1"]{background:linear-gradient(105deg,var(--accent-deep),var(--accent-fill));color:var(--on-fill);border:1px solid var(--accent)}
+.fw-sign[data-signed="0"]{background:var(--surface-3);color:var(--muted);border:1px solid rgba(var(--rgb-line-strong),.38)}
+.fw-sign[data-source=catalogue]{border-style:dashed}
 
 /* A frozen mode log says so in the warning ink, so it cannot be read as a live list. */
 .mode-history [data-mode-history-note][data-paused="1"]{color:var(--accent-deep)}
