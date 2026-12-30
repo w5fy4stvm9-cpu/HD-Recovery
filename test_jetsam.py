@@ -31,6 +31,12 @@ def a_report(processes, pages=None, product='iPhone18,1', page_size=16384):
     return head + '\n' + body
 
 
+# tests/jetsam-ios12.3.ips is a real JetsamEvent report off a device: iOS 12.3 (16F156), iPod7,1,
+# 149 processes. Source: https://gist.github.com/jun66j5/aa61e539139fcf2e65b9dcb25601aa0b (raw:
+# https://gist.githubusercontent.com/jun66j5/aa61e539139fcf2e65b9dcb25601aa0b/raw). It is committed
+# redacted: the incident id is replaced by TEST-INCIDENT-0000 and crashReporterKey by forty zeros.
+# Nothing else changed - every field, every value and the exact structure are the report's own,
+# because the structure is what these tests are for, and no test depends on either real value.
 class TheRealReport(unittest.TestCase):
     """tests/jetsam-ios12.3.ips is a real report off a device: iOS 12.3, iPod7,1, 149 processes."""
 
