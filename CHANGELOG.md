@@ -1,3 +1,33 @@
+## 1.25.0 - December 30, 2026
+
+- New: the iBoot environment panel. It asks the phone for the whole environment the bootloader
+  prints - `getenv`, then `printenv` on the builds that only carry that spelling - instead of a
+  list of names this program guessed, and the per-name form is used only for names the phone
+  itself printed, or, when the whole set is refused, for the names of the published RELEASE
+  whitelist, with the source of that list named on the panel.
+- The panel is three layers: the identity `irecovery -q` already answers, with the two nonces
+  checked for all-zero bytes and for being whole; a pinned summary of the critical variables
+  with two flags only, note and warning, and no fault or error value anywhere; and the full
+  table exactly as the bootloader printed it, with search, an only-changed filter and one copy
+  per line. A variable the phone did not report has no row: no dash, no zero, no blank.
+- Every successful read is saved as a snapshot per ECID, the newest fifty kept, and compared
+  with the one before it, so a changed value names the file it moved from. The AP nonce is
+  stated against the previous reading with the time of that reading and a button that opens
+  that snapshot, and nothing else is said about it.
+- The panel exports one bundle - the identity query, the raw environment and the timestamp -
+  as JSON and as a text report in the app's language, right to left when that language is. The
+  same content is a section of the device report.
+- Five states, one component each: a phone in Normal mode, in DFU, with no engine or with no
+  phone says which and what it needs; a refusal from the phone is kept verbatim in its own box
+  with the identity still shown; a phone that names variables and answers for none says so. No
+  state is an empty screen.
+- The command that ran is printed under the status line as the engine built it - the real paths
+  and the real arguments, recorded where the tool is spawned and never composed for display.
+- IBFL and CPFM are shown as the hex the tool printed. No bit is decoded into a meaning, and a
+  label is printed only where a source states one, with the source on the row.
+- A write lock for auto-boot is designed and switched off in this version: the panel shows its
+  four stages and cannot write. Nothing in this build calls setenv or saveenv.
+
 ## 1.24.4 - December 30, 2026
 
 - The menu was one flat list of thirty pages in the order they were built. It reads in six groups
