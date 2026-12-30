@@ -18,6 +18,11 @@
   from jumping while it is being read.
 - The timeline exports as a text file with the clock its times were taken on, one line per
   event.
+- The two power cards on Device printed "not available in this mode" inside their 62px ring,
+  where it wrapped onto four lines and drew over the row beside it, while the same sentence was
+  printed again on that row. The ring carries a percentage or a dash now, the reason stays on
+  the line that owns it, and the ring clips to its own circle so nothing a card puts in it can
+  spill out again.
 
 ## 1.25.0 - December 30, 2026
 

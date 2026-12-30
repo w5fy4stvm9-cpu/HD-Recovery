@@ -72,7 +72,9 @@ def main():
         browser = pw.chromium.launch(headless=True, args=['--no-sandbox'],
                                      executable_path='/usr/bin/google-chrome')
         for name, theme in (('ar', 'light'), ('ar-dark', 'violet')):
-            ctx = browser.new_context(viewport={'width': 1366, 'height': 900},
+            # 1280x720 is the window the technician runs, so a row that only fits at a wider
+            # window would not be seen here.
+            ctx = browser.new_context(viewport={'width': 1280, 'height': 720},
                                       device_scale_factor=2, bypass_csp=True)
             page = ctx.new_page()
             page.set_content(A.ui_html())

@@ -189,7 +189,8 @@ html[data-theme=light] .dtable-extra{color:#5d7f9c}
 .iboot-cmds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .iboot-cmds button{font-size:12px;padding:3px 8px}
 .iboot-out{max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin-top:10px}
-.mini-ring{--p:0;width:62px;height:62px;flex:0 0 62px;border-radius:50%;background:conic-gradient(#73efc4 calc(var(--p)*1%),#263b53 0);display:grid;place-items:center;position:relative}.mini-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#172536}.mini-ring span{position:relative;font-size:13px;font-weight:700}.mini-ring small{position:relative;font-size:9px;color:#a0b1c4;display:block;text-align:center}.power-row{display:flex;align-items:center;gap:14px}.power-lines{min-width:0;flex:1}.power-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#aec5e0;padding:3px 0}.power-line b{color:#d7eaff;font-weight:600;text-align:end;overflow-wrap:anywhere;min-width:0}
+.mini-ring{--p:0;width:62px;height:62px;flex:0 0 62px;border-radius:50%;overflow:hidden;/* Clipped to its own circle: whatever a card puts in the ring stays inside it instead of
+   drawing over the row beside it, which is what a wrapped sentence did. */background:conic-gradient(#73efc4 calc(var(--p)*1%),#263b53 0);display:grid;place-items:center;position:relative}.mini-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#172536}.mini-ring span{position:relative;font-size:13px;font-weight:700}.mini-ring small{position:relative;font-size:9px;color:#a0b1c4;display:block;text-align:center}.power-row{display:flex;align-items:center;gap:14px}.power-lines{min-width:0;flex:1}.power-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#aec5e0;padding:3px 0}.power-line b{color:#d7eaff;font-weight:600;text-align:end;overflow-wrap:anywhere;min-width:0}
 .power-line{flex-direction:column;align-items:stretch;gap:1px}
 .power-line span{min-width:0;overflow-wrap:anywhere}
 .power-line b{flex:0 1 auto;text-align:start;min-width:0}
@@ -4831,7 +4832,12 @@ function powerCard(title,ringPct,ringLabel,lines,extra){
   const h=document.createElement('h2');h.textContent=title;card.append(h);
   const row=document.createElement('div');row.className='power-row';
   const ring=document.createElement('div');ring.className='mini-ring';ring.style.setProperty('--p',String(Math.max(0,Math.min(100,ringPct||0))));
-  const inner=document.createElement('div');const val=document.createElement('span');val.textContent=(ringPct==null?T('Недоступно в этом режиме'):((ringPct>0&&!(ringPct>=1))?ringPct.toFixed(1):Math.round(ringPct))+'%');
+  /* A circle holds a number. The sentence that says why the number is missing belongs on the
+     line beside it, where it already is: written inside a 62px ring it wrapped onto four lines,
+     drew over the row next to it, and said the same thing twice in one card. */
+  const known=ringPct!=null&&isFinite(ringPct);
+  const inner=document.createElement('div');const val=document.createElement('span');
+  val.textContent=known?((ringPct>0&&!(ringPct>=1))?ringPct.toFixed(1):Math.round(ringPct))+'%':'—';
   const lab=document.createElement('small');lab.textContent=ringLabel;inner.append(val,lab);ring.append(inner);
   const body=document.createElement('div');body.className='power-lines';
   for(const [k,v] of lines){const l=document.createElement('div');l.className='power-line';
