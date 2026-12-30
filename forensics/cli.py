@@ -48,6 +48,7 @@ def _collect(args):
     print('report sha256: %s' % result['report_sha256'])
     print('manifest: %s' % result['manifest'])
     print('manifest sha256: %s' % result['manifest_sha256'])
+    print('timeline: %s' % result.get('timeline', ''))
     return 0 if result['status'] == 'complete' else 2
 
 
@@ -89,6 +90,7 @@ def _backup(args):
     print('artifacts: %d' % result['artifacts'])
     print('report: %s' % result['report'])
     print('manifest sha256: %s' % result['manifest_sha256'])
+    print('timeline: %s' % result.get('timeline', ''))
     return 0 if result['status'] == 'complete' else 2
 
 

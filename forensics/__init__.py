@@ -36,6 +36,7 @@ import forensics.manifest as manifest
 import forensics.model as model
 import forensics.policy as policy
 import forensics.report as report
+import forensics.timeline as timeline
 
 __version__ = model.FORMAT
 STAGE = 1
@@ -103,16 +104,29 @@ def snapshot_backup(request, folder, operator, language='en'):
 
 
 def _finish(evidence, folder, language):
-    """The manifest, then the document that carries it. The order the hashes depend on."""
+    """The timeline, the manifest, then the document that carries it.
+
+    The order the hashes depend on: stage three reads the evidence set, its file is written and
+    hashed, and only then is the manifest written, so the timeline is one of the files the
+    manifest covers. It is built from the artefacts and is not one of its own events.
+    """
+    timeline_path, timeline_sha, timeline_size = timeline.write(timeline.build(evidence, folder),
+                                                               folder)
+    evidence.add_artifact(model.Artifact(id='timeline', path='timeline.json', kind='timeline',
+                                         sha256=timeline_sha, byte_size=timeline_size,
+                                         collected_at=model.now(),
+                                         source='built from the evidence set by stage three'))
     manifest_path, manifest_sha, manifest_size = manifest.write(evidence, folder)
     manifest_text = Path(manifest_path).read_text(encoding='utf-8')
     report_path, report_sha, report_size = report.write(
         evidence, folder, language=language, manifest=manifest.build(evidence),
-        manifest_sha=manifest_sha, manifest_text=manifest_text)
+        manifest_sha=manifest_sha, manifest_text=manifest_text,
+        timeline=timeline.build(evidence, folder))
     return {'status': evidence.status, 'status_reason': evidence.status_reason,
             'report': report_path, 'report_sha256': report_sha, 'report_bytes': report_size,
             'manifest': manifest_path, 'manifest_sha256': manifest_sha,
             'manifest_bytes': manifest_size,
+            'timeline': timeline_path, 'timeline_sha256': timeline_sha,
             'artifacts': len(evidence.artifacts), 'evidence': evidence,
             'device': dict(evidence.device),
             'summary': report.summary(evidence, language)}

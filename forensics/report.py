@@ -78,6 +78,26 @@ TEXT = {
                             'document\'s own hash.',
         'manifest_json': 'The manifest, as written',
         'notes': 'Notes',
+        'timeline': 'Timeline of files',
+        'timeline_intro': 'A timeline of files, not of messages or events. It orders the artefacts '
+                          'this snapshot wrote and the times the backup records. It holds no '
+                          'message, call, contact or photo: this build does not read their content.',
+        'timeline_time': 'Time',
+        'timeline_clock': 'Clock',
+        'timeline_what': 'What',
+        'timeline_source': 'Artefact',
+        'timeline_file': 'The same timeline is written beside this document as timeline.json, and '
+                         'is listed in the manifest like every other file.',
+        'clock_collection': "this tool's clock",
+        'clock_file_time': 'the backup file time',
+        'clock_backup_record': 'the backup record time',
+        'event_collection-start': 'collection started',
+        'event_collection-finish': 'collection finished',
+        'event_artifact': 'file written',
+        'event_backup-file': 'file in the backup',
+        'event_backup-written': 'the backup says it was written',
+        'content_off': 'Content parsing (messages, calls, contacts, photos) is not part of this '
+                       'build.',
         'scope_intro': 'This snapshot is a read of the device as it was at the moment of collection. '
                        'It is not a backup and it does not extract content.',
         'scope_intro_backup': 'This snapshot reads the device and the backup as they were at the '
@@ -137,6 +157,25 @@ TEXT = {
                             'بصمة هذا المستند نفسه.',
         'manifest_json': 'ملف الحصر كما كُتب',
         'notes': 'ملاحظات',
+        'timeline': 'خط زمني للملفات',
+        'timeline_intro': 'خط زمني للملفات، لا للرسائل ولا للأحداث. يرتب الملفات التي كتبتها هذه '
+                          'اللقطة والأوقات التي تسجّلها النسخة الاحتياطية. لا يحمل رسالة ولا مكالمة '
+                          'ولا جهة اتصال ولا صورة: هذا البناء لا يقرأ محتواها.',
+        'timeline_time': 'الوقت',
+        'timeline_clock': 'الساعة',
+        'timeline_what': 'الحدث',
+        'timeline_source': 'الملف',
+        'timeline_file': 'نفس الخط الزمني مكتوب بجوار هذا المستند في ملف timeline.json، ومذكور في '
+                         'الحصر زي أي ملف تاني.',
+        'clock_collection': 'ساعة الأداة',
+        'clock_file_time': 'وقت ملف من النسخة الاحتياطية',
+        'clock_backup_record': 'الوقت اللي النسخة بتقول إنها اتكتبت فيه',
+        'event_collection-start': 'بدأ الجمع',
+        'event_collection-finish': 'انتهى الجمع',
+        'event_artifact': 'ملف اتكتب',
+        'event_backup-file': 'ملف داخل النسخة',
+        'event_backup-written': 'النسخة بتقول إنها اتكتبت',
+        'content_off': 'قراءة المحتوى (رسائل، مكالمات، جهات اتصال، صور) مش جزء من البناء ده.',
         'scope_intro': 'هذه اللقطة قراءة للجهاز في لحظة الجمع. ليست نسخة احتياطية ولا تستخرج محتوى.',
         'scope_intro_backup': 'هذه اللقطة تقرأ الجهاز والنسخة الاحتياطية كما كانا في لحظة الجمع. '
                               'الملفات المذكورة تحت النسخة هي صور لما كانت تحمله، ببصماتها كما قُرئت.',
@@ -245,10 +284,13 @@ LABELS = {
         'backup.snapshot_state': 'Backup state (Status.plist)',
         'backup.listed': 'Files listed in the index',
         'backup.extracted': 'Files pulled out',
+        'backup.index_in_memory': 'Index decrypted in memory (never on disk)',
         'backup.domain': 'Domain',
         'backup.path': 'Path in the backup',
         'backup.bytes': 'Bytes',
         'backup.sha256': 'SHA-256',
+        'backup.recorded_at': 'وقت الملف داخل النسخة',
+        'backup.recorded_at': 'File time in the backup',
     },
     'ar': {
         'device.model': 'معرّف الطراز (ProductType)',
@@ -291,10 +333,13 @@ LABELS = {
         'backup.snapshot_state': 'حالة النسخة (Status.plist)',
         'backup.listed': 'ملفات مذكورة في الفهرس',
         'backup.extracted': 'ملفات مسحوبة',
+        'backup.index_in_memory': 'فهرس مفكوك في الذاكرة (بدون كتابة على القرص)',
         'backup.domain': 'النطاق',
         'backup.path': 'المسار في النسخة',
         'backup.bytes': 'الحجم',
         'backup.sha256': 'SHA-256',
+        'backup.recorded_at': 'وقت الملف داخل النسخة',
+        'backup.recorded_at': 'File time in the backup',
     },
 }
 
@@ -520,16 +565,19 @@ def _apps_table(section, language):
 def _backup_table(section, language):
     """The pulled files. A row with no hash carries its reason, translated, not a bare code."""
     table = section.table
-    out = ['<table><tr><th style="width:16%%">%s</th><th>%s</th><th style="width:11%%">%s</th>'
-           '<th style="width:30%%">%s</th></tr>'
+    out = ['<table><tr><th style="width:14%%">%s</th><th>%s</th><th style="width:10%%">%s</th>'
+           '<th style="width:26%%">%s</th><th style="width:15%%">%s</th></tr>'
            % (_e(_label(language, 'backup.domain')), _e(_label(language, 'backup.path')),
-              _e(_label(language, 'backup.bytes')), _e(_label(language, 'backup.sha256')))]
+              _e(_label(language, 'backup.bytes')), _e(_label(language, 'backup.sha256')),
+              _e(_label(language, 'backup.recorded_at')))]
     for row in table.rows:
         last = row[3] if len(row) > 3 else ''
         cell = ('<span class="mono">%s</span>' % _e(last) if len(str(last)) == 64
                 else '<span class="missing">%s</span>' % _e(_reason(language, str(last))))
+        when = row[4] if len(row) > 4 else ''
         out.append('<tr><td class="mono">%s</td><td class="mono">%s</td><td class="mono">%s</td>'
-                   '<td>%s</td></tr>' % (_e(row[0]), _e(row[1]), _e(row[2]), cell))
+                   '<td>%s</td><td class="mono">%s</td></tr>'
+                   % (_e(row[0]), _e(row[1]), _e(row[2]), cell, _bdi(when) if when else ''))
     out.append('</table>')
     return ''.join(out)
 
@@ -547,6 +595,33 @@ def _section_block(section, language):
     if section.key == 'backup' and section.table is not None and section.table.rows:
         out.append(_backup_table(section, language))
     for note in section.notes:
+        out.append('<p class="note">%s</p>' % _e(note))
+    return ''.join(out)
+
+
+def _timeline_block(timeline, language):
+    """The timeline as a table, with the sentence that says what it is and is not."""
+    out = ['<h2>%s</h2>' % _e(_t(language, 'timeline')),
+           '<p class="note">%s</p>' % _e(_t(language, 'timeline_intro'))]
+    if not timeline.events:
+        out.append('<p class="missing">%s</p>' % _e(_t(language, 'no_rows')))
+        return ''.join(out)
+    out.append('<table style="table-layout:fixed"><tr><th style="width:28%%">%s</th>'
+               '<th style="width:18%%">%s</th><th>%s</th><th style="width:16%%">%s</th></tr>'
+               % (_e(_t(language, 'timeline_time')), _e(_t(language, 'timeline_clock')),
+                  _e(_t(language, 'timeline_what')), _e(_t(language, 'timeline_source'))))
+    for event in timeline.events:
+        what = _t(language, 'event_' + event.kind)
+        if event.summary:
+            what = '%s · %s' % (what, event.summary)
+        out.append('<tr><td class="mono" style="font-size:7.4pt;white-space:nowrap">%s</td><td>%s</td><td>%s</td>'
+                   '<td class="mono">%s</td></tr>'
+                   % (_bdi(event.at), _e(_t(language, 'clock_' + event.clock.replace('-', '_'))),
+                      _e(what), _e(event.artifact or event.section)))
+    out.append('</table>')
+    out.append('<p class="note">%s</p>' % _e(_t(language, 'timeline_file')))
+    out.append('<p class="note">%s</p>' % _e(_t(language, 'content_off')))
+    for note in timeline.notes:
         out.append('<p class="note">%s</p>' % _e(note))
     return ''.join(out)
 
@@ -572,7 +647,8 @@ def _artifacts_block(evidence, language, manifest_sha):
     return ''.join(out)
 
 
-def document(evidence, language='en', manifest=None, manifest_sha='', manifest_text=''):
+def document(evidence, language='en', manifest=None, manifest_sha='', manifest_text='',
+             timeline=None):
     """The whole report as one HTML string."""
     language = language if language in TEXT else 'en'
     direction = 'rtl' if language == 'ar' else 'ltr'
@@ -600,6 +676,8 @@ def document(evidence, language='en', manifest=None, manifest_sha='', manifest_t
                      for section in evidence.sections)
     parts.append('<div class="scope">%s</div>'
                  % _e(_t(language, 'scope_intro_backup' if has_backup else 'scope_intro')))
+    if timeline is not None:
+        parts.append(_timeline_block(timeline, language))
     parts.append(_artifacts_block(evidence, language, manifest_sha))
     if manifest_text:
         parts.append('<h2>%s</h2><pre>%s</pre>' % (_e(_t(language, 'manifest_json')),
@@ -615,12 +693,13 @@ def document(evidence, language='en', manifest=None, manifest_sha='', manifest_t
     return ''.join(parts)
 
 
-def write(evidence, folder, language='en', manifest=None, manifest_sha='', manifest_text=''):
+def write(evidence, folder, language='en', manifest=None, manifest_sha='', manifest_text='',
+          timeline=None):
     """Write `report.html` beside the evidence and hash it. Returns (path, sha256, bytes)."""
     folder = Path(folder)
     target = folder / 'report.html'
     data = document(evidence, language=language, manifest=manifest, manifest_sha=manifest_sha,
-                    manifest_text=manifest_text).encode('utf-8')
+                    manifest_text=manifest_text, timeline=timeline).encode('utf-8')
     target.write_bytes(data)
     digest = hashlib.sha256(data).hexdigest()
     (folder / 'report.html.sha256').write_text('%s  report.html\n' % digest, encoding='utf-8')

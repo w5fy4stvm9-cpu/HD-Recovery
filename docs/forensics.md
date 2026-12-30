@@ -3,7 +3,7 @@
 A read-only evidence snapshot of a connected iPhone, taken from inside HD Recovery and written
 as one document plus the files it was built from. Stage one (the device) and stage two (an
 existing backup) are built, and both feed one evidence set, one manifest and one report. Stage
-three (a timeline) is an interface with its contract written down.
+three orders the files those two collected into a timeline.
 
 In the app it is the **Forensic snapshot** page: operator name, case reference, the ownership
 confirmation, one button, and the report opened from the page. From the command line it is
@@ -37,6 +37,7 @@ raw answer survives even when a parser is wrong. The parsed form goes beside it 
 ## The files
 
     evidence/*.txt, *.json   the reads, raw and parsed
+    timeline.json            the timeline of those files, as its own file
     manifest.json            every artefact with its SHA-256, the tool version, and whether the
                              collection finished
     manifest.json.sha256     the manifest's own hash
@@ -106,23 +107,39 @@ Five states, each read as itself:
 A file the examiner names that is not in the backup is one row saying so, not a failed run.
 A file above 256 MB is reported with its size and not pulled in one piece.
 
-## Stage three — a timeline (interface only)
+## Stage three — a timeline of files
 
-`forensics/timeline.py`: `EvidenceSet` in, `Timeline` of `TimelineEvent` out. Each row says which
-clock its time comes from — this tool's own, a backup's recorded file time, or a time the device
-printed itself — and points back at the artefact that says so.
+`forensics/timeline.py`: `EvidenceSet` in, a `Timeline` out, written as `timeline.json` and
+printed as a table in the report. One row per artefact (path, size, hash, when it was written),
+the start and end of the run, the backup's own written time, and one row per file pulled out of
+the backup carrying the time the backup folder records for it.
+
+Three clocks, and every row says which one its time is: `collection` (this tool's clock, the
+only time it knows exactly), `file-time` (what the backup folder records for a file, which is not
+the time of anything on the phone) and `backup-record` (the time the backup says it was written).
+Rows are ordered by the time they carry, with a fixed order inside one second - a run starts,
+writes, ends - and the report says plainly that ordering across two clocks is the best this
+evidence can do.
+
+**It is a timeline of files, not of messages or events**, and the report says that in the same
+words in both languages. Content parsing - messages, call history, contacts, photos - is not part
+of this build: `timeline.CONTENT_PARSING_ENABLED` is `False`, `build_content` refuses while it is
+off, and the contract for turning it on (what it may read, the ownership gate, a reason per
+source, an artefact behind every row) is written in that function. Turning it on is a decision
+about what the tool promises, not a setting: the report currently says the tool never collects
+those files, and a build that reads them has to say so in the same place.
 
 ## What is owed
 
-- Stage three (the timeline).
 - Verification on a real device, and on a real backup. Every answer the parsers were built
   against is a recorded sample, not a live read; the tests use a synthetic backup with a real
   keybag, which proves the crypto path, not that a Finder backup from a 2026 iPhone looks the
   same.
-- `idevicepair` is not in `engine/payload.txt`, so the pairing row is derived: the device
-  answering lockdown is what shows this host holds a pairing record, and the report says so in
-  the row's source. Adding the tool to the payload would make it a direct validation.
-- The decrypted `Manifest.db` of an encrypted backup is written to a temporary folder by
-  `backupdata` and removed when the backup is closed, which this module always does. If that
-  temporary copy ever matters for the case, `backupdata._index` should decrypt into memory
-  (`sqlite3.Connection.deserialize` on 3.11+) instead.
+- `idevicepair` is now in `engine/payload.txt`, so the pairing row is a real `validate` when the
+  payload carries the tool. The engine build has to run once to produce a payload that contains
+  it; until then a machine with the older payload gets the derived row, and the row's source says
+  which of the two it is.
+- The decrypted `Manifest.db` of an encrypted backup is kept in memory when the runtime can
+  (`sqlite3.Connection.deserialize`, Python 3.11+). On 3.10 it still goes to a temporary folder
+  that is removed when the backup is closed, and the report prints a row saying the index was not
+  decrypted in memory.

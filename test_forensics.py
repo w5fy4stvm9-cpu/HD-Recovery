@@ -253,10 +253,14 @@ class TestStages(unittest.TestCase):
                                model.Operator(name='Hamedo'))
         self.assertEqual(backup.BackupRequest(path='x').files, ())
 
-    def test_stage_three_is_an_interface_and_says_so(self):
+    def test_stage_three_builds_from_the_evidence_and_refuses_content(self):
         self.assertEqual(timeline.STAGE, 3)
-        with self.assertRaises(timeline.StageNotBuilt):
-            timeline.build(model.EvidenceSet(operator=operator()))
+        built = timeline.build(model.EvidenceSet(operator=operator()))
+        self.assertEqual(built.state, 'built')
+        # The content path exists as a contract and is switched off in this build.
+        self.assertFalse(timeline.CONTENT_PARSING_ENABLED)
+        with self.assertRaises(timeline.ContentParsingDisabled):
+            timeline.build_content(model.EvidenceSet(operator=operator()))
 
     def test_the_public_surface_is_what_stage_one_promises(self):
         for name in ('snapshot', 'confirm_ownership', 'require_ownership', 'Operator',
