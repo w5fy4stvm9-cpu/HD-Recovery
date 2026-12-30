@@ -21,9 +21,24 @@ a word the script does not know is `other`, never a confidence, and the script s
 it runs. The rows as they stand: 616 carry a certainty, 119 a provenance note, 144 a
 description of the row, and 604 no word at all.
 
+Those 604 keep `link_status: NO_CONFIDENCE_TAG` in the table and never become a link line. A
+link is a row we can name **and** a word the source put on it; without the word the line
+would be our reading dressed as the source's. They are not deleted: they stay so the build
+report can print the true size of the knowledge - 879 rows can stand as a link line, 604
+cannot - and so nobody re-enters the same rows by mistake later. 24 of the 604 carry a
+verification step, which could confirm or kill a hypothesis; the other 580 show as read but
+undocumented. The generator prints that line every time it runs:
+
+```
+links: 879 rows can stand as a link line; 604 carry no certainty word (NO_CONFIDENCE_TAG) and
+never can; 24 of them have a verification step that could confirm or kill a hypothesis, the
+other 580 show as read but undocumented
+```
+
 `logintel/claim.py` holds the three kinds and their constructors. A reading is refused
-without a quote and a place. A link is refused unless its row is in the table and that row
-names a source file, and unless at least one reading is under it. A hypothesis is refused
+without a quote and a place. A link is refused unless its row is in the table, that row
+names a source file, that row carries the source's own word, and at least one reading is
+under it. A hypothesis is refused
 without a reading, without a verification step, and without what would kill it. A claim has
 no field for a sentence and none for a probability: every sentence is a frame from
 `translations.json`, and the caller supplies data only.

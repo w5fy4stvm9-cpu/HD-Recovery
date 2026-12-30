@@ -78,12 +78,22 @@ LABEL_KIND = {
     'Low - no MID in the registry sheet; placeholder kept': 'other',
 }
 
-CONFIDENCE, PROVENANCE, OTHER = 'confidence', 'provenance', 'other'
+CONFIDENCE, PROVENANCE, OTHER, NONE = 'confidence', 'provenance', 'other', 'none'
+
+# What a row can do. A link line is a row we can name AND a word the source put on it, so a
+# row whose label column is empty can never stand as one. It is not thrown away: it stays in
+# the table carrying this status, so the build report can print the true size of the
+# knowledge - documented link rows against rows with no certainty word - and so nobody
+# re-enters the same rows by mistake later.
+LINK = 'LINK'
+NO_CONFIDENCE_TAG = 'NO_CONFIDENCE_TAG'
 
 
 def label_kind(label):
-    """Which of the three the source's word is. Unknown words are 'other', never a guess."""
+    """Which of the four the source's word is. Unknown words are 'other', never a guess."""
     word = ' '.join(str(label or '').split())
+    if not word:
+        return NONE
     return LABEL_KIND.get(word, OTHER)
 
 
@@ -286,7 +296,9 @@ def base_row(rule, domain, pattern, board, tier, name, source_ref, sv, **extra):
     # Recorded on the row, so what the word is can be read and corrected in the data rather
     # than being re-decided by whatever draws the line.
     row['source_ref'] = dict(source_ref)
-    row['source_ref']['label_kind'] = label_kind(row['source_ref'].get('label'))
+    word = label_kind(row['source_ref'].get('label'))
+    row['source_ref']['label_kind'] = word
+    row['link_status'] = NO_CONFIDENCE_TAG if word == NONE else LINK
     return row
 
 
@@ -454,7 +466,12 @@ def main():
         print('words this build does not classify, kept as other: %s' % '; '.join(unknown))
     labels = {kind: sum(1 for row in builder.rows
                         if row['source_ref'].get('label_kind') == kind)
-              for kind in (CONFIDENCE, PROVENANCE, OTHER)}
+              for kind in (CONFIDENCE, PROVENANCE, OTHER, NONE)}
+    status = {kind: sum(1 for row in builder.rows if row['link_status'] == kind)
+              for kind in (LINK, NO_CONFIDENCE_TAG)}
+    wordless_with_step = sum(1 for row in builder.rows
+                             if row['link_status'] == NO_CONFIDENCE_TAG
+                             and row.get('verification_step'))
     documented = sum(1 for row in builder.rows if row['provenance'] == 'documented')
     candidate = sum(1 for row in builder.rows if row['provenance'] == 'candidate')
     meta = {
@@ -469,12 +486,14 @@ def main():
         'candidate': candidate,
         'quarantined': len(builder.kept_out),
         'labels': labels,
+        'link_status': status,
         'rules': {
             'pattern': 'a token or a literal over the log\'s own English text; never a translated sentence',
             'scope': 'unresolved is kept as unresolved and is never widened to all',
             'tier': 'a conditional row ships only with a verification step; without one it is quarantined',
             'target_kind': 'needs_schematic comes from the source; ic is recognised by a part number; the rest are domains',
             'label_kind': 'the source word is a confidence, a provenance note, or a description of the row; only a confidence is shown on the line',
+            'link_status': 'a row with no word from its source keeps NO_CONFIDENCE_TAG and never becomes a link line',
         },
     }
     write(OUT, meta, builder.rows)
@@ -485,6 +504,13 @@ def main():
                        'rows': len(builder.kept_out)}, builder.kept_out)
     print('rows %d (documented %d, candidate %d), quarantined %d %s'
           % (len(builder.rows), documented, candidate, len(builder.kept_out), reasons))
+    # The size of the knowledge, in one line, so nobody reads the row count as the number of
+    # things this table can tell a technician.
+    print('links: %d rows can stand as a link line; %d carry no certainty word (%s) and never '
+          'can; %d of them have a verification step that could confirm or kill a hypothesis, '
+          'the other %d show as read but undocumented'
+          % (status[LINK], status[NO_CONFIDENCE_TAG], NO_CONFIDENCE_TAG, wordless_with_step,
+             status[NO_CONFIDENCE_TAG] - wordless_with_step))
     return 0
 
 

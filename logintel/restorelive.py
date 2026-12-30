@@ -210,6 +210,12 @@ class Live:
                 row = hit['row']
                 if row['rule_id'] in seen:
                     continue
+                # A row whose source put no word on it cannot stand as a link line: it is
+                # read and undocumented, and it stays in the table with that status rather
+                # than being deleted. The constructor would refuse it anyway; skipping it
+                # here says why in one place.
+                if row.get('link_status') != L.LINK_STATUS:
+                    continue
                 seen.add(row['rule_id'])
                 # The source's word about the row goes with the claim either way; it is
                 # shown on the line only when the table says that word is a certainty, and

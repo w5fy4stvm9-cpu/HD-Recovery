@@ -49,6 +49,7 @@ def a_row(rule, **extra):
         'source_version': {'file': 'data/panic_reference.json', 'version': '1', 'sha256': '0'},
         'verification_step': '', 'do_not_assume': '', 'priority': 100, 'exclude': [],
         'requires': [], 'verified_on': [], 'provenance': 'documented',
+        'link_status': L.LINK_STATUS,
     }
     row.update(extra)
     return row
@@ -157,7 +158,7 @@ class TheThreeKinds(Fixture):
         corrected there. A word the generator does not know is 'other', never a certainty."""
         raw = json.loads(Path(L.DATA).read_text(encoding='utf-8'))
         kinds = {row['source_ref'].get('label_kind') for row in raw['rows']}
-        self.assertTrue(kinds <= {'confidence', 'provenance', 'other'}, kinds)
+        self.assertTrue(kinds <= {'confidence', 'provenance', 'other', 'none'}, kinds)
         unclassified = [row['rule_id'] for row in raw['rows']
                         if not row['source_ref'].get('label_kind')]
         self.assertEqual(unclassified, [])
@@ -274,6 +275,30 @@ class TheTableOnDisk(unittest.TestCase):
         missing = [row['rule_id'] for row in self.table.rows
                    if not (row.get('source_ref') or {}).get('file')]
         self.assertEqual(missing, [])
+
+    def test_a_row_with_no_word_from_its_source_cannot_stand_as_a_link(self):
+        """His rule: a row whose source put no word on it never produces a link line. It is
+        not thrown away - it keeps NO_CONFIDENCE_TAG in the table, so the build report can
+        print the true size of the knowledge and nobody re-enters it by mistake - but the
+        constructor refuses it, so the line can never be our reading dressed as the source's."""
+        wordless = [row for row in self.table.rows
+                    if row['link_status'] == L.NO_CONFIDENCE_TAG]
+        self.assertTrue(wordless)
+        row = wordless[0]
+        self.assertEqual((row['source_ref'].get('label') or '').strip(), '')
+        with self.assertRaises(C.ClaimError):
+            C.link('x', row['mapped_target']['name'], row['mapped_target']['kind'],
+                   L.NAME, row['rule_id'], '', rests_on=[C.reading('a line', '1')])
+
+    def test_every_row_says_whether_it_can_stand_as_a_link(self):
+        for row in self.raw['rows']:
+            self.assertIn(row['link_status'], (L.LINK_STATUS, L.NO_CONFIDENCE_TAG), row['rule_id'])
+            wordless = not (row['source_ref'].get('label') or '').strip()
+            self.assertEqual(row['link_status'] == L.NO_CONFIDENCE_TAG, wordless, row['rule_id'])
+        counts = self.raw['meta']['link_status']
+        for status in (L.LINK_STATUS, L.NO_CONFIDENCE_TAG):
+            self.assertEqual(counts[status],
+                             sum(1 for row in self.raw['rows'] if row['link_status'] == status))
 
     def test_every_conditional_row_ships_with_a_verification_step(self):
         missing = [row['rule_id'] for row in self.table.rows

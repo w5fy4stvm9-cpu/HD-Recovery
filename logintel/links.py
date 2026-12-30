@@ -31,6 +31,11 @@ QUARANTINE = BASE / 'data' / 'logintel_links.quarantine.json'
 
 NAME = 'logintel_links.json'
 
+# A row can stand as a link line only when its source put a word on it. The generator writes
+# this on every row; a row without the word keeps NO_CONFIDENCE_TAG and is never linked.
+LINK_STATUS = 'LINK'
+NO_CONFIDENCE_TAG = 'NO_CONFIDENCE_TAG'
+
 # How far a row reaches. 'unresolved' is not 'all' and must never be folded into it.
 SCOPES = ('exact', 'family', 'all', 'unresolved')
 TIERS = ('FACT_TABLE', 'CONDITIONAL_HINT')
