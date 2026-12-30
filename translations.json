@@ -15244,9 +15244,9 @@
     },
     "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.": {
       "ru": "Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.",
-      "en": "The device did not announce it: it was silent. Silence is not a no, and does not mean it is not opened.",
+      "en": "No, the device did not say. That does not mean it is not opened: it means it is silent.",
       "zh": "没有，设备没有说明。这不表示它没被打开，只表示它没有说话。",
-      "ar": "الجهاز لم يعلن ذلك: صامت. الصمت ليس نفياً، ولا يعني أنه غير مفتوح.",
+      "ar": "لا، الجهاز لم يقل. هذا لا يعني أنه غير مفتوح، بل يعني أنه صامت.",
       "es": "No, el dispositivo no lo dijo. Eso no significa que no esté abierto: significa que calla.",
       "pt": "Não, o aparelho não disse. Isso não significa que não esteja aberto: significa que ele está calado.",
       "vi": "Không, thiết bị không nói. Điều đó không có nghĩa là nó chưa mở: nghĩa là nó im lặng."
@@ -19403,7 +19403,7 @@
       "ru": "Сборки для подключённого iPhone",
       "en": "Builds for the connected iPhone",
       "zh": "已连接 iPhone 的版本",
-      "ar": "البنيات المتاحة لآيفون الموصول",
+      "ar": "البنى المتاحة للآيفون الموصول",
       "es": "Compilaciones para el iPhone conectado",
       "pt": "Compilações para o iPhone ligado",
       "vi": "Bản dựng cho iPhone đang kết nối"
@@ -28316,6 +28316,447 @@
       "es": "una de las condiciones no aparece en este teléfono, o los casos cerrados acabaron en otra reparación",
       "pt": "uma das condições não aparece neste telefone, ou os casos fechados terminaram noutra reparação",
       "vi": "một điều kiện không xuất hiện trên máy này, hoặc các hồ sơ đã đóng kết thúc bằng một sửa chữa khác"
+    },
+    "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.": {
+      "ru": "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.",
+      "en": "The IPSW.me catalogue for the connected phone's model. Each build says whether Apple signs it right now. The download checks the size and the checksum against the catalogue; an unsigned build cannot be installed on this phone.",
+      "zh": "目录来自 IPSW.me，按已连接手机的型号列出。每个版本都注明 Apple 现在是否为它签名。下载时按目录核对大小和校验和；未签名的版本无法安装到这台手机。",
+      "ar": "الفهرس من IPSW.me لطراز الهاتف الموصول. كل بنية مكتوب أمامها هل توقّعها Apple الآن. التنزيل يطابق الحجم والتحقّق مع الفهرس، والبنية غير الموقّعة لا يمكن تثبيتها على هذا الهاتف.",
+      "es": "El catálogo de IPSW.me para el modelo del teléfono conectado. Cada compilación indica si Apple la firma ahora. La descarga comprueba el tamaño y la suma de verificación con el catálogo; una compilación sin firma no se puede instalar en este teléfono.",
+      "pt": "O catálogo do IPSW.me para o modelo do telefone ligado. Cada compilação indica se a Apple a assina agora. O download confere o tamanho e a soma de verificação com o catálogo; uma compilação sem assinatura não pode ser instalada neste telefone.",
+      "vi": "Danh mục IPSW.me cho kiểu máy của điện thoại đang kết nối. Mỗi bản dựng ghi rõ Apple có ký hay không ở thời điểm này. Khi tải, ứng dụng đối chiếu kích thước và mã kiểm tra với danh mục; bản dựng chưa được ký không cài được lên điện thoại này."
+    },
+    "Телефон в обычном режиме: опознание читают в Recovery.": {
+      "ru": "Телефон в обычном режиме: опознание читают в Recovery.",
+      "en": "The phone is in Normal mode: the identity is read in Recovery.",
+      "zh": "手机处于普通模式：设备标识需在恢复模式下读取。",
+      "ar": "التليفون في الوضع العادي: هوية الجهاز تُقرأ في وضع الاستعادة (Recovery).",
+      "es": "El teléfono está en modo Normal: la identidad se lee en Recovery.",
+      "pt": "O telefone está no modo Normal: a identidade é lida no Recovery.",
+      "vi": "Điện thoại đang ở chế độ Normal: nhận dạng thiết bị chỉ đọc được trong Recovery."
+    },
+    "В DFU телефон отвечает на запросы DFU, а не на команды iBoot: опознание читают в Recovery.": {
+      "ru": "В DFU телефон отвечает на запросы DFU, а не на команды iBoot: опознание читают в Recovery.",
+      "en": "In DFU the phone answers DFU requests, not iBoot commands: the identity is read in Recovery.",
+      "zh": "DFU 模式下手机只应答 DFU 请求，不应答 iBoot 命令：设备标识需在恢复模式下读取。",
+      "ar": "في وضع DFU يرد التليفون على طلبات DFU وليس على أوامر iBoot: الهوية تُقرأ في Recovery.",
+      "es": "En DFU el teléfono responde a peticiones DFU, no a comandos de iBoot: la identidad se lee en Recovery.",
+      "pt": "No DFU o telefone responde a pedidos DFU, não a comandos do iBoot: a identidade é lida no Recovery.",
+      "vi": "Ở DFU điện thoại trả lời yêu cầu DFU, không trả lời lệnh iBoot: nhận dạng được đọc trong Recovery."
+    },
+    "Телефон не подключён: опознание читают в Recovery.": {
+      "ru": "Телефон не подключён: опознание читают в Recovery.",
+      "en": "No phone is connected: the identity is read in Recovery.",
+      "zh": "未连接手机：设备标识需在恢复模式下读取。",
+      "ar": "لا يوجد تليفون متصل: الهوية تُقرأ في Recovery.",
+      "es": "No hay ningún teléfono conectado: la identidad se lee en Recovery.",
+      "pt": "Nenhum telefone conectado: a identidade é lida no Recovery.",
+      "vi": "Chưa kết nối điện thoại: nhận dạng được đọc trong Recovery."
+    },
+    "Движок не подготовлен: инструмента irecovery нет.": {
+      "ru": "Движок не подготовлен: инструмента irecovery нет.",
+      "en": "The engine is not ready: there is no irecovery tool.",
+      "zh": "引擎未准备好：没有 irecovery 工具。",
+      "ar": "المحرّك غير جاهز: أداة irecovery غير موجودة.",
+      "es": "El motor no está listo: no hay herramienta irecovery.",
+      "pt": "O motor não está pronto: não há a ferramenta irecovery.",
+      "vi": "Bộ máy chưa sẵn sàng: không có công cụ irecovery."
+    },
+    "Другой режим: опознание читают в Recovery.": {
+      "ru": "Другой режим: опознание читают в Recovery.",
+      "en": "Another mode: the identity is read in Recovery.",
+      "zh": "其他模式：设备标识需在恢复模式下读取。",
+      "ar": "وضع آخر: الهوية تُقرأ في Recovery.",
+      "es": "Otro modo: la identidad se lee en Recovery.",
+      "pt": "Outro modo: a identidade é lida no Recovery.",
+      "vi": "Chế độ khác: nhận dạng được đọc trong Recovery."
+    },
+    "Телефон не назвал ни одного поля опознания.": {
+      "ru": "Телефон не назвал ни одного поля опознания.",
+      "en": "The phone named no identity field at all.",
+      "zh": "手机没有给出任何设备标识字段。",
+      "ar": "لم يبلّغ التليفون عن أي حقل من حقول الهوية.",
+      "es": "El teléfono no informó ningún campo de identidad.",
+      "pt": "O telefone não informou nenhum campo de identidade.",
+      "vi": "Điện thoại không báo trường nhận dạng nào."
+    },
+    "Телефон не назвал имя платы: сравнивать его не с чем.": {
+      "ru": "Телефон не назвал имя платы: сравнивать его не с чем.",
+      "en": "The phone named no board class, so there is nothing to match it against.",
+      "zh": "手机没有给出板型名，无从比对。",
+      "ar": "لم يبلّغ التليفون باسم اللوحة، فلا شيء يُقارن به.",
+      "es": "El teléfono no informó la clase de placa, así que no hay con qué compararlo.",
+      "pt": "O telefone não informou a classe da placa, então não há com o que comparar.",
+      "vi": "Điện thoại không báo tên bo mạch nên không có gì để đối chiếu."
+    },
+    "Apple подписывает эту сборку для этого телефона: статус {status}, билет {bytes} байт.": {
+      "ru": "Apple подписывает эту сборку для этого телефона: статус {status}, билет {bytes} байт.",
+      "en": "Apple signs this build for this phone: status {status}, ticket {bytes} bytes.",
+      "zh": "Apple 正在为此手机签署该构建：状态 {status}，票据 {bytes} 字节。",
+      "ar": "Apple توقّع هذه البنية لهذا التليفون: الحالة {status}، التذكرة {bytes} بايت.",
+      "es": "Apple firma esta compilación para este teléfono: estado {status}, ticket de {bytes} bytes.",
+      "pt": "A Apple assina esta compilação para este telefone: status {status}, ticket de {bytes} bytes.",
+      "vi": "Apple đang ký bản dựng này cho điện thoại này: trạng thái {status}, phiếu {bytes} byte."
+    },
+    "Apple не подписывает эту сборку для этого телефона: статус {status}.": {
+      "ru": "Apple не подписывает эту сборку для этого телефона: статус {status}.",
+      "en": "Apple does not sign this build for this phone: status {status}.",
+      "zh": "Apple 不为该手机签署此构建：状态 {status}。",
+      "ar": "Apple لا توقّع هذه البنية لهذا التليفون: الحالة {status}.",
+      "es": "Apple no firma esta compilación para este teléfono: estado {status}.",
+      "pt": "A Apple não assina esta compilação para este telefone: status {status}.",
+      "vi": "Apple không ký bản dựng này cho điện thoại này: trạng thái {status}."
+    },
+    "Проверка подписи не выполнена: опознание телефона не прочитано.": {
+      "ru": "Проверка подписи не выполнена: опознание телефона не прочитано.",
+      "en": "The signing check did not run: the phone identity was not read.",
+      "zh": "未执行签名检查：没有读到手机标识。",
+      "ar": "فحص التوقيع لم يُجرَ: هوية التليفون لم تُقرأ.",
+      "es": "No se hizo la comprobación de firma: no se leyó la identidad del teléfono.",
+      "pt": "A verificação de assinatura não foi feita: a identidade do telefone não foi lida.",
+      "vi": "Chưa chạy kiểm tra chữ ký: chưa đọc được nhận dạng điện thoại."
+    },
+    "Проверка подписи не выполнена: в файле нет идентичности Update для этой платы.": {
+      "ru": "Проверка подписи не выполнена: в файле нет идентичности Update для этой платы.",
+      "en": "The signing check did not run: the file has no Update identity for this board.",
+      "zh": "未执行签名检查：文件中没有该板型的 Update 标识。",
+      "ar": "فحص التوقيع لم يُجرَ: لا توجد في الملف هوية Update لهذه اللوحة.",
+      "es": "No se hizo la comprobación de firma: el archivo no tiene identidad Update para esta placa.",
+      "pt": "A verificação de assinatura não foi feita: o arquivo não tem identidade Update para esta placa.",
+      "vi": "Chưa chạy kiểm tra chữ ký: tệp không có nhận dạng Update cho bo mạch này."
+    },
+    "Проверка подписи не выполнена: телефон не назвал ECID.": {
+      "ru": "Проверка подписи не выполнена: телефон не назвал ECID.",
+      "en": "The signing check did not run: the phone named no ECID.",
+      "zh": "未执行签名检查：手机没有给出 ECID。",
+      "ar": "فحص التوقيع لم يُجرَ: التليفون لم يبلّغ عن ECID.",
+      "es": "No se hizo la comprobación de firma: el teléfono no informó el ECID.",
+      "pt": "A verificação de assinatura não foi feita: o telefone não informou o ECID.",
+      "vi": "Chưa chạy kiểm tra chữ ký: điện thoại không báo ECID."
+    },
+    "Проверка подписи не выполнена: запрос к Apple не ушёл или Apple отказала до выдачи билета.": {
+      "ru": "Проверка подписи не выполнена: запрос к Apple не ушёл или Apple отказала до выдачи билета.",
+      "en": "The signing check did not run: the request did not reach Apple, or Apple refused before issuing a ticket.",
+      "zh": "未执行签名检查：请求没有到达 Apple，或 Apple 在签发票据前拒绝。",
+      "ar": "فحص التوقيع لم يُجرَ: الطلب لم يصل إلى Apple، أو رفضت Apple قبل إصدار تذكرة.",
+      "es": "No se hizo la comprobación de firma: la petición no llegó a Apple, o Apple la rechazó antes de emitir un ticket.",
+      "pt": "A verificação de assinatura não foi feita: o pedido não chegou à Apple, ou a Apple recusou antes de emitir o ticket.",
+      "vi": "Chưa chạy kiểm tra chữ ký: yêu cầu không tới được Apple, hoặc Apple từ chối trước khi phát phiếu."
+    },
+    "Нонс запроса — значение, которое напечатал телефон: {value}": {
+      "ru": "Нонс запроса — значение, которое напечатал телефон: {value}",
+      "en": "The request nonce is the value the phone printed: {value}",
+      "zh": "请求的 nonce 是手机打印的值：{value}",
+      "ar": "قيمة nonce في الطلب هي ما طبعه التليفون: {value}",
+      "es": "El nonce del pedido es el valor que imprimió el teléfono: {value}",
+      "pt": "O nonce do pedido é o valor que o telefone imprimiu: {value}",
+      "vi": "Nonce của yêu cầu là giá trị điện thoại đã in ra: {value}"
+    },
+    "Нонс запроса — случайные 32 байта: телефон не назвал пригодного значения ({state}).": {
+      "ru": "Нонс запроса — случайные 32 байта: телефон не назвал пригодного значения ({state}).",
+      "en": "The request nonce is 32 random bytes: the phone named no usable value ({state}).",
+      "zh": "请求的 nonce 是 32 个随机字节：手机没有给出可用的值（{state}）。",
+      "ar": "قيمة nonce في الطلب 32 بايت عشوائية: التليفون لم يبلّغ بقيمة صالحة ({state}).",
+      "es": "El nonce del pedido son 32 bytes aleatorios: el teléfono no informó un valor usable ({state}).",
+      "pt": "O nonce do pedido são 32 bytes aleatórios: o telefone não informou um valor utilizável ({state}).",
+      "vi": "Nonce của yêu cầu là 32 byte ngẫu nhiên: điện thoại không báo giá trị dùng được ({state})."
+    },
+    "irecovery -q не напечатал номер сборки этого телефона.": {
+      "ru": "irecovery -q не напечатал номер сборки этого телефона.",
+      "en": "irecovery -q printed no build number for this phone.",
+      "zh": "irecovery -q 没有打印此手机的构建号。",
+      "ar": "الأمر irecovery -q لم يطبع رقم بنية هذا التليفون.",
+      "es": "irecovery -q no imprimió el número de compilación de este teléfono.",
+      "pt": "O irecovery -q não imprimiu o número da compilação deste telefone.",
+      "vi": "irecovery -q không in ra số bản dựng của điện thoại này."
+    },
+    "В BuildManifest нет ECID: манифест описывает сборку, а не телефон.": {
+      "ru": "В BuildManifest нет ECID: манифест описывает сборку, а не телефон.",
+      "en": "A BuildManifest carries no ECID: the manifest describes a build, not a phone.",
+      "zh": "BuildManifest 里没有 ECID：清单描述的是构建，不是手机。",
+      "ar": "ملف BuildManifest لا يحتوي ECID: المانيفست يوصف بنية، لا تليفون.",
+      "es": "Un BuildManifest no lleva ECID: el manifiesto describe una compilación, no un teléfono.",
+      "pt": "Um BuildManifest não traz ECID: o manifesto descreve uma compilação, não um telefone.",
+      "vi": "BuildManifest không có ECID: tệp mô tả bản dựng, không mô tả điện thoại."
+    },
+    "Файл и телефон прочитаны: строк для сравнения {n}, из них различных {d}.": {
+      "ru": "Файл и телефон прочитаны: строк для сравнения {n}, из них различных {d}.",
+      "en": "File and phone read: {n} rows to compare, {d} of them differ.",
+      "zh": "已读取文件与手机：可比较 {n} 行，其中 {d} 行不同。",
+      "ar": "قُرئ الملف والتليفون: {n} أسطر للمقارنة، منها {d} مختلف.",
+      "es": "Archivo y teléfono leídos: {n} filas para comparar, {d} distintas.",
+      "pt": "Arquivo e telefone lidos: {n} linhas para comparar, {d} diferentes.",
+      "vi": "Đã đọc tệp và điện thoại: {n} dòng để so sánh, {d} dòng khác nhau."
+    },
+    "Телефон не опознан: сравнение показывает только сторону файла.": {
+      "ru": "Телефон не опознан: сравнение показывает только сторону файла.",
+      "en": "The phone was not identified: the comparison shows the file side only.",
+      "zh": "未识别手机：比较只显示文件一侧。",
+      "ar": "لم يُتعرَّف على التليفون: المقارنة تعرض ناحية الملف فقط.",
+      "es": "No se identificó el teléfono: la comparación muestra solo el lado del archivo.",
+      "pt": "O telefone não foi identificado: a comparação mostra apenas o lado do arquivo.",
+      "vi": "Chưa nhận dạng được điện thoại: phần so sánh chỉ hiện phía tệp."
+    },
+    "Файл IPSW не прочитан: сравнивать нечего.": {
+      "ru": "Файл IPSW не прочитан: сравнивать нечего.",
+      "en": "The IPSW file was not read: there is nothing to compare.",
+      "zh": "IPSW 文件未读取：无从比较。",
+      "ar": "لم يُقرأ ملف IPSW: لا شيء للمقارنة.",
+      "es": "El archivo IPSW no se leyó: no hay nada que comparar.",
+      "pt": "O arquivo IPSW não foi lido: não há nada para comparar.",
+      "vi": "Chưa đọc được tệp IPSW: không có gì để so sánh."
+    },
+    "Файл IPSW не выбран: сравнивать нечего.": {
+      "ru": "Файл IPSW не выбран: сравнивать нечего.",
+      "en": "No IPSW file is chosen: there is nothing to compare.",
+      "zh": "未选择 IPSW 文件：无从比较。",
+      "ar": "لم يُختر ملف IPSW: لا شيء للمقارنة.",
+      "es": "No hay archivo IPSW elegido: no hay nada que comparar.",
+      "pt": "Nenhum arquivo IPSW escolhido: não há nada para comparar.",
+      "vi": "Chưa chọn tệp IPSW: không có gì để so sánh."
+    },
+    "Перед восстановлением: файл против телефона": {
+      "ru": "Перед восстановлением: файл против телефона",
+      "en": "Before a restore: the file against the phone",
+      "zh": "恢复之前：文件与手机对照",
+      "ar": "قبل الاستعادة: الملف مقابل التليفون",
+      "es": "Antes de restaurar: el archivo frente al teléfono",
+      "pt": "Antes de restaurar: o arquivo contra o telefone",
+      "vi": "Trước khi phục hồi: tệp đối chiếu với điện thoại"
+    },
+    "Проверить совпадение": {
+      "ru": "Проверить совпадение",
+      "en": "Check the match",
+      "zh": "检查是否一致",
+      "ar": "تحقّق من التطابق",
+      "es": "Comprobar la coincidencia",
+      "pt": "Verificar a correspondência",
+      "vi": "Kiểm tra sự khớp"
+    },
+    "Ещё не проверено.": {
+      "ru": "Ещё не проверено.",
+      "en": "Not checked yet.",
+      "zh": "尚未检查。",
+      "ar": "لم يُفحص بعد.",
+      "es": "Todavía sin comprobar.",
+      "pt": "Ainda não verificado.",
+      "vi": "Chưa kiểm tra."
+    },
+    "Сравнивать нечего: файл IPSW не выбран или не прочитан.": {
+      "ru": "Сравнивать нечего: файл IPSW не выбран или не прочитан.",
+      "en": "Nothing to compare: no IPSW file is chosen, or it was not read.",
+      "zh": "无从比较：未选择 IPSW 文件，或文件未读取。",
+      "ar": "لا شيء للمقارنة: ملف IPSW غير مختار أو لم يُقرأ.",
+      "es": "Nada que comparar: no hay archivo IPSW elegido o no se leyó.",
+      "pt": "Nada para comparar: nenhum arquivo IPSW escolhido ou não foi lido.",
+      "vi": "Không có gì để so sánh: chưa chọn tệp IPSW hoặc chưa đọc được."
+    },
+    "Ответ программы": {
+      "ru": "Ответ программы",
+      "en": "The program answered",
+      "zh": "程序的应答",
+      "ar": "رد البرنامج",
+      "es": "Respuesta del programa",
+      "pt": "Resposta do programa",
+      "vi": "Chương trình trả lời"
+    },
+    "Сторона файла": {
+      "ru": "Сторона файла",
+      "en": "The file side",
+      "zh": "文件一侧",
+      "ar": "ناحية الملف",
+      "es": "El lado del archivo",
+      "pt": "O lado do arquivo",
+      "vi": "Phía tệp"
+    },
+    "Идентичности в файле": {
+      "ru": "Идентичности в файле",
+      "en": "Identities in the file",
+      "zh": "文件中的标识",
+      "ar": "الهويات داخل الملف",
+      "es": "Identidades en el archivo",
+      "pt": "Identidades no arquivo",
+      "vi": "Các nhận dạng trong tệp"
+    },
+    "Сравнение": {
+      "ru": "Сравнение",
+      "en": "Comparison",
+      "zh": "比较",
+      "ar": "المقارنة",
+      "es": "Comparación",
+      "pt": "Comparação",
+      "vi": "So sánh"
+    },
+    "В файле": {
+      "ru": "В файле",
+      "en": "In the file",
+      "zh": "文件中",
+      "ar": "في الملف",
+      "es": "En el archivo",
+      "pt": "No arquivo",
+      "vi": "Trong tệp"
+    },
+    "В телефоне": {
+      "ru": "В телефоне",
+      "en": "In the phone",
+      "zh": "手机中",
+      "ar": "في التليفون",
+      "es": "En el teléfono",
+      "pt": "No telefone",
+      "vi": "Trong điện thoại"
+    },
+    "Подпись у Apple": {
+      "ru": "Подпись у Apple",
+      "en": "Signing at Apple",
+      "zh": "Apple 的签名",
+      "ar": "التوقيع عند Apple",
+      "es": "Firma en Apple",
+      "pt": "Assinatura na Apple",
+      "vi": "Chữ ký tại Apple"
+    },
+    "Сравнение читает BuildManifest.plist из выбранного файла и опознание подключённого телефона. Подпись спрашивается у Apple TSS для этого ECID и нонса. В телефон ничего не отправляется, восстановление не начинается.": {
+      "ru": "Сравнение читает BuildManifest.plist из выбранного файла и опознание подключённого телефона. Подпись спрашивается у Apple TSS для этого ECID и нонса. В телефон ничего не отправляется, восстановление не начинается.",
+      "en": "The comparison reads BuildManifest.plist out of the chosen file and the identity of the connected phone. Signing is asked of Apple TSS for that ECID and nonce. Nothing is sent to the phone and no restore is started.",
+      "zh": "比较会读取所选文件里的 BuildManifest.plist，以及已连接手机的标识。签名情况向 Apple TSS 查询，使用该 ECID 和 nonce。不会向手机发送任何内容，也不会开始恢复。",
+      "ar": "المقارنة تقرأ BuildManifest.plist من الملف المختار وهوية التليفون المتصل. التوقيع يُسأل عليه من Apple TSS بهذا ECID وهذا nonce. لا شيء يُرسل إلى التليفون ولا تبدأ الاستعادة.",
+      "es": "La comparación lee BuildManifest.plist del archivo elegido y la identidad del teléfono conectado. La firma se pregunta a Apple TSS para ese ECID y ese nonce. No se envía nada al teléfono y no se inicia ninguna restauración.",
+      "pt": "A comparação lê BuildManifest.plist do arquivo escolhido e a identidade do telefone conectado. A assinatura é perguntada ao Apple TSS para esse ECID e esse nonce. Nada é enviado ao telefone e nenhuma restauração começa.",
+      "vi": "Phần so sánh đọc BuildManifest.plist trong tệp đã chọn và nhận dạng của điện thoại đang kết nối. Chữ ký được hỏi Apple TSS với ECID và nonce đó. Không gửi gì vào điện thoại và không bắt đầu phục hồi."
+    },
+    "Чип (ApChipID / CPID)": {
+      "ru": "Чип (ApChipID / CPID)",
+      "en": "Chip (ApChipID / CPID)",
+      "zh": "芯片（ApChipID / CPID）",
+      "ar": "الشريحة (ApChipID / CPID)",
+      "es": "Chip (ApChipID / CPID)",
+      "pt": "Chip (ApChipID / CPID)",
+      "vi": "Chip (ApChipID / CPID)"
+    },
+    "Плата (ApBoardID / BDID)": {
+      "ru": "Плата (ApBoardID / BDID)",
+      "en": "Board (ApBoardID / BDID)",
+      "zh": "板型（ApBoardID / BDID）",
+      "ar": "اللوحة (ApBoardID / BDID)",
+      "es": "Placa (ApBoardID / BDID)",
+      "pt": "Placa (ApBoardID / BDID)",
+      "vi": "Bo mạch (ApBoardID / BDID)"
+    },
+    "Имя платы (DeviceClass / MODEL)": {
+      "ru": "Имя платы (DeviceClass / MODEL)",
+      "en": "Board class (DeviceClass / MODEL)",
+      "zh": "板型名（DeviceClass / MODEL）",
+      "ar": "اسم اللوحة (DeviceClass / MODEL)",
+      "es": "Clase de placa (DeviceClass / MODEL)",
+      "pt": "Classe da placa (DeviceClass / MODEL)",
+      "vi": "Tên bo mạch (DeviceClass / MODEL)"
+    },
+    "Модель (SupportedProductTypes / PRODUCT)": {
+      "ru": "Модель (SupportedProductTypes / PRODUCT)",
+      "en": "Model (SupportedProductTypes / PRODUCT)",
+      "zh": "机型（SupportedProductTypes / PRODUCT）",
+      "ar": "الموديل (SupportedProductTypes / PRODUCT)",
+      "es": "Modelo (SupportedProductTypes / PRODUCT)",
+      "pt": "Modelo (SupportedProductTypes / PRODUCT)",
+      "vi": "Kiểu máy (SupportedProductTypes / PRODUCT)"
+    },
+    "Сборка (ProductVersion · ProductBuildVersion)": {
+      "ru": "Сборка (ProductVersion · ProductBuildVersion)",
+      "en": "Build (ProductVersion · ProductBuildVersion)",
+      "zh": "构建（ProductVersion · ProductBuildVersion）",
+      "ar": "البنية (ProductVersion · ProductBuildVersion)",
+      "es": "Compilación (ProductVersion · ProductBuildVersion)",
+      "pt": "Compilação (ProductVersion · ProductBuildVersion)",
+      "vi": "Bản dựng (ProductVersion · ProductBuildVersion)"
+    },
+    "нет в файле": {
+      "ru": "нет в файле",
+      "en": "not in the file",
+      "zh": "文件中没有",
+      "ar": "غير موجود في الملف",
+      "es": "no está en el archivo",
+      "pt": "não está no arquivo",
+      "vi": "không có trong tệp"
+    },
+    "не прочитано в телефоне": {
+      "ru": "не прочитано в телефоне",
+      "en": "not read from the phone",
+      "zh": "未从手机读取",
+      "ar": "لم يُقرأ من التليفون",
+      "es": "no leído del teléfono",
+      "pt": "não lido do telefone",
+      "vi": "chưa đọc từ điện thoại"
+    },
+    "различается": {
+      "ru": "различается",
+      "en": "differs",
+      "zh": "不同",
+      "ar": "مختلف",
+      "es": "distinto",
+      "pt": "diferente",
+      "vi": "khác nhau"
+    },
+    "Модели в файле": {
+      "ru": "Модели в файле",
+      "en": "Models in the file",
+      "zh": "文件中的机型",
+      "ar": "الموديلات في الملف",
+      "es": "Modelos en el archivo",
+      "pt": "Modelos no arquivo",
+      "vi": "Kiểu máy trong tệp"
+    },
+    "Проверка подписи не выполнялась.": {
+      "ru": "Проверка подписи не выполнялась.",
+      "en": "The signing check has not run.",
+      "zh": "尚未执行签名检查。",
+      "ar": "فحص التوقيع لم يُجرَ.",
+      "es": "La comprobación de firma no se ha hecho.",
+      "pt": "A verificação de assinatura não foi feita.",
+      "vi": "Chưa chạy kiểm tra chữ ký."
+    },
+    "Сравниваем файл с телефоном…": {
+      "ru": "Сравниваем файл с телефоном…",
+      "en": "Comparing the file with the phone…",
+      "zh": "正在把文件与手机对照…",
+      "ar": "تجري مقارنة الملف بالتليفون…",
+      "es": "Comparando el archivo con el teléfono…",
+      "pt": "Comparando o arquivo com o telefone…",
+      "vi": "Đang so sánh tệp với điện thoại…"
+    },
+    "Сравнение не выполнено.": {
+      "ru": "Сравнение не выполнено.",
+      "en": "The comparison did not run.",
+      "zh": "未执行比较。",
+      "ar": "المقارنة لم تُجرَ.",
+      "es": "La comparación no se hizo.",
+      "pt": "A comparação não foi feita.",
+      "vi": "Chưa chạy so sánh."
+    },
+    "Проверка подписи не выполнена: телефон сообщает CPFM {cpfm}, бит production не установлен, запрос к Apple не отправлен.": {
+      "ru": "Проверка подписи не выполнена: телефон сообщает CPFM {cpfm}, бит production не установлен, запрос к Apple не отправлен.",
+      "en": "The signing check did not run: the phone reports CPFM {cpfm}, the production bit is not set, so no request was sent to Apple.",
+      "zh": "未执行签名检查：手机报告 CPFM {cpfm}，production 位未置位，因此未向 Apple 发送请求。",
+      "ar": "فحص التوقيع لم يُجرَ: التليفون يبلّغ CPFM {cpfm}، وبت الإنتاج غير مضبوط، فلم يُرسل طلب إلى Apple.",
+      "es": "No se hizo la comprobación de firma: el teléfono informa CPFM {cpfm}, el bit de producción no está puesto, así que no se envió ninguna petición a Apple.",
+      "pt": "A verificação de assinatura não foi feita: o telefone informa CPFM {cpfm}, o bit de produção não está definido, então nenhum pedido foi enviado à Apple.",
+      "vi": "Chưa chạy kiểm tra chữ ký: điện thoại báo CPFM {cpfm}, bit production chưa đặt, nên không gửi yêu cầu nào tới Apple."
+    },
+    "Файл и телефон прочитаны: строк для сравнения {n}, различий нет.": {
+      "ru": "Файл и телефон прочитаны: строк для сравнения {n}, различий нет.",
+      "en": "File and phone read: {n} rows to compare, and none of them differ.",
+      "zh": "已读取文件与手机：可比较 {n} 行，均无差异。",
+      "ar": "قُرئ الملف والتليفون: {n} أسطر للمقارنة، ولا اختلاف بينها.",
+      "es": "Archivo y teléfono leídos: {n} filas para comparar, y ninguna es distinta.",
+      "pt": "Arquivo e telefone lidos: {n} linhas para comparar, e nenhuma é diferente.",
+      "vi": "Đã đọc tệp và điện thoại: {n} dòng để so sánh, không dòng nào khác nhau."
+    },
+    "Подробность от проверки": {
+      "ru": "Подробность от проверки",
+      "en": "Detail from the check",
+      "zh": "检查给出的细节",
+      "ar": "تفاصيل من الفحص",
+      "es": "Detalle de la comprobación",
+      "pt": "Detalhe da verificação",
+      "vi": "Chi tiết từ kiểm tra"
     }
   }
 }

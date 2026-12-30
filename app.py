@@ -46,6 +46,7 @@ import panicread
 import serialport
 import iboot
 import ibootenv
+import prerestore
 import syslogrelay
 import ramdisk
 import devicestate
@@ -1407,6 +1408,40 @@ class Studio:
         if os.name!='nt' or not target.exists():return {'ok':False}
         os.startfile(str(target))  # noqa: S606 - the technician pressed the button for this folder
         return {'ok':True}
+    def pre_restore_check(self):
+        """The file against the phone, before anything is restored.
+
+        One press, two reads and one question: the chosen IPSW's own BuildManifest, the
+        identity the attached phone prints in Recovery, and Apple's answer for that build and
+        that ECID. Nothing is written to the phone and no restore is started here - the panel
+        exists so that a wrong-board file or a closed signing window is seen on this screen
+        instead of at the end of a restore.
+
+        A read that could not happen is still a reading: the mode it found, or the field the
+        phone did not print, is what the panel shows, and the log carries the same sentence.
+        """
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            root=self._paths.get('engine') or ''
+            ipsw=self._paths.get('ipsw') or ''
+        mode,_pwnd=c.attached_state(root)
+        fields={}
+        if mode=='recovery':
+            try:
+                identity=x.recovery_details(root) or {}
+                fields=dict(identity.get('fields') or {})
+                if not fields and identity.get('message'):
+                    self._write(str(identity['message'])[:200],'warn')
+            except (ValueError,OSError,subprocess.SubprocessError) as error:
+                # The file's side is still worth reading without the phone's, so a failed
+                # identity read is written down and the check carries on with what it has.
+                self._write(str(error)[:200],'warn')
+        reading=prerestore.read(ipsw,fields,mode=mode)
+        panel=prerestore.panel(reading)
+        with self._lock:self._pre_restore=panel
+        said=prerestore.sentence(reading)
+        self._write(self._tr(said['key'],**said['fields']),'info' if reading['state']=='ok' else 'warn')
+        return {'ok':True,'pre_restore':panel}
     def standard_restore(self,consent,version=None):
         with self._lock:
             if consent is not True or version!=AGREEMENT_VERSION or self._busy or not self._standard_plan:return {'ok':False,'error':self._tr('Обычное обновление: сначала проверка и согласие владельца.')}
