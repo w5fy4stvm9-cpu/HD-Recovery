@@ -52,6 +52,33 @@
     }
   ],
   "strings": {
+    "Связь по USB": {
+      "ru": "Связь по USB",
+      "en": "USB link",
+      "zh": "USB 连接",
+      "ar": "وصلة USB",
+      "es": "Enlace USB",
+      "pt": "Ligação USB",
+      "vi": "Kết nối USB"
+    },
+    "Со стороны компьютера": {
+      "ru": "Со стороны компьютера",
+      "en": "Host side",
+      "zh": "主机侧",
+      "ar": "من جهة الحاسوب",
+      "es": "Lado del equipo",
+      "pt": "Lado do computador",
+      "vi": "Phía máy tính"
+    },
+    "Состояние устройства": {
+      "ru": "Состояние устройства",
+      "en": "Device state",
+      "zh": "设备状态",
+      "ar": "حالة الجهاز",
+      "es": "Estado del dispositivo",
+      "pt": "Estado do dispositivo",
+      "vi": "Trạng thái thiết bị"
+    },
     "Молчит": {
       "ru": "Молчит",
       "en": "Silent",

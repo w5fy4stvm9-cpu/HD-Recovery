@@ -1,5 +1,8 @@
-"""The two power cards: a circle holds a number, and the sentence that explains a missing one
+"""The two power readings: a circle holds a number, and the sentence that explains a missing one
 sits on the line beside it.
+
+The battery and the storage are two blocks of the one readings card now, not two cards in the
+side column; the shape each block holds is the same, so these checks read the same.
 
 The storage card used to print "not available in this mode" inside its 62px ring, where it
 wrapped onto four lines and drew over the row next to it, while the same sentence was printed
@@ -55,12 +58,12 @@ class ThePowerCards(unittest.TestCase):
         self.page.evaluate("(s)=>{render(s)}", payload)
         self.page.wait_for_timeout(120)
         return self.page.evaluate("""()=>{
-          const cards=Array.from(document.querySelectorAll('[data-power-cards] .card'));
+          const cards=Array.from(document.querySelectorAll('[data-power-cards] .power-block'));
           return cards.map(card=>{
             const ring=card.querySelector('.mini-ring');
             const r=ring.getBoundingClientRect();
             const val=ring.querySelector('span').getBoundingClientRect();
-            return {title:card.querySelector('h2').textContent,
+            return {title:card.querySelector('h3').textContent,
                     value:ring.querySelector('span').textContent,
                     label:ring.querySelector('small').textContent,
                     ring:[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)],
