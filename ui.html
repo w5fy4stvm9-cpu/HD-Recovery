@@ -1842,7 +1842,13 @@ function showDeviceFacts(s){const box=document.querySelector('[data-device-facts
      prints. Rows that need a booted phone stay on the card and say why they are empty,
      instead of disappearing and leaving a technician to guess. */
   const rec=s.recovery,st=phoneState(s);
-  if(rec&&(st==='recovery'||st==='dfu')){
+  /* The rows follow the reading, not the watcher's last word about the mode. The recovery payload
+     carries its own mode and moment, and it was read from a phone in Recovery or DFU; when the
+     watcher had not yet caught up, this card fell into the booted row set and printed a dash on
+     every row - the model included - directly under a header that already named it. */
+  const recMode=String((rec&&rec.mode)||'').toLowerCase();
+  const recRead=!!(rec&&rec.fields&&Object.keys(rec.fields).length);
+  if(rec&&(st==='recovery'||st==='dfu'||(recRead&&(recMode==='recovery'||recMode==='dfu'||recMode==='wtf')))){
     const f=rec.fields||{},rows=[];
     const add=(k,v)=>{if(v)rows.push([k,v])};
     const na=T('Недоступно в этом режиме');
@@ -4670,14 +4676,27 @@ function identityRow(label,value,note,dir){
 }
 function renderIdentity(s){
   const box=document.querySelector('[data-identity-rows]');if(!box)return;
-  const dd=s&&s.device_details,f=(dd&&dd.fields)||{};
+  const dd=s&&s.device_details;let f=(dd&&dd.fields)||{};
+  /* In Recovery and DFU there is no booted read, so the identity rows are the fields the phone
+     printed through libirecovery - the same payload the header names the model from. They were
+     not read at all here, so every row said "not available in this mode", the model included,
+     directly under a header that already named it. What the payload does not carry stays empty
+     and keeps its own sentence. */
+  const rec=s&&s.recovery,rf=(rec&&rec.fields)||{};
+  const rMode=String((rec&&rec.mode)||'').toLowerCase();
+  const recRead=!!(rec&&rf&&Object.keys(rf).length&&(rMode==='recovery'||rMode==='dfu'||rMode==='wtf'));
+  if(recRead&&!Object.keys(f).length){
+    f={serial:rf.SRNM&&rf.SRNM!=='N/A'?rf.SRNM:'',imei:rf.IMEI&&rf.IMEI!=='N/A'?rf.IMEI:'',
+       product:rf.PRODUCT||rec.product||'',name:rec.name||rf.NAME||'',ecid:rf.ECID||'',
+       version:'',region:'',activation:''};
+  }
   const logs=s&&s.panic_list;
   /* The reading carries the mode it was made in and the moment it was made: a value read in
      Normal and shown while the phone is in Recovery is a last-known value, and says so. */
   const mode=((s&&s.watch)||{}).mode||'';
   const other=(dd&&dd.mode&&mode&&dd.mode!==mode)?dd:null;
   const otherTime=(()=>{if(!other||!other.at)return '';const d2=new Date(other.at);return (d2&&!isNaN(d2))?d2.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false}):''})();
-  const sig=JSON.stringify([f.version,f.serial,f.imei,f.product,f.name,f.region,f.activation,f.ecid,logs?logs.length:null,dd&&dd.stale?dd.stale_message:null,dd&&dd.mode,mode,otherTime]);
+  const sig=JSON.stringify([f.version,f.serial,f.imei,f.product,f.name,f.region,f.activation,f.ecid,logs?logs.length:null,dd&&dd.stale?dd.stale_message:null,dd&&dd.mode,mode,otherTime,recRead]);
   if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
   /* With nothing attached, the reason a row is empty is that there is no phone, not that this
      mode cannot read it; the two sentences are different and the row must carry the true one. */
