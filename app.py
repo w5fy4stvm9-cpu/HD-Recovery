@@ -3737,6 +3737,17 @@ class Studio:
             # longer than a few seconds means it is hidden or minimised, and a probe is a
             # spawned process: no reader, no probe.
             if self._watch_last_state and time.time()-self._watch_last_state>self.WATCH_IDLE_POLLS:return None
+        if not self._engine_ready:
+            # "Ready" is a property of the engine, not a record of someone having pressed
+            # Prepare: this program was reading a phone through an engine it called unchecked,
+            # and the steps card said so over a working tool. One spawn, on this thread, until
+            # it passes; a build that does not pass stays unchecked, which is the honest answer.
+            try:
+                c.check_engine(root)
+            except (ValueError, OSError, subprocess.SubprocessError):
+                pass
+            else:
+                with self._lock:self._engine_ready=True
         if not (Path(root)/'deps/bin/irecovery.exe').is_file():
             # No engine, no reading. Reporting "nothing on the bus" here would blame the
             # cable for a program that has not looked, which is the mistake this replaces.
