@@ -25488,6 +25488,861 @@
       "es": "El motor de este equipo es más antiguo que el programa o está incompleto: lo descargo de nuevo.",
       "pt": "O motor neste computador é mais antigo que o programa ou está incompleto: vou baixá-lo de novo.",
       "vi": "Bộ máy trên máy này cũ hơn chương trình hoặc thiếu tệp: đang tải lại."
+    },
+    "Подключение и определение": {
+      "ru": "Подключение и определение",
+      "en": "Connect and identify",
+      "zh": "连接与识别",
+      "ar": "الاتصال والتعرّف",
+      "es": "Conexión e identificación",
+      "pt": "Conexão e identificação",
+      "vi": "Kết nối và nhận diện"
+    },
+    "Восстановление и прошивка": {
+      "ru": "Восстановление и прошивка",
+      "en": "Recovery and firmware",
+      "zh": "恢复与固件",
+      "ar": "الاستعادة والبرنامج الثابت",
+      "es": "Recuperación y firmware",
+      "pt": "Recuperação e firmware",
+      "vi": "Khôi phục và firmware"
+    },
+    "Диагностика": {
+      "ru": "Диагностика",
+      "en": "Diagnostics",
+      "zh": "诊断",
+      "ar": "التشخيص",
+      "es": "Diagnóstico",
+      "pt": "Diagnóstico",
+      "vi": "Chẩn đoán"
+    },
+    "Данные и копии": {
+      "ru": "Данные и копии",
+      "en": "Data and backups",
+      "zh": "数据与备份",
+      "ar": "البيانات والنسخ الاحتياطي",
+      "es": "Datos y copias",
+      "pt": "Dados e backups",
+      "vi": "Dữ liệu và sao lưu"
+    },
+    "Дополнительно": {
+      "ru": "Дополнительно",
+      "en": "Advanced",
+      "zh": "高级",
+      "ar": "أدوات متقدمة",
+      "es": "Avanzado",
+      "pt": "Avançado",
+      "vi": "Nâng cao"
+    },
+    "Программа": {
+      "ru": "Программа",
+      "en": "App",
+      "zh": "程序",
+      "ar": "التطبيق",
+      "es": "Aplicación",
+      "pt": "Aplicativo",
+      "vi": "Ứng dụng"
+    },
+    "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.": {
+      "ru": "Каталог IPSW.me для модели подключённого телефона. У каждой сборки написано, подписывает ли её Apple сейчас. Скачивание сверяет размер и контрольную сумму с каталогом; установить неподписанную сборку на этот телефон нельзя.",
+      "en": "The IPSW.me catalogue for the connected phone's model. Each build says whether Apple signs it right now. The download checks the size and the checksum against the catalogue; an unsigned build cannot be installed on this phone.",
+      "zh": "目录来自 IPSW.me，按已连接手机的型号列出。每个版本都注明 Apple 现在是否为它签名。下载时按目录核对大小和校验和；未签名的版本无法安装到这台手机。",
+      "ar": "الفهرس من IPSW.me لطراز الهاتف الموصول. كل بنية مكتوب أمامها هل توقّعها Apple الآن. التنزيل يطابق الحجم والتحقّق مع الفهرس، والبنية غير الموقّعة لا يمكن تثبيتها على هذا الهاتف.",
+      "es": "El catálogo de IPSW.me para el modelo del teléfono conectado. Cada compilación indica si Apple la firma ahora. La descarga comprueba el tamaño y la suma de verificación con el catálogo; una compilación sin firma no se puede instalar en este teléfono.",
+      "pt": "O catálogo do IPSW.me para o modelo do telefone ligado. Cada compilação indica se a Apple a assina agora. O download confere o tamanho e a soma de verificação com o catálogo; uma compilação sem assinatura não pode ser instalada neste telefone.",
+      "vi": "Danh mục IPSW.me cho kiểu máy của điện thoại đang kết nối. Mỗi bản dựng ghi rõ Apple có ký hay không ở thời điểm này. Khi tải, ứng dụng đối chiếu kích thước và mã kiểm tra với danh mục; bản dựng chưa được ký không cài được lên điện thoại này."
+    },
+    "Неизвестно: {marker}": {
+      "ru": "Неизвестно: {marker}",
+      "en": "Unknown: {marker}",
+      "zh": "未知：{marker}",
+      "ar": "غير معروف: {marker}",
+      "es": "Desconocido: {marker}",
+      "pt": "Desconhecido: {marker}",
+      "vi": "Không rõ: {marker}"
+    },
+    "Обычный": {
+      "ru": "Обычный",
+      "en": "Normal",
+      "zh": "正常",
+      "ar": "عادي",
+      "es": "Normal",
+      "pt": "Normal",
+      "vi": "Bình thường"
+    },
+    "DFU": {
+      "ru": "DFU",
+      "en": "DFU",
+      "zh": "DFU",
+      "ar": "DFU",
+      "es": "DFU",
+      "pt": "DFU",
+      "vi": "DFU"
+    },
+    "Port DFU": {
+      "ru": "Port DFU",
+      "en": "Port DFU",
+      "zh": "Port DFU",
+      "ar": "Port DFU",
+      "es": "Port DFU",
+      "pt": "Port DFU",
+      "vi": "Port DFU"
+    },
+    "WTF": {
+      "ru": "WTF",
+      "en": "WTF",
+      "zh": "WTF",
+      "ar": "WTF",
+      "es": "WTF",
+      "pt": "WTF",
+      "vi": "WTF"
+    },
+    "Restore": {
+      "ru": "Restore",
+      "en": "Restore",
+      "zh": "Restore",
+      "ar": "Restore",
+      "es": "Restore",
+      "pt": "Restore",
+      "vi": "Restore"
+    },
+    "Локальные IPSW на этом компьютере": {
+      "ru": "Локальные IPSW на этом компьютере",
+      "en": "Local IPSW on this computer",
+      "zh": "本机上的 IPSW",
+      "ar": "ملفات IPSW المحلية على هذا الجهاز",
+      "es": "IPSW locales en este equipo",
+      "pt": "IPSW locais neste computador",
+      "vi": "IPSW cục bộ trên máy này"
+    },
+    "Локальных IPSW нет.": {
+      "ru": "Локальных IPSW нет.",
+      "en": "No local IPSW found.",
+      "zh": "本机没有 IPSW。",
+      "ar": "لا توجد ملفات IPSW محلية.",
+      "es": "No se encontraron IPSW locales.",
+      "pt": "Nenhum IPSW local encontrado.",
+      "vi": "Không có IPSW cục bộ."
+    },
+    "Проверка IPSW": {
+      "ru": "Проверка IPSW",
+      "en": "IPSW check",
+      "zh": "IPSW 检查",
+      "ar": "فحص IPSW",
+      "es": "Comprobación del IPSW",
+      "pt": "Verificação do IPSW",
+      "vi": "Kiểm tra IPSW"
+    },
+    "Каталог пуст: IPSW.me не вернул ни одной сборки для этой модели.": {
+      "ru": "Каталог пуст: IPSW.me не вернул ни одной сборки для этой модели.",
+      "en": "The catalogue is empty: IPSW.me returned no build for this model.",
+      "zh": "目录为空：IPSW.me 没有返回这款机型的任何版本。",
+      "ar": "الكتالوج فاضي: IPSW.me مرجّعش أي بنية للطراز ده.",
+      "es": "El catálogo está vacío: IPSW.me no devolvió ninguna compilación para este modelo.",
+      "pt": "O catálogo está vazio: o IPSW.me não devolveu nenhuma compilação para este modelo.",
+      "vi": "Danh mục trống: IPSW.me không trả về bản dựng nào cho kiểu máy này."
+    },
+    "Подпись Apple": {
+      "ru": "Подпись Apple",
+      "en": "Apple signing",
+      "zh": "Apple 签名",
+      "ar": "توقيع Apple",
+      "es": "Firma de Apple",
+      "pt": "Assinatura da Apple",
+      "vi": "Chữ ký Apple"
+    },
+    "Ответ Apple": {
+      "ru": "Ответ Apple",
+      "en": "Apple answer",
+      "zh": "Apple 的答复",
+      "ar": "رد Apple",
+      "es": "Respuesta de Apple",
+      "pt": "Resposta da Apple",
+      "vi": "Trả lời của Apple"
+    },
+    "Автозагрузка": {
+      "ru": "Автозагрузка",
+      "en": "Auto-boot",
+      "zh": "自动启动",
+      "ar": "التشغيل التلقائي",
+      "es": "Arranque automático",
+      "pt": "Inicialização automática",
+      "vi": "Tự khởi động"
+    },
+    "Последний этап загрузки": {
+      "ru": "Последний этап загрузки",
+      "en": "Last boot stage",
+      "zh": "最后启动阶段",
+      "ar": "آخر مرحلة إقلاع",
+      "es": "Última etapa de arranque",
+      "pt": "Última etapa de inicialização",
+      "vi": "Giai đoạn khởi động cuối"
+    },
+    "Радиомодуль": {
+      "ru": "Радиомодуль",
+      "en": "Radio / baseband",
+      "zh": "射频 / 基带",
+      "ar": "الراديو / قاعدة الاتصال",
+      "es": "Radio / banda base",
+      "pt": "Rádio / baseband",
+      "vi": "Radio / baseband"
+    },
+    "Прочитано с телефона: переменных {n}.": {
+      "ru": "Прочитано с телефона: переменных {n}.",
+      "en": "Read from the phone: {n} variables.",
+      "zh": "已从手机读取：{n} 个变量。",
+      "ar": "متقرأ من التليفون: {n} متغير.",
+      "es": "Leído del teléfono: {n} variables.",
+      "pt": "Lido do telefone: {n} variáveis.",
+      "vi": "Đã đọc từ điện thoại: {n} biến."
+    },
+    "Телефон ответил и не назвал ни одной переменной среды.": {
+      "ru": "Телефон ответил и не назвал ни одной переменной среды.",
+      "en": "The phone answered and named no environment variable.",
+      "zh": "手机有应答，但没有给出任何环境变量。",
+      "ar": "التليفون رد وما ذكرش ولا متغير بيئة.",
+      "es": "El teléfono respondió y no nombró ninguna variable de entorno.",
+      "pt": "O telefone respondeu e não informou nenhuma variável de ambiente.",
+      "vi": "Điện thoại trả lời nhưng không nêu biến môi trường nào."
+    },
+    "Телефон в обычном режиме: среду iBoot читают в Recovery.": {
+      "ru": "Телефон в обычном режиме: среду iBoot читают в Recovery.",
+      "en": "The phone is in Normal mode: the iBoot environment is read in Recovery.",
+      "zh": "手机处于普通模式：iBoot 环境需在 Recovery 模式下读取。",
+      "ar": "التليفون في الوضع العادي: بيئة iBoot بتتقرأ في وضع الريكفري.",
+      "es": "El teléfono está en modo Normal: el entorno de iBoot se lee en Recovery.",
+      "pt": "O telefone está no modo Normal: o ambiente do iBoot é lido no Recovery.",
+      "vi": "Điện thoại đang ở chế độ Normal: môi trường iBoot được đọc trong Recovery."
+    },
+    "Телефон не подключён: среду iBoot читают в Recovery.": {
+      "ru": "Телефон не подключён: среду iBoot читают в Recovery.",
+      "en": "No phone is connected: the iBoot environment is read in Recovery.",
+      "zh": "没有连接手机：iBoot 环境需在 Recovery 模式下读取。",
+      "ar": "مفيش تليفون متوصل: بيئة iBoot بتتقرأ في وضع الريكفري.",
+      "es": "No hay ningún teléfono conectado: el entorno de iBoot se lee en Recovery.",
+      "pt": "Nenhum telefone conectado: o ambiente do iBoot é lido no Recovery.",
+      "vi": "Chưa kết nối điện thoại: môi trường iBoot được đọc trong Recovery."
+    },
+    "Другой режим: среду iBoot читают в Recovery.": {
+      "ru": "Другой режим: среду iBoot читают в Recovery.",
+      "en": "Another mode: the iBoot environment is read in Recovery.",
+      "zh": "其他模式：iBoot 环境需在 Recovery 模式下读取。",
+      "ar": "وضع تاني: بيئة iBoot بتتقرأ في وضع الريكفري.",
+      "es": "Otro modo: el entorno de iBoot se lee en Recovery.",
+      "pt": "Outro modo: o ambiente do iBoot é lido no Recovery.",
+      "vi": "Chế độ khác: môi trường iBoot được đọc trong Recovery."
+    },
+    "Среда не прочитана: команда не ушла в телефон.": {
+      "ru": "Среда не прочитана: команда не ушла в телефон.",
+      "en": "The environment was not read: the command never reached the phone.",
+      "zh": "未读取环境：命令没有送达手机。",
+      "ar": "البيئة مش متقرأة: الأمر ما وصلش للتليفون.",
+      "es": "No se leyó el entorno: el comando no llegó al teléfono.",
+      "pt": "O ambiente não foi lido: o comando não chegou ao telefone.",
+      "vi": "Chưa đọc môi trường: lệnh không tới được điện thoại."
+    },
+    "Среда не прочитана: сессия USB не открылась.": {
+      "ru": "Среда не прочитана: сессия USB не открылась.",
+      "en": "The environment was not read: the USB session did not open.",
+      "zh": "未读取环境：USB 会话没有打开。",
+      "ar": "البيئة مش متقرأة: جلسة USB ما اتفتحتش.",
+      "es": "No se leyó el entorno: la sesión USB no se abrió.",
+      "pt": "O ambiente não foi lido: a sessão USB não abriu.",
+      "vi": "Chưa đọc môi trường: phiên USB không mở được."
+    },
+    "Среда не прочитана: инструмент консоли не запустился.": {
+      "ru": "Среда не прочитана: инструмент консоли не запустился.",
+      "en": "The environment was not read: the console tool did not start.",
+      "zh": "未读取环境：控制台工具没有启动。",
+      "ar": "البيئة مش متقرأة: أداة وحدة التحكم ما اشتغلتش.",
+      "es": "No se leyó el entorno: la herramienta de consola no arrancó.",
+      "pt": "O ambiente não foi lido: a ferramenta de console não iniciou.",
+      "vi": "Chưa đọc môi trường: công cụ bảng điều khiển không khởi chạy."
+    },
+    "Среда не прочитана: инструмент консоли ответил ошибкой использования.": {
+      "ru": "Среда не прочитана: инструмент консоли ответил ошибкой использования.",
+      "en": "The environment was not read: the console tool answered with a usage error.",
+      "zh": "未读取环境：控制台工具返回用法错误。",
+      "ar": "البيئة مش متقرأة: أداة وحدة التحكم ردّت بخطأ في الاستخدام.",
+      "es": "No se leyó el entorno: la herramienta de consola respondió con un error de uso.",
+      "pt": "O ambiente não foi lido: a ferramenta de console respondeu com erro de uso.",
+      "vi": "Chưa đọc môi trường: công cụ bảng điều khiển trả lỗi cách dùng."
+    },
+    "Телефон ничего не прислал за {ms} мс.": {
+      "ru": "Телефон ничего не прислал за {ms} мс.",
+      "en": "The phone sent nothing in {ms} ms.",
+      "zh": "手机在 {ms} 毫秒内没有发来任何内容。",
+      "ar": "التليفون ما بعتش حاجة في {ms} مللي ثانية.",
+      "es": "El teléfono no envió nada en {ms} ms.",
+      "pt": "O telefone não enviou nada em {ms} ms.",
+      "vi": "Điện thoại không gửi gì trong {ms} ms."
+    },
+    "Телефон назвал переменные сам: список имён программа не задаёт.": {
+      "ru": "Телефон назвал переменные сам: список имён программа не задаёт.",
+      "en": "The phone named its own variables: the program does not supply a list of names.",
+      "zh": "变量名由手机自己给出：程序不预设名单。",
+      "ar": "التليفون هو اللي ذكر المتغيرات: البرنامج مبيحددش قائمة أسماء.",
+      "es": "El teléfono nombró sus propias variables: el programa no impone una lista de nombres.",
+      "pt": "O telefone nomeou as próprias variáveis: o programa não impõe uma lista de nomes.",
+      "vi": "Điện thoại tự nêu tên biến: chương trình không đặt sẵn danh sách tên."
+    },
+    "Среду целиком телефон не прислал: значения запрошены по именам, которые он назвал ({n}).": {
+      "ru": "Среду целиком телефон не прислал: значения запрошены по именам, которые он назвал ({n}).",
+      "en": "The phone did not send the whole set: values were asked for by the names it gave ({n}).",
+      "zh": "手机没有发来完整的环境：已按它给出的名称逐个查询（{n} 个）。",
+      "ar": "التليفون مبعش البيئة كاملة: القيم اتطلبت بالأسماء اللي هو ذكرها ({n}).",
+      "es": "El teléfono no envió el conjunto completo: se pidieron los valores por los nombres que dio ({n}).",
+      "pt": "O telefone não enviou o conjunto inteiro: os valores foram pedidos pelos nomes que ele deu ({n}).",
+      "vi": "Điện thoại không gửi toàn bộ: giá trị được hỏi theo đúng tên nó nêu ({n})."
+    },
+    "Среда iBoot": {
+      "ru": "Среда iBoot",
+      "en": "iBoot environment",
+      "zh": "iBoot 环境",
+      "ar": "بيئة iBoot",
+      "es": "Entorno de iBoot",
+      "pt": "Ambiente do iBoot",
+      "vi": "Môi trường iBoot"
+    },
+    "Прочитать среду": {
+      "ru": "Прочитать среду",
+      "en": "Read the environment",
+      "zh": "读取环境",
+      "ar": "اقرأ البيئة",
+      "es": "Leer el entorno",
+      "pt": "Ler o ambiente",
+      "vi": "Đọc môi trường"
+    },
+    "Опознание устройства": {
+      "ru": "Опознание устройства",
+      "en": "Device identity",
+      "zh": "设备身份",
+      "ar": "هوية الجهاز",
+      "es": "Identidad del dispositivo",
+      "pt": "Identidade do dispositivo",
+      "vi": "Nhận dạng thiết bị"
+    },
+    "Ключевые переменные": {
+      "ru": "Ключевые переменные",
+      "en": "Key variables",
+      "zh": "关键变量",
+      "ar": "المتغيرات المهمة",
+      "es": "Variables clave",
+      "pt": "Variáveis principais",
+      "vi": "Biến quan trọng"
+    },
+    "Остальные переменные среды": {
+      "ru": "Остальные переменные среды",
+      "en": "The rest of the environment",
+      "zh": "其余环境变量",
+      "ar": "باقي متغيرات البيئة",
+      "es": "El resto del entorno",
+      "pt": "O resto do ambiente",
+      "vi": "Các biến môi trường còn lại"
+    },
+    "Ещё не прочитано.": {
+      "ru": "Ещё не прочитано.",
+      "en": "Not read yet.",
+      "zh": "尚未读取。",
+      "ar": "لسه ما اتقرأش.",
+      "es": "Aún no se ha leído.",
+      "pt": "Ainda não foi lido.",
+      "vi": "Chưa đọc."
+    },
+    "Читаем среду с телефона…": {
+      "ru": "Читаем среду с телефона…",
+      "en": "Reading the environment from the phone…",
+      "zh": "正在从手机读取环境…",
+      "ar": "بنقرأ البيئة من التليفون…",
+      "es": "Leyendo el entorno del teléfono…",
+      "pt": "Lendo o ambiente do telefone…",
+      "vi": "Đang đọc môi trường từ điện thoại…"
+    },
+    "Строк ответа, которые не удалось прочитать как переменные: {n}.": {
+      "ru": "Строк ответа, которые не удалось прочитать как переменные: {n}.",
+      "en": "Lines of the answer that could not be read as variables: {n}.",
+      "zh": "无法按变量解析的应答行：{n} 行。",
+      "ar": "سطور من الرد ما اتقريتش كمتغيرات: {n}.",
+      "es": "Líneas de la respuesta que no se pudieron leer como variables: {n}.",
+      "pt": "Linhas da resposta que não puderam ser lidas como variáveis: {n}.",
+      "vi": "Số dòng trong câu trả lời không đọc được thành biến: {n}."
+    },
+    "Отчёт о среде iBoot": {
+      "ru": "Отчёт о среде iBoot",
+      "en": "iBoot environment report",
+      "zh": "iBoot 环境报告",
+      "ar": "تقرير بيئة iBoot",
+      "es": "Informe del entorno de iBoot",
+      "pt": "Relatório do ambiente do iBoot",
+      "vi": "Báo cáo môi trường iBoot"
+    },
+    "Дата и время": {
+      "ru": "Дата и время",
+      "en": "Date and time",
+      "zh": "日期和时间",
+      "ar": "التاريخ والوقت",
+      "es": "Fecha y hora",
+      "pt": "Data e hora",
+      "vi": "Ngày và giờ"
+    },
+    "Проверки": {
+      "ru": "Проверки",
+      "en": "Checks",
+      "zh": "检查",
+      "ar": "الفحوصات",
+      "es": "Comprobaciones",
+      "pt": "Verificações",
+      "vi": "Kiểm tra"
+    },
+    "Сводка": {
+      "ru": "Сводка",
+      "en": "Summary",
+      "zh": "摘要",
+      "ar": "الملخص",
+      "es": "Resumen",
+      "pt": "Resumo",
+      "vi": "Tóm tắt"
+    },
+    "Переменные среды": {
+      "ru": "Переменные среды",
+      "en": "Environment variables",
+      "zh": "环境变量",
+      "ar": "متغيرات البيئة",
+      "es": "Variables de entorno",
+      "pt": "Variáveis de ambiente",
+      "vi": "Biến môi trường"
+    },
+    "Изменения с прошлого чтения": {
+      "ru": "Изменения с прошлого чтения",
+      "en": "Changes since the previous read",
+      "zh": "与上次读取相比的变化",
+      "ar": "التغييرات من آخر قراءة",
+      "es": "Cambios desde la lectura anterior",
+      "pt": "Alterações desde a leitura anterior",
+      "vi": "Thay đổi so với lần đọc trước"
+    },
+    "Изменилось": {
+      "ru": "Изменилось",
+      "en": "Changed",
+      "zh": "已改变",
+      "ar": "اتغيّر",
+      "es": "Cambió",
+      "pt": "Alterou",
+      "vi": "Đã đổi"
+    },
+    "Добавлено": {
+      "ru": "Добавлено",
+      "en": "Added",
+      "zh": "新增",
+      "ar": "اتضاف",
+      "es": "Añadido",
+      "pt": "Adicionado",
+      "vi": "Đã thêm"
+    },
+    "Убрано": {
+      "ru": "Убрано",
+      "en": "Removed",
+      "zh": "已移除",
+      "ar": "اتشال",
+      "es": "Eliminado",
+      "pt": "Removido",
+      "vi": "Đã bỏ"
+    },
+    "Без изменений": {
+      "ru": "Без изменений",
+      "en": "Unchanged",
+      "zh": "未改变",
+      "ar": "من غير تغيير",
+      "es": "Sin cambios",
+      "pt": "Sem alterações",
+      "vi": "Không đổi"
+    },
+    "Сверено с: {name} · {when}": {
+      "ru": "Сверено с: {name} · {when}",
+      "en": "Compared with: {name} · {when}",
+      "zh": "对比对象：{name} · {when}",
+      "ar": "اتقارن مع: {name} · {when}",
+      "es": "Comparado con: {name} · {when}",
+      "pt": "Comparado com: {name} · {when}",
+      "vi": "So với: {name} · {when}"
+    },
+    "К сведению": {
+      "ru": "К сведению",
+      "en": "For information",
+      "zh": "供参考",
+      "ar": "للعلم",
+      "es": "Para información",
+      "pt": "Para informação",
+      "vi": "Để tham khảo"
+    },
+    "Нули": {
+      "ru": "Нули",
+      "en": "All zeros",
+      "zh": "全为零",
+      "ar": "كله أصفار",
+      "es": "Todo ceros",
+      "pt": "Tudo zeros",
+      "vi": "Toàn số 0"
+    },
+    "Не названо телефоном": {
+      "ru": "Не названо телефоном",
+      "en": "Not reported by the phone",
+      "zh": "手机未给出",
+      "ar": "التليفون ما ذكرهوش",
+      "es": "No lo informa el teléfono",
+      "pt": "Não informado pelo telefone",
+      "vi": "Điện thoại không nêu"
+    },
+    "Повреждено": {
+      "ru": "Повреждено",
+      "en": "Malformed",
+      "zh": "格式不完整",
+      "ar": "ناقص",
+      "es": "Mal formado",
+      "pt": "Malformado",
+      "vi": "Sai định dạng"
+    },
+    "Байт: {n}": {
+      "ru": "Байт: {n}",
+      "en": "Bytes: {n}",
+      "zh": "字节：{n}",
+      "ar": "بايت: {n}",
+      "es": "Bytes: {n}",
+      "pt": "Bytes: {n}",
+      "vi": "Byte: {n}"
+    },
+    "Снимок среды не сохранён: {why}": {
+      "ru": "Снимок среды не сохранён: {why}",
+      "en": "The environment snapshot was not saved: {why}",
+      "zh": "环境快照未保存：{why}",
+      "ar": "سجل البيئة ما اتحفظش: {why}",
+      "es": "No se guardó la instantánea del entorno: {why}",
+      "pt": "O instantâneo do ambiente não foi guardado: {why}",
+      "vi": "Không lưu được ảnh chụp môi trường: {why}"
+    },
+    "Отчёт сохранён: {path}": {
+      "ru": "Отчёт сохранён: {path}",
+      "en": "Report saved: {path}",
+      "zh": "报告已保存：{path}",
+      "ar": "التقرير اتحفظ: {path}",
+      "es": "Informe guardado: {path}",
+      "pt": "Relatório guardado: {path}",
+      "vi": "Đã lưu báo cáo: {path}"
+    },
+    "Сначала прочитайте среду: сохранять пока нечего.": {
+      "ru": "Сначала прочитайте среду: сохранять пока нечего.",
+      "en": "Read the environment first: there is nothing to save yet.",
+      "zh": "请先读取环境：现在还没有可保存的内容。",
+      "ar": "اقرأ البيئة الأول: مفيش حاجة تتحفظ لسه.",
+      "es": "Lea primero el entorno: todavía no hay nada que guardar.",
+      "pt": "Leia o ambiente primeiro: ainda não há nada para guardar.",
+      "vi": "Hãy đọc môi trường trước: chưa có gì để lưu."
+    },
+    "Отчёт не сохранён: {why}": {
+      "ru": "Отчёт не сохранён: {why}",
+      "en": "The report was not saved: {why}",
+      "zh": "报告未保存：{why}",
+      "ar": "التقرير ما اتحفظش: {why}",
+      "es": "El informe no se guardó: {why}",
+      "pt": "O relatório não foi guardado: {why}",
+      "vi": "Không lưu được báo cáo: {why}"
+    },
+    "Среду целиком телефон не отдал: значения запрошены по именам из опубликованного списка ({source}).": {
+      "ru": "Среду целиком телефон не отдал: значения запрошены по именам из опубликованного списка ({source}).",
+      "en": "The phone did not give the whole set: values were asked for by the names in the published list ({source}).",
+      "zh": "手机没有给出完整的环境：已按已发布清单中的名称逐个查询（{source}）。",
+      "ar": "التليفون مأدّاش البيئة كاملة: القيم اتطلبت بالأسماء اللي في القائمة المنشورة ({source}).",
+      "es": "El teléfono no dio el conjunto completo: se pidieron los valores por los nombres de la lista publicada ({source}).",
+      "pt": "O telefone não deu o conjunto inteiro: os valores foram pedidos pelos nomes da lista publicada ({source}).",
+      "vi": "Điện thoại không đưa toàn bộ: giá trị được hỏi theo tên trong danh sách đã công bố ({source})."
+    },
+    "Телефон отказал в чтении среды: на релизной сборке iBoot среда ограничена списком, и в коммерческом Recovery остаётся только опрос опознания.": {
+      "ru": "Телефон отказал в чтении среды: на релизной сборке iBoot среда ограничена списком, и в коммерческом Recovery остаётся только опрос опознания.",
+      "en": "The phone refused to read the environment: on a release build of iBoot the environment is limited to a list, and in commercial Recovery only the identity query answers.",
+      "zh": "手机拒绝读取环境：iBoot 发布版本的环境受清单限制，在商用 Recovery 中只有身份查询可用。",
+      "ar": "التليفون رفض قراءة البيئة: في نسخة iBoot التجارية البيئة محدودة بقائمة، وفي وضع الريكفري التجاري مفيش غير استعلام الهوية.",
+      "es": "El teléfono rechazó leer el entorno: en una compilación de producción de iBoot el entorno está limitado a una lista, y en Recovery comercial solo responde la consulta de identidad.",
+      "pt": "O telefone recusou ler o ambiente: numa compilação de produção do iBoot o ambiente é limitado a uma lista, e no Recovery comercial só a consulta de identidade responde.",
+      "vi": "Điện thoại từ chối đọc môi trường: trên bản iBoot thương mại, môi trường bị giới hạn trong một danh sách, và ở Recovery thương mại chỉ còn truy vấn nhận dạng."
+    },
+    "Копировать": {
+      "ru": "Копировать",
+      "en": "Copy",
+      "zh": "复制",
+      "ar": "انسخ",
+      "es": "Copiar",
+      "pt": "Copiar",
+      "vi": "Sao chép"
+    },
+    "Было: {value}": {
+      "ru": "Было: {value}",
+      "en": "Was: {value}",
+      "zh": "原为：{value}",
+      "ar": "كان: {value}",
+      "es": "Antes: {value}",
+      "pt": "Antes: {value}",
+      "vi": "Trước: {value}"
+    },
+    "Запись в телефон не идёт: ни setenv, ни saveenv.": {
+      "ru": "Запись в телефон не идёт: ни setenv, ни saveenv.",
+      "en": "Nothing is written to the phone: no setenv, no saveenv.",
+      "zh": "不会向手机写入任何内容：不执行 setenv，也不执行 saveenv。",
+      "ar": "مفيش كتابة على التليفون: لا setenv ولا saveenv.",
+      "es": "No se escribe nada en el teléfono: ni setenv ni saveenv.",
+      "pt": "Nada é escrito no telefone: nem setenv nem saveenv.",
+      "vi": "Không ghi gì vào điện thoại: không setenv, không saveenv."
+    },
+    "Под фильтр не попала ни одна переменная.": {
+      "ru": "Под фильтр не попала ни одна переменная.",
+      "en": "No variable matches the filter.",
+      "zh": "没有变量符合筛选条件。",
+      "ar": "مفيش متغير طابق الفلتر.",
+      "es": "Ninguna variable coincide con el filtro.",
+      "pt": "Nenhuma variável corresponde ao filtro.",
+      "vi": "Không có biến nào khớp bộ lọc."
+    },
+    "Ни одна переменная не попала в сводку: телефон не назвал ни auto-boot, ни этап загрузки, ни радиомодуль, и ни в одном имени или значении нет err, fail или panic.": {
+      "ru": "Ни одна переменная не попала в сводку: телефон не назвал ни auto-boot, ни этап загрузки, ни радиомодуль, и ни в одном имени или значении нет err, fail или panic.",
+      "en": "Nothing was pinned: the phone named no auto-boot, no boot stage, no radio or baseband variable, and no name or value carries err, fail or panic.",
+      "zh": "没有任何变量进入摘要：手机没有给出 auto-boot、启动阶段或射频变量，也没有任何名称或值包含 err、fail 或 panic。",
+      "ar": "مفيش متغير دخل الملخص: التليفون ما ذكرش auto-boot ولا مرحلة إقلاع ولا راديو، ومفيش اسم أو قيمة فيها err أو fail أو panic.",
+      "es": "Ninguna variable entró en el resumen: el teléfono no nombró auto-boot, ni una etapa de arranque, ni una variable de radio, y ningún nombre o valor contiene err, fail o panic.",
+      "pt": "Nenhuma variável entrou no resumo: o telefone não nomeou auto-boot, nem uma etapa de arranque, nem uma variável de rádio, e nenhum nome ou valor contém err, fail ou panic.",
+      "vi": "Không có biến nào vào phần tóm tắt: điện thoại không nêu auto-boot, giai đoạn khởi động hay biến radio nào, và không có tên hay giá trị nào chứa err, fail hay panic."
+    },
+    "Экспорт отчёта": {
+      "ru": "Экспорт отчёта",
+      "en": "Export the report",
+      "zh": "导出报告",
+      "ar": "صدّر التقرير",
+      "es": "Exportar el informe",
+      "pt": "Exportar o relatório",
+      "vi": "Xuất báo cáo"
+    },
+    "Показать только изменения": {
+      "ru": "Показать только изменения",
+      "en": "Show only what changed",
+      "zh": "只显示变化",
+      "ar": "اعرض اللي اتغيّر بس",
+      "es": "Mostrar solo los cambios",
+      "pt": "Mostrar só o que mudou",
+      "vi": "Chỉ hiện phần đã đổi"
+    },
+    "Поиск по имени или значению": {
+      "ru": "Поиск по имени или значению",
+      "en": "Search by name or value",
+      "zh": "按名称或值搜索",
+      "ar": "بحث بالاسم أو القيمة",
+      "es": "Buscar por nombre o valor",
+      "pt": "Pesquisar por nome ou valor",
+      "vi": "Tìm theo tên hoặc giá trị"
+    },
+    "Телефон назвал переменные, но значений не дал: ни одна не прочитана.": {
+      "ru": "Телефон назвал переменные, но значений не дал: ни одна не прочитана.",
+      "en": "The phone named variables but gave no values: none was read.",
+      "zh": "手机列出了变量，但没有给出值：一个也没读到。",
+      "ar": "التليفون ذكر متغيرات بس ما دّاش قيم: ولا واحد اتقرأ.",
+      "es": "El teléfono nombró variables pero no dio valores: no se leyó ninguna.",
+      "pt": "O telefone nomeou variáveis mas não deu valores: nenhuma foi lida.",
+      "vi": "Điện thoại nêu tên biến nhưng không cho giá trị: không đọc được biến nào."
+    },
+    "Запись в NVRAM: auto-boot": {
+      "ru": "Запись в NVRAM: auto-boot",
+      "en": "Writing to NVRAM: auto-boot",
+      "zh": "写入 NVRAM：auto-boot",
+      "ar": "كتابة في NVRAM: auto-boot",
+      "es": "Escritura en NVRAM: auto-boot",
+      "pt": "Escrita na NVRAM: auto-boot",
+      "vi": "Ghi vào NVRAM: auto-boot"
+    },
+    "Сверка ECID": {
+      "ru": "Сверка ECID",
+      "en": "ECID check",
+      "zh": "ECID 核对",
+      "ar": "مطابقة ECID",
+      "es": "Comprobación de ECID",
+      "pt": "Verificação do ECID",
+      "vi": "Đối chiếu ECID"
+    },
+    "Подтверждение вручную": {
+      "ru": "Подтверждение вручную",
+      "en": "Typed confirmation",
+      "zh": "手动确认",
+      "ar": "تأكيد بإيدك",
+      "es": "Confirmación escrita",
+      "pt": "Confirmação escrita",
+      "vi": "Xác nhận tự gõ"
+    },
+    "Запись и повторное чтение": {
+      "ru": "Запись и повторное чтение",
+      "en": "Write and read back",
+      "zh": "写入并回读",
+      "ar": "الكتابة والقراءة التانية",
+      "es": "Escritura y relectura",
+      "pt": "Escrita e releitura",
+      "vi": "Ghi và đọc lại"
+    },
+    "Результат чтения": {
+      "ru": "Результат чтения",
+      "en": "Read-back result",
+      "zh": "回读结果",
+      "ar": "نتيجة القراءة",
+      "es": "Resultado de la relectura",
+      "pt": "Resultado da releitura",
+      "vi": "Kết quả đọc lại"
+    },
+    "Записать": {
+      "ru": "Записать",
+      "en": "Write",
+      "zh": "写入",
+      "ar": "اكتب",
+      "es": "Escribir",
+      "pt": "Escrever",
+      "vi": "Ghi"
+    },
+    "ECID совпадает со снимком: {ecid}": {
+      "ru": "ECID совпадает со снимком: {ecid}",
+      "en": "The ECID matches the snapshot: {ecid}",
+      "zh": "ECID 与快照一致：{ecid}",
+      "ar": "مطابق للسجل: {ecid}",
+      "es": "El ECID coincide con la instantánea: {ecid}",
+      "pt": "O ECID corresponde ao instantâneo: {ecid}",
+      "vi": "ECID khớp với ảnh chụp: {ecid}"
+    },
+    "ECID не совпадает: в снимке {snapshot}, у телефона {current}.": {
+      "ru": "ECID не совпадает: в снимке {snapshot}, у телефона {current}.",
+      "en": "The ECID does not match: the snapshot says {snapshot}, the phone says {current}.",
+      "zh": "ECID 不一致：快照为 {snapshot}，手机为 {current}。",
+      "ar": "مش مطابق: السجل بيقول {snapshot} والتليفون بيقول {current}.",
+      "es": "El ECID no coincide: la instantánea dice {snapshot} y el teléfono dice {current}.",
+      "pt": "O ECID não corresponde: o instantâneo diz {snapshot} e o telefone diz {current}.",
+      "vi": "ECID không khớp: ảnh chụp ghi {snapshot}, điện thoại ghi {current}."
+    },
+    "Снимка для сверки нет: прочитайте среду, чтобы появился снимок.": {
+      "ru": "Снимка для сверки нет: прочитайте среду, чтобы появился снимок.",
+      "en": "There is no snapshot to check against: read the environment to make one.",
+      "zh": "没有可核对的快照：请先读取环境以生成快照。",
+      "ar": "مفيش سجل للمطابقة: اقرأ البيئة عشان يتعمل سجل.",
+      "es": "No hay instantánea con la que comparar: lea el entorno para crear una.",
+      "pt": "Não há instantâneo para comparar: leia o ambiente para criar um.",
+      "vi": "Chưa có ảnh chụp để đối chiếu: hãy đọc môi trường để tạo một ảnh."
+    },
+    "Идентичность не прочитана: сверять нечего.": {
+      "ru": "Идентичность не прочитана: сверять нечего.",
+      "en": "The identity was not read: there is nothing to check.",
+      "zh": "未读取身份：没有可核对的内容。",
+      "ar": "الهوية ما اتقرأتش: مفيش حاجة تتطابق.",
+      "es": "No se leyó la identidad: no hay nada que comprobar.",
+      "pt": "A identidade não foi lida: não há nada para verificar.",
+      "vi": "Chưa đọc nhận dạng: không có gì để đối chiếu."
+    },
+    "Телефон описан эксплойтом: его поля не доказывают, что это тот же телефон.": {
+      "ru": "Телефон описан эксплойтом: его поля не доказывают, что это тот же телефон.",
+      "en": "The descriptor was written by an exploit: its fields do not prove this is the same phone.",
+      "zh": "描述符由漏洞程序写入：其中的字段不能证明这是同一台手机。",
+      "ar": "وصف الجهاز مكتوب من إكسبلويت: بياناته مش دليل إن ده نفس التليفون.",
+      "es": "El descriptor lo escribió un exploit: sus campos no demuestran que sea el mismo teléfono.",
+      "pt": "O descritor foi escrito por um exploit: os campos não provam que é o mesmo telefone.",
+      "vi": "Mô tả thiết bị do exploit ghi: các trường không chứng minh đây là cùng một máy."
+    },
+    "Запись выключена в этой сборке: замок спроектирован, но не включён.": {
+      "ru": "Запись выключена в этой сборке: замок спроектирован, но не включён.",
+      "en": "Writing is switched off in this build: the lock is designed but not enabled.",
+      "zh": "本构建中写入功能已关闭：锁已设计，但未启用。",
+      "ar": "الكتابة مقفولة في البناء ده: القفل متصمم بس مش مفعّل.",
+      "es": "La escritura está desactivada en esta compilación: el candado está diseñado pero no activado.",
+      "pt": "A escrita está desligada nesta compilação: o bloqueio está projetado mas não ativado.",
+      "vi": "Bản dựng này tắt phần ghi: khóa đã được thiết kế nhưng chưa bật."
+    },
+    "Запись ещё не запускалась.": {
+      "ru": "Запись ещё не запускалась.",
+      "en": "No write has run yet.",
+      "zh": "尚未执行写入。",
+      "ar": "الكتابة ما اشتغلتش لسه.",
+      "es": "Todavía no se ha ejecutado ninguna escritura.",
+      "pt": "Nenhuma escrita foi executada ainda.",
+      "vi": "Chưa có lần ghi nào chạy."
+    },
+    "Ответ телефона": {
+      "ru": "Ответ телефона",
+      "en": "The phone answered",
+      "zh": "手机的应答",
+      "ar": "رد التليفون",
+      "es": "Respuesta del teléfono",
+      "pt": "Resposta do telefone",
+      "vi": "Điện thoại trả lời"
+    },
+    "Среду телефон не отдал: значения не читались.": {
+      "ru": "Среду телефон не отдал: значения не читались.",
+      "en": "The phone did not give the environment: no value was read.",
+      "zh": "手机没有给出环境：没有读到任何值。",
+      "ar": "التليفون مأدّاش البيئة: مفيش قيمة اتقرأت.",
+      "es": "El teléfono no dio el entorno: no se leyó ningún valor.",
+      "pt": "O telefone não deu o ambiente: nenhum valor foi lido.",
+      "vi": "Điện thoại không đưa môi trường: không đọc được giá trị nào."
+    },
+    "Таблица пуста: телефон не дал ни одного значения.": {
+      "ru": "Таблица пуста: телефон не дал ни одного значения.",
+      "en": "The table is empty: the phone gave no value.",
+      "zh": "表格为空：手机没有给出任何值。",
+      "ar": "الجدول فاضي: التليفون ما دّاش ولا قيمة.",
+      "es": "La tabla está vacía: el teléfono no dio ningún valor.",
+      "pt": "A tabela está vazia: o telefone não deu nenhum valor.",
+      "vi": "Bảng trống: điện thoại không cho giá trị nào."
+    },
+    "Нажмите «Прочитать среду» ещё раз: чтение не произошло.": {
+      "ru": "Нажмите «Прочитать среду» ещё раз: чтение не произошло.",
+      "en": "Press Read the environment again: the read did not happen.",
+      "zh": "请再次按「读取环境」：这次没有读成。",
+      "ar": "اضغط «اقرأ البيئة» تاني: القراءة ما حصلتش.",
+      "es": "Pulse «Leer el entorno» otra vez: la lectura no se hizo.",
+      "pt": "Pressione «Ler o ambiente» de novo: a leitura não aconteceu.",
+      "vi": "Nhấn «Đọc môi trường» lần nữa: lần đọc đã không xảy ra."
+    },
+    "Переведите телефон в Recovery и нажмите «Прочитать среду».": {
+      "ru": "Переведите телефон в Recovery и нажмите «Прочитать среду».",
+      "en": "Put the phone in Recovery and press Read the environment.",
+      "zh": "请将手机置于 Recovery 模式，然后按「读取环境」。",
+      "ar": "حوّل التليفون لوضع الريكفري واضغط «اقرأ البيئة».",
+      "es": "Ponga el teléfono en Recovery y pulse «Leer el entorno».",
+      "pt": "Coloque o telefone no Recovery e pressione «Ler o ambiente».",
+      "vi": "Đưa điện thoại vào Recovery rồi nhấn «Đọc môi trường»."
+    },
+    "Открыть прошлый снимок": {
+      "ru": "Открыть прошлый снимок",
+      "en": "Open the previous snapshot",
+      "zh": "打开上一次的快照",
+      "ar": "افتح السجل السابق",
+      "es": "Abrir la instantánea anterior",
+      "pt": "Abrir o instantâneo anterior",
+      "vi": "Mở ảnh chụp trước"
+    },
+    "NONC отличается от прошлого чтения ({when}).": {
+      "ru": "NONC отличается от прошлого чтения ({when}).",
+      "en": "NONC differs from the previous reading ({when}).",
+      "zh": "NONC 与上次读取不同（{when}）。",
+      "ar": "NONC مختلف عن القراءة اللي قبلها ({when}).",
+      "es": "NONC difiere de la lectura anterior ({when}).",
+      "pt": "O NONC difere da leitura anterior ({when}).",
+      "vi": "NONC khác lần đọc trước ({when})."
+    },
+    "Сравнивать пока не с чем: это первое чтение для этого телефона.": {
+      "ru": "Сравнивать пока не с чем: это первое чтение для этого телефона.",
+      "en": "There is nothing to compare with yet: this is the first reading for this phone.",
+      "zh": "暂无可对比的内容：这是这台手机的第一次读取。",
+      "ar": "مفيش حاجة نقارن بيها لسه: دي أول قراءة للتليفون ده.",
+      "es": "Todavía no hay con qué comparar: esta es la primera lectura de este teléfono.",
+      "pt": "Ainda não há com o que comparar: esta é a primeira leitura deste telefone.",
+      "vi": "Chưa có gì để so sánh: đây là lần đọc đầu tiên của máy này."
+    },
+    "Выполненная команда": {
+      "ru": "Выполненная команда",
+      "en": "The command that ran",
+      "zh": "已执行的命令",
+      "ar": "الأمر المنفَّذ",
+      "es": "El comando ejecutado",
+      "pt": "O comando executado",
+      "vi": "Lệnh đã chạy"
     }
   }
 }

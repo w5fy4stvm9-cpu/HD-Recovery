@@ -100,8 +100,6 @@ DATA_LITERALS = {
     'Boot RAM disk': 'the page name he confirmed stays as it is',
     'Arduino checkm8 A5': 'the page name, which is the sketch\'s own name',
     'Cryptex / Storage': 'a card title that names two things the technician knows by name',
-    'Device Toolbox': 'the page name',
-    'Firmware Center': 'the page name',
     'NAND Device Information': 'the page name',
     'Panic Analyzer': 'the page name',
     'Smart Diagnostics': 'the page name',

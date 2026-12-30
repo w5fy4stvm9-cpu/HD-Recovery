@@ -23,7 +23,7 @@ class TestCreate(unittest.TestCase):
 
     def test_every_artifact_is_present_and_an_unread_one_says_not_read(self):
         data = session.create(self.folder, DEVICE, {'panic': session.artifact('read', 'panic-full.ips')}, WHEN)
-        self.assertEqual(sorted(data['artifacts']), ['device', 'flash', 'fuse', 'panic'])
+        self.assertEqual(sorted(data['artifacts']), ['device', 'env', 'flash', 'fuse', 'panic'])
         self.assertEqual(data['artifacts']['fuse']['state'], 'not-read')
         self.assertEqual(data['artifacts']['panic']['state'], 'read')
         self.assertEqual(data['artifacts']['panic']['source'], 'panic-full.ips')

@@ -193,7 +193,11 @@ class TestRamdiskCard(unittest.TestCase):
             with self.subTest(mode=mode):
                 state = self.card(mode, pid)
                 rows = {row['label']: row.get('value') for row in state['rows']}
-                self.assertEqual(rows[labels['mode']], c.MODE_NAMES[mode.lower()])
+                # The mode row is a catalogue key now, so the card says it in the technician's
+                # language instead of printing the app's own English word.
+                mode_row = [row for row in state['rows'] if row['label'] == labels['mode']][0]
+                self.assertEqual(mode_row['key'], devicestate.MODE_KEYS[mode.lower()])
+                self.assertNotIn('value', mode_row)
                 self.assertEqual(rows[labels['ecid']], '0x000E7056282B60A6')
                 self.assertEqual(rows[labels['cpid']], '0x8030')
                 self.assertEqual(rows[labels['bdid']], '0x0C')
@@ -201,6 +205,28 @@ class TestRamdiskCard(unittest.TestCase):
                 self.assertEqual(rows[labels['pid']], pid)
                 self.assertEqual(rows[labels['product']], 'iPhone13,2')
                 self.assertNotIn(labels['unknown'], rows.values(), rows)
+
+    def test_the_watcher_marks_the_engine_ready_when_it_answers(self):
+        """Ready is what the engine does, not what a button recorded.
+
+        The card said "not checked" over an engine that was reading the phone, because
+        _engine_ready was only ever set by a press. The watcher asks the engine itself.
+        """
+        self.assertFalse(self.s.state()['engine_ready'])
+        self.s._watch_last_state = time.time()
+        with patch.object(c, 'check_engine', return_value='idevicerestore 1.0'), \
+             patch.object(c, 'attached_state', return_value=('booted', '')), \
+             patch.object(self.s, '_read_details'):
+            self.s._watch_tick()
+        self.assertTrue(self.s.state()['engine_ready'])
+
+    def test_a_build_that_does_not_pass_keeps_the_card_unchecked(self):
+        self.s._watch_last_state = time.time()
+        with patch.object(c, 'check_engine', side_effect=ValueError('маркер не тот')), \
+             patch.object(c, 'attached_state', return_value=('booted', '')), \
+             patch.object(self.s, '_read_details'):
+            self.s._watch_tick()
+        self.assertFalse(self.s.state()['engine_ready'])
 
     def test_a_failed_read_says_why_instead_of_eight_unknowns(self):
         reason = 'irecovery ничего не ответил: телефон не в Recovery и не в DFU.'

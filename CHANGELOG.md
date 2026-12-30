@@ -1,3 +1,55 @@
+## 1.25.0 - December 30, 2026
+
+- New: the iBoot environment panel. It asks the phone for the whole environment the bootloader
+  prints - `getenv`, then `printenv` on the builds that only carry that spelling - instead of a
+  list of names this program guessed, and the per-name form is used only for names the phone
+  itself printed, or, when the whole set is refused, for the names of the published RELEASE
+  whitelist, with the source of that list named on the panel.
+- The panel is three layers: the identity `irecovery -q` already answers, with the two nonces
+  checked for all-zero bytes and for being whole; a pinned summary of the critical variables
+  with two flags only, note and warning, and no fault or error value anywhere; and the full
+  table exactly as the bootloader printed it, with search, an only-changed filter and one copy
+  per line. A variable the phone did not report has no row: no dash, no zero, no blank.
+- Every successful read is saved as a snapshot per ECID, the newest fifty kept, and compared
+  with the one before it, so a changed value names the file it moved from. The AP nonce is
+  stated against the previous reading with the time of that reading and a button that opens
+  that snapshot, and nothing else is said about it.
+- The panel exports one bundle - the identity query, the raw environment and the timestamp -
+  as JSON and as a text report in the app's language, right to left when that language is. The
+  same content is a section of the device report.
+- Five states, one component each: a phone in Normal mode, in DFU, with no engine or with no
+  phone says which and what it needs; a refusal from the phone is kept verbatim in its own box
+  with the identity still shown; a phone that names variables and answers for none says so. No
+  state is an empty screen.
+- The command that ran is printed under the status line as the engine built it - the real paths
+  and the real arguments, recorded where the tool is spawned and never composed for display.
+- IBFL and CPFM are shown as the hex the tool printed. No bit is decoded into a meaning, and a
+  label is printed only where a source states one, with the source on the row.
+- A write lock for auto-boot is designed and switched off in this version: the panel shows its
+  four stages and cannot write. Nothing in this build calls setenv or saveenv.
+
+## 1.24.4 - December 30, 2026
+
+- The menu was one flat list of thirty pages in the order they were built. It reads in six groups
+  now, in the order a job runs: connect and identify, recovery and firmware, diagnostics, data and
+  backups, the pages that change the phone, and the program's own pages last. Firmware Center and
+  Log check became cards on the page that does the same job, the Device Toolbox card moved onto
+  Device, and the three modules are untouched: docs/navigation.md says where each one's controls
+  went and how to put the page back. SysCfg and Device now carry the "changes the phone" mark they
+  were missing.
+- The firmware card answered with raw JSON: English keys, a byte count beside its own human size,
+  an empty `inventory` array printed as a result. It draws rows now, one per build, with the
+  version and the build as the headline, Apple's answer as a state, and the size from the
+  catalogue's own text. An empty list is one sentence. The JSON is still what the export writes.
+- The Boot RAM disk card read "Mode: Unknown" over a phone the row beneath it called booted:
+  `mode_name` turned the app's own name for a booted phone back into "unknown", and the row printed
+  the app's English vocabulary instead of a sentence for the window. Both fixed; a word the reader
+  cannot name keeps the word beside it.
+- The five recovery steps lit from a flag only a button press ever set, so a program reading a
+  phone through a working engine still said "not checked", and the IPSW step lit only after the
+  check it was meant to precede. The watcher now asks the engine itself, the IPSW step reads the
+  chosen file, and the step to do next carries a ring.
+
 ## 1.24.3 - December 30, 2026
 
 - The customer's wallpaper never appeared, on any phone, and nothing said why. The card read the

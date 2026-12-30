@@ -36,6 +36,7 @@ import ibootref
 import panicread
 import serialport
 import iboot
+import ibootenv
 import syslogrelay
 import ramdisk
 import devicestate
@@ -342,7 +343,7 @@ class Studio:
         # Every mode the phone was seen in, with the moment this program saw it. One entry per
         # change, not one per probe: a list that repeats 'Normal' every two seconds says nothing.
         self._mode_history=[];self._mode_last=None
-        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._schematic=None;self._models=None;self._model=None
+        self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._iboot_env=None;self._iboot_env_doc=None;self._iboot_env_panel=None;self._schematic=None;self._models=None;self._model=None
         # The update that installs itself: the download runs on its own thread and reports
         # here, the same way the engine payload does, so the page can draw a bar from state.
         self._update_progress=None;self._update_result=None;self._update_running=False;self._update_thread=None
@@ -414,7 +415,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -1119,7 +1120,11 @@ class Studio:
                         self._tools['panic']=x.panic_from_bytes(data)
                     result=info
             elif name=='backup':result=x.encrypted_backup(root,Path(path)/('HDRecovery-backup-'+time.strftime('%Y%m%d-%H%M%S')))
-            elif name=='inventory':result=x.firmware_inventory()
+            elif name=='inventory':
+                # Same treatment as the catalogue rows: the size is printed once, by fw_size,
+                # so a file cannot read 11.6 GB in one place and 11.6 GB in another by two
+                # different roundings.
+                result=[{**row,'size_text':fw_size(row.get('size'))} for row in x.firmware_inventory()]
             elif name=='verify_firmware':result=x.verify_firmware(root,self._paths['ipsw'])
             elif name=='resume_ipsw':
                 d=c.get_device(root);e=c.analyse(c.read_log(self._paths['log']))
@@ -1197,6 +1202,91 @@ class Studio:
         return {'ok':True,'result':result}
     def iboot_clear(self):
         with self._lock:self._iboot_history=[]
+        return {'ok':True}
+    def iboot_env(self):
+        """Read the phone's whole iBoot environment, and the identity it prints beside it.
+
+        One button, one read: the mode, then `irecovery -q` for the identity the bootloader
+        answers, then the environment itself. The reading is kept, so the panel and the report
+        show the same answer until the next press; a read that did not happen writes its reason
+        into the log here, because a card that says "not read" without a line anywhere is the
+        silent failure this app keeps fixing.
+        """
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            root=self._paths.get('engine') or ''
+        mode,_pwnd=c.attached_state(root)
+        fields={}
+        identity_argv=None
+        if mode=='recovery':
+            try:
+                identity=x.recovery_details(root) or {}
+                fields=dict(identity.get('fields') or {})
+                identity_argv=identity.get('argv') or None
+            except (ValueError,OSError,subprocess.SubprocessError) as error:
+                # The environment is still worth asking for without the identity rows: the two
+                # reads are separate, and one failing does not cancel the other.
+                self._write(str(error)[:200],'warn')
+        reading=ibootenv.read(root,mode=mode,identity=fields,identity_argv=identity_argv)
+        when=datetime.now()
+        document=ibootenv.document(reading,when)
+        change={}
+        earlier={}
+        previous_name=''
+        if reading['state']=='ok':
+            # A snapshot on every successful read, so the diff needs no second button: this
+            # read is compared with the one before it, and the comparison names that file.
+            try:
+                previous_name,earlier=ibootenv.previous_snapshot(c.DATA,document)
+                if earlier:change=ibootenv.diff(document,earlier,previous_name)
+                document['diff']=change
+                document['snapshot']=ibootenv.save_snapshot(c.DATA,document,when)
+            except OSError as error:
+                # A folder that cannot be written is not a failed read: the panel still shows
+                # what the phone said, and the log says the snapshot is missing.
+                self._write(self._tr('Снимок среды не сохранён: {why}',why=str(error)[:200]),'warn')
+        # The AP nonce against the previous snapshot for this phone: a fact about two stored
+        # readings, with the moment of the earlier one and the file it lives in.
+        panel=ibootenv.panel(reading,change,
+                             ibootenv.nonce_change(earlier,document,
+                                                   str(Path(c.DATA)/'iboot'/ibootenv.snapshot_key(document)/previous_name) if previous_name else ''))
+        # The write lock's first stage: the phone in hand must be the phone the snapshot
+        # describes. The gate stays switched off in this build, so this only says whether the
+        # identity would let it open.
+        panel['gate']=ibootenv.gate(document,earlier,_pwnd)
+        with self._lock:
+            self._iboot_env=reading;self._iboot_env_doc=document
+            self._iboot_env_panel=panel
+        said=ibootenv.sentence(reading)
+        self._write(self._tr(said['key'],**said['fields']),'info' if reading['state']=='ok' else 'warn')
+        return {'ok':True,'env':self._iboot_env_panel}
+    def iboot_env_export(self):
+        """Write this read as one bundle: the JSON document and the text report beside it.
+
+        Both files carry the identity query, the whole environment and the moment it was read,
+        so either one can be handed over on its own. Nothing is written to the phone.
+        """
+        with self._lock:
+            document=dict(self._iboot_env_doc or {})
+            language=self._language
+        if not document:
+            return {'ok':False,'error':self._tr('Сначала прочитайте среду: сохранять пока нечего.')}
+        folder=Path(c.DATA)/'iboot'/ibootenv.snapshot_key(document)
+        stamp=datetime.now().strftime('%Y%m%d-%H%M%S')
+        try:
+            folder.mkdir(parents=True,exist_ok=True)
+            data=folder/('iboot-%s.json'%stamp)
+            data.write_text(json.dumps(document,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+            text=ibootenv.save_text(folder,document,language,'iboot-%s.txt'%stamp)
+        except OSError as error:
+            return {'ok':False,'error':self._tr('Отчёт не сохранён: {why}',why=str(error)[:200])}
+        self._write(self._tr('Отчёт сохранён: {path}',path=str(folder)))
+        return {'ok':True,'json':str(data),'text':text,'folder':str(folder)}
+    def iboot_env_open(self,path=''):
+        """Open the folder the export went to, when the technician asks for it."""
+        target=Path(path or (Path(c.DATA)/'iboot'))
+        if os.name!='nt' or not target.exists():return {'ok':False}
+        os.startfile(str(target))  # noqa: S606 - the technician pressed the button for this folder
         return {'ok':True}
     def standard_restore(self,consent,version=None):
         with self._lock:
@@ -3733,6 +3823,17 @@ class Studio:
             # longer than a few seconds means it is hidden or minimised, and a probe is a
             # spawned process: no reader, no probe.
             if self._watch_last_state and time.time()-self._watch_last_state>self.WATCH_IDLE_POLLS:return None
+        if not self._engine_ready:
+            # "Ready" is a property of the engine, not a record of someone having pressed
+            # Prepare: this program was reading a phone through an engine it called unchecked,
+            # and the steps card said so over a working tool. One spawn, on this thread, until
+            # it passes; a build that does not pass stays unchecked, which is the honest answer.
+            try:
+                c.check_engine(root)
+            except (ValueError, OSError, subprocess.SubprocessError):
+                pass
+            else:
+                with self._lock:self._engine_ready=True
         if not (Path(root)/'deps/bin/irecovery.exe').is_file():
             # No engine, no reading. Reporting "nothing on the bus" here would blame the
             # cable for a program that has not looked, which is the mistake this replaces.
@@ -3774,16 +3875,22 @@ class Studio:
     def report_build(self):
         """Write this phone's session folder and the report document beside it.
 
-        The four sections are filled from what this run actually holds. A section with nothing
+        The sections are filled from what this run actually holds. A section with nothing
         behind it is written as not-read, which is what the report prints: it is never an empty
         box and never left out. The document is written here; printing it is `report_print`.
         """
         when = datetime.now()
         details = dict(self._device_details or {})
         fields = dict(details.get('fields') or {})
-        device = {'model': details.get('model_name') or '', 'product': fields.get('product') or '',
-                  'serial': fields.get('serial') or '', 'ProductType': fields.get('product') or '',
-                  'SerialNumber': fields.get('serial') or '',
+        # A phone in Recovery has no lockdown answer, and the section that reads the bootloader
+        # is the one place its identity exists. Without this the report for the phone this page
+        # is for would carry a dash where the serial goes.
+        recovery = dict((self._recovery_details or {}).get('fields') or {})
+        device = {'model': details.get('model_name') or (self._recovery_details or {}).get('name') or '',
+                  'product': fields.get('product') or recovery.get('PRODUCT') or '',
+                  'serial': fields.get('serial') or recovery.get('SRNM') or '',
+                  'ProductType': fields.get('product') or recovery.get('PRODUCT') or '',
+                  'SerialNumber': fields.get('serial') or recovery.get('SRNM') or '',
                   'BuildVersion': fields.get('build') or '', 'build': fields.get('build') or ''}
         artifacts = {}
         if details.get('state') in ('complete', 'partial'):
@@ -3794,6 +3901,21 @@ class Studio:
                 'read', source='lockdown', rows=rows, note=details.get('message') or '',
                 device={'product': device['ProductType'], 'serial': device['SerialNumber'],
                         'build': device['BuildVersion']})
+        env = dict(self._iboot_env or {})
+        if env.get('state') in ('ok', 'empty'):
+            # The identity the bootloader printed, then every variable it listed. The section is
+            # the panel's own content: a technician hands this page to the customer, so it
+            # carries the phone's words and no table of our own.
+            identity = [(row['key'], row['value']) for row in env.get('identity') or []]
+            variables = [(item['name'], item['value']) for item in env.get('variables') or []]
+            given = dict(identity)
+            artifacts['env'] = session.artifact(
+                'read', source='irecovery -q · %s' % (env.get('command') or 'getenv'),
+                rows=identity + variables,
+                device={'cpid': given.get('CPID', ''), 'serial': given.get('SRNM', '')})
+        elif env:
+            artifacts['env'] = session.artifact(
+                'not-read', note=report.ENV_WHY.get(env.get('reason') or '', ''))
         panic = dict(self._panic_reader or {})
         if panic.get('rows') or panic.get('summary'):
             # What the log itself says about the phone it came from: a panic .ips carries a

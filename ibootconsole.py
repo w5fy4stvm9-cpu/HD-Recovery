@@ -103,6 +103,9 @@ def run(root, line, drain_ms=DRAIN_MS, mode=None, pid=None, runner=None):
     if runner is None and not tool.is_file():
         return {**base, 'outcome': 'blocked', 'reason': 'tool_missing', 'reply': '', 'exit': None}
     args = ['-c', text, '-t', str(int(drain_ms))]
+    # The argv is recorded here, where it is built, and travels with the result: a panel that
+    # shows what it ran must show this list, not a sentence written to look like it.
+    argv = [str(tool)] + args
     try:
         if runner is not None:
             rc, out, err = runner(str(tool), args, 60)
@@ -126,7 +129,7 @@ def run(root, line, drain_ms=DRAIN_MS, mode=None, pid=None, runner=None):
     else:
         outcome, reason = 'no_reply', ''
     return {**base, 'outcome': outcome, 'reason': reason, 'reply': reply, 'exit': rc,
-            'status': status}
+            'status': status, 'argv': argv}
 
 
 def _spawn(tool, args, timeout):

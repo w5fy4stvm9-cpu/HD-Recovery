@@ -547,8 +547,9 @@ def recovery_details(root):
     the phone prints it. A field the phone does not print stays out of the answer rather
     than being filled from the model, and a failed read says so instead of returning blanks.
     """
+    argv = [str(tool(root, 'irecovery')), '-q']
     try:
-        rc, out = c.command([tool(root, 'irecovery'), '-q'], c.env_for(root), 30)
+        rc, out = c.command(argv, c.env_for(root), 30)
     except ValueError as error:  # c.require: the engine folder has no irecovery
         return {'state': 'failed', 'message': str(error)[:300], 'fields': {}}
     except (OSError, subprocess.SubprocessError) as error:
@@ -566,7 +567,7 @@ def recovery_details(root):
     # card marks which of the two it used rather than passing one off as the other.
     name = fields.get('NAME', '')
     source = 'phone' if name else 'table'
-    return {'state': 'ok', 'message': '', 'fields': fields,
+    return {'state': 'ok', 'message': '', 'fields': fields, 'argv': argv,
             'product': product, 'name': name or devicenames.marketing_name(product),
             'name_source': source,
             'board_class': fields.get('MODEL', ''), 'chip': chip or {},

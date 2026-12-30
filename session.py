@@ -1,6 +1,6 @@
 """One phone's session: a folder holding session.json beside the artifacts it names.
 
-Four artifacts are what a session can hold, and each one carries its own state. A state of
+Five artifacts are what a session can hold, and each one carries its own state. A state of
 `not-read` is a real answer and is written down as such: the report prints it, rather than
 leaving a section empty or dropping it. `unavailable` is the other answer, for the cases where
 the thing cannot be read at all on this phone, and it is kept apart from not-read on purpose.
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import reportname
 
-ARTIFACTS = ('device', 'panic', 'fuse', 'flash')
+ARTIFACTS = ('device', 'env', 'panic', 'fuse', 'flash')
 STATES = ('read', 'not-read', 'unavailable')
 FILENAME = 'session.json'
 DEVICE_IDS = Path(__file__).resolve().parent / 'device_ids.json'
