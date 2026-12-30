@@ -1069,24 +1069,44 @@ class Studio:
             if code in basebandcheck.CODES:
                 stopped=code
                 break
+        ecid,serial=self._device_identity()
         if word=='normal':
-            key=(word,getattr(device,'product','') or '')
+            key=(word,getattr(device,'product','') or '',ecid)
             if self._baseband_key!=key:
                 fresh=basebandcheck.card(self.radios_record(),mode=word)
                 self._baseband=fresh['readings']
                 self._baseband_key=key
                 if any(row['state']=='read' for row in self._baseband):
-                    self._baseband_last=list(self._baseband)
-                    self._baseband_at=datetime.now().strftime('%H:%M')
+                    # Kept in the device record that already exists, keyed to this phone and
+                    # stamped with the date and the time: a phone can come back a week later
+                    # in Recovery, and a bare hour would read as this morning's.
+                    devicerecord.remember_baseband(ecid,serial,self._baseband)
             card={'mode':word,'readings':list(self._baseband or []),'mode_note':'','last':None,
                   'ranges':[],'alert':None}
         else:
-            card=basebandcheck.card(None,mode=word,previous=self._baseband_last,
-                                    taken_at=self._baseband_at)
+            saved=devicerecord.baseband(ecid,serial)
+            previous=(saved or {}).get('readings') or self._baseband_last
+            when=(saved or {}).get('taken_at') or self._baseband_at
+            card=basebandcheck.card(None,mode=word,previous=previous,taken_at=when)
         if stopped:
             card['ranges']=basebandcheck.ranges(language=self._language)
             card['alert']={'code':stopped,'codes':list(basebandcheck.CODES)}
         return card
+    def _device_identity(self):
+        """The phone's own identity, from whichever read has it: ECID first, then the serial.
+
+        A booted phone answers with lowercase field names and a phone in Recovery with the
+        uppercase ones, so both are read here rather than guessed at the call site.
+        """
+        for details in (self._device_details,self._recovery_details):
+            if not isinstance(details,dict):
+                continue
+            fields=details.get('fields') if isinstance(details.get('fields'),dict) else {}
+            ecid=str(fields.get('ecid') or fields.get('ECID') or details.get('ecid') or '').strip()
+            serial=str(fields.get('serial') or fields.get('SERIAL') or fields.get('SRD') or '').strip()
+            if ecid or serial:
+                return ecid,serial
+        return '',''
     def run_log(self):
         """The restore log's reading for the page. Read only."""
         with self._lock:return dict(self._run_log or {'state':'none'})

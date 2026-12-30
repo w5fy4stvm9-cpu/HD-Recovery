@@ -380,6 +380,58 @@ def remember(values, source='ideviceinfo', when=None, file_path=None):
                 'path': where}
 
 
+def _device(store, ecid='', serial=''):
+    """The record for this phone: by its ECID first, by its serial second.
+
+    The ECID is the identity a booted phone and a phone in Recovery both answer with, so it is
+    the one that finds the record when the phone comes back on the bench in another mode.
+    """
+    devices = (store or {}).get('devices') or {}
+    want = _value(ecid)
+    if want:
+        for record in devices.values():
+            if not isinstance(record, dict):
+                continue
+            fields = record.get('fields') if isinstance(record.get('fields'), dict) else {}
+            got = _value((fields.get('ecid') or {}).get('value')) if isinstance(fields.get('ecid'), dict) else ''
+            if got and got == want:
+                return record
+    key = _value(serial)
+    return devices.get(key) if key and isinstance(devices.get(key), dict) else None
+
+
+def baseband(ecid='', serial='', file_path=None):
+    """The last baseband reading stored for this phone, or None.
+
+    Kept with the full date and time it was taken, because a phone can come back a week later
+    and a bare "10:12" would read as this morning's.
+    """
+    saved = (_device(load(file_path), ecid, serial) or {}).get('baseband')
+    return saved if isinstance(saved, dict) else None
+
+
+def remember_baseband(ecid='', serial='', readings=(), when=None, file_path=None):
+    """Store the last Normal-mode baseband reading under this phone, with its date and time.
+
+    Written into the device record that already exists, not a file of its own: the record is
+    what a technician already keeps, and a second file would be a second thing to find.
+    """
+    with LOCK:
+        store = load(file_path)
+        devices = store.setdefault('devices', {})
+        record = _device(store, ecid, serial)
+        if record is None:
+            key = _value(serial) or _value(ecid)
+            if not key:
+                return None
+            record = devices.setdefault(key, {'serial': _value(serial), 'fields': {},
+                                              'history': []})
+        record['baseband'] = {'taken_at': _stamp(when),
+                              'readings': [dict(row) for row in readings]}
+        save(store, file_path)
+        return record['baseband']
+
+
 def listing(file_path=None, query=''):
     """Every device in the record, newest read first, optionally narrowed by one search string.
 

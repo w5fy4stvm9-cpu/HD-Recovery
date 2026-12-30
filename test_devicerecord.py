@@ -216,6 +216,44 @@ class TestWhatItRefusesToSay(RecordBase):
         self.assertEqual(r.checks({}), [])
 
 
+class TestTheBasebandReading(RecordBase):
+    """The baseband keys a booted phone answered, kept under the phone that answered them."""
+
+    def test_a_reading_is_stored_with_the_date_and_the_time(self):
+        self.remember()
+        saved = r.remember_baseband(READING['ecid'], READING['serial'],
+                                    [{'key': 'BasebandVersion', 'value': '4.06.02',
+                                      'state': 'read', 'source': 'lockdown/BasebandVersion'}],
+                                    when='2026-12-30 10:12', file_path=self.file)
+        self.assertEqual(saved['taken_at'], '2026-12-30 10:12')
+        again = r.baseband(READING['ecid'], READING['serial'], file_path=self.file)
+        self.assertEqual(again['taken_at'], '2026-12-30 10:12')
+        self.assertEqual(again['readings'][0]['key'], 'BasebandVersion')
+
+    def test_the_phone_is_found_by_its_ecid_when_it_comes_back(self):
+        """A phone that returns in Recovery answers with its ECID and no serial, so the ECID is
+        what finds the reading. A bare hour would read as this morning's, hence the date."""
+        self.remember()
+        r.remember_baseband(READING['ecid'], '', [{'key': 'BasebandVersion', 'value': '4.06.02',
+                                                   'state': 'read', 'source': ''}],
+                            when='2026-12-30 10:12', file_path=self.file)
+        found = r.baseband(READING['ecid'], '', file_path=self.file)
+        self.assertEqual(found['taken_at'], '2026-12-30 10:12')
+
+    def test_a_phone_with_no_reading_has_none(self):
+        self.assertIsNone(r.baseband('9999', 'NOPE', file_path=self.file))
+
+    def test_the_reading_goes_into_the_record_that_already_exists(self):
+        self.remember()
+        before = len(self.store()['devices'])
+        r.remember_baseband(READING['ecid'], READING['serial'],
+                            [{'key': 'BasebandVersion', 'value': '4.06.02', 'state': 'read',
+                              'source': ''}], when='2026-12-30 10:12', file_path=self.file)
+        store = self.store()
+        self.assertEqual(len(store['devices']), before)
+        self.assertTrue(any('baseband' in record for record in store['devices'].values()))
+
+
 class TestTheList(RecordBase):
     def test_every_device_is_listed_newest_read_first(self):
         self.remember(when='2026-12-20 10:00')

@@ -2752,6 +2752,16 @@ function renderHistory(node,result){
 }
 /* Idea 4: the baseband check above the restore button. It reads and it says; it never disables
    the button, because locking a restore is a verdict this program cannot reach from a cable. */
+/* One shape for every key line, in every language: the key, a colon, the value. An equals
+   sign carries no direction, so on an Arabic page it put the value before the key and the line
+   read with the value before the key. The row is laid out left to right because a key name is
+   Latin; the value keeps its own direction, so an Arabic sentence after the colon still reads
+   right to left inside the row. */
+function basebandLine(r){const row=document.createElement('div');row.className='baseband-row';row.dir='ltr';
+const k=document.createElement('bdi');k.dir='ltr';k.textContent=r.key;row.append(k);
+row.append(document.createTextNode(': '));
+const v=document.createElement('span');if(r.state==='read'){v.dir='ltr';v.textContent=r.value}else{v.dir='auto';v.textContent=T('Телефон не ответил на этот ключ')}
+row.append(v);return row}
 function renderBaseband(card){const box=document.querySelector('[data-baseband-card]');if(!box)return;
 const sig=JSON.stringify([language,card]);if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren();
 const readings=(card&&card.readings)||[],ranges=(card&&card.ranges)||[];
@@ -2761,9 +2771,8 @@ const head=document.createElement('div');head.className='data-label';head.textCo
 if(card.alert){const a=document.createElement('div');a.className='baseband-alert';a.textContent=fillKey('Остановилось на {code}: это все варианты, ни один не выбран.',{code:card.alert.code});box.append(a)}
 if(card.mode_note){box.append(errorLine(fillKey('Ключи недоступны в текущем режиме ({mode}).',{mode:card.mode}),'notice'));
 if(card.last){box.append(errorLine(fillKey('Последнее чтение в обычном режиме: {when}',{when:card.last.taken_at||'—'}),'small'));
-for(const r of card.last.readings||[]){if(r.state==='read')box.append(errorLine(r.key+' = '+r.value,'small'))}}}
-for(const r of readings){const row=document.createElement('div');row.className='baseband-row';const k=document.createElement('bdi');k.dir='ltr';k.textContent=r.key;row.append(k);
-const v=document.createElement('span');if(r.state==='read'){v.dir='ltr';v.textContent=' = '+r.value}else{v.textContent=' — '+T('Телефон не ответил на этот ключ')}row.append(v);box.append(row)}
+for(const r of card.last.readings||[]){if(r.state==='read')box.append(basebandLine(r))}}}
+for(const r of readings){box.append(basebandLine(r))}
 for(const entry of ranges){const label=document.createElement('div');label.className='data-label';/* A code is read left to right even on an Arabic page: "-1" is not "1-". */const code=document.createElement('bdi');code.dir='ltr';code.style.unicodeBidi='isolate';code.textContent=entry.code;label.append(code);box.append(label);
 for(const d of entry.domains){const row=document.createElement('div');row.className='baseband-range';const n=document.createElement('div');n.textContent=d.name;row.append(n);
 const meta=[d.context,d.confidence].filter(Boolean).join(' · ');if(meta){const m=document.createElement('div');m.className='error-meta';m.textContent=meta;row.append(m)}
