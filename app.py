@@ -4672,7 +4672,8 @@ class Studio:
         # Recovery read named the same serial, so the record keeps the chip's own value.
         self._booted_identity={'serial':str(fields.get('serial') or ''),
                                'ecid':str(fields.get('ecid') or '')}
-        self._record_read(card['fields'], confirmed_ecid=self._confirmed_ecid(fields.get('serial')))
+        self._record_read(card['fields'], confirmed_ecid=self._confirmed_ecid(fields.get('serial')),
+                          mode=mode)
 
     def _confirmed_ecid(self, serial):
         """The bootrom's ECID for this serial, when a Recovery read printed both.
@@ -4685,11 +4686,11 @@ class Studio:
             return ''
         return str(recovery.get('ecid') or '')
 
-    def _record_read(self, fields, confirmed_ecid=''):
+    def _record_read(self, fields, confirmed_ecid='', mode=''):
         """Put one reading into the local record. Never raises: the card is what he came for."""
         try:
             return devicerecord.remember(fields, source='ideviceinfo',
-                                         confirmed_ecid=confirmed_ecid or '')
+                                         confirmed_ecid=confirmed_ecid or '', mode=mode)
         except devicerecord.RecordError as error:
             self._write(str(error), 'warn')
         except Exception as error:  # noqa: BLE001 - the record is a convenience, not the job
@@ -4722,10 +4723,31 @@ class Studio:
         try:
             result = devicerecord.remember(details['fields'], source='ideviceinfo',
                                            confirmed_ecid=self._confirmed_ecid(
-                                               details['fields'].get('serial')))
+                                               details['fields'].get('serial')), mode=mode)
         except devicerecord.RecordError as error:
             return {'ok': False, 'error': self._tr(str(error))}
         self._write(result['sentence'], 'ok')
+        return {'ok': True, 'result': result}
+
+    def device_record_snapshots(self, serial=''):
+        """The readings the record kept for one phone, newest first."""
+        try:
+            return {'ok': True, 'result': devicerecord.snapshots(serial)}
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+
+    def device_record_compare(self, serial='', first='', second=''):
+        """Two snapshots of one phone, compared by the record's own engine.
+
+        The times are the ones the page prints. With none named the last two readings are
+        compared, which is what a second visit asks for.
+        """
+        try:
+            result = devicerecord.compare_snapshots(serial, first or '', second or '')
+        except devicerecord.RecordError as error:
+            return {'ok': False, 'error': self._tr(str(error))}
+        if result.get('ok'):
+            self._write(result['sentence'], 'ok')
         return {'ok': True, 'result': result}
 
     def device_record_list(self, query=''):
