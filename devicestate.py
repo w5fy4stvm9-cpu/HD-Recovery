@@ -14,6 +14,29 @@ import core
 # output as a PWND token; the exact surroundings differ between builds, so the token is what is
 # looked for and the whole token is reported as it came.
 PWND = re.compile(r'PWND:\[([^\]]*)\]')
+
+# A bare hex ECID as the bootloader prints it: no 0x, digits and letters only.
+BARE_HEX = re.compile(r'[0-9A-Fa-f]{9,16}')
+
+
+def ecid_text(value):
+    """The ECID in the one form the app shows everywhere: sixteen hex digits, 0x in front.
+
+    The readers do not agree on a form - lockdown answers UniqueChipID in decimal, the bootloader
+    prints hex - and the technician compares this number across screens, so the display is
+    normalised here and only here. What each reader answered stays in the record beside it: the
+    two forms of this number do not always agree bit for bit, and the record keeps both.
+    """
+    text = str(value or '').strip()
+    if not text:
+        return ''
+    try:
+        return '0x%016X' % int(text, 0)
+    except ValueError:
+        pass
+    if BARE_HEX.fullmatch(text):
+        return '0x%016X' % int(text, 16)
+    return text
 FIELDS = ('CPID', 'CPRV', 'BDID', 'ECID', 'CPFM', 'SCEP', 'IBFL', 'SRTG', 'SRNM', 'IMEI',
           'MODE', 'PRODUCT', 'MODEL', 'NAME')
 
@@ -34,13 +57,17 @@ LABELS = {
     'mode-raw': 'Слово режима от загрузчика',
     'pwned': 'Объявлен pwned',
     'pwned-yes': 'Да, устройство объявило: {marker}',
-    'pwned-no': 'Нет, устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.',
+    # A value cell carries a state, not a sentence: the sentence belongs under the table, where
+    # it can be read once instead of sizing the column it sits in.
+    'pwned-no': 'Молчит',
+    'pwned-note': 'Устройство об этом не сообщило. Это не значит, что оно не открыто: это значит, что оно молчит.',
     'serial': 'Серийный номер',
     'pid': 'USB PID',
     'cpid': 'CPID',
     'bdid': 'BDID',
     'ecid': 'ECID',
     'product': 'Модель по идентификатору',
+    'ecid-check': 'Сверка ECID',
     'unknown': 'неизвестно',
     'mode-unknown': 'Неизвестно: {marker}',
     'absent': 'Телефон не найден',
@@ -98,7 +125,7 @@ def from_reading(mode_word, pwned_marker='', fields=None, pid=None):
         'fields': {key: fields.get(key, '') for key in FIELDS},
     }
     if not out['pwned_marker']:
-        out['pwned_note'] = LABELS['pwned-no']
+        out['pwned_note'] = LABELS['pwned-note']
     return out
 
 
@@ -123,6 +150,20 @@ def rows(state):
     mode_row = ({'label': LABELS['mode'], 'key': MODE_KEYS[mode]} if mode in MODE_KEYS else
                 {'label': LABELS['mode'], 'key': LABELS['mode-unknown'], 'marker': raw}
                 if raw else {'label': LABELS['mode'], 'key': LABELS['unknown']})
+    # The same chip read in two modes, side by side. Both values with the read that printed
+    # each, because the two have been seen one bit apart on one phone, and a technician holding
+    # both numbers can tell a bit the Normal-mode answer clears from a board that was swapped.
+    ecid_check = []
+    here = str(state.get('ecid') or '').strip()
+    booted = str(state.get('booted_ecid') or '').strip()
+    if here and booted:
+        ecid_check.append({'label': LABELS['ecid-check'],
+                           'value': '%s (%s) · %s (%s)' % (ecid_text(booted), state.get('booted_ecid_source') or '',
+                                                           ecid_text(here), state.get('ecid_source') or ''),
+                           # Both readings in decimal for the tooltip: the card shows the hex
+                           # form and the decimal is never lost, because the two readers that
+                           # answered them are what a technician compares.
+                           'ecid_raw': [booted, here]})
     return [
         mode_row,
         {'label': LABELS['mode-raw'], 'value': state.get('mode_word') or unknown},
@@ -131,6 +172,7 @@ def rows(state):
         {'label': LABELS['pid'], 'value': state.get('pid') or unknown},
         {'label': LABELS['cpid'], 'value': state.get('cpid') or unknown},
         {'label': LABELS['bdid'], 'value': state.get('bdid') or unknown},
-        {'label': LABELS['ecid'], 'value': state.get('ecid') or unknown},
+        {'label': LABELS['ecid'], 'value': ecid_text(state.get('ecid')) or unknown,
+         'ecid_raw': [state.get('ecid') or '']}] + ecid_check + [
         {'label': LABELS['product'], 'value': state.get('product') or unknown},
     ]

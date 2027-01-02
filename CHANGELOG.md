@@ -1,3 +1,80 @@
+## 1.28.0 - December 30, 2026
+
+- The ECID was printed in whatever form its reader answered: the device card said
+  3467052660555806 while the recovery card said 0x000E51441A40001E for the same chip. Every
+  screen now prints it the same way, sixteen hex digits with 0x in front - the device card,
+  the recovery card's ECID row and its cross-check, the bootloader card, the purple page's
+  device facts and the two sentences that carried the raw number - and each of those rows
+  keeps the decimal reading in its tooltip, in the technician's language. The readings
+  themselves are untouched: lockdown's decimal and the bootloader's hex both stay in the
+  record, because on one bench phone they differ by a bit and that difference is what the
+  cross-check exists to show.
+- The device card's information rows are now translated with the rest of the page: the
+  card-language work left a full copy of the page, ui.html.orig, tracked in the repository,
+  which nothing read and which is removed.
+- A Normal-mode event in the USB timeline said CPID and ECID were not read, for a phone whose
+  device card on the same screen was showing both. A booted phone answers nothing through
+  irecovery, so the row now takes those two from the same normal-mode reader the card fills its
+  own identity rows from, and a phone that is locked or has not trusted this computer still says
+  not read. Both identifiers are printed in one form on every row, Recovery and DFU included:
+  the CPID as the hex the rest of the app prints, and the ECID as sixteen hex digits with 0x in
+  front. That is a display form only - the value each reader answered stays in the event and in
+  the record, so lockdown's decimal ECID is still decimal there and the difference between the
+  two sources stays visible - and the decimal is carried in the row's tooltip.
+- The USB timeline's rows were drawn as a numbered list with their parts run together: the
+  stylesheet was rebuilt for the theme tokens and every `.ut-` rule was lost with it, so the
+  markup and the script were right and the page was not. The rules are back in the current
+  tokens, the power card's ring is clipped to its own circle again, and a test now reads the
+  computed style of a row and of the ring, so a stylesheet that loses them fails the build
+  instead of the screen.
+
+## 1.27.0 - December 30, 2026
+
+- New: the USB and mode timeline on the Device page. It writes down the moment a device
+  enumerated, the mode the same reader the device card uses named for it, and the moment it
+  went away, so a phone that sits in DFU for two seconds and drops leaves a record with
+  millisecond stamps instead of nothing at all.
+- The arrival and removal times come from the operating system's own device notification,
+  taken at the top of the window procedure before the message is unpacked. Where Windows does
+  not give that notification, the app's own probe stamps the events and the panel says so on
+  its face: a time taken by a check that runs every few seconds is not the moment the bus
+  moved.
+- A row says what that event read and nothing else. A connection has no mode yet and says the
+  mode was not read; a reading that came back without CPID or ECID says so on its own row and
+  never repeats the row above it; a disconnection carries how long the device had been there.
+  Nothing on the panel says why a device dropped, because nothing in it can know that.
+- The list is written on the thread that observed the event, so a page that is drawing cannot
+  delay one or lose one, and it repaints only when the revision moves, which keeps a live list
+  from jumping while it is being read.
+- The timeline exports as a text file with the clock its times were taken on, one line per
+  event.
+- The two power cards on Device printed "not available in this mode" inside their 62px ring,
+  where it wrapped onto four lines and drew over the row beside it, while the same sentence was
+  printed again on that row. The ring carries a percentage or a dash now, the reason stays on
+  the line that owns it, and the ring clips to its own circle so nothing a card puts in it can
+  spill out again.
+- New: the pre-restore verifier. Before a restore it puts the file's own identity beside the
+  phone's and says only whether each row differs, and it asks Apple for a live signing answer
+  for this ECID and this nonce. A check that did not run says so and names why; nothing is
+  inferred from a version list, a cached table or a date.
+- New: the DFU stability timer and live charging telemetry on the bench page. The timer counts
+  the span the phone has sat continuously in DFU, how many times it stopped answering, and the
+  shortest and longest span between stops: a reading, not a diagnosis. The charging card reads
+  the phone's own battery domain and prints each field with where it came from.
+- New: the log-intelligence family. A claim layer and link table, a live reader for the restore
+  the program is running, a baseband check, a Jetsam reader with the direction of the crashes,
+  a panic path from the lines to the parts the table names, workshop memory for the codes that
+  linked to nothing, a modem crash reader, and an offline fault matcher. Each reading says what
+  it was read from, and a count is never attributed to a phone that is not there.
+- The app wears the Wi-Fi deck's palette: one open page in the sidebar, one primary button per
+  group, and the colours come from a set of variables instead of being written into each rule.
+- Two branches fixed the same defect and both fixes are kept, not one deleted: usb-timeline's
+  ring, which holds a number and clips to its own circle, with 1.26.0's rule re-applied on top
+  that a value which is a sentence takes its own line under its label. And usb-timeline moved
+  the bus reading into attached_reading, so 1.26.0's "one more look before absent is believed"
+  was re-applied inside that function: one spawn, one answer, and still one confirming look
+  before the log can say the phone is gone.
+
 ## 1.26.0 - December 30, 2026
 
 - Three modules that were built and never shipped are in this build. Phone files: list a folder on

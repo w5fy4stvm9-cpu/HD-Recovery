@@ -13,7 +13,6 @@ checked by the build and not by care:
     from, and this file recomputes that hash.
 """
 import ast
-import hashlib
 import json
 import re
 import tempfile
@@ -384,7 +383,9 @@ class TheTableOnDisk(unittest.TestCase):
             if not path.is_file():
                 stale.append((row['rule_id'], 'missing'))
                 continue
-            if hashlib.sha256(path.read_bytes()).hexdigest() != version.get('sha256'):
+            # The hash is taken the way the generator takes it: CRLF folded to LF, so a
+            # Windows checkout does not call every row stale on line endings alone.
+            if L.source_sha256(path) != version.get('sha256'):
                 stale.append((row['rule_id'], 'hash'))
         self.assertEqual(stale[:5], [])
 

@@ -14,6 +14,9 @@ release/
 *.dmg
 *.ips
 !tests/panic-full-ios11.ips
+# The Jetsam fixture is a real report with the incident id replaced and the device's own
+# identifiers removed; the structure is what the reader is tested against.
+!tests/jetsam-ios12.3.ips
 *.panic
 *.exe
 *.dll
@@ -31,3 +34,6 @@ reports/
 
 # The boot console corpus is test evidence, not a generated log.
 !tests/boot_corpus/*.log
+
+# Screenshot harness output: the harnesses are run outside the repo and the PNGs are sent, not committed.
+shots/

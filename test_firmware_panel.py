@@ -78,15 +78,21 @@ class TheFirmwarePanelIsAResult(unittest.TestCase):
         self.assertEqual(self.p.locator('[data-tool-output=center] .fw-row').count(), 2)
 
     def test_the_type_is_the_app_size_and_not_the_monospace_dump(self):
+        """The scale a technician reads: the version leads, the build is small monospace, and
+        nothing here is the 14px monospace of the box this panel used to be drawn inside."""
         self.draw({'catalog': ROWS})
-        sizes = self.p.evaluate("""()=>{
+        got = self.p.evaluate("""()=>{
           const box=document.querySelector('[data-tool-output=center]');
           const px=s=>getComputedStyle(box.querySelector(s)).fontSize;
-          return {version:px('.fw-ver'),build:px('.fw-build'),size:px('.fw-size'),state:px('.fw-sign')}}""")
-        self.assertEqual(sizes['version'], '15px', sizes)
-        self.assertEqual(sizes['build'], '13px', sizes)
-        self.assertEqual(sizes['size'], '13px', sizes)
-        self.assertEqual(sizes['state'], '12px', sizes)
+          const fam=s=>getComputedStyle(box.querySelector(s)).fontFamily;
+          return {version:px('.fw-ver'),build:px('.fw-build'),size:px('.fw-size'),state:px('.fw-sign'),
+                  family:fam('.fw-ver'), size_family:fam('.fw-size')}}""")
+        self.assertEqual(got['version'], '17px', got)
+        self.assertEqual(got['build'], '14px', got)
+        self.assertEqual(got['size'], '13.5px', got)
+        self.assertEqual(got['state'], '12.5px', got)
+        self.assertNotIn('monospace', got['family'], got)
+        self.assertNotIn('monospace', got['size_family'], got)
 
     def test_an_empty_inventory_is_one_sentence(self):
         panel = self.draw({'inventory': []})

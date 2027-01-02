@@ -5,6 +5,7 @@ string that never entered the catalogue, or a node built outside the translation
 walks every page in two non-Russian languages, with a phone and a set of results in place,
 and fails on the first Cyrillic character a technician could read.
 """
+import json
 import re
 import tempfile
 import unittest
@@ -12,6 +13,8 @@ from pathlib import Path
 
 import app as A
 import core as c
+import details
+import devicestate
 from app import ui_html
 
 try:
@@ -91,3 +94,44 @@ class NoCyrillicOnScreen(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+CATALOG = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+
+
+class EveryLabelIsACatalogueKey(unittest.TestCase):
+    """The same fault as a Cyrillic word on an Arabic screen, caught without a browser.
+
+    A card draws its labels through the catalogue, so a label that is not in it is a Russian
+    word on every screen that is not the Russian one. The rendered-page test above needs a
+    browser and is skipped wherever there is none - which is how a card label can be added and
+    reported green; this walks the label tables and the rows themselves and needs nothing but
+    the source.
+    """
+
+    def test_the_recovery_card_labels_are_catalogue_keys(self):
+        rows = devicestate.rows({'state': 'present', 'mode': 'recovery', 'mode_word': 'Recovery',
+                                 'serial': 'C39Q1234N72J', 'cpid': '0x8010', 'bdid': '0x0C',
+                                 'ecid': '0x000E51441A40001E', 'product': 'iPhone9,3',
+                                 'pwned': False, 'pwned_marker': '',
+                                 'booted_ecid': '3467052660555806',
+                                 'booted_ecid_source': 'ideviceinfo', 'ecid_source': 'irecovery'})
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertIn(row['label'], CATALOG, row['label'])
+            if row.get('key'):
+                self.assertIn(row['key'], CATALOG, row['key'])
+
+    def test_every_label_table_is_in_the_catalogue(self):
+        for module in (devicestate, details):
+            for name, label in (getattr(module, 'LABELS', {}) or {}).items():
+                self.assertIn(label, CATALOG, '%s.%s' % (module.__name__, name))
+        for reason, sentence in details.REASONS.items():
+            self.assertIn(sentence, CATALOG, reason)
+
+    def test_the_device_page_labels_are_catalogue_keys(self):
+        built = details.build(fields={}, mode='recovery')
+        for group in built['groups']:
+            self.assertIn(group['title'], CATALOG, group['title'])
+            for row in group['rows']:
+                self.assertIn(row['label'], CATALOG, row['label'])

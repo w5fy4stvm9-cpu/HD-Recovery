@@ -775,6 +775,19 @@ with sync_playwright() as pw:
             assert _first[1]>_last[1],('the Arabic line is laid out backwards',_first,_last)
         else:
             assert _first[1]<_last[1],('the device line lost its left-to-right order',_first,_last)
+    # A signed build and an unsigned one have to be told apart without reading the words. The
+    # palette pass painted both catalogue states the same muted grey and no test noticed, so this
+    # reads what the browser actually computes for the two badges.
+    _states = p.evaluate("()=>{const host=document.createElement('div');document.body.append(host);"
+                         "host.append(fwSignBadge(true,'catalogue'),fwSignBadge(false,'catalogue'),"
+                         "fwSignBadge(true,'apple'),fwSignBadge(false,'apple'));"
+                         "const out=[...host.querySelectorAll('.fw-sign')].map(b=>{const c=getComputedStyle(b);"
+                         "return [b.dataset.signed,b.dataset.source,c.backgroundImage,c.backgroundColor,c.color]});"
+                         "host.remove();return out}")
+    for index in (0, 2):
+        signed, unsigned = _states[index], _states[index + 1]
+        assert (signed[2], signed[3]) != (unsigned[2], unsigned[3]), ('the two signing states look the same', signed, unsigned)
+        assert signed[4] != unsigned[4], ('the two signing states use the same ink', signed, unsigned)
     pick_language(p,'en')
     assert not errors,errors
     if os.environ.get('UI_SCREENSHOT'):p.screenshot(path=os.environ['UI_SCREENSHOT'],full_page=True)

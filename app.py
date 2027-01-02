@@ -32,6 +32,8 @@ from logintel import render as _lrender
 import bootlog
 import diagnostics
 import gauge
+import power
+import dfutimer
 import mdm
 import iornodes
 import nodefields
@@ -44,7 +46,10 @@ import panicread
 import serialport
 import iboot
 import ibootenv
+import prerestore
 import syslogrelay
+import usbhost
+import usbtimeline
 import ramdisk
 import devicestate
 import session
@@ -304,27 +309,9 @@ def battery_brief(root):
     will not answer leaves the fields empty and the row says which numbers it did not get.
     """
     try:
-        answer = gauge.read(root)
+        return power.read(root, mode='booted')
     except Exception as error:  # noqa: BLE001 - no engine, no device: a state, not a crash
         return {'state': 'empty', 'reason': str(error)[:200], 'missing': list(gauge.WANTED)}
-    values = answer.get('values') or {}
-    return {
-        'state': answer.get('state', 'empty'),
-        'cycle_count': values.get('cycle_count'),
-        'cycle_count_pack': values.get('cycle_count_pack'),
-        'cycle_count_entry': values.get('cycle_count_entry'),
-        'design_capacity': values.get('design_capacity'),
-        'full_charge_capacity': values.get('full_charge_capacity'),
-        'capacity_ratio': values.get('capacity_ratio'),
-        'max_capacity_percent': values.get('max_capacity_percent'),
-        'temperature': values.get('temperature'),
-        'temperature_celsius': gauge.temperature_celsius(values, values.get('temperature_source', '')),
-        'voltage': values.get('voltage'),
-        'amperage': values.get('amperage'),
-        'source': values.get('source', ''),
-        'layout': values.get('layout', ''),
-        'missing': values.get('missing') or list(gauge.WANTED),
-    }
 
 
 class Studio:
@@ -347,10 +334,20 @@ class Studio:
         # not a card the page repaints from a live read.
         self._forensics=None
         self._watch=None;self._watch_stop=False;self._watch_last_state=0.0
+        # The DFU stability timer: what the watcher saw, folded in one sample at a time. It is
+        # a reading of the device line, so it lives beside the watch and not in a page.
+        self._dfu=dfutimer.new()
+        # The charging readout: the last snapshot, the mode and moment it was taken in, and the
+        # switch that runs the sampler only while a page showing it is open.
+        self._power=None;self._power_watch=False;self._power_thread=None
         # Every mode the phone was seen in, with the moment this program saw it. One entry per
         # change, not one per probe: a list that repeats 'Normal' every two seconds says nothing.
         self._mode_history=[];self._mode_last=None;self._watch_at='';self._watch_paused=False
         self._direction=None;self._direction_key=None;self._engine_progress=None;self._build_offered=False;self._device_details=None;self._recovery_details=None;self._details_for=None;self._ioreg_nodes=[];self._panic_reader=None;self._panic_list=None;self._diagnostics=None;self._iboot_history=[];self._iboot_block=None;self._iboot_env=None;self._iboot_env_doc=None;self._iboot_env_panel=None;self._schematic=None;self._models=None;self._model=None
+        # The USB line, timed. The device card says which mode the phone is in now; this keeps
+        # the order of the events and the moment each one was seen, which is the one thing a
+        # technician cannot do by eye on a phone that drops out of DFU after two seconds.
+        self._usb=usbtimeline.Timeline();self._usb_watch=None
         # The update that installs itself: the download runs on its own thread and reports
         # here, the same way the engine payload does, so the page can draw a bar from state.
         self._update_progress=None;self._update_result=None;self._update_running=False;self._update_thread=None
@@ -428,7 +425,7 @@ class Studio:
         with self._lock:
             self._watch_last_state=time.time()
             e=self._evidence; d=self._device; p=self._plan
-            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_builds_at':self._fw_rows_at,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'run_log':self.run_log(),'direction':self.direction_card(),'run_live':self.run_log_live(),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'watch_at':self._watch_at,'watch_paused':bool(self._watch_paused),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
+            return {'signing':asdict(p.signing) if p and isinstance(getattr(p,'signing',None),c.tss.Signing) else None,'tools':dict(self._tools),'watch':dict(self._watch) if self._watch else None,'standard_ready':bool(self._standard_plan and not self._busy),'language':self._language,'busy':self._busy,'stage':self._stage,'engine_ready':self._engine_ready,'paths':dict(self._paths),'device':{'name':d.name,'product':d.product,'board':d.board} if d else None,'evidence':({**asdict(e),'ecids':[], 'proposed':e.proposed if e.kind=='confirmed' else None} if e else None),'firmware':self._fw,'fw_builds':list(self._fw_rows),'fw_builds_model':self._fw_model_name,'fw_builds_at':self._fw_rows_at,'fw_note':self._fw_payload('main'),'fw_pick_note':self._fw_payload('pick'),'ready':bool(p and not self._busy),'result':self._result,'progress':self._progress,'logs':list(self._logs),'lines':[{'id':x['id'],'level':x['level'],'key':x['key'],'fields':x.get('fields') or {},'text':self._tr(x['key'],**(x.get('fields') or {}))} if x.get('key') else x for x in self._lines if x['id']>int(after)],'seq':self._seq,'console':list(self._console),'accounts':self._accounts,'survey':self._backup_survey,'export':self._backup_export,'crashlog':(dict(self._crashlog) if self._crashlog else None),'run_log':self.run_log(),'direction':self.direction_card(),'run_live':self.run_log_live(),'usb_timeline':self._usb_panel(),'version':c.VERSION,'engine_mb':engine_mb(),'engine_progress':(dict(self._engine_progress) if self._engine_progress else None),'update_progress':(dict(self._update_progress) if self._update_progress else None),'update_result':(dict(self._update_result) if self._update_result else None),'device_details':(dict(self._device_details) if self._device_details else None),'recovery':(dict(self._recovery_details) if self._recovery_details else None),'panic_reader':({k:v for k,v in self._panic_reader.items() if k!='raw'} if self._panic_reader else None),'panic_list':(self._panic_list or None),'diagnostics':(dict(self._diagnostics) if self._diagnostics else None),'arduino':(dict(self._arduino) if self._arduino else None),'purple':self.purple_state(),'mode_history':list(self._mode_history),'watch_at':self._watch_at,'watch_paused':bool(self._watch_paused),'dfu':dfutimer.view(self._dfu,time.time()),'power':(dict(self._power) if self._power else None),'iboot_history':list(self._iboot_history),'iboot_block':(dict(self._iboot_block) if self._iboot_block else None),'iboot_env':(dict(self._iboot_env_panel) if self._iboot_env_panel else None),'update_pending':(self.update_pending() or None),'panic_saved':self.panic_saved(),'build_offered':self._build_offered,'optional_missing':list(c.missing_tools(self._paths['engine'])),'forensics':(dict(self._forensics) if self._forensics else None),'boot':self._boot_payload(),'update_check':self._update_check,'updates_visible':bool(not d and not self._busy)}
     def _job(self,title,fn,key=None):
         with self._lock:
             if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
@@ -1417,6 +1414,40 @@ class Studio:
         if os.name!='nt' or not target.exists():return {'ok':False}
         os.startfile(str(target))  # noqa: S606 - the technician pressed the button for this folder
         return {'ok':True}
+    def pre_restore_check(self):
+        """The file against the phone, before anything is restored.
+
+        One press, two reads and one question: the chosen IPSW's own BuildManifest, the
+        identity the attached phone prints in Recovery, and Apple's answer for that build and
+        that ECID. Nothing is written to the phone and no restore is started here - the panel
+        exists so that a wrong-board file or a closed signing window is seen on this screen
+        instead of at the end of a restore.
+
+        A read that could not happen is still a reading: the mode it found, or the field the
+        phone did not print, is what the panel shows, and the log carries the same sentence.
+        """
+        with self._lock:
+            if self._busy:return {'ok':False,'error':self._tr('Дождитесь завершения операции.')}
+            root=self._paths.get('engine') or ''
+            ipsw=self._paths.get('ipsw') or ''
+        mode,_pwnd=c.attached_state(root)
+        fields={}
+        if mode=='recovery':
+            try:
+                identity=x.recovery_details(root) or {}
+                fields=dict(identity.get('fields') or {})
+                if not fields and identity.get('message'):
+                    self._write(str(identity['message'])[:200],'warn')
+            except (ValueError,OSError,subprocess.SubprocessError) as error:
+                # The file's side is still worth reading without the phone's, so a failed
+                # identity read is written down and the check carries on with what it has.
+                self._write(str(error)[:200],'warn')
+        reading=prerestore.read(ipsw,fields,mode=mode)
+        panel=prerestore.panel(reading)
+        with self._lock:self._pre_restore=panel
+        said=prerestore.sentence(reading)
+        self._write(self._tr(said['key'],**said['fields']),'info' if reading['state']=='ok' else 'warn')
+        return {'ok':True,'pre_restore':panel}
     def standard_restore(self,consent,version=None):
         with self._lock:
             if consent is not True or version!=AGREEMENT_VERSION or self._busy or not self._standard_plan:return {'ok':False,'error':self._tr('Обычное обновление: сначала проверка и согласие владельца.')}
@@ -1942,6 +1973,62 @@ class Studio:
         except Exception as error:  # noqa: BLE001 - the card names the fault instead of emptying
             return {'fields': [], 'nodes': {}, 'error': str(error)[:300]}
 
+    def power_watch(self, on=True):
+        """Run the live charging readout while a page that shows it is open.
+
+        The read is a spawned tool, so it is not left running for a window nobody is looking at:
+        the page turns it on when it opens the device card and off when it leaves.
+        """
+        on = bool(on)
+        with self._lock:
+            self._power_watch = on
+            alive = bool(self._power_thread and self._power_thread.is_alive())
+            if on and not alive:
+                self._power_thread = threading.Thread(target=self._power_loop, daemon=True)
+                self._power_thread.start()
+        return {'ok': True, 'on': on}
+
+    def _power_loop(self):
+        """One charging reading every few seconds, and only where it can be read.
+
+        Nothing is read while a job owns the device, while the window has stopped polling, or in
+        a mode that has no diagnostics relay. The snapshot keeps the mode and moment it was taken
+        in, so a card left on screen through a mode change shows a last-known reading and says
+        so, instead of a number that looks current.
+        """
+        time.sleep(self.POWER_FIRST_SECONDS)
+        while True:
+            with self._lock:
+                if not self._power_watch:
+                    return
+                mode = (self._watch or {}).get('mode') or ''
+                busy = self._busy
+                polling = bool(self._watch_last_state) and \
+                    (time.time() - self._watch_last_state) <= self.WATCH_IDLE_POLLS
+            if not busy and polling and mode == 'booted':
+                snapshot = power.read(self._paths['engine'], mode='booted')
+                with self._lock:
+                    # Written only if the phone is still booted: a reading that started before a
+                    # mode change would otherwise land as if it had been taken in the new mode.
+                    if ((self._watch or {}).get('mode') or '') == 'booted':
+                        self._power = snapshot
+            time.sleep(self.POWER_SECONDS)
+
+    def power_read(self):
+        """One reading on demand, for the refresh button. Never raises, never guesses a mode."""
+        mode = (self._watch or {}).get('mode') or ''
+        with self._lock:
+            busy = self._busy
+            held = dict(self._power) if self._power else None
+        if busy or mode != 'booted':
+            # Nothing is spawned where the relay does not exist: the card already has the last
+            # reading with its moment, and a second attempt would only fail more slowly.
+            return held
+        snapshot = power.read(self._paths['engine'], mode='booted')
+        with self._lock:
+            self._power = snapshot
+        return snapshot
+
     def check_parts(self):
         """The check-parts screen: a status per part with the Note that explains it, and the raw strings."""
         root = self._paths['engine']
@@ -1974,6 +2061,13 @@ class Studio:
         root = self._paths.get('engine') or ''
         with self._lock:
             cached = dict(self._device_details or {})
+        # The mode gate, before anything is asked of the phone: in Recovery or DFU there is no
+        # lockdown to answer a single row of this page, and asking would spawn ideviceinfo
+        # against a phone that cannot answer it. Every row keeps its place and says the mode it
+        # needs, which is a different sentence from "the phone did not report this".
+        mode = str((self._watch or {}).get('mode') or '')
+        if mode and mode != 'booted':
+            return details.build(fields={}, mode=mode)
         fields = dict(cached.get('fields') or {})
         udid = cached.get('udid') or ''
         battery = {}
@@ -3376,6 +3470,81 @@ class Studio:
     def service_watch_state(self):
         return self._service_watch().status()
 
+    def _usb_watcher(self):
+        if getattr(self,'_usb_watch',None) is None:
+            self._usb_watch=usbtimeline.Watcher(self._usb,self._usb_read)
+        return self._usb_watch
+
+    def _usb_read(self):
+        """One look at the bus, through the reader the device card uses.
+
+        Not a second detector: this is core.attached_reading, the same call the card's mode
+        row is built from, and the timeline parses its text with devicestate. Two readers
+        would be two answers to one question, and the panel sits beside the card.
+
+        A phone in Normal mode prints nothing through irecovery, so its CPID and ECID are read
+        from the same normal-mode reader the card fills its own identity rows from. That is one
+        more spawn per connection, and the row prints how long the reading took when it is slow
+        enough to matter.
+        """
+        root=self._paths.get('engine') or ''
+        reading=c.attached_reading(root,self.WATCH_PROBE_TIMEOUT)
+        if reading.get('mode')=='booted':
+            reading['identity']=self._usb_identity(root)
+        return reading
+
+    def _usb_identity(self,root):
+        """CPID and ECID as the normal-mode reader answers them, or nothing.
+
+        A phone that is locked, or that has not trusted this computer, answers nothing here:
+        the timeline then says the values were not read, which is the truth about that moment
+        rather than a number borrowed from an earlier reading.
+        """
+        try:
+            fields=x.device_details(root)['fields']
+        except Exception:  # noqa: BLE001 - a locked phone is a reading of none, not a crash
+            return {}
+        return {'cpid':fields.get('chip_id') or '','ecid':fields.get('ecid') or ''}
+
+    def _usb_panel(self):
+        watch=getattr(self,'_usb_watch',None)
+        return self._usb.panel(source=(watch.source() if watch else 'none'),
+                               reason=(watch.reason() if watch else ''))
+
+    def usb_timeline_start(self):
+        """Start writing down what the USB line does, and say which clock stamps the times.
+
+        The bus notification is the source when Windows gives it. Without it the app's own
+        probe is, and the panel says so, because a time taken by a probe that runs every few
+        seconds is not the moment the bus moved.
+        """
+        status=self._usb_watcher().start()
+        return {'ok':True,'running':status['running'],'source':status['source'],
+                'reason':status['reason']}
+
+    def usb_timeline_stop(self):
+        status=self._usb_watcher().stop()
+        return {'ok':True,'running':status['running'],'source':status['source'],
+                'reason':status['reason']}
+
+    def usb_timeline_clear(self):
+        self._usb.clear()
+        return {'ok':True}
+
+    def usb_timeline_export(self):
+        """Write the timeline to a file, with the clock its times were taken on."""
+        events=self._usb.snapshot()
+        if not events:
+            return {'ok':False,'error':'Записанных событий нет.'}
+        folder=Path(c.DATA)/'usb-timeline'
+        try:
+            folder.mkdir(parents=True,exist_ok=True)
+            path=folder/('usb-%s.txt'%time.strftime('%Y%m%d-%H%M%S'))
+            path.write_text(usbtimeline.text(events,t=self._tr),encoding='utf-8')
+        except OSError as error:
+            return {'ok':False,'error':self._tr('Не удалось сохранить хронологию: {why}',why=str(error)[:200])}
+        return {'ok':True,'path':str(path)}
+
     def mid_lookup(self, query):
         """One MID or part name, answered from the table the app carries.
 
@@ -3676,6 +3845,15 @@ class Studio:
         if self._syslog is None or str(getattr(self._syslog,'_root',''))!=root:
             self._syslog=syslogrelay.Relay(root)
         return self._syslog
+
+    def usb_host(self):
+        """What Windows itself says about the USB link, before any tool opens the phone.
+
+        One query, read-only: the device tree the host built, the problem code it put on each
+        node, and any property it answers about the link. A number the host does not answer is
+        named as not read, never filled in.
+        """
+        return usbhost.read()
 
     def syslog_start(self):
         """Ask a booted, paired phone for its log. Read only: nothing is written to it."""
@@ -4050,12 +4228,25 @@ class Studio:
     WATCH_MAX_SECONDS=10   # a machine with nothing plugged in must not pay for that
     WATCH_PROBE_TIMEOUT=4  # hard stop per probe: command() kills the child on expiry
     WATCH_IDLE_POLLS=6     # no state() for this many seconds means the window is hidden
+    # A phone in DFU is being watched for resets, and a reset is the whole question: at the
+    # idle 2.5 s cadence a phone dropping every three seconds can look like a phone that sat
+    # still. One probe a second is what makes the difference visible, and it stops the moment
+    # the phone leaves DFU or the window stops polling.
+    WATCH_DFU_SECONDS=1.0
+    POWER_SECONDS=5.0     # one charging reading every few seconds while its card is on screen
+    # The first read waits a moment: the identity read has just taken the same numbers, and a
+    # second read a fraction of a second later would only spawn the same tools twice.
+    POWER_FIRST_SECONDS=2.0
     DETAILS_RETRY_SECONDS=10  # a failed identity read is retried this often, never cached
 
     def _watch_loop(self):
         misses=0
         while not self._watch_stop:
             delay=min(self.WATCH_SECONDS*(2**misses),self.WATCH_MAX_SECONDS)
+            with self._lock:
+                mode=(self._watch or {}).get('mode') or ''
+            if mode in dfutimer.DFU_MODES:
+                delay=self.WATCH_DFU_SECONDS
             time.sleep(delay)
             try:reading=self._watch_tick()
             except Exception:continue
@@ -4083,6 +4274,10 @@ class Studio:
             # answer to a press nobody made; the note must name the action that just ran.
             if mode in ('recovery','dfu','portdfu','wtf'):
                 self._tools.pop('enter_recovery',None)
+        # The same reading feeds the timeline. While the bus notification runs it owns the
+        # connect and disconnect times and this only names the mode; without it, this is
+        # also where the presence events come from, and the panel says so.
+        self._usb.note_probe(mode,mark[1])
 
     def _watch_tick(self):
         """One reading of the device line. Never spawns anything without a prepared engine."""
@@ -4119,8 +4314,19 @@ class Studio:
         with self._lock:
             self._watch=reading; self._watch_at=datetime.now().isoformat(timespec='seconds'); self._watch_paused=False
         self._note_mode(reading)
+        self._note_dfu(reading)
         self._read_details(root,reading['mode'])
         return reading
+
+    def _note_dfu(self,reading):
+        """One sample into the stability timer.
+
+        Only the watcher writes this state, and it writes one sample per probe it actually made:
+        a tick that returned before probing leaves the timer untouched, so the gap shows up as
+        unwatched time instead of as a phone that stayed.
+        """
+        with self._lock:
+            self._dfu=dfutimer.note(self._dfu,time.time(),(reading or {}).get('mode') or '')
 
     def diagnostics_matrix_view(self):
         """The approved capability matrix, filled with the rows this run can honestly read.
@@ -4317,8 +4523,24 @@ class Studio:
                                                      pid=details.get('pid') or x.usb_pid())
             except Exception as error:  # noqa: BLE001 - the card names the fault
                 state = devicestate.read('', error=str(error)[:300])
+        # The two modes side by side, when both reads named this phone: the recovery card shows
+        # the ECID irecovery printed and the one the Normal-mode read printed, each with its
+        # source, so a masked bit and a swapped board cannot be confused for one another.
+        booted=getattr(self,'_booted_identity',{}) or {}
+        if state.get('ecid'):
+            state['ecid_source']='irecovery'
+            if booted.get('ecid') and str(booted.get('serial') or '')==str(state.get('serial') or ''):
+                state['booted_ecid']=str(booted.get('ecid'))
+                state['booted_ecid_source']='ideviceinfo'
+        # The identifier is in the payload, so the model name beside it is a lookup, not a
+        # reading: the same table the header uses, asked here so the row cannot say unknown over
+        # an identifier the card has already printed.
+        product = str((details.get('fields') or {}).get('PRODUCT') or details.get('product') or '')
+        if not state.get('product'):
+            state['product'] = devicenames.marketing_name(product) or product
         return {'capabilities': ramdisk.capabilities(), 'state': state,
-                'rows': devicestate.rows(state), 'section': ramdisk.section(state)}
+                'rows': devicestate.rows(state), 'section': ramdisk.section(state),
+                'note': str(state.get('pwned_note') or '')}
 
     def ramdisk_extract(self):
         """Take the restore image out of the IPSW the technician chose on the firmware page."""
@@ -4350,6 +4572,10 @@ class Studio:
             # in another mode a minute ago, and prints the second as if it were the first.
             details=dict(details); details['mode']=mode
             details['at']=datetime.now().isoformat(timespec='seconds')
+            # The bootrom's own ECID and serial, kept so the Normal-mode read of the same phone
+            # can be checked against them: the two modes have been seen to print one bit apart.
+            self._recovery_identity={'serial':str((details.get('fields') or {}).get('SRNM') or ''),
+                                     'ecid':str((details.get('fields') or {}).get('ECID') or '')}
             with self._lock:
                 self._recovery_details=details;self._device_details=None
                 self._details_for=(str(root),mode)
@@ -4379,12 +4605,31 @@ class Studio:
             # The cellular rows are optional by hardware: a single-SIM phone has no second IMEI
             # and a phone with no SIM has no ICCID, so their absence is not a partial read.
             reportable={key:value for key,value in fields.items()
-                        if key not in ('cycles','storage_reclaimable')+tuple(x.OPTIONAL_KEYS)}
+                        if key not in ('cycles','storage_reclaimable','battery_serial')
+                        +tuple(x.OPTIONAL_KEYS)}
             filled=sum(1 for value in reportable.values() if value)
             # The battery's own counters, read here so the card shows them: the cycle count and
             # the capacity ratio are what the card called "not available in this mode" before.
             battery=battery_brief(self._paths.get('engine'))
             fields['cycles']='' if battery.get('cycle_count') is None else str(battery['cycle_count'])
+            # The battery's serial comes from the same battery read, not from the identity
+            # answer: it is the entry's own Serial string. It is carried in the fields so the
+            # record can compare it like the board's and the modem's.
+            fields['battery_serial']=battery.get('battery_serial') or ''
+            # The gauge's counters and the charger's profile ride in the same fields dictionary, so
+            # the record compares them across visits the way it compares the serials: a cycle count
+            # that moved and a capacity that fell are what a second visit is for. The three live
+            # numbers go too, stored with the moment they were taken and never compared.
+            _adapter=battery.get('adapter') or {}
+            for _name,_value in (('cycle_count',battery.get('cycle_count')),
+                                 ('design_capacity',battery.get('design_capacity')),
+                                 ('full_charge_capacity',battery.get('full_charge_capacity')),
+                                 ('voltage_mv',battery.get('voltage')),
+                                 ('current_ma',battery.get('amperage')),
+                                 ('temperature_c',battery.get('temperature_celsius')),
+                                 ('adapter_watts',_adapter.get('watts')),
+                                 ('adapter_family',_adapter.get('family'))):
+                fields[_name]='' if _value is None else str(_value)
             card={'state':'ok' if filled==len(reportable) else 'partial','message':'','fields':fields,
                   'mode':mode,'at':datetime.now().isoformat(timespec='seconds'),
                   'udid':details['udid'],'model_name':devicenames.marketing_name(fields.get('product','')),'chip':chip,
@@ -4416,17 +4661,35 @@ class Studio:
             # Only now is the read recorded as done: a fault while the card was being built
             # used to leave the phone marked as already read, so it was never read again.
             self._device_details=card
+            # The charging card shows the same numbers this read just took, with the mode and the
+            # moment on them; reading them again a second later would spawn the same tools twice.
+            self._power=battery
             self._details_for=(str(root),mode)
             self._details_retry_at=0.0
         # What this phone looked like, kept in one local file so that the next time it comes in
         # there is something to compare it with. A fault in the record is logged and never costs
-        # the technician the reading he asked for.
-        self._record_read(card['fields'])
+        # the technician the reading he asked for. The bootrom's ECID goes with it when the
+        # Recovery read named the same serial, so the record keeps the chip's own value.
+        self._booted_identity={'serial':str(fields.get('serial') or ''),
+                               'ecid':str(fields.get('ecid') or '')}
+        self._record_read(card['fields'], confirmed_ecid=self._confirmed_ecid(fields.get('serial')))
 
-    def _record_read(self, fields):
+    def _confirmed_ecid(self, serial):
+        """The bootrom's ECID for this serial, when a Recovery read printed both.
+
+        Only for the same serial: an ECID from another phone is not evidence about this one, and
+        the bootrom's value is worth keeping precisely because it is not iOS's.
+        """
+        recovery=getattr(self,'_recovery_identity',{}) or {}
+        if not serial or str(recovery.get('serial') or '')!=str(serial):
+            return ''
+        return str(recovery.get('ecid') or '')
+
+    def _record_read(self, fields, confirmed_ecid=''):
         """Put one reading into the local record. Never raises: the card is what he came for."""
         try:
-            return devicerecord.remember(fields, source='ideviceinfo')
+            return devicerecord.remember(fields, source='ideviceinfo',
+                                         confirmed_ecid=confirmed_ecid or '')
         except devicerecord.RecordError as error:
             self._write(str(error), 'warn')
         except Exception as error:  # noqa: BLE001 - the record is a convenience, not the job
@@ -4442,6 +4705,13 @@ class Studio:
         with self._lock:
             if self._busy:
                 return {'ok': False, 'error': self._tr('Дождитесь завершения операции.')}
+        # Same gate as the page: the record is a comparison of Normal-mode readings, so a phone
+        # in Recovery or DFU is told so instead of being read and found empty.
+        mode = str((self._watch or {}).get('mode') or '')
+        if mode and mode != 'booted':
+            return {'ok': False, 'mode': mode,
+                    'error': self._tr('Недоступно в текущем режиме: записи сравниваются только '
+                                      'на загруженном телефоне.')}
         root = self._paths['engine']
         try:
             details = x.device_details(root)
@@ -4450,7 +4720,9 @@ class Studio:
         except Exception as error:  # noqa: BLE001 - the card names whatever the phone answered
             return {'ok': False, 'error': str(error)[:300]}
         try:
-            result = devicerecord.remember(details['fields'], source='ideviceinfo')
+            result = devicerecord.remember(details['fields'], source='ideviceinfo',
+                                           confirmed_ecid=self._confirmed_ecid(
+                                               details['fields'].get('serial')))
         except devicerecord.RecordError as error:
             return {'ok': False, 'error': self._tr(str(error))}
         self._write(result['sentence'], 'ok')
@@ -4486,6 +4758,12 @@ class Studio:
         return {'ok': True, 'result': result}
 
     def _closing(self):
+        # The bus watcher holds a hidden window and a thread: it goes when the window does,
+        # not when the process is torn down around it.
+        watch=getattr(self,'_usb_watch',None)
+        if watch:
+            try:watch.stop()
+            except Exception:pass
         with self._lock:return not self._busy
 
 def main():

@@ -142,7 +142,10 @@ def run_selftest(output: Path):
         # with each page the app gains: the Apple diagnostics page and its rail put it past the
         # old 1.9 MB line while the page itself is 600 KB. The number is a runaway guard, not a
         # budget, so it is raised to twice the page and checked as a ceiling rather than a target.
-        c.require(len(page.encode('utf-8'))<2_400_000,'The window page is larger than this build expects to write')
+        # Measured on 2026-12-30 with 1.28.0's catalogue: 1,963,792 characters, 2,401,201 bytes -
+        # the byte figure is what a non-Latin catalogue costs, and it had reached the old ceiling.
+        # Twice the page is the runaway guard; the page itself is 782 KB on disk.
+        c.require(len(page.encode('utf-8'))<5_000_000,'The window page is larger than this build expects to write')
         c.require(json.loads((c.BASE/'release_config.json').read_text(encoding='utf-8')).get('github_repository')==c.OFFICIAL_REPO,'Official update configuration missing')
         report['checks']['update_repository']=True
         if os.name=='nt':

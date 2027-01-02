@@ -25,6 +25,7 @@ stable because it is compiled in, not on translated words.
 """
 
 import re
+import buslog
 import subprocess
 import threading
 import time
@@ -86,6 +87,9 @@ class Relay:
         self._count = 0
         self._last_line = None
         self._started = None
+        # The kernel's own hardware lines, kept beside the whole log: the panel can show either,
+        # and the filtered view carries the count of what it held back.
+        self._bus = buslog.Filter(keep=MAX_LINES)
 
     @property
     def tool(self):
@@ -110,6 +114,7 @@ class Relay:
                 'seconds_since_last_line': age,
                 'seconds_running': uptime,
                 'lines': list(self._lines[-400:]),
+                'bus': self._bus.snapshot(),
                 'detail': list(self._detail),
                 'running': self._process is not None,
             }
@@ -132,6 +137,7 @@ class Relay:
             self._lines = []
             self._detail = []
             self._count = 0
+            self._bus.clear()
             self._last_line = None
             self._started = self._clock()
             self._state = 'starting'
@@ -187,6 +193,9 @@ class Relay:
             with self._lock:
                 self._lines.append(line[:2000])
                 del self._lines[:-MAX_LINES]
+                # Fed here, on the reader thread, so the filtered list is the same stream in the
+                # same order - never a second pass over a buffer that has already moved on.
+                self._bus.feed(line)
                 self._count += 1
                 self._last_line = self._clock()
                 if self._state in ('starting', 'locked', 'garbled'):

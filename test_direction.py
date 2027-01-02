@@ -12,6 +12,7 @@ from logintel import claim as C
 from logintel import direction, render
 
 HERE = Path(__file__).resolve().parent
+# the same real report, committed redacted; its source and what was replaced are in test_jetsam.py
 JETSAM = HERE / 'tests' / 'jetsam-ios12.3.ips'
 PANIC = HERE / 'tests' / 'panic-full-ios11.ips'
 

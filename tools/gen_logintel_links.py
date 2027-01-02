@@ -116,7 +116,12 @@ PART = re.compile(r'^(?:[A-Z]{1,2}\d{3,5}|\d{3}[A-Z]\d{5}|[A-Z0-9]{6,})$')
 
 
 def sha(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    # The same answer as logintel.links.source_sha256, so a table generated on Windows
+    # carries the hashes a Linux checkout will accept, and the other way round.
+    if str(BASE) not in sys.path:
+        sys.path.insert(0, str(BASE))
+    from logintel import links
+    return links.source_sha256(path)
 
 
 def load(path):

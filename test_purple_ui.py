@@ -203,9 +203,12 @@ with sync_playwright() as pw:
           en == CATALOG['strings']['Набор полный: {files}.']['en'].replace('{files}', 'iBSS, iBEC, diag'), en)
 
     # The device picker: names a technician uses, grouped, and an iPad with no row still listed.
+    # It is redrawn by the language switch like every other card: it used to keep the language it
+    # was built in, so an English page carried an Arabic picker until the page was left and
+    # entered again. The groups are read here in the page's own language, which is English now.
     groups = p.evaluate("()=>[...document.querySelectorAll('[data-purple-device-pick] optgroup')].map(g=>g.label)")
-    check('the picker is grouped into phones and iPads',
-          len(groups) == 2 and groups[0] == CATALOG['strings']['Телефоны']['ar'], groups)
+    check('the picker is grouped into phones and iPads, in the page language',
+          len(groups) == 2 and groups[0] == CATALOG['strings']['Телефоны']['en'], groups)
     options = p.evaluate("()=>[...document.querySelectorAll('[data-purple-device-pick] option')].map(o=>o.textContent)")
     check('an iPhone is listed with its board and chip',
           any(o.startswith('iPhone 8') and 'D201AP' in o and 'A11' in o for o in options), options[:4])
@@ -217,7 +220,7 @@ with sync_playwright() as pw:
           any('iPad 5th Gen (2017)' in o and 'J71S' in o and 'iPad6,11 / iPad6,12' in o and 'A9' in o
               for o in options), [o for o in options if 'iPad 5th' in o])
     check('an iPad with no row is listed and marked unsupported',
-          any('iPad mini 2' in o and CATALOG['strings']['нет в таблице']['ar'] in o for o in options),
+          any('iPad mini 2' in o and CATALOG['strings']['нет в таблице']['en'] in o for o in options),
           [o for o in options if 'iPad mini 2' in o])
     picked = p.evaluate("()=>{const s=document.querySelector('[data-purple-device-pick]');"
                         "const o=[...s.querySelectorAll('option')].find(x=>x.textContent.startsWith('iPhone 8'));"

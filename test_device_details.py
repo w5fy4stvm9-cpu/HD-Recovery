@@ -557,3 +557,65 @@ class TestAVersionThatArrivesWithoutItsSeparator(unittest.TestCase):
             got = x.device_details('/tmp')
         self.assertEqual(got['fields']['version'], '272')
         self.assertNotIn('version_source', got['fields'])
+
+
+class ThePartIdentifiers(unittest.TestCase):
+    """Four identity keys the details page and the record need, from the same one answer.
+
+    DieID, MLBSerialNumber, WirelessBoardSerialNumber and FirmwareVersion are printed by the
+    phone in the global answer the card already reads, so keeping them costs no second call. A
+    build that does not print one leaves the field empty and the row says the source answered
+    without it, which is a different sentence from "this phone does not have the part".
+    """
+
+    GLOBAL = '\n'.join(('DeviceName: iPhone', 'ProductType: iPhone13,2', 'SerialNumber: F17ABCDEFGHI',
+                        'DieID: 3523153951724', 'MLBSerialNumber: F3Y03660MK4P5577',
+                        'WirelessBoardSerialNumber: 62532703AD',
+                        'FirmwareVersion: iBoot-7459.140.15'))
+
+    def read(self, out, cache=''):
+        calls = []
+
+        def fake(args, env=None, timeout=60):
+            call = [str(a) for a in args]
+            calls.append(call)
+            if '-q' in call:
+                if call[call.index('-q') + 1] == 'com.apple.mobile.lockdown_cache':
+                    return 0, cache
+                return 0, ''
+            return 0, out
+
+        with patch.object(x, 'normal_id', return_value='a' * 40), \
+             patch.object(x, 'tool', return_value=Path('ideviceinfo.exe')), \
+             patch.object(x.c, 'command', side_effect=fake):
+            return x.device_details('/engine'), calls
+
+    def test_the_four_identifiers_come_from_the_one_global_answer(self):
+        out, calls = self.read(self.GLOBAL)
+        self.assertEqual(out['fields']['die_id'], '3523153951724')
+        self.assertEqual(out['fields']['mlb_serial'], 'F3Y03660MK4P5577')
+        self.assertEqual(out['fields']['wifi_serial'], '62532703AD')
+        self.assertEqual(out['fields']['iboot'], 'iBoot-7459.140.15')
+        # One answer, not one process per key: the card still reads the phone once.
+        self.assertEqual(sum(1 for call in calls if '-q' not in call), 1)
+
+    def test_the_udid_is_a_field_so_the_record_can_hold_it(self):
+        out, _ = self.read(self.GLOBAL)
+        self.assertEqual(out['fields']['udid'], 'a' * 40)
+        self.assertEqual(out['udid'], 'a' * 40)
+
+    def test_a_build_without_the_board_serial_is_asked_in_the_cached_copy(self):
+        out, calls = self.read('DeviceName: iPhone\nProductType: iPhone13,2',
+                               cache='MLBSerialNumber: F3Y03660MK4P5577')
+        self.assertEqual(out['fields']['mlb_serial'], 'F3Y03660MK4P5577')
+        asked = [call[call.index('-q') + 1] for call in calls if '-q' in call]
+        self.assertIn('com.apple.mobile.lockdown_cache', asked)
+
+    def test_the_cached_copy_does_not_overwrite_the_global_answer(self):
+        out, _ = self.read(self.GLOBAL, cache='MLBSerialNumber: F3Y00000MK4P0000')
+        self.assertEqual(out['fields']['mlb_serial'], 'F3Y03660MK4P5577')
+
+    def test_a_build_that_prints_none_of_them_leaves_them_empty(self):
+        out, _ = self.read('DeviceName: iPhone\nProductType: iPhone13,2')
+        for field in ('die_id', 'mlb_serial', 'wifi_serial', 'iboot'):
+            self.assertEqual(out['fields'][field], '', field)
