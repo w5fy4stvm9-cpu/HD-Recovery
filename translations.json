@@ -29450,6 +29450,213 @@
       "es": "Cuándo se leyó",
       "pt": "Quando foi lido",
       "vi": "Thời điểm đọc"
+    },
+    "18 & Duo: Test charging flex/barometer & U4400 traces (14–17: Prox + Wireless).": {
+      "ru": "18 и Duo: проверьте шлейф зарядки и барометр, дорожки U4400 (14–17: Prox + Wireless)",
+      "en": "18 & Duo: Test charging flex/barometer & U4400 traces (14–17: Prox + Wireless)",
+      "zh": "18 与 Duo：测试充电排线/气压计和 U4400 走线（14–17：距离感应 + 无线）",
+      "ar": "18 و Duo: اختبر فليكس الشحن/الباروميتر ومسارات U4400 (14–17: بروكسيمتي + وايرلس)",
+      "es": "18 y Duo: prueba el flex de carga/barómetro y las pistas U4400 (14–17: prox + wireless)",
+      "pt": "18 e Duo: teste o flex de carga/barómetro e as pistas U4400 (14–17: prox + wireless)",
+      "vi": "18 & Duo: thử cáp sạc/áp kế và đường U4400 (14–17: proximity + wireless)"
+    },
+    "Check battery & Taptic Engine communication": {
+      "ru": "Проверьте связь батареи и Taptic Engine",
+      "en": "Check battery & Taptic Engine communication",
+      "zh": "检查电池与触感引擎的通信",
+      "ar": "افحص اتصال البطارية والتابتك",
+      "es": "Comprueba la comunicación de batería y Taptic Engine",
+      "pt": "Verifique a comunicação da bateria e do Taptic Engine",
+      "vi": "Kiểm tra liên lạc pin và Taptic Engine"
+    },
+    "Check battery connector, Taptic Engine flex, and lower board comms.": {
+      "ru": "Проверьте разъём батареи, шлейф Taptic Engine и связи нижней платы",
+      "en": "Check battery connector, Taptic Engine flex, and lower board comms",
+      "zh": "检查电池连接器、触感引擎排线和下层主板通信",
+      "ar": "افحص كونيكتور البطارية وفليكس التابتك واتصالات البورد السفلي",
+      "es": "Comprueba el conector de batería, el flex del Taptic Engine y las comunicaciones de la placa inferior",
+      "pt": "Verifique o conector da bateria, o flex do Taptic Engine e as comunicações da placa inferior",
+      "vi": "Kiểm tra giắc pin, cáp Taptic Engine và liên lạc bo dưới"
+    },
+    "Check battery data path & connector": {
+      "ru": "Проверьте путь данных батареи и разъём",
+      "en": "Check battery data path & connector",
+      "zh": "检查电池数据通路和连接器",
+      "ar": "افحص مسار بيانات البطارية والكونيكتور",
+      "es": "Comprueba la ruta de datos de la batería y el conector",
+      "pt": "Verifique o caminho de dados da bateria e o conector",
+      "vi": "Kiểm tra đường dữ liệu pin và giắc"
+    },
+    "Check for sandwich interposer separation (especially on 13 Mini after drops).": {
+      "ru": "Проверьте разделение интерпозера (особенно на 13 mini после падений)",
+      "en": "Check for sandwich interposer separation (especially on 13 Mini after drops)",
+      "zh": "检查夹层中框是否分离（尤其是跌落后的 13 mini）",
+      "ar": "اتأكد من انفصال الإنتربوزر (خصوصًا في 13 ميني بعد الوقعات)",
+      "es": "Comprueba la separación del interposer (sobre todo en 13 mini tras caídas)",
+      "pt": "Verifique a separação do interposer (sobretudo no 13 mini após quedas)",
+      "vi": "Kiểm tra tách lớp interposer (nhất là 13 mini sau khi rơi)"
+    },
+    "Check model mapping; inspect power button flex and board connector.": {
+      "ru": "Сверьте соответствие модели; осмотрите шлейф кнопки питания и разъём платы",
+      "en": "Check model mapping; inspect power button flex and board connector",
+      "zh": "核对机型对应关系；检查电源键排线和主板连接器",
+      "ar": "راجع مطابقة الموديل؛ افحص فليكس زرار الباور وكونيكتور البورد",
+      "es": "Comprueba la correspondencia del modelo; inspecciona el flex del botón de encendido y el conector de placa",
+      "pt": "Verifique o mapeamento do modelo; inspecione o flex do botão de ligar e o conector da placa",
+      "vi": "Kiểm tra ánh xạ model; xem cáp nút nguồn và giắc trên bo"
+    },
+    "Check power button & flex": {
+      "ru": "Проверьте кнопку питания и шлейф",
+      "en": "Check power button & flex",
+      "zh": "检查电源键和排线",
+      "ar": "افحص زرار الباور والفليكس",
+      "es": "Comprueba el botón de encendido y el flex",
+      "pt": "Verifique o botão de ligar e o flex",
+      "vi": "Kiểm tra nút nguồn và cáp"
+    },
+    "Composite (0x200000 + 0x400000): Inspect flex, verify continuity": {
+      "ru": "Составной (0x200000 + 0x400000): осмотрите шлейф, проверьте целостность",
+      "en": "Composite (0x200000 + 0x400000): Inspect flex, verify continuity",
+      "zh": "组合 (0x200000 + 0x400000)：检查排线并验证通断",
+      "ar": "مركّب (0x200000 + 0x400000): افحص الفليكس واتأكد من الاستمرارية",
+      "es": "Compuesto (0x200000 + 0x400000): inspecciona el flex y verifica continuidad",
+      "pt": "Composto (0x200000 + 0x400000): inspecione o flex e verifique continuidade",
+      "vi": "Tổ hợp (0x200000 + 0x400000): kiểm tra cáp và đo thông mạch"
+    },
+    "Identify bus then component": {
+      "ru": "Определите шину, затем компонент",
+      "en": "Identify bus then component",
+      "zh": "先确定总线，再确定元件",
+      "ar": "حدّد الناقل بعدين المكوّن",
+      "es": "Identifica el bus y luego el componente",
+      "pt": "Identifique o bus e depois o componente",
+      "vi": "Xác định bus rồi đến linh kiện"
+    },
+    "Inspect and test replacement power button flex assembly.": {
+      "ru": "Осмотрите и проверьте сменный шлейф кнопки питания",
+      "en": "Inspect and test replacement power button flex assembly",
+      "zh": "检查并测试替换用的电源键排线组件",
+      "ar": "افحص واختبر طقم فليكس زرار الباور البديل",
+      "es": "Inspecciona y prueba el conjunto de flex del botón de encendido de repuesto",
+      "pt": "Inspecione e teste o conjunto flex do botão de ligar de substituição",
+      "vi": "Kiểm tra và thử cụm cáp nút nguồn thay thế"
+    },
+    "Inspect coil flex (esp. after back glass drop/repair) & check caps for short": {
+      "ru": "Осмотрите шлейф катушки (особенно после падения или замены стекла) и проверьте конденсаторы на КЗ",
+      "en": "Inspect coil flex (esp. after back glass drop/repair) & check caps for short",
+      "zh": "检查线圈排线（尤其是后玻璃跌落或维修后）并检查电容是否短路",
+      "ar": "افحص فليكس الكويل (خصوصًا بعد وقعة أو تصليح الزجاج الخلفي) واختبر المكثفات ضد القصر",
+      "es": "Inspecciona el flex de la bobina (sobre todo tras caída o reparación del cristal) y comprueba cortos",
+      "pt": "Inspecione o flex da bobina (sobretudo após queda ou reparação do vidro) e verifique curtos",
+      "vi": "Kiểm tra cáp cuộn dây (nhất là sau rơi hoặc sửa kính lưng) và kiểm tra tụ chập"
+    },
+    "Inspect rear wireless flex (especially after back glass repair) & check caps for shorts.": {
+      "ru": "Осмотрите задний шлейф беспроводной зарядки (особенно после замены заднего стекла) и проверьте конденсаторы на КЗ",
+      "en": "Inspect rear wireless flex (especially after back glass repair) & check caps for shorts",
+      "zh": "检查后置无线排线（尤其是更换后玻璃之后），并检查电容是否短路",
+      "ar": "افحص فليكس اللاسلكي الخلفي (خصوصًا بعد تصليح الزجاج الخلفي) واختبر المكثفات ضد القصر",
+      "es": "Inspecciona el flex inalámbrico trasero (sobre todo tras reparar el cristal trasero) y comprueba cortos en condensadores",
+      "pt": "Inspecione o flex sem fios traseiro (sobretudo após reparar o vidro traseiro) e verifique curtos nos condensadores",
+      "vi": "Kiểm tra cáp không dây mặt lưng (nhất là sau khi thay kính lưng) và kiểm tra tụ có chập không"
+    },
+    "May indicate interposer board separation on newer models": {
+      "ru": "Может указывать на разделение плат интерпозера на новых моделях",
+      "en": "May indicate interposer board separation on newer models",
+      "zh": "可能表示较新机型的中框夹层分离",
+      "ar": "ممكن يدل على انفصال الإنتربوزر في الموديلات الأحدث",
+      "es": "Puede indicar separación del interposer en modelos nuevos",
+      "pt": "Pode indicar separação do interposer em modelos recentes",
+      "vi": "Có thể chỉ ra tách lớp interposer trên các model mới"
+    },
+    "Model-dependent! Check series": {
+      "ru": "Зависит от модели! Проверьте серию",
+      "en": "Model-dependent! Check series",
+      "zh": "取决于机型！请核对系列",
+      "ar": "حسب الموديل! راجع السلسلة",
+      "es": "Depende del modelo! Comprueba la serie",
+      "pt": "Depende do modelo! Verifique a série",
+      "vi": "Phụ thuộc model! Kiểm tra dòng máy"
+    },
+    "Replace both": {
+      "ru": "Замените оба",
+      "en": "Replace both",
+      "zh": "两个都更换",
+      "ar": "استبدل الاتنين",
+      "es": "Sustituye ambos",
+      "pt": "Substitua ambos",
+      "vi": "Thay cả hai"
+    },
+    "Test both charging & wireless flexes simultaneously; check U4400 rail caps for shorts.": {
+      "ru": "Проверьте оба шлейфа сразу; проверьте конденсаторы линии U4400 на КЗ",
+      "en": "Test both charging & wireless flexes simultaneously; check U4400 rail caps for shorts",
+      "zh": "同时测试充电与无线两条排线；检查 U4400 电源电容是否短路",
+      "ar": "اختبر فليكسي الشحن واللاسلكي مع بعض؛ واختبر مكثفات خط U4400 ضد القصر",
+      "es": "Prueba ambos flex a la vez; comprueba cortos en los condensadores del riel U4400",
+      "pt": "Teste ambos os flex em simultâneo; verifique curtos nos condensadores do rail U4400",
+      "vi": "Thử đồng thời cả hai cáp; kiểm tra tụ nguồn U4400 có chập không"
+    },
+    "Test both charging port flex and rear wireless charging flex.": {
+      "ru": "Проверьте шлейф порта зарядки и шлейф беспроводной зарядки",
+      "en": "Test both charging port flex and rear wireless charging flex",
+      "zh": "测试充电口排线和后置无线充电排线",
+      "ar": "اختبر فليكس منفذ الشحن وفليكس الشحن اللاسلكي الخلفي",
+      "es": "Prueba el flex del puerto de carga y el flex de carga inalámbrica trasero",
+      "pt": "Teste o flex da porta de carga e o flex de carga sem fios traseiro",
+      "vi": "Thử cả cáp cổng sạc và cáp sạc không dây mặt lưng"
+    },
+    "Test/replace OEM charging flex and inspect dock connector.": {
+      "ru": "Проверьте или замените оригинальный шлейф зарядки и осмотрите разъём",
+      "en": "Test/replace OEM charging flex and inspect dock connector",
+      "zh": "测试或更换原厂充电排线，并检查尾插连接器",
+      "ar": "اختبر/استبدل فليكس الشحن الأصلي وافحص كونيكتور الدوك",
+      "es": "Prueba o sustituye el flex de carga original e inspecciona el conector dock",
+      "pt": "Teste ou substitua o flex de carga original e inspecione o conector dock",
+      "vi": "Thử hoặc thay cáp sạc chính hãng và kiểm tra giắc dock"
+    },
+    "Test/replace charging flex": {
+      "ru": "Проверьте или замените шлейф зарядки",
+      "en": "Test/replace charging flex",
+      "zh": "测试或更换充电排线",
+      "ar": "اختبر/استبدل فليكس الشحن",
+      "es": "Prueba o sustituye el flex de carga",
+      "pt": "Teste ou substitua o flex de carga",
+      "vi": "Thử hoặc thay cáp sạc"
+    },
+    "Triple Fault (0x600000 + 0x800000): Test both flexes; check rail caps": {
+      "ru": "Тройная неисправность (0x600000 + 0x800000): проверьте оба шлейфа и конденсаторы линии",
+      "en": "Triple Fault (0x600000 + 0x800000): Test both flexes; check rail caps",
+      "zh": "三重故障 (0x600000 + 0x800000)：测试两条排线；检查电源电容",
+      "ar": "عطل ثلاثي (0x600000 + 0x800000): اختبر الفليكسين؛ وافحص مكثفات الخط",
+      "es": "Fallo triple (0x600000 + 0x800000): prueba ambos flex; comprueba condensadores",
+      "pt": "Falha tripla (0x600000 + 0x800000): teste ambos os flex; verifique condensadores",
+      "vi": "Lỗi ba (0x600000 + 0x800000): thử cả hai cáp; kiểm tra tụ nguồn"
+    },
+    "Verify battery connector seating and SWI continuity.": {
+      "ru": "Проверьте посадку коннектора батареи и целостность SWI",
+      "en": "Verify battery connector seating and SWI continuity",
+      "zh": "检查电池连接器是否到位以及 SWI 通断",
+      "ar": "اتأكد من قعدة كونيكتور البطارية واستمرارية SWI",
+      "es": "Comprueba el asiento del conector de batería y la continuidad de SWI",
+      "pt": "Verifique o encaixe do conector da bateria e a continuidade do SWI",
+      "vi": "Kiểm tra độ khít của giắc pin và tính liên tục của SWI"
+    },
+    "Verify on device": {
+      "ru": "Проверьте на устройстве",
+      "en": "Verify on device",
+      "zh": "在设备上验证",
+      "ar": "اتأكد على الجهاز",
+      "es": "Verifica en el dispositivo",
+      "pt": "Verifique no dispositivo",
+      "vi": "Kiểm tra trên máy"
+    },
+    "Это совпадает с правилом {rule} из таблицы": {
+      "ru": "Это совпадает с правилом {rule} из таблицы",
+      "en": "This matches rule {rule} in the table",
+      "zh": "这与表中的规则 {rule} 相符",
+      "ar": "ده يتفق مع القاعدة {rule} من الجدول",
+      "es": "Esto coincide con la regla {rule} de la tabla",
+      "pt": "Isto coincide com a regra {rule} da tabela",
+      "vi": "Điều này khớp với quy tắc {rule} trong bảng"
     }
   }
 }

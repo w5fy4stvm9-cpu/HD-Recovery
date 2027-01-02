@@ -71,7 +71,7 @@ def claims(text, board='', limit=8):
     """The panic as claims, and the counts of what linked and what did not."""
     made = readings(text)
     summary = {'readings': len(made), 'codes': len(codes(text)), 'linked': 0, 'unlinked': [],
-               'matched': [], 'unresolved': 0, 'board': board}
+               'matched': [], 'unresolved': 0, 'board': board, 'hypotheses': []}
     if not made:
         return made, summary
     table = L.table()
@@ -82,8 +82,34 @@ def claims(text, board='', limit=8):
         # the answer for this phone: it is counted, and the card says so, because an unresolved
         # scope is not evidence for this board.
         summary['unresolved'] += len(found.get('unresolved') or [])
-        for hit in found.get('matched') or []:
+        # A row that actually matched is the only thing that can become a link. A wordless row
+        # is read from both lists: it can never be a link, and the hypothesis is the only place
+        # it may speak, so an unknown model range does not silence it - the card keeps counting
+        # those rows out loud while the hypothesis says what would confirm or kill it.
+        pairs = ([(hit, True) for hit in (found.get('matched') or [])]
+                 + [(hit, False) for hit in (found.get('unresolved') or [])])
+        for hit, scoped in pairs:
             row = hit['row']
+            # A row with no certainty word never becomes a link line, but it can still stand as
+            # a hypothesis when its source gave a step that would confirm it: the tag stays true
+            # of the row, and the hypothesis is what the row can feed.
+            if row.get('link_status') != L.LINK_STATUS:
+                step = str(row.get('verification_step') or '').strip()
+                kind = row.get('verification_kind') or ('step' if step else '')
+                if (row.get('claim_tier') == 'CONDITIONAL_HINT' and kind == 'step' and step
+                        and row['rule_id'] not in seen):
+                    try:
+                        made.append(C.hypothesis('Это совпадает с правилом {rule} из таблицы',
+                                                 {'rule': row['rule_id']}, made[:1],
+                                                 step, KILLS))
+                        seen.add(row['rule_id'])
+                        summary.setdefault('hypotheses', []).append(row['rule_id'])
+                    except C.ClaimError:
+                        pass
+                continue
+            if not scoped:
+                # Not a link: an unresolved scope is not evidence for this board.
+                continue
             # Two sources can name the same code and the same part - the panic reference and the
             # sensor table both do - and "Tail Flex Cable" and "Tail flex cable" are one part.
             # The card shows the mapping once; the second row is counted, not printed twice.

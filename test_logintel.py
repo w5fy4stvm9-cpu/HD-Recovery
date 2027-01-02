@@ -169,21 +169,21 @@ class TheThreeKinds(Fixture):
 
     def test_a_hypothesis_needs_a_reading_under_it(self):
         with self.assertRaises(C.ClaimError):
-            C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'}, [],
+            C.hypothesis('Это совпадает с правилом {rule} из таблицы', {'rule': 'R-ALL'}, [],
                          'measure i2c0 on the board', 'the bus answers in a second read')
 
     def test_a_hypothesis_needs_a_step_that_would_confirm_it(self):
         with self.assertRaises(C.ClaimError):
-            C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+            C.hypothesis('Это совпадает с правилом {rule} из таблицы', {'rule': 'R-ALL'},
                          [self.reading()], '', 'the bus answers in a second read')
 
     def test_a_hypothesis_needs_what_would_kill_it(self):
         with self.assertRaises(C.ClaimError):
-            C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+            C.hypothesis('Это совпадает с правилом {rule} из таблицы', {'rule': 'R-ALL'},
                          [self.reading()], 'measure i2c0', '')
 
     def test_a_hypothesis_is_built_when_all_three_are_there(self):
-        item = C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+        item = C.hypothesis('Это совпадает с правилом {rule} из таблицы', {'rule': 'R-ALL'},
                             [self.reading()], 'measure i2c0 on the board',
                             'the bus answers in a second read')
         self.assertEqual(item.kind, C.HYPOTHESIS)
@@ -208,7 +208,7 @@ class TheRenderer(Fixture):
         reading = self.reading()
         return [reading,
                 C.link('0x200000', 'Face ID', 'domain', L.NAME, 'R-ALL', 'Reference', rests_on=[reading]),
-                C.hypothesis('Это совпадает с правилом {rule} из таблицы.', {'rule': 'R-ALL'},
+                C.hypothesis('Это совпадает с правилом {rule} из таблицы', {'rule': 'R-ALL'},
                              [reading], 'measure i2c0', 'the bus answers')]
 
     def test_the_badge_is_the_kind_and_comes_from_the_claim(self):
@@ -255,6 +255,45 @@ class TheSentences(unittest.TestCase):
                 self.assertTrue(str(catalog.strings[key].get(code, '')).strip()
                                 or code == catalog.source, (key, code))
         self.assertEqual(catalog.missing(), [])
+
+
+class TheWordlessRowsThatCanSpeak(unittest.TestCase):
+    """The 24 rows with no certainty word and a step: no link line ever, a hypothesis when the
+    step is readable. The tag stays true of the row; the hypothesis is what the row can feed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = json.loads(Path(L.DATA).read_text(encoding='utf-8'))
+
+    def rows(self):
+        return [row for row in self.raw['rows']
+                if row.get('link_status') == L.NO_CONFIDENCE_TAG and row.get('verification_step')]
+
+    def test_each_step_is_readable_in_all_seven_languages(self):
+        catalog = i18n.catalog()
+        for row in self.rows():
+            if row.get('verification_kind') != 'step':
+                continue
+            key = row['verification_step']
+            self.assertIn(key, catalog.strings, row['rule_id'])
+            for code in catalog.codes:
+                self.assertTrue(str(catalog.strings[key].get(code, '')).strip(), (row['rule_id'], code))
+
+    def test_a_sentence_that_only_describes_is_never_a_step(self):
+        statements = [row for row in self.rows() if row.get('verification_kind') == 'statement']
+        self.assertEqual(len(statements), 1)
+        self.assertIn(statements[0]['verification_step'], ('May indicate interposer board '
+                                                          'separation on newer models',))
+
+    def test_a_wordless_row_with_a_step_can_stand_as_a_hypothesis_and_never_as_a_link(self):
+        row = next(item for item in self.rows() if item.get('verification_kind') == 'step')
+        reading = C.reading('panic(cpu 0 caller 0x0): 0x600000', '1')
+        made = C.hypothesis('Это совпадает с правилом {rule} из таблицы', {'rule': row['rule_id']},
+                            [reading], row['verification_step'], 'Отменит: проверка на стенде.')
+        self.assertEqual(made.kind, C.HYPOTHESIS)
+        with self.assertRaises(C.ClaimError):
+            C.link('0x600000', row['mapped_target']['name'], row['mapped_target']['kind'],
+                   L.NAME, row['rule_id'], '', rests_on=[reading])
 
 
 class TheTableOnDisk(unittest.TestCase):

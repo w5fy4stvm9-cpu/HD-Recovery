@@ -89,6 +89,20 @@ LINK = 'LINK'
 NO_CONFIDENCE_TAG = 'NO_CONFIDENCE_TAG'
 
 
+# A verification step is what the technician does to confirm the row. A cell that only says what
+# the code may mean is not a step, and using it as one would turn a statement into a test: it is
+# kept, shown, and never used to build a hypothesis.
+NOT_A_STEP = ('May indicate interposer board separation on newer models',)
+
+
+def verification_kind(step):
+    """'step' for something to do, 'statement' for a sentence that only describes."""
+    text = ' '.join(str(step or '').split())
+    if not text:
+        return ''
+    return 'statement' if text in NOT_A_STEP else 'step'
+
+
 def label_kind(label):
     """Which of the four the source's word is. Unknown words are 'other', never a guess."""
     word = ' '.join(str(label or '').split())
@@ -304,6 +318,7 @@ def base_row(rule, domain, pattern, board, tier, name, source_ref, sv, **extra):
     word = label_kind(row['source_ref'].get('label'))
     row['source_ref']['label_kind'] = word
     row['link_status'] = NO_CONFIDENCE_TAG if word == NONE else LINK
+    row['verification_kind'] = verification_kind(row.get('verification_step'))
     return row
 
 
@@ -476,7 +491,18 @@ def main():
               for kind in (LINK, NO_CONFIDENCE_TAG)}
     wordless_with_step = sum(1 for row in builder.rows
                              if row['link_status'] == NO_CONFIDENCE_TAG
-                             and row.get('verification_step'))
+                             and row.get('verification_kind') == 'step')
+    # A step that is not in the catalogue cannot be shown in the reader's language, so it does
+    # not yet stand as a hypothesis line. The counter says how many actually do, so it moves on
+    # its own when a step is translated.
+    catalogue = set(json.loads((BASE / 'translations.json').read_text(encoding='utf-8'))['strings'])
+    wordless_speaking = sum(1 for row in builder.rows
+                            if row['link_status'] == NO_CONFIDENCE_TAG
+                            and row.get('verification_kind') == 'step'
+                            and str(row.get('verification_step') or '').strip() in catalogue)
+    wordless_statement = sum(1 for row in builder.rows
+                             if row['link_status'] == NO_CONFIDENCE_TAG
+                             and row.get('verification_kind') == 'statement')
     documented = sum(1 for row in builder.rows if row['provenance'] == 'documented')
     candidate = sum(1 for row in builder.rows if row['provenance'] == 'candidate')
     meta = {
@@ -512,10 +538,12 @@ def main():
     # The size of the knowledge, in one line, so nobody reads the row count as the number of
     # things this table can tell a technician.
     print('links: %d rows can stand as a link line; %d carry no certainty word (%s) and never '
-          'can; %d of them have a verification step that could confirm or kill a hypothesis, '
-          'the other %d show as read but undocumented'
+          'can; %d of them carry a verification step, and %d of those have their step in the '
+          'catalogue and stand as a hypothesis today, %d carries a sentence that only describes '
+          'and cannot, the other %d show as read but undocumented'
           % (status[LINK], status[NO_CONFIDENCE_TAG], NO_CONFIDENCE_TAG, wordless_with_step,
-             status[NO_CONFIDENCE_TAG] - wordless_with_step))
+             wordless_speaking, wordless_statement,
+             status[NO_CONFIDENCE_TAG] - wordless_with_step - wordless_statement))
     return 0
 
 

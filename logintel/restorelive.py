@@ -212,9 +212,23 @@ class Live:
                     continue
                 # A row whose source put no word on it cannot stand as a link line: it is
                 # read and undocumented, and it stays in the table with that status rather
-                # than being deleted. The constructor would refuse it anyway; skipping it
-                # here says why in one place.
+                # than being deleted. What it can still do is stand as a hypothesis, when the
+                # source gave a step that would confirm it - the tag stays true of the row, and
+                # the hypothesis is what the row can feed.
                 if row.get('link_status') != L.LINK_STATUS:
+                    step = str(row.get('verification_step') or '').strip()
+                    kind = row.get('verification_kind') or ('step' if step else '')
+                    if (row.get('claim_tier') == 'CONDITIONAL_HINT'
+                            and kind == 'step' and step):
+                        try:
+                            made = C.hypothesis(
+                                'Это совпадает с правилом {rule} из таблицы',
+                                {'rule': row['rule_id']}, [item],
+                                step, KILLS_KEY)
+                        except C.ClaimError:
+                            made = None
+                        if made is not None:
+                            links.append(made)
                     continue
                 seen.add(row['rule_id'])
                 # The source's word about the row goes with the claim either way; it is
@@ -235,7 +249,7 @@ class Live:
                 if row.get('claim_tier') == 'CONDITIONAL_HINT' and row.get('verification_step'):
                     try:
                         links.append(C.hypothesis(
-                            'Это совпадает с правилом {rule} из таблицы.', {'rule': row['rule_id']},
+                            'Это совпадает с правилом {rule} из таблицы', {'rule': row['rule_id']},
                             [item, made], row['verification_step'], KILLS_KEY))
                     except C.ClaimError:
                         pass

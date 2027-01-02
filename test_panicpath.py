@@ -65,9 +65,17 @@ class TheFixture(unittest.TestCase):
 
     def test_the_hypothesis_carries_what_confirms_and_what_kills(self):
         made = [item for item in self.claims if item.kind == C.HYPOTHESIS]
-        self.assertEqual(len(made), 1)
-        self.assertEqual(made[0].verification, panicpath.CONFIRMS)
-        self.assertEqual(made[0].kills, panicpath.KILLS)
+        self.assertTrue(made)
+        # The statement about the linked part, and one more for each wordless row that matched
+        # this code and whose source gave a step. A wordless row never becomes a link; it can
+        # only stand as a hypothesis, and each one carries its own confirm and kill.
+        stated = [item for item in made if item.verification == panicpath.CONFIRMS]
+        self.assertEqual(len(stated), 1)
+        self.assertEqual(stated[0].kills, panicpath.KILLS)
+        for item in made:
+            self.assertTrue(item.verification)
+            self.assertTrue(item.kills)
+        self.assertEqual(len(made), 1 + len(self.summary['hypotheses']))
 
     def test_every_sentence_renders_in_every_language_without_a_hole(self):
         for code in ('ru', 'en', 'ar', 'zh', 'es', 'pt', 'vi'):
