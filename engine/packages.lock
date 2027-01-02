@@ -10,7 +10,7 @@ mingw-w64-ucrt-x86_64-libpsl 0.23.3-1
 mingw-w64-ucrt-x86_64-libssh2 1.11.1-4
 mingw-w64-ucrt-x86_64-libunistring 1.5-1
 mingw-w64-ucrt-x86_64-libusbmuxd 2.1.1-1
-mingw-w64-ucrt-x86_64-libwinpthread 14.0.0.r861.g1ab7bf398-1
+mingw-w64-ucrt-x86_64-libwinpthread 14.0.0.r871.g9340806a5-1
 mingw-w64-ucrt-x86_64-libzip 1.12.1-1
 mingw-w64-ucrt-x86_64-nghttp2 1.72.0-1
 mingw-w64-ucrt-x86_64-nghttp3 1.20.0-1
