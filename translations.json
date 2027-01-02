@@ -26463,11 +26463,11 @@
     },
     "Сверка ECID": {
       "ru": "Сверка ECID",
-      "en": "ECID check",
-      "zh": "ECID 核对",
-      "ar": "مطابقة ECID",
-      "es": "Comprobación de ECID",
-      "pt": "Verificação do ECID",
+      "en": "ECID cross-check",
+      "zh": "ECID 交叉核对",
+      "ar": "مقارنة ECID",
+      "es": "Cotejo del ECID",
+      "pt": "Conferência do ECID",
       "vi": "Đối chiếu ECID"
     },
     "Подтверждение вручную": {
@@ -29235,77 +29235,221 @@
       "pt": "Cronologia guardada: {path}",
       "vi": "Đã lưu dòng thời gian: {path}"
     },
-"DieID": {
-    "ru": "DieID",
-    "en": "DieID",
-    "zh": "DieID",
-    "ar": "DieID",
-    "es": "DieID",
-    "pt": "DieID",
-    "vi": "DieID"
-  },
-"Версия iBoot": {
-    "ru": "Версия iBoot",
-    "en": "iBoot version",
-    "zh": "iBoot 版本",
-    "ar": "إصدار iBoot",
-    "es": "Versión de iBoot",
-    "pt": "Versão do iBoot",
-    "vi": "Phiên bản iBoot"
-  },
-"Платформа процессора": {
-    "ru": "Платформа процессора",
-    "en": "Chip platform",
-    "zh": "芯片平台",
-    "ar": "منصة الشريحة",
-    "es": "Plataforma del chip",
-    "pt": "Plataforma do chip",
-    "vi": "Nền tảng chip"
-  },
-"Недоступно в текущем режиме: этот запрос к телефону возможен только когда он загружен и разблокирован.": {
-    "ru": "Недоступно в текущем режиме: этот запрос к телефону возможен только когда он загружен и разблокирован.",
-    "en": "Not available in the current mode: this request to the phone is possible only when it is booted and unlocked.",
-    "zh": "当前模式下不可用：只有在手机开机并解锁后才可以发出此请求。",
-    "ar": "مش متاحة في الوضع الحالي: هذا الطلب إلى الهاتف ممكن فقط عندما يكون الهاتف مُقلعًا ومفتوح القفل.",
-    "es": "No disponible en el modo actual: esta consulta al teléfono solo es posible cuando está encendido y desbloqueado.",
-    "pt": "Não disponível no modo atual: este pedido ao telefone só é possível quando ele está ligado e desbloqueado.",
-    "vi": "Không khả dụng ở chế độ hiện tại: yêu cầu này tới điện thoại chỉ thực hiện được khi máy đã khởi động và mở khoá."
-  },
-"Недоступно в текущем режиме: записи сравниваются только на загруженном телефоне.": {
-    "ru": "Недоступно в текущем режиме: записи сравниваются только на загруженном телефоне.",
-    "en": "Not available in the current mode: records are compared only on a booted phone.",
-    "zh": "当前模式下不可用：只有在手机开机时才会比较记录。",
-    "ar": "مش متاحة في الوضع الحالي: تُقارن السجلات فقط على هاتف مُقلع.",
-    "es": "No disponible en el modo actual: los registros se comparan solo con el teléfono encendido.",
-    "pt": "Não disponível no modo atual: os registos só são comparados com o telefone ligado.",
-    "vi": "Không khả dụng ở chế độ hiện tại: chỉ so sánh bản ghi khi điện thoại đã khởi động."
-  },
-"Совпадение по серийному номеру: ECID отличается от записанного ранее.": {
-    "ru": "Совпадение по серийному номеру: ECID отличается от записанного ранее.",
-    "en": "Matched by serial number: the ECID differs from the one recorded before.",
-    "zh": "按序列号匹配：ECID 与之前记录的不同。",
-    "ar": "تطابق عبر السيريال — الـ ECID مختلف عن السجل السابق",
-    "es": "Coincidencia por número de serie: el ECID es distinto del registrado antes.",
-    "pt": "Correspondência pelo número de série: o ECID é diferente do registado antes.",
-    "vi": "Khớp theo số sê-ri: ECID khác với lần ghi trước."
-  },
-"Сверка ECID": {
-    "ru": "Сверка ECID",
-    "en": "ECID cross-check",
-    "zh": "ECID 交叉核对",
-    "ar": "مقارنة ECID",
-    "es": "Cotejo del ECID",
-    "pt": "Conferência do ECID",
-    "vi": "Đối chiếu ECID"
-  },
-"CPID": {
-    "ru": "CPID",
-    "en": "CPID",
-    "zh": "CPID",
-    "ar": "CPID",
-    "es": "CPID",
-    "pt": "CPID",
-    "vi": "CPID"
-  }
+    "DieID": {
+      "ru": "DieID",
+      "en": "DieID",
+      "zh": "DieID",
+      "ar": "DieID",
+      "es": "DieID",
+      "pt": "DieID",
+      "vi": "DieID"
+    },
+    "Версия iBoot": {
+      "ru": "Версия iBoot",
+      "en": "iBoot version",
+      "zh": "iBoot 版本",
+      "ar": "إصدار iBoot",
+      "es": "Versión de iBoot",
+      "pt": "Versão do iBoot",
+      "vi": "Phiên bản iBoot"
+    },
+    "Платформа процессора": {
+      "ru": "Платформа процессора",
+      "en": "Chip platform",
+      "zh": "芯片平台",
+      "ar": "منصة الشريحة",
+      "es": "Plataforma del chip",
+      "pt": "Plataforma do chip",
+      "vi": "Nền tảng chip"
+    },
+    "Недоступно в текущем режиме: этот запрос к телефону возможен только когда он загружен и разблокирован.": {
+      "ru": "Недоступно в текущем режиме: этот запрос к телефону возможен только когда он загружен и разблокирован.",
+      "en": "Not available in the current mode: this request to the phone is possible only when it is booted and unlocked.",
+      "zh": "当前模式下不可用：只有在手机开机并解锁后才可以发出此请求。",
+      "ar": "مش متاحة في الوضع الحالي: هذا الطلب إلى الهاتف ممكن فقط عندما يكون الهاتف مُقلعًا ومفتوح القفل.",
+      "es": "No disponible en el modo actual: esta consulta al teléfono solo es posible cuando está encendido y desbloqueado.",
+      "pt": "Não disponível no modo atual: este pedido ao telefone só é possível quando ele está ligado e desbloqueado.",
+      "vi": "Không khả dụng ở chế độ hiện tại: yêu cầu này tới điện thoại chỉ thực hiện được khi máy đã khởi động và mở khoá."
+    },
+    "Недоступно в текущем режиме: записи сравниваются только на загруженном телефоне.": {
+      "ru": "Недоступно в текущем режиме: записи сравниваются только на загруженном телефоне.",
+      "en": "Not available in the current mode: records are compared only on a booted phone.",
+      "zh": "当前模式下不可用：只有在手机开机时才会比较记录。",
+      "ar": "مش متاحة في الوضع الحالي: تُقارن السجلات فقط على هاتف مُقلع.",
+      "es": "No disponible en el modo actual: los registros se comparan solo con el teléfono encendido.",
+      "pt": "Não disponível no modo atual: os registos só são comparados com o telefone ligado.",
+      "vi": "Không khả dụng ở chế độ hiện tại: chỉ so sánh bản ghi khi điện thoại đã khởi động."
+    },
+    "Совпадение по серийному номеру: ECID отличается от записанного ранее.": {
+      "ru": "Совпадение по серийному номеру: ECID отличается от записанного ранее.",
+      "en": "Matched by serial number: the ECID differs from the one recorded before.",
+      "zh": "按序列号匹配：ECID 与之前记录的不同。",
+      "ar": "تطابق عبر السيريال — الـ ECID مختلف عن السجل السابق",
+      "es": "Coincidencia por número de serie: el ECID es distinto del registrado antes.",
+      "pt": "Correspondência pelo número de série: o ECID é diferente do registado antes.",
+      "vi": "Khớp theo số sê-ri: ECID khác với lần ghi trước."
+    },
+    "CPID": {
+      "ru": "CPID",
+      "en": "CPID",
+      "zh": "CPID",
+      "ar": "CPID",
+      "es": "CPID",
+      "pt": "CPID",
+      "vi": "CPID"
+    },
+    "Ток зарядного устройства": {
+      "ru": "Ток зарядного устройства",
+      "en": "Charger current",
+      "zh": "充电器电流",
+      "ar": "تيار الشاحن",
+      "es": "Corriente del cargador",
+      "pt": "Corrente do carregador",
+      "vi": "Dòng của bộ sạc"
+    },
+    "Напряжение зарядного устройства": {
+      "ru": "Напряжение зарядного устройства",
+      "en": "Charger voltage",
+      "zh": "充电器电压",
+      "ar": "جهد الشاحن",
+      "es": "Voltaje del cargador",
+      "pt": "Tensão do carregador",
+      "vi": "Điện áp của bộ sạc"
+    },
+    "Эти ключи печатают не все сборки: {list}. Их отсутствие в этом чтении не значит, что деталь изменилась.": {
+      "ru": "Эти ключи печатают не все сборки: {list}. Их отсутствие в этом чтении не значит, что деталь изменилась.",
+      "en": "Some builds print these keys and some do not: {list}. Their absence in this reading does not mean a part changed.",
+      "zh": "有些版本会打印这些键，有些不会：{list}。本次读取中没有它们，并不表示零件变了。",
+      "ar": "بعض الإصدارات تطبع هذه المفاتيح وبعضها لا: {list}. غيابها في هذه القراءة لا يعني أن قطعة تغيّرت.",
+      "es": "Algunas versiones imprimen estas claves y otras no: {list}. Su ausencia en esta lectura no significa que una pieza haya cambiado.",
+      "pt": "Algumas versões imprimem estas chaves e outras não: {list}. A ausência delas nesta leitura não significa que uma peça mudou.",
+      "vi": "Một số bản dựng in các khóa này, một số không: {list}. Việc chúng không có trong lần đọc này không có nghĩa là linh kiện đã thay đổi."
+    },
+    "Сравнивать нечего: в записи меньше двух снимков этого телефона.": {
+      "ru": "Сравнивать нечего: в записи меньше двух снимков этого телефона.",
+      "en": "Nothing to compare: the record holds fewer than two readings of this phone.",
+      "zh": "没有可比较的内容：记录中这部手机的读取少于两次。",
+      "ar": "لا شيء للمقارنة: السجل يحمل أقل من قراءتين لهذا الهاتف.",
+      "es": "No hay nada que comparar: el registro guarda menos de dos lecturas de este teléfono.",
+      "pt": "Não há o que comparar: o registro guarda menos de duas leituras deste telefone.",
+      "vi": "Không có gì để so sánh: bản ghi có ít hơn hai lần đọc của điện thoại này."
+    },
+    "Это один и тот же снимок: сравнивать его с собой нечего.": {
+      "ru": "Это один и тот же снимок: сравнивать его с собой нечего.",
+      "en": "This is the same snapshot: there is nothing in comparing it with itself.",
+      "zh": "这是同一个快照：与自身比较没有意义。",
+      "ar": "هذه هي نفس اللقطة: لا معنى لمقارنتها بنفسها.",
+      "es": "Es la misma instantánea: no hay nada que comparar consigo misma.",
+      "pt": "É o mesmo instantâneo: não há o que comparar consigo mesmo.",
+      "vi": "Đây là cùng một ảnh chụp: không có gì để so với chính nó."
+    },
+    "Два снимка одного телефона: {first} и {second}. Отличий: {k} из {n} полей.": {
+      "ru": "Два снимка одного телефона: {first} и {second}. Отличий: {k} из {n} полей.",
+      "en": "Two snapshots of one phone: {first} and {second}. Differences: {k} of {n} fields.",
+      "zh": "同一部手机的两个快照：{first} 和 {second}。差异：{n} 个字段中的 {k} 个。",
+      "ar": "لقطتان لهاتف واحد: {first} و{second}. الاختلافات: {k} من {n} حقلًا.",
+      "es": "Dos instantáneas de un mismo teléfono: {first} y {second}. Diferencias: {k} de {n} campos.",
+      "pt": "Dois instantâneos de um mesmo telefone: {first} e {second}. Diferenças: {k} de {n} campos.",
+      "vi": "Hai ảnh chụp của cùng một điện thoại: {first} và {second}. Khác biệt: {k} trên {n} trường."
+    },
+    "Поля записи": {
+      "ru": "Поля записи",
+      "en": "Record fields",
+      "zh": "记录字段",
+      "ar": "حقول السجل",
+      "es": "Campos del registro",
+      "pt": "Campos do registro",
+      "vi": "Các trường trong bản ghi"
+    },
+    "Печатает каждая сборка": {
+      "ru": "Печатает каждая сборка",
+      "en": "Every build prints",
+      "zh": "每个版本都会打印",
+      "ar": "تطبعها كل الإصدارات",
+      "es": "Lo imprime toda versión",
+      "pt": "Toda versão imprime",
+      "vi": "Bản dựng nào cũng in"
+    },
+    "Печатают не все сборки": {
+      "ru": "Печатают не все сборки",
+      "en": "Not every build prints",
+      "zh": "并非每个版本都打印",
+      "ar": "لا تطبعها كل الإصدارات",
+      "es": "No lo imprime toda versión",
+      "pt": "Nem toda versão imprime",
+      "vi": "Không phải bản dựng nào cũng in"
+    },
+    "Ключи, которые печатают не все сборки, собраны отдельно: то, что такой ключ не пришёл в одном чтении, не значит, что деталь изменилась.": {
+      "ru": "Ключи, которые печатают не все сборки, собраны отдельно: то, что такой ключ не пришёл в одном чтении, не значит, что деталь изменилась.",
+      "en": "Keys that not every build prints are kept in a block of their own: a key missing from one reading does not mean a part changed.",
+      "zh": "并非每个版本都打印的键单独成块：某次读取缺少某个键，并不表示零件变了。",
+      "ar": "المفاتيح التي لا تطبعها كل الإصدارات موضوعة في كتلة خاصة: غياب مفتاح في قراءة واحدة لا يعني أن قطعة تغيّرت.",
+      "es": "Las claves que no imprime toda versión van en un bloque propio: que falte una en una lectura no significa que una pieza haya cambiado.",
+      "pt": "As chaves que nem toda versão imprime ficam em um bloco próprio: faltar uma em uma leitura não significa que uma peça mudou.",
+      "vi": "Các khóa không phải bản dựng nào cũng in được để riêng một khối: thiếu một khóa trong một lần đọc không có nghĩa là linh kiện đã thay đổi."
+    },
+    "Снимки": {
+      "ru": "Снимки",
+      "en": "Snapshots",
+      "zh": "快照",
+      "ar": "اللقطات",
+      "es": "Instantáneas",
+      "pt": "Instantâneos",
+      "vi": "Ảnh chụp"
+    },
+    "Снимок": {
+      "ru": "Снимок",
+      "en": "Snapshot",
+      "zh": "快照",
+      "ar": "لقطة",
+      "es": "Instantánea",
+      "pt": "Instantâneo",
+      "vi": "Ảnh chụp"
+    },
+    "Полей": {
+      "ru": "Полей",
+      "en": "Fields",
+      "zh": "字段数",
+      "ar": "الحقول",
+      "es": "Campos",
+      "pt": "Campos",
+      "vi": "Số trường"
+    },
+    "Сравнить последние два снимка": {
+      "ru": "Сравнить последние два снимка",
+      "en": "Compare the last two snapshots",
+      "zh": "比较最近两个快照",
+      "ar": "قارن آخر لقطتين",
+      "es": "Comparar las dos últimas instantáneas",
+      "pt": "Comparar os dois últimos instantâneos",
+      "vi": "So sánh hai ảnh chụp gần nhất"
+    },
+    "Сравниваю…": {
+      "ru": "Сравниваю…",
+      "en": "Comparing…",
+      "zh": "正在比较…",
+      "ar": "أقارن…",
+      "es": "Comparando…",
+      "pt": "Comparando…",
+      "vi": "Đang so sánh…"
+    },
+    "Различий нет.": {
+      "ru": "Различий нет.",
+      "en": "No differences.",
+      "zh": "没有差异。",
+      "ar": "لا اختلافات.",
+      "es": "No hay diferencias.",
+      "pt": "Não há diferenças.",
+      "vi": "Không có khác biệt."
+    },
+    "Когда прочитано": {
+      "ru": "Когда прочитано",
+      "en": "When read",
+      "zh": "读取时间",
+      "ar": "وقت القراءة",
+      "es": "Cuándo se leyó",
+      "pt": "Quando foi lido",
+      "vi": "Thời điểm đọc"
+    }
   }
 }

@@ -604,3 +604,292 @@ class TheBatteryAcrossVisits(RecordBase):
         result = self.remember(when='2026-12-30 11:40', adapter_watts='5', adapter_family='4')
         self.assertEqual(sorted(item['field'] for item in result['changes']),
                          ['adapter_family', 'adapter_watts'])
+
+
+class TheFieldsInTheirOrder(RecordBase):
+    """A key every build prints and a key only some builds print are not the same kind of fact.
+
+    Sorted together, a key a build simply does not print sits next to one that did, and the
+    empty row reads as a part that changed. The version-dependent keys therefore sort into a
+    block of their own, and the block is where the page says what it means.
+    """
+
+    def test_a_version_dependent_key_sorts_into_its_own_block(self):
+        rows = r.order({'serial': {'value': 'DNPDD2620F00', 'at': '2026-12-20 10:00'},
+                        'iboot': {'value': 'iBoot-11881.40.1', 'at': '2026-12-20 10:00'},
+                        'version': {'value': '18.3.1', 'at': '2026-12-20 10:00'},
+                        'mlb_serial': {'value': 'F8Y0095128LM6YMA6', 'at': '2026-12-20 10:00'}})
+        names = [row['field'] for row in rows]
+        blocks = [row['fixed'] for row in rows]
+        # One block of fixed keys, then one block of version-dependent keys, never interleaved.
+        self.assertEqual(blocks, sorted(blocks, reverse=True))
+        first_build = blocks.index(False)
+        self.assertTrue(all(not flag for flag in blocks[first_build:]))
+        # The bootloader's version and the board's serial are the version-dependent ones, and
+        # the iOS version beside them is not: it is in every build's answer.
+        self.assertFalse(rows[names.index('iboot')]['fixed'])
+        self.assertFalse(rows[names.index('mlb_serial')]['fixed'])
+        self.assertTrue(rows[names.index('version')]['fixed'])
+        self.assertTrue(rows[names.index('serial')]['fixed'])
+        # The board serial sorts away from the fixed keys it would otherwise sit between.
+        self.assertGreater(names.index('mlb_serial'), names.index('name'))
+
+    def test_every_key_is_in_the_order_once_and_the_table_order_holds_inside_a_block(self):
+        rows = r.order({})
+        self.assertEqual([row['field'] for row in rows],
+                         [field for field, _label, _group in r.FIELDS
+                          if field not in r.VERSION_DEPENDENT] +
+                         [field for field, _label, _group in r.FIELDS
+                          if field in r.VERSION_DEPENDENT])
+        self.assertEqual(len(rows), len(r.FIELDS))
+
+    def test_a_device_with_no_readable_field_still_has_every_row_and_no_zero(self):
+        result = r.remember({'serial': 'DNPDD2620F00'}, when='2026-12-20 10:00',
+                            file_path=self.file)
+        self.assertEqual(result['state'], 'first')
+        self.assertEqual(result['fields'], 1)
+        rows = result['order']
+        self.assertEqual(len(rows), len(r.FIELDS))
+        for row in rows:
+            if row['field'] == 'serial':
+                self.assertEqual(row['value'], 'DNPDD2620F00')
+            else:
+                # A field the phone did not answer is empty, never a zero and never a dash
+                # carrying another reading's value.
+                self.assertEqual(row['value'], '', row['field'])
+                self.assertEqual(row['at'], '', row['field'])
+
+    def test_a_version_dependent_key_that_did_not_come_back_is_not_read_as_a_changed_part(self):
+        self.remember(iboot='iBoot-11881.40.1', mlb_serial='F8Y0095128LM6YMA6')
+        result = self.remember(when='2026-12-30 11:40')
+        self.assertEqual(result['changes'], [])
+        names = [item['field'] for item in result['missing']]
+        self.assertIn('iboot', names)
+        self.assertIn('mlb_serial', names)
+        for item in result['missing']:
+            self.assertFalse(item['fixed'])
+        note = ' '.join(result['notes'])
+        self.assertIn('печатают не все сборки', note)
+        self.assertIn('не значит, что деталь изменилась', note)
+
+    def test_the_storage_row_prints_the_size_the_changes_table_prints(self):
+        # The record keeps the raw byte count; the page reads it in gigabytes, in this table and
+        # in the one above it, so the same phone is never two sizes on one screen.
+        self.remember(storage_total='64000000000')
+        rows = r.order(self.store()['devices']['DNPDD2620F00']['fields'])
+        row = [item for item in rows if item['field'] == 'storage_total'][0]
+        self.assertEqual(row['value'], '64.0 GB')
+
+    def test_the_order_and_the_labels_are_catalogue_keys(self):
+        catalogue = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+        for row in r.order({}):
+            self.assertIn(row['label'], catalogue, row['label'])
+
+
+class TheSnapshotTheRecordKeeps(RecordBase):
+    """Every read is kept as a snapshot: its moment, where it came from, and what it carried."""
+
+    def test_two_readings_are_two_snapshots_each_with_its_own_moment(self):
+        self.remember(when='2026-12-20 10:00', model_number='MG6C4')
+        result = self.remember(when='2026-12-30 11:40', model_number='MG6C4')
+        snapshots = self.store()['devices']['DNPDD2620F00']['snapshots']
+        self.assertEqual([item['at'] for item in snapshots],
+                         ['2026-12-20 10:00', '2026-12-30 11:40'])
+        # The first snapshot keeps what that reading carried: the second one does not rewrite it.
+        self.assertEqual(snapshots[0]['fields']['serial']['value'], 'DNPDD2620F00')
+        self.assertEqual(snapshots[0]['fields']['serial']['at'], '2026-12-20 10:00')
+        self.assertEqual(snapshots[1]['fields']['serial']['at'], '2026-12-30 11:40')
+        self.assertEqual(result['snapshot_count'], 2)
+
+    def test_the_snapshot_keeps_the_mode_and_the_source_of_the_read(self):
+        r.remember(self.read(), when='2026-12-20 10:00', mode='booted', file_path=self.file)
+        snapshot = self.store()['devices']['DNPDD2620F00']['snapshots'][0]
+        self.assertEqual(snapshot['mode'], 'booted')
+        self.assertEqual(snapshot['source'], 'ideviceinfo')
+
+    def test_a_value_that_moved_is_kept_in_the_snapshot_it_was_read_in(self):
+        self.remember(when='2026-12-20 10:00', model_number='MG6C4')
+        self.remember(when='2026-12-30 11:40', model_number='MG6C5')
+        snapshots = self.store()['devices']['DNPDD2620F00']['snapshots']
+        self.assertEqual(snapshots[0]['fields']['model_number']['value'], 'MG6C4')
+        self.assertEqual(snapshots[1]['fields']['model_number']['value'], 'MG6C5')
+
+    def test_the_record_keeps_the_last_ten_readings_only(self):
+        for day in range(1, 14):
+            self.remember(when='2026-12-%02d 10:00' % day)
+        snapshots = self.store()['devices']['DNPDD2620F00']['snapshots']
+        self.assertEqual(len(snapshots), r.SNAPSHOTS)
+        self.assertEqual(snapshots[-1]['at'], '2026-12-13 10:00')
+        self.assertEqual(snapshots[0]['at'], '2026-12-04 10:00')
+
+    def test_the_result_lists_the_snapshots_newest_first_with_what_each_held(self):
+        self.remember(when='2026-12-20 10:00')
+        result = self.remember(when='2026-12-30 11:40')
+        self.assertEqual([item['at'] for item in result['snapshots']],
+                         ['2026-12-30 11:40', '2026-12-20 10:00'])
+        for item in result['snapshots']:
+            self.assertEqual(item['fields'], result['fields'])
+            self.assertEqual(item['source'], 'ideviceinfo')
+
+    def test_the_snapshots_of_one_phone_are_asked_for_by_its_serial(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-30 11:40')
+        got = r.snapshots('DNPDD2620F00', file_path=self.file)
+        self.assertTrue(got['found'])
+        self.assertEqual([item['at'] for item in got['snapshots']],
+                         ['2026-12-30 11:40', '2026-12-20 10:00'])
+        self.assertFalse(r.snapshots('NOTAPHONE', file_path=self.file)['found'])
+
+
+class TheEnginesOwnComparison(RecordBase):
+    """The record's comparison is a function of two readings, so any two of them can be compared."""
+
+    def test_two_readings_that_differ_in_one_field_are_one_change(self):
+        self.remember(when='2026-12-20 10:00', model_number='MG6C4')
+        self.remember(when='2026-12-30 11:40', model_number='MG6C5')
+        got = r.compare_snapshots('DNPDD2620F00', file_path=self.file)
+        self.assertTrue(got['ok'])
+        self.assertEqual(len(got['changes']), 1)
+        change = got['changes'][0]
+        self.assertEqual(change['field'], 'model_number')
+        self.assertEqual(change['old'], 'MG6C4')
+        self.assertEqual(change['new'], 'MG6C5')
+        self.assertEqual(change['old_at'], '2026-12-20 10:00')
+        self.assertTrue(change['fixed'])
+        # The causes are listed, never one of them chosen, and there is no score anywhere.
+        self.assertIn('Могло измениться', change['cause'])
+        self.assertNotIn('score', got)
+        self.assertNotIn('verdict', got)
+        self.assertEqual(got['from']['at'], '2026-12-20 10:00')
+        self.assertEqual(got['to']['at'], '2026-12-30 11:40')
+        self.assertIn('Отличий: 1 из', got['sentence'])
+
+    def test_the_pair_can_be_any_two_readings_the_record_kept(self):
+        self.remember(when='2026-12-20 10:00', model_number='MG6C4')
+        self.remember(when='2026-12-25 10:00', model_number='MG6C4')
+        self.remember(when='2026-12-30 11:40', model_number='MG6C5')
+        got = r.compare_snapshots('DNPDD2620F00', '2026-12-20 10:00', '2026-12-25 10:00',
+                                  file_path=self.file)
+        self.assertTrue(got['ok'])
+        self.assertEqual(got['changes'], [])
+        self.assertEqual(got['from']['at'], '2026-12-20 10:00')
+        self.assertEqual(got['to']['at'], '2026-12-25 10:00')
+
+    def test_a_field_only_one_reading_carried_is_named_and_not_counted_as_a_change(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-30 11:40', meid='35304511213065')
+        got = r.compare_snapshots('DNPDD2620F00', file_path=self.file)
+        self.assertEqual(got['changes'], [])
+        self.assertIn('meid', [item['field'] for item in got['added']])
+
+    def test_a_moment_number_is_not_compared(self):
+        self.remember(when='2026-12-20 10:00', voltage_mv='4123', adapter_current_ma='1180')
+        self.remember(when='2026-12-30 11:40', voltage_mv='4080', adapter_current_ma='900')
+        got = r.compare_snapshots('DNPDD2620F00', file_path=self.file)
+        self.assertEqual(got['changes'], [])
+
+    def test_one_phone_with_one_reading_has_nothing_to_compare(self):
+        self.remember(when='2026-12-20 10:00')
+        got = r.compare_snapshots('DNPDD2620F00', file_path=self.file)
+        self.assertFalse(got['ok'])
+        self.assertEqual(got['changes'], [])
+        self.assertIn('меньше двух снимков', got['sentence'])
+
+    def test_a_snapshot_compared_with_itself_says_there_is_nothing_to_compare(self):
+        self.remember(when='2026-12-20 10:00')
+        self.remember(when='2026-12-30 11:40')
+        got = r.compare_snapshots('DNPDD2620F00', '2026-12-30 11:40', '2026-12-30 11:40',
+                                  file_path=self.file)
+        self.assertFalse(got['ok'])
+        self.assertIn('один и тот же снимок', got['sentence'])
+
+    def test_the_engine_on_its_own_answers_the_same_way_without_a_file(self):
+        older = {'serial': {'value': 'DNPDD2620F00', 'at': '2026-12-20 10:00', 'read': 'ideviceinfo'},
+                 'model_number': {'value': 'MG6C4', 'at': '2026-12-20 10:00', 'read': 'ideviceinfo'}}
+        newer = {'serial': {'value': 'DNPDD2620F00', 'at': '2026-12-30 11:40', 'read': 'ideviceinfo'},
+                 'model_number': {'value': 'MG6C5', 'at': '2026-12-30 11:40', 'read': 'ideviceinfo'}}
+        got = r.compare(older, newer)
+        self.assertEqual([item['field'] for item in got['changes']], ['model_number'])
+        self.assertEqual(got['compared'], 2)
+
+    def test_the_engines_sentences_are_catalogue_keys(self):
+        """Each answer is one catalogue sentence with its values filled in, never a literal."""
+        catalogue = json.loads((c.BASE / 'translations.json').read_text(encoding='utf-8'))['strings']
+        nothing = 'Сравнивать нечего: в записи меньше двух снимков этого телефона.'
+        same = 'Это один и тот же снимок: сравнивать его с собой нечего.'
+        pair = 'Два снимка одного телефона: {first} и {second}. Отличий: {k} из {n} полей.'
+        for template in (nothing, same, pair):
+            self.assertIn(template, catalogue)
+        self.remember(when='2026-12-20 10:00')
+        self.assertEqual(r.compare_snapshots('DNPDD2620F00', file_path=self.file)['sentence'], nothing)
+        self.remember(when='2026-12-30 11:40')
+        self.assertEqual(r.compare_snapshots('DNPDD2620F00', '2026-12-30 11:40', '2026-12-30 11:40',
+                                             file_path=self.file)['sentence'], same)
+        answered = r.compare_snapshots('DNPDD2620F00', file_path=self.file)['sentence']
+        self.assertTrue(answered.startswith('Два снимка одного телефона: 2026-12-20 10:00 и '))
+        self.assertIn('Отличий: 0 из ', answered)
+        self.assertTrue(answered.endswith('полей.'))
+
+
+class TheRecordInRecoveryToo(unittest.TestCase):
+    """The gate refuses in every mode that is not a booted phone, and reads nothing first."""
+
+    def test_recovery_is_refused_and_the_phone_is_never_read(self):
+        import app as A
+        i18n.set_language('ru')
+        studio = A.Studio()
+        studio._watch = {'mode': 'recovery'}
+        called = []
+        with patch.object(A.x, 'device_details', lambda *a, **k: called.append(1)):
+            result = studio.device_record_check()
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['mode'], 'recovery')
+        self.assertEqual(called, [])
+
+    def test_a_booted_phone_is_read_and_the_snapshots_come_back(self):
+        import app as A
+        i18n.set_language('ru')
+        studio = A.Studio()
+        studio._watch = {'mode': 'booted'}
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        studio._write = lambda *a, **k: None
+        with patch.object(A.devicerecord, 'path', lambda *a, **k: Path(tmp.name) / 'devices.json'), \
+                patch.object(A.x, 'device_details', lambda *a, **k: {'fields': dict(READING),
+                                                                     'udid': 'u'}):
+            first = studio.device_record_check()
+            second = studio.device_record_check()
+        self.assertTrue(first['ok'])
+        self.assertTrue(second['ok'])
+        self.assertEqual(second['result']['snapshot_count'], 2)
+        self.assertEqual(len(second['result']['snapshots']), 2)
+        self.assertEqual(second['result']['changes'], [])
+        self.assertTrue(second['result']['order'])
+
+
+class TheChargersOwnNumbers(RecordBase):
+    """AdapterDetails is the charger's report, and a phone on battery has none of it."""
+
+    def test_the_chargers_current_and_voltage_are_kept_with_their_moment_and_never_compared(self):
+        self.remember(adapter_watts='20', adapter_current_ma='1180', adapter_voltage_mv='9000')
+        result = self.remember(when='2026-12-30 11:40', adapter_watts='20',
+                               adapter_current_ma='900', adapter_voltage_mv='9050')
+        self.assertEqual(result['changes'], [])
+        fields = self.store()['devices']['DNPDD2620F00']['fields']
+        self.assertEqual(fields['adapter_current_ma']['value'], '900')
+        self.assertEqual(fields['adapter_current_ma']['at'], '2026-12-30 11:40')
+        self.assertEqual(fields['adapter_voltage_mv']['value'], '9050')
+
+    def test_a_phone_on_battery_stores_no_charger_number_and_no_zero(self):
+        self.remember(adapter_watts='20', adapter_current_ma='1180', adapter_voltage_mv='9000')
+        result = self.remember(when='2026-12-30 11:40')
+        # Nothing is written for a charger that is not there: no zero, and the old numbers keep
+        # the moment they were read instead of being carried over as this reading's.
+        fields = self.store()['devices']['DNPDD2620F00']['fields']
+        self.assertEqual(fields['adapter_watts']['at'], '2026-12-20 10:00')
+        self.assertEqual(fields['adapter_current_ma']['at'], '2026-12-20 10:00')
+        for name in ('adapter_watts', 'adapter_family', 'adapter_current_ma', 'adapter_voltage_mv'):
+            self.assertNotEqual(fields.get(name, {}).get('value'), '0', name)
+        self.assertEqual(result['changes'], [])
+        self.assertIn('adapter_watts', [item['field'] for item in result['missing']])
+        self.assertIn('Не прочитано в этот раз', ' '.join(result['notes']))

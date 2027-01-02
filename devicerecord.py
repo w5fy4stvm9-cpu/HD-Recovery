@@ -29,6 +29,16 @@ Two states that are not faults
 
 Only a booted read is recorded. Recovery and DFU answer with a different, much smaller set of
 fields, and mixing the two would make every mode change look like a phone that changed.
+
+Every read is kept as a snapshot as well
+  A snapshot is the whole reading: the moment it was taken, where it came from, the mode the
+  phone was in, and every field it carried with that moment. The last ten are kept, and the
+  comparison can be asked for any two of them, not only the newest against the one before it.
+
+How the fields are ordered
+  The keys every build prints come first; the keys only some builds print follow in a block of
+  their own. A key a build does not print is the source answering without it, not a part that
+  changed, and the block is where the page says so.
 """
 import json
 import os
@@ -102,6 +112,8 @@ FIELDS = (
     ('full_charge_capacity', 'Ёмкость полного заряда', 'power'),
     ('adapter_watts', 'Мощность зарядного устройства', 'power'),
     ('adapter_family', 'Семейство зарядного устройства', 'power'),
+    ('adapter_current_ma', 'Ток зарядного устройства', 'power'),
+    ('adapter_voltage_mv', 'Напряжение зарядного устройства', 'power'),
     ('voltage_mv', 'Напряжение при последнем чтении', 'power'),
     ('current_ma', 'Ток при последнем чтении', 'power'),
     ('temperature_c', 'Температура при последнем чтении', 'power'),
@@ -114,7 +126,25 @@ DERIVED = {'model_name': 'таблица приложения'}
 # Numbers that are a moment rather than a state: the record keeps the last one it read, with the
 # moment it was taken, and never counts a difference between two of them as a change. A voltage
 # that moved by 40 mV is the phone doing its job, not a fact about the device.
-LIVE = ('voltage_mv', 'current_ma', 'temperature_c')
+LIVE = ('voltage_mv', 'current_ma', 'temperature_c', 'adapter_current_ma', 'adapter_voltage_mv')
+
+# The keys not every build prints. The distinction is the one docs/device-keys.md records key by
+# key: a fixed key is in every build's answer and its absence means the read did not happen; a
+# version-dependent key is printed by some builds and not by others, and its absence means only
+# that this build did not print it. The board's serial, the die id, the wireless module's serial,
+# the battery's serial and the bootloader's version are the identity ones; the battery counters
+# and the charger's numbers move between the entry and its BatteryData dictionary across builds.
+# They sort into their own block so a missing row is never read as a changed part.
+VERSION_DEPENDENT = frozenset((
+    'mlb_serial', 'die_id', 'wifi_serial', 'battery_serial', 'iboot',
+    'cycle_count', 'design_capacity', 'full_charge_capacity',
+    'adapter_watts', 'adapter_family', 'adapter_current_ma', 'adapter_voltage_mv',
+    'voltage_mv', 'current_ma', 'temperature_c',
+))
+
+# How many readings the record keeps per phone. Ten is enough for a bench that sees the same
+# phone a few times over a repair, and small enough that the file stays a file.
+SNAPSHOTS = 10
 
 # What a difference in each group can mean. Never one answer: the point of listing them is that
 # this program cannot tell which of them happened.
@@ -206,6 +236,110 @@ def _current(values, stamp, source):
         if value:
             out[field] = {'value': value, 'at': stamp, 'read': source}
     return out
+
+
+def _copy_fields(fields):
+    """A field map copied one level deep, so a comparison reads it before the record moves."""
+    return {field: dict(entry) for field, entry in (fields or {}).items()
+            if isinstance(entry, dict)}
+
+
+def _snapshot(stamp, source, mode, current):
+    """One reading as the record keeps it: its moment, where it came from, and every field."""
+    return {'at': stamp, 'source': source, 'mode': mode, 'fields': _copy_fields(current)}
+
+
+def _kept(record):
+    """The snapshots a record carries, oldest first, skipping anything hand-edited."""
+    return [item for item in ((record or {}).get('snapshots') or [])
+            if isinstance(item, dict) and isinstance(item.get('fields'), dict)]
+
+
+def _last_snapshot(record):
+    """The entries of the last snapshot the record kept, or {} when it kept none."""
+    kept = _kept(record)
+    return _copy_fields(kept[-1]['fields']) if kept else {}
+
+
+def _snapshots_shown(record):
+    """The snapshots as the page lists them: newest first, with what each one held."""
+    return [{'at': str(item.get('at') or ''), 'mode': str(item.get('mode') or ''),
+             'source': str(item.get('source') or ''), 'fields': len(item['fields'])}
+            for item in reversed(_kept(record))]
+
+
+def fixed(field):
+    """Whether every build prints this key, or only some do."""
+    return field not in VERSION_DEPENDENT
+
+
+def order(entries=None):
+    """The record's fields in the order the page prints them: fixed first, then the rest.
+
+    A key every build prints and a key only some builds print are not the same kind of fact.
+    Sorted together, a key that a build simply does not print sits next to one that did, and a
+    technician reads the empty row as a part that changed. So the fixed keys come first, in the
+    table's own order, and the version-dependent ones follow in a block of their own.
+    """
+    entries = entries if isinstance(entries, dict) else {}
+    rows = []
+    for fixed_block in (True, False):
+        for field, label, group in FIELDS:
+            if (field not in VERSION_DEPENDENT) != fixed_block:
+                continue
+            entry = entries.get(field) if isinstance(entries.get(field), dict) else {}
+            rows.append({'field': field, 'label': label, 'group': group, 'fixed': fixed_block,
+                         # What the page prints: the storage in gigabytes, as the changes table
+                         # beside this one does, and everything else as it was read.
+                         'value': _shown(field, _value(entry.get('value', ''))),
+                         'at': str(entry.get('at') or ''),
+                         'read': str(entry.get('read') or '')})
+    return rows
+
+
+def compare(first, second):
+    """Two readings of one phone, field against field, and what differs between them.
+
+    `first` is the older reading and `second` the newer, both field maps of the shape the record
+    stores: {field: {'value', 'at', 'read'}}. The answer names the fields that differ with the
+    old value and its date, the fields only one of the two carries, and how many fields both
+    carried. It never prints a verdict and never a score, and a number that is a moment rather
+    than a state is not compared at all.
+
+    This is the whole comparison: the record's own check uses it against the last snapshot, and
+    the page can ask it for any two snapshots the record kept.
+    """
+    changes, missing, added = [], [], []
+    compared = 0
+    for field, label, group in FIELDS:
+        if field in LIVE:
+            continue
+        one = first.get(field) if isinstance(first.get(field), dict) else {}
+        two = second.get(field) if isinstance(second.get(field), dict) else {}
+        had = _value(one.get('value', ''))
+        now = _value(two.get('value', ''))
+        if had and now:
+            compared += 1
+        same = (_same_ecid(now, _ecid_form(two), had, _ecid_form(one))
+                if field == 'ecid' else _same(field, now, had))
+        if now and had and not same:
+            changes.append({'field': field, 'label': label, 'group': group,
+                            'old': had, 'old_at': str(one.get('at') or ''),
+                            'old_read': str(one.get('read') or ''), 'new': now,
+                            # What the page prints. The record keeps the raw byte count for the
+                            # storage, and a technician reads it in gigabytes.
+                            'old_text': _shown(field, had), 'new_text': _shown(field, now),
+                            'fixed': field not in VERSION_DEPENDENT,
+                            'cause': t(CAUSES.get(group, CAUSES['board'])),
+                            'normal': group in NORMAL})
+        elif now and not had:
+            added.append({'field': field, 'label': label, 'group': group, 'new': now,
+                          'fixed': field not in VERSION_DEPENDENT})
+        elif had and not now:
+            missing.append({'field': field, 'label': label, 'group': group, 'value': had,
+                            'at': str(one.get('at') or ''),
+                            'fixed': field not in VERSION_DEPENDENT})
+    return {'changes': changes, 'missing': missing, 'added': added, 'compared': compared}
 
 
 def _label(field):
@@ -398,11 +532,12 @@ def _key_for(devices, serial, ecid):
     return ('ecid:%s' % ecid) if ecid else serial
 
 
-def remember(values, source='ideviceinfo', when=None, file_path=None, confirmed_ecid=''):
+def remember(values, source='ideviceinfo', when=None, file_path=None, confirmed_ecid='', mode=''):
     """Record one read and answer with what changed since the record.
 
     `values` is the same dictionary the details page is built from, so the record can never
-    hold a value the page would not show.
+    hold a value the page would not show. The read is also kept as a snapshot, and the
+    comparison it answers with is the record's own engine run against the snapshot before it.
     """
     with LOCK:
         stamp = _stamp(when)
@@ -446,29 +581,13 @@ def remember(values, source='ideviceinfo', when=None, file_path=None, confirmed_
         stored_entry = _entry(record, 'ecid')
         stored_ecid = _value(stored_entry.get('value', ''))
         stored_form = _ecid_form(stored_entry)
-        changes, missing, added = [], [], []
-        if not first:
-            for field, label, group in FIELDS:
-                if field in LIVE:
-                    continue
-                now = current.get(field, {}).get('value', '')
-                had = _value(_entry(record, field).get('value', ''))
-                same = (_same_ecid(now, _ecid_form(current.get(field)), had, stored_form)
-                        if field == 'ecid' else _same(field, now, had))
-                if now and had and not same:
-                    changes.append({'field': field, 'label': label, 'group': group,
-                                    'old': had, 'old_at': _entry(record, field).get('at', ''),
-                                    'old_read': _entry(record, field).get('read', ''),
-                                    'new': now,
-                                    # What the page prints. The record keeps the raw byte count
-                                    # for the storage, and a technician reads it in gigabytes.
-                                    'old_text': _shown(field, had),
-                                    'new_text': _shown(field, now)})
-                elif now and not had:
-                    added.append({'field': field, 'label': label, 'group': group, 'new': now})
-                elif had and not now:
-                    missing.append({'field': field, 'label': label, 'group': group,
-                                    'value': had, 'at': _entry(record, field).get('at', '')})
+        # The reading this one is compared with: the last snapshot the record kept, or the
+        # record's own field map for a file written before snapshots existed. It is copied
+        # because the update below writes into the record.
+        earlier = _last_snapshot(record) or _copy_fields(record.get('fields'))
+        found = (compare(earlier, current) if not first
+                 else {'changes': [], 'missing': [], 'added': [], 'compared': 0})
+        changes, missing, added = found['changes'], found['missing'], found['added']
         for field, entry in current.items():
             if entry.get('value'):
                 record['fields'][field] = {'value': entry['value'], 'at': entry['at'],
@@ -489,6 +608,10 @@ def remember(values, source='ideviceinfo', when=None, file_path=None, confirmed_
         # an id, so a record matched by its ECID is not moved when the serial it prints changes.
         record['serial'] = serial
         record['ecid_seen'] = _ecid_seen(record.get('ecid_seen'), current.get('ecid'), stamp)
+        # The whole reading, kept with its moment: the comparison can then be asked for any two
+        # readings the record holds, not only this one against the last.
+        record['snapshots'] = (list(record.get('snapshots') or []) +
+                               [_snapshot(stamp, source, mode, current)])[-SNAPSHOTS:]
         devices[key or _key_for(devices, serial, ecid)] = record
         save(store, file_path)
 
@@ -522,9 +645,14 @@ def remember(values, source='ideviceinfo', when=None, file_path=None, confirmed_
         if added:
             notes.append(t('Появилось впервые: {list}.',
                            list=', '.join(t(item['label']) for item in added)))
-        for item in changes:
-            item['cause'] = t(CAUSES.get(item['group'], CAUSES['board']))
-            item['normal'] = item['group'] in NORMAL
+        if missing:
+            # The keys not every build prints are named apart, so a row a build left out is not
+            # read as a part that changed.
+            build_only = [item['label'] for item in missing if not item['fixed']]
+            if build_only:
+                notes.append(t('Эти ключи печатают не все сборки: {list}. Их отсутствие в этом '
+                               'чтении не значит, что деталь изменилась.',
+                               list=', '.join(t(name) for name in build_only)))
         # The one case the match itself has to state: the serial found a record whose ECID is a
         # different one. That is what a serial moved onto a donor board, or a duplicated serial,
         # looks like from here, and this program cannot tell which of them happened - so the
@@ -542,6 +670,8 @@ def remember(values, source='ideviceinfo', when=None, file_path=None, confirmed_
                 'last_seen': record.get('last_seen', ''),
                 'last_agreed': record.get('last_agreed', ''),
                 'reads': record.get('reads', 0), 'fields': len(record['fields']),
+                'mode': mode, 'order': order(record['fields']),
+                'snapshots': _snapshots_shown(record), 'snapshot_count': len(_kept(record)),
                 'meta': t('Записано полей: {n} · первое чтение {first} · последнее {last}',
                           n=len(record['fields']), first=record.get('first_seen', ''),
                           last=record.get('last_seen', '')),
@@ -580,6 +710,63 @@ def listing(file_path=None, query=''):
         rows.sort(key=lambda item: str(item.get('last_seen') or ''), reverse=True)
         return {'rows': rows, 'count': len(rows), 'query': str(query or ''),
                 'total': len(store.get('devices') or {}), 'path': str(path(file_path))}
+
+
+def snapshots(serial, file_path=None):
+    """Every reading the record kept for one phone, newest first."""
+    with LOCK:
+        wanted = str(serial or '').strip()
+        store = load(file_path)
+        _key, record, how = _find(store.get('devices') or {}, serial=wanted)
+        return {'serial': wanted, 'found': bool(record), 'match': how,
+                'snapshots': _snapshots_shown(record) if record else [],
+                'path': str(path(file_path))}
+
+
+def compare_snapshots(serial, first='', second='', file_path=None):
+    """Two readings of one phone from the record, compared by the record's own engine.
+
+    With no times named it compares the last two readings, which is the comparison a second
+    visit asks for. A reading is named by the moment the page prints for it, so the pair can be
+    any two the record kept - not only the newest against the one before it.
+    """
+    with LOCK:
+        wanted = str(serial or '').strip()
+        store = load(file_path)
+        _key, record, how = _find(store.get('devices') or {}, serial=wanted)
+        kept = _kept(record)
+        if len(kept) < 2:
+            return {'ok': False, 'serial': wanted, 'match': how, 'changes': [], 'missing': [],
+                    'added': [], 'compared': 0, 'snapshots': len(kept),
+                    'sentence': t('Сравнивать нечего: в записи меньше двух снимков этого '
+                                  'телефона.')}
+
+        def _pick(when, fallback):
+            for item in kept:
+                if str(item.get('at') or '') == str(when or ''):
+                    return item
+            return fallback
+
+        one = _pick(first, kept[-2])
+        two = _pick(second, kept[-1])
+        if one is two:
+            return {'ok': False, 'serial': wanted, 'match': how, 'changes': [], 'missing': [],
+                    'added': [], 'compared': 0, 'snapshots': len(kept),
+                    'sentence': t('Это один и тот же снимок: сравнивать его с собой нечего.')}
+        found = compare(_copy_fields(one['fields']), _copy_fields(two['fields']))
+        start = str(one.get('at') or '')
+        end = str(two.get('at') or '')
+        return {'ok': True, 'serial': wanted, 'match': how,
+                'from': {'at': start, 'mode': str(one.get('mode') or ''),
+                         'source': str(one.get('source') or ''), 'fields': len(one['fields'])},
+                'to': {'at': end, 'mode': str(two.get('mode') or ''),
+                       'source': str(two.get('source') or ''), 'fields': len(two['fields'])},
+                'snapshots': len(kept),
+                'sentence': t('Два снимка одного телефона: {first} и {second}. Отличий: {k} из '
+                              '{n} полей.', first=start, second=end,
+                              k=len(found['changes']), n=found['compared']),
+                'changes': found['changes'], 'missing': found['missing'],
+                'added': found['added'], 'compared': found['compared']}
 
 
 def forget(serial, file_path=None):
